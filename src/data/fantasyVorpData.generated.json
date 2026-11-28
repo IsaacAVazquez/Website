@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-28T00:34:40.102Z",
+  "generatedAt": "2026-11-28T22:50:01.206Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-11-28T00:34:40.858Z",
+        "accessedAt": "2026-11-28T22:50:01.310Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -4258,7 +4258,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 473,
@@ -4474,7 +4474,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 497,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-11-28T00:34:41.562Z",
+        "accessedAt": "2026-11-28T22:50:02.431Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -9359,7 +9359,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 444,
@@ -9719,7 +9719,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 484,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-11-28T00:34:42.216Z",
+        "accessedAt": "2026-11-28T22:50:03.490Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -14865,7 +14865,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 460,
@@ -15342,7 +15342,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 513,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-11-28T00:34:43.067Z",
+        "accessedAt": "2026-11-28T22:50:04.328Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -20580,7 +20580,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 499,
@@ -21021,7 +21021,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 548,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-11-28T00:34:43.776Z",
+        "accessedAt": "2026-11-28T22:50:04.705Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -25456,7 +25456,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 445,
@@ -26410,7 +26410,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-11-28T00:34:44.464Z",
+        "accessedAt": "2026-11-28T22:50:05.107Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -30926,7 +30926,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 457,
@@ -31664,7 +31664,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 539,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-11-28T00:34:45.430Z",
+        "accessedAt": "2026-11-28T22:50:05.718Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -36515,7 +36515,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 482,
@@ -37136,7 +37136,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-11-28T00:34:46.011Z",
+        "accessedAt": "2026-11-28T22:50:06.363Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -41904,7 +41904,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 485,
@@ -42498,7 +42498,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-11-28T00:34:46.759Z",
+        "accessedAt": "2026-11-28T22:50:06.650Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -46924,7 +46924,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "FA",
             "position": "WR",
             "positionRank": 165,
             "rank": 447,
@@ -47860,7 +47860,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
