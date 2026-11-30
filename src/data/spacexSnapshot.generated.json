@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T18:00:19.972Z",
+  "generatedAt": "2026-11-30T02:46:47.452Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -87,7 +87,7 @@
       "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
       "flightNumber": 750,
       "upcoming": false,
-      "success": null,
+      "success": true,
       "details": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
       "dateUtc": "2026-11-29T15:47:23Z",
       "dateUnix": 1795967243,
@@ -150,7 +150,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-11-29T17:59:55.225Z"
+    "generatedAt": "2026-11-30T02:46:42.894Z"
   },
   "upcomingLaunches": [
     {
@@ -1120,7 +1120,7 @@
       "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
       "flightNumber": 750,
       "upcoming": false,
-      "success": null,
+      "success": true,
       "details": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
       "dateUtc": "2026-11-29T15:47:23Z",
       "dateUnix": 1795967243,
@@ -2416,7 +2416,7 @@
       "name": "Cygnus CRS-2 NG-25 (S.S. James “Jim” A. Lovell)",
       "flightNumber": 750,
       "upcoming": false,
-      "success": null,
+      "success": true,
       "details": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
       "dateUtc": "2026-11-29T15:47:23Z",
       "dateUnix": 1795967243,
@@ -2866,6 +2866,118 @@
           "landpadLocation": null
         }
       ]
+    },
+    "951a341f-236b-42fe-a667-4ab2fcf36eac": {
+      "id": "951a341f-236b-42fe-a667-4ab2fcf36eac",
+      "name": "NROL-136",
+      "flightNumber": 748,
+      "upcoming": false,
+      "success": true,
+      "details": "Fifteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+      "dateUtc": "2026-11-22T12:23:56Z",
+      "dateUnix": 1795350236,
+      "dateLocal": "2026-11-22T12:23:56Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "crewCount": 0,
+      "payloadCount": 1,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2yboJapzrmYNbe",
+        "article": "https://www.spacex.com/launches/nrol136",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
+        "flickrOriginal": [
+          "/data/spacex/images/d82eada65c0c22d6.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 1800,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "boosters": 0,
+        "stages": 2,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/d82eada65c0c22d6.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7899",
+          "name": "NROL-136",
+          "type": "Government/Top Secret",
+          "customers": [
+            "National Reconnaissance Office"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "199",
+          "serial": "B1097",
+          "flight": 14,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Return to Launch Site",
+          "landpadName": "Landing Zone 4",
+          "landpadLocation": "Vandenberg SFB, CA, USA"
+        }
+      ]
     }
   },
   "cadence": {
@@ -2932,6 +3044,6 @@
       }
     ],
     "rangeLabel": "Dec 25 – Nov 26",
-    "generatedAt": "2026-11-29T18:00:16.835Z"
+    "generatedAt": "2026-11-30T02:46:47.115Z"
   }
 }
