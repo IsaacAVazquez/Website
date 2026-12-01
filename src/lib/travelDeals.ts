@@ -14,11 +14,7 @@ import { daysBetween, isLocalDateKey, toLocalDateKey } from "@/lib/date-formatte
 
 // --- Date helpers ---
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-export function isIsoDate(value: unknown): value is string {
-  return typeof value === "string" && ISO_DATE.test(value);
-}
+export { isIsoDate } from "@/lib/travelPlanner";
 
 export const todayKey = toLocalDateKey;
 

@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { useModal } from "../useModal";
 
 function Panel({ open, lockScroll, resetKey }: { open: boolean; lockScroll?: boolean; resetKey?: string }) {
@@ -34,6 +34,30 @@ describe("useModal", () => {
     screen.getByRole("button").focus();
     rerender(<Panel open resetKey="chelsea" />);
     expect(document.activeElement).toBe(screen.getByTestId("panel"));
+  });
+
+  it("wraps past a tab a roving tablist took out of the Tab order", () => {
+    function Tabs() {
+      const panelRef = useRef<HTMLDivElement>(null);
+      useModal(panelRef, true, () => {});
+      return (
+        <div ref={panelRef} tabIndex={-1}>
+          <button>close</button>
+          <button role="tab" tabIndex={0}>
+            selected
+          </button>
+          <button role="tab" tabIndex={-1}>
+            other
+          </button>
+        </div>
+      );
+    }
+    render(<Tabs />);
+    screen.getByText("selected").focus();
+    fireEvent.keyDown(window, { key: "Tab" });
+    expect(document.activeElement).toBe(screen.getByText("close"));
+    fireEvent.keyDown(window, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(screen.getByText("selected"));
   });
 
   // The ladder chart's markers are SVG buttons, which are not HTMLElements.

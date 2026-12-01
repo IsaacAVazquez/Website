@@ -194,7 +194,7 @@ jobs:
                   // validated rankings, but the terminal report step turns the
                   // run red so the outage is noticed.
                   const vorpAgeDays = (Date.now() - vorpAsOf) / 86400000;
-                  const inDraftSeason = new Date().getUTCMonth() >= 6; // the daily-lane months, July through December, matching isDailyRefreshWindow
+                  const today = new Date(); const inDraftSeason = today.getUTCMonth() >= 6 || (today.getUTCMonth() === 0 && today.getUTCDate() <= 12); // the daily-lane window, July through January 12, matching isDailyRefreshWindow
                   const vorpWarnLimit = inDraftSeason ? 2 : 8;
                   const vorpFailLimit = inDraftSeason ? 4 : 14;
                   if (vorpAgeDays > vorpFailLimit) {
@@ -344,7 +344,7 @@ jobs:
             // The builder fail-softs each source to the previous snapshot's asOf.
             // Record the failure here without skipping the other lane's commit,
             // using the same age boundaries the deployed tools enforce.
-            const inDraftSeason = new Date().getUTCMonth() >= 6; // the daily-lane months, July through December, matching isDailyRefreshWindow
+            const today = new Date(); const inDraftSeason = today.getUTCMonth() >= 6 || (today.getUTCMonth() === 0 && today.getUTCDate() <= 12); // the daily-lane window, July through January 12, matching isDailyRefreshWindow
             const sourceWarnLimit = inDraftSeason ? 2 : 8;
             const sourceFailLimit = inDraftSeason ? 4 : 14;
             const futureSkewToleranceDays = 5 / 1440;
@@ -432,7 +432,7 @@ jobs:
           const formats = ['ppr', 'half_ppr', 'standard'];
 
           const now = Date.now();
-          const inDraftSeason = new Date().getUTCMonth() >= 6; // the daily-lane months, July through December, matching isDailyRefreshWindow
+          const today = new Date(); const inDraftSeason = today.getUTCMonth() >= 6 || (today.getUTCMonth() === 0 && today.getUTCDate() <= 12); // the daily-lane window, July through January 12, matching isDailyRefreshWindow
           const ageWarnLimit = inDraftSeason ? 2 : 8;
           const ageFailLimit = inDraftSeason ? 4 : 14;
           const futureSkewToleranceDays = 5 / 1440;

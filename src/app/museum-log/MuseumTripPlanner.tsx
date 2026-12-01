@@ -1,16 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import {
-  useLocalStorageString,
-  useLocalStoragePersistenceStatus,
-} from "@/hooks/useLocalStorageString";
-import {
-  TRAVEL_PLANNER_STORAGE_KEY,
-  loadTrips,
-  parseTrips,
-  saveTrips,
-} from "@/lib/travelPlanner";
+import { useState } from "react";
+import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { TRAVEL_PLANNER_STORAGE_KEY, parseTrips } from "@/lib/travelPlanner";
 import type { Museum } from "@/types/museum";
 import {
   museumExhibitsDuring,
@@ -26,10 +18,13 @@ export function MuseumTripPlanner({
   museums: Museum[];
   onOpenMuseum: (slug: string) => void;
 }) {
-  const raw = useLocalStorageString(TRAVEL_PLANNER_STORAGE_KEY, "[]");
-  const trips = useMemo(() => parseTrips(raw), [raw]);
-  const persistence = useLocalStoragePersistenceStatus(
+  const {
+    value: trips,
+    update: updateTrips,
+    status: persistence,
+  } = useBrowserRecord(
     TRAVEL_PLANNER_STORAGE_KEY,
+    parseTrips,
   );
   const [tripId, setTripId] = useState("");
   const [start, setStart] = useState("");
@@ -56,33 +51,39 @@ export function MuseumTripPlanner({
         .filter((item) => item.exhibits.length > 0)
     : [];
   function add(museum: Museum) {
-    const latest = loadTrips();
-    const current = latest.find((item) => item.id === tripId);
-    if (
-      !current ||
-      !isMuseumTripDate(day) ||
-      day < current.startDate ||
-      day > current.endDate
-    ) {
-      setMessage(
-        "The trip changed. Choose a trip and a date within its saved dates.",
-      );
-      return;
-    }
-    const updated = addMuseumToTrip(current, museum, day);
-    if (museumExhibitsDuring(museum, day, day).length === 0) {
-      setMessage(
-        "None of this museum’s listed exhibitions are open on that date. Choose a date when one is open.",
-      );
-      return;
-    }
-    if (updated === current) {
-      setMessage("This museum is already in the trip on that date.");
-      return;
-    }
-    saveTrips(latest.map((item) => (item.id === tripId ? updated : item)));
+    let outcome: "changed" | "closed" | "duplicate" | "added" = "changed";
+    let tripName = "";
+    updateTrips((latest) => {
+      const current = latest.find((item) => item.id === tripId);
+      if (
+        !current ||
+        !isMuseumTripDate(day) ||
+        day < current.startDate ||
+        day > current.endDate
+      )
+        return latest;
+      if (museumExhibitsDuring(museum, day, day).length === 0) {
+        outcome = "closed";
+        return latest;
+      }
+      const updated = addMuseumToTrip(current, museum, day);
+      if (updated === current) {
+        outcome = "duplicate";
+        return latest;
+      }
+      outcome = "added";
+      tripName = current.name;
+      return latest.map((item) => (item.id === tripId ? updated : item));
+    });
     setMessage(
-      `Added ${museum.name} to ${current.name} on ${formatDate(day)}.`,
+      {
+        changed:
+          "The trip changed. Choose a trip and a date within its saved dates.",
+        closed:
+          "None of this museum’s listed exhibitions are open on that date. Choose a date when one is open.",
+        duplicate: "This museum is already in the trip on that date.",
+        added: `Added ${museum.name} to ${tripName} on ${formatDate(day)}.`,
+      }[outcome],
     );
   }
   return (
@@ -215,11 +216,9 @@ export function MuseumTripPlanner({
               ))}
             </ul>
           )}
-          {message && (
-            <p role="status" className="mlog-meta">
-              {message}
-            </p>
-          )}
+          <p role="status" className="mlog-meta">
+            {message}
+          </p>
           {persistence === "memory-only" && (
             <p role="status" className="mlog-meta">
               Trip changes last only while this tab is open because browser

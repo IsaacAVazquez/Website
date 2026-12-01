@@ -47,10 +47,6 @@ interface FantasyFormula1ClientProps {
   summary: Formula1Summary;
 }
 
-function formatStamp(value: string | null | undefined): string {
-  return value ? formatUpdatedAt(value) : "Unavailable";
-}
-
 function formatPoints(value: number): string {
   return value.toFixed(1);
 }
@@ -287,7 +283,7 @@ function AssetsTable({
               asset.kind === "driver"
                 ? lineup.driverIds.length >= FANTASY_FORMULA1_DRIVER_SLOTS
                 : lineup.constructorIds.length >= FANTASY_FORMULA1_CONSTRUCTOR_SLOTS;
-            const standing = asset.standingPosition ? `P${asset.standingPosition}` : "Unranked";
+            const standing = `P${asset.standingPosition}`;
             const risk = (
               <span className={`ff1-risk ${RISK_CLASS[asset.risk]}`}>
                 {asset.risk}
@@ -531,7 +527,7 @@ export function FantasyFormula1Client({ initialState, summary: seasonSummary }: 
   const nextRaceStart = nextMeeting?.raceStartsAt ?? nextMeeting?.startAt ?? null;
   const statusLine = [
     `${seasonSummary.season} season`,
-    `OpenF1 snapshot built ${formatStamp(seasonSummary.generatedAt)}`,
+    `OpenF1 snapshot built ${formatUpdatedAt(seasonSummary.generatedAt)}`,
     // The start prints with its time and zone, since a bare Pacific date reads a day early for some rounds.
     nextMeeting ? `Next race ${nextMeeting.name}${nextRaceStart ? `, ${formatDateTime(nextRaceStart)}` : ""}` : null,
   ]

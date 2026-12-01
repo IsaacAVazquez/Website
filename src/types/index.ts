@@ -61,49 +61,11 @@ export interface Player {
 
   // Enhanced NFLverse metadata
   headshotUrl?: string; // Player headshot from ESPN/NFLverse
-  teamLogoUrl?: string; // Team logo URL
   
   // Enhanced player data for improved rankings
-  overallValue?: number; // Weighted value used to order derived overall boards
   auctionValue?: number; // Auction draft value
-  upside?: string; // Upside description
-  downside?: string; // Risk factors
-  bottomLine?: string; // Summary assessment
   expertCount?: number; // Number of experts ranking this player
   consensusLevel?: 'high' | 'medium' | 'low'; // Expert consensus agreement
-  
-  // Detailed projections (position-specific)
-  projections?: {
-    // QB projections
-    passingYards?: number;
-    passingTDs?: number;
-    interceptions?: number;
-    rushingYards?: number;
-    rushingTDs?: number;
-    
-    // RB/WR/TE projections
-    receptions?: number;
-    receivingYards?: number;
-    receivingTDs?: number;
-    targets?: number;
-    targetShare?: number;
-    redZoneTargets?: number;
-    
-    // RB specific
-    carries?: number;
-    redZoneCarries?: number;
-    
-    // DST specific
-    sacks?: number;
-    fumblesRecovered?: number;
-    safeties?: number;
-    touchdowns?: number;
-    
-    // K specific
-    fieldGoalAttempts?: number;
-    fieldGoalPercentage?: number;
-    extraPointAttempts?: number;
-  };
   
   // Weekly performance data
   weeklyProjections?: Array<{
@@ -142,7 +104,6 @@ export interface DraftSettings {
   lineup: RedraftLineupSettings;
   timerSeconds?: number; // Optional pick timer
   leagueName?: string;
-  draftDate?: Date;
 }
 
 export interface DraftPick {
@@ -151,8 +112,6 @@ export interface DraftPick {
   teamNumber: number;
   player: Player;
   timestamp: Date;
-  pickTimeSeconds?: number; // Time taken to make pick
-  isKeeper?: boolean;
 }
 
 export interface TeamRoster {
@@ -167,8 +126,6 @@ export interface TeamRoster {
     K: number;
     DST: number;
   };
-  totalValue: number; // Sum of auction values
-  projectedPoints: number;
 }
 
 export interface DraftState {

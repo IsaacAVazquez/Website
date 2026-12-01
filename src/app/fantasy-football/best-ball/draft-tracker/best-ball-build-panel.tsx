@@ -62,12 +62,12 @@ export function BestBallBuildPanel({
   return (
     <div className="ffb-br-build">
       <div>
-        {/* The heading is the count, which is the name the build sheet's dialog takes. */}
+        {/* The build sheet's dialog takes its name from this heading. */}
         <div className="ffb-sechead">
-          <span className="ffb-h3">My build</span>{" "}
-          <h2 id={headingId} className="ffb-sechead-note">
+          <h2 id={headingId} className="ffb-h3">My build</h2>{" "}
+          <span className="ffb-sechead-note">
             {userPicks.length} of {preset.rosterSize} players
-          </h2>
+          </span>
         </div>
         <p className="ffb-fine">The room is {completion}% complete.</p>
         <span

@@ -48,13 +48,11 @@ const FANTASY_PROS_MAX_OFF_BOARD_ROW_SHARE = 0.05;
 const FANTASY_PROS_FETCH_TIMEOUT_MS = 20_000;
 const FLEX_ELIGIBLE_BOARD_POSITIONS: readonly Position[] = ["RB", "WR", "TE"];
 
-const FANTASY_PROS_MIN_BOARD_PLAYERS: Readonly<Record<FantasyProsBoardPosition, number>> =
+// The draft builder is the only caller of assertFantasyProsRefreshCoverage, so
+// FLEX has no floor here. The weekly fetcher sets its own in fantasyWeeklySource.
+const FANTASY_PROS_MIN_BOARD_PLAYERS: Readonly<Record<FantasyPublicPosition, number>> =
   Object.freeze({
     OVERALL: 300,
-    // The weekly FLEX board is RB/WR/TE only and runs a few hundred deep
-    // (284 rows when this was written), so it cannot reuse the 300-player
-    // overall floor without rejecting a healthy response.
-    FLEX: 200,
     QB: 48,
     RB: 100,
     WR: 120,
@@ -100,15 +98,15 @@ interface FantasyProsPublicConsensusPayload {
   players: FantasyProsPublicPlayerPayload[];
 }
 
-export interface FantasyProsPublicBoard {
+export interface FantasyProsPublicBoard<
+  P extends FantasyProsBoardPosition = FantasyProsBoardPosition,
+> {
   scoringFormat: ScoringFormat;
   sourceScoring: string;
-  requestedPosition: FantasyProsBoardPosition;
+  requestedPosition: P;
   sourcePosition: string;
   sourceUrl: string;
   sourceLabel: string;
-  accessedAt: string | null;
-  lastUpdatedLabel: string;
   upstreamUpdatedAt: string;
   season: number;
   week: number;
@@ -201,16 +199,6 @@ function asOptionalFiniteNumber(value: number | string | null | undefined): numb
   return Number.isFinite(parsed) ? parsed : undefined;
 }
 
-function asOptionalValidatedFiniteNumber(
-  value: number | string | null | undefined,
-  fieldName: string
-): number | undefined {
-  if (value === null || value === undefined || value === "") {
-    return undefined;
-  }
-  return asFiniteNumber(value, fieldName);
-}
-
 function mapFantasyProsPosition(position: string): Position {
   const normalized = position.trim().toUpperCase();
 
@@ -286,16 +274,6 @@ function extractConsensusPayload(html: string): FantasyProsPublicConsensusPayloa
 function buildUpstreamUpdatedAt(payload: FantasyProsPublicConsensusPayload): string {
   const unixSeconds = asFiniteNumber(payload.last_updated_ts, "last_updated_ts");
   return new Date(unixSeconds * 1000).toISOString();
-}
-
-function normalizeAccessedAt(value: string | undefined): string | null {
-  if (!value) {
-    return null;
-  }
-
-  const normalized = value.includes("T") ? value : value.replace(" ", "T");
-  const date = new Date(normalized);
-  return Number.isNaN(date.getTime()) ? null : date.toISOString();
 }
 
 function normalizeSourcePosition(position: string): string {
@@ -406,19 +384,13 @@ function validateConsensusPayload(
     const rankDeviation = asFiniteNumber(player.rank_std, `player[${index}].rank_std`);
     if (
       consensusRank <= 0 ||
-      (averageRank !== undefined && averageRank <= 0) ||
-      (minimumRank !== undefined && minimumRank <= 0) ||
-      (maximumRank !== undefined && maximumRank <= 0) ||
-      (minimumRank !== undefined &&
-        maximumRank !== undefined &&
-        maximumRank < minimumRank) ||
-      (averageRank !== undefined &&
-        minimumRank !== undefined &&
-        averageRank < minimumRank) ||
-      (averageRank !== undefined &&
-        maximumRank !== undefined &&
-        averageRank > maximumRank) ||
-      (rankDeviation !== undefined && rankDeviation < 0)
+      averageRank <= 0 ||
+      minimumRank <= 0 ||
+      maximumRank <= 0 ||
+      maximumRank < minimumRank ||
+      averageRank < minimumRank ||
+      averageRank > maximumRank ||
+      rankDeviation < 0
     ) {
       throw new Error(
         `FantasyPros public source player[${index}] has an invalid expert rank distribution.`
@@ -477,13 +449,11 @@ function toPublishedFantasyPlayer(
 ): Player {
   const mappedPosition = mapFantasyProsPosition(rawPlayer.player_position_id);
   const consensusRank = asFiniteNumber(rawPlayer.rank_ecr, "rank_ecr");
-  const averageRank = asOptionalValidatedFiniteNumber(rawPlayer.rank_ave, "rank_ave");
-  const standardDeviation = asOptionalValidatedFiniteNumber(
-    rawPlayer.rank_std,
-    "rank_std"
-  );
-  const minRank = asOptionalValidatedFiniteNumber(rawPlayer.rank_min, "rank_min");
-  const maxRank = asOptionalValidatedFiniteNumber(rawPlayer.rank_max, "rank_max");
+  // validateConsensusPayload has already required all four on every row.
+  const averageRank = asFiniteNumber(rawPlayer.rank_ave, "rank_ave");
+  const standardDeviation = asFiniteNumber(rawPlayer.rank_std, "rank_std");
+  const minRank = asFiniteNumber(rawPlayer.rank_min, "rank_min");
+  const maxRank = asFiniteNumber(rawPlayer.rank_max, "rank_max");
   const positionRank = parsePositionRank(rawPlayer.pos_rank);
   const tier = asOptionalFiniteNumber(rawPlayer.tier);
 
@@ -494,12 +464,12 @@ function toPublishedFantasyPlayer(
     position: mappedPosition,
     averageRank: consensusRank,
     rankEcr: consensusRank,
-    ...(averageRank !== undefined ? { rankAverage: averageRank } : {}),
-    ...(standardDeviation !== undefined ? { standardDeviation } : {}),
+    rankAverage: averageRank,
+    standardDeviation,
     tier,
     positionRank,
-    ...(minRank !== undefined ? { minRank } : {}),
-    ...(maxRank !== undefined ? { maxRank } : {}),
+    minRank,
+    maxRank,
     byeWeek: asOptionalFiniteNumber(rawPlayer.player_bye_week),
     ownership: asOptionalFiniteNumber(rawPlayer.player_owned_avg),
     ...(typeof rawPlayer.player_opponent === "string" && rawPlayer.player_opponent.trim()
@@ -516,19 +486,18 @@ function getFantasyProsPublicConsensusUrl(
   return PUBLIC_POSITION_URLS[scoringFormat][position];
 }
 
-export function parseFantasyProsPublicConsensusPage(
+export function parseFantasyProsPublicConsensusPage<P extends FantasyProsBoardPosition>(
   html: string,
-  options: FantasyProsConsensusOptions & { sourceUrl: string }
-): FantasyProsPublicBoard {
+  options: FantasyProsConsensusOptions & { requestedPosition: P; sourceUrl: string }
+): FantasyProsPublicBoard<P> {
   const payload = extractConsensusPayload(html);
-  return buildFantasyProsConsensusBoard(payload, options, FANTASY_PROS_PUBLIC_SOURCE);
+  return buildFantasyProsConsensusBoard(payload, options);
 }
 
-function buildFantasyProsConsensusBoard(
+function buildFantasyProsConsensusBoard<P extends FantasyProsBoardPosition>(
   payload: FantasyProsPublicConsensusPayload,
-  options: FantasyProsConsensusOptions & { sourceUrl: string },
-  sourceLabel: string
-): FantasyProsPublicBoard {
+  options: FantasyProsConsensusOptions & { requestedPosition: P; sourceUrl: string }
+): FantasyProsPublicBoard<P> {
   const offBoardRows = validateConsensusPayload(payload, options);
   const upstreamUpdatedAt = buildUpstreamUpdatedAt(payload);
   const players = payload.players
@@ -542,9 +511,7 @@ function buildFantasyProsConsensusBoard(
     requestedPosition: options.requestedPosition,
     sourcePosition: payload.position_id,
     sourceUrl: options.sourceUrl,
-    sourceLabel,
-    accessedAt: normalizeAccessedAt(payload.accessed),
-    lastUpdatedLabel: payload.last_updated,
+    sourceLabel: FANTASY_PROS_PUBLIC_SOURCE,
     upstreamUpdatedAt,
     season: Number.parseInt(String(payload.year), 10),
     week: Number.parseInt(String(payload.week), 10),
@@ -559,7 +526,7 @@ function buildFantasyProsConsensusBoard(
  * wrong or truncated response whose raw row count still looks plausible.
  */
 export function assertFantasyProsRefreshCoverage(
-  board: FantasyProsPublicBoard,
+  board: FantasyProsPublicBoard<FantasyPublicPosition>,
   previousPlayers: readonly Player[],
   previousSeason: number | null | undefined
 ): void {
@@ -605,9 +572,9 @@ class FantasyProsPublicFetchError extends Error {
   }
 }
 
-export async function fetchFantasyProsConsensusBoard(
-  options: FetchFantasyProsConsensusBoardOptions
-): Promise<FantasyProsPublicBoard> {
+export async function fetchFantasyProsConsensusBoard<P extends FantasyProsBoardPosition>(
+  options: FetchFantasyProsConsensusBoardOptions & { requestedPosition: P }
+): Promise<FantasyProsPublicBoard<P>> {
   const sourceUrl = options.publicSourceUrl;
   const response = await fetch(sourceUrl, {
     headers: {
@@ -642,7 +609,7 @@ export async function fetchFantasyProsPublicConsensusBoard(
   scoringFormat: ScoringFormat,
   position: FantasyPublicPosition,
   expectedSeason: number
-): Promise<FantasyProsPublicBoard> {
+): Promise<FantasyProsPublicBoard<FantasyPublicPosition>> {
   return fetchFantasyProsConsensusBoard({
     scoringFormat,
     requestedPosition: position,

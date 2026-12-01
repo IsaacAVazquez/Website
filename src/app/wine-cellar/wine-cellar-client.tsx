@@ -14,7 +14,7 @@ import {
 import { useWineCellar } from "@/hooks/useWineCellar";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
-import { DATE_ONLY_TIME_ZONE } from "@/lib/date-formatters";
+import { formatShortUtcDate } from "@/lib/date-formatters";
 import type { WineEntry, WineType } from "@/types/wine";
 import { WINE_TYPE_MARK, wineRack, type WineRackRow } from "./wineRack";
 import "./wine-cellar.css";
@@ -90,21 +90,6 @@ function formDraftToWineDraft(draft: WineFormDraft): WineDraft {
   };
 }
 
-// tastedOn is a date-only string ("2026-06-15"), which parses as UTC midnight,
-// so pinning the formatter to the same zone prints the day that was logged on
-// the server and on the client regardless of either one's own zone.
-const TASTED_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: DATE_ONLY_TIME_ZONE,
-});
-
-function formatTastedDate(iso: string) {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? iso : TASTED_DATE_FORMATTER.format(date);
-}
-
 function StarRating({ value }: { value: number }) {
   const fullStars = Math.floor(value);
   const hasHalf = value - fullStars >= 0.5;
@@ -178,7 +163,7 @@ function BottleLine({ entry, actions }: { entry: WineEntry; actions?: ReactNode 
           <span className="wc-figure">{entry.rating.toFixed(1)}</span>
         </p>
         <p className="wc-when">
-          <span title={entry.tastedOn}>{formatTastedDate(entry.tastedOn)}</span>
+          <span title={entry.tastedOn}>{formatShortUtcDate(entry.tastedOn)}</span>
           {entry.price !== null ? <span className="wc-figure">{formatDollars(entry.price)}</span> : null}
         </p>
         {actions}

@@ -7,11 +7,13 @@ import {
   StorageNotice,
 } from "@/components/ProjectWorkspace";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { formatLongUtcDate } from "@/lib/date-formatters";
 import {
   isSourceUrl,
   parseFollowedIds,
   toggleFollowedId,
 } from "@/lib/personalFollowing";
+import { formatCurrency } from "@/lib/retirement/format";
 import { prefixedId } from "@/lib/utils";
 import type { TechStartup, TechStartupSnapshot } from "@/types/techStartup";
 import {
@@ -23,13 +25,7 @@ import {
 } from "./companyResearch";
 
 const money = (value: number | null) =>
-  value === null
-    ? "Amount undisclosed"
-    : new Intl.NumberFormat("en-US", {
-        style: "currency",
-        currency: "USD",
-        maximumFractionDigits: 0,
-      }).format(value);
+  value === null ? "Amount undisclosed" : formatCurrency(value);
 
 export function CompanyResearch({
   snapshot,
@@ -81,7 +77,7 @@ export function CompanyResearch({
             update={research.update}
           />
           <p className="pw-note">
-            The catalog round uses the catalog&apos;s {snapshot.asOf} review.
+            The catalog round uses the catalog&apos;s {formatLongUtcDate(snapshot.asOf)} review.
             Additional rounds and their source links are entered by you and are
             personal research.
           </p>

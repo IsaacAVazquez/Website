@@ -9,9 +9,7 @@ export interface FantasyFormula1Asset {
   teamName: string | null;
   teamColor: string | null;
   headshotUrl: string | null;
-  standingPosition: number | null;
-  seasonPoints: number;
-  lastRacePoints: number;
+  standingPosition: number;
   price: number;
   projectedPoints: number;
   valueRating: number;

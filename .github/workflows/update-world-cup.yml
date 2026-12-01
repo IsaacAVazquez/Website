@@ -14,6 +14,12 @@ on:
   # and a June and July cron would wake about 2,900 times a year to skip every
   # step. Restore a line like `cron: "20,50 * * 6,7 *"` under `schedule` when a
   # new tournament's dates are seeded.
+  #
+  # Seeding the dates alone does not re-arm the lane correctly. The knockout
+  # rounds are classified by the 2026 boundaries in KNOCKOUT_WINDOWS
+  # (src/lib/worldCupData.ts), which file every match after July 19, 2026 under
+  # the final, so replace those windows with the new tournament's round dates
+  # before restoring the schedule.
   workflow_dispatch:
 
 # Don't stack a manual dispatch on top of a scheduled run.

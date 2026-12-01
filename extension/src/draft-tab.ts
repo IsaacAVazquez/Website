@@ -1,4 +1,9 @@
-import { detectFantasyDraftProvider, type FantasyDraftSyncMessage } from "@/lib/fantasyCompanion";
+import {
+  detectFantasyDraftProvider,
+  isFantasyDraftSyncMessage,
+  type FantasyDraftSyncMessage,
+  type FantasyDraftSyncProvider,
+} from "@/lib/fantasyCompanion";
 import type { AutoDraftCommand } from "./autodraft-controller";
 import { extractEspnDraftContext, extractSleeperDraftId } from "./draft-pick-sync";
 
@@ -48,6 +53,38 @@ export function acceptsDraftSync(
   return Boolean(target && sender.tab?.id === target.tabId &&
     draftRoomUrl(sender.tab.url) === target.roomUrl &&
     draftRoomUrl(message.roomUrl) === target.roomUrl);
+}
+
+/**
+ * Asks the bound draft tab for its pick log, binding the active tab first when
+ * nothing is bound and it is the provider's room. Once bound, the panel keeps
+ * asking that tab even after the user switches tabs.
+ */
+export async function requestActiveDraftSync(
+  provider: FantasyDraftSyncProvider,
+  binding: { current: DraftTabTarget | null },
+  tabs: Pick<typeof chrome.tabs, "query" | "sendMessage"> | undefined,
+): Promise<FantasyDraftSyncMessage | null> {
+  if (!tabs?.query) return null;
+  if (!binding.current) {
+    const [tab] = await tabs.query({ active: true, currentWindow: true });
+    const roomUrl = draftRoomUrl(tab?.url);
+    if (tab?.id === undefined || !roomUrl || detectFantasyDraftProvider(new URL(roomUrl).hostname) !== provider) {
+      return null;
+    }
+    binding.current = { tabId: tab.id, roomUrl };
+  }
+  const target = binding.current;
+  try {
+    const response = await tabs.sendMessage(target.tabId, {
+      type: "FANTASY_DRAFT_SYNC_REQUEST",
+    }) as unknown;
+    return isFantasyDraftSyncMessage(response) && acceptsDraftSync(target, response, {
+      tab: { id: target.tabId, url: target.roomUrl },
+    }) ? response : null;
+  } catch {
+    return null;
+  }
 }
 
 // The binding survives view changes within the side panel. Stop never queries

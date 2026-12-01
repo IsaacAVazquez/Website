@@ -17,7 +17,6 @@ const settings: DraftSettings = {
   lineup: { ...DEFAULT_REDRAFT_LINEUP },
   timerSeconds: 60,
   leagueName: "Home league",
-  draftDate: new Date("2026-08-31T00:00:00.000Z"),
 };
 
 function preset(overrides: Partial<DraftPreset> = {}): DraftPreset {
@@ -31,8 +30,11 @@ function preset(overrides: Partial<DraftPreset> = {}): DraftPreset {
 }
 
 describe("draft presets", () => {
-  it("round-trips a preset through encode and decode without the draft date", () => {
-    const decoded = decodeDraftPresets(JSON.parse(JSON.stringify([preset()])));
+  it("round-trips a preset through encode and decode without a saved draft date", () => {
+    // Older saves carried a draft date, which no screen ever read.
+    const saved = preset();
+    const legacy = { ...saved, settings: { ...saved.settings, draftDate: "2026-08-31T00:00:00.000Z" } };
+    const decoded = decodeDraftPresets(JSON.parse(JSON.stringify([legacy])));
     expect(decoded).toHaveLength(1);
     expect(decoded[0].settings).toEqual(toDraftPresetSettings(settings));
     expect("draftDate" in decoded[0].settings).toBe(false);

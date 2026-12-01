@@ -7,8 +7,13 @@ import type {
   MuseumTypeFilter,
   MuseumRegionFilter,
 } from "@/types/museum";
-import { DATE_ONLY_TIME_ZONE, DISPLAY_TIME_ZONE, formatStableDateTime } from "@/lib/date-formatters";
-import { mean } from "d3";
+import {
+  DATE_ONLY_TIME_ZONE,
+  DISPLAY_TIME_ZONE,
+  formatLongUtcDate,
+  formatShortUtcDate,
+  formatStableDateTime,
+} from "@/lib/date-formatters";
 
 export interface AdmissionStubLines {
   name: string;
@@ -53,22 +58,6 @@ export function getMuseumExhibitStatus(
 
 // ─── Date formatters ──────────────────────────────────────────────────────────
 
-// All three date-only strings here ("2026-06-15": exhibit dates, visit dates,
-// list updatedAt) parse as UTC midnight per spec, so pinning the formatter to
-// the same zone (DATE_ONLY_TIME_ZONE) always prints the calendar day that was
-// stored, on the server and on the client, regardless of either one's zone.
-const FULL_DATE_FMT = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  timeZone: DATE_ONLY_TIME_ZONE,
-});
-const SHORT_DATE_FMT = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: DATE_ONLY_TIME_ZONE,
-});
 // generatedAt is an instant ("...T06:00:00Z"), so it prints in Isaac's zone
 // with the zone named, since the surrounding copy doesn't state one.
 const UPDATED_FMT = new Intl.DateTimeFormat("en-US", {
@@ -81,15 +70,10 @@ const UPDATED_FMT = new Intl.DateTimeFormat("en-US", {
   timeZoneName: "short",
 });
 
-export function formatDate(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : FULL_DATE_FMT.format(d);
-}
-
-export function formatShortDate(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : SHORT_DATE_FMT.format(d);
-}
+// Exhibit dates, visit dates, and list updatedAt are date-only strings, which
+// the shared UTC formatters print as the calendar day that was stored.
+export const formatDate = formatLongUtcDate;
+export const formatShortDate = formatShortUtcDate;
 
 export function formatUpdated(iso: string): string {
   const d = new Date(iso);
@@ -233,24 +217,5 @@ export function sortMuseums(
 export function starFractions(rating: number): number[] {
   const clamped = Math.max(0, Math.min(5, rating));
   const halves = Math.round(clamped * 2); // 0–10 half-stars
-  const stars: number[] = [];
-  let remaining = halves;
-  for (let i = 0; i < 5; i++) {
-    if (remaining >= 2) {
-      stars.push(1);
-      remaining -= 2;
-    } else if (remaining === 1) {
-      stars.push(0.5);
-      remaining = 0;
-    } else {
-      stars.push(0);
-    }
-  }
-  return stars;
-}
-
-// ─── Stats ───────────────────────────────────────────────────────────────────
-
-export function averageRating(ratings: number[]): number {
-  return mean(ratings) ?? 0;
+  return Array.from({ length: 5 }, (_, i) => Math.max(0, Math.min(1, halves / 2 - i)));
 }

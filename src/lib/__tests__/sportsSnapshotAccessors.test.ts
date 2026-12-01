@@ -82,12 +82,41 @@ jest.mock("@/data/githubTrendingSnapshot", () => ({
   githubTrendingSnapshot: {
     generatedAt: "2026-09-30T00:00:00.000Z",
     sourceLabel: "GitHub search",
+    sourceUrl: "https://docs.github.com/rest/search/search#search-repositories",
+    agentEditions: [{ weekStart: "2026-09-28" }],
+    languages: [
+      {
+        key: "language-typescript",
+        label: "TypeScript",
+        kind: "language",
+        query: "language:TypeScript",
+        sourceUrl: "https://github.com/search?q=language%3ATypeScript",
+        repoIds: [1],
+        repoCount: 1,
+        totalStars: 1200,
+        weeklyStars: 30,
+        topRepoId: 1,
+      },
+    ],
+    topics: [],
+    totals: {
+      repositories: 1,
+      languages: 1,
+      topics: 0,
+      totalStars: 1200,
+      weeklyStars: 30,
+      measuredWeeklyDeltaCount: 1,
+      partialWeeklyDeltaCount: 0,
+      baselineCount: 0,
+    },
     repositories: [
       {
         fullName: "acme/rocket",
         stars: 1200,
         language: "TypeScript",
         nodeId: "R_123",
+        owner: "acme",
+        name: "rocket",
         homepageUrl: "https://acme.dev",
         watchers: 40,
         createdAt: "2026-01-01T00:00:00Z",
@@ -408,5 +437,11 @@ describe("GitHub trending client snapshot", () => {
     expect(snapshot.repositories).toEqual([
       { fullName: "acme/rocket", stars: 1200, language: "TypeScript" },
     ]);
+    expect(snapshot).not.toHaveProperty("agentEditions");
+    expect(snapshot).not.toHaveProperty("sourceUrl");
+    expect(snapshot.languages).toEqual([
+      { key: "language-typescript", label: "TypeScript", kind: "language", repoIds: [1] },
+    ]);
+    expect(snapshot.totals).toEqual({ repositories: 1, measuredWeeklyDeltaCount: 1 });
   });
 });

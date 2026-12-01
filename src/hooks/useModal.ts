@@ -50,7 +50,11 @@ export function useModal(
       const panel = panelRef.current;
       if (event.key !== "Tab" || !panel) return;
 
-      const focusable = panel.querySelectorAll<HTMLElement>(MODAL_FOCUSABLE);
+      // A roving tablist parks its unselected tabs at tabindex -1, out of the
+      // Tab order, so the trap must not wrap onto one of them.
+      const focusable = Array.from(panel.querySelectorAll<HTMLElement>(MODAL_FOCUSABLE)).filter(
+        (element) => element.getAttribute("tabindex") !== "-1",
+      );
       if (focusable.length === 0) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];

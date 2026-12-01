@@ -5,14 +5,14 @@ import { isRecord } from "@/lib/utils";
 
 /**
  * Named league presets for the redraft tracker's setup screen: the whole room
- * configuration except the draft date, stored on this device so a drafter with
- * several leagues stops re-entering the same settings each August.
+ * configuration, stored on this device so a drafter with several leagues stops
+ * re-entering the same settings each August.
  */
 
 export const DRAFT_PRESETS_STORAGE_KEY = "fantasy-draft-presets-v1";
 export const MAX_DRAFT_PRESETS = 12;
 
-export type DraftPresetSettings = Omit<DraftSettings, "draftDate">;
+export type DraftPresetSettings = DraftSettings;
 
 export interface DraftPreset {
   id: string;
@@ -21,9 +21,14 @@ export interface DraftPreset {
   settings: DraftPresetSettings;
 }
 
-const PRESET_TEAM_COUNTS = [8, 10, 12, 14, 16];
-const PRESET_ROUND_COUNTS = [13, 14, 15, 16, 17, 18];
-const PRESET_TIMER_SECONDS = [0, 45, 60, 90, 120, 180];
+/**
+ * The room sizes, lengths, and clocks a saved room or a preset may carry. The
+ * clocks keep 45 and 180 seconds, which the previous setup screen offered, so
+ * a room or preset saved then still loads.
+ */
+export const DRAFT_TEAM_COUNTS: readonly number[] = [8, 10, 12, 14, 16];
+export const DRAFT_ROUND_COUNTS: readonly number[] = [13, 14, 15, 16, 17, 18];
+export const DRAFT_TIMER_SECONDS: readonly number[] = [0, 45, 60, 90, 120, 180];
 const PRESET_SCORING: readonly ScoringFormat[] = ["PPR", "HALF_PPR", "STANDARD"];
 
 export function toDraftPresetSettings(settings: DraftSettings): DraftPresetSettings {
@@ -51,9 +56,9 @@ export function describeDraftPreset(preset: DraftPreset): string {
 }
 
 /**
- * Defensive reader for the persisted list. Anything outside the setup screen's
- * own menus drops rather than clamps, because a preset that silently changed
- * shape would misconfigure a room the drafter thought they knew.
+ * Defensive reader for the persisted list. Anything outside the values above
+ * drops rather than clamps, because a preset that silently changed shape would
+ * misconfigure a room the drafter thought they knew.
  */
 export function decodeDraftPresets(value: unknown): DraftPreset[] {
   if (!Array.isArray(value)) return [];
@@ -72,8 +77,8 @@ export function decodeDraftPresets(value: unknown): DraftPreset[] {
     const scoringFormat = settings.scoringFormat;
     const draftType = settings.draftType;
     if (
-      !PRESET_TEAM_COUNTS.includes(totalTeams as number) ||
-      !PRESET_ROUND_COUNTS.includes(rounds as number) ||
+      !DRAFT_TEAM_COUNTS.includes(totalTeams as number) ||
+      !DRAFT_ROUND_COUNTS.includes(rounds as number) ||
       !PRESET_SCORING.includes(scoringFormat as ScoringFormat) ||
       (draftType !== "snake" && draftType !== "linear")
     ) {
@@ -93,7 +98,7 @@ export function decodeDraftPresets(value: unknown): DraftPreset[] {
         userTeam: Number.isInteger(userTeam)
           ? Math.min(Math.max(1, userTeam as number), totalTeams as number)
           : 1,
-        timerSeconds: PRESET_TIMER_SECONDS.includes(settings.timerSeconds as number)
+        timerSeconds: DRAFT_TIMER_SECONDS.includes(settings.timerSeconds as number)
           ? (settings.timerSeconds as number)
           : 90,
         leagueName:

@@ -64,4 +64,3 @@ jobs:
             CHANGELOG.md
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

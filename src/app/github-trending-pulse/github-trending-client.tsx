@@ -12,7 +12,7 @@ import {
 import type {
   GitHubTrendingClientRepository,
   GitHubTrendingRouteState,
-  GitHubTrendingSegment,
+  GitHubTrendingClientSegment,
   GitHubTrendingSegmentKind,
   GitHubTrendingClientSnapshot,
   GitHubTrendingSortKey,
@@ -31,8 +31,7 @@ import { SHORT_DATE_FORMATTER, DATE_ONLY_TIME_ZONE, formatDateTime } from "@/lib
 import "./github-trending-pulse.css";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useKeepPressedInView } from "@/components/football/useKeepPressedInView";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
-import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
+import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { REPO_SHORTLIST_KEY, REPO_SHORTLIST_LIMIT, parseRepoShortlist, toggleRepoShortlist } from "./repoShortlist";
 import { RepositoryShortlist } from "./RepositoryShortlist";
 
@@ -71,8 +70,8 @@ function formatShortDate(isoOrDateKey: string): string {
 
 function formatDelta(repo: GitHubTrendingClientRepository): string {
   if (repo.weeklyStarsStatus === "baseline") return "Baseline";
-  const value = formatGitHubCompactNumber(repo.weeklyStars);
-  return repo.weeklyStars > 0 ? `+${value}` : value;
+  const value = formatGitHubCompactNumber(Math.abs(repo.weeklyStars));
+  return repo.weeklyStars > 0 ? `+${value}` : repo.weeklyStars < 0 ? `\u2212${value}` : value;
 }
 
 function statusLabel(repo: GitHubTrendingClientRepository, windowDays: number): string {
@@ -87,6 +86,18 @@ function statusLabel(repo: GitHubTrendingClientRepository, windowDays: number): 
 
 function segmentsAre(count: number): string {
   return `${count} ${count === 1 ? "segment is" : "segments are"}`;
+}
+
+/** The builder lists every failed segment, and separately the ones it restored from the last snapshot. */
+function degradedLine(failedSegments: string[], reusedSegments: string[]): string {
+  const reused = reusedSegments.length;
+  const missing = failedSegments.filter((label) => !reusedSegments.includes(label)).length;
+  if (reused > 0 && missing > 0) {
+    return `${segmentsAre(reused)} using earlier data and ${missing} ${missing === 1 ? "is" : "are"} unavailable right now.`;
+  }
+  return reused > 0
+    ? `${segmentsAre(reused)} using earlier data.`
+    : `${segmentsAre(failedSegments.length)} unavailable right now.`;
 }
 
 function toLogRepo(repo: GitHubTrendingClientRepository): StarLogRepo {
@@ -164,11 +175,10 @@ export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingC
   }
 
   const segments = getSegments(snapshot, resolvedState.kind);
-  const shortlistRaw = useLocalStorageString(REPO_SHORTLIST_KEY, "[]");
-  const savedIds = parseRepoShortlist(shortlistRaw);
+  const shortlist = useBrowserRecord(REPO_SHORTLIST_KEY, parseRepoShortlist);
+  const savedIds = shortlist.value;
   function toggleSaved(id: number) {
-    const latest = parseRepoShortlist(readBrowserStorageString(REPO_SHORTLIST_KEY).value);
-    writeBrowserStorageJson(REPO_SHORTLIST_KEY, toggleRepoShortlist(latest, id));
+    shortlist.update((latest) => toggleRepoShortlist(latest, id));
   }
   const segmentLookup = buildSegmentLookup(snapshot);
   const filteredRepos = sortGitHubTrendingRepositories(
@@ -220,9 +230,10 @@ export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingC
           </p>
           {snapshot.sourceStatus?.status === "degraded" ? (
             <p className="gt-status gt-warn" role="status">
-              {snapshot.sourceStatus.reusedSegments.length > 0
-                ? `${segmentsAre(snapshot.sourceStatus.reusedSegments.length)} using earlier data.`
-                : `${segmentsAre(snapshot.sourceStatus.failedSegments.length)} unavailable right now.`}
+              {degradedLine(
+                snapshot.sourceStatus.failedSegments,
+                snapshot.sourceStatus.reusedSegments
+              )}
             </p>
           ) : null}
         </header>
@@ -290,7 +301,7 @@ export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingC
             </div>
           </div>
 
-          <RepositoryShortlist repositories={snapshot.repositories} ids={savedIds} onRemove={toggleSaved} windowDays={snapshot.windowDays} />
+          <RepositoryShortlist repositories={snapshot.repositories} ids={savedIds} onRemove={toggleSaved} windowDays={snapshot.windowDays} persistence={shortlist.status} />
           <LanguageStrip repos={filteredRepos} windowDays={snapshot.windowDays} />
 
           {filteredRepos.length === 0 ? (
@@ -366,7 +377,11 @@ function LanguageStrip({
       <div className="gt-strip-notes">
         {leader ? (
           <p className="gt-caption">
-            {leader.language} has {Math.round(leader.share * 100)}% of this week&apos;s star
+            {/* languageShares folds a repository with no primary language into "Other". */}
+            {leader.language === "Other"
+              ? "Repositories with no primary language have"
+              : `${leader.language} has`}{" "}
+            {Math.round(leader.share * 100)}% of this week&apos;s star
             gain, counted across the {count} {count === 1 ? "repository" : "repositories"} in this
             view that gained stars.
           </p>
@@ -401,7 +416,7 @@ interface RepositoryTableProps {
   onToggleSaved: (id: number) => void;
   repositories: GitHubTrendingClientRepository[];
   selectedRepoId: number | null;
-  segmentLookup: Map<string, GitHubTrendingSegment>;
+  segmentLookup: Map<string, GitHubTrendingClientSegment>;
   windowDays: number;
   onToggleRepo: (repoId: number) => void;
 }
@@ -462,7 +477,7 @@ function RepositoryTable({
             {visible.map((repo, index) => {
               const matchedSegments = repo.matchedSegments
                 .map((key) => segmentLookup.get(key))
-                .filter((segment): segment is GitHubTrendingSegment => Boolean(segment));
+                .filter((segment): segment is GitHubTrendingClientSegment => Boolean(segment));
               return (
                 <RepoRow
                   key={repo.id}
@@ -499,7 +514,7 @@ interface RepoRowProps {
   rank: number;
   share: number;
   isExpanded: boolean;
-  matchedSegments: GitHubTrendingSegment[];
+  matchedSegments: GitHubTrendingClientSegment[];
   windowDays: number;
   onToggle: () => void;
 }
@@ -556,7 +571,7 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
         <td data-align="end" className="gt-wide gt-num">
           {formatGitHubCompactNumber(repo.stars)}
         </td>
-        <td className="gt-wide gt-muted">{repo.primaryLanguage ?? "Mixed"}</td>
+        <td className="gt-wide gt-muted">{repo.primaryLanguage ?? "Other"}</td>
         <td className="gt-wide gt-muted">{formatShortDate(repo.pushedAt)}</td>
         <td className="gt-wide" data-align="end">
           <a
@@ -604,7 +619,7 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
                 </div>
                 <div className="gt-narrow">
                   <dt>Language</dt>
-                  <dd>{repo.primaryLanguage ?? "Mixed"}</dd>
+                  <dd>{repo.primaryLanguage ?? "Other"}</dd>
                 </div>
                 <div className="gt-narrow">
                   <dt>Pushed</dt>

@@ -14,6 +14,7 @@ import {
 } from "@/lib/personalFollowing";
 import { formatUpdatedAt } from "@/lib/date-formatters";
 import type { PollingSnapshot } from "@/types/polling";
+import { formatDate } from "./polling-aggregator-helpers";
 import {
   compareRaceReading,
   FOLLOWED_RACES_KEY,
@@ -91,7 +92,7 @@ export function FollowedRaces({
                   .join(" · ")}
               </p>
               <p className="pw-note">
-                {race.pollCount} polls · newest field end {race.lastPolled} ·
+                {race.pollCount} polls · newest field end {formatDate(race.lastPolled)} ·
                 snapshot {formatUpdatedAt(snapshot.generatedAt)}
               </p>
               {before && change ? (
@@ -100,7 +101,7 @@ export function FollowedRaces({
                   {change.marginChange > 0 ? "+" : ""}
                   {change.marginChange.toFixed(1)} percentage points since
                   snapshot {formatUpdatedAt(before.sourceAt)} (newest field end{" "}
-                  {before.lastPolled}). {change.newPolls}{" "}
+                  {formatDate(before.lastPolled)}). {change.newPolls}{" "}
                   {change.newPolls === 1 ? "poll ID is" : "poll IDs are"} new to
                   this comparison.
                 </p>

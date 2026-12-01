@@ -88,12 +88,31 @@ export interface GitHubTrendingSnapshot {
  */
 export type GitHubTrendingClientRepository = Omit<
   GitHubTrendingRepository,
-  "nodeId" | "homepageUrl" | "watchers" | "createdAt" | "updatedAt" | "starHistory"
+  | "nodeId"
+  | "owner"
+  | "name"
+  | "homepageUrl"
+  | "watchers"
+  | "createdAt"
+  | "updatedAt"
+  | "starHistory"
+>;
+
+/** The segment fields the dashboard reads; the query, source link, and counts stay build-side. */
+export type GitHubTrendingClientSegment = Pick<
+  GitHubTrendingSegment,
+  "key" | "label" | "kind" | "repoIds"
 >;
 
 export interface GitHubTrendingClientSnapshot
-  extends Omit<GitHubTrendingSnapshot, "repositories"> {
+  extends Omit<
+    GitHubTrendingSnapshot,
+    "repositories" | "agentEditions" | "sourceUrl" | "languages" | "topics" | "totals"
+  > {
   repositories: GitHubTrendingClientRepository[];
+  languages: GitHubTrendingClientSegment[];
+  topics: GitHubTrendingClientSegment[];
+  totals: Pick<GitHubTrendingSnapshotTotals, "repositories" | "measuredWeeklyDeltaCount">;
 }
 
 export interface GitHubTrendingRouteState {

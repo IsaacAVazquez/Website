@@ -38,7 +38,6 @@ import {
   createBestBallRoomConfig,
   createFantasyCompanionState,
   createRedraftRoomConfig,
-  detectFantasyDraftProvider,
   formatAwayDraftPlan,
   getAvailablePlayers,
   getCurrentPickNumber,
@@ -56,6 +55,7 @@ import {
   type FantasyCompanionDraftState,
   type FantasyCompanionRoomConfig,
   type FantasyDraftSyncMessage,
+  type FantasyDraftSyncResult,
   type AwayDraftPlan,
 } from "@/lib/fantasyCompanion";
 import {
@@ -98,12 +98,17 @@ import {
   type CompanionSnapshot,
 } from "./snapshot-client";
 import type { AutoDraftCommand, AutoDraftStatus } from "./autodraft-controller";
-import { acceptsDraftSync, createDraftCommandSession, draftRoomUrl, type DraftTabTarget } from "./draft-tab";
+import {
+  acceptsDraftSync,
+  createDraftCommandSession,
+  draftRoomUrl,
+  requestActiveDraftSync,
+  type DraftTabTarget,
+} from "./draft-tab";
 import { readLocalValue, removeLocalValue, writeLocalValue } from "./storage";
 
 const DRAFT_STORAGE_KEY = "fantasy-companion-draft-v1";
 const SETUP_STORAGE_KEY = "fantasy-companion-setup-v2";
-const LEGACY_SETUP_STORAGE_KEY = "fantasy-companion-setup-v1";
 const BOARD_LIMIT = 60;
 const REDRAFT_POSITIONS = ["ALL", "QB", "RB", "WR", "TE", "K", "DST"] as const;
 const BEST_BALL_POSITIONS = ["ALL", "QB", "RB", "WR", "TE"] as const;
@@ -358,7 +363,13 @@ function SetupPanel({
           <button
             type="button"
             className={`platform-option ${setup.platform === "underdog" ? "is-selected" : ""}`}
-            onClick={() => onChange({ ...setup, platform: "underdog", teams: 12, rounds: 18, userTeam: 1 })}
+            onClick={() => onChange({
+              ...setup,
+              platform: "underdog",
+              teams: selectedContest.teams,
+              rounds: selectedContest.rounds,
+              userTeam: 1,
+            })}
           >
             <span className="platform-option__top">
               <Activity size={20} aria-hidden="true" />
@@ -388,7 +399,12 @@ function SetupPanel({
                   type="button"
                   key={contestId}
                   className={`contest-option ${selected ? "is-selected" : ""}`}
-                  onClick={() => onChange({ ...setup, contestId })}
+                  onClick={() => onChange({
+                    ...setup,
+                    contestId,
+                    teams: contest.teams,
+                    rounds: contest.rounds,
+                  })}
                 >
                   <span>
                     <strong>{contest.shortName}</strong>
@@ -559,37 +575,47 @@ function SetupPanel({
   );
 }
 
-function draftProviderFromUrl(value: string | undefined): Platform | null {
-  if (!value) return null;
-  try {
-    return detectFantasyDraftProvider(new URL(value).hostname);
-  } catch {
-    return null;
-  }
+export interface DraftSyncStatus {
+  phase: "waiting" | "synced" | "paused";
+  message: string;
 }
 
-async function requestActiveDraftSync(
-  provider: Platform,
-  binding: { current: DraftTabTarget | null },
-): Promise<FantasyDraftSyncMessage | null> {
-  if (typeof chrome === "undefined" || !chrome.tabs?.query) return null;
-  if (!binding.current) {
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    const roomUrl = draftRoomUrl(tab?.url);
-    if (tab?.id === undefined || !roomUrl || draftProviderFromUrl(roomUrl) !== provider) return null;
-    binding.current = { tabId: tab.id, roomUrl };
+/**
+ * What the panel prints, and announces, after one provider sync. The provider
+ * pick count is the length of the provider's log, which the unchanged status
+ * reports. Null leaves the status as it was.
+ */
+export function describeDraftSync(
+  result: FantasyDraftSyncResult,
+  providerPickCount: number,
+): { status: DraftSyncStatus; announcement?: string } | null {
+  if (result.status === "updated") {
+    const message = `${result.added} provider ${result.added === 1 ? "pick" : "picks"} recorded. The room is synced through pick ${result.state.picks.length}.`;
+    return { status: { phase: "synced", message }, announcement: message };
   }
-  const target = binding.current;
-  try {
-    const response = await chrome.tabs.sendMessage(target.tabId, {
-      type: "FANTASY_DRAFT_SYNC_REQUEST",
-    }) as unknown;
-    return isFantasyDraftSyncMessage(response) && acceptsDraftSync(target, response, {
-      tab: { id: target.tabId, url: target.roomUrl },
-    }) ? response : null;
-  } catch {
-    return null;
+  if (result.status === "unchanged") {
+    return {
+      status: {
+        phase: "synced",
+        message: providerPickCount > 0
+          ? `Synced through provider pick ${providerPickCount}.`
+          : "Connected and waiting for the first pick.",
+      },
+    };
   }
+  if (result.status === "behind") {
+    return {
+      status: {
+        phase: "waiting",
+        message: "The provider log is behind the companion, so no picks were removed.",
+      },
+    };
+  }
+  if (!("reason" in result)) return null;
+  return {
+    status: { phase: "paused", message: result.reason },
+    announcement: `Automatic pick sync paused. ${result.reason}`,
+  };
 }
 
 function isAutoDraftStatus(value: unknown): value is AutoDraftStatus {
@@ -1015,12 +1041,12 @@ function SnapshotStatus({
           ? "Bundled copy"
           : "Waiting";
   const rankingAsOf = snapshot?.kind === "redraft"
-    ? snapshot.data.upstreamUpdatedAt ?? snapshot.data.generatedAt
+    ? snapshot.data.upstreamUpdatedAt
     : snapshot?.kind === "best-ball" && room.kind === "best-ball"
       ? getBestBallRankingSource(
           snapshot.data,
           BEST_BALL_CONTESTS[room.contestId]
-        )?.asOf ?? snapshot.data.generatedAt
+        )?.asOf
       : null;
   const marketAsOf = snapshot?.data.adpSource?.asOf ?? null;
 
@@ -1254,10 +1280,10 @@ function DraftConsole({
   const [view, setView] = useState<PanelView>("board");
   const [resetArmed, setResetArmed] = useState(false);
   const [announcement, setAnnouncement] = useState("");
-  const [syncStatus, setSyncStatus] = useState<{
-    phase: "waiting" | "synced" | "paused";
-    message: string;
-  }>({ phase: "waiting", message: "Waiting for the provider draft room." });
+  const [syncStatus, setSyncStatus] = useState<DraftSyncStatus>({
+    phase: "waiting",
+    message: "Waiting for the provider draft room.",
+  });
 
   const room = state.room;
   const roomIdentity = room.kind === "best-ball"
@@ -1361,30 +1387,11 @@ function DraftConsole({
       if (result.status === "updated") {
         stateRef.current = result.state;
         onStateChange(result.state);
-        const messageText = `${result.added} provider ${result.added === 1 ? "pick" : "picks"} recorded. The room is synced through pick ${result.state.picks.length}.`;
-        setSyncStatus({ phase: "synced", message: messageText });
-        setAnnouncement(messageText);
-        return;
       }
-      if (result.status === "unchanged") {
-        setSyncStatus({
-          phase: "synced",
-          message: message.picks.length > 0
-            ? `Synced through provider pick ${message.picks.length}.`
-            : "Connected and waiting for the first pick.",
-        });
-        return;
-      }
-      if (result.status === "behind") {
-        setSyncStatus({
-          phase: "waiting",
-          message: "The provider log is behind the companion, so no picks were removed.",
-        });
-        return;
-      }
-      if (!("reason" in result)) return;
-      setSyncStatus({ phase: "paused", message: result.reason });
-      setAnnouncement(`Automatic pick sync paused. ${result.reason}`);
+      const described = describeDraftSync(result, message.picks.length);
+      if (!described) return;
+      setSyncStatus(described.status);
+      if (described.announcement) setAnnouncement(described.announcement);
     };
 
     const listener = (message: unknown, sender: chrome.runtime.MessageSender): void => {
@@ -1393,7 +1400,7 @@ function DraftConsole({
       }
     };
     chrome.runtime.onMessage.addListener(listener);
-    void requestActiveDraftSync(syncProvider, syncTargetRef).then((message) => {
+    void requestActiveDraftSync(syncProvider, syncTargetRef, chrome.tabs).then((message) => {
       if (message) applySync(message);
     });
     return () => {
@@ -1920,21 +1927,16 @@ export function App() {
     let cancelled = false;
     Promise.all([
       readLocalValue<unknown>(SETUP_STORAGE_KEY),
-      readLocalValue<unknown>(LEGACY_SETUP_STORAGE_KEY),
       readLocalValue<string>(DRAFT_STORAGE_KEY),
-    ]).then(([savedSetup, legacySetup, savedDraft]) => {
+    ]).then(([savedSetup, savedDraft]) => {
       if (cancelled) return;
       const parsedDraft = parseFantasyCompanionState(savedDraft);
-      const parsedSetup = parseSetupValues(savedSetup) ?? parseSetupValues(legacySetup);
+      const parsedSetup = parseSetupValues(savedSetup);
       // The saved room does not carry its provider, so recover it from the raw
       // setup even when the rest of that record no longer validates.
       const savedPlatform = (savedSetup as { platform?: unknown } | null)?.platform;
       const redraftPlatform: AutoDraftPlatform =
         savedPlatform === "sleeper" || parsedSetup?.platform === "sleeper" ? "sleeper" : "espn";
-      if (legacySetup !== null) {
-        // The v2 key is written on hydration below, so the v1 copy is only clutter now.
-        void removeLocalValue(LEGACY_SETUP_STORAGE_KEY).catch(() => undefined);
-      }
       if (parsedDraft) {
         setDraftState(parsedDraft);
         setSetup(

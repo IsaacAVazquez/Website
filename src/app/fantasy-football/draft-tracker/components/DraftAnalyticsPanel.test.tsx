@@ -34,7 +34,7 @@ function makeRoster(teamNumber: number, picks: DraftPick[]): TeamRoster {
       positionCounts[position] += 1;
     }
   }
-  return { teamNumber, picks, positionCounts, totalValue: 0, projectedPoints: 0 };
+  return { teamNumber, picks, positionCounts };
 }
 
 describe("DraftAnalyticsPanel", () => {

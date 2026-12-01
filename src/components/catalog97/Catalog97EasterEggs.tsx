@@ -309,7 +309,13 @@ export function Catalog97EasterEggs() {
             { transform: "translate(2px, 3px) scale(0.95)", offset: 0.35 },
             { transform: "none" },
           ],
-          { duration: 240, easing: "ease-out" },
+          {
+            duration: 240,
+            // The press decelerates on the site's one curve, which sits on :root.
+            easing:
+              getComputedStyle(document.documentElement).getPropertyValue("--c97-ease").trim() ||
+              "ease-out",
+          },
         );
       }
 

@@ -4,10 +4,11 @@ import { Funnel, Search, X } from "lucide-react";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { SearchResults } from "./SearchResults";
-import { SearchFilters } from "./SearchFilters";
+import { SearchFilters, categories, contentTypes } from "./SearchFilters";
 import { useDebounce } from "@/hooks/useDebounce";
 import { GA_EVENT, trackEvent } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
+import { fetchSearch } from "./searchApi";
 
 export interface SearchInterfaceProps {
   initialQuery?: string;
@@ -26,11 +27,6 @@ export interface SearchResult {
   publishedAt?: string;
 }
 
-interface SearchApiResponse {
-  results?: SearchResult[];
-  total?: number;
-}
-
 export interface SearchState {
   query: string;
   type: string;
@@ -41,6 +37,12 @@ export interface SearchState {
   error: boolean;
   totalResults: number;
   searchTime: number;
+}
+
+// A chip prints the label on the button that set it. An id the filter row does
+// not offer, which a hand-typed URL can carry, prints as it is.
+function filterLabel(options: { id: string; label: string }[], id: string) {
+  return options.find((option) => option.id === id)?.label ?? id;
 }
 
 function getSearchStateKey(query: string, type: string, category: string) {
@@ -170,28 +172,25 @@ export function SearchInterface({
     const startTime = Date.now();
 
     try {
-      const response = await fetch(`/api/search?${new URLSearchParams({
+      const data = await fetchSearch(new URLSearchParams({
         q: query,
         ...(type !== 'all' && { type }),
         ...(category !== 'all' && { category })
-      })}`, { signal: controller.signal });
-      if (!response.ok) throw new Error(`Search failed (${response.status})`);
-
-      const data: SearchApiResponse = await response.json();
+      }), controller.signal);
       const searchTime = Date.now() - startTime;
       if (controller.signal.aborted) return;
 
       // /privacy says no event carries what was typed or picked, so a finished
       // search reports its result count and never the query or the filters.
-      trackEvent(GA_EVENT.listingSearch, { listing_id: "site_search", results_count: data.total || 0 });
+      trackEvent(GA_EVENT.listingSearch, { listing_id: "site_search", results_count: data.total });
 
       setSearchState(prev => ({
         ...prev,
-        results: data.results || [],
+        results: data.results,
         isLoading: false,
         hasSearched: true,
         error: false,
-        totalResults: data.total || 0,
+        totalResults: data.total,
         searchTime
       }));
     } catch (error) {
@@ -430,10 +429,10 @@ export function SearchInterface({
           >
             <span className="c97-kicker">Active filters:</span>
             {searchState.type !== 'all' && (
-              <span className="c97-chip">Type: {searchState.type}</span>
+              <span className="c97-chip">Type: {filterLabel(contentTypes, searchState.type)}</span>
             )}
             {searchState.category !== 'all' && (
-              <span className="c97-chip">Category: {searchState.category}</span>
+              <span className="c97-chip">Category: {filterLabel(categories, searchState.category)}</span>
             )}
             <button type="button" onClick={clearFilters} className="c97-btn-ghost">
               Clear filters

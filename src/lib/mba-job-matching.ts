@@ -176,7 +176,14 @@ const AMBIGUOUS_SINGLE_WORD_ROLE_TERMS = new Set([
   "strategy",
 ]);
 
-function normalizeMBAJobText(value: string): string {
+/** A posting time in milliseconds, or 0 when it does not parse, so undated jobs sort last. */
+export function getPostedAtTime(value: string): number {
+  const timestamp = new Date(value).getTime();
+  return Number.isFinite(timestamp) ? timestamp : 0;
+}
+
+/** Lowercase words and digits separated by single spaces, the form every job text match compares. */
+export function normalizeMBAJobText(value: string): string {
   return value
     .toLowerCase()
     .replace(/&/g, " ")

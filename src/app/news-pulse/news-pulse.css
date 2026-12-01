@@ -6,13 +6,16 @@
  * tone colours stay data on the tone bars with the percentages in ink.
  */
 
-.np-history { display: grid; gap: 0.75rem; }
+.np-history { display: grid; gap: var(--c97-sp-2); }
 .np-history-list > li { border-bottom: 1px solid var(--np-rule); }
-.np-history-list summary { display: grid; gap: 0.25rem; min-height: 44px; padding-block: 0.75rem; cursor: pointer; }
-.np-history-filter { display: flex; align-items: center; gap: 0.5rem; min-height: 44px; font-size: 0.8125rem; }
-.np-observations { list-style: decimal; margin: 0; padding: 0 0 1rem 1.5rem; display: grid; gap: 1rem; }
+/* list-item keeps the browser's disclosure triangle, which a grid summary
+   drops, so a closed story still shows that it expands. */
+.np-history-list summary { display: list-item; min-height: 44px; padding-block: var(--c97-sp-2); cursor: pointer; }
+.np-history-list summary > span + span { display: block; margin-block-start: var(--c97-sp-0); }
+.np-history-filter { display: flex; align-items: center; gap: var(--c97-sp-1); min-height: 44px; font-size: 0.8125rem; }
+.np-observations { list-style: decimal; margin: 0; padding: 0 0 var(--c97-sp-2) var(--c97-sp-3); display: grid; gap: var(--c97-sp-2); }
 .np-observations a { overflow-wrap: anywhere; }
-.np-revisions { display: grid; gap: 0.5rem; padding-top: 0.5rem; color: var(--np-ink-2); font-size: 0.8125rem; }
+.np-revisions { display: grid; gap: var(--c97-sp-1); padding-top: var(--c97-sp-1); color: var(--np-ink-2); font-size: 0.8125rem; }
 
 .np-root {
   --np-paper: #f6f3ec;
