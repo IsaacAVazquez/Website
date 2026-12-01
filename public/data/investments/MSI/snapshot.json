@@ -1,10 +1,10 @@
 {
   "symbol": "MSI",
-  "lastUpdated": "2026-11-20T17:30:02.333183+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-20T17:30:02.333183+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3707,
-      "ttmPe": 55.7,
-      "marketCap": 86377760000,
-      "psRatio": 6.85,
-      "pbRatio": 28.15,
+      "ttmPe": 57.73,
+      "marketCap": 89535500000,
+      "psRatio": 7.1,
+      "pbRatio": 29.17,
       "pegRatio": 3.66
     },
     "profitability": {
@@ -6877,49 +6877,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.25,
-      "costOfEquity": 11.41,
+      "wacc": 10.12,
+      "costOfEquity": 11.23,
       "costOfDebt": 1.09,
       "taxRate": 24,
-      "beta": 0.8133,
-      "marketCap": 86377760000
+      "beta": 0.7955,
+      "marketCap": 89535500000
     },
     "beta": {
-      "beta5y": 0.8133
+      "beta5y": 0.7955
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 375.38,
-        "high": 376.16,
-        "low": 365.75,
-        "close": 367.04,
-        "volume": 1570100
-      },
-      {
-        "date": "2025-11-21",
-        "open": 367.96,
-        "high": 372.38,
-        "low": 366.41,
-        "close": 368.99,
-        "volume": 2308500
-      },
-      {
-        "date": "2025-11-24",
-        "open": 368.33,
-        "high": 369.54,
-        "low": 365.4,
-        "close": 368.33,
-        "volume": 2580900
-      },
-      {
-        "date": "2025-11-25",
-        "open": 370.41,
-        "high": 373.53,
-        "low": 366.57,
-        "close": 369.51,
-        "volume": 1883100
-      },
       {
         "date": "2025-11-26",
         "open": 372.4,
@@ -8903,6 +8871,38 @@
         "low": 517.29,
         "close": 520.21,
         "volume": 1391500
+      },
+      {
+        "date": "2026-11-23",
+        "open": 524.8,
+        "high": 532.26,
+        "low": 523.78,
+        "close": 529.87,
+        "volume": 1120300
+      },
+      {
+        "date": "2026-11-24",
+        "open": 528.98,
+        "high": 532.85,
+        "low": 525.88,
+        "close": 530.08,
+        "volume": 1031400
+      },
+      {
+        "date": "2026-11-25",
+        "open": 527.31,
+        "high": 543.16,
+        "low": 523,
+        "close": 541,
+        "volume": 1248200
+      },
+      {
+        "date": "2026-11-27",
+        "open": 538.78,
+        "high": 546.91,
+        "low": 536.47,
+        "close": 544.83,
+        "volume": 691700
       }
     ],
     "news": [
@@ -8915,22 +8915,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "3c05c150-f971-3199-a3ff-0338d2fdaa96",
-        "title": "National Law Enforcement Community Engagement Training Conference To Take Place in Chicago, June 4–8, 2025",
-        "publisher": "ACCESS Newswire",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/national-law-enforcement-community-engagement-163000839.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "e2752269-21b6-3f3c-afe2-664884f6f81e",
-        "title": "Motorola Solutions nears $4.5 billion deal to buy Silvus, Bloomberg News reports",
-        "publisher": "Reuters",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/motorola-solutions-nears-4-5-131952240.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "646dee3d-cf1d-3f8c-8f86-1576c7dbca83",
         "title": "Motorola Solutions Nears $4.5 Billion Deal for Radio Maker Silvus",
         "publisher": "Bloomberg",
@@ -8939,11 +8923,27 @@
         "type": "STORY"
       },
       {
+        "uuid": "3c05c150-f971-3199-a3ff-0338d2fdaa96",
+        "title": "National Law Enforcement Community Engagement Training Conference To Take Place in Chicago, June 4–8, 2025",
+        "publisher": "ACCESS Newswire",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/national-law-enforcement-community-engagement-163000839.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f603d4c0-9c31-31dd-a858-dbb715dcdfd7",
         "title": "Market Chatter: Motorola Solutions Reportedly in Advanced Talks to Acquire Silvus for $4.5 Billion",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/market-chatter-motorola-solutions-reportedly-131403183.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e2752269-21b6-3f3c-afe2-664884f6f81e",
+        "title": "Motorola Solutions nears $4.5 billion deal to buy Silvus, Bloomberg News reports",
+        "publisher": "Reuters",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/motorola-solutions-nears-4-5-131952240.html",
         "type": "STORY"
       },
       {
@@ -8963,11 +8963,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6bb9845e-f29b-3d36-ab46-22c4f8fce1b7",
-        "title": "Motorola to acquire wireless-radio maker Silvus for $4.4bn",
-        "publisher": "Verdict",
+        "uuid": "57e00744-68a6-3ae5-8f51-a97f9174cab7",
+        "title": "Okta sinks & Box jumps on earnings, Motorola Solutions deal",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/6bb9845e-f29b-3d36-ab46-22c4f8fce1b7/motorola-to-acquire.html",
+        "link": "https://finance.yahoo.com/video/okta-sinks-box-jumps-earnings-212626670.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "9a003668-8e19-382f-b2db-8eccdea595a0",
+        "title": "Motorola Solutions bolsters communications segment with $4.4 billion deal for Silvus",
+        "publisher": "Reuters",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/motorola-solutions-buy-silvus-technologies-202403265.html",
         "type": "STORY"
       },
       {
@@ -8976,14 +8984,6 @@
         "publisher": "Bloomberg",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/motorola-agrees-acquire-radio-maker-210344797.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "b15d38f3-ba55-3c73-bce1-bd783cb075a6",
-        "title": "Motorola Solutions to Acquire Silvus Technologies for $4.4 Billion",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/motorola-solutions-acquire-silvus-technologies-204457398.html",
         "type": "STORY"
       }
     ],
@@ -9055,23 +9055,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 55.7,
-        "industryAvg": 28.27
+        "value": 57.73,
+        "industryAvg": 21.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.85,
-        "industryAvg": 3.57
+        "value": 7.1,
+        "industryAvg": 3.33
       },
       {
         "metric": "P/B Ratio",
-        "value": 28.15,
-        "industryAvg": 5.05
+        "value": 29.17,
+        "industryAvg": 4.53
       },
       {
         "metric": "ROE",
         "value": 17.84,
-        "industryAvg": 23.330000000000002
+        "industryAvg": 23.34
       },
       {
         "metric": "ROA",

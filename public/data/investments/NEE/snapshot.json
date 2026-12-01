@@ -1,10 +1,10 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 15.02,
-      "marketCap": 174994650000,
-      "psRatio": 6.07,
-      "pbRatio": 2.85,
+      "ttmPe": 15.37,
+      "marketCap": 179104770000,
+      "psRatio": 6.21,
+      "pbRatio": 2.91,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -6068,49 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.8500000000000005,
-      "costOfEquity": 9.36,
+      "wacc": 5.94,
+      "costOfEquity": 9.43,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5588,
-      "marketCap": 174994650000
+      "beta": 0.571,
+      "marketCap": 179104770000
     },
     "beta": {
-      "beta5y": 0.5588
+      "beta5y": 0.571
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 84.79,
-        "high": 86.49,
-        "low": 84.2,
-        "close": 84.3,
-        "volume": 10967000
-      },
-      {
-        "date": "2025-11-21",
-        "open": 84.18,
-        "high": 84.67,
-        "low": 81.64,
-        "close": 83.48,
-        "volume": 13930100
-      },
-      {
-        "date": "2025-11-24",
-        "open": 83.77,
-        "high": 84.79,
-        "low": 83.01,
-        "close": 84.23,
-        "volume": 13291500
-      },
-      {
-        "date": "2025-11-25",
-        "open": 84.69,
-        "high": 85.34,
-        "low": 84.18,
-        "close": 84.83,
-        "volume": 7916800
-      },
       {
         "date": "2025-11-26",
         "open": 85.25,
@@ -8094,6 +8062,38 @@
         "low": 83.26,
         "close": 83.45,
         "volume": 14151200
+      },
+      {
+        "date": "2026-11-23",
+        "open": 83.56,
+        "high": 84.15,
+        "low": 82.94,
+        "close": 83.97,
+        "volume": 12400300
+      },
+      {
+        "date": "2026-11-24",
+        "open": 83.79,
+        "high": 85.05,
+        "low": 83.27,
+        "close": 84.58,
+        "volume": 7734900
+      },
+      {
+        "date": "2026-11-25",
+        "open": 84.96,
+        "high": 85.87,
+        "low": 84.62,
+        "close": 85.41,
+        "volume": 8712800
+      },
+      {
+        "date": "2026-11-27",
+        "open": 84.33,
+        "high": 85.16,
+        "low": 84.33,
+        "close": 84.95,
+        "volume": 4234600
       }
     ],
     "news": [
@@ -8154,19 +8154,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
-        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f71c377-d695-3cb2-a196-7bcde1c2d0c4",
         "title": "NextEra Energy price target lowered to $94 from $95 at Morgan Stanley",
         "publisher": "TipRanks",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/news/nextera-energy-price-target-lowered-132104119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
+        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
         "type": "STORY"
       },
       {
@@ -8242,23 +8242,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.02,
-        "industryAvg": 16.87
+        "value": 15.37,
+        "industryAvg": 16.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.07,
-        "industryAvg": 2.34
+        "value": 6.21,
+        "industryAvg": 2.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.85,
-        "industryAvg": 1.82
+        "value": 2.91,
+        "industryAvg": 1.74
       },
       {
         "metric": "ROE",
         "value": 8.05,
-        "industryAvg": 11.84
+        "industryAvg": 11.87
       },
       {
         "metric": "ROA",
@@ -8268,17 +8268,17 @@
       {
         "metric": "Gross Margin",
         "value": 61.35,
-        "industryAvg": 46.07
+        "industryAvg": 46.150000000000006
       },
       {
         "metric": "EBITDA Margin",
         "value": 54.279999999999994,
-        "industryAvg": 43.89
+        "industryAvg": 44.07
       },
       {
         "metric": "Net Margin",
         "value": 59.019999999999996,
-        "industryAvg": 16.830000000000002
+        "industryAvg": 16.81
       }
     ]
   }

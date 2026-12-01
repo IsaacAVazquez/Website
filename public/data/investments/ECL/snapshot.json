@@ -1,10 +1,10 @@
 {
   "symbol": "ECL",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.3545,
-      "ttmPe": 40.07,
-      "marketCap": 82612838420,
-      "psRatio": 4.76,
-      "pbRatio": 7.93,
+      "ttmPe": 42,
+      "marketCap": 86590701254,
+      "psRatio": 4.98,
+      "pbRatio": 8.31,
       "pegRatio": 11.65
     },
     "profitability": {
@@ -6315,49 +6315,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.85,
-      "costOfEquity": 11.379999999999999,
+      "wacc": 9.93,
+      "costOfEquity": 11.4,
       "costOfDebt": 0.97,
       "taxRate": 20,
-      "beta": 0.8132,
-      "marketCap": 82612838420
+      "beta": 0.8169,
+      "marketCap": 86590701254
     },
     "beta": {
-      "beta5y": 0.8132
+      "beta5y": 0.8169
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 261.93,
-        "high": 262.9,
-        "low": 260.97,
-        "close": 261.74,
-        "volume": 1694500
-      },
-      {
-        "date": "2025-11-21",
-        "open": 262.37,
-        "high": 268.67,
-        "low": 261.74,
-        "close": 267.07,
-        "volume": 1914700
-      },
-      {
-        "date": "2025-11-24",
-        "open": 267.45,
-        "high": 269.16,
-        "low": 265.89,
-        "close": 268.8,
-        "volume": 2924900
-      },
-      {
-        "date": "2025-11-25",
-        "open": 269.78,
-        "high": 275.14,
-        "low": 268.74,
-        "close": 273.46,
-        "volume": 1744000
-      },
       {
         "date": "2025-11-26",
         "open": 273.18,
@@ -8341,6 +8309,38 @@
         "low": 293.72,
         "close": 294.7,
         "volume": 1831200
+      },
+      {
+        "date": "2026-11-23",
+        "open": 297.96,
+        "high": 306.63,
+        "low": 295.5,
+        "close": 305.91,
+        "volume": 1652800
+      },
+      {
+        "date": "2026-11-24",
+        "open": 304.7,
+        "high": 308.59,
+        "low": 300.61,
+        "close": 307.14,
+        "volume": 1450700
+      },
+      {
+        "date": "2026-11-25",
+        "open": 305.36,
+        "high": 310.34,
+        "low": 302.67,
+        "close": 308.89,
+        "volume": 1751900
+      },
+      {
+        "date": "2026-11-27",
+        "open": 311.53,
+        "high": 312.33,
+        "low": 308.85,
+        "close": 311.67,
+        "volume": 613200
       }
     ],
     "news": [
@@ -8409,19 +8409,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7f8fe418-4d71-3d61-ad8f-70b39b60400b",
-        "title": "Ecolab Opens New Bioprocessing Lab in Pennsylvania",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/ecolab-opens-bioprocessing-lab-pennsylvania-130414090.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "025a58bd-f587-3a4b-9c8e-c9f103ed0054",
         "title": "Ecolab Life Sciences Opens New State-of-the-Art Bioprocessing Applications Laboratory in Pennsylvania, US",
         "publisher": "Business Wire",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/ecolab-life-sciences-opens-state-100000161.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7f8fe418-4d71-3d61-ad8f-70b39b60400b",
+        "title": "Ecolab Opens New Bioprocessing Lab in Pennsylvania",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/ecolab-opens-bioprocessing-lab-pennsylvania-130414090.html",
         "type": "STORY"
       }
     ],
@@ -8491,23 +8491,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.07,
-        "industryAvg": 28.98
+        "value": 42,
+        "industryAvg": 29.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.76,
-        "industryAvg": 2.27
+        "value": 4.98,
+        "industryAvg": 2.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.93,
-        "industryAvg": 3.12
+        "value": 8.31,
+        "industryAvg": 3.07
       },
       {
         "metric": "ROE",
         "value": 5.38,
-        "industryAvg": 9.700000000000001
+        "industryAvg": 9.69
       },
       {
         "metric": "ROA",
@@ -8517,17 +8517,17 @@
       {
         "metric": "Gross Margin",
         "value": 44.080000000000005,
-        "industryAvg": 30.049999999999997
+        "industryAvg": 30.04
       },
       {
         "metric": "EBITDA Margin",
         "value": 23.810000000000002,
-        "industryAvg": 17.330000000000002
+        "industryAvg": 17.31
       },
       {
         "metric": "Net Margin",
         "value": 11.74,
-        "industryAvg": 6.39
+        "industryAvg": 6.38
       }
     ]
   }

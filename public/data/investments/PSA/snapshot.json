@@ -1,10 +1,10 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 34.06,
-      "marketCap": 60802514144,
-      "psRatio": 12.08,
-      "pbRatio": 4.19,
+      "ttmPe": 35.37,
+      "marketCap": 63149264736,
+      "psRatio": 12.55,
+      "pbRatio": 4.35,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,49 +5198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.46,
-      "costOfEquity": 11.25,
+      "wacc": 9.610000000000001,
+      "costOfEquity": 11.37,
       "costOfDebt": 0.84,
       "taxRate": 40,
-      "beta": 0.7963,
-      "marketCap": 60802514144
+      "beta": 0.8131,
+      "marketCap": 63149264736
     },
     "beta": {
-      "beta5y": 0.7963
+      "beta5y": 0.8131
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 266.87,
-        "high": 267.8,
-        "low": 262.47,
-        "close": 265.45,
-        "volume": 1125500
-      },
-      {
-        "date": "2025-11-21",
-        "open": 267.12,
-        "high": 272.69,
-        "low": 267.03,
-        "close": 269.51,
-        "volume": 1473300
-      },
-      {
-        "date": "2025-11-24",
-        "open": 270.4,
-        "high": 270.4,
-        "low": 266.23,
-        "close": 269.17,
-        "volume": 1879100
-      },
-      {
-        "date": "2025-11-25",
-        "open": 270.77,
-        "high": 275.07,
-        "low": 270.77,
-        "close": 272.33,
-        "volume": 877500
-      },
       {
         "date": "2025-11-26",
         "open": 271.19,
@@ -7224,6 +7192,38 @@
         "low": 325.04,
         "close": 325.42,
         "volume": 793100
+      },
+      {
+        "date": "2026-11-23",
+        "open": 329.09,
+        "high": 331.09,
+        "low": 325.72,
+        "close": 330.48,
+        "volume": 714200
+      },
+      {
+        "date": "2026-11-24",
+        "open": 328.66,
+        "high": 332.74,
+        "low": 326.26,
+        "close": 331.92,
+        "volume": 685800
+      },
+      {
+        "date": "2026-11-25",
+        "open": 333.36,
+        "high": 339.51,
+        "low": 331.59,
+        "close": 337.98,
+        "volume": 688600
+      },
+      {
+        "date": "2026-11-27",
+        "open": 336.39,
+        "high": 339.15,
+        "low": 335.78,
+        "close": 338.2,
+        "volume": 262500
       }
     ],
     "news": [
@@ -7233,6 +7233,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-04-07",
         "link": "https://finance.yahoo.com/news/psa-eyes-australian-market-offers-145600036.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
+        "title": "Public Storage: Q1 Earnings Snapshot",
+        "publisher": "Associated Press Finance",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
         "type": "STORY"
       },
       {
@@ -7257,14 +7265,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/public-storage-psa-q1-earnings-220010141.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
-        "title": "Public Storage: Q1 Earnings Snapshot",
-        "publisher": "Associated Press Finance",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
         "type": "STORY"
       },
       {
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.06,
-        "industryAvg": 28.77
+        "value": 35.37,
+        "industryAvg": 29.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.08,
-        "industryAvg": 8.51
+        "value": 12.55,
+        "industryAvg": 8.75
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.19,
-        "industryAvg": 2.23
+        "value": 4.35,
+        "industryAvg": 2.25
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "WM",
-  "lastUpdated": "2026-11-20T17:30:02.333183+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-20T17:30:02.333183+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.624,
-      "ttmPe": 31.31,
-      "marketCap": 94923307326,
-      "psRatio": 3.64,
-      "pbRatio": 9.62,
-      "pegRatio": 0.83
+      "ttmPe": 32.44,
+      "marketCap": 98351634762,
+      "psRatio": 3.77,
+      "pbRatio": 9.97,
+      "pegRatio": 0.86
     },
     "profitability": {
       "roe": 8.290000000000001,
@@ -5681,49 +5681,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4799999999999995,
-      "costOfEquity": 7.88,
+      "wacc": 6.3,
+      "costOfEquity": 7.61,
       "costOfDebt": 1.01,
       "taxRate": 22,
-      "beta": 0.3622,
-      "marketCap": 94923307326
+      "beta": 0.3446,
+      "marketCap": 98351634762
     },
     "beta": {
-      "beta5y": 0.3622
+      "beta5y": 0.3446
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 214,
-        "high": 217.67,
-        "low": 214,
-        "close": 216.8,
-        "volume": 2880300
-      },
-      {
-        "date": "2025-11-21",
-        "open": 216.88,
-        "high": 218.39,
-        "low": 214.62,
-        "close": 216.62,
-        "volume": 2475100
-      },
-      {
-        "date": "2025-11-24",
-        "open": 216.2,
-        "high": 216.2,
-        "low": 211.71,
-        "close": 211.84,
-        "volume": 2599200
-      },
-      {
-        "date": "2025-11-25",
-        "open": 213.5,
-        "high": 216.65,
-        "low": 212.49,
-        "close": 216.23,
-        "volume": 1632100
-      },
       {
         "date": "2025-11-26",
         "open": 216.81,
@@ -7707,6 +7675,38 @@
         "low": 239.01,
         "close": 239.63,
         "volume": 2475800
+      },
+      {
+        "date": "2026-11-23",
+        "open": 235.44,
+        "high": 241.05,
+        "low": 235.25,
+        "close": 240.59,
+        "volume": 2682500
+      },
+      {
+        "date": "2026-11-24",
+        "open": 241.29,
+        "high": 245.38,
+        "low": 240.38,
+        "close": 244.71,
+        "volume": 1857900
+      },
+      {
+        "date": "2026-11-25",
+        "open": 246.37,
+        "high": 249.92,
+        "low": 245.9,
+        "close": 247.29,
+        "volume": 1896500
+      },
+      {
+        "date": "2026-11-27",
+        "open": 245.62,
+        "high": 247.85,
+        "low": 245.15,
+        "close": 246.49,
+        "volume": 977900
       }
     ],
     "news": [
@@ -7751,19 +7751,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2ff0690d-bca8-31dc-b369-1aa6c786077c",
-        "title": "WM Announces Cash Dividend",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ed234077-1961-3f76-9ef4-41a280a24eea",
         "title": "Why Waste Management Stock Is Sinking Today",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/m/ed234077-1961-3f76-9ef4-41a280a24eea/why-waste-management-stock-is.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2ff0690d-bca8-31dc-b369-1aa6c786077c",
+        "title": "WM Announces Cash Dividend",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
         "type": "STORY"
       },
       {
@@ -7857,18 +7857,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.31,
-        "industryAvg": 33.09
+        "value": 32.44,
+        "industryAvg": 33.96
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.64,
-        "industryAvg": 3.76
+        "value": 3.77,
+        "industryAvg": 3.82
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.62,
-        "industryAvg": 6.74
+        "value": 9.97,
+        "industryAvg": 5.99
       },
       {
         "metric": "ROE",

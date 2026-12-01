@@ -1,10 +1,10 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 27.28,
-      "marketCap": 228930804150,
-      "psRatio": 8.76,
-      "pbRatio": 16.46,
-      "pegRatio": 0.35
+      "ttmPe": 27.54,
+      "marketCap": 231104316450,
+      "psRatio": 8.85,
+      "pbRatio": 16.62,
+      "pegRatio": 0.36
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,49 +5781,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.74,
-      "costOfEquity": 21.07,
+      "wacc": 20.919999999999998,
+      "costOfEquity": 21.240000000000002,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.031,
-      "marketCap": 228930804150
+      "beta": 2.0434,
+      "marketCap": 231104316450
     },
     "beta": {
-      "beta5y": 2.031
+      "beta5y": 2.0434
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 153.46,
-        "high": 154.37,
-        "low": 138.3,
-        "close": 139.59,
-        "volume": 13695500
-      },
-      {
-        "date": "2025-11-21",
-        "open": 139.8,
-        "high": 144.41,
-        "low": 135.5,
-        "close": 142.65,
-        "volume": 14654600
-      },
-      {
-        "date": "2025-11-24",
-        "open": 145.6,
-        "high": 152.56,
-        "low": 144.43,
-        "close": 150.38,
-        "volume": 23096000
-      },
-      {
-        "date": "2025-11-25",
-        "open": 149.55,
-        "high": 152.8,
-        "low": 145.5,
-        "close": 151.93,
-        "volume": 9691500
-      },
       {
         "date": "2025-11-26",
         "open": 152.97,
@@ -7806,7 +7774,39 @@
         "high": 199.78,
         "low": 181.77,
         "close": 183.27,
-        "volume": 23736700
+        "volume": 23875800
+      },
+      {
+        "date": "2026-11-23",
+        "open": 217.17,
+        "high": 217.19,
+        "low": 204.65,
+        "close": 209.76,
+        "volume": 17265000
+      },
+      {
+        "date": "2026-11-24",
+        "open": 202.06,
+        "high": 203.17,
+        "low": 190.44,
+        "close": 196.16,
+        "volume": 13983800
+      },
+      {
+        "date": "2026-11-25",
+        "open": 182.83,
+        "high": 185.18,
+        "low": 171.53,
+        "close": 185.01,
+        "volume": 21505500
+      },
+      {
+        "date": "2026-11-27",
+        "open": 193.18,
+        "high": 194.44,
+        "low": 182.72,
+        "close": 192.69,
+        "volume": 7524200
       }
     ],
     "news": [
@@ -7843,19 +7843,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8700f987-3350-36fb-a7a6-b57b2c7afa29",
-        "title": "Lam Research Gains 18% in a Month: Should You Buy the Stock Now?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/lam-research-gains-18-month-132000265.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "80a8b8d3-1495-3996-94b8-9b578be74ba9",
         "title": "3 Nasdaq-Listed Tech Stocks Flying-High in 2025 Signaling More Upside",
         "publisher": "Zacks",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/3-nasdaq-listed-tech-stocks-112100288.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8700f987-3350-36fb-a7a6-b57b2c7afa29",
+        "title": "Lam Research Gains 18% in a Month: Should You Buy the Stock Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/lam-research-gains-18-month-132000265.html",
         "type": "STORY"
       },
       {
@@ -7875,19 +7875,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
-        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
         "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
+        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
         "type": "STORY"
       }
     ],
@@ -7958,23 +7958,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.28,
-        "industryAvg": 29.25
+        "value": 27.54,
+        "industryAvg": 30.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.76,
-        "industryAvg": 8.58
+        "value": 8.85,
+        "industryAvg": 8.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.46,
-        "industryAvg": 11.85
+        "value": 16.62,
+        "industryAvg": 12.05
       },
       {
         "metric": "ROE",
         "value": 20.87,
-        "industryAvg": 43.169999999999995
+        "industryAvg": 43.18
       },
       {
         "metric": "ROA",

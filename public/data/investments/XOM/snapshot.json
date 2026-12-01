@@ -1,14 +1,11 @@
 {
   "symbol": "XOM",
-  "lastUpdated": "2026-11-20T17:30:02.333183+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-20T17:30:02.333183+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-11-27"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.7294,
-      "ttmPe": 16.34,
-      "marketCap": 653520160000,
-      "psRatio": 1.68,
-      "pbRatio": 2.46,
+      "ttmPe": 16.25,
+      "marketCap": 650024960000,
+      "psRatio": 1.67,
+      "pbRatio": 2.45,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -5377,49 +5374,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.529999999999999,
-      "costOfEquity": 6.8500000000000005,
+      "wacc": 6.4,
+      "costOfEquity": 6.72,
       "costOfDebt": 0.53,
       "taxRate": 25,
-      "beta": 0.2316,
-      "marketCap": 653520160000
+      "beta": 0.2326,
+      "marketCap": 650024960000
     },
     "beta": {
-      "beta5y": 0.2316
+      "beta5y": 0.2326
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 117.98,
-        "high": 119.01,
-        "low": 116.74,
-        "close": 117.02,
-        "volume": 14401000
-      },
-      {
-        "date": "2025-11-21",
-        "open": 116.99,
-        "high": 117.38,
-        "low": 115.65,
-        "close": 117.08,
-        "volume": 15667600
-      },
-      {
-        "date": "2025-11-24",
-        "open": 117.2,
-        "high": 117.2,
-        "low": 114.74,
-        "close": 115.97,
-        "volume": 18034900
-      },
-      {
-        "date": "2025-11-25",
-        "open": 115.18,
-        "high": 115.9,
-        "low": 114.19,
-        "close": 114.51,
-        "volume": 14434600
-      },
       {
         "date": "2025-11-26",
         "open": 114.41,
@@ -7402,24 +7367,56 @@
         "high": 161.53,
         "low": 158.6,
         "close": 159.99,
-        "volume": 18670900
+        "volume": 18684400
+      },
+      {
+        "date": "2026-11-23",
+        "open": 157.94,
+        "high": 159.65,
+        "low": 156.67,
+        "close": 156.9,
+        "volume": 14676200
+      },
+      {
+        "date": "2026-11-24",
+        "open": 157.42,
+        "high": 159.32,
+        "low": 157.06,
+        "close": 158.23,
+        "volume": 11770600
+      },
+      {
+        "date": "2026-11-25",
+        "open": 158.12,
+        "high": 159.7,
+        "low": 156.83,
+        "close": 158.08,
+        "volume": 21532400
+      },
+      {
+        "date": "2026-11-27",
+        "open": 159.77,
+        "high": 161.25,
+        "low": 159.59,
+        "close": 160.18,
+        "volume": 8469400
       }
     ],
     "news": [
-      {
-        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
-        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-12",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
-        "type": "STORY"
-      },
       {
         "uuid": "112b9ed0-72fc-39b4-b756-ca1c14975bc9",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Netflix, Alibaba and CSP",
         "publisher": "Zacks",
         "reportDate": "2025-03-12",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-133900108.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
+        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-12",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
         "type": "STORY"
       },
       {
@@ -7439,19 +7436,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
-        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
         "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
+        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
         "type": "STORY"
       },
       {
@@ -7554,23 +7551,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.19,
-        "industryAvg": 9.55
+        "value": 16.25,
+        "industryAvg": 9.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.77,
-        "industryAvg": 0.95
+        "value": 1.67,
+        "industryAvg": 0.9
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.59,
-        "industryAvg": 1.57
+        "value": 2.45,
+        "industryAvg": 1.49
       },
       {
         "metric": "ROE",
         "value": 5.87,
-        "industryAvg": 17.64
+        "industryAvg": 17.630000000000003
       },
       {
         "metric": "ROA",

@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 74.2111,
-      "ttmPe": 8.01,
-      "marketCap": 672390810000,
-      "psRatio": 5.05,
-      "pbRatio": 4.86,
+      "ttmPe": 8.1,
+      "marketCap": 680013750000,
+      "psRatio": 5.11,
+      "pbRatio": 4.91,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,49 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24.52,
-      "costOfEquity": 24.709999999999997,
+      "wacc": 24.610000000000003,
+      "costOfEquity": 24.8,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.4894,
-      "marketCap": 672390810000
+      "beta": 2.488,
+      "marketCap": 680013750000
     },
     "beta": {
-      "beta5y": 2.4894
+      "beta5y": 2.488
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 230.24,
-        "high": 230.6,
-        "low": 199.6,
-        "close": 201.37,
-        "volume": 47420700
-      },
-      {
-        "date": "2025-11-21",
-        "open": 204.53,
-        "high": 212,
-        "low": 192.59,
-        "close": 207.37,
-        "volume": 36679700
-      },
-      {
-        "date": "2025-11-24",
-        "open": 213.41,
-        "high": 226.11,
-        "low": 212.36,
-        "close": 223.93,
-        "volume": 33052800
-      },
-      {
-        "date": "2025-11-25",
-        "open": 219.22,
-        "high": 226.19,
-        "low": 216,
-        "close": 224.53,
-        "volume": 17441600
-      },
       {
         "date": "2025-11-26",
         "open": 229.62,
@@ -7989,7 +7957,39 @@
         "high": 669,
         "low": 585.25,
         "close": 594.51,
-        "volume": 59094000
+        "volume": 59423100
+      },
+      {
+        "date": "2026-11-23",
+        "open": 690.72,
+        "high": 720.69,
+        "low": 666.66,
+        "close": 707.7,
+        "volume": 49973900
+      },
+      {
+        "date": "2026-11-24",
+        "open": 669.39,
+        "high": 672.07,
+        "low": 622.22,
+        "close": 629.79,
+        "volume": 39141400
+      },
+      {
+        "date": "2026-11-25",
+        "open": 574.96,
+        "high": 604.95,
+        "low": 548.13,
+        "close": 601.25,
+        "volume": 52988400
+      },
+      {
+        "date": "2026-11-27",
+        "open": 630.13,
+        "high": 654.44,
+        "low": 607.27,
+        "close": 646.95,
+        "volume": 26904900
       }
     ],
     "news": [
@@ -8026,14 +8026,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
-        "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-103900131.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
         "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
         "publisher": "GlobeNewswire",
@@ -8042,19 +8034,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
-        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
+        "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
+        "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-103900131.html",
         "type": "STORY"
       },
       {
-        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
-        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
+        "uuid": "b4a81ac4-d05c-3f12-9400-520f57e38b19",
+        "title": "Why Micron (MU) is a Top Momentum Stock for the Long-Term",
         "publisher": "Zacks",
         "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
+        "link": "https://finance.yahoo.com/news/why-micron-mu-top-momentum-135009027.html",
         "type": "STORY"
       },
       {
@@ -8063,6 +8055,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-06-05",
         "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-micron-095539930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
+        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       },
       {
@@ -8080,7 +8080,7 @@
         "title": "President & Chief Technology and Products Officer",
         "age": 59,
         "yearBorn": 1966,
-        "totalPay": 1974634
+        "totalPay": 3115660
       },
       {
         "name": "Mr. Anand Bahl",
@@ -8091,14 +8091,14 @@
         "title": "President & COO",
         "age": 53,
         "yearBorn": 1972,
-        "totalPay": 2262010
+        "totalPay": 3653648
       },
       {
         "name": "Mr. Mark J. Murphy",
         "title": "Executive VP & CFO",
         "age": 57,
         "yearBorn": 1968,
-        "totalPay": 2116665
+        "totalPay": 3506506
       },
       {
         "name": "Mr. Michael Charles Ray Ph.D.",
@@ -8117,7 +8117,7 @@
         "title": "CEO & Chairman",
         "age": 66,
         "yearBorn": 1959,
-        "totalPay": 5580117
+        "totalPay": 9723800
       },
       {
         "name": "Mr. Satya Kumar",
@@ -8134,49 +8134,49 @@
         "title": "Senior Advisor to the CEO",
         "age": 56,
         "yearBorn": 1969,
-        "totalPay": 2314316
+        "totalPay": 3816400
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 8.01,
-        "industryAvg": 15.74
+        "value": 8.1,
+        "industryAvg": 16.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.05,
-        "industryAvg": 7.71
+        "value": 5.11,
+        "industryAvg": 8.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.86,
-        "industryAvg": 7
+        "value": 4.91,
+        "industryAvg": 7.54
       },
       {
         "metric": "ROE",
         "value": 31.540000000000003,
-        "industryAvg": 59.64
+        "industryAvg": 59.63
       },
       {
         "metric": "ROA",
         "value": 22.85,
-        "industryAvg": 42.55
+        "industryAvg": 42.54
       },
       {
         "metric": "Gross Margin",
         "value": 86.76,
-        "industryAvg": 68.32000000000001
+        "industryAvg": 68.31
       },
       {
         "metric": "EBITDA Margin",
         "value": 86.45,
-        "industryAvg": 81.53
+        "industryAvg": 81.51
       },
       {
         "metric": "Net Margin",
         "value": 69.52000000000001,
-        "industryAvg": 56.769999999999996
+        "industryAvg": 56.76
       }
     ]
   }
