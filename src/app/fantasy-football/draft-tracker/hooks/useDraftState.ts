@@ -60,13 +60,11 @@ export const initializeTeams = (totalTeams: number): TeamRoster[] => {
       K: 0,
       DST: 0,
     },
-    totalValue: 0,
-    projectedPoints: 0,
   }));
 };
 
 // Rebuild every team roster from a flat list of kept picks. Used by multi-level
-// undo so position counts and value totals stay exactly consistent with the
+// undo so position counts stay exactly consistent with the
 // remaining picks instead of being decremented one at a time.
 const rebuildTeams = (
   totalTeams: number,
@@ -87,8 +85,6 @@ const rebuildTeams = (
     if (pick.player.position !== 'FLEX' && pick.player.position !== 'OVERALL') {
       team.positionCounts[pick.player.position as keyof typeof team.positionCounts]++;
     }
-    team.totalValue += pick.player.auctionValue || 0;
-    team.projectedPoints += pick.player.projectedPoints || 0;
   }
   return teams;
 };
@@ -267,7 +263,6 @@ function decodePlayer(value: unknown): Player | null {
     'rankEcr',
     'superflexRank',
     'superflexTier',
-    'overallValue',
     'auctionValue',
     'expertCount',
   ] as const satisfies ReadonlyArray<keyof Player>;
@@ -284,10 +279,6 @@ function decodePlayer(value: unknown): Player | null {
   }
   if (typeof value.lastUpdated === 'string') player.lastUpdated = value.lastUpdated;
   if (typeof value.headshotUrl === 'string') player.headshotUrl = value.headshotUrl;
-  if (typeof value.teamLogoUrl === 'string') player.teamLogoUrl = value.teamLogoUrl;
-  if (typeof value.upside === 'string') player.upside = value.upside;
-  if (typeof value.downside === 'string') player.downside = value.downside;
-  if (typeof value.bottomLine === 'string') player.bottomLine = value.bottomLine;
   if (
     value.consensusLevel === 'high' ||
     value.consensusLevel === 'medium' ||
@@ -656,8 +647,6 @@ export const useDraftState = () => {
             ...team,
             picks: [...team.picks, pick],
             positionCounts: newPositionCounts,
-            totalValue: team.totalValue + (player.auctionValue || 0),
-            projectedPoints: team.projectedPoints + (player.projectedPoints || 0),
           };
         }
         return team;
@@ -724,8 +713,6 @@ export const useDraftState = () => {
             ...team,
             picks: [...team.picks, pick],
             positionCounts: newPositionCounts,
-            totalValue: team.totalValue + (player.auctionValue || 0),
-            projectedPoints: team.projectedPoints + (player.projectedPoints || 0),
           };
         }
         return team;

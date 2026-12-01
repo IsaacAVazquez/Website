@@ -2,12 +2,8 @@
 
 import { useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
-import {
-  TRAVEL_PLANNER_STORAGE_KEY,
-  parseTrips,
-  loadTrips,
-  saveTrips,
-} from "@/lib/travelPlanner";
+import { formatLongUtcDate } from "@/lib/date-formatters";
+import { TRAVEL_PLANNER_STORAGE_KEY, parseTrips } from "@/lib/travelPlanner";
 import { addFoodToTrip, type FoodRecord } from "./foodPersonal";
 import type { FoodMapPlace } from "./food-map-data";
 import { FOOD_SOURCE_CHECKS } from "./foodSources";
@@ -22,7 +18,11 @@ export function FoodPersonal({
   record: FoodRecord;
   onChange: (patch: Partial<FoodRecord>) => void;
 }) {
-  const { value: trips, status } = useBrowserRecord(
+  const {
+    value: trips,
+    update: updateTrips,
+    status,
+  } = useBrowserRecord(
     TRAVEL_PLANNER_STORAGE_KEY,
     parseTrips,
   );
@@ -35,23 +35,28 @@ export function FoodPersonal({
     ? FOOD_SOURCE_CHECKS[place.id]
     : null;
   function add() {
-    const latest = loadTrips();
-    const current = latest.find((item) => item.id === tripId);
-    if (!current) {
-      setMessage(
-        "Choose an existing trip. It may have changed in another tab.",
-      );
-      return;
-    }
-    const next = addFoodToTrip(current, place, day);
-    if (next === current) {
-      setMessage(
-        "Choose a date within the trip. A restaurant already added on that date stays there once.",
-      );
-      return;
-    }
-    saveTrips(latest.map((item) => (item.id === current.id ? next : item)));
-    setMessage(`Added ${place.name} to ${current.name} on ${day}.`);
+    let outcome: "missing" | "unchanged" | "added" = "missing";
+    let tripName = "";
+    updateTrips((latest) => {
+      const current = latest.find((item) => item.id === tripId);
+      if (!current) return latest;
+      const next = addFoodToTrip(current, place, day);
+      if (next === current) {
+        outcome = "unchanged";
+        return latest;
+      }
+      outcome = "added";
+      tripName = current.name;
+      return latest.map((item) => (item.id === current.id ? next : item));
+    });
+    setMessage(
+      {
+        missing: "Choose an existing trip. It may have changed in another tab.",
+        unchanged:
+          "Choose a date within the trip. A restaurant already added on that date stays there once.",
+        added: `Added ${place.name} to ${tripName} on ${formatLongUtcDate(day)}.`,
+      }[outcome],
+    );
   }
   return (
     <section
@@ -147,7 +152,7 @@ export function FoodPersonal({
           <a href={source.url} target="_blank" rel="noopener noreferrer">
             Official source
           </a>{" "}
-          checked {source.checked}. {source.note}
+          checked {formatLongUtcDate(source.checked)}. {source.note}
         </p>
       ) : (
         <p>

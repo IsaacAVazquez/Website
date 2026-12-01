@@ -17,12 +17,18 @@ const CHANGELOG_PATH = path.join(process.cwd(), "CHANGELOG.md");
 
 /**
  * Turn a PR title into a changelog sentence. Strips a leading
- * conventional-commit prefix (`fix:`, `feat(scope):`, `docs!:`), capitalizes,
- * and drops trailing punctuation so we can append the link and a period.
+ * conventional-commit prefix (`fix:`, `feat(scope):`, `docs!:`) or the branch
+ * prefix GitHub copies into a default title (`Feat/transit street map`),
+ * capitalizes, and drops trailing punctuation so we can append the link and a
+ * period.
  */
 export function cleanTitle(rawTitle) {
   let title = String(rawTitle ?? "").trim();
   title = title.replace(/^[a-z]+(\([^)]*\))?!?:\s*/i, "");
+  title = title.replace(
+    /^(feat|fix|chore|docs|refactor|perf|test|ci|build|style|revert)\/\s*/i,
+    ""
+  );
   title = title.replace(/[.\s]+$/, "").trim();
   if (!title) return "Merged a pull request";
   return title.charAt(0).toUpperCase() + title.slice(1);

@@ -458,7 +458,9 @@ describe("BestBallDraftTrackerClient", () => {
 
     const trigger = screen.getByRole("button", { name: /My build/ });
     fireEvent.click(trigger);
-    expect(screen.getByRole("dialog", { name: "My build, 0 of 18 players" })).toBeVisible();
+    const sheet = screen.getByRole("dialog", { name: "My build" });
+    expect(sheet).toBeVisible();
+    expect(within(sheet).getByText("0 of 18 players")).toBeVisible();
 
     fireEvent.keyDown(window, { key: "Escape" });
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
@@ -779,7 +781,8 @@ describe("BestBallDraftTrackerClient", () => {
     expect(within(rail).getByRole("img", { name: "Pick 3, slot 3, on the clock" })).toBeVisible();
     expect(within(rail).getByText(/· Slot 2 · Bijan Robinson/)).toBeInTheDocument();
     // The build comes first in the rail, and Draft Outlook after the pick grid.
-    expect(within(rail).getAllByRole("heading")[0]).toHaveAccessibleName("My build, 1 of 18 players");
+    expect(within(rail).getAllByRole("heading")[0]).toHaveAccessibleName("My build");
+    expect(within(rail).getByText("1 of 18 players")).toBeVisible();
     const headings = within(rail).getAllByRole("heading").map((heading) => heading.textContent);
     expect(headings.indexOf("Roster")).toBeLessThan(headings.indexOf("Pick grid"));
     expect(headings.indexOf("Pick grid")).toBeLessThan(
@@ -830,7 +833,8 @@ describe("BestBallDraftTrackerClient", () => {
     expect(roomStatus()).toHaveTextContent(/^Draft complete\.$/);
     expect(screen.getByRole("button", { name: "Redo pick (nothing to redo)" })).toBeDisabled();
     for (const button of screen.getAllByTestId("best-ball-board-draft")) expect(button).toBeDisabled();
-    expect(screen.getByRole("heading", { name: "My build, 18 of 18 players" })).toBeVisible();
+    expect(screen.getByRole("heading", { name: "My build" })).toBeVisible();
+    expect(screen.getByText("18 of 18 players")).toBeVisible();
     // The grid reads in snake order: round two runs from slot 12 back to slot 1.
     const rail = screen.getByRole("complementary", { name: "Roster build" });
     expect(within(rail).getByRole("img", { name: /^Pick 13, slot 12, Filled 13, / })).toBeInTheDocument();

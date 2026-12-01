@@ -12,8 +12,6 @@ const mockTeam = {
   teamNumber: 1,
   picks: [],
   positionCounts: { QB: 0, RB: 0, WR: 0, TE: 0, K: 0, DST: 0 },
-  totalValue: 0,
-  projectedPoints: 0,
 };
 
 const mockDraftStateResult = {

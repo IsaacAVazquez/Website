@@ -240,8 +240,6 @@ describe("useDraftState persisted-state loading", () => {
     expect(result.current.draftState.teams[0]).toMatchObject({
       teamNumber: 1,
       teamName: "Team 1",
-      totalValue: 22,
-      projectedPoints: 250,
       positionCounts: { RB: 1 },
     });
     expect(result.current.draftState.teams[0].picks).toHaveLength(1);

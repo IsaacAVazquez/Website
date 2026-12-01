@@ -162,8 +162,6 @@ jobs:
             src/data/spacexImageManifest.generated.json \
             public/data/spacex/image-reference-index.json \
             public/data/spacex/images
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Notify on failure via GitHub issue
         if: failure()

@@ -4,6 +4,7 @@ import { Briefcase, Clock, FileText, House, Search } from "lucide-react";
 import Link from "next/link";
 import { publishedDateFormatter } from "@/lib/utils";
 import type { SearchResult } from "./SearchInterface";
+import { SEARCH_TYPE_LABELS } from "./searchApi";
 
 interface SearchResultsProps {
   query: string;
@@ -110,11 +111,6 @@ interface SearchResultCardProps {
   query: string;
 }
 
-const TYPE_LABELS: Record<SearchResult["type"], string> = {
-  post: "Writing",
-  project: "Project",
-  page: "Page",
-};
 
 function SearchResultCard({ result, query }: SearchResultCardProps) {
   const getTypeIcon = (type: SearchResult["type"]) => {
@@ -219,7 +215,7 @@ function SearchResultCard({ result, query }: SearchResultCardProps) {
       <p className="c97-meta">
         <span style={{ display: "inline-flex", alignItems: "center", gap: "var(--c97-sp-1)" }}>
           {getTypeIcon(result.type)}
-          {TYPE_LABELS[result.type]}
+          {SEARCH_TYPE_LABELS[result.type]}
         </span>
         {result.category && <span>{result.category}</span>}
         {result.publishedAt && (

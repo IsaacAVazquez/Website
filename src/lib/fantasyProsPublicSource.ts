@@ -48,13 +48,11 @@ const FANTASY_PROS_MAX_OFF_BOARD_ROW_SHARE = 0.05;
 const FANTASY_PROS_FETCH_TIMEOUT_MS = 20_000;
 const FLEX_ELIGIBLE_BOARD_POSITIONS: readonly Position[] = ["RB", "WR", "TE"];
 
-const FANTASY_PROS_MIN_BOARD_PLAYERS: Readonly<Record<FantasyProsBoardPosition, number>> =
+// The draft builder is the only caller of assertFantasyProsRefreshCoverage, so
+// FLEX has no floor here. The weekly fetcher sets its own in fantasyWeeklySource.
+const FANTASY_PROS_MIN_BOARD_PLAYERS: Readonly<Record<FantasyPublicPosition, number>> =
   Object.freeze({
     OVERALL: 300,
-    // The weekly FLEX board is RB/WR/TE only and runs a few hundred deep
-    // (284 rows when this was written), so it cannot reuse the 300-player
-    // overall floor without rejecting a healthy response.
-    FLEX: 200,
     QB: 48,
     RB: 100,
     WR: 120,
@@ -100,10 +98,12 @@ interface FantasyProsPublicConsensusPayload {
   players: FantasyProsPublicPlayerPayload[];
 }
 
-export interface FantasyProsPublicBoard {
+export interface FantasyProsPublicBoard<
+  P extends FantasyProsBoardPosition = FantasyProsBoardPosition,
+> {
   scoringFormat: ScoringFormat;
   sourceScoring: string;
-  requestedPosition: FantasyProsBoardPosition;
+  requestedPosition: P;
   sourcePosition: string;
   sourceUrl: string;
   sourceLabel: string;
@@ -486,19 +486,18 @@ function getFantasyProsPublicConsensusUrl(
   return PUBLIC_POSITION_URLS[scoringFormat][position];
 }
 
-export function parseFantasyProsPublicConsensusPage(
+export function parseFantasyProsPublicConsensusPage<P extends FantasyProsBoardPosition>(
   html: string,
-  options: FantasyProsConsensusOptions & { sourceUrl: string }
-): FantasyProsPublicBoard {
+  options: FantasyProsConsensusOptions & { requestedPosition: P; sourceUrl: string }
+): FantasyProsPublicBoard<P> {
   const payload = extractConsensusPayload(html);
-  return buildFantasyProsConsensusBoard(payload, options, FANTASY_PROS_PUBLIC_SOURCE);
+  return buildFantasyProsConsensusBoard(payload, options);
 }
 
-function buildFantasyProsConsensusBoard(
+function buildFantasyProsConsensusBoard<P extends FantasyProsBoardPosition>(
   payload: FantasyProsPublicConsensusPayload,
-  options: FantasyProsConsensusOptions & { sourceUrl: string },
-  sourceLabel: string
-): FantasyProsPublicBoard {
+  options: FantasyProsConsensusOptions & { requestedPosition: P; sourceUrl: string }
+): FantasyProsPublicBoard<P> {
   const offBoardRows = validateConsensusPayload(payload, options);
   const upstreamUpdatedAt = buildUpstreamUpdatedAt(payload);
   const players = payload.players
@@ -512,7 +511,7 @@ function buildFantasyProsConsensusBoard(
     requestedPosition: options.requestedPosition,
     sourcePosition: payload.position_id,
     sourceUrl: options.sourceUrl,
-    sourceLabel,
+    sourceLabel: FANTASY_PROS_PUBLIC_SOURCE,
     upstreamUpdatedAt,
     season: Number.parseInt(String(payload.year), 10),
     week: Number.parseInt(String(payload.week), 10),
@@ -527,7 +526,7 @@ function buildFantasyProsConsensusBoard(
  * wrong or truncated response whose raw row count still looks plausible.
  */
 export function assertFantasyProsRefreshCoverage(
-  board: FantasyProsPublicBoard,
+  board: FantasyProsPublicBoard<FantasyPublicPosition>,
   previousPlayers: readonly Player[],
   previousSeason: number | null | undefined
 ): void {
@@ -573,9 +572,9 @@ class FantasyProsPublicFetchError extends Error {
   }
 }
 
-export async function fetchFantasyProsConsensusBoard(
-  options: FetchFantasyProsConsensusBoardOptions
-): Promise<FantasyProsPublicBoard> {
+export async function fetchFantasyProsConsensusBoard<P extends FantasyProsBoardPosition>(
+  options: FetchFantasyProsConsensusBoardOptions & { requestedPosition: P }
+): Promise<FantasyProsPublicBoard<P>> {
   const sourceUrl = options.publicSourceUrl;
   const response = await fetch(sourceUrl, {
     headers: {
@@ -610,7 +609,7 @@ export async function fetchFantasyProsPublicConsensusBoard(
   scoringFormat: ScoringFormat,
   position: FantasyPublicPosition,
   expectedSeason: number
-): Promise<FantasyProsPublicBoard> {
+): Promise<FantasyProsPublicBoard<FantasyPublicPosition>> {
   return fetchFantasyProsConsensusBoard({
     scoringFormat,
     requestedPosition: position,

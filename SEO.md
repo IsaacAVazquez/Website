@@ -95,14 +95,6 @@ When set, the OpenGraph block outputs the correct `article:published_time`, `art
 
 ---
 
-## `generateAIOptimizedMetadata(pageData)` — Alternative Builder
-
-No page calls it as of 2026-11-24. `/about` was its last caller and now calls `constructMetadata` directly. It is still exported from `src/lib/seo.ts` as a compatibility wrapper that passes the title, description, image, `noIndex`, `canonicalUrl`, and dates through to `constructMetadata`. It still accepts `summary`, `expertise`, `context`, `author`, and `readingTime` so older calls compile, and it drops all five.
-
-Prefer `constructMetadata` for new pages.
-
----
-
 ## Structured Data — Schema.org JSON-LD
 
 ### `<StructuredData>` — Generic Schemas

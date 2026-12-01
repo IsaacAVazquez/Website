@@ -8,18 +8,13 @@ import { useDebounce } from "@/hooks/useDebounce";
 import { useModal } from "@/hooks/useModal";
 import { trackNavigationClick } from "@/lib/analytics";
 import type { SearchResult } from "./SearchInterface";
+import { fetchSearch, SEARCH_TYPE_LABELS } from "./searchApi";
 
 interface HeaderSearchPanelProps {
   /** Called to dismiss the panel. The panel is mounted only while open, so the
    *  parent controls visibility by conditionally rendering this component. */
   onClose: () => void;
 }
-
-const TYPE_LABELS: Record<SearchResult["type"], string> = {
-  project: "Project",
-  post: "Writing",
-  page: "Page",
-};
 
 const RESULT_LIMIT = 6;
 
@@ -58,15 +53,13 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
     setLoading(true);
     setError(false);
     try {
-      const response = await fetch(
-        `/api/search?q=${encodeURIComponent(term)}&limit=${RESULT_LIMIT}`,
-        { signal }
+      const data = await fetchSearch(
+        new URLSearchParams({ q: term, limit: String(RESULT_LIMIT) }),
+        signal
       );
-      if (!response.ok) throw new Error(`search failed: ${response.status}`);
-      const data: { results?: SearchResult[]; total?: number } = await response.json();
       if (signal.aborted) return;
-      setResults(Array.isArray(data.results) ? data.results : []);
-      setTotal(typeof data.total === "number" ? data.total : 0);
+      setResults(data.results);
+      setTotal(data.total);
       setActiveIndex(-1);
     } catch (error) {
       if (!signal.aborted && (error as { name?: string })?.name !== "AbortError") {
@@ -271,7 +264,7 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
                         background: index === activeIndex ? "var(--c97-accent-soft)" : undefined,
                       }}
                     >
-                      <span className="c97-chip shrink-0">{TYPE_LABELS[result.type]}</span>
+                      <span className="c97-chip shrink-0">{SEARCH_TYPE_LABELS[result.type]}</span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate text-sm font-semibold" style={{ color: "var(--c97-ink)" }}>
                           {result.title}

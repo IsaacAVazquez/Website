@@ -92,7 +92,6 @@ jobs:
         env:
           LANE: ${{ inputs.id }}
           SNAPSHOT_PATH: ${{ inputs.snapshot-path }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Notify on failure via GitHub issue
         if: failure()

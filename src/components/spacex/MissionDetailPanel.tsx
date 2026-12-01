@@ -65,8 +65,7 @@ export function MissionDetailPanel({
   const idBase = useId();
   const tabId = (key: MissionControlPanel) => `${idBase}-tab-${key}`;
   const panelId = `${idBase}-panel`;
-  // Every tab stays in the Tab order here. The drawer's focus trap wraps on
-  // its last focusable element, which can be an unselected tab.
+  // Only the selected tab is in the Tab order; the arrow keys move between them.
   const onTabKey = useTablistKeyboard(PANEL_OPTIONS, (option) => onPanelChange(option.key));
   const tabs = (
     <div
@@ -82,6 +81,7 @@ export function MissionDetailPanel({
           id={tabId(option.key)}
           aria-selected={activePanel === option.key}
           aria-controls={panelId}
+          tabIndex={activePanel === option.key ? 0 : -1}
           onKeyDown={(event) => onTabKey(event, index)}
           onClick={() => onPanelChange(option.key)}
           style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)" }}

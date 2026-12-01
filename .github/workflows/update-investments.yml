@@ -329,8 +329,6 @@ jobs:
           bash scripts/ci/commit-and-push-snapshot.sh \
             "chore: refresh investments snapshots [automated] [skip ci]" \
             public/data/investments
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # After the commit on purpose. The snapshots above are worth publishing
       # either way, and this only makes the backlog open an issue.

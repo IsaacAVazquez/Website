@@ -13,7 +13,7 @@ Most pages use helpers from `src/lib/seo.ts`, especially:
 - `constructMetadata(...)`
 - breadcrumb helpers
 
-Dynamic routes use `generateMetadata(...)` where needed. `/about` calls `constructMetadata(...)` like the other pages. `generateAIOptimizedMetadata(...)`, a compatibility wrapper that passes its fields through to `constructMetadata`, is still exported from `src/lib/seo.ts`, and as of 2026-11-24 only its tests call it.
+Dynamic routes use `generateMetadata(...)` where needed. `/about` calls `constructMetadata(...)` like the other pages. The `generateAIOptimizedMetadata(...)` wrapper that `/about` used to call was deleted from `src/lib/seo.ts`, along with its type and tests.
 
 A route folder with its own `opengraph-image.tsx` passes that card to `constructMetadata` as `image`, and every other page falls back to the root card at `/opengraph-image`.
 

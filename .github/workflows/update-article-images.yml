@@ -84,8 +84,6 @@ jobs:
           bash scripts/ci/commit-and-push-snapshot.sh \
             "chore: refresh article cover images [automated] [skip ci]" \
             content/blog public/images/writing/covers
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       # No deploy step. The commit reaches production at the next scheduled run of
       # publish-data.yml, like every other refresh lane.

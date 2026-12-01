@@ -8,7 +8,7 @@ import type {
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { f1ResultsKey, parseF1Results } from "@/lib/fantasyFormula1Records";
 import { prefixedId } from "@/lib/utils";
-import { formatDateTime } from "@/lib/date-formatters";
+import { formatDateTime, formatLongUtcDate } from "@/lib/date-formatters";
 import "@/components/project-workflows.css";
 
 export function RaceNotebook({
@@ -88,7 +88,7 @@ export function RaceNotebook({
         model.
       </p>
       <details>
-        <summary className="c97-btn-ghost">
+        <summary className="project-workflow-summary">
           Edit driver and constructor prices
         </summary>
         <div className="project-workflow-fields">
@@ -182,7 +182,7 @@ export function RaceNotebook({
             return (
               <li key={row.id}>
                 <h3>
-                  {row.race} · {row.date}
+                  {row.race} · {formatLongUtcDate(row.date)}
                 </h3>
                 <p>{row.assets.map((asset) => asset.name).join(", ")}</p>
                 <p>

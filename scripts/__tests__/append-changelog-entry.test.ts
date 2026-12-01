@@ -18,6 +18,15 @@ describe("cleanTitle", () => {
     );
   });
 
+  it("strips a branch-name prefix GitHub copies into a default title", () => {
+    expect(cleanTitle("Feat/transit street map")).toBe("Transit street map");
+    expect(cleanTitle("fix/audit p3 findings")).toBe("Audit p3 findings");
+  });
+
+  it("keeps a slash that is not a branch type", () => {
+    expect(cleanTitle("Input/output cleanup")).toBe("Input/output cleanup");
+  });
+
   it("leaves a title with no prefix intact (but capitalizes)", () => {
     expect(cleanTitle("update the resume")).toBe("Update the resume");
   });

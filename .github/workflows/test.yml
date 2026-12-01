@@ -79,6 +79,9 @@ jobs:
       - name: Build application
         run: npm run build
 
+      - name: Build draft companion
+        run: npm run build:fantasy-companion
+
       # A workflow artifact is immediately available to dependent jobs.
       # The Actions cache can be eventually consistent: the June 16, 2026
       # build jobs saved `.next`, but all dependent E2E jobs missed the cache.

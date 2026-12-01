@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
 import { formatCurrency, type RetirementPlanInput } from "@/lib/retirement";
-import { DISPLAY_TIME_ZONE } from "@/lib/date-formatters";
+import { DISPLAY_TIME_ZONE, formatLongUtcDate } from "@/lib/date-formatters";
 import {
   compareRetirementScenarios,
   parseRetirementScenarios,
@@ -148,7 +148,7 @@ export function RetirementScenarios({
               Retire at {row.plan.retirementAge}, plan through{" "}
               {row.plan.horizonAge}, spend{" "}
               {formatCurrency(row.plan.desiredAnnualSpend)} a year · saved{" "}
-              {row.savedAt.slice(0, 10)}
+              {formatLongUtcDate(row.savedAt)}
             </p>
           </li>
         ))}
@@ -184,7 +184,7 @@ export function RetirementScenarios({
           <RetirementScenarioTable results={results} />
         </>
       )}
-      {message && <p role="status">{message}</p>}
+      <p role="status">{message}</p>
       <StorageNotice status={saved.status} />
     </ProjectWorkspace>
   );

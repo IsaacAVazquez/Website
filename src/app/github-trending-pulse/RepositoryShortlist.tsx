@@ -2,22 +2,22 @@
 
 import { useState } from "react";
 import type { GitHubTrendingClientRepository } from "@/types/githubTrending";
-import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
-import { REPO_SHORTLIST_KEY } from "./repoShortlist";
+import type { PersistenceStatus } from "@/lib/browserStorage";
 
 export function RepositoryShortlist({
   repositories,
   ids,
   onRemove,
   windowDays,
+  persistence,
 }: {
   repositories: GitHubTrendingClientRepository[];
   ids: number[];
   onRemove: (id: number) => void;
   windowDays: number;
+  persistence: PersistenceStatus;
 }) {
   const [comparison, setComparison] = useState<number[] | null>(null);
-  const persistence = useLocalStoragePersistenceStatus(REPO_SHORTLIST_KEY);
   const saved = repositories.filter((repo) => ids.includes(repo.id));
   const missing = ids.filter(
     (id) => !repositories.some((repo) => repo.id === id),

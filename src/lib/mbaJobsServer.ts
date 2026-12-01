@@ -8,7 +8,7 @@ import type {
   MBAJobsSourceStatus,
 } from "@/types/mba-jobs";
 import { MBA_COMPANIES } from "@/constants/mba-companies";
-import { matchMBAJobRole, normalizeMBAJobText } from "@/lib/mba-job-matching";
+import { getPostedAtTime, matchMBAJobRole, normalizeMBAJobText } from "@/lib/mba-job-matching";
 import { mbaJobsRateLimiter } from "@/lib/rateLimit";
 import { readDurableJson, writeDurableJson } from "@/lib/netlifyBlobs";
 import type { DataDeliveryStatus } from "@/lib/dataRevision";
@@ -71,11 +71,6 @@ function normalizeJobSnippet(html: string): string | null {
 
 function trimServedSnippet(snippet: string | null): string | null {
   return snippet ? truncatePlainText(snippet, SERVED_SNIPPET_LENGTH) : null;
-}
-
-function getPostedAtTime(value: string): number {
-  const timestamp = new Date(value).getTime();
-  return Number.isFinite(timestamp) ? timestamp : 0;
 }
 
 async function fetchJson<T>(url: string): Promise<T> {

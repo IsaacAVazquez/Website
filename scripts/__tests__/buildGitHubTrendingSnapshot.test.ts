@@ -337,6 +337,35 @@ describe("buildGitHubTrendingSnapshot resilience", () => {
     expect(fetchImpl).toHaveBeenCalledTimes(17);
   });
 
+  it("writes agent editions carried forward from the previous snapshot", async () => {
+    const projectRoot = await makeProjectRoot();
+    const options = {
+      projectRoot,
+      logger: SILENT_LOGGER,
+      requestDelayMs: 0,
+      retryBackoffMs: 0,
+    };
+    await buildGitHubTrendingSnapshot({
+      ...options,
+      generatedAt: "2026-06-08T00:00:00.000Z",
+      fetchImpl: createFetchMock() as unknown as typeof fetch,
+    });
+
+    await buildGitHubTrendingSnapshot({
+      ...options,
+      generatedAt: GENERATED_AT,
+      fetchImpl: createFetchMock() as unknown as typeof fetch,
+    });
+
+    const written = JSON.parse(await readSnapshotRaw(projectRoot)) as GitHubTrendingSnapshot;
+    expect(written.agentEditions?.map((edition) => edition.weekStart)).toEqual([
+      "2026-06-15",
+      "2026-06-08",
+    ]);
+    expect(written.agentEditions?.[1].observedAt).toBe("2026-06-08T00:00:00.000Z");
+    expect(written.agentEditions?.[0].repositories.length).toBeGreaterThan(0);
+  });
+
   it.each([403, 429])(
     "waits for the rate limit reset before retrying an HTTP %i",
     async (status) => {

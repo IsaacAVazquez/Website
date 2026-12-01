@@ -12,7 +12,7 @@ import {
 import type {
   GitHubTrendingClientRepository,
   GitHubTrendingRouteState,
-  GitHubTrendingSegment,
+  GitHubTrendingClientSegment,
   GitHubTrendingSegmentKind,
   GitHubTrendingClientSnapshot,
   GitHubTrendingSortKey,
@@ -31,8 +31,7 @@ import { SHORT_DATE_FORMATTER, DATE_ONLY_TIME_ZONE, formatDateTime } from "@/lib
 import "./github-trending-pulse.css";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useKeepPressedInView } from "@/components/football/useKeepPressedInView";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
-import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
+import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { REPO_SHORTLIST_KEY, REPO_SHORTLIST_LIMIT, parseRepoShortlist, toggleRepoShortlist } from "./repoShortlist";
 import { RepositoryShortlist } from "./RepositoryShortlist";
 
@@ -176,11 +175,10 @@ export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingC
   }
 
   const segments = getSegments(snapshot, resolvedState.kind);
-  const shortlistRaw = useLocalStorageString(REPO_SHORTLIST_KEY, "[]");
-  const savedIds = parseRepoShortlist(shortlistRaw);
+  const shortlist = useBrowserRecord(REPO_SHORTLIST_KEY, parseRepoShortlist);
+  const savedIds = shortlist.value;
   function toggleSaved(id: number) {
-    const latest = parseRepoShortlist(readBrowserStorageString(REPO_SHORTLIST_KEY).value);
-    writeBrowserStorageJson(REPO_SHORTLIST_KEY, toggleRepoShortlist(latest, id));
+    shortlist.update((latest) => toggleRepoShortlist(latest, id));
   }
   const segmentLookup = buildSegmentLookup(snapshot);
   const filteredRepos = sortGitHubTrendingRepositories(
@@ -303,7 +301,7 @@ export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingC
             </div>
           </div>
 
-          <RepositoryShortlist repositories={snapshot.repositories} ids={savedIds} onRemove={toggleSaved} windowDays={snapshot.windowDays} />
+          <RepositoryShortlist repositories={snapshot.repositories} ids={savedIds} onRemove={toggleSaved} windowDays={snapshot.windowDays} persistence={shortlist.status} />
           <LanguageStrip repos={filteredRepos} windowDays={snapshot.windowDays} />
 
           {filteredRepos.length === 0 ? (
@@ -418,7 +416,7 @@ interface RepositoryTableProps {
   onToggleSaved: (id: number) => void;
   repositories: GitHubTrendingClientRepository[];
   selectedRepoId: number | null;
-  segmentLookup: Map<string, GitHubTrendingSegment>;
+  segmentLookup: Map<string, GitHubTrendingClientSegment>;
   windowDays: number;
   onToggleRepo: (repoId: number) => void;
 }
@@ -479,7 +477,7 @@ function RepositoryTable({
             {visible.map((repo, index) => {
               const matchedSegments = repo.matchedSegments
                 .map((key) => segmentLookup.get(key))
-                .filter((segment): segment is GitHubTrendingSegment => Boolean(segment));
+                .filter((segment): segment is GitHubTrendingClientSegment => Boolean(segment));
               return (
                 <RepoRow
                   key={repo.id}
@@ -516,7 +514,7 @@ interface RepoRowProps {
   rank: number;
   share: number;
   isExpanded: boolean;
-  matchedSegments: GitHubTrendingSegment[];
+  matchedSegments: GitHubTrendingClientSegment[];
   windowDays: number;
   onToggle: () => void;
 }

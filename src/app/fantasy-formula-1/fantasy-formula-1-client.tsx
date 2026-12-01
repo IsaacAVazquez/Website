@@ -283,7 +283,7 @@ function AssetsTable({
               asset.kind === "driver"
                 ? lineup.driverIds.length >= FANTASY_FORMULA1_DRIVER_SLOTS
                 : lineup.constructorIds.length >= FANTASY_FORMULA1_CONSTRUCTOR_SLOTS;
-            const standing = asset.standingPosition ? `P${asset.standingPosition}` : "Unranked";
+            const standing = `P${asset.standingPosition}`;
             const risk = (
               <span className={`ff1-risk ${RISK_CLASS[asset.risk]}`}>
                 {asset.risk}

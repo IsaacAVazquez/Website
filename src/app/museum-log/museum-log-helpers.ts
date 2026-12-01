@@ -11,6 +11,7 @@ import {
   DATE_ONLY_TIME_ZONE,
   DISPLAY_TIME_ZONE,
   formatLongUtcDate,
+  formatShortUtcDate,
   formatStableDateTime,
 } from "@/lib/date-formatters";
 
@@ -57,16 +58,6 @@ export function getMuseumExhibitStatus(
 
 // ─── Date formatters ──────────────────────────────────────────────────────────
 
-// All three date-only strings here ("2026-06-15": exhibit dates, visit dates,
-// list updatedAt) parse as UTC midnight per spec, so pinning the formatter to
-// the same zone (DATE_ONLY_TIME_ZONE) always prints the calendar day that was
-// stored, on the server and on the client, regardless of either one's zone.
-const SHORT_DATE_FMT = new Intl.DateTimeFormat("en-US", {
-  month: "short",
-  day: "numeric",
-  year: "numeric",
-  timeZone: DATE_ONLY_TIME_ZONE,
-});
 // generatedAt is an instant ("...T06:00:00Z"), so it prints in Isaac's zone
 // with the zone named, since the surrounding copy doesn't state one.
 const UPDATED_FMT = new Intl.DateTimeFormat("en-US", {
@@ -79,14 +70,10 @@ const UPDATED_FMT = new Intl.DateTimeFormat("en-US", {
   timeZoneName: "short",
 });
 
-export function formatDate(iso: string): string {
-  return Number.isNaN(new Date(iso).getTime()) ? iso : formatLongUtcDate(iso);
-}
-
-export function formatShortDate(iso: string): string {
-  const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? iso : SHORT_DATE_FMT.format(d);
-}
+// Exhibit dates, visit dates, and list updatedAt are date-only strings, which
+// the shared UTC formatters print as the calendar day that was stored.
+export const formatDate = formatLongUtcDate;
+export const formatShortDate = formatShortUtcDate;
 
 export function formatUpdated(iso: string): string {
   const d = new Date(iso);

@@ -65,9 +65,22 @@ export function formatDateTime(value: string | Date): string {
   return Number.isNaN(date.getTime()) ? "TBD" : formatStableDateTime(DATE_TIME_FORMATTER, date);
 }
 
-export function formatUpdatedAt(value: string | Date): string {
+/** Date + year + time + timezone: "Apr 25, 2026, 2:30 PM PDT" */
+const DATE_TIME_YEAR_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: DISPLAY_TIME_ZONE,
+  timeZoneName: "short",
+});
+
+export function formatUpdatedAt(value: string | Date | null | undefined, { year = false } = {}): string {
+  if (value == null) return "Unavailable";
   const date = typeof value === "string" ? new Date(value) : value;
-  return Number.isNaN(date.getTime()) ? "Unavailable" : formatStableDateTime(DATE_TIME_FORMATTER, date);
+  if (Number.isNaN(date.getTime())) return "Unavailable";
+  return formatStableDateTime(year ? DATE_TIME_YEAR_FORMATTER : DATE_TIME_FORMATTER, date);
 }
 
 /**
@@ -99,14 +112,33 @@ export function isLocalDateKey(value: unknown): value is string {
   return typeof value === "string" && parseLocalDateKey(value) !== null;
 }
 
-/** Long UTC date, "September 15, 2026", pinned so the server and the browser print the same day. */
+/**
+ * Long UTC date, "September 15, 2026", pinned so the server and the browser
+ * print the same day. A value that is not a date comes back as given.
+ */
 export function formatLongUtcDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime())
+    ? iso
+    : date.toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC",
+      });
+}
+
+const SHORT_UTC_DATE_FORMATTER = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: DATE_ONLY_TIME_ZONE,
+});
+
+/** Short UTC date, "Sep 15, 2026", for date-only values. A value that is not a date comes back as given. */
+export function formatShortUtcDate(iso: string): string {
+  const date = new Date(iso);
+  return Number.isNaN(date.getTime()) ? iso : SHORT_UTC_DATE_FORMATTER.format(date);
 }
 
 /**

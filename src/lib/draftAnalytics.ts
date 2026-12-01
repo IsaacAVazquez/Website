@@ -65,21 +65,15 @@ export function reconcileTeamRosters(
       K: 0,
       DST: 0,
     };
-    let totalValue = 0;
-    let projectedPoints = 0;
     for (const pick of teamPicks) {
       if (pick.player.position in positionCounts) {
         positionCounts[pick.player.position as keyof typeof positionCounts] += 1;
       }
-      totalValue += pick.player.auctionValue ?? 0;
-      projectedPoints += pick.player.projectedPoints ?? 0;
     }
     return {
       ...team,
       picks: teamPicks,
       positionCounts,
-      totalValue,
-      projectedPoints,
     };
   });
 }

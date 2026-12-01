@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { formatLongUtcDate } from "@/lib/date-formatters";
 import { prefixedId } from "@/lib/utils";
 import {
   FRONTIER_COMPARISONS_KEY,
@@ -125,7 +126,7 @@ export function FrontierSavedComparisons({
                   onClick={() => {
                     onLoad(item);
                     setMessage(
-                      `Loaded ${item.name}. Recalculated with the prices on this page. The saved comparison used the dataset built ${item.snapshotGeneratedAt.slice(0, 10)}.`,
+                      `Loaded ${item.name}. Recalculated with the prices on this page. The saved comparison used the dataset built ${formatLongUtcDate(item.snapshotGeneratedAt)}.`,
                     );
                   }}
                 >

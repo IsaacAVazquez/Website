@@ -52,8 +52,6 @@ function roster(teamNumber: number, picks: DraftPick[]): TeamRoster {
     teamNumber,
     picks,
     positionCounts,
-    totalValue: 0,
-    projectedPoints: 0,
   };
 }
 
@@ -295,7 +293,7 @@ describe("getLiveDraftSignals", () => {
 });
 
 describe("reconcileTeamRosters", () => {
-  it("rebuilds position counts and totals from the exact model picks", () => {
+  it("rebuilds position counts from the exact model picks", () => {
     const savedPick = pick({
       teamNumber: 1,
       player: player({ id: "position-change", position: "RB", auctionValue: 1 }),
@@ -312,8 +310,6 @@ describe("reconcileTeamRosters", () => {
     const reconciled = reconcileTeamRosters([roster(1, [savedPick])], [currentPick]);
 
     expect(reconciled[0].positionCounts).toMatchObject({ RB: 0, WR: 1 });
-    expect(reconciled[0].totalValue).toBe(7);
-    expect(reconciled[0].projectedPoints).toBe(123);
     expect(reconciled[0].picks[0].player.position).toBe("WR");
   });
 });

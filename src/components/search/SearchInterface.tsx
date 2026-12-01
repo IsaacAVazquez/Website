@@ -8,6 +8,7 @@ import { SearchFilters, categories, contentTypes } from "./SearchFilters";
 import { useDebounce } from "@/hooks/useDebounce";
 import { GA_EVENT, trackEvent } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
+import { fetchSearch } from "./searchApi";
 
 export interface SearchInterfaceProps {
   initialQuery?: string;
@@ -24,11 +25,6 @@ export interface SearchResult {
   category?: string;
   tags?: string[];
   publishedAt?: string;
-}
-
-interface SearchApiResponse {
-  results?: SearchResult[];
-  total?: number;
 }
 
 export interface SearchState {
@@ -176,28 +172,25 @@ export function SearchInterface({
     const startTime = Date.now();
 
     try {
-      const response = await fetch(`/api/search?${new URLSearchParams({
+      const data = await fetchSearch(new URLSearchParams({
         q: query,
         ...(type !== 'all' && { type }),
         ...(category !== 'all' && { category })
-      })}`, { signal: controller.signal });
-      if (!response.ok) throw new Error(`Search failed (${response.status})`);
-
-      const data: SearchApiResponse = await response.json();
+      }), controller.signal);
       const searchTime = Date.now() - startTime;
       if (controller.signal.aborted) return;
 
       // /privacy says no event carries what was typed or picked, so a finished
       // search reports its result count and never the query or the filters.
-      trackEvent(GA_EVENT.listingSearch, { listing_id: "site_search", results_count: data.total || 0 });
+      trackEvent(GA_EVENT.listingSearch, { listing_id: "site_search", results_count: data.total });
 
       setSearchState(prev => ({
         ...prev,
-        results: data.results || [],
+        results: data.results,
         isLoading: false,
         hasSearched: true,
         error: false,
-        totalResults: data.total || 0,
+        totalResults: data.total,
         searchTime
       }));
     } catch (error) {

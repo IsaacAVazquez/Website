@@ -61,14 +61,9 @@ export interface Player {
 
   // Enhanced NFLverse metadata
   headshotUrl?: string; // Player headshot from ESPN/NFLverse
-  teamLogoUrl?: string; // Team logo URL
   
   // Enhanced player data for improved rankings
-  overallValue?: number; // Weighted value used to order derived overall boards
   auctionValue?: number; // Auction draft value
-  upside?: string; // Upside description
-  downside?: string; // Risk factors
-  bottomLine?: string; // Summary assessment
   expertCount?: number; // Number of experts ranking this player
   consensusLevel?: 'high' | 'medium' | 'low'; // Expert consensus agreement
   
@@ -109,7 +104,6 @@ export interface DraftSettings {
   lineup: RedraftLineupSettings;
   timerSeconds?: number; // Optional pick timer
   leagueName?: string;
-  draftDate?: Date;
 }
 
 export interface DraftPick {
@@ -118,8 +112,6 @@ export interface DraftPick {
   teamNumber: number;
   player: Player;
   timestamp: Date;
-  pickTimeSeconds?: number; // Time taken to make pick
-  isKeeper?: boolean;
 }
 
 export interface TeamRoster {
@@ -134,8 +126,6 @@ export interface TeamRoster {
     K: number;
     DST: number;
   };
-  totalValue: number; // Sum of auction values
-  projectedPoints: number;
 }
 
 export interface DraftState {

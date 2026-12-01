@@ -382,8 +382,11 @@ html.dark .ffb-scope {
   /* ========================================================================
    * 7. Helpers
    * ====================================================================== */
+  /* Out of sight, still read out. The paired-column list's labels are here
+     because its head names the columns for the eye. */
   .ffb-vh,
-  .ffb-skip:not(:focus) {
+  .ffb-skip:not(:focus),
+  .ffb-pairs-cols dt {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -2085,8 +2088,6 @@ html.dark .ffb-scope {
     margin-top: var(--ffb-s1);
   }
   .ffb-pairs-cols > div { display: block; min-width: 0; }
-  /* The head names the columns for the eye. Each row keeps its labels for assistive tech. */
-  .ffb-pairs-cols dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ffb-pairs-cols dd { font-size: 14px; font-weight: 500; line-height: 18px; }
   .ffb-pairs-cols dd.ffb-is-strong { font-weight: 700; }
 

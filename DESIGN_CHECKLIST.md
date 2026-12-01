@@ -59,8 +59,9 @@ meaning the site frame, the seven designed pages, and the utility pages. A proje
       toggle keeps the old ink. Never bake a token's hex into a constant.
       Chromium resolves `var()` in SVG *presentation attributes* (the investments growth bars and
       the retirement band computed to the token's colour on 2026-10-09), and so does WebKit, where a
-      `<rect fill="var(--x)">` computed to the variable's colour on 2026-11-24. Gecko was not
-      checked, so resolve the token at render time whenever the colour feeds a computation,
+      `<rect fill="var(--x)">` computed to the variable's colour on 2026-11-24. A Playwright probe
+      on 2026-11-30 found the same for `fill` and `stroke` attributes in both Chromium 159 and
+      WebKit 26.6. Gecko was not checked, so resolve the token at render time whenever the colour feeds a computation,
       and use `.style()` otherwise. References for `.style()`: `ComparisonRadarChart` and
       `FrontierCostContextChart`. No chart reads a computed colour as of 2026-11-02. The token reads of
       that kind in the code are `logConsoleNote` in `Catalog97EasterEggs.tsx`, which reads two inks off

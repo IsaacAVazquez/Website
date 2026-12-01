@@ -42,7 +42,7 @@ function expandPlayers(
   }));
 }
 
-function expandBoard(board: FantasyProsPublicBoard, count: number): FantasyProsPublicBoard {
+function expandBoard<B extends FantasyProsPublicBoard>(board: B, count: number): B {
   return {
     ...board,
     players: expandPlayers(board.players, count, "current"),
@@ -306,7 +306,7 @@ describe("fantasyProsPublicSource", () => {
         sourceUrl: "https://www.fantasypros.com/nfl/rankings/ppr-rb-cheatsheets.php",
       }
     );
-    const board: FantasyProsPublicBoard = {
+    const board: FantasyProsPublicBoard<"OVERALL"> = {
       ...expandBoard(parsedBoard, 299),
       requestedPosition: "OVERALL",
     };

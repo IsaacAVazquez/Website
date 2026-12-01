@@ -69,13 +69,9 @@ function getShortName(name: string): string {
 function getRisk(
   kind: "driver" | "constructor",
   delta: number,
-  position: number | null,
+  position: number,
   fieldSize: number
 ): Pick<FantasyFormula1Asset, "risk" | "riskReason"> {
-  if (position === null) {
-    return { risk: "high", riskReason: "Limited recent sample" };
-  }
-
   if (delta <= 0) {
     return {
       risk: "high",
@@ -116,9 +112,9 @@ function buildDriverRows(snapshot: FantasyFormula1SnapshotInput): Formula1Driver
   }
 
   return getLastPublishedClassification(snapshot)
-    .filter((entry) => entry.position !== null)
-    .map((entry, index) => ({
-      position: entry.position ?? index + 1,
+    .filter((entry): entry is Formula1RaceResultEntry & { position: number } => entry.position !== null)
+    .map((entry) => ({
+      position: entry.position,
       previousPosition: null,
       driverNumber: entry.driverNumber,
       driverName: entry.driverName,
@@ -166,7 +162,6 @@ function buildConstructorRows(snapshot: FantasyFormula1SnapshotInput): Formula1C
 
 function buildDriverAsset(
   standing: Formula1DriverStanding,
-  index: number,
   snapshot: FantasyFormula1SnapshotInput,
   fieldSize: number
 ): FantasyFormula1Asset {
@@ -195,7 +190,7 @@ function buildDriverAsset(
     teamName: standing.teamName,
     teamColor: standing.teamColor,
     headshotUrl: standing.headshotUrl,
-    standingPosition: Number.isFinite(standing.position) ? standing.position : index + 1,
+    standingPosition: standing.position,
     price,
     projectedPoints,
     valueRating: roundTo((projectedPoints / Math.max(price, 0.1)) * 10),
@@ -206,7 +201,6 @@ function buildDriverAsset(
 
 function buildConstructorAsset(
   standing: Formula1ConstructorStanding,
-  index: number,
   snapshot: FantasyFormula1SnapshotInput,
   fieldSize: number
 ): FantasyFormula1Asset {
@@ -235,7 +229,7 @@ function buildConstructorAsset(
     teamName: standing.teamName,
     teamColor: standing.teamColor,
     headshotUrl: null,
-    standingPosition: Number.isFinite(standing.position) ? standing.position : index + 1,
+    standingPosition: standing.position,
     price,
     projectedPoints,
     valueRating: roundTo((projectedPoints / Math.max(price, 0.1)) * 10),
@@ -249,11 +243,11 @@ export function buildFantasyFormula1Assets(
 ): FantasyFormula1Asset[] {
   const driverRows = buildDriverRows(snapshot);
   const constructorRows = buildConstructorRows(snapshot);
-  const driverAssets = driverRows.map((standing, index) =>
-    buildDriverAsset(standing, index, snapshot, driverRows.length)
+  const driverAssets = driverRows.map((standing) =>
+    buildDriverAsset(standing, snapshot, driverRows.length)
   );
-  const constructorAssets = constructorRows.map((standing, index) =>
-    buildConstructorAsset(standing, index, snapshot, constructorRows.length)
+  const constructorAssets = constructorRows.map((standing) =>
+    buildConstructorAsset(standing, snapshot, constructorRows.length)
   );
 
   return [...driverAssets, ...constructorAssets];

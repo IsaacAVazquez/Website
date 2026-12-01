@@ -49,7 +49,7 @@ import {
   type MBAAttentionItem,
   type MBAAttentionKind,
 } from "@/lib/mba-application-insights";
-import { normalizeMBAJobText } from "@/lib/mba-job-matching";
+import { getPostedAtTime, normalizeMBAJobText } from "@/lib/mba-job-matching";
 import { useMBAApplications, useMBAJobCandidates } from "@/hooks/useMBAApplications";
 import { useMBAJobs } from "@/hooks/useMBAJobs";
 import { useClientNow } from "@/hooks/useClientNow";
@@ -145,11 +145,6 @@ function timeAgo(iso: string, now: number | null): string {
 function formatFetchedAt(d: Date | null): string {
   if (!d) return "—";
   return formatStableDateTime(DATE_TIME_FORMATTER, d);
-}
-
-function getPostedAtTime(value: string): number {
-  const timestamp = new Date(value).getTime();
-  return Number.isFinite(timestamp) ? timestamp : 0;
 }
 
 // Category, role, status, and priority accents are swatch colours only, and
