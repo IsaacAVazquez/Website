@@ -1,10 +1,10 @@
 {
   "symbol": "BRK-B",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 39.7715,
-      "ttmPe": 14.33,
-      "marketCap": 1224097230000,
-      "psRatio": 2.79,
-      "pbRatio": 1.61,
-      "pegRatio": 0.13
+      "ttmPe": 14.57,
+      "marketCap": 1244112293480,
+      "psRatio": 2.83,
+      "pbRatio": 1.63,
+      "pegRatio": 0.14
     },
     "profitability": {
       "roe": 2.93,
@@ -4696,49 +4696,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.19,
-      "costOfEquity": 8.97,
+      "wacc": 8.35,
+      "costOfEquity": 9.139999999999999,
       "costOfDebt": 1.04,
       "taxRate": 18,
-      "beta": 0.5091,
-      "marketCap": 1224097230000
+      "beta": 0.5344,
+      "marketCap": 1244112293480
     },
     "beta": {
-      "beta5y": 0.5091
+      "beta5y": 0.5344
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 501.11,
-        "high": 506.45,
-        "low": 500.81,
-        "close": 501.12,
-        "volume": 5486900
-      },
-      {
-        "date": "2025-11-21",
-        "open": 503.28,
-        "high": 507.84,
-        "low": 502.49,
-        "close": 504.04,
-        "volume": 6059000
-      },
-      {
-        "date": "2025-11-24",
-        "open": 501.9,
-        "high": 509.2,
-        "low": 497.17,
-        "close": 507.81,
-        "volume": 13404500
-      },
-      {
-        "date": "2025-11-25",
-        "open": 508.93,
-        "high": 512.36,
-        "low": 506.86,
-        "close": 508.57,
-        "volume": 4064000
-      },
       {
         "date": "2025-11-26",
         "open": 509.25,
@@ -6721,7 +6689,39 @@
         "high": 576.89,
         "low": 566.52,
         "close": 570,
-        "volume": 6712900
+        "volume": 6732100
+      },
+      {
+        "date": "2026-11-23",
+        "open": 572.53,
+        "high": 575.6,
+        "low": 568.35,
+        "close": 572.36,
+        "volume": 4772800
+      },
+      {
+        "date": "2026-11-24",
+        "open": 574,
+        "high": 579.79,
+        "low": 571.34,
+        "close": 577.21,
+        "volume": 4040400
+      },
+      {
+        "date": "2026-11-25",
+        "open": 576.75,
+        "high": 581.47,
+        "low": 573.28,
+        "close": 579.32,
+        "volume": 4316700
+      },
+      {
+        "date": "2026-11-27",
+        "open": 580.48,
+        "high": 583.73,
+        "low": 579.5,
+        "close": 580.79,
+        "volume": 2484400
       }
     ],
     "news": [
@@ -6758,11 +6758,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
-        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
-        "publisher": "Zacks",
+        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
+        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
+        "publisher": "Yahoo Finance",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
+        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
         "type": "STORY"
       },
       {
@@ -6774,11 +6774,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
-        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
-        "publisher": "Yahoo Finance",
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
+        "publisher": "Zacks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       },
       {
@@ -6866,18 +6866,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.33,
-        "industryAvg": 15.48
+        "value": 14.57,
+        "industryAvg": 15.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.79,
-        "industryAvg": 2.63
+        "value": 2.83,
+        "industryAvg": 2.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.61,
-        "industryAvg": 1.6
+        "value": 1.63,
+        "industryAvg": 1.62
       },
       {
         "metric": "ROE",

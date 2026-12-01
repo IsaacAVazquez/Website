@@ -1,10 +1,10 @@
 {
   "symbol": "SO",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.6029,
-      "ttmPe": 35.78,
-      "marketCap": 107133306190,
-      "psRatio": 3.43,
-      "pbRatio": 2.55,
+      "ttmPe": 36.5,
+      "marketCap": 109284485000,
+      "psRatio": 3.5,
+      "pbRatio": 2.6,
       "pegRatio": 0.68
     },
     "profitability": {
@@ -6528,48 +6528,16 @@
     },
     "wacc": {
       "wacc": 4.53,
-      "costOfEquity": 7.090000000000001,
+      "costOfEquity": 7.03,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 19,
-      "beta": 0.2732,
-      "marketCap": 107133306190
+      "beta": 0.2715,
+      "marketCap": 109284485000
     },
     "beta": {
-      "beta5y": 0.2732
+      "beta5y": 0.2715
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 89.23,
-        "high": 89.5,
-        "low": 88.43,
-        "close": 88.57,
-        "volume": 7947400
-      },
-      {
-        "date": "2025-11-21",
-        "open": 88.69,
-        "high": 90.06,
-        "low": 88.5,
-        "close": 89.27,
-        "volume": 6434600
-      },
-      {
-        "date": "2025-11-24",
-        "open": 89.59,
-        "high": 89.72,
-        "low": 88.2,
-        "close": 89.14,
-        "volume": 6045200
-      },
-      {
-        "date": "2025-11-25",
-        "open": 89,
-        "high": 89.53,
-        "low": 88.62,
-        "close": 89.29,
-        "volume": 5363600
-      },
       {
         "date": "2025-11-26",
         "open": 89.74,
@@ -8553,6 +8521,38 @@
         "low": 93.01,
         "close": 93.13,
         "volume": 6873300
+      },
+      {
+        "date": "2026-11-23",
+        "open": 92.65,
+        "high": 93.29,
+        "low": 92.04,
+        "close": 93.11,
+        "volume": 5800600
+      },
+      {
+        "date": "2026-11-24",
+        "open": 93.05,
+        "high": 94.71,
+        "low": 92.49,
+        "close": 94.11,
+        "volume": 5542500
+      },
+      {
+        "date": "2026-11-25",
+        "open": 94.52,
+        "high": 95.48,
+        "low": 93.78,
+        "close": 95,
+        "volume": 6618300
+      },
+      {
+        "date": "2026-11-27",
+        "open": 94.99,
+        "high": 95.17,
+        "low": 94.68,
+        "close": 95.04,
+        "volume": 2131800
       }
     ],
     "news": [
@@ -8589,19 +8589,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
-        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a2044451-b16d-3017-a34e-6f9d7ce3bf21",
         "title": "Southern Company announces offering of $1.25 billion in aggregate principal amount of Convertible Senior Notes due June 15, 2028",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/southern-company-announces-offering-1-103000778.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
+        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
         "type": "STORY"
       },
       {
@@ -8621,19 +8621,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8a6dc570-3db0-32d2-9ca4-2ef662fd0020",
-        "title": "Southern Company announces upsize and pricing of $1.45 billion in aggregate principal amount of Series 2025A 3.25% Convertible Senior Notes due June 15, 2028",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/southern-company-announces-upsize-pricing-003300450.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d289f937-4760-3f28-b6c2-8291514b6567",
         "title": "Southern Company Prices $1.45 Billion of 2028 Notes in Upsized Private Placement",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/southern-company-prices-1-45-085601322.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8a6dc570-3db0-32d2-9ca4-2ef662fd0020",
+        "title": "Southern Company announces upsize and pricing of $1.45 billion in aggregate principal amount of Series 2025A 3.25% Convertible Senior Notes due June 15, 2028",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/southern-company-announces-upsize-pricing-003300450.html",
         "type": "STORY"
       }
     ],
@@ -8704,23 +8704,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.78,
-        "industryAvg": 16.87
+        "value": 36.5,
+        "industryAvg": 16.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.43,
-        "industryAvg": 2.34
+        "value": 3.5,
+        "industryAvg": 2.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.55,
-        "industryAvg": 1.82
+        "value": 2.6,
+        "industryAvg": 1.74
       },
       {
         "metric": "ROE",
         "value": 5.01,
-        "industryAvg": 11.84
+        "industryAvg": 11.87
       },
       {
         "metric": "ROA",
@@ -8730,17 +8730,17 @@
       {
         "metric": "Gross Margin",
         "value": 55.16,
-        "industryAvg": 46.07
+        "industryAvg": 46.150000000000006
       },
       {
         "metric": "EBITDA Margin",
         "value": 56.779999999999994,
-        "industryAvg": 43.89
+        "industryAvg": 44.07
       },
       {
         "metric": "Net Margin",
         "value": 23.14,
-        "industryAvg": 16.830000000000002
+        "industryAvg": 16.81
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "MCO",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.4085,
-      "ttmPe": 28.45,
-      "marketCap": 80492742603,
-      "psRatio": 9.85,
-      "pbRatio": 24.63,
-      "pegRatio": 1.6
+      "ttmPe": 29.74,
+      "marketCap": 84132615354,
+      "psRatio": 10.29,
+      "pbRatio": 25.74,
+      "pegRatio": 1.68
     },
     "profitability": {
       "roe": 23.330000000000002,
@@ -6632,49 +6632,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.59,
-      "costOfEquity": 14.799999999999999,
+      "wacc": 13.87,
+      "costOfEquity": 15.049999999999999,
       "costOfDebt": 0.84,
       "taxRate": 24,
-      "beta": 1.2431,
-      "marketCap": 80492742603
+      "beta": 1.2752,
+      "marketCap": 84132615354
     },
     "beta": {
-      "beta5y": 1.2431
+      "beta5y": 1.2752
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 478.03,
-        "high": 480.53,
-        "low": 472.62,
-        "close": 474.52,
-        "volume": 842500
-      },
-      {
-        "date": "2025-11-21",
-        "open": 476.2,
-        "high": 483.4,
-        "low": 473.56,
-        "close": 479.65,
-        "volume": 707600
-      },
-      {
-        "date": "2025-11-24",
-        "open": 480,
-        "high": 481.48,
-        "low": 476.65,
-        "close": 478.75,
-        "volume": 1519000
-      },
-      {
-        "date": "2025-11-25",
-        "open": 481.53,
-        "high": 487.35,
-        "low": 480.52,
-        "close": 485.67,
-        "volume": 473600
-      },
       {
         "date": "2025-11-26",
         "open": 484.95,
@@ -8658,6 +8626,38 @@
         "low": 465.43,
         "close": 466.83,
         "volume": 871100
+      },
+      {
+        "date": "2026-11-23",
+        "open": 475.44,
+        "high": 482.53,
+        "low": 470.48,
+        "close": 480.59,
+        "volume": 924800
+      },
+      {
+        "date": "2026-11-24",
+        "open": 480.04,
+        "high": 490.72,
+        "low": 478.85,
+        "close": 485.4,
+        "volume": 649400
+      },
+      {
+        "date": "2026-11-25",
+        "open": 480.73,
+        "high": 490.29,
+        "low": 478.41,
+        "close": 485.69,
+        "volume": 693400
+      },
+      {
+        "date": "2026-11-27",
+        "open": 485.46,
+        "high": 489.71,
+        "low": 483.34,
+        "close": 487.94,
+        "volume": 338500
       }
     ],
     "news": [
@@ -8670,14 +8670,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "00602142-fc32-3e95-9724-d5ca577a597c",
-        "title": "US Loses Last Top Credit Rating With Downgrade From Moody’s",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-17",
-        "link": "https://finance.yahoo.com/news/us-loses-last-top-credit-221054398.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "477e31f7-d5de-37f8-9f7b-c2a81e6cdca0",
         "title": "Wall Street Strategists React to Moody’s US Credit Rating Cut",
         "publisher": "Bloomberg",
@@ -8686,11 +8678,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
-        "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
+        "uuid": "00602142-fc32-3e95-9724-d5ca577a597c",
+        "title": "US Loses Last Top Credit Rating With Downgrade From Moody’s",
         "publisher": "Bloomberg",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
+        "reportDate": "2025-05-17",
+        "link": "https://finance.yahoo.com/news/us-loses-last-top-credit-221054398.html",
         "type": "STORY"
       },
       {
@@ -8699,6 +8691,14 @@
         "publisher": "Bloomberg",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
+        "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
         "type": "STORY"
       },
       {
@@ -8718,19 +8718,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "fb74ee6b-5a4b-331d-934e-c9aa57ec7c98",
-        "title": "Gold Climbs After Trump’s EU and Apple Threats Stoke Trade Fears",
+        "uuid": "39b810d6-2380-3bd5-af6e-82c1cf21f74f",
+        "title": "US Long-Term Borrowing Costs Surge Over Deficit Concerns",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/gold-heads-weekly-surge-us-014259623.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "8f015350-0197-34fb-829a-a0deb68c4a2a",
-        "title": "BofA’s Hartnett Says Buy the Dip in Treasuries as Yields Top 5%",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/bofa-hartnett-says-buy-dip-094509231.html",
+        "link": "https://finance.yahoo.com/news/us-long-term-borrowing-costs-102812011.html",
         "type": "STORY"
       },
       {
@@ -8740,22 +8732,38 @@
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/stock-market-ignoring-trump-trade-093000260.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "8f015350-0197-34fb-829a-a0deb68c4a2a",
+        "title": "BofA’s Hartnett Says Buy the Dip in Treasuries as Yields Top 5%",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/bofa-hartnett-says-buy-dip-094509231.html",
+        "type": "STORY"
       }
     ],
     "officers": [
       {
-        "name": "Mr. Andrew Weinberg",
-        "title": "Chief Compliance Officer"
+        "name": "Chelsey Remme",
+        "title": "Chief Audit Executive"
+      },
+      {
+        "name": "Chris Cashman",
+        "title": "Senior Vice President of Corporate Affairs - Corporate & Enterprise Communications"
+      },
+      {
+        "name": "Mr. Daniel Keane",
+        "title": "Chief Tax Officer"
+      },
+      {
+        "name": "Mr. Francisco Martinez-Garcia",
+        "title": "Chief Diversity, Equity & Inclusion Officer"
       },
       {
         "name": "Mr. Jason Phillips",
         "title": "Chief Accounting Officer & Corporate Controller",
         "age": 48,
         "yearBorn": 1977
-      },
-      {
-        "name": "Mr. Michael Adler",
-        "title": "Senior Vice President of Corporate Communications"
       },
       {
         "name": "Mr. Michael L. West",
@@ -8765,13 +8773,6 @@
         "totalPay": 2299671
       },
       {
-        "name": "Mr. Richard Steele",
-        "title": "Senior VP & General Counsel",
-        "age": 55,
-        "yearBorn": 1970,
-        "totalPay": 1205813
-      },
-      {
         "name": "Mr. Robert Scott Fauber",
         "title": "President, CEO & Director",
         "age": 55,
@@ -8779,10 +8780,12 @@
         "totalPay": 3368212
       },
       {
-        "name": "Ms. Maral Kazanjian",
-        "title": "Senior VP & Chief People Officer",
-        "age": 51,
-        "yearBorn": 1974
+        "name": "Ms. Atsi Sheth",
+        "title": "Chief Credit Officer"
+      },
+      {
+        "name": "Ms. Deepali Chawla",
+        "title": "Chief Treasury Officer"
       },
       {
         "name": "Ms. Noemie Clemence Heuland CPA",
@@ -8790,31 +8793,23 @@
         "age": 47,
         "yearBorn": 1978,
         "totalPay": 1894500
-      },
-      {
-        "name": "Ms. Shivani Kak",
-        "title": "Head of Investor Relations"
-      },
-      {
-        "name": "Ms. Tameka Brown Alsop P.M.P.",
-        "title": "Senior VP & Chief Administrative Officer"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.45,
-        "industryAvg": 25.28
+        "value": 29.74,
+        "industryAvg": 26.26
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.85,
-        "industryAvg": 7.75
+        "value": 10.29,
+        "industryAvg": 8.05
       },
       {
         "metric": "P/B Ratio",
-        "value": 24.63,
-        "industryAvg": 4.35
+        "value": 25.74,
+        "industryAvg": 4.55
       },
       {
         "metric": "ROE",

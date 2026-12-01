@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0369,
-      "ttmPe": 40.26,
-      "marketCap": 107215104000,
-      "psRatio": 11.35,
-      "pbRatio": 5.79,
-      "pegRatio": 0.81
+      "ttmPe": 43.11,
+      "marketCap": 114799424000,
+      "psRatio": 12.15,
+      "pbRatio": 6.19,
+      "pegRatio": 0.87
     },
     "profitability": {
       "roe": 1.68,
@@ -5955,49 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.14,
-      "costOfEquity": 24.22,
+      "wacc": 23.080000000000002,
+      "costOfEquity": 24.08,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.428,
-      "marketCap": 107215104000
+      "beta": 2.3981,
+      "marketCap": 114799424000
     },
     "beta": {
-      "beta5y": 2.428
+      "beta5y": 2.3981
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 83.4,
-        "high": 84.44,
-        "low": 76.08,
-        "close": 76.68,
-        "volume": 23315900
-      },
-      {
-        "date": "2025-11-21",
-        "open": 76.76,
-        "high": 78.92,
-        "low": 73.62,
-        "close": 77.45,
-        "volume": 16211000
-      },
-      {
-        "date": "2025-11-24",
-        "open": 78.49,
-        "high": 84.58,
-        "low": 78,
-        "close": 83.79,
-        "volume": 23945100
-      },
-      {
-        "date": "2025-11-25",
-        "open": 82.5,
-        "high": 83.81,
-        "low": 80.53,
-        "close": 83.43,
-        "volume": 11667900
-      },
       {
         "date": "2025-11-26",
         "open": 84.59,
@@ -7980,7 +7948,39 @@
         "high": 134.18,
         "low": 120.56,
         "close": 122.28,
-        "volume": 40302600
+        "volume": 40483400
+      },
+      {
+        "date": "2026-11-23",
+        "open": 145.97,
+        "high": 149.98,
+        "low": 139.26,
+        "close": 144.74,
+        "volume": 36890300
+      },
+      {
+        "date": "2026-11-24",
+        "open": 139.54,
+        "high": 140.75,
+        "low": 128.14,
+        "close": 131.57,
+        "volume": 28181700
+      },
+      {
+        "date": "2026-11-25",
+        "open": 122.84,
+        "high": 131.14,
+        "low": 117.8,
+        "close": 130.93,
+        "volume": 28713100
+      },
+      {
+        "date": "2026-11-27",
+        "open": 139.46,
+        "high": 141.82,
+        "low": 132.32,
+        "close": 140.54,
+        "volume": 18352700
       }
     ],
     "news": [
@@ -8025,19 +8025,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
-        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
         "title": "3 Hyped Up  Stocks with Mounting Challenges",
         "publisher": "StockStory",
         "reportDate": "2025-05-26",
         "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
+        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
         "type": "STORY"
       },
       {
@@ -8049,11 +8049,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
-        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
-        "publisher": "MT Newswires",
+        "uuid": "0ec29ba7-0bf8-37f6-973f-9f96816a4ebd",
+        "title": "Microchip Technology, Marvell Technology, onsemi, Amplitude, and Genesco Shares Are Soaring, What You Need To Know",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
+        "link": "https://finance.yahoo.com/news/microchip-technology-marvell-technology-onsemi-182802034.html",
         "type": "STORY"
       },
       {
@@ -8130,43 +8130,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.26,
-        "industryAvg": 15.74
+        "value": 43.11,
+        "industryAvg": 16.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.35,
-        "industryAvg": 7.71
+        "value": 12.15,
+        "industryAvg": 8.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.79,
-        "industryAvg": 7
+        "value": 6.19,
+        "industryAvg": 7.54
       },
       {
         "metric": "ROE",
         "value": 1.68,
-        "industryAvg": 59.64
+        "industryAvg": 59.63
       },
       {
         "metric": "ROA",
         "value": 1.13,
-        "industryAvg": 42.55
+        "industryAvg": 42.54
       },
       {
         "metric": "Gross Margin",
         "value": 53.14,
-        "industryAvg": 68.32000000000001
+        "industryAvg": 68.31
       },
       {
         "metric": "EBITDA Margin",
         "value": 28.03,
-        "industryAvg": 81.53
+        "industryAvg": 81.51
       },
       {
         "metric": "Net Margin",
         "value": 11.24,
-        "industryAvg": 56.769999999999996
+        "industryAvg": 56.76
       }
     ]
   }

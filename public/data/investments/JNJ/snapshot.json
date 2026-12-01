@@ -1,10 +1,10 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 41.03,
+      "ttmPe": 41.79,
       "pegRatio": 0.45,
-      "marketCap": 651053205460,
-      "psRatio": 6.55,
-      "pbRatio": 7.99
+      "marketCap": 663185080180,
+      "psRatio": 6.68,
+      "pbRatio": 8.13
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,49 +6077,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.08,
-      "costOfEquity": 6.4799999999999995,
+      "wacc": 6.069999999999999,
+      "costOfEquity": 6.460000000000001,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.196,
-      "marketCap": 651053205460
+      "beta": 0.1921,
+      "marketCap": 663185080180
     },
     "beta": {
-      "beta5y": 0.196
+      "beta5y": 0.1921
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 202,
-        "high": 204.51,
-        "low": 201.57,
-        "close": 203.07,
-        "volume": 10612600
-      },
-      {
-        "date": "2025-11-21",
-        "open": 203.96,
-        "high": 206.94,
-        "low": 202.99,
-        "close": 203.9,
-        "volume": 13189100
-      },
-      {
-        "date": "2025-11-24",
-        "open": 203.71,
-        "high": 206.12,
-        "low": 203,
-        "close": 206.05,
-        "volume": 14803900
-      },
-      {
-        "date": "2025-11-25",
-        "open": 205.18,
-        "high": 207.72,
-        "low": 205.18,
-        "close": 206.67,
-        "volume": 10275300
-      },
       {
         "date": "2025-11-26",
         "open": 206.49,
@@ -8103,6 +8071,38 @@
         "low": 269.47,
         "close": 270.47,
         "volume": 11919300
+      },
+      {
+        "date": "2026-11-23",
+        "open": 269.85,
+        "high": 272.4,
+        "low": 267.36,
+        "close": 270.05,
+        "volume": 9914600
+      },
+      {
+        "date": "2026-11-24",
+        "open": 269.99,
+        "high": 276.85,
+        "low": 268.08,
+        "close": 276.46,
+        "volume": 7312500
+      },
+      {
+        "date": "2026-11-25",
+        "open": 278.32,
+        "high": 279.88,
+        "low": 273.45,
+        "close": 273.94,
+        "volume": 9054600
+      },
+      {
+        "date": "2026-11-27",
+        "open": 272.86,
+        "high": 276.92,
+        "low": 272.62,
+        "close": 275.51,
+        "volume": 3271000
       }
     ],
     "news": [
@@ -8163,19 +8163,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bef36d82-18df-3b8a-b1d3-cbe5aec53f90",
-        "title": "The Zacks Analyst Blog Highlights Amazon, Johnson & Johnson, Cisco Systems and NeurAxis",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-amazon-084900432.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "805043bf-ab7d-346e-b3c8-0163ff94cf2f",
         "title": "Top Stock Reports for Amazon.com, Johnson & Johnson & Cisco Systems",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/top-stock-reports-amazon-com-210200739.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bef36d82-18df-3b8a-b1d3-cbe5aec53f90",
+        "title": "The Zacks Analyst Blog Highlights Amazon, Johnson & Johnson, Cisco Systems and NeurAxis",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-amazon-084900432.html",
         "type": "STORY"
       },
       {
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 41.03,
-        "industryAvg": 29.02
+        "value": 41.79,
+        "industryAvg": 30.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.55,
-        "industryAvg": 4.94
+        "value": 6.68,
+        "industryAvg": 5.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.99,
-        "industryAvg": 6.06
+        "value": 8.13,
+        "industryAvg": 6.34
       },
       {
         "metric": "ROE",

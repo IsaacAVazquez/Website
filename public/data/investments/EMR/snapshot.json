@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-11-20T17:30:02.333183+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-20T17:30:02.333183+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 32.98,
-      "marketCap": 87909280000,
-      "psRatio": 4.63,
-      "pbRatio": 4.24,
+      "ttmPe": 32.9,
+      "marketCap": 87702894000,
+      "psRatio": 4.62,
+      "pbRatio": 4.23,
       "pegRatio": 1.83
     },
     "profitability": {
@@ -6487,49 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.559999999999999,
-      "costOfEquity": 14.31,
+      "wacc": 12.6,
+      "costOfEquity": 14.360000000000001,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1845,
-      "marketCap": 87909280000
+      "beta": 1.1864,
+      "marketCap": 87702894000
     },
     "beta": {
-      "beta5y": 1.1845
+      "beta5y": 1.1864
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 129.96,
-        "high": 131.19,
-        "low": 123.38,
-        "close": 123.72,
-        "volume": 2930200
-      },
-      {
-        "date": "2025-11-21",
-        "open": 124.1,
-        "high": 129.35,
-        "low": 123.67,
-        "close": 128.22,
-        "volume": 3667900
-      },
-      {
-        "date": "2025-11-24",
-        "open": 128.88,
-        "high": 130.21,
-        "low": 127.24,
-        "close": 128.62,
-        "volume": 2982700
-      },
-      {
-        "date": "2025-11-25",
-        "open": 128.94,
-        "high": 132.39,
-        "low": 128.63,
-        "close": 130.9,
-        "volume": 2357300
-      },
       {
         "date": "2025-11-26",
         "open": 131.52,
@@ -8513,6 +8481,38 @@
         "low": 150.36,
         "close": 150.93,
         "volume": 3458000
+      },
+      {
+        "date": "2026-11-23",
+        "open": 158.84,
+        "high": 161.22,
+        "low": 157.16,
+        "close": 158.31,
+        "volume": 3076100
+      },
+      {
+        "date": "2026-11-24",
+        "open": 156.76,
+        "high": 158.11,
+        "low": 153.87,
+        "close": 156.98,
+        "volume": 2781200
+      },
+      {
+        "date": "2026-11-25",
+        "open": 152.73,
+        "high": 157.96,
+        "low": 150.04,
+        "close": 157.23,
+        "volume": 2982500
+      },
+      {
+        "date": "2026-11-27",
+        "open": 160.42,
+        "high": 162.81,
+        "low": 159.72,
+        "close": 162.29,
+        "volume": 1503300
       }
     ],
     "news": [
@@ -8557,19 +8557,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
-        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
         "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
+        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
         "type": "STORY"
       },
       {
@@ -8589,19 +8589,15 @@
         "type": "STORY"
       },
       {
-        "uuid": "db47beb6-8992-35e3-8b08-5069a876a9cf",
-        "title": "Q1 Earnings Outperformers: SmartRent (NYSE:SMRT) And The Rest Of The Internet of Things Stocks",
+        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
+        "title": "3 Large-Cap Stocks in Hot Water",
         "publisher": "StockStory",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-smartrent-nyse-033437919.html",
+        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
         "type": "STORY"
       }
     ],
     "officers": [
-      {
-        "name": "Doug Ashby",
-        "title": "Director of Investor Relations"
-      },
       {
         "name": "Mr. Michael Tang",
         "title": "Senior VP, Secretary & Chief Legal Officer",
@@ -8628,6 +8624,12 @@
         "title": "Senior VP & Chief People Officer",
         "age": 47,
         "yearBorn": 1978
+      },
+      {
+        "name": "Mr. Peter Zornio",
+        "title": "Senior Vice President",
+        "age": 61,
+        "yearBorn": 1964
       },
       {
         "name": "Mr. Ram R. Krishnan",
@@ -8663,18 +8665,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.98,
-        "industryAvg": 27.29
+        "value": 32.9,
+        "industryAvg": 24.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.63,
-        "industryAvg": 3.02
+        "value": 4.62,
+        "industryAvg": 2.99
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.24,
-        "industryAvg": 5.25
+        "value": 4.23,
+        "industryAvg": 5.36
       },
       {
         "metric": "ROE",
@@ -8684,7 +8686,7 @@
       {
         "metric": "ROA",
         "value": 1.79,
-        "industryAvg": 6.78
+        "industryAvg": 6.79
       },
       {
         "metric": "Gross Margin",
@@ -8699,7 +8701,7 @@
       {
         "metric": "Net Margin",
         "value": 14.42,
-        "industryAvg": 10.71
+        "industryAvg": 10.72
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 23.98,
-      "marketCap": 240166381162,
-      "psRatio": 7.79,
-      "pbRatio": 9.37,
-      "pegRatio": 0.56
+      "ttmPe": 24.66,
+      "marketCap": 246951638932,
+      "psRatio": 8.01,
+      "pbRatio": 9.64,
+      "pegRatio": 0.57
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,49 +6401,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.990000000000002,
-      "costOfEquity": 18.48,
+      "wacc": 18.01,
+      "costOfEquity": 18.490000000000002,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.7056,
-      "marketCap": 240166381162
+      "beta": 1.7002,
+      "marketCap": 246951638932
     },
     "beta": {
-      "beta5y": 1.7056
+      "beta5y": 1.7002
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 238.79,
-        "high": 240.76,
-        "low": 218.96,
-        "close": 220.23,
-        "volume": 9264000
-      },
-      {
-        "date": "2025-11-21",
-        "open": 219.2,
-        "high": 228.16,
-        "low": 215.5,
-        "close": 224.01,
-        "volume": 8596800
-      },
-      {
-        "date": "2025-11-24",
-        "open": 222.86,
-        "high": 233.2,
-        "low": 222.86,
-        "close": 230.91,
-        "volume": 8806600
-      },
-      {
-        "date": "2025-11-25",
-        "open": 237.55,
-        "high": 244.62,
-        "low": 233.14,
-        "close": 242.46,
-        "volume": 8330300
-      },
       {
         "date": "2025-11-26",
         "open": 242.83,
@@ -8426,7 +8394,39 @@
         "high": 330.5,
         "low": 300.62,
         "close": 302.63,
-        "volume": 14169700
+        "volume": 14260200
+      },
+      {
+        "date": "2026-11-23",
+        "open": 351.92,
+        "high": 352.91,
+        "low": 335.46,
+        "close": 346.87,
+        "volume": 12440500
+      },
+      {
+        "date": "2026-11-24",
+        "open": 334.59,
+        "high": 337.05,
+        "low": 313.83,
+        "close": 323.76,
+        "volume": 8429100
+      },
+      {
+        "date": "2026-11-25",
+        "open": 300.72,
+        "high": 311.55,
+        "low": 289.47,
+        "close": 311.18,
+        "volume": 11719400
+      },
+      {
+        "date": "2026-11-27",
+        "open": 324.19,
+        "high": 324.99,
+        "low": 307.62,
+        "close": 322.04,
+        "volume": 4966000
       }
     ],
     "news": [
@@ -8471,6 +8471,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "1240d72c-3206-3a07-af7d-a9d81c958fbc",
+        "title": "Unlocking Applied Materials (AMAT) International Revenues: Trends, Surprises, and Prospects",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/unlocking-applied-materials-amat-international-131507193.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
         "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
         "publisher": "Zacks",
@@ -8484,14 +8492,6 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "1240d72c-3206-3a07-af7d-a9d81c958fbc",
-        "title": "Unlocking Applied Materials (AMAT) International Revenues: Trends, Surprises, and Prospects",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/unlocking-applied-materials-amat-international-131507193.html",
         "type": "STORY"
       },
       {
@@ -8580,23 +8580,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.98,
-        "industryAvg": 29.25
+        "value": 24.66,
+        "industryAvg": 30.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.79,
-        "industryAvg": 8.58
+        "value": 8.01,
+        "industryAvg": 8.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.37,
-        "industryAvg": 11.85
+        "value": 9.64,
+        "industryAvg": 12.05
       },
       {
         "metric": "ROE",
         "value": 10.25,
-        "industryAvg": 43.169999999999995
+        "industryAvg": 43.18
       },
       {
         "metric": "ROA",

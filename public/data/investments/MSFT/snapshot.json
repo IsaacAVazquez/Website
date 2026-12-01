@@ -1,10 +1,10 @@
 {
   "symbol": "MSFT",
-  "lastUpdated": "2026-11-24T20:01:11.907403+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-24T20:01:11.907403+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 19.1482,
-      "ttmPe": 25.3,
-      "marketCap": 3598530040000,
-      "psRatio": 10.39,
-      "pbRatio": 7.65,
-      "pegRatio": 0.78
+      "ttmPe": 25.74,
+      "marketCap": 3660396950000,
+      "psRatio": 10.57,
+      "pbRatio": 7.78,
+      "pegRatio": 0.8
     },
     "profitability": {
       "roe": 8.02,
@@ -6116,49 +6116,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.879999999999999,
-      "costOfEquity": 13.059999999999999,
+      "wacc": 13.04,
+      "costOfEquity": 13.22,
       "costOfDebt": 1.52,
       "taxRate": 20,
-      "beta": 1.0241,
-      "marketCap": 3598530040000
+      "beta": 1.0446,
+      "marketCap": 3660396950000
     },
     "beta": {
-      "beta5y": 1.0241
+      "beta5y": 1.0446
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 492.71,
-        "high": 493.57,
-        "low": 475.5,
-        "close": 478.43,
-        "volume": 26802500
-      },
-      {
-        "date": "2025-11-21",
-        "open": 478.5,
-        "high": 478.92,
-        "low": 468.27,
-        "close": 472.12,
-        "volume": 31769200
-      },
-      {
-        "date": "2025-11-24",
-        "open": 475,
-        "high": 476.9,
-        "low": 468.02,
-        "close": 474,
-        "volume": 34421000
-      },
-      {
-        "date": "2025-11-25",
-        "open": 474.07,
-        "high": 479.15,
-        "low": 464.89,
-        "close": 476.99,
-        "volume": 28019800
-      },
       {
         "date": "2025-11-26",
         "open": 486.31,
@@ -8141,7 +8109,39 @@
         "high": 503.8,
         "low": 481.03,
         "close": 484.52,
-        "volume": 47123700
+        "volume": 47200000
+      },
+      {
+        "date": "2026-11-23",
+        "open": 506.06,
+        "high": 509.15,
+        "low": 492.02,
+        "close": 492.5,
+        "volume": 30404400
+      },
+      {
+        "date": "2026-11-24",
+        "open": 490.13,
+        "high": 501.82,
+        "low": 488.43,
+        "close": 496.13,
+        "volume": 23104500
+      },
+      {
+        "date": "2026-11-25",
+        "open": 485.23,
+        "high": 493.44,
+        "low": 477.39,
+        "close": 489.93,
+        "volume": 26759500
+      },
+      {
+        "date": "2026-11-27",
+        "open": 499.76,
+        "high": 500.47,
+        "low": 488.83,
+        "close": 492.85,
+        "volume": 12489400
       }
     ],
     "news": [
@@ -8178,19 +8178,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
-        "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
         "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
+        "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
         "type": "STORY"
       },
       {
@@ -8290,28 +8290,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.3,
-        "industryAvg": 28.68
+        "value": 25.74,
+        "industryAvg": 29.62
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.39,
-        "industryAvg": 6.56
+        "value": 10.57,
+        "industryAvg": 7
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.65,
-        "industryAvg": 7.1
+        "value": 7.78,
+        "industryAvg": 7.56
       },
       {
         "metric": "ROE",
         "value": 8.02,
-        "industryAvg": 25.790000000000003
+        "industryAvg": 25.8
       },
       {
         "metric": "ROA",
         "value": 4.760000000000001,
-        "industryAvg": 10.13
+        "industryAvg": 10.14
       },
       {
         "metric": "Gross Margin",
@@ -8326,7 +8326,7 @@
       {
         "metric": "Net Margin",
         "value": 39.69,
-        "industryAvg": 20.5
+        "industryAvg": 20.51
       }
     ]
   }

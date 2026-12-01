@@ -1,10 +1,10 @@
 {
   "symbol": "TMO",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-20"
+      "price": "2026-11-27"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 18.9551,
-      "ttmPe": 35.32,
-      "pegRatio": 4.14,
-      "marketCap": 247560607242,
-      "psRatio": 5.23,
-      "pbRatio": 4.52
+      "ttmPe": 36.03,
+      "pegRatio": 4.22,
+      "marketCap": 252552195792,
+      "psRatio": 5.33,
+      "pbRatio": 4.61
     },
     "profitability": {
       "roe": 3.2,
@@ -5790,49 +5790,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.84,
-      "costOfEquity": 11.35,
+      "wacc": 10.02,
+      "costOfEquity": 11.53,
       "costOfDebt": 1.01,
       "taxRate": 17,
-      "beta": 0.8086,
-      "marketCap": 247560607242
+      "beta": 0.8311,
+      "marketCap": 252552195792
     },
     "beta": {
-      "beta5y": 0.8086
+      "beta5y": 0.8311
     },
     "price": [
-      {
-        "date": "2025-11-20",
-        "open": 573.35,
-        "high": 580.45,
-        "low": 568.46,
-        "close": 572.74,
-        "volume": 1167800
-      },
-      {
-        "date": "2025-11-21",
-        "open": 573,
-        "high": 589.85,
-        "low": 569.55,
-        "close": 587.48,
-        "volume": 1933500
-      },
-      {
-        "date": "2025-11-24",
-        "open": 586.45,
-        "high": 587.92,
-        "low": 579.1,
-        "close": 586.07,
-        "volume": 1803100
-      },
-      {
-        "date": "2025-11-25",
-        "open": 582.2,
-        "high": 602.32,
-        "low": 581.8,
-        "close": 597.78,
-        "volume": 1803400
-      },
       {
         "date": "2025-11-26",
         "open": 593.43,
@@ -7816,23 +7784,55 @@
         "low": 667.94,
         "close": 669.54,
         "volume": 2360600
+      },
+      {
+        "date": "2026-11-23",
+        "open": 689.71,
+        "high": 695.64,
+        "low": 681,
+        "close": 688.08,
+        "volume": 1694000
+      },
+      {
+        "date": "2026-11-24",
+        "open": 688.25,
+        "high": 710,
+        "low": 688.25,
+        "close": 695.62,
+        "volume": 1719300
+      },
+      {
+        "date": "2026-11-25",
+        "open": 678.76,
+        "high": 692.09,
+        "low": 669.91,
+        "close": 685.52,
+        "volume": 1642800
+      },
+      {
+        "date": "2026-11-27",
+        "open": 687.99,
+        "high": 688.84,
+        "low": 674.44,
+        "close": 683.04,
+        "volume": 1001900
       }
     ],
     "news": [
-      {
-        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
-        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
-        "type": "STORY"
-      },
       {
         "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
         "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
+        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
         "type": "STORY"
       },
       {
@@ -7876,19 +7876,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6474059a-fb5c-368d-9798-b6635a4de69a",
-        "title": "Thermo Fisher Scientific Inc. (TMO): Among Billionaire Quants’ Two Sigma’s Stock Picks with Huge Upside Potential",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/thermo-fisher-scientific-inc-tmo-073441075.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "58ff33dd-c95d-3b8e-8100-f5eda7e8caff",
         "title": "Spotting Winners: Sotera Health Company (NASDAQ:SHC) And Research Tools & Consumables Stocks In Q1",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/spotting-winners-sotera-health-company-033323533.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6474059a-fb5c-368d-9798-b6635a4de69a",
+        "title": "Thermo Fisher Scientific Inc. (TMO): Among Billionaire Quants’ Two Sigma’s Stock Picks with Huge Upside Potential",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/thermo-fisher-scientific-inc-tmo-073441075.html",
         "type": "STORY"
       },
       {
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.32,
-        "industryAvg": 37.29
+        "value": 36.03,
+        "industryAvg": 38.53
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.23,
-        "industryAvg": 4.96
+        "value": 5.33,
+        "industryAvg": 5.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.52,
-        "industryAvg": 4.37
+        "value": 4.61,
+        "industryAvg": 4.53
       },
       {
         "metric": "ROE",
@@ -7989,7 +7989,7 @@
       {
         "metric": "EBITDA Margin",
         "value": 27.439999999999998,
-        "industryAvg": 21.42
+        "industryAvg": 21.43
       },
       {
         "metric": "Net Margin",
