@@ -1,10 +1,10 @@
 {
   "symbol": "WDAY",
-  "lastUpdated": "2026-11-24T20:01:11.907403+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-24T20:01:11.907403+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-24"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -33,18 +33,18 @@
       "industry": "Software-Application",
       "sector": "Technology",
       "longBusinessSummary": "Workday, Inc. provides enterprise cloud applications in the United States and internationally. The company offers a suite of financial management applications to maintain accounting information; manage financial processes, such as payables and receivables; identify real-time financial, operational, and management insights; perform financial consolidation; reduce time-to-close; promote internal control and auditability; and achieve consistency across finance operations. It also provides spend management solutions that help organizations to streamline supplier selection and contract management, build and execute sourcing events, such as requests for proposals, and manage indirect spend; expense management solutions to submit and approve expenses; and a suite of human capital management applications that enables HR teams to hire, onboard, pay, develop, reskill, and provide employee experiences. In addition, the company offers planning applications. Further, it provides supply chain and inventory solutions to healthcare organizations; solutions to manage the end-to-end student and faculty lifecycle; Workday Extend for customers and their developers to build custom applications. The company serves the professional and business services, financial services, healthcare, manufacturing, media, education, government, technology, media, retail, and hospitality industries. It sells its solutions through its direct sales organization. The company was formerly known as North Tahoe Power Tools, Inc. and changed its name to Workday, Inc. in July 2005. Workday, Inc. was incorporated in 2005 and is headquartered in Pleasanton, California.",
-      "fullTimeEmployees": 20896,
+      "fullTimeEmployees": 20941,
       "website": "https://www.workday.com",
       "shortName": "Workday, Inc.",
       "longName": "Workday, Inc."
     },
     "fundamentals": {
-      "ttmEps": 4.9274,
-      "ttmPe": 35.42,
-      "marketCap": 42059320000,
-      "psRatio": 4.14,
-      "pbRatio": 6.51,
-      "pegRatio": 0.17
+      "ttmEps": 4.9529,
+      "ttmPe": 36.73,
+      "marketCap": 43481270000,
+      "psRatio": 4.28,
+      "pbRatio": 6.73,
+      "pegRatio": 13.5
     },
     "profitability": {
       "roe": 9.62,
@@ -81,7 +81,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 204.05
+        "yoyGrowth": 2.7199999999999998
       }
     ],
     "income_statement": {
@@ -5792,33 +5792,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.98,
-      "costOfEquity": 13.020000000000001,
+      "wacc": 12,
+      "costOfEquity": 13,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.0191,
-      "marketCap": 42059320000
+      "beta": 1.0164,
+      "marketCap": 43481270000
     },
     "beta": {
-      "beta5y": 1.0191
+      "beta5y": 1.0164
     },
     "price": [
-      {
-        "date": "2025-11-24",
-        "open": 225.73,
-        "high": 228.43,
-        "low": 223.18,
-        "close": 226.64,
-        "volume": 3999600
-      },
-      {
-        "date": "2025-11-25",
-        "open": 226.6,
-        "high": 236.8,
-        "low": 225.8,
-        "close": 233.69,
-        "volume": 5326500
-      },
       {
         "date": "2025-11-26",
         "open": 215.34,
@@ -7817,7 +7801,23 @@
         "high": 185,
         "low": 174.23,
         "close": 179.23,
-        "volume": 4002300
+        "volume": 4037000
+      },
+      {
+        "date": "2026-11-25",
+        "open": 177.31,
+        "high": 185.98,
+        "low": 173,
+        "close": 180.44,
+        "volume": 4118900
+      },
+      {
+        "date": "2026-11-27",
+        "open": 179.38,
+        "high": 185.1,
+        "low": 178.8,
+        "close": 181.93,
+        "volume": 1272600
       }
     ],
     "news": [
@@ -7894,12 +7894,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "3cde1379-a5ed-38e8-912f-564b5cfa411a",
-        "title": "Quantum stocks, MNTN IPO, Workday earnings: Trending tickers",
-        "publisher": "Yahoo Finance Video",
+        "uuid": "a8a7c6bc-d151-3b29-bb14-3b60f20774ca",
+        "title": "Workday Q1 Earnings Beat Estimates on Solid Revenue Growth",
+        "publisher": "Zacks",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/video/quantum-stocks-mntn-ipo-workday-144923004.html",
-        "type": "VIDEO"
+        "link": "https://finance.yahoo.com/news/workday-q1-earnings-beat-estimates-154200149.html",
+        "type": "STORY"
       }
     ],
     "officers": [
@@ -7968,33 +7968,33 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.42,
-        "industryAvg": 24.77
+        "value": 36.73,
+        "industryAvg": 26.91
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.14,
-        "industryAvg": 4.27
+        "value": 4.28,
+        "industryAvg": 4.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.51,
-        "industryAvg": 4.45
+        "value": 6.73,
+        "industryAvg": 4.88
       },
       {
         "metric": "ROE",
         "value": 9.62,
-        "industryAvg": -0.69
+        "industryAvg": -0.67
       },
       {
         "metric": "ROA",
         "value": 3.9600000000000004,
-        "industryAvg": -0.38999999999999996
+        "industryAvg": -0.38
       },
       {
         "metric": "Gross Margin",
         "value": 75.39,
-        "industryAvg": 63.519999999999996
+        "industryAvg": 63.51
       },
       {
         "metric": "EBITDA Margin",
@@ -8004,7 +8004,7 @@
       {
         "metric": "Net Margin",
         "value": 23.86,
-        "industryAvg": -0.9400000000000001
+        "industryAvg": -0.9199999999999999
       }
     ]
   }

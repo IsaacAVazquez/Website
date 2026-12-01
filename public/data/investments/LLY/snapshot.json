@@ -1,10 +1,10 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-11-21T16:41:14.374058+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-21T16:41:14.374058+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-24"
+      "price": "2026-11-27"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 58.02,
+      "ttmPe": 59.97,
       "pegRatio": 1.54,
-      "marketCap": 1267899932000,
-      "psRatio": 14.66,
-      "pbRatio": 31.48
+      "marketCap": 1310508056000,
+      "psRatio": 15.16,
+      "pbRatio": 32.54
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,33 +6202,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.9799999999999995,
-      "costOfEquity": 8.24,
+      "wacc": 7.84,
+      "costOfEquity": 8.08,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.4178,
-      "marketCap": 1267899932000
+      "beta": 0.3959,
+      "marketCap": 1310508056000
     },
     "beta": {
-      "beta5y": 0.4178
+      "beta5y": 0.3959
     },
     "price": [
-      {
-        "date": "2025-11-24",
-        "open": 1056.77,
-        "high": 1075.72,
-        "low": 1049.38,
-        "close": 1070.16,
-        "volume": 5497200
-      },
-      {
-        "date": "2025-11-25",
-        "open": 1075.83,
-        "high": 1111.11,
-        "low": 1073.25,
-        "close": 1109.9399,
-        "volume": 4181500
-      },
       {
         "date": "2025-11-26",
         "open": 1102,
@@ -8228,6 +8212,22 @@
         "low": 1369.84,
         "close": 1407.59,
         "volume": 3081000
+      },
+      {
+        "date": "2026-11-25",
+        "open": 1405,
+        "high": 1412.99,
+        "low": 1370.76,
+        "close": 1392.22,
+        "volume": 2927400
+      },
+      {
+        "date": "2026-11-27",
+        "open": 1387.98,
+        "high": 1404.28,
+        "low": 1383,
+        "close": 1392.38,
+        "volume": 1761400
       }
     ],
     "news": [
@@ -8256,19 +8256,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
-        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
         "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
+        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
         "type": "STORY"
       },
       {
@@ -8304,11 +8304,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "25da5773-f641-3465-b822-ea6b73672626",
-        "title": "How to Play the Biotech Meltdown in the Age of RFK Jr. and Tariffs",
-        "publisher": "The Wall Street Journal",
+        "uuid": "774a1898-ee7f-3b25-b70e-2c4a539fb1dd",
+        "title": "Select Medical, Phreesia, Eli Lilly, Pfizer, and Brink's Shares Are Falling, What You Need To Know",
+        "publisher": "StockStory",
         "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/m/25da5773-f641-3465-b822-ea6b73672626/how-to-play-the-biotech.html",
+        "link": "https://finance.yahoo.com/news/select-medical-phreesia-eli-lilly-171104703.html",
         "type": "STORY"
       }
     ],
@@ -8379,18 +8379,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 58.02,
-        "industryAvg": 29.02
+        "value": 59.97,
+        "industryAvg": 30.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.66,
-        "industryAvg": 4.94
+        "value": 15.16,
+        "industryAvg": 5.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 31.48,
-        "industryAvg": 6.06
+        "value": 32.54,
+        "industryAvg": 6.34
       },
       {
         "metric": "ROE",

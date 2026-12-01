@@ -1,10 +1,10 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-11-25T19:08:50.574547+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-25T19:08:50.574547+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-24"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 89.86,
-      "marketCap": 674456640000,
-      "psRatio": 14.84,
-      "pbRatio": 9.86,
-      "pegRatio": 0.97
+      "ttmPe": 88.28,
+      "marketCap": 662640960000,
+      "psRatio": 14.58,
+      "pbRatio": 9.69,
+      "pegRatio": 0.95
     },
     "profitability": {
       "roe": 3.58,
@@ -6209,33 +6209,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24.97,
-      "costOfEquity": 25.290000000000003,
+      "wacc": 25.1,
+      "costOfEquity": 25.430000000000003,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.5609,
-      "marketCap": 674456640000
+      "beta": 2.566,
+      "marketCap": 662640960000
     },
     "beta": {
-      "beta5y": 2.5609
+      "beta5y": 2.566
     },
     "price": [
-      {
-        "date": "2025-11-24",
-        "open": 207.16,
-        "high": 217.13,
-        "low": 205.85,
-        "close": 215.05,
-        "volume": 46749600
-      },
-      {
-        "date": "2025-11-25",
-        "open": 201.48,
-        "high": 206.58,
-        "low": 194.28,
-        "close": 206.13,
-        "volume": 69773500
-      },
       {
         "date": "2025-11-26",
         "open": 210.05,
@@ -8234,7 +8218,23 @@
         "high": 428.87,
         "low": 396.01,
         "close": 413.27,
-        "volume": 46075500
+        "volume": 46230400
+      },
+      {
+        "date": "2026-11-25",
+        "open": 382.89,
+        "high": 407.77,
+        "low": 370.4,
+        "close": 406.03,
+        "volume": 51632000
+      },
+      {
+        "date": "2026-11-27",
+        "open": 420.27,
+        "high": 426.88,
+        "low": 398.59,
+        "close": 424.54,
+        "volume": 22329200
       }
     ],
     "news": [
@@ -8373,18 +8373,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 89.86,
-        "industryAvg": 17.34
+        "value": 88.28,
+        "industryAvg": 16.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.84,
-        "industryAvg": 8.48
+        "value": 14.58,
+        "industryAvg": 8.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.86,
-        "industryAvg": 7.72
+        "value": 9.69,
+        "industryAvg": 7.54
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-11-24T20:01:11.907403+00:00",
+  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-24T20:01:11.907403+00:00",
+    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
     "sections": {
-      "price": "2026-11-24"
+      "price": "2026-11-27"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 9.53,
+      "ttmPe": 10.35,
       "pegRatio": 0.13,
-      "marketCap": 126541124870,
-      "psRatio": 2.5,
-      "pbRatio": 3.83
+      "marketCap": 137415229995,
+      "psRatio": 2.72,
+      "pbRatio": 4.16
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,33 +6359,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.15,
-      "costOfEquity": 10.48,
+      "wacc": 9.17,
+      "costOfEquity": 10.39,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6993,
-      "marketCap": 126541124870
+      "beta": 0.6872,
+      "marketCap": 137415229995
     },
     "beta": {
-      "beta5y": 0.6993
+      "beta5y": 0.6872
     },
     "price": [
-      {
-        "date": "2025-11-24",
-        "open": 43.43,
-        "high": 45.22,
-        "low": 43.08,
-        "close": 44.97,
-        "volume": 73618700
-      },
-      {
-        "date": "2025-11-25",
-        "open": 45.98,
-        "high": 47.21,
-        "low": 45.94,
-        "close": 47.06,
-        "volume": 30458600
-      },
       {
         "date": "2025-11-26",
         "open": 48.53,
@@ -8385,6 +8369,22 @@
         "low": 39.31,
         "close": 40.31,
         "volume": 9325000
+      },
+      {
+        "date": "2026-11-25",
+        "open": 40.27,
+        "high": 41.29,
+        "low": 39.93,
+        "close": 40.97,
+        "volume": 10266900
+      },
+      {
+        "date": "2026-11-27",
+        "open": 40.6,
+        "high": 41.27,
+        "low": 40.58,
+        "close": 41.07,
+        "volume": 5904400
       }
     ],
     "news": [
@@ -8413,19 +8413,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4d2bbcd6-b191-3dbc-8487-70b5b09eb0a4",
-        "title": "Lexicon Pharmaceuticals Enters License Agreement With Novo Nordisk for Obesity Drug; Shares Jump",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-28",
-        "link": "https://finance.yahoo.com/news/lexicon-pharmaceuticals-enters-license-agreement-121107728.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1ff404cb-1787-3b95-9a69-2a731fe8b761",
         "title": "Novo gains Lexicon obesity drug; CRISPR COO to step down",
         "publisher": "BioPharma Dive",
         "reportDate": "2025-03-28",
         "link": "https://finance.yahoo.com/m/1ff404cb-1787-3b95-9a69-2a731fe8b761/novo-gains-lexicon-obesity.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4d2bbcd6-b191-3dbc-8487-70b5b09eb0a4",
+        "title": "Lexicon Pharmaceuticals Enters License Agreement With Novo Nordisk for Obesity Drug; Shares Jump",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-28",
+        "link": "https://finance.yahoo.com/news/lexicon-pharmaceuticals-enters-license-agreement-121107728.html",
         "type": "STORY"
       },
       {
@@ -8445,19 +8445,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
-        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9c58c7ad-37f3-34e6-b08e-047ba5eb4c67",
         "title": "LXRX Stock Moves Up 30% in a Week: What is Driving This Rally?",
         "publisher": "Zacks",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/news/lxrx-stock-moves-30-week-141800883.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
+        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.53,
-        "industryAvg": 29.01
+        "value": 10.35,
+        "industryAvg": 30.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.5,
-        "industryAvg": 4.93
+        "value": 2.72,
+        "industryAvg": 5.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.83,
-        "industryAvg": 6.06
+        "value": 4.16,
+        "industryAvg": 6.34
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-11-25T19:08:50.574547+00:00",
+  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-25T19:08:50.574547+00:00",
+    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
     "sections": {
-      "price": "2026-11-24"
+      "price": "2026-11-27"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 35.97,
-      "marketCap": 69784192030,
-      "psRatio": 8.23,
-      "pbRatio": 15.75,
-      "pegRatio": 2.96
+      "ttmPe": 37.03,
+      "marketCap": 71848844235,
+      "psRatio": 8.48,
+      "pbRatio": 16.22,
+      "pegRatio": 3.05
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,33 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.31,
-      "costOfEquity": 11.87,
+      "wacc": 11.19,
+      "costOfEquity": 11.73,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8747,
-      "marketCap": 69784192030
+      "beta": 0.8579,
+      "marketCap": 71848844235
     },
     "beta": {
-      "beta5y": 0.8747
+      "beta5y": 0.8579
     },
     "price": [
-      {
-        "date": "2025-11-24",
-        "open": 390.45,
-        "high": 391.06,
-        "low": 381.07,
-        "close": 381.58,
-        "volume": 1090800
-      },
-      {
-        "date": "2025-11-25",
-        "open": 381.83,
-        "high": 388.9,
-        "low": 381.245,
-        "close": 385.14,
-        "volume": 653700
-      },
       {
         "date": "2025-11-26",
         "open": 384.18,
@@ -8262,6 +8246,22 @@
         "low": 394.08,
         "close": 397.82,
         "volume": 543100
+      },
+      {
+        "date": "2026-11-25",
+        "open": 404.44,
+        "high": 410.6,
+        "low": 400.342,
+        "close": 409.59,
+        "volume": 472500
+      },
+      {
+        "date": "2026-11-27",
+        "open": 409.82,
+        "high": 414.58,
+        "low": 408.59,
+        "close": 414.11,
+        "volume": 224200
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
-        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
+        "uuid": "af5baeca-6bbc-32dc-b0d0-cfcdf1ea283f",
+        "title": "Is DXP Enterprises (DXPE) Outperforming Other Industrial Products Stocks This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
+        "link": "https://finance.yahoo.com/news/dxp-enterprises-dxpe-outperforming-other-134003274.html",
         "type": "STORY"
       },
       {
-        "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
-        "title": "Zacks.com featured highlights Intuit and Ferrari",
+        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
+        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
+        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.97,
-        "industryAvg": 29.87
+        "value": 37.03,
+        "industryAvg": 29.92
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.23,
-        "industryAvg": 1.24
+        "value": 8.48,
+        "industryAvg": 1.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.75,
-        "industryAvg": 2.27
+        "value": 16.22,
+        "industryAvg": 2.28
       },
       {
         "metric": "ROE",
