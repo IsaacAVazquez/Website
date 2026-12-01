@@ -279,6 +279,26 @@
       },
       {
         "position": 14,
+        "playedGames": 13,
+        "won": 5,
+        "draw": 0,
+        "lost": 8,
+        "points": 15,
+        "goalsFor": 15,
+        "goalsAgainst": 24,
+        "goalDifference": -9,
+        "team": {
+          "id": "1076",
+          "name": "Coventry City FC",
+          "shortName": "Coventry City",
+          "tla": "COV",
+          "crest": "https://crests.football-data.org/1076.png",
+          "venue": null,
+          "accentColor": "#78D0F2"
+        }
+      },
+      {
+        "position": 15,
         "playedGames": 12,
         "won": 3,
         "draw": 3,
@@ -298,15 +318,15 @@
         }
       },
       {
-        "position": 15,
-        "playedGames": 12,
+        "position": 16,
+        "playedGames": 13,
         "won": 3,
         "draw": 3,
-        "lost": 6,
+        "lost": 7,
         "points": 12,
         "goalsFor": 17,
-        "goalsAgainst": 24,
-        "goalDifference": -7,
+        "goalsAgainst": 26,
+        "goalDifference": -9,
         "team": {
           "id": "349",
           "name": "Ipswich Town FC",
@@ -315,26 +335,6 @@
           "crest": "https://crests.football-data.org/349.png",
           "venue": null,
           "accentColor": "#3A64A3"
-        }
-      },
-      {
-        "position": 16,
-        "playedGames": 12,
-        "won": 4,
-        "draw": 0,
-        "lost": 8,
-        "points": 12,
-        "goalsFor": 13,
-        "goalsAgainst": 24,
-        "goalDifference": -11,
-        "team": {
-          "id": "1076",
-          "name": "Coventry City FC",
-          "shortName": "Coventry City",
-          "tla": "COV",
-          "crest": "https://crests.football-data.org/1076.png",
-          "venue": null,
-          "accentColor": "#78D0F2"
         }
       },
       {
@@ -419,6 +419,32 @@
       }
     ],
     "recentFixtures": [
+      {
+        "id": "560668",
+        "utcDate": "2026-12-01T20:00:00Z",
+        "status": "FINISHED",
+        "matchday": 13,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "1076",
+          "name": "Coventry City FC",
+          "shortName": "Coventry City",
+          "tla": "COV",
+          "crest": "https://crests.football-data.org/1076.png"
+        },
+        "awayTeam": {
+          "id": "349",
+          "name": "Ipswich Town FC",
+          "shortName": "Ipswich Town",
+          "tla": "IPS",
+          "crest": "https://crests.football-data.org/349.png"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "home": 2,
+          "away": 0
+        }
+      },
       {
         "id": "560654",
         "utcDate": "2026-11-29T16:30:00Z",
@@ -599,32 +625,6 @@
           "winner": "DRAW",
           "home": 2,
           "away": 2
-        }
-      },
-      {
-        "id": "560652",
-        "utcDate": "2026-11-28T15:00:00Z",
-        "status": "FINISHED",
-        "matchday": 12,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "341",
-          "name": "Leeds United FC",
-          "shortName": "Leeds United",
-          "tla": "LEE",
-          "crest": "https://crests.football-data.org/341.png"
-        },
-        "awayTeam": {
-          "id": "1076",
-          "name": "Coventry City FC",
-          "shortName": "Coventry City",
-          "tla": "COV",
-          "crest": "https://crests.football-data.org/1076.png"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "home": 3,
-          "away": 0
         }
       }
     ],
@@ -1160,9 +1160,13 @@
       {
         "matchday": 12,
         "totalGoals": 33
+      },
+      {
+        "matchday": 13,
+        "totalGoals": 2
       }
     ],
-    "generatedAt": "2026-12-01T02:12:10.287Z"
+    "generatedAt": "2026-12-01T22:41:08.340Z"
   },
   "teamSnapshots": {
     "57": {
@@ -1459,7 +1463,7 @@
         "goalsFor": 8,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "58": {
       "team": {
@@ -1755,7 +1759,7 @@
         "goalsFor": 9,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "61": {
       "team": {
@@ -2051,7 +2055,7 @@
         "goalsFor": 5,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "62": {
       "team": {
@@ -2347,7 +2351,7 @@
         "goalsFor": 5,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "63": {
       "team": {
@@ -2643,7 +2647,7 @@
         "goalsFor": 5,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "64": {
       "team": {
@@ -2939,7 +2943,7 @@
         "goalsFor": 10,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "65": {
       "team": {
@@ -3235,7 +3239,7 @@
         "goalsFor": 5,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "66": {
       "team": {
@@ -3531,7 +3535,7 @@
         "goalsFor": 4,
         "goalsAgainst": 17
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "67": {
       "team": {
@@ -3827,7 +3831,7 @@
         "goalsFor": 6,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "71": {
       "team": {
@@ -4123,7 +4127,7 @@
         "goalsFor": 2,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "73": {
       "team": {
@@ -4419,7 +4423,7 @@
         "goalsFor": 8,
         "goalsAgainst": 1
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "322": {
       "team": {
@@ -4715,7 +4719,7 @@
         "goalsFor": 8,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "341": {
       "team": {
@@ -5011,7 +5015,7 @@
         "goalsFor": 8,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "349": {
       "team": {
@@ -5029,6 +5033,32 @@
         "manager": "Gary O'Neil"
       },
       "recentFixtures": [
+        {
+          "id": "560668",
+          "utcDate": "2026-12-01T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "1076",
+            "name": "Coventry City FC",
+            "shortName": "Coventry City",
+            "tla": "COV",
+            "crest": "https://crests.football-data.org/1076.png"
+          },
+          "awayTeam": {
+            "id": "349",
+            "name": "Ipswich Town FC",
+            "shortName": "Ipswich Town",
+            "tla": "IPS",
+            "crest": "https://crests.football-data.org/349.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 2,
+            "away": 0
+          }
+        },
         {
           "id": "560653",
           "utcDate": "2026-11-28T17:30:00Z",
@@ -5132,61 +5162,9 @@
             "home": 2,
             "away": 2
           }
-        },
-        {
-          "id": "560620",
-          "utcDate": "2026-10-23T19:00:00Z",
-          "status": "FINISHED",
-          "matchday": 8,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "349",
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town",
-            "tla": "IPS",
-            "crest": "https://crests.football-data.org/349.png"
-          },
-          "awayTeam": {
-            "id": "351",
-            "name": "Nottingham Forest FC",
-            "shortName": "Nottingham",
-            "tla": "NOT",
-            "crest": "https://crests.football-data.org/351.png"
-          },
-          "score": {
-            "winner": "DRAW",
-            "home": 1,
-            "away": 1
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "560668",
-          "utcDate": "2026-12-01T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 13,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "1076",
-            "name": "Coventry City FC",
-            "shortName": "Coventry City",
-            "tla": "COV",
-            "crest": "https://crests.football-data.org/1076.png"
-          },
-          "awayTeam": {
-            "id": "349",
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town",
-            "tla": "IPS",
-            "crest": "https://crests.football-data.org/349.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "560674",
           "utcDate": "2026-12-05T15:00:00Z",
@@ -5290,24 +5268,50 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "560718",
+          "utcDate": "2026-12-30T20:15:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "349",
+            "name": "Ipswich Town FC",
+            "shortName": "Ipswich Town",
+            "tla": "IPS",
+            "crest": "https://crests.football-data.org/349.png"
+          },
+          "awayTeam": {
+            "id": "61",
+            "name": "Chelsea FC",
+            "shortName": "Chelsea",
+            "tla": "CHE",
+            "crest": "https://crests.football-data.org/61.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "L",
           "D",
           "L",
           "L",
-          "D",
           "D"
         ],
         "wins": 0,
-        "draws": 3,
-        "losses": 2,
-        "points": 3,
-        "goalsFor": 6,
-        "goalsAgainst": 9
+        "draws": 2,
+        "losses": 3,
+        "points": 2,
+        "goalsFor": 5,
+        "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "351": {
       "team": {
@@ -5603,7 +5607,7 @@
         "goalsFor": 7,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "354": {
       "team": {
@@ -5899,7 +5903,7 @@
         "goalsFor": 5,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "397": {
       "team": {
@@ -6195,7 +6199,7 @@
         "goalsFor": 3,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "402": {
       "team": {
@@ -6491,7 +6495,7 @@
         "goalsFor": 11,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "1044": {
       "team": {
@@ -6787,7 +6791,7 @@
         "goalsFor": 11,
         "goalsAgainst": 2
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     },
     "1076": {
       "team": {
@@ -6805,6 +6809,32 @@
         "manager": "Frank Lampard"
       },
       "recentFixtures": [
+        {
+          "id": "560668",
+          "utcDate": "2026-12-01T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "1076",
+            "name": "Coventry City FC",
+            "shortName": "Coventry City",
+            "tla": "COV",
+            "crest": "https://crests.football-data.org/1076.png"
+          },
+          "awayTeam": {
+            "id": "349",
+            "name": "Ipswich Town FC",
+            "shortName": "Ipswich Town",
+            "tla": "IPS",
+            "crest": "https://crests.football-data.org/349.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 2,
+            "away": 0
+          }
+        },
         {
           "id": "560652",
           "utcDate": "2026-11-28T15:00:00Z",
@@ -6908,61 +6938,9 @@
             "home": 3,
             "away": 1
           }
-        },
-        {
-          "id": "560618",
-          "utcDate": "2026-10-24T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 8,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "1076",
-            "name": "Coventry City FC",
-            "shortName": "Coventry City",
-            "tla": "COV",
-            "crest": "https://crests.football-data.org/1076.png"
-          },
-          "awayTeam": {
-            "id": "63",
-            "name": "Fulham FC",
-            "shortName": "Fulham",
-            "tla": "FUL",
-            "crest": "https://crests.football-data.org/63.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 0,
-            "away": 1
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "560668",
-          "utcDate": "2026-12-01T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 13,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "1076",
-            "name": "Coventry City FC",
-            "shortName": "Coventry City",
-            "tla": "COV",
-            "crest": "https://crests.football-data.org/1076.png"
-          },
-          "awayTeam": {
-            "id": "349",
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town",
-            "tla": "IPS",
-            "crest": "https://crests.football-data.org/349.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "560673",
           "utcDate": "2026-12-05T15:00:00Z",
@@ -7066,24 +7044,50 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "560713",
+          "utcDate": "2026-12-30T19:30:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "1076",
+            "name": "Coventry City FC",
+            "shortName": "Coventry City",
+            "tla": "COV",
+            "crest": "https://crests.football-data.org/1076.png"
+          },
+          "awayTeam": {
+            "id": "402",
+            "name": "Brentford FC",
+            "shortName": "Brentford",
+            "tla": "BRE",
+            "crest": "https://crests.football-data.org/402.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
           "W",
           "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
-        "wins": 2,
+        "wins": 3,
         "draws": 0,
-        "losses": 3,
-        "points": 6,
-        "goalsFor": 7,
-        "goalsAgainst": 10
+        "losses": 2,
+        "points": 9,
+        "goalsFor": 9,
+        "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-01T02:12:10.287Z"
+      "generatedAt": "2026-12-01T22:41:08.340Z"
     }
   }
 }
