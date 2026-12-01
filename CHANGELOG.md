@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 ---
 
+## 2026-12-01
+
+- Restore the fantasy source data a failed refresh committed ([#699](https://github.com/IsaacAVazquez/Website/pull/699)).
+
+---
+
 ## 2026-11-15
 
 - Correct race results in nine 2026 F1 posts ([#681](https://github.com/IsaacAVazquez/Website/pull/681)).
