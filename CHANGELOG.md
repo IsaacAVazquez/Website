@@ -8,6 +8,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 - Restore the fantasy source data a failed refresh committed ([#699](https://github.com/IsaacAVazquez/Website/pull/699)).
 - Correct the audit's P2 findings ([#688](https://github.com/IsaacAVazquez/Website/pull/688)).
+- Work through the audit's P3 findings ([#700](https://github.com/IsaacAVazquez/Website/pull/700)).
 
 ---
 
