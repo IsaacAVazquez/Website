@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T17:28:46.885Z",
+  "generatedAt": "2026-12-02T00:28:43.210Z",
   "sourceAsOf": "2026-11-23",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -10,8 +10,8 @@
   "approvalTrend": [
     {
       "date": "2025-11-15",
-      "approve": 41.3,
-      "disapprove": 54
+      "approve": 43,
+      "disapprove": 51.3
     },
     {
       "date": "2025-12-15",
@@ -6420,15 +6420,15 @@
       "candidates": [
         {
           "name": "Wes Moore",
-          "support": 54.5
+          "support": 51
         },
         {
           "name": "Dan Cox",
-          "support": 27.5
+          "support": 24
         }
       ],
       "margin": 27,
-      "pollCount": 2,
+      "pollCount": 1,
       "lastPolled": "2026-09-27",
       "polls": [
         {
@@ -6456,27 +6456,6 @@
             {
               "name": "Cathy White",
               "support": 3
-            }
-          ]
-        },
-        {
-          "id": "gov202zen99614327",
-          "pollster": "Zenith Research",
-          "sponsor": "Perry Jacobson / Blended Public Affairs",
-          "startDate": "2026-07-27",
-          "endDate": "2026-08-03",
-          "sampleSize": 800,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Wes Moore",
-              "support": 58
-            },
-            {
-              "name": "Dan Cox",
-              "support": 31
             }
           ]
         }
