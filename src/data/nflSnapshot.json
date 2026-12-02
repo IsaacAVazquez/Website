@@ -1,8 +1,8 @@
 {
   "season": "2026",
-  "week": 11,
-  "updatedAt": "2026-11-30",
-  "generatedAt": "2026-11-30T23:37:34.135Z",
+  "week": 12,
+  "updatedAt": "2026-12-02",
+  "generatedAt": "2026-12-02T08:12:39.863Z",
   "sourceLabel": "NFLverse",
   "sourceUrls": {
     "standings": "https://github.com/nflverse/nfldata/raw/master/data/standings.csv",
@@ -381,13 +381,13 @@
       "division": "NFC South",
       "divisionRank": 1,
       "conferenceRank": 4,
-      "wins": 5,
+      "wins": 6,
       "losses": 5,
       "ties": 0,
-      "winPct": 0.5,
-      "pointsFor": 254,
-      "pointsAgainst": 269,
-      "pointDifferential": -15,
+      "winPct": 0.545455,
+      "pointsFor": 292,
+      "pointsAgainst": 289,
+      "pointDifferential": 3,
       "seed": 4,
       "playoffResult": null
     },
@@ -553,12 +553,12 @@
       "divisionRank": 2,
       "conferenceRank": 13,
       "wins": 3,
-      "losses": 7,
+      "losses": 8,
       "ties": 0,
-      "winPct": 0.3,
-      "pointsFor": 223,
-      "pointsAgainst": 209,
-      "pointDifferential": 14,
+      "winPct": 0.272727,
+      "pointsFor": 243,
+      "pointsAgainst": 247,
+      "pointDifferential": -4,
       "seed": null,
       "playoffResult": null
     },
@@ -684,6 +684,16 @@
       },
       {
         "rank": 7,
+        "name": "Bryce Young",
+        "teamId": "car",
+        "teamCode": "CAR",
+        "position": "QB",
+        "total": 2955,
+        "games": 11,
+        "perGame": 268.6363636363636
+      },
+      {
+        "rank": 8,
         "name": "Patrick Mahomes",
         "teamId": "kc",
         "teamCode": "KC",
@@ -693,7 +703,7 @@
         "perGame": 262.09090909090907
       },
       {
-        "rank": 8,
+        "rank": 9,
         "name": "Trevor Lawrence",
         "teamId": "jax",
         "teamCode": "JAX",
@@ -703,7 +713,7 @@
         "perGame": 258.45454545454544
       },
       {
-        "rank": 9,
+        "rank": 10,
         "name": "Matthew Stafford",
         "teamId": "la",
         "teamCode": "LA",
@@ -711,16 +721,6 @@
         "total": 2763,
         "games": 11,
         "perGame": 251.1818181818182
-      },
-      {
-        "rank": 10,
-        "name": "Bryce Young",
-        "teamId": "car",
-        "teamCode": "CAR",
-        "position": "QB",
-        "total": 2651,
-        "games": 10,
-        "perGame": 265.1
       }
     ],
     "rushing": [
@@ -756,6 +756,26 @@
       },
       {
         "rank": 4,
+        "name": "Bucky Irving",
+        "teamId": "tb",
+        "teamCode": "TB",
+        "position": "RB",
+        "total": 1037,
+        "games": 11,
+        "perGame": 94.27272727272727
+      },
+      {
+        "rank": 5,
+        "name": "Chuba Hubbard",
+        "teamId": "car",
+        "teamCode": "CAR",
+        "position": "RB",
+        "total": 1029,
+        "games": 11,
+        "perGame": 93.54545454545455
+      },
+      {
+        "rank": 6,
         "name": "Jonathan Taylor",
         "teamId": "ind",
         "teamCode": "IND",
@@ -765,17 +785,7 @@
         "perGame": 74.41666666666667
       },
       {
-        "rank": 5,
-        "name": "Bucky Irving",
-        "teamId": "tb",
-        "teamCode": "TB",
-        "position": "RB",
-        "total": 893,
-        "games": 10,
-        "perGame": 89.3
-      },
-      {
-        "rank": 6,
+        "rank": 7,
         "name": "Derrick Henry",
         "teamId": "bal",
         "teamCode": "BAL",
@@ -785,7 +795,7 @@
         "perGame": 73
       },
       {
-        "rank": 7,
+        "rank": 8,
         "name": "Kenneth Walker III",
         "teamId": "kc",
         "teamCode": "KC",
@@ -795,7 +805,7 @@
         "perGame": 109
       },
       {
-        "rank": 8,
+        "rank": 9,
         "name": "Javonte Williams",
         "teamId": "dal",
         "teamCode": "DAL",
@@ -803,16 +813,6 @@
         "total": 860,
         "games": 12,
         "perGame": 71.66666666666667
-      },
-      {
-        "rank": 9,
-        "name": "Chuba Hubbard",
-        "teamId": "car",
-        "teamCode": "CAR",
-        "position": "RB",
-        "total": 831,
-        "games": 10,
-        "perGame": 83.1
       },
       {
         "rank": 10,
@@ -1032,6 +1032,31 @@
   },
   "recentFixtures": [
     {
+      "id": "2026_12_CAR_TB",
+      "utcDate": "2026-12-01T01:15:00Z",
+      "status": "FINISHED",
+      "week": 12,
+      "matchday": 12,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "tb",
+        "abbr": "TB",
+        "shortName": "Buccaneers",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+      },
+      "awayTeam": {
+        "id": "car",
+        "abbr": "CAR",
+        "shortName": "Panthers",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 20,
+        "away": 38
+      }
+    },
+    {
       "id": "2026_12_LV_CLE",
       "utcDate": "2026-11-30T01:20:00Z",
       "status": "FINISHED",
@@ -1205,59 +1230,9 @@
         "home": 30,
         "away": 34
       }
-    },
-    {
-      "id": "2026_12_TEN_JAX",
-      "utcDate": "2026-11-29T18:00:00Z",
-      "status": "FINISHED",
-      "week": 12,
-      "matchday": 12,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "jax",
-        "abbr": "JAX",
-        "shortName": "Jaguars",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
-      },
-      "awayTeam": {
-        "id": "ten",
-        "abbr": "TEN",
-        "shortName": "Titans",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 37,
-        "away": 20
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "2026_12_CAR_TB",
-      "utcDate": "2026-12-01T01:15:00Z",
-      "status": "SCHEDULED",
-      "week": 12,
-      "matchday": 12,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "tb",
-        "abbr": "TB",
-        "shortName": "Buccaneers",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-      },
-      "awayTeam": {
-        "id": "car",
-        "abbr": "CAR",
-        "shortName": "Panthers",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "2026_13_KC_LA",
       "utcDate": "2026-12-04T01:15:00Z",
@@ -1426,6 +1401,31 @@
         "abbr": "LAC",
         "shortName": "Chargers",
         "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "2026_13_WAS_TEN",
+      "utcDate": "2026-12-06T18:00:00Z",
+      "status": "SCHEDULED",
+      "week": 13,
+      "matchday": 13,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "ten",
+        "abbr": "TEN",
+        "shortName": "Titans",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
+      },
+      "awayTeam": {
+        "id": "was",
+        "abbr": "WAS",
+        "shortName": "Commanders",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
       },
       "score": {
         "winner": null,
@@ -2136,7 +2136,7 @@
         "pointsFor": 129,
         "pointsAgainst": 47
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "jax": {
       "team": {
@@ -2421,7 +2421,7 @@
         "pointsFor": 170,
         "pointsAgainst": 83
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "cin": {
       "team": {
@@ -2593,7 +2593,7 @@
         },
         {
           "id": "2026_14_KC_CIN",
-          "utcDate": "2026-12-13T21:25:00Z",
+          "utcDate": "2026-12-13T18:00:00Z",
           "status": "SCHEDULED",
           "week": 14,
           "matchday": 14,
@@ -2706,7 +2706,7 @@
         "pointsFor": 154,
         "pointsAgainst": 102
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "den": {
       "team": {
@@ -2991,7 +2991,7 @@
         "pointsFor": 127,
         "pointsAgainst": 112
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "kc": {
       "team": {
@@ -3163,7 +3163,7 @@
         },
         {
           "id": "2026_14_KC_CIN",
-          "utcDate": "2026-12-13T21:25:00Z",
+          "utcDate": "2026-12-13T18:00:00Z",
           "status": "SCHEDULED",
           "week": 14,
           "matchday": 14,
@@ -3276,7 +3276,7 @@
         "pointsFor": 138,
         "pointsAgainst": 73
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "pit": {
       "team": {
@@ -3561,7 +3561,7 @@
         "pointsFor": 104,
         "pointsAgainst": 78
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "ne": {
       "team": {
@@ -3846,7 +3846,7 @@
         "pointsFor": 120,
         "pointsAgainst": 139
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "cle": {
       "team": {
@@ -4131,7 +4131,7 @@
         "pointsFor": 95,
         "pointsAgainst": 114
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "hou": {
       "team": {
@@ -4416,7 +4416,7 @@
         "pointsFor": 141,
         "pointsAgainst": 102
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "lv": {
       "team": {
@@ -4701,7 +4701,7 @@
         "pointsFor": 108,
         "pointsAgainst": 143
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "nyj": {
       "team": {
@@ -4986,7 +4986,7 @@
         "pointsFor": 107,
         "pointsAgainst": 140
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "bal": {
       "team": {
@@ -5271,7 +5271,7 @@
         "pointsFor": 96,
         "pointsAgainst": 153
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "ind": {
       "team": {
@@ -5556,7 +5556,7 @@
         "pointsFor": 87,
         "pointsAgainst": 151
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "mia": {
       "team": {
@@ -5841,7 +5841,7 @@
         "pointsFor": 71,
         "pointsAgainst": 116
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "ten": {
       "team": {
@@ -6126,7 +6126,7 @@
         "pointsFor": 133,
         "pointsAgainst": 198
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "lac": {
       "team": {
@@ -6411,7 +6411,7 @@
         "pointsFor": 88,
         "pointsAgainst": 150
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "sf": {
       "team": {
@@ -6696,7 +6696,7 @@
         "pointsFor": 159,
         "pointsAgainst": 113
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "chi": {
       "team": {
@@ -6981,7 +6981,7 @@
         "pointsFor": 151,
         "pointsAgainst": 113
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "nyg": {
       "team": {
@@ -7266,7 +7266,7 @@
         "pointsFor": 124,
         "pointsAgainst": 104
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "car": {
       "team": {
@@ -7284,6 +7284,31 @@
         "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/CAR.png"
       },
       "recentFixtures": [
+        {
+          "id": "2026_12_CAR_TB",
+          "utcDate": "2026-12-01T01:15:00Z",
+          "status": "FINISHED",
+          "week": 12,
+          "matchday": 12,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "tb",
+            "abbr": "TB",
+            "shortName": "Buccaneers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          },
+          "awayTeam": {
+            "id": "car",
+            "abbr": "CAR",
+            "shortName": "Panthers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 20,
+            "away": 38
+          }
+        },
         {
           "id": "2026_11_BAL_CAR",
           "utcDate": "2026-11-22T18:00:00Z",
@@ -7383,59 +7408,9 @@
             "home": 27,
             "away": 19
           }
-        },
-        {
-          "id": "2026_07_TB_CAR",
-          "utcDate": "2026-10-25T17:00:00Z",
-          "status": "FINISHED",
-          "week": 7,
-          "matchday": 7,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "car",
-            "abbr": "CAR",
-            "shortName": "Panthers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
-          },
-          "awayTeam": {
-            "id": "tb",
-            "abbr": "TB",
-            "shortName": "Buccaneers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 13,
-            "away": 43
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "2026_12_CAR_TB",
-          "utcDate": "2026-12-01T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 12,
-          "matchday": 12,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "tb",
-            "abbr": "TB",
-            "shortName": "Buccaneers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-          },
-          "awayTeam": {
-            "id": "car",
-            "abbr": "CAR",
-            "shortName": "Panthers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "2026_13_CAR_MIN",
           "utcDate": "2026-12-06T21:25:00Z",
@@ -7535,23 +7510,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "2026_17_SEA_CAR",
+          "utcDate": "2027-01-03T18:00:00Z",
+          "status": "SCHEDULED",
+          "week": 17,
+          "matchday": 17,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "car",
+            "abbr": "CAR",
+            "shortName": "Panthers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          },
+          "awayTeam": {
+            "id": "sea",
+            "abbr": "SEA",
+            "shortName": "Seahawks",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
           "W",
-          "L",
+          "W",
           "L",
           "L"
         ],
-        "wins": 2,
+        "wins": 3,
         "ties": 0,
-        "losses": 3,
-        "pointsFor": 108,
-        "pointsAgainst": 146
+        "losses": 2,
+        "pointsFor": 133,
+        "pointsAgainst": 123
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "det": {
       "team": {
@@ -7836,7 +7836,7 @@
         "pointsFor": 139,
         "pointsAgainst": 94
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "min": {
       "team": {
@@ -8121,7 +8121,7 @@
         "pointsFor": 89,
         "pointsAgainst": 101
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "la": {
       "team": {
@@ -8406,7 +8406,7 @@
         "pointsFor": 139,
         "pointsAgainst": 62
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "sea": {
       "team": {
@@ -8691,7 +8691,7 @@
         "pointsFor": 92,
         "pointsAgainst": 73
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "gb": {
       "team": {
@@ -8976,7 +8976,7 @@
         "pointsFor": 112,
         "pointsAgainst": 122
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "was": {
       "team": {
@@ -9261,7 +9261,7 @@
         "pointsFor": 113,
         "pointsAgainst": 88
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "dal": {
       "team": {
@@ -9546,7 +9546,7 @@
         "pointsFor": 186,
         "pointsAgainst": 171
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "phi": {
       "team": {
@@ -9831,7 +9831,7 @@
         "pointsFor": 100,
         "pointsAgainst": 138
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "tb": {
       "team": {
@@ -9849,6 +9849,31 @@
         "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/TB.png"
       },
       "recentFixtures": [
+        {
+          "id": "2026_12_CAR_TB",
+          "utcDate": "2026-12-01T01:15:00Z",
+          "status": "FINISHED",
+          "week": 12,
+          "matchday": 12,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "tb",
+            "abbr": "TB",
+            "shortName": "Buccaneers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          },
+          "awayTeam": {
+            "id": "car",
+            "abbr": "CAR",
+            "shortName": "Panthers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 20,
+            "away": 38
+          }
+        },
         {
           "id": "2026_11_TB_DET",
           "utcDate": "2026-11-22T18:00:00Z",
@@ -9948,59 +9973,9 @@
             "home": 13,
             "away": 43
           }
-        },
-        {
-          "id": "2026_06_PIT_TB",
-          "utcDate": "2026-10-18T17:00:00Z",
-          "status": "FINISHED",
-          "week": 6,
-          "matchday": 6,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "tb",
-            "abbr": "TB",
-            "shortName": "Buccaneers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-          },
-          "awayTeam": {
-            "id": "pit",
-            "abbr": "PIT",
-            "shortName": "Steelers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 19,
-            "away": 26
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "2026_12_CAR_TB",
-          "utcDate": "2026-12-01T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 12,
-          "matchday": 12,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "tb",
-            "abbr": "TB",
-            "shortName": "Buccaneers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-          },
-          "awayTeam": {
-            "id": "car",
-            "abbr": "CAR",
-            "shortName": "Panthers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "2026_13_LAC_TB",
           "utcDate": "2026-12-06T18:00:00Z",
@@ -10100,23 +10075,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "2026_17_LA_TB",
+          "utcDate": "2027-01-03T18:00:00Z",
+          "status": "SCHEDULED",
+          "week": 17,
+          "matchday": 17,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "tb",
+            "abbr": "TB",
+            "shortName": "Buccaneers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
+          },
+          "awayTeam": {
+            "id": "la",
+            "abbr": "LA",
+            "shortName": "Rams",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "wins": 2,
         "ties": 0,
         "losses": 3,
-        "pointsFor": 123,
-        "pointsAgainst": 97
+        "pointsFor": 124,
+        "pointsAgainst": 109
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "no": {
       "team": {
@@ -10401,7 +10401,7 @@
         "pointsFor": 72,
         "pointsAgainst": 98
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "atl": {
       "team": {
@@ -10686,7 +10686,7 @@
         "pointsFor": 73,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     },
     "ari": {
       "team": {
@@ -10971,7 +10971,7 @@
         "pointsFor": 66,
         "pointsAgainst": 142
       },
-      "generatedAt": "2026-11-30T23:37:34.135Z"
+      "generatedAt": "2026-12-02T08:12:39.863Z"
     }
   }
 }
