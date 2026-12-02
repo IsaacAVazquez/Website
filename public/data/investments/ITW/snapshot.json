@@ -1,10 +1,10 @@
 {
   "symbol": "ITW",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.2185,
-      "ttmPe": 25.41,
-      "marketCap": 81190784000,
-      "psRatio": 4.88,
-      "pbRatio": 25.85,
+      "ttmPe": 25.47,
+      "marketCap": 81370208000,
+      "psRatio": 4.89,
+      "pbRatio": 25.91,
       "pegRatio": 3.86
     },
     "profitability": {
@@ -6330,33 +6330,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.85,
-      "costOfEquity": 12.030000000000001,
+      "wacc": 10.95,
+      "costOfEquity": 12.13,
       "costOfDebt": 0.89,
       "taxRate": 24,
-      "beta": 0.8952,
-      "marketCap": 81190784000
+      "beta": 0.9067,
+      "marketCap": 81370208000
     },
     "beta": {
-      "beta5y": 0.8952
+      "beta5y": 0.9067
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 247.12,
-        "high": 250.52,
-        "low": 246.02,
-        "close": 248.99,
-        "volume": 725700
-      },
-      {
-        "date": "2025-11-28",
-        "open": 248.28,
-        "high": 250.37,
-        "low": 248.28,
-        "close": 249.28,
-        "volume": 452200
-      },
       {
         "date": "2025-12-01",
         "open": 247.32,
@@ -8356,6 +8340,22 @@
         "low": 283.71,
         "close": 284.14,
         "volume": 548500
+      },
+      {
+        "date": "2026-11-30",
+        "open": 285.46,
+        "high": 286.99,
+        "low": 282.03,
+        "close": 284.95,
+        "volume": 2047500
+      },
+      {
+        "date": "2026-12-01",
+        "open": 285.19,
+        "high": 286.82,
+        "low": 281.29,
+        "close": 285.71,
+        "volume": 1095200
       }
     ],
     "news": [
@@ -8400,19 +8400,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
-        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d4dcfc3a-dd7b-30fd-bd95-f92a9a333c07",
         "title": "ITW Board of Directors Declares Quarterly Dividend",
         "publisher": "GlobeNewswire",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/itw-board-directors-declares-quarterly-151300939.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
+        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
         "type": "STORY"
       },
       {
@@ -8508,18 +8508,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.41,
-        "industryAvg": 24.73
+        "value": 25.47,
+        "industryAvg": 26.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.88,
-        "industryAvg": 2.99
+        "value": 4.89,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.85,
-        "industryAvg": 5.36
+        "value": 25.91,
+        "industryAvg": 5.83
       },
       {
         "metric": "ROE",

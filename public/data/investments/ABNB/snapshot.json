@@ -1,10 +1,10 @@
 {
   "symbol": "ABNB",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.1854,
-      "ttmPe": 78.77,
-      "marketCap": 101568500000,
-      "psRatio": 7.29,
-      "pbRatio": 10.91,
+      "ttmPe": 84.44,
+      "marketCap": 108878600000,
+      "psRatio": 7.81,
+      "pbRatio": 11.69,
       "pegRatio": 1.08
     },
     "profitability": {
@@ -5715,33 +5715,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.099999999999998,
-      "costOfEquity": 14.399999999999999,
+      "wacc": 14.430000000000001,
+      "costOfEquity": 14.71,
       "costOfDebt": 1.87,
       "taxRate": 13,
-      "beta": 1.1912,
-      "marketCap": 101568500000
+      "beta": 1.2314,
+      "marketCap": 108878600000
     },
     "beta": {
-      "beta5y": 1.1912
+      "beta5y": 1.2314
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 117.99,
-        "high": 118.04,
-        "low": 116.4,
-        "close": 116.74,
-        "volume": 5112200
-      },
-      {
-        "date": "2025-11-28",
-        "open": 116.755,
-        "high": 117.79,
-        "low": 116.4,
-        "close": 116.99,
-        "volume": 2522300
-      },
       {
         "date": "2025-12-01",
         "open": 116,
@@ -7741,6 +7725,22 @@
         "low": 173.66,
         "close": 179.16,
         "volume": 5995700
+      },
+      {
+        "date": "2026-11-30",
+        "open": 178.68,
+        "high": 179.608,
+        "low": 175.521,
+        "close": 178.11,
+        "volume": 5703900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 178.827,
+        "high": 185.48,
+        "low": 178.018,
+        "close": 184.54,
+        "volume": 5397300
       }
     ],
     "news": [
@@ -7809,20 +7809,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "16c32cc9-5059-3e73-a151-ddeade7598cc",
-        "title": "Equity Markets Drop as S&P 500 Snaps 6-Day Winning Streak",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/equity-markets-drop-p-500-205908788.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8889024b-212d-3bfa-9863-6cc7b5c693a6",
         "title": "Airbnb vs. Spain, Victoria's Secret, Uber stock hits record high",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/video/airbnb-vs-spain-victorias-secret-181015112.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "16c32cc9-5059-3e73-a151-ddeade7598cc",
+        "title": "Equity Markets Drop as S&P 500 Snaps 6-Day Winning Streak",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/equity-markets-drop-p-500-205908788.html",
+        "type": "STORY"
       }
     ],
     "officers": [
@@ -7886,18 +7886,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 78.77,
-        "industryAvg": 17.39
+        "value": 84.44,
+        "industryAvg": 18.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.29,
-        "industryAvg": 3.26
+        "value": 7.81,
+        "industryAvg": 3.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.91,
-        "industryAvg": 5.03
+        "value": 11.69,
+        "industryAvg": 5.29
       },
       {
         "metric": "ROE",

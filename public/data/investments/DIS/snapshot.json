@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 30.48,
-      "marketCap": 217288000000,
-      "psRatio": 2.12,
-      "pbRatio": 1.95,
+      "ttmPe": 31.78,
+      "marketCap": 226595400000,
+      "psRatio": 2.21,
+      "pbRatio": 2.03,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,33 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.78,
-      "costOfEquity": 15.370000000000001,
+      "wacc": 13.05,
+      "costOfEquity": 15.590000000000002,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.3115,
-      "marketCap": 217288000000
+      "beta": 1.3431,
+      "marketCap": 226595400000
     },
     "beta": {
-      "beta5y": 1.3115
+      "beta5y": 1.3431
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 103.32,
-        "high": 104.25,
-        "low": 102.88,
-        "close": 103.43,
-        "volume": 10130200
-      },
-      {
-        "date": "2025-11-28",
-        "open": 103.3,
-        "high": 104.74,
-        "low": 103.24,
-        "close": 104.47,
-        "volume": 6525500
-      },
       {
         "date": "2025-12-01",
         "open": 104.92,
@@ -8510,6 +8494,22 @@
         "low": 125.45,
         "close": 127.24,
         "volume": 6928500
+      },
+      {
+        "date": "2026-11-30",
+        "open": 127.3,
+        "high": 128.72,
+        "low": 126.58,
+        "close": 128.59,
+        "volume": 23335000
+      },
+      {
+        "date": "2026-12-01",
+        "open": 128.03,
+        "high": 131.59,
+        "low": 128.03,
+        "close": 130.98,
+        "volume": 15954600
       }
     ],
     "news": [
@@ -8546,11 +8546,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
-        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
-        "publisher": "TipRanks",
+        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
+        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
+        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8562,11 +8562,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
-        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
-        "publisher": "Investor's Business Daily",
+        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
+        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
+        "publisher": "TipRanks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
+        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
         "type": "STORY"
       },
       {
@@ -8596,12 +8596,15 @@
     ],
     "officers": [
       {
-        "name": "Mr. Asad Ayaz",
-        "title": "Chief Marketing & Brand Officer"
-      },
-      {
         "name": "Mr. Benjamin Daniel Swinburne C.F.A.",
         "title": "Executive Vice President of Investor Relations & Corporate Strategy"
+      },
+      {
+        "name": "Mr. Horacio E. Gutierrez J.D.",
+        "title": "Senior EVP and Chief Legal & Global Affairs Officer",
+        "age": 60,
+        "yearBorn": 1965,
+        "totalPay": 6140978
       },
       {
         "name": "Mr. Hugh F. Johnston",
@@ -8611,16 +8614,18 @@
         "totalPay": 7918292
       },
       {
-        "name": "Mr. Joe Schott",
-        "title": "President of Walt Disney World Resort"
+        "name": "Mr. Joshua W. D'Amaro",
+        "title": "CEO & Director",
+        "age": 53,
+        "yearBorn": 1972
       },
       {
         "name": "Mr. Karandeep Anand",
         "title": "Senior EVP & Chief Technology Officer"
       },
       {
-        "name": "Mr. Mahesh Samat",
-        "title": "Executive Vice President of Disney Consumer Products Commercialization for the Asia Pacific region"
+        "name": "Mr. Paul M. Roeder",
+        "title": "Senior Executive VP & Chief Communications Officer"
       },
       {
         "name": "Mr. Robert Alan Iger",
@@ -8630,35 +8635,38 @@
         "totalPay": 10842511
       },
       {
-        "name": "Mr. Ronald L. Iden",
-        "title": "Senior VP & Chief Security Officer",
-        "age": 78,
-        "yearBorn": 1947
+        "name": "Ms. Dana M. Walden",
+        "title": "President & Chief Creative Officer",
+        "age": 60,
+        "yearBorn": 1965
       },
       {
         "name": "Ms. Jennifer Creegan",
         "title": "Head of Marketing Technology & Operations"
       },
       {
-        "name": "Ms. Rita Ferro",
-        "title": "President of Advertising Sales"
+        "name": "Ms. Sonia L. Coleman",
+        "title": "Senior EVP & Chief People Officer",
+        "age": 53,
+        "yearBorn": 1972,
+        "totalPay": 3530136
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.48,
-        "industryAvg": 19.97
+        "value": 31.78,
+        "industryAvg": 20.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.12,
-        "industryAvg": 2.54
+        "value": 2.21,
+        "industryAvg": 2.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.95,
-        "industryAvg": 2.99
+        "value": 2.03,
+        "industryAvg": 3.08
       },
       {
         "metric": "ROE",

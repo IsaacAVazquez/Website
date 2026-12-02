@@ -1,10 +1,10 @@
 {
   "symbol": "NOC",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 31.7658,
-      "ttmPe": 17.5,
-      "marketCap": 78957806139,
+      "ttmPe": 17.47,
+      "marketCap": 78838472295,
       "psRatio": 1.81,
-      "pbRatio": 4.23,
-      "pegRatio": 5.89
+      "pbRatio": 4.22,
+      "pegRatio": 5.88
     },
     "profitability": {
       "roe": 6.15,
@@ -5565,33 +5565,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.37,
-      "costOfEquity": 3.9,
+      "wacc": 3.2,
+      "costOfEquity": 3.6999999999999997,
       "costOfDebt": 0.95,
       "taxRate": 13,
-      "beta": -0.1187,
-      "marketCap": 78957806139
+      "beta": -0.1545,
+      "marketCap": 78838472295
     },
     "beta": {
-      "beta5y": -0.1187
+      "beta5y": -0.1545
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 569.61,
-        "high": 582.6,
-        "low": 567.08,
-        "close": 567.11,
-        "volume": 445800
-      },
-      {
-        "date": "2025-11-28",
-        "open": 567.35,
-        "high": 573.68,
-        "low": 566.63,
-        "close": 572.25,
-        "volume": 421800
-      },
       {
         "date": "2025-12-01",
         "open": 567.73,
@@ -7591,6 +7575,22 @@
         "low": 556.31,
         "close": 561.47,
         "volume": 369000
+      },
+      {
+        "date": "2026-11-30",
+        "open": 559.01,
+        "high": 560.86,
+        "low": 555,
+        "close": 558.59,
+        "volume": 1148100
+      },
+      {
+        "date": "2026-12-01",
+        "open": 558.3,
+        "high": 565.19,
+        "low": 554.3,
+        "close": 554.95,
+        "volume": 671100
       }
     ],
     "news": [
@@ -7627,19 +7627,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b0ec7ab8-76a5-3663-8030-1647a6673ace",
-        "title": "Northrop's EW Suite Achieves New Milestone: Time to Buy the Stock?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/northrops-ew-suite-achieves-milestone-152100346.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
         "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b0ec7ab8-76a5-3663-8030-1647a6673ace",
+        "title": "Northrop's EW Suite Achieves New Milestone: Time to Buy the Stock?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/northrops-ew-suite-achieves-milestone-152100346.html",
         "type": "STORY"
       },
       {
@@ -7651,19 +7651,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c29f651c-1204-30d6-90fd-fdbab67e64a0",
-        "title": "Defense Contractors Stocks Q1 Highlights: Huntington Ingalls (NYSE:HII)",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/defense-contractors-stocks-q1-highlights-033617270.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "77bead5e-baed-3b2f-9e53-0088e8b46380",
         "title": "3 Profitable Stocks in Hot Water",
         "publisher": "StockStory",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/3-profitable-stocks-hot-water-043118929.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c29f651c-1204-30d6-90fd-fdbab67e64a0",
+        "title": "Defense Contractors Stocks Q1 Highlights: Huntington Ingalls (NYSE:HII)",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/defense-contractors-stocks-q1-highlights-033617270.html",
         "type": "STORY"
       },
       {
@@ -7738,18 +7738,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.5,
-        "industryAvg": 31.72
+        "value": 17.47,
+        "industryAvg": 32.93
       },
       {
         "metric": "P/S Ratio",
         "value": 1.81,
-        "industryAvg": 5.2
+        "industryAvg": 5.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.23,
-        "industryAvg": 6.86
+        "value": 4.22,
+        "industryAvg": 7.31
       },
       {
         "metric": "ROE",

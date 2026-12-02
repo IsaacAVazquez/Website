@@ -1,10 +1,10 @@
 {
   "symbol": "CVX",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.672,
-      "ttmPe": 15.43,
-      "marketCap": 416788955735,
-      "psRatio": 1.85,
-      "pbRatio": 2.14,
+      "ttmPe": 15.62,
+      "marketCap": 422044507393,
+      "psRatio": 1.87,
+      "pbRatio": 2.17,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -5622,33 +5622,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.309999999999999,
-      "costOfEquity": 8.92,
+      "wacc": 8.23,
+      "costOfEquity": 8.83,
       "costOfDebt": 0.91,
       "taxRate": 26,
-      "beta": 0.5076,
-      "marketCap": 416788955735
+      "beta": 0.4915,
+      "marketCap": 422044507393
     },
     "beta": {
-      "beta5y": 0.5076
+      "beta5y": 0.4915
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 148.26,
-        "high": 150.46,
-        "low": 148.2,
-        "close": 149.51,
-        "volume": 7578900
-      },
-      {
-        "date": "2025-11-28",
-        "open": 149.46,
-        "high": 151.52,
-        "low": 149.26,
-        "close": 151.13,
-        "volume": 3848600
-      },
       {
         "date": "2025-12-01",
         "open": 151.75,
@@ -7648,6 +7632,22 @@
         "low": 212.16,
         "close": 212.45,
         "volume": 4599800
+      },
+      {
+        "date": "2026-11-30",
+        "open": 214.42,
+        "high": 215.57,
+        "low": 211.88,
+        "close": 211.99,
+        "volume": 14323700
+      },
+      {
+        "date": "2026-12-01",
+        "open": 215.93,
+        "high": 217.5,
+        "low": 213.17,
+        "close": 213.61,
+        "volume": 8849900
       }
     ],
     "news": [
@@ -7700,19 +7700,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "37f5738b-07b3-30fa-a06f-536929356258",
-        "title": "Top Analyst Reports for Bank of America, Chevron & Stryker",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-15",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-bank-america-211500618.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "574a9e10-3484-35e2-9479-29f89dd6d258",
         "title": "The Zacks Analyst Blog Bank of America, Chevron, Stryker, Value Line and Sypris",
         "publisher": "Zacks",
         "reportDate": "2025-04-15",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-bank-america-104600485.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "37f5738b-07b3-30fa-a06f-536929356258",
+        "title": "Top Analyst Reports for Bank of America, Chevron & Stryker",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-15",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-bank-america-211500618.html",
         "type": "STORY"
       },
       {
@@ -7802,18 +7802,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.43,
-        "industryAvg": 9.09
+        "value": 15.62,
+        "industryAvg": 9.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.85,
-        "industryAvg": 0.9
+        "value": 1.87,
+        "industryAvg": 0.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.14,
-        "industryAvg": 1.49
+        "value": 2.17,
+        "industryAvg": 1.53
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "HON",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 23.4105,
-      "ttmPe": 9.62,
-      "marketCap": 71437398350,
-      "psRatio": 2.33,
-      "pbRatio": 3.19,
+      "ttmPe": 9.99,
+      "marketCap": 74217458810,
+      "psRatio": 2.42,
+      "pbRatio": 3.31,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -6703,33 +6703,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.09,
-      "costOfEquity": 11.01,
+      "wacc": 9.24,
+      "costOfEquity": 11.129999999999999,
       "costOfDebt": 0.86,
       "taxRate": 6,
-      "beta": 0.7676,
-      "marketCap": 71437398350
+      "beta": 0.7813,
+      "marketCap": 74217458810
     },
     "beta": {
-      "beta5y": 0.7676
+      "beta5y": 0.7813
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 201.6675,
-        "high": 201.6675,
-        "low": 199.2134,
-        "close": 199.2554,
-        "volume": 2975778
-      },
-      {
-        "date": "2025-11-28",
-        "open": 199.2659,
-        "high": 201.7829,
-        "low": 198.8464,
-        "close": 201.5627,
-        "volume": 1567649
-      },
       {
         "date": "2025-12-01",
         "open": 199.5595,
@@ -8729,6 +8713,22 @@
         "low": 225.77,
         "close": 228.48,
         "volume": 1180300
+      },
+      {
+        "date": "2026-11-30",
+        "open": 230.76,
+        "high": 231.98,
+        "low": 224.04,
+        "close": 228.18,
+        "volume": 5312000
+      },
+      {
+        "date": "2026-12-01",
+        "open": 227.38,
+        "high": 235.82,
+        "low": 226.48,
+        "close": 233.86,
+        "volume": 2642000
       }
     ],
     "news": [
@@ -8757,19 +8757,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9be5b1f5-c0a9-3093-aa30-e284c8d42a92",
-        "title": "Top Stock Reports for Meta Platforms, Honeywell & Automatic Data Processing",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-meta-platforms-203100625.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fddfa91c-cd65-3c95-af50-ad968127c78c",
         "title": "The Zacks Analyst Blog Highlights Meta Platforms, Honeywell International and Automatic Data Processing",
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-meta-134100075.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9be5b1f5-c0a9-3093-aa30-e284c8d42a92",
+        "title": "Top Stock Reports for Meta Platforms, Honeywell & Automatic Data Processing",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-meta-platforms-203100625.html",
         "type": "STORY"
       },
       {
@@ -8781,20 +8781,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
-        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "14e5df13-7da2-3ba7-b773-34b9cdc72082",
         "title": "Honeywell, Joby, Fannie Mae & Freddie Mac: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/video/honeywell-joby-fannie-mae-freddie-142845093.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
+        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
+        "type": "STORY"
       },
       {
         "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
@@ -8874,18 +8874,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.62,
-        "industryAvg": 18.27
+        "value": 9.99,
+        "industryAvg": 19.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.33,
-        "industryAvg": 1.21
+        "value": 2.42,
+        "industryAvg": 1.3
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.19,
-        "industryAvg": 2.46
+        "value": 3.31,
+        "industryAvg": 2.65
       },
       {
         "metric": "ROE",

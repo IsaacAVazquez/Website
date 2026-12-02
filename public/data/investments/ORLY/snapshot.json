@@ -1,10 +1,10 @@
 {
   "symbol": "ORLY",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.2605,
-      "ttmPe": 29.65,
-      "marketCap": 77797499175,
-      "psRatio": 4.1,
-      "pbRatio": -37.18,
-      "pegRatio": 2.18
+      "ttmPe": 28.42,
+      "marketCap": 74546884875,
+      "psRatio": 3.93,
+      "pbRatio": -35.62,
+      "pegRatio": 2.09
     },
     "profitability": {
       "roe": -40,
@@ -5208,33 +5208,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.82,
-      "costOfEquity": 8.77,
+      "wacc": 7.88,
+      "costOfEquity": 8.89,
       "costOfDebt": 0.79,
       "taxRate": 23,
-      "beta": 0.4892,
-      "marketCap": 77797499175
+      "beta": 0.499,
+      "marketCap": 74546884875
     },
     "beta": {
-      "beta5y": 0.4892
+      "beta5y": 0.499
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 101.5,
-        "high": 101.89,
-        "low": 101.01,
-        "close": 101.51,
-        "volume": 4032700
-      },
-      {
-        "date": "2025-11-28",
-        "open": 100.96,
-        "high": 101.79,
-        "low": 100.75,
-        "close": 101.7,
-        "volume": 3499200
-      },
       {
         "date": "2025-12-01",
         "open": 101.31,
@@ -7234,6 +7218,22 @@
         "low": 95.25,
         "close": 96.28,
         "volume": 2488900
+      },
+      {
+        "date": "2026-11-30",
+        "open": 95.84,
+        "high": 96.4,
+        "low": 94.34,
+        "close": 94.6,
+        "volume": 11221800
+      },
+      {
+        "date": "2026-12-01",
+        "open": 93.39,
+        "high": 94.51,
+        "low": 92.49,
+        "close": 92.65,
+        "volume": 6625500
       }
     ],
     "news": [
@@ -7390,33 +7390,33 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 29.65,
-        "industryAvg": 16.33
+        "value": 28.42,
+        "industryAvg": 17.62
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.1,
-        "industryAvg": 0.8
+        "value": 3.93,
+        "industryAvg": 0.89
       },
       {
         "metric": "P/B Ratio",
-        "value": -37.18,
-        "industryAvg": 1.42
+        "value": -35.62,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",
         "value": -40,
-        "industryAvg": 6.78
+        "industryAvg": 6.6000000000000005
       },
       {
         "metric": "ROA",
         "value": 4.49,
-        "industryAvg": 2.37
+        "industryAvg": 2.3800000000000003
       },
       {
         "metric": "Gross Margin",
         "value": 52.39,
-        "industryAvg": 23.16
+        "industryAvg": 23.29
       },
       {
         "metric": "EBITDA Margin",
@@ -7426,7 +7426,7 @@
       {
         "metric": "Net Margin",
         "value": 15.340000000000002,
-        "industryAvg": 2.29
+        "industryAvg": 2.35
       }
     ]
   }

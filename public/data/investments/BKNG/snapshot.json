@@ -1,10 +1,10 @@
 {
   "symbol": "BKNG",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 9.2735,
-      "ttmPe": 16.12,
-      "marketCap": 111527000000,
-      "psRatio": 3.97,
-      "pbRatio": -10.72,
-      "pegRatio": 2.35
+      "ttmPe": 16.26,
+      "marketCap": 112481880000,
+      "psRatio": 4,
+      "pbRatio": -10.81,
+      "pegRatio": 2.37
     },
     "profitability": {
       "roe": -25.64,
@@ -5747,33 +5747,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.790000000000001,
-      "costOfEquity": 13.74,
+      "wacc": 11.74,
+      "costOfEquity": 13.669999999999998,
       "costOfDebt": 1.51,
       "taxRate": 21,
-      "beta": 1.1084,
-      "marketCap": 111527000000
+      "beta": 1.1005,
+      "marketCap": 112481880000
     },
     "beta": {
-      "beta5y": 1.1084
+      "beta5y": 1.1005
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 195.9852,
-        "high": 198,
-        "low": 195.5744,
-        "close": 196.474,
-        "volume": 7092500
-      },
-      {
-        "date": "2025-11-28",
-        "open": 196.1868,
-        "high": 198.0992,
-        "low": 195.406,
-        "close": 196.5876,
-        "volume": 3332500
-      },
       {
         "date": "2025-12-01",
         "open": 196.48,
@@ -7773,6 +7757,22 @@
         "low": 149.29,
         "close": 150.39,
         "volume": 3366600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 149.5,
+        "high": 150.75,
+        "low": 147.01,
+        "close": 149.9,
+        "volume": 7006900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 149.04,
+        "high": 150.8,
+        "low": 147,
+        "close": 150.78,
+        "volume": 5695100
       }
     ],
     "news": [
@@ -7833,11 +7833,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7172e463-3278-3fa5-8bd0-83418a32168f",
-        "title": "Why Booking Holdings (BKNG) is a Top Growth Stock for the Long-Term",
-        "publisher": "Zacks",
+        "uuid": "f9d36917-6c20-368c-92bf-d17a00b1dd8c",
+        "title": "KAYAK and Affirm expand exclusive partnership into Canada",
+        "publisher": "Business Wire",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/why-booking-holdings-bkng-top-134507660.html",
+        "link": "https://finance.yahoo.com/news/kayak-affirm-expand-exclusive-partnership-130000960.html",
         "type": "STORY"
       },
       {
@@ -7849,11 +7849,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f9d36917-6c20-368c-92bf-d17a00b1dd8c",
-        "title": "KAYAK and Affirm expand exclusive partnership into Canada",
-        "publisher": "Business Wire",
+        "uuid": "7172e463-3278-3fa5-8bd0-83418a32168f",
+        "title": "Why Booking Holdings (BKNG) is a Top Growth Stock for the Long-Term",
+        "publisher": "Zacks",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/kayak-affirm-expand-exclusive-partnership-130000960.html",
+        "link": "https://finance.yahoo.com/news/why-booking-holdings-bkng-top-134507660.html",
         "type": "STORY"
       }
     ],
@@ -7918,18 +7918,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.12,
-        "industryAvg": 17.39
+        "value": 16.26,
+        "industryAvg": 18.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.97,
-        "industryAvg": 3.26
+        "value": 4,
+        "industryAvg": 3.39
       },
       {
         "metric": "P/B Ratio",
-        "value": -10.72,
-        "industryAvg": 5.03
+        "value": -10.81,
+        "industryAvg": 5.29
       },
       {
         "metric": "ROE",

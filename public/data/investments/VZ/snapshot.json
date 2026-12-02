@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 12.06,
-      "marketCap": 195975600000,
-      "psRatio": 1.41,
-      "pbRatio": 1.85,
-      "pegRatio": 1.77
+      "ttmPe": 11.94,
+      "marketCap": 193986000000,
+      "psRatio": 1.39,
+      "pbRatio": 1.83,
+      "pegRatio": 1.75
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,33 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.8,
-      "costOfEquity": 6.69,
+      "wacc": 3.85,
+      "costOfEquity": 6.81,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.229,
-      "marketCap": 195975600000
+      "beta": 0.2363,
+      "marketCap": 193986000000
     },
     "beta": {
-      "beta5y": 0.229
+      "beta5y": 0.2363
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 40.59,
-        "high": 40.97,
-        "low": 40.56,
-        "close": 40.88,
-        "volume": 15186100
-      },
-      {
-        "date": "2025-11-28",
-        "open": 40.82,
-        "high": 41.13,
-        "low": 40.71,
-        "close": 41.11,
-        "volume": 9926300
-      },
       {
         "date": "2025-12-01",
         "open": 40.96,
@@ -6473,6 +6457,22 @@
         "low": 47.14,
         "close": 47.54,
         "volume": 9927800
+      },
+      {
+        "date": "2026-11-30",
+        "open": 47.26,
+        "high": 47.48,
+        "low": 46.37,
+        "close": 47.25,
+        "volume": 33503900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 47.06,
+        "high": 47.17,
+        "low": 46.33,
+        "close": 46.8,
+        "volume": 15190600
       }
     ],
     "news": [
@@ -6525,6 +6525,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f504ceea-acf7-3c85-83cc-2630ece5b1e7",
         "title": "Assurant Inc (AIZ) Q1 2025 Earnings Call Highlights: Strong Growth in Adjusted EBITDA and ...",
         "publisher": "GuruFocus.com",
@@ -6538,14 +6546,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
         "type": "STORY"
       },
       {
@@ -6618,18 +6618,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.06,
-        "industryAvg": 12.56
+        "value": 11.94,
+        "industryAvg": 12.6
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.41,
-        "industryAvg": 1.14
+        "value": 1.39,
+        "industryAvg": 1.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.85,
-        "industryAvg": 1.54
+        "value": 1.83,
+        "industryAvg": 1.55
       },
       {
         "metric": "ROE",
@@ -6644,7 +6644,7 @@
       {
         "metric": "Gross Margin",
         "value": 61.86000000000001,
-        "industryAvg": 62.980000000000004
+        "industryAvg": 62.970000000000006
       },
       {
         "metric": "EBITDA Margin",

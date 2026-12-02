@@ -1,10 +1,10 @@
 {
   "symbol": "LMT",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -41,7 +41,7 @@
     "fundamentals": {
       "ttmEps": 28.149,
       "ttmPe": 21.29,
-      "marketCap": 137825200000,
+      "marketCap": 137827500000,
       "psRatio": 1.74,
       "pbRatio": 13.7,
       "pegRatio": 1.46
@@ -5003,33 +5003,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.220000000000001,
-      "costOfEquity": 5.83,
+      "wacc": 5.07,
+      "costOfEquity": 5.66,
       "costOfDebt": 1.29,
       "taxRate": 15,
-      "beta": 0.1225,
-      "marketCap": 137825200000
+      "beta": 0.0919,
+      "marketCap": 137827500000
     },
     "beta": {
-      "beta5y": 0.1225
+      "beta5y": 0.0919
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 453.3,
-        "high": 457.26,
-        "low": 452.98,
-        "close": 454.16,
-        "volume": 1299800
-      },
-      {
-        "date": "2025-11-28",
-        "open": 454.54,
-        "high": 457.86,
-        "low": 452.61,
-        "close": 457.86,
-        "volume": 748000
-      },
       {
         "date": "2025-12-01",
         "open": 453.28,
@@ -7029,6 +7013,22 @@
         "low": 599.63,
         "close": 605.88,
         "volume": 533100
+      },
+      {
+        "date": "2026-11-30",
+        "open": 608.89,
+        "high": 610.65,
+        "low": 601.7,
+        "close": 610.65,
+        "volume": 2400800
+      },
+      {
+        "date": "2026-12-01",
+        "open": 609,
+        "high": 614,
+        "low": 593.15,
+        "close": 599.25,
+        "volume": 1407400
       }
     ],
     "news": [
@@ -7115,6 +7115,10 @@
     ],
     "officers": [
       {
+        "name": "Dr. Craig Martell Ph.D.",
+        "title": "Chief Technology Officer"
+      },
+      {
         "name": "Mark D. Kvasnak",
         "title": "Vice President of Investor Relations"
       },
@@ -7166,30 +7170,23 @@
         "title": "Senior VP of Enterprise Business & Digital Transformation and Chief information Officer",
         "age": 56,
         "yearBorn": 1969
-      },
-      {
-        "name": "Ms. Stephanie C. Hill",
-        "title": "President of Rotary & Mission Systems",
-        "age": 60,
-        "yearBorn": 1965,
-        "totalPay": 3210198
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
         "value": 21.29,
-        "industryAvg": 31.61
+        "industryAvg": 32.93
       },
       {
         "metric": "P/S Ratio",
         "value": 1.74,
-        "industryAvg": 5.24
+        "industryAvg": 5.56
       },
       {
         "metric": "P/B Ratio",
         "value": 13.7,
-        "industryAvg": 6.88
+        "industryAvg": 7.31
       },
       {
         "metric": "ROE",

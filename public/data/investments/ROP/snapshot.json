@@ -1,10 +1,10 @@
 {
   "symbol": "ROP",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 25.3345,
-      "ttmPe": 19.07,
-      "marketCap": 47825910000,
+      "ttmPe": 19.06,
+      "marketCap": 47799180000,
       "psRatio": 5.67,
       "pbRatio": 2.49,
       "pegRatio": 0.58
@@ -6085,33 +6085,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.34,
-      "costOfEquity": 9.85,
+      "wacc": 8.42,
+      "costOfEquity": 9.94,
       "costOfDebt": 1.0999999999999999,
       "taxRate": 15,
-      "beta": 0.6235,
-      "marketCap": 47825910000
+      "beta": 0.631,
+      "marketCap": 47799180000
     },
     "beta": {
-      "beta5y": 0.6235
+      "beta5y": 0.631
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 445.74,
-        "high": 448.18,
-        "low": 443.73,
-        "close": 446.08,
-        "volume": 532500
-      },
-      {
-        "date": "2025-11-28",
-        "open": 447.96,
-        "high": 449.8,
-        "low": 446,
-        "close": 446.22,
-        "volume": 328300
-      },
       {
         "date": "2025-12-01",
         "open": 444.46,
@@ -8111,6 +8095,22 @@
         "low": 474.54,
         "close": 484.45,
         "volume": 332300
+      },
+      {
+        "date": "2026-11-30",
+        "open": 482.86,
+        "high": 486.05,
+        "low": 475.77,
+        "close": 482.14,
+        "volume": 849000
+      },
+      {
+        "date": "2026-12-01",
+        "open": 484.71,
+        "high": 484.71,
+        "low": 478.43,
+        "close": 482.82,
+        "volume": 829200
       }
     ],
     "news": [
@@ -8131,11 +8131,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "8e57d735-3dd7-3c95-9cc8-85626cce74de",
-        "title": "RBC Lifts Price Target on Roper Technologies to $695 From $694, Keeps Outperform Rating",
-        "publisher": "MT Newswires",
+        "uuid": "9f34481e-e6b5-350f-bd12-e657f2223f66",
+        "title": "Roper Technologies Inc (ROP) Q1 2025 Earnings Call Highlights: Strong Revenue Growth and ...",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/rbc-lifts-price-target-roper-111627383.html",
+        "link": "https://finance.yahoo.com/news/roper-technologies-inc-rop-q1-070227558.html",
         "type": "STORY"
       },
       {
@@ -8147,19 +8147,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f34481e-e6b5-350f-bd12-e657f2223f66",
-        "title": "Roper Technologies Inc (ROP) Q1 2025 Earnings Call Highlights: Strong Revenue Growth and ...",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/roper-technologies-inc-rop-q1-070227558.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "928928c5-6cc3-3dc6-9264-28ec07580766",
-        "title": "Stifel Adjusts Price Target on Roper Technologies to $650 From $685, Maintains Buy Rating",
+        "uuid": "6c48de61-cf56-3d9d-9784-3311f3d15240",
+        "title": "Goldman Sachs Adjusts Price Target on Roper Technologies to $621 From $611, Maintains Neutral Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/stifel-adjusts-price-target-roper-095800472.html",
+        "link": "https://finance.yahoo.com/news/goldman-sachs-adjusts-price-target-095753803.html",
         "type": "STORY"
       },
       {
@@ -8171,11 +8163,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6c48de61-cf56-3d9d-9784-3311f3d15240",
-        "title": "Goldman Sachs Adjusts Price Target on Roper Technologies to $621 From $611, Maintains Neutral Rating",
+        "uuid": "8e57d735-3dd7-3c95-9cc8-85626cce74de",
+        "title": "RBC Lifts Price Target on Roper Technologies to $695 From $694, Keeps Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/goldman-sachs-adjusts-price-target-095753803.html",
+        "link": "https://finance.yahoo.com/news/rbc-lifts-price-target-roper-111627383.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "928928c5-6cc3-3dc6-9264-28ec07580766",
+        "title": "Stifel Adjusts Price Target on Roper Technologies to $650 From $685, Maintains Buy Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/stifel-adjusts-price-target-roper-095800472.html",
         "type": "STORY"
       },
       {
@@ -8257,23 +8257,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.07,
-        "industryAvg": 26.43
+        "value": 19.06,
+        "industryAvg": 26.5
       },
       {
         "metric": "P/S Ratio",
         "value": 5.67,
-        "industryAvg": 4.51
+        "industryAvg": 4.56
       },
       {
         "metric": "P/B Ratio",
         "value": 2.49,
-        "industryAvg": 4.67
+        "industryAvg": 4.84
       },
       {
         "metric": "ROE",
         "value": 2.56,
-        "industryAvg": -0.67
+        "industryAvg": -0.6799999999999999
       },
       {
         "metric": "ROA",
@@ -8288,12 +8288,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 42.11,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 22.32,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.9299999999999999
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -32,7 +32,7 @@
       "country": "United States",
       "industry": "Entertainment",
       "sector": "Communication Services",
-      "longBusinessSummary": "Netflix, Inc. provides entertainment services worldwide. The company offers television (TV) series, documentaries, feature films, games, and live programming across various genres and languages. It also provides members the ability to receive streaming content through a host of internet-connected devices, including TVs, digital video players, TV set-top boxes, and mobile devices. Netflix, Inc. was incorporated in 1997 and is headquartered in Los Gatos, California.",
+      "longBusinessSummary": "Netflix, Inc. provides entertainment services worldwide. The company offers television (TV) series, documentaries, feature films, games, and live programming across various genres and languages. It also provides members the ability to receive streaming content through a host of internet-connected devices, including TVs, digital video players, TV set-top boxes, and mobile devices. The company comprises a 55-acre film and television production lot in Studio City, Los Angeles. Netflix, Inc. was incorporated in 1997 and is headquartered in Los Gatos, California.",
       "fullTimeEmployees": 16000,
       "website": "https://www.netflix.com",
       "shortName": "Netflix, Inc.",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 17.17,
-      "marketCap": 243956821719,
-      "psRatio": 4.91,
-      "pbRatio": 8.33,
-      "pegRatio": 0.35
+      "ttmPe": 17.63,
+      "marketCap": 250568006418,
+      "psRatio": 5.04,
+      "pbRatio": 8.56,
+      "pegRatio": 0.36
     },
     "profitability": {
       "roe": 12.33,
@@ -5084,33 +5084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.49,
-      "costOfEquity": 17.45,
+      "wacc": 16.79,
+      "costOfEquity": 17.740000000000002,
       "costOfDebt": 1.22,
       "taxRate": 15,
-      "beta": 1.5713,
-      "marketCap": 243956821719
+      "beta": 1.6139,
+      "marketCap": 250568006418
     },
     "beta": {
-      "beta5y": 1.5713
+      "beta5y": 1.6139
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 105.74,
-        "high": 106.95,
-        "low": 105.22,
-        "close": 106.14,
-        "volume": 27951000
-      },
-      {
-        "date": "2025-11-28",
-        "open": 106.44,
-        "high": 107.94,
-        "low": 106.24,
-        "close": 107.58,
-        "volume": 15021600
-      },
       {
         "date": "2025-12-01",
         "open": 106.51,
@@ -7110,6 +7094,22 @@
         "low": 59.98,
         "close": 60.93,
         "volume": 21680700
+      },
+      {
+        "date": "2026-11-30",
+        "open": 60.46,
+        "high": 61.84,
+        "low": 59.87,
+        "close": 61.58,
+        "volume": 47577400
+      },
+      {
+        "date": "2026-12-01",
+        "open": 61.04,
+        "high": 61.9,
+        "low": 60.79,
+        "close": 61.02,
+        "volume": 32293300
       }
     ],
     "news": [
@@ -7170,11 +7170,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
-        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
-        "publisher": "TipRanks",
+        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
+        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
+        "publisher": "StockStory",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
+        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
         "type": "STORY"
       },
       {
@@ -7186,11 +7186,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
-        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
-        "publisher": "StockStory",
+        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
+        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
+        "publisher": "TipRanks",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
+        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
         "type": "STORY"
       }
     ],
@@ -7256,18 +7256,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.17,
-        "industryAvg": 19.97
+        "value": 17.63,
+        "industryAvg": 20.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.91,
-        "industryAvg": 2.54
+        "value": 5.04,
+        "industryAvg": 2.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.33,
-        "industryAvg": 2.99
+        "value": 8.56,
+        "industryAvg": 3.08
       },
       {
         "metric": "ROE",

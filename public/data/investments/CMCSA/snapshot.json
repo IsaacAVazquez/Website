@@ -1,10 +1,10 @@
 {
   "symbol": "CMCSA",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.153,
-      "ttmPe": 8.16,
-      "marketCap": 91319356762,
-      "psRatio": 0.74,
-      "pbRatio": 0.99,
-      "pegRatio": 1.14
+      "ttmPe": 8.04,
+      "marketCap": 89970683790,
+      "psRatio": 0.73,
+      "pbRatio": 0.97,
+      "pegRatio": 1.12
     },
     "profitability": {
       "roe": 3.7800000000000002,
@@ -5763,33 +5763,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.48,
-      "costOfEquity": 9.92,
+      "wacc": 5.609999999999999,
+      "costOfEquity": 10.24,
       "costOfDebt": 1.0999999999999999,
       "taxRate": 24,
-      "beta": 0.6326,
-      "marketCap": 91319356762
+      "beta": 0.6685,
+      "marketCap": 89970683790
     },
     "beta": {
-      "beta5y": 0.6326
+      "beta5y": 0.6685
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 25.089,
-        "high": 25.1172,
-        "low": 24.836,
-        "close": 24.9016,
-        "volume": 25848609
-      },
-      {
-        "date": "2025-11-28",
-        "open": 24.8172,
-        "high": 25.1921,
-        "low": 24.7891,
-        "close": 25.0141,
-        "volume": 14547478
-      },
       {
         "date": "2025-12-01",
         "open": 24.836,
@@ -7789,6 +7773,22 @@
         "low": 25.73,
         "close": 26.08,
         "volume": 12565900
+      },
+      {
+        "date": "2026-11-30",
+        "open": 26,
+        "high": 26,
+        "low": 25.33,
+        "close": 25.6,
+        "volume": 48846900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 25.45,
+        "high": 25.69,
+        "low": 25.22,
+        "close": 25.35,
+        "volume": 29073800
       }
     ],
     "news": [
@@ -7817,19 +7817,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
-        "title": "Tariffs on films may end up hurting industry, says Barclays",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
         "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
+        "title": "Tariffs on films may end up hurting industry, says Barclays",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
         "type": "STORY"
       },
       {
@@ -7940,18 +7940,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 8.16,
-        "industryAvg": 12.56
+        "value": 8.04,
+        "industryAvg": 12.6
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.74,
-        "industryAvg": 1.14
+        "value": 0.73,
+        "industryAvg": 1.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 0.99,
-        "industryAvg": 1.54
+        "value": 0.97,
+        "industryAvg": 1.55
       },
       {
         "metric": "ROE",
@@ -7966,7 +7966,7 @@
       {
         "metric": "Gross Margin",
         "value": 74.35000000000001,
-        "industryAvg": 62.980000000000004
+        "industryAvg": 62.970000000000006
       },
       {
         "metric": "EBITDA Margin",

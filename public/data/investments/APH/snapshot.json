@@ -1,10 +1,10 @@
 {
   "symbol": "APH",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     },
     "retainedSections": [
       "profitability",
@@ -44,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3017,
-      "ttmPe": 31.75,
-      "marketCap": 180156816000,
-      "psRatio": 6.95,
-      "pbRatio": 10.52,
-      "pegRatio": 0.51
+      "ttmPe": 36.41,
+      "marketCap": 206608412000,
+      "psRatio": 7.98,
+      "pbRatio": 12.07,
+      "pegRatio": 0.58
     },
     "profitability": {
       "roe": 6.81,
@@ -5480,33 +5480,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.780000000000001,
-      "costOfEquity": 15.06,
+      "wacc": 13.719999999999999,
+      "costOfEquity": 14.829999999999998,
       "costOfDebt": 1.1900000000000002,
       "taxRate": 27,
-      "beta": 1.2732,
-      "marketCap": 180156816000
+      "beta": 1.247,
+      "marketCap": 206608412000
     },
     "beta": {
-      "beta5y": 1.2732
+      "beta5y": 1.247
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 69.46,
-        "high": 69.72,
-        "low": 68.88,
-        "close": 69.36,
-        "volume": 12886800
-      },
-      {
-        "date": "2025-11-28",
-        "open": 69.745,
-        "high": 70.48,
-        "low": 69.15,
-        "close": 70.45,
-        "volume": 6390200
-      },
       {
         "date": "2025-12-01",
         "open": 69.82,
@@ -7506,6 +7490,22 @@
         "low": 73.33,
         "close": 75.14,
         "volume": 9376900
+      },
+      {
+        "date": "2026-11-30",
+        "open": 76.77,
+        "high": 79.57,
+        "low": 76.21,
+        "close": 79.28,
+        "volume": 22062600
+      },
+      {
+        "date": "2026-12-01",
+        "open": 80.94,
+        "high": 84.91,
+        "low": 80.2,
+        "close": 83.81,
+        "volume": 18672400
       }
     ],
     "news": [
@@ -7542,14 +7542,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
-        "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "40de7d5f-e710-39e6-a3d3-3994e03989ae",
         "title": "COMM Stock Surges 378.2% in a Year: Is it Still Worth Buying?",
         "publisher": "Zacks",
@@ -7558,11 +7550,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2b8730c7-db2e-35cd-9838-28d50f21a239",
-        "title": "Electronic Components & Manufacturing Stocks Q1 In Review: Plexus (NASDAQ:PLXS) Vs Peers",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/electronic-components-manufacturing-stocks-q1-033103132.html",
+        "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
+        "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
         "type": "STORY"
       },
       {
@@ -7571,6 +7563,14 @@
         "publisher": "MarketWatch",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2b8730c7-db2e-35cd-9838-28d50f21a239",
+        "title": "Electronic Components & Manufacturing Stocks Q1 In Review: Plexus (NASDAQ:PLXS) Vs Peers",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/electronic-components-manufacturing-stocks-q1-033103132.html",
         "type": "STORY"
       },
       {
@@ -7657,43 +7657,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.75,
-        "industryAvg": 15.69
+        "value": 36.41,
+        "industryAvg": 34.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.95,
-        "industryAvg": 0.95
+        "value": 7.98,
+        "industryAvg": 2.87
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.52,
-        "industryAvg": 2.38
+        "value": 12.07,
+        "industryAvg": 5.23
       },
       {
         "metric": "ROE",
         "value": 6.81,
-        "industryAvg": 16.470000000000002
+        "industryAvg": 16.84
       },
       {
         "metric": "ROA",
         "value": 2.3800000000000003,
-        "industryAvg": 5.87
+        "industryAvg": 5.58
       },
       {
         "metric": "Gross Margin",
         "value": 39.26,
-        "industryAvg": 15.959999999999999
+        "industryAvg": 14.37
       },
       {
         "metric": "EBITDA Margin",
         "value": 33.129999999999995,
-        "industryAvg": 9.33
+        "industryAvg": 8.02
       },
       {
         "metric": "Net Margin",
         "value": 19.89,
-        "industryAvg": 5.75
+        "industryAvg": 5.3
       }
     ]
   }

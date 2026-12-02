@@ -1,10 +1,10 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 48.77,
-      "marketCap": 122834374000,
-      "psRatio": 3.24,
-      "pbRatio": -16.02,
+      "ttmPe": 49.55,
+      "marketCap": 124806747000,
+      "psRatio": 3.29,
+      "pbRatio": -16.27,
       "pegRatio": 0.12
     },
     "profitability": {
@@ -6584,33 +6584,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.67,
-      "costOfEquity": 12.55,
+      "wacc": 10.77,
+      "costOfEquity": 12.629999999999999,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.9601,
-      "marketCap": 122834374000
+      "beta": 0.97,
+      "marketCap": 124806747000
     },
     "beta": {
-      "beta5y": 0.9601
+      "beta5y": 0.97
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 85.5,
-        "high": 87.29,
-        "low": 85.5,
-        "close": 86.7,
-        "volume": 7602600
-      },
-      {
-        "date": "2025-11-28",
-        "open": 87.03,
-        "high": 87.28,
-        "low": 86.4,
-        "close": 87.11,
-        "volume": 3677600
-      },
       {
         "date": "2025-12-01",
         "open": 86.21,
@@ -8610,6 +8594,22 @@
         "low": 107.75,
         "close": 108.8,
         "volume": 4138500
+      },
+      {
+        "date": "2026-11-30",
+        "open": 108.32,
+        "high": 109.84,
+        "low": 107.98,
+        "close": 109.26,
+        "volume": 10419200
+      },
+      {
+        "date": "2026-12-01",
+        "open": 108.92,
+        "high": 109.68,
+        "low": 108.34,
+        "close": 109.47,
+        "volume": 8252800
       }
     ],
     "news": [
@@ -8686,11 +8686,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "37a0ba7a-0d07-31b4-b9de-0adb0e7334c8",
-        "title": "Is Realty Income’s (O) 9-Year Low a Golden Opportunity for Dividend Investors?",
-        "publisher": "TipRanks",
+        "uuid": "b34f0011-f284-3cc7-aae0-417e841264f0",
+        "title": "3 Magnificent Dividend Stocks Down 15% to 64% to Buy and Hold for 20 Years",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-31",
-        "link": "https://finance.yahoo.com/news/realty-income-o-9-low-182100233.html",
+        "link": "https://finance.yahoo.com/m/b34f0011-f284-3cc7-aae0-417e841264f0/3-magnificent-dividend-stocks.html",
         "type": "STORY"
       }
     ],
@@ -8719,23 +8719,56 @@
         "age": 51,
         "yearBorn": 1974,
         "totalPay": 11111188
+      },
+      {
+        "name": "Mr. Dennis Brockman",
+        "title": "Senior Vice President of U.S. Operations"
+      },
+      {
+        "name": "Mr. Mike Grams",
+        "title": "EVP & COO",
+        "age": 55,
+        "yearBorn": 1970,
+        "totalPay": 1380012
+      },
+      {
+        "name": "Ms. Catherine R. Smith CPA",
+        "title": "Executive VP & CFO",
+        "age": 61,
+        "yearBorn": 1964,
+        "totalPay": 3306718
+      },
+      {
+        "name": "Ms. Chanda Beppu",
+        "title": "Senior VP & President of Global Channel Development"
+      },
+      {
+        "name": "Ms. Janet Landers",
+        "title": "Senior Vice President of Business Technology"
+      },
+      {
+        "name": "Ms. Sara Kelly",
+        "title": "Executive VP & Chief Partner Officer",
+        "age": 46,
+        "yearBorn": 1979,
+        "totalPay": 1151889
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 48.77,
-        "industryAvg": 23.63
+        "value": 49.55,
+        "industryAvg": 23.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.24,
-        "industryAvg": 3.06
+        "value": 3.29,
+        "industryAvg": 3.03
       },
       {
         "metric": "P/B Ratio",
-        "value": -16.02,
-        "industryAvg": 5.82
+        "value": -16.27,
+        "industryAvg": 5.88
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 25.1,
-      "marketCap": 360537480000,
-      "psRatio": 2.11,
-      "pbRatio": 19.88,
-      "pegRatio": 9
+      "ttmPe": 24.69,
+      "marketCap": 354569440000,
+      "psRatio": 2.07,
+      "pbRatio": 19.55,
+      "pegRatio": 8.85
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,33 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.100000000000001,
-      "costOfEquity": 11.72,
+      "wacc": 10.34,
+      "costOfEquity": 12.02,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.8565,
-      "marketCap": 360537480000
+      "beta": 0.8933,
+      "marketCap": 354569440000
     },
     "beta": {
-      "beta5y": 0.8565
+      "beta5y": 0.8933
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 350.26,
-        "high": 357.33,
-        "low": 349,
-        "close": 355.47,
-        "volume": 4517300
-      },
-      {
-        "date": "2025-11-28",
-        "open": 354.93,
-        "high": 357.83,
-        "low": 353.5,
-        "close": 356.92,
-        "volume": 2119600
-      },
       {
         "date": "2025-12-01",
         "open": 354.05,
@@ -7618,6 +7602,22 @@
         "low": 358.1,
         "close": 362.15,
         "volume": 3194600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 362.27,
+        "high": 362.94,
+        "low": 355.29,
+        "close": 355.29,
+        "volume": 7885700
+      },
+      {
+        "date": "2026-12-01",
+        "open": 352.85,
+        "high": 359.31,
+        "low": 348,
+        "close": 355.28,
+        "volume": 4805700
       }
     ],
     "news": [
@@ -7678,34 +7678,44 @@
         "type": "STORY"
       },
       {
-        "uuid": "3af9c020-af6f-39f0-bb96-5f4046687d0b",
-        "title": "Stock Market Today: Dow Jones Falls, S&P 500 Ends Win Streak; Coffee Kiosks Stock Sinks",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/m/3af9c020-af6f-39f0-bb96-5f4046687d0b/stock-market-today%3A-dow-jones.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
-        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "9f2764b1-3a4c-3f9f-8251-57e17cb449eb",
         "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500728.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "908df7b4-4364-3a10-95b0-0287015bc746",
+        "title": "Home Depot & Lowe's, Elon Musk, D-Wave unveils Advantage2",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "6de80f5d-3e1e-354a-a33e-7414775e46a2",
+        "title": "Jefferies Adjusts Home Depot Price Target to $456 From $461",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/jefferies-adjusts-home-depot-price-155048144.html",
+        "type": "STORY"
       }
     ],
     "officers": [
       {
-        "name": "Mr. Haydn Chilcott",
-        "title": "Senior Vice President of Operations"
+        "name": "Mr. Jordan Broggi",
+        "title": "Executive VP & CFO",
+        "age": 42,
+        "yearBorn": 1983,
+        "totalPay": 1482008
+      },
+      {
+        "name": "Mr. Richard V. McPhail",
+        "title": "CEO & Director",
+        "age": 55,
+        "yearBorn": 1970,
+        "totalPay": 1970303
       },
       {
         "name": "Mr. William D. Bastek",
@@ -7722,6 +7732,13 @@
         "totalPay": 85000
       },
       {
+        "name": "Ms. Ann-Marie Campbell",
+        "title": "President & COO",
+        "age": 59,
+        "yearBorn": 1966,
+        "totalPay": 2384292
+      },
+      {
         "name": "Ms. Franziska Bell",
         "title": "Executive VP & CTO"
       },
@@ -7734,16 +7751,6 @@
         "title": "SVP of Finance, Chief Accounting Officer & Controller",
         "age": 54,
         "yearBorn": 1971
-      },
-      {
-        "name": "Ms. Molly Battin",
-        "title": "Senior Vice President & Chief Marketing Officer"
-      },
-      {
-        "name": "Ms. Stephanie Smith",
-        "title": "Executive Vice President of Human Resources",
-        "age": 48,
-        "yearBorn": 1977
       },
       {
         "name": "Ms. Teresa Wynn Roseborough J.D.",
@@ -7760,18 +7767,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.1,
-        "industryAvg": 23.48
+        "value": 24.69,
+        "industryAvg": 23.21
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.11,
-        "industryAvg": 1.86
+        "value": 2.07,
+        "industryAvg": 1.84
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.88,
-        "industryAvg": 17.15
+        "value": 19.55,
+        "industryAvg": 16.85
       },
       {
         "metric": "ROE",

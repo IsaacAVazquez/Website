@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 32.37,
-      "marketCap": 62804772086,
-      "psRatio": 5.95,
-      "pbRatio": -6.28,
-      "pegRatio": 0.98
+      "ttmPe": 33.59,
+      "marketCap": 65171828620,
+      "psRatio": 6.17,
+      "pbRatio": -6.52,
+      "pegRatio": 1.01
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,33 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.28,
-      "costOfEquity": 12.23,
+      "wacc": 8.32,
+      "costOfEquity": 12.139999999999999,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.9196,
-      "marketCap": 62804772086
+      "beta": 0.9086,
+      "marketCap": 65171828620
     },
     "beta": {
-      "beta5y": 0.9196
+      "beta5y": 0.9086
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 1352.86,
-        "high": 1360.38,
-        "low": 1349.66,
-        "close": 1355.01,
-        "volume": 239100
-      },
-      {
-        "date": "2025-11-28",
-        "open": 1354.96,
-        "high": 1362.87,
-        "low": 1345.05,
-        "close": 1360.17,
-        "volume": 114300
-      },
       {
         "date": "2025-12-01",
         "open": 1351.0601,
@@ -8497,6 +8481,22 @@
         "low": 1158.77,
         "close": 1175.3199,
         "volume": 101400
+      },
+      {
+        "date": "2026-11-30",
+        "open": 1175.17,
+        "high": 1188.0601,
+        "low": 1162.89,
+        "close": 1184.5601,
+        "volume": 379600
+      },
+      {
+        "date": "2026-12-01",
+        "open": 1185.45,
+        "high": 1199.0601,
+        "low": 1178.83,
+        "close": 1194.1,
+        "volume": 236700
       }
     ],
     "news": [
@@ -8533,14 +8533,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "b91afbf1-0770-39ad-afd0-ca8f771ece38",
-        "title": "Transdigm Group Insider Sold Shares Worth $6,751,660, According to a Recent SEC Filing",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
         "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
@@ -8557,11 +8549,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ed77a5e7-8829-3f7a-b272-30e43dbd5d3d",
-        "title": "Alembic Global Advisory Adjusts TransDigm Group Price Target to $1,537 From $1,463",
+        "uuid": "b91afbf1-0770-39ad-afd0-ca8f771ece38",
+        "title": "Transdigm Group Insider Sold Shares Worth $6,751,660, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/alembic-global-advisory-adjusts-transdigm-113010660.html",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
         "type": "STORY"
       },
       {
@@ -8570,6 +8562,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/transdigm-agrees-buy-servotronics-110m-154100080.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ed77a5e7-8829-3f7a-b272-30e43dbd5d3d",
+        "title": "Alembic Global Advisory Adjusts TransDigm Group Price Target to $1,537 From $1,463",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/alembic-global-advisory-adjusts-transdigm-113010660.html",
         "type": "STORY"
       },
       {
@@ -8640,18 +8640,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.37,
-        "industryAvg": 31.72
+        "value": 33.59,
+        "industryAvg": 32.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.95,
-        "industryAvg": 5.2
+        "value": 6.17,
+        "industryAvg": 5.56
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.28,
-        "industryAvg": 6.86
+        "value": -6.52,
+        "industryAvg": 7.31
       },
       {
         "metric": "ROE",

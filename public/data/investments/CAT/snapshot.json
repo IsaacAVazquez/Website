@@ -1,10 +1,10 @@
 {
   "symbol": "CAT",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 18.3624,
-      "ttmPe": 29.61,
-      "marketCap": 249920646381,
-      "psRatio": 3.21,
-      "pbRatio": 11.63,
+      "ttmPe": 32.13,
+      "marketCap": 271212787749,
+      "psRatio": 3.49,
+      "pbRatio": 12.62,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -5704,33 +5704,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.229999999999999,
-      "costOfEquity": 17.94,
+      "wacc": 15.290000000000001,
+      "costOfEquity": 17.8,
       "costOfDebt": 0.29,
       "taxRate": 23,
-      "beta": 1.6316,
-      "marketCap": 249920646381
+      "beta": 1.6215,
+      "marketCap": 271212787749
     },
     "beta": {
-      "beta5y": 1.6316
+      "beta5y": 1.6215
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 566.61,
-        "high": 574.88,
-        "low": 566.02,
-        "close": 573.73,
-        "volume": 1995100
-      },
-      {
-        "date": "2025-11-28",
-        "open": 573.79,
-        "high": 577.36,
-        "low": 572.4,
-        "close": 575.76,
-        "volume": 1019500
-      },
       {
         "date": "2025-12-01",
         "open": 570.41,
@@ -7730,6 +7714,22 @@
         "low": 551.54,
         "close": 561.74,
         "volume": 2015600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 570.89,
+        "high": 582.2,
+        "low": 569.5,
+        "close": 572.28,
+        "volume": 6467700
+      },
+      {
+        "date": "2026-12-01",
+        "open": 583.61,
+        "high": 593.11,
+        "low": 581.77,
+        "close": 590.01,
+        "volume": 3053700
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
-        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
         "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
+        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
         "type": "STORY"
       },
       {
@@ -7837,14 +7837,17 @@
         "yearBorn": 1974
       },
       {
+        "name": "Mr. Joseph E. Creed CPA",
+        "title": "Chairman & CEO",
+        "age": 49,
+        "yearBorn": 1976,
+        "totalPay": 4368476
+      },
+      {
         "name": "Mr. Kyle J. Epley",
         "title": "Chief Financial Officer",
         "age": 52,
         "yearBorn": 1973
-      },
-      {
-        "name": "Mr. Matthew R. Jones",
-        "title": "Chief Audit Officer"
       },
       {
         "name": "Mr. William E. Schaupp",
@@ -7873,18 +7876,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 29.61,
-        "industryAvg": 24.67
+        "value": 32.13,
+        "industryAvg": 25.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.21,
-        "industryAvg": 2.4
+        "value": 3.49,
+        "industryAvg": 2.53
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.63,
-        "industryAvg": 5.27
+        "value": 12.62,
+        "industryAvg": 5.54
       },
       {
         "metric": "ROE",

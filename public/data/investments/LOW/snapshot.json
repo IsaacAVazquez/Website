@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 19.76,
-      "marketCap": 132199650000,
-      "psRatio": 1.46,
-      "pbRatio": -17.78,
-      "pegRatio": 5.61
+      "ttmPe": 19.85,
+      "marketCap": 132788700000,
+      "psRatio": 1.47,
+      "pbRatio": -17.86,
+      "pegRatio": 5.64
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,33 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.21,
-      "costOfEquity": 10.59,
+      "wacc": 8.38,
+      "costOfEquity": 10.81,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
-      "beta": 0.7156,
-      "marketCap": 132199650000
+      "beta": 0.7405,
+      "marketCap": 132788700000
     },
     "beta": {
-      "beta5y": 0.7156
+      "beta5y": 0.7405
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 237.5,
-        "high": 243.05,
-        "low": 236.65,
-        "close": 241.61,
-        "volume": 2303300
-      },
-      {
-        "date": "2025-11-28",
-        "open": 241.59,
-        "high": 243.03,
-        "low": 240.8,
-        "close": 242.48,
-        "volume": 1289900
-      },
       {
         "date": "2025-12-01",
         "open": 242,
@@ -7884,6 +7868,22 @@
         "low": 234.34,
         "close": 236.46,
         "volume": 1068300
+      },
+      {
+        "date": "2026-11-30",
+        "open": 237.2,
+        "high": 238.95,
+        "low": 235.45,
+        "close": 236.67,
+        "volume": 4514200
+      },
+      {
+        "date": "2026-12-01",
+        "open": 235.31,
+        "high": 238.55,
+        "low": 234.75,
+        "close": 236.7,
+        "volume": 2552200
       }
     ],
     "news": [
@@ -7904,19 +7904,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
-        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "84fa3dac-1ce0-3da0-ab28-b322a428e7fc",
         "title": "Top Research Reports for AMD, Union Pacific & Lowe's",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/top-research-reports-amd-union-205400329.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
+        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
         "type": "STORY"
       },
       {
@@ -8033,18 +8033,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.76,
-        "industryAvg": 23.48
+        "value": 19.85,
+        "industryAvg": 23.21
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.46,
-        "industryAvg": 1.86
+        "value": 1.47,
+        "industryAvg": 1.84
       },
       {
         "metric": "P/B Ratio",
-        "value": -17.78,
-        "industryAvg": 17.15
+        "value": -17.86,
+        "industryAvg": 16.85
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "COP",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.1685,
-      "ttmPe": 21.89,
-      "marketCap": 162204589250,
-      "psRatio": 2.39,
-      "pbRatio": 2.46,
+      "ttmPe": 22.7,
+      "marketCap": 168187250000,
+      "psRatio": 2.48,
+      "pbRatio": 2.55,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -5791,33 +5791,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.03,
-      "costOfEquity": 6.79,
+      "wacc": 5.89,
+      "costOfEquity": 6.61,
       "costOfDebt": 1.04,
       "taxRate": 33,
-      "beta": 0.2416,
-      "marketCap": 162204589250
+      "beta": 0.212,
+      "marketCap": 168187250000
     },
     "beta": {
-      "beta5y": 0.2416
+      "beta5y": 0.212
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 86.45,
-        "high": 87.64,
-        "low": 86.4,
-        "close": 87.09,
-        "volume": 5066000
-      },
-      {
-        "date": "2025-11-28",
-        "open": 87.09,
-        "high": 89.39,
-        "low": 86.88,
-        "close": 88.69,
-        "volume": 3304700
-      },
       {
         "date": "2025-12-01",
         "open": 89.13,
@@ -7817,6 +7801,22 @@
         "low": 135.73,
         "close": 136.8,
         "volume": 3098100
+      },
+      {
+        "date": "2026-11-30",
+        "open": 138.22,
+        "high": 139.79,
+        "low": 138.22,
+        "close": 138.48,
+        "volume": 9176900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 141,
+        "high": 142.26,
+        "low": 139.71,
+        "close": 140,
+        "volume": 6350700
       }
     ],
     "news": [
@@ -7893,11 +7893,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "a734f233-b3a7-39f9-a01b-aefeb5a637c3",
-        "title": "OPEC Shifts To Oil Price-War Stance Ahead Of Trump Saudi Visit; These Stocks Rally",
-        "publisher": "Investor's Business Daily",
+        "uuid": "164bdc7b-1cbb-3adb-b047-5a86a1dcef5c",
+        "title": "Why Frontline Stock Popped, but Exxon and ConocoPhillips Dropped",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/m/a734f233-b3a7-39f9-a01b-aefeb5a637c3/opec-shifts-to-oil-price-war.html",
+        "link": "https://finance.yahoo.com/m/164bdc7b-1cbb-3adb-b047-5a86a1dcef5c/why-frontline-stock-popped%2C.html",
         "type": "STORY"
       }
     ],
@@ -7966,18 +7966,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.89,
-        "industryAvg": 11.08
+        "value": 22.7,
+        "industryAvg": 11.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.39,
-        "industryAvg": 2.22
+        "value": 2.48,
+        "industryAvg": 2.3
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.46,
-        "industryAvg": 1.59
+        "value": 2.55,
+        "industryAvg": 1.67
       },
       {
         "metric": "ROE",

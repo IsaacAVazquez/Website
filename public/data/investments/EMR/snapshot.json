@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 32.9,
-      "marketCap": 87702894000,
-      "psRatio": 4.62,
-      "pbRatio": 4.23,
-      "pegRatio": 1.83
+      "ttmPe": 35.61,
+      "marketCap": 94937560000,
+      "psRatio": 5,
+      "pbRatio": 4.58,
+      "pegRatio": 1.98
     },
     "profitability": {
       "roe": 3.65,
@@ -6487,33 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.6,
-      "costOfEquity": 14.360000000000001,
+      "wacc": 12.690000000000001,
+      "costOfEquity": 14.330000000000002,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1864,
-      "marketCap": 87702894000
+      "beta": 1.1845,
+      "marketCap": 94937560000
     },
     "beta": {
-      "beta5y": 1.1864
+      "beta5y": 1.1845
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 131.52,
-        "high": 132.38,
-        "low": 130.82,
-        "close": 131.44,
-        "volume": 1484500
-      },
-      {
-        "date": "2025-11-28",
-        "open": 131.81,
-        "high": 133.86,
-        "low": 131.81,
-        "close": 133.38,
-        "volume": 1136000
-      },
       {
         "date": "2025-12-01",
         "open": 132.17,
@@ -8513,6 +8497,22 @@
         "low": 159.72,
         "close": 162.29,
         "volume": 1503300
+      },
+      {
+        "date": "2026-11-30",
+        "open": 164.05,
+        "high": 164.37,
+        "low": 161.53,
+        "close": 162.72,
+        "volume": 3651100
+      },
+      {
+        "date": "2026-12-01",
+        "open": 163.79,
+        "high": 170.23,
+        "low": 163.17,
+        "close": 170.2,
+        "volume": 2731900
       }
     ],
     "news": [
@@ -8557,19 +8557,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
-        "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
         "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
+        "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
         "type": "STORY"
       },
       {
@@ -8581,23 +8581,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "f6a1359b-cb8a-30d0-a8d1-682ec7309443",
-        "title": "Emerson's 'Project Beyond' to Modernize and Seamlessly Integrate the Industrial Automation Technology Stack",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/emersons-project-beyond-modernize-seamlessly-130000736.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
         "title": "3 Large-Cap Stocks in Hot Water",
         "publisher": "StockStory",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "db47beb6-8992-35e3-8b08-5069a876a9cf",
+        "title": "Q1 Earnings Outperformers: SmartRent (NYSE:SMRT) And The Rest Of The Internet of Things Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-smartrent-nyse-033437919.html",
+        "type": "STORY"
       }
     ],
     "officers": [
+      {
+        "name": "Carl Schumacher",
+        "title": "Vice President of Investor Relations"
+      },
       {
         "name": "Mr. Michael Tang",
         "title": "Senior VP, Secretary & Chief Legal Officer",
@@ -8624,12 +8628,6 @@
         "title": "Senior VP & Chief People Officer",
         "age": 47,
         "yearBorn": 1978
-      },
-      {
-        "name": "Mr. Peter Zornio",
-        "title": "Senior Vice President",
-        "age": 61,
-        "yearBorn": 1964
       },
       {
         "name": "Mr. Ram R. Krishnan",
@@ -8665,18 +8663,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.9,
-        "industryAvg": 24.73
+        "value": 35.61,
+        "industryAvg": 26.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.62,
-        "industryAvg": 2.99
+        "value": 5,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.23,
-        "industryAvg": 5.36
+        "value": 4.58,
+        "industryAvg": 5.83
       },
       {
         "metric": "ROE",

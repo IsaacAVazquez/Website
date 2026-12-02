@@ -1,10 +1,10 @@
 {
   "symbol": "CRWD",
-  "lastUpdated": "2026-11-26T18:56:25.059930+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-26T18:56:25.059930+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -33,18 +33,18 @@
       "industry": "Software-Infrastructure",
       "sector": "Technology",
       "longBusinessSummary": "CrowdStrike Holdings, Inc. provides cybersecurity solutions in the United States and internationally. Its unified platform provides cloud-delivered protection of endpoints, cloud workloads, identity, and data through a software as a service (SaaS) subscription-based model. The company offers corporate endpoint and cloud workload security, managed security, security and vulnerability management, IT operations management, identity protection, threat intelligence, data protection, SaaS security posture management, and AI powered workflow automation, and securing generative AI workload services, as well as security orchestration, automation, and response; and security information and event management, and log management services. It primarily sells subscriptions to its Falcon platform and cloud modules. The company has a strategic alliance with Cognizant Technology Solutions Corporation to help enterprises secure artificial intelligence across its lifecycle, from the AI agents and models to the foundational infrastructure that supports the entire AI ecosystem and with Snowflake to bring AI-native security and enterprise data at scale. Additionally, it has a partnership with Fortanix Inc. to combine its Falcon platform with Fortanix Confidential AI to provide an integrated solution for end-to-end AI security. The company was incorporated in 2011 and is headquartered in Austin, Texas.",
-      "fullTimeEmployees": 10698,
+      "fullTimeEmployees": 12092,
       "website": "https://www.crowdstrike.com",
       "shortName": "CrowdStrike Holdings, Inc.",
       "longName": "CrowdStrike Holdings, Inc."
     },
     "fundamentals": {
       "ttmEps": 0.0357,
-      "ttmPe": 5862.75,
-      "marketCap": 214290758500,
-      "psRatio": 39.71,
-      "pbRatio": 42,
-      "pegRatio": 54.66
+      "ttmPe": 6525.77,
+      "marketCap": 238525169650,
+      "psRatio": 44.2,
+      "pbRatio": 46.75,
+      "pegRatio": 60.84
     },
     "profitability": {
       "roe": 0.11,
@@ -6028,33 +6028,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.41,
-      "costOfEquity": 14.46,
+      "wacc": 14.32,
+      "costOfEquity": 14.37,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.1988,
-      "marketCap": 214290758500
+      "beta": 1.1888,
+      "marketCap": 238525169650
     },
     "beta": {
-      "beta5y": 1.1988
+      "beta5y": 1.1888
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 128.25,
-        "high": 128.75,
-        "low": 124.25,
-        "close": 125.385,
-        "volume": 8855200
-      },
-      {
-        "date": "2025-11-28",
-        "open": 126.3425,
-        "high": 127.6725,
-        "low": 125.485,
-        "close": 127.29,
-        "volume": 4075600
-      },
       {
         "date": "2025-12-01",
         "open": 125.8037,
@@ -8054,6 +8038,22 @@
         "low": 205.77,
         "close": 217.2,
         "volume": 8953200
+      },
+      {
+        "date": "2026-11-30",
+        "open": 222.61,
+        "high": 236.07,
+        "low": 221.01,
+        "close": 235.24,
+        "volume": 17588500
+      },
+      {
+        "date": "2026-12-01",
+        "open": 230.15,
+        "high": 237.69,
+        "low": 230.025,
+        "close": 232.97,
+        "volume": 10475600
       }
     ],
     "news": [
@@ -8148,8 +8148,21 @@
         "title": "Vice President of Investor Relations & Strategic Finance"
       },
       {
+        "name": "Mr. Anurag Saha",
+        "title": "Chief Accounting Officer",
+        "age": 46,
+        "yearBorn": 1979
+      },
+      {
         "name": "Mr. Brad Burns",
         "title": "Chief Communications Officer"
+      },
+      {
+        "name": "Mr. Burt W. Podbere CPA",
+        "title": "Chief Financial Officer",
+        "age": 59,
+        "yearBorn": 1966,
+        "totalPay": 1487452
       },
       {
         "name": "Mr. Dmitri Alperovitch",
@@ -8165,10 +8178,6 @@
         "totalPay": 5454792
       },
       {
-        "name": "Mr. J. C. Herrera",
-        "title": "Chief Human Resources Officer"
-      },
-      {
         "name": "Mr. Justin Acquaro",
         "title": "Chief Information Officer"
       },
@@ -8182,29 +8191,23 @@
       {
         "name": "Ms. Cathleen Garrigan Anderson J.D.",
         "title": "Chief Legal Officer"
-      },
-      {
-        "name": "Ms. Jennifer L. Johnson",
-        "title": "Chief Marketing Officer",
-        "age": 50,
-        "yearBorn": 1975
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 5862.75,
-        "industryAvg": 29.17
+        "value": 6525.77,
+        "industryAvg": 29.38
       },
       {
         "metric": "P/S Ratio",
-        "value": 39.71,
-        "industryAvg": 6.88
+        "value": 44.2,
+        "industryAvg": 6.97
       },
       {
         "metric": "P/B Ratio",
-        "value": 42,
-        "industryAvg": 7.43
+        "value": 46.75,
+        "industryAvg": 7.52
       },
       {
         "metric": "ROE",

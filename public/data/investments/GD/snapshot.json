@@ -1,10 +1,10 @@
 {
   "symbol": "GD",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.007,
-      "ttmPe": 21.18,
-      "marketCap": 97473642444,
-      "psRatio": 1.72,
-      "pbRatio": 3.57,
-      "pegRatio": 1.36
+      "ttmPe": 21.65,
+      "marketCap": 99632688900,
+      "psRatio": 1.76,
+      "pbRatio": 3.65,
+      "pegRatio": 1.39
     },
     "profitability": {
       "roe": 4.54,
@@ -5311,33 +5311,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.74,
-      "costOfEquity": 7.33,
+      "wacc": 6.6000000000000005,
+      "costOfEquity": 7.16,
       "costOfDebt": 0.5,
       "taxRate": 17,
-      "beta": 0.3093,
-      "marketCap": 97473642444
+      "beta": 0.2811,
+      "marketCap": 99632688900
     },
     "beta": {
-      "beta5y": 0.3093
+      "beta5y": 0.2811
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 341.14,
-        "high": 342.3,
-        "low": 338.79,
-        "close": 340.04,
-        "volume": 693400
-      },
-      {
-        "date": "2025-11-28",
-        "open": 340.47,
-        "high": 342.09,
-        "low": 339.6,
-        "close": 341.63,
-        "volume": 361400
-      },
       {
         "date": "2025-12-01",
         "open": 339.63,
@@ -7337,6 +7321,22 @@
         "low": 359.94,
         "close": 363.36,
         "volume": 513600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 363.8,
+        "high": 364.48,
+        "low": 360.33,
+        "close": 363.08,
+        "volume": 1266000
+      },
+      {
+        "date": "2026-12-01",
+        "open": 363.52,
+        "high": 369.14,
+        "low": 362.62,
+        "close": 368.25,
+        "volume": 1021800
       }
     ],
     "news": [
@@ -7365,19 +7365,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "da7a4e0b-6089-37e9-9dff-9f0f3f65089e",
-        "title": "Q1 Earnings Outperformers: General Dynamics (NYSE:GD) And The Rest Of The Defense Contractors Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-general-dynamics-033410705.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f3e2f4a8-aa5d-3425-823a-26f4af03befd",
         "title": "General Dynamics Corporation (GD): An Undervalued Dividend Aristocrat to Buy Now",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/general-dynamics-corporation-gd-undervalued-121923392.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "da7a4e0b-6089-37e9-9dff-9f0f3f65089e",
+        "title": "Q1 Earnings Outperformers: General Dynamics (NYSE:GD) And The Rest Of The Defense Contractors Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-general-dynamics-033410705.html",
         "type": "STORY"
       },
       {
@@ -7489,18 +7489,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.18,
-        "industryAvg": 31.72
+        "value": 21.65,
+        "industryAvg": 32.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.72,
-        "industryAvg": 5.2
+        "value": 1.76,
+        "industryAvg": 5.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.57,
-        "industryAvg": 6.86
+        "value": 3.65,
+        "industryAvg": 7.31
       },
       {
         "metric": "ROE",

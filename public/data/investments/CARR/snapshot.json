@@ -1,10 +1,10 @@
 {
   "symbol": "CARR",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9451,
-      "ttmPe": 57.03,
-      "marketCap": 44468906790,
-      "psRatio": 1.95,
-      "pbRatio": 4.42,
+      "ttmPe": 56.47,
+      "marketCap": 44031642957,
+      "psRatio": 1.93,
+      "pbRatio": 4.38,
       "pegRatio": 1.14
     },
     "profitability": {
@@ -6228,33 +6228,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.01,
-      "costOfEquity": 15.06,
+      "wacc": 12.18,
+      "costOfEquity": 15.299999999999999,
       "costOfDebt": 0.98,
       "taxRate": 40,
-      "beta": 1.2734,
-      "marketCap": 44468906790
+      "beta": 1.3055,
+      "marketCap": 44031642957
     },
     "beta": {
-      "beta5y": 1.2734
+      "beta5y": 1.3055
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 54.03,
-        "high": 54.862,
-        "low": 53.705,
-        "close": 54.36,
-        "volume": 6536600
-      },
-      {
-        "date": "2025-11-28",
-        "open": 54.6,
-        "high": 54.905,
-        "low": 54.105,
-        "close": 54.88,
-        "volume": 2897200
-      },
       {
         "date": "2025-12-01",
         "open": 54.06,
@@ -8254,6 +8238,22 @@
         "low": 54.16,
         "close": 54.55,
         "volume": 3071200
+      },
+      {
+        "date": "2026-11-30",
+        "open": 54.97,
+        "high": 55.095,
+        "low": 54.15,
+        "close": 54.5,
+        "volume": 10860500
+      },
+      {
+        "date": "2026-12-01",
+        "open": 54.39,
+        "high": 54.9,
+        "low": 52.34,
+        "close": 53.37,
+        "volume": 9112100
       }
     ],
     "news": [
@@ -8306,14 +8306,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2e03d6dc-17dd-3dc4-b5c4-68367a0607c4",
-        "title": "CARR Q1 Earnings Call: Management Prioritizes Product Innovation, Cost Controls, and Tariff Mitigation",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-15",
-        "link": "https://finance.yahoo.com/news/carr-q1-earnings-call-management-220747338.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2158636e-973f-35ce-bece-3ab607a5fb46",
         "title": "Carrier Global (NYSE:CARR) Invests Additional US$1 Billion in U.S. Expansion and Innovation",
         "publisher": "Simply Wall St.",
@@ -8322,19 +8314,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "e5f2ad23-e548-354a-8b1a-ba2a8fe46513",
-        "title": "RBC Raises Price Target on Carrier Global to $86 From $82, Keeps Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-carrier-110913885.html",
+        "uuid": "2e03d6dc-17dd-3dc4-b5c4-68367a0607c4",
+        "title": "CARR Q1 Earnings Call: Management Prioritizes Product Innovation, Cost Controls, and Tariff Mitigation",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-15",
+        "link": "https://finance.yahoo.com/news/carr-q1-earnings-call-management-220747338.html",
         "type": "STORY"
       },
       {
-        "uuid": "b5ace3c5-cba2-3947-b295-a968d700daff",
-        "title": "JPMorgan Adjusts Price Target on Carrier Global to $79 From $66, Maintains Overweight Rating",
+        "uuid": "e1161bd2-7ca5-31b9-8518-8d1bbf011da7",
+        "title": "Stephens Adjusts Price Target on Carrier Global to $75 From $70, Maintains Equalweight Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-carrier-103720777.html",
+        "link": "https://finance.yahoo.com/news/stephens-adjusts-price-target-carrier-103713052.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ce4bb8f1-5b90-36fe-99e1-fe15757eab25",
+        "title": "Mizuho Adjusts Price Target on Carrier Global to $88 From $80, Keeps Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-carrier-103753974.html",
         "type": "STORY"
       }
     ],
@@ -8385,6 +8385,19 @@
         "totalPay": 1444862
       },
       {
+        "name": "Mr. Timothy N. White",
+        "title": "Senior VP of Engineering & Technology",
+        "age": 52,
+        "yearBorn": 1973,
+        "totalPay": 1398977
+      },
+      {
+        "name": "Ms. Angel Shelton Willis J.D.",
+        "title": "Senior VP & Chief Legal Officer",
+        "age": 54,
+        "yearBorn": 1971
+      },
+      {
         "name": "Ms. Beril Yildiz",
         "title": "VP, Controller & Chief Accounting Officer",
         "age": 46,
@@ -8394,18 +8407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 57.03,
-        "industryAvg": 26.87
+        "value": 56.47,
+        "industryAvg": 27.35
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.95,
-        "industryAvg": 2.12
+        "value": 1.93,
+        "industryAvg": 2.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.42,
-        "industryAvg": 3.76
+        "value": 4.38,
+        "industryAvg": 3.75
       },
       {
         "metric": "ROE",

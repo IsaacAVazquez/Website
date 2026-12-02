@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 31.76,
-      "marketCap": 123469185000,
-      "psRatio": 3.86,
-      "pbRatio": 5.89,
-      "pegRatio": 4.62
+      "ttmPe": 35.11,
+      "marketCap": 136503360000,
+      "psRatio": 4.27,
+      "pbRatio": 6.51,
+      "pegRatio": 5.11
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5430,33 +5430,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.280000000000001,
-      "costOfEquity": 14.23,
+      "wacc": 12.27,
+      "costOfEquity": 14.04,
       "costOfDebt": 0.95,
       "taxRate": 21,
-      "beta": 1.169,
-      "marketCap": 123469185000
+      "beta": 1.1473,
+      "marketCap": 136503360000
     },
     "beta": {
-      "beta5y": 1.169
+      "beta5y": 1.1473
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 338.55,
-        "high": 344.6,
-        "low": 337.18,
-        "close": 341.69,
-        "volume": 2474500
-      },
-      {
-        "date": "2025-11-28",
-        "open": 344.4,
-        "high": 347.89,
-        "low": 341.64,
-        "close": 345.89,
-        "volume": 935100
-      },
       {
         "date": "2025-12-01",
         "open": 342.65,
@@ -7456,23 +7440,39 @@
         "low": 318.3,
         "close": 325.92,
         "volume": 1323600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 331.67,
+        "high": 333.95,
+        "low": 328.97,
+        "close": 330.46,
+        "volume": 3490100
+      },
+      {
+        "date": "2026-12-01",
+        "open": 337.89,
+        "high": 353.32,
+        "low": 337.28,
+        "close": 351.36,
+        "volume": 3117200
       }
     ],
     "news": [
-      {
-        "uuid": "9b20d6b4-283b-3bb9-a8a2-f6cba8273f1a",
-        "title": "Top Analyst Reports for Roche, Comcast & Eaton",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-25",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-roche-comcast-202300635.html",
-        "type": "STORY"
-      },
       {
         "uuid": "03806763-35db-3fdf-9e5a-7b5d25c48ca0",
         "title": "The Zacks Analyst Blog Roche Holding, Comcast, Eaton Corp and National Presto Industries",
         "publisher": "Zacks",
         "reportDate": "2025-03-25",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-roche-holding-071600015.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9b20d6b4-283b-3bb9-a8a2-f6cba8273f1a",
+        "title": "Top Analyst Reports for Roche, Comcast & Eaton",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-25",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-roche-comcast-202300635.html",
         "type": "STORY"
       },
       {
@@ -7500,20 +7500,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
-        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-03",
-        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d07ce0f5-814c-3059-908d-6176e1690e81",
         "title": "Here are the latest companies warning about tariffs",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/video/latest-companies-warning-tariffs-204022408.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
+        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-03",
+        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
+        "type": "STORY"
       },
       {
         "uuid": "f5675682-9157-39e7-9a91-2a6739ec90d0",
@@ -7601,18 +7601,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.76,
-        "industryAvg": 24.73
+        "value": 35.11,
+        "industryAvg": 26.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.86,
-        "industryAvg": 2.99
+        "value": 4.27,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.89,
-        "industryAvg": 5.36
+        "value": 6.51,
+        "industryAvg": 5.83
       },
       {
         "metric": "ROE",

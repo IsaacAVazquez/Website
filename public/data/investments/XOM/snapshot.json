@@ -1,10 +1,10 @@
 {
   "symbol": "XOM",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.7294,
-      "ttmPe": 16.25,
-      "marketCap": 650024960000,
-      "psRatio": 1.67,
-      "pbRatio": 2.45,
+      "ttmPe": 16.66,
+      "marketCap": 666596320000,
+      "psRatio": 1.72,
+      "pbRatio": 2.51,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -5374,33 +5374,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4,
-      "costOfEquity": 6.72,
+      "wacc": 6.22,
+      "costOfEquity": 6.52,
       "costOfDebt": 0.53,
       "taxRate": 25,
-      "beta": 0.2326,
-      "marketCap": 650024960000
+      "beta": 0.2006,
+      "marketCap": 666596320000
     },
     "beta": {
-      "beta5y": 0.2326
+      "beta5y": 0.2006
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 114.41,
-        "high": 115.74,
-        "low": 114.31,
-        "close": 114.77,
-        "volume": 11650600
-      },
-      {
-        "date": "2025-11-28",
-        "open": 114.95,
-        "high": 118.74,
-        "low": 114.82,
-        "close": 115.92,
-        "volume": 7240800
-      },
       {
         "date": "2025-12-01",
         "open": 116.1,
@@ -7400,6 +7384,22 @@
         "low": 159.59,
         "close": 160.18,
         "volume": 8469400
+      },
+      {
+        "date": "2026-11-30",
+        "open": 162.14,
+        "high": 163.54,
+        "low": 161.43,
+        "close": 161.5,
+        "volume": 26453900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 164.49,
+        "high": 166.03,
+        "low": 161.98,
+        "close": 162.11,
+        "volume": 13456500
       }
     ],
     "news": [
@@ -7436,19 +7436,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
-        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
+        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
         "type": "STORY"
       },
       {
@@ -7460,19 +7460,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "455e64a8-8e8e-3019-8c69-a0a13994ef31",
-        "title": "ExxonMobil Begins Installing Fourth FPSO to Tap Guyana's Reserves",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/exxonmobil-begins-installing-fourth-fpso-120500291.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3a9cec62-7b2a-3b13-9156-c2910a14e7e0",
         "title": "StoneCo   and RH have been highlighted as Zacks Bull and Bear of the Day",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/stoneco-rh-highlighted-zacks-bull-104000245.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "455e64a8-8e8e-3019-8c69-a0a13994ef31",
+        "title": "ExxonMobil Begins Installing Fourth FPSO to Tap Guyana's Reserves",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/exxonmobil-begins-installing-fourth-fpso-120500291.html",
         "type": "STORY"
       },
       {
@@ -7551,18 +7551,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.25,
-        "industryAvg": 9.09
+        "value": 16.66,
+        "industryAvg": 9.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.67,
-        "industryAvg": 0.9
+        "value": 1.72,
+        "industryAvg": 0.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.45,
-        "industryAvg": 1.49
+        "value": 2.51,
+        "industryAvg": 1.53
       },
       {
         "metric": "ROE",

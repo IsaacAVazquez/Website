@@ -1,10 +1,10 @@
 {
   "symbol": "PH",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 22.1957,
-      "ttmPe": 40.45,
-      "marketCap": 113135400000,
-      "psRatio": 5.05,
-      "pbRatio": 7.09,
+      "ttmPe": 43.2,
+      "marketCap": 120806280000,
+      "psRatio": 5.39,
+      "pbRatio": 7.57,
       "pegRatio": 1.76
     },
     "profitability": {
@@ -6531,33 +6531,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.02,
-      "costOfEquity": 13.77,
+      "wacc": 12.139999999999999,
+      "costOfEquity": 13.8,
       "costOfDebt": 0.84,
       "taxRate": 22,
-      "beta": 1.1116,
-      "marketCap": 113135400000
+      "beta": 1.117,
+      "marketCap": 120806280000
     },
     "beta": {
-      "beta5y": 1.1116
+      "beta5y": 1.117
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 852.42,
-        "high": 866.57,
-        "low": 847.02,
-        "close": 861.49,
-        "volume": 642000
-      },
-      {
-        "date": "2025-11-28",
-        "open": 867.55,
-        "high": 867.69,
-        "low": 860.3,
-        "close": 861.7,
-        "volume": 223300
-      },
       {
         "date": "2025-12-01",
         "open": 855.72,
@@ -8557,6 +8541,22 @@
         "low": 900.16,
         "close": 912.36,
         "volume": 232900
+      },
+      {
+        "date": "2026-11-30",
+        "open": 920.99,
+        "high": 936.6,
+        "low": 918.23,
+        "close": 930.88,
+        "volume": 1001900
+      },
+      {
+        "date": "2026-12-01",
+        "open": 937.46,
+        "high": 964.47,
+        "low": 935,
+        "close": 958.78,
+        "volume": 527000
       }
     ],
     "news": [
@@ -8585,19 +8585,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
-        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
         "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
+        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
         "type": "STORY"
       },
       {
@@ -8625,19 +8625,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4aa3fa22-0d89-3432-96cb-c874e085e05f",
-        "title": "Mizuho Adjusts Price Target on Parker-Hannifin to $785 From $680, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-parker-115616526.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "55157d6b-29f4-3192-93e4-7d3057390e36",
         "title": "PH Q1 Earnings Call: Margin Expansion and Aerospace Strength Offset Industrial Weakness",
         "publisher": "StockStory",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/ph-q1-earnings-call-margin-183647985.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4aa3fa22-0d89-3432-96cb-c874e085e05f",
+        "title": "Mizuho Adjusts Price Target on Parker-Hannifin to $785 From $680, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-parker-115616526.html",
         "type": "STORY"
       }
     ],
@@ -8705,18 +8705,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.45,
-        "industryAvg": 24.73
+        "value": 43.2,
+        "industryAvg": 26.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.05,
-        "industryAvg": 2.99
+        "value": 5.39,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.09,
-        "industryAvg": 5.36
+        "value": 7.57,
+        "industryAvg": 5.83
       },
       {
         "metric": "ROE",

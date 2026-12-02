@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
     "sections": {
-      "price": "2026-11-27"
+      "price": "2026-12-01"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 30.97,
-      "marketCap": 66387161710,
-      "psRatio": 3.43,
-      "pbRatio": 15.29,
-      "pegRatio": 0.3
+      "ttmPe": 31.49,
+      "marketCap": 67501194454,
+      "psRatio": 3.49,
+      "pbRatio": 15.55,
+      "pegRatio": 0.31
     },
     "profitability": {
       "roe": 13.86,
@@ -5319,33 +5319,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.59,
-      "costOfEquity": 12.1,
+      "wacc": 11.67,
+      "costOfEquity": 12.18,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9042,
-      "marketCap": 66387161710
+      "beta": 0.913,
+      "marketCap": 67501194454
     },
     "beta": {
-      "beta5y": 0.9042
+      "beta5y": 0.913
     },
     "price": [
-      {
-        "date": "2025-11-26",
-        "open": 938.11,
-        "high": 949.61,
-        "low": 933.53,
-        "close": 945.1,
-        "volume": 221200
-      },
-      {
-        "date": "2025-11-28",
-        "open": 944.02,
-        "high": 949.99,
-        "low": 942.62,
-        "close": 948.63,
-        "volume": 106700
-      },
       {
         "date": "2025-12-01",
         "open": 941.59,
@@ -7345,6 +7329,22 @@
         "low": 1413.17,
         "close": 1431.87,
         "volume": 117600
+      },
+      {
+        "date": "2026-11-30",
+        "open": 1439.84,
+        "high": 1443.99,
+        "low": 1418.52,
+        "close": 1432.4301,
+        "volume": 573700
+      },
+      {
+        "date": "2026-12-01",
+        "open": 1433.0601,
+        "high": 1453.51,
+        "low": 1424.76,
+        "close": 1439.66,
+        "volume": 254100
       }
     ],
     "news": [
@@ -7365,19 +7365,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "89866829-8ca7-38ea-aa5f-807b6996e60a",
-        "title": "Redburn Atlantic Adjusts Price Target on W.W. Grainger to $978 From $932, Maintains Neutral Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/redburn-atlantic-adjusts-price-target-152951269.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d6a8168f-b467-332a-9d8a-d9cb4a0fd2ba",
         "title": "Are You a Growth Investor? This 1 Stock Could Be the Perfect Pick",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/growth-investor-1-stock-could-134509593.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "89866829-8ca7-38ea-aa5f-807b6996e60a",
+        "title": "Redburn Atlantic Adjusts Price Target on W.W. Grainger to $978 From $932, Maintains Neutral Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/redburn-atlantic-adjusts-price-target-152951269.html",
         "type": "STORY"
       },
       {
@@ -7389,19 +7389,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
-        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e70770cb-4bce-39f8-bf9d-63bbef571d8e",
         "title": "Is W.W. Grainger, Inc. (NYSE:GWW) Worth US$1.0k Based On Its Intrinsic Value?",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/w-w-grainger-inc-nyse-110018632.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
+        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
         "type": "STORY"
       },
       {
@@ -7497,18 +7497,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.97,
-        "industryAvg": 26.79
+        "value": 31.49,
+        "industryAvg": 27.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.43,
-        "industryAvg": 1.69
+        "value": 3.49,
+        "industryAvg": 1.73
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.29,
-        "industryAvg": 4.83
+        "value": 15.55,
+        "industryAvg": 4.95
       },
       {
         "metric": "ROE",
