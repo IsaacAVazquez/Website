@@ -1,35 +1,35 @@
 {
-  "generatedAt": "2026-11-30T22:44:34.247Z",
+  "generatedAt": "2026-12-02T07:04:23.705Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
+      "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+      "name": "CHORUS",
       "flightNumber": 752,
       "upcoming": true,
       "success": null,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-02T20:30:00Z",
-      "dateUnix": 1796243400,
-      "dateLocal": "2026-12-02T20:30:00Z",
+      "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+      "dateUtc": "2026-12-04T12:55:00Z",
+      "dateUnix": 1796388900,
+      "dateLocal": "2026-12-04T12:55:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": 2,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
+        "article": "https://www.spacex.com/launches/mdachorus",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
@@ -38,38 +38,38 @@
         "patchSmall": null,
         "patchLarge": null,
         "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       }
     },
     "nextLaunch": {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
+      "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+      "name": "CHORUS",
       "flightNumber": 752,
       "upcoming": true,
       "success": null,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-02T20:30:00Z",
-      "dateUnix": 1796243400,
-      "dateLocal": "2026-12-02T20:30:00Z",
+      "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+      "dateUtc": "2026-12-04T12:55:00Z",
+      "dateUnix": 1796388900,
+      "dateLocal": "2026-12-04T12:55:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": 2,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
+        "article": "https://www.spacex.com/launches/mdachorus",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
@@ -78,7 +78,7 @@
         "patchSmall": null,
         "patchLarge": null,
         "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       }
     },
@@ -101,14 +101,14 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
+        "webcast": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB",
+        "article": "https://www.spacex.com/launches/ussf380",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null,
         "redditLaunch": null,
@@ -150,53 +150,13 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-11-30T22:44:24.231Z"
+    "generatedAt": "2026-12-02T07:04:18.204Z"
   },
   "upcomingLaunches": [
     {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
-      "flightNumber": 752,
-      "upcoming": true,
-      "success": null,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-02T20:30:00Z",
-      "dateUnix": 1796243400,
-      "dateLocal": "2026-12-02T20:30:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
-      "crewCount": 0,
-      "payloadCount": 1,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
-        ]
-      }
-    },
-    {
       "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
       "name": "CHORUS",
-      "flightNumber": 753,
+      "flightNumber": 752,
       "upcoming": true,
       "success": null,
       "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
@@ -218,9 +178,9 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Cape_Canaveral_Air_Force_Station_Space_Launch_Complex_40",
+        "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
+        "article": "https://www.spacex.com/launches/mdachorus",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
@@ -230,6 +190,46 @@
         "patchLarge": null,
         "flickrOriginal": [
           "/data/spacex/images/83daf3ce21b64d93.jpg"
+        ]
+      }
+    },
+    {
+      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+      "name": "NROL-132",
+      "flightNumber": 753,
+      "upcoming": true,
+      "success": null,
+      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+      "dateUtc": "2026-12-04T20:02:00Z",
+      "dateUnix": 1796414520,
+      "dateLocal": "2026-12-04T20:02:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
+        "article": "https://www.spacex.com/launches/nrol132",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
+        "flickrOriginal": [
+          "/data/spacex/images/d82eada65c0c22d6.jpg"
         ]
       }
     },
@@ -276,7 +276,7 @@
     {
       "id": "c5783e2b-d458-4b99-9936-4043c236190b",
       "name": "SDA Tranche 1 Transport Layer F",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
@@ -292,7 +292,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -316,7 +316,7 @@
     {
       "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
       "name": "NROL-195",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
@@ -332,7 +332,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -356,7 +356,7 @@
     {
       "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
       "name": "SDA Tranche 1 Tracking Layer D",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -372,7 +372,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -396,7 +396,7 @@
     {
       "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
       "name": "SDA Tranche 1 Tracking Layer C",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -412,7 +412,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -436,7 +436,7 @@
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Starlink Group 15-21",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -476,7 +476,7 @@
     {
       "id": "e61d353c-db55-4a57-8184-0fab187231e6",
       "name": "Globalstar 2-R Mission 2 (x 9)",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
@@ -492,7 +492,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -516,7 +516,7 @@
     {
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Amazon Leo (LF-04)",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -556,7 +556,7 @@
     {
       "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
       "name": "SDA Tranche 1 Transport Layer D",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
@@ -572,7 +572,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -596,7 +596,7 @@
     {
       "id": "4c78e865-8f03-4f47-a081-b507da270d19",
       "name": "USSF-31",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Classified US Space Force carrying two payloads directly to geostationary orbit.",
@@ -612,7 +612,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -636,7 +636,7 @@
     {
       "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
       "name": "SDA Tranche 1 Tracking Layer A",
-      "flightNumber": 771,
+      "flightNumber": 764,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -652,7 +652,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -692,7 +692,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": false,
@@ -732,7 +732,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -772,7 +772,7 @@
       "patchImage": "/data/spacex/images/46273d1610459cce.png",
       "vehicleImage": "/data/spacex/images/77e6ae370a1968ae.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -852,7 +852,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -892,7 +892,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -932,7 +932,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -972,7 +972,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -1012,7 +1012,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -1052,7 +1052,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
@@ -1090,7 +1090,7 @@
       "launchpadName": "Unknown Pad",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241221043403.jpg",
+      "vehicleImage": "/data/spacex/images/9018f2346ed5c77f.jpg",
       "crewCount": 0,
       "payloadCount": 5,
       "capsuleCount": 0,
@@ -1109,7 +1109,7 @@
         "patchSmall": null,
         "patchLarge": null,
         "flickrOriginal": [
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241221043403.jpg"
+          "/data/spacex/images/9018f2346ed5c77f.jpg"
         ]
       }
     }
@@ -1134,14 +1134,14 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
+        "webcast": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB",
+        "article": "https://www.spacex.com/launches/ussf380",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null,
         "redditLaunch": null,
@@ -1174,20 +1174,20 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
-      "capsuleCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 1,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://www.nasa.gov/mission_pages/station/main/index.html",
+        "webcast": "https://www.youtube.com/watch?v=wp27QzrSj1s",
+        "article": "https://www.spacex.com/launches/ng25",
         "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Resupply_Services#Commercial_Resupply_Services",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
         "redditMedia": null,
-        "youtubeId": null,
+        "youtubeId": "wp27QzrSj1s",
         "patchSmall": null,
         "patchLarge": null,
         "flickrOriginal": [
@@ -1214,14 +1214,14 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
+        "webcast": "https://x.com/i/broadcasts/2JQXBjLyYOQrpX",
+        "article": "https://www.spacex.com/launches/ussf266",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null,
         "redditLaunch": null,
@@ -1254,7 +1254,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1294,7 +1294,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/942f9080dcd3372d.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1331,25 +1331,25 @@
       "rocketName": "Starship V3",
       "launchpadName": "Orbital Launch Pad 2",
       "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
       "crewCount": 0,
       "payloadCount": 3,
-      "capsuleCount": 0,
-      "coreCount": 2,
+      "capsuleCount": 1,
+      "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
+        "webcast": "https://www.youtube.com/watch?v=9XM0lpVlvo0",
+        "article": "https://www.spacex.com/launches/starship-flight-15",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
         "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
+        "youtubeId": "9XM0lpVlvo0",
+        "patchSmall": "/data/spacex/images/c044d36407569003.png",
+        "patchLarge": "/data/spacex/images/c044d36407569003.png",
         "flickrOriginal": [
           "/data/spacex/images/56003ef67adca6f6.jpg"
         ]
@@ -1374,7 +1374,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1414,7 +1414,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1574,7 +1574,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/6337115b056501f2.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1614,7 +1614,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1654,7 +1654,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/5efabdd13dfdeda1.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1774,7 +1774,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": true,
@@ -1814,7 +1814,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1854,7 +1854,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -1934,7 +1934,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -2014,7 +2014,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -2054,7 +2054,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -2077,47 +2077,47 @@
     }
   ],
   "launchDetails": {
-    "5591cfa3-6336-41ab-a37a-7c57aa28ab5f": {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
+    "8bf5f61e-a7e1-41e6-aede-7b87e4beebab": {
+      "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
+      "name": "CHORUS",
       "flightNumber": 752,
       "upcoming": true,
       "success": null,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-02T20:30:00Z",
-      "dateUnix": 1796243400,
-      "dateLocal": "2026-12-02T20:30:00Z",
+      "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
+      "dateUtc": "2026-12-04T12:55:00Z",
+      "dateUnix": 1796388900,
+      "dateLocal": "2026-12-04T12:55:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": 2,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
-        "article": "https://www.spacex.com/launches/nrol132",
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
+        "article": "https://www.spacex.com/launches/mdachorus",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
         "redditMedia": null,
         "youtubeId": null,
-        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
-        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchSmall": null,
+        "patchLarge": null,
         "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       },
       "staticFireDateUtc": null,
-      "window": 10800,
+      "window": 1740,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -2138,36 +2138,31 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       },
       "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
+        "id": "80",
+        "name": "Space Launch Complex 40",
+        "fullName": "Space Launch Complex 40",
+        "locality": "Cape Canaveral SFS, FL, USA",
         "region": null,
-        "timezone": "America/Los_Angeles",
+        "timezone": "America/New_York",
         "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
+        "details": "",
+        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "7908",
-          "name": "NROL-132",
-          "type": "Government/Top Secret",
-          "customers": [
-            "National Reconnaissance Office"
-          ],
+          "id": "6657",
+          "name": "CHORUS",
+          "type": "Earth Science",
+          "customers": [],
           "manufacturers": [
             "SpaceX"
           ],
-          "nationalities": [
-            "USA"
-          ],
+          "nationalities": [],
           "orbit": "Low Earth Orbit",
           "regime": "LEO",
           "massKg": null,
@@ -2177,15 +2172,145 @@
       "capsules": [],
       "cores": [
         {
-          "id": "153",
-          "serial": "B1088",
-          "flight": 21,
+          "id": "190",
+          "serial": "B1090",
+          "flight": 15,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
+          "landingType": "Return to Launch Site",
+          "landpadName": "Landing Zone 40",
+          "landpadLocation": "Cape Canaveral SFS, FL, USA"
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:08",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:15",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:19",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:23",
+          "event": "Stage 1 Flip"
+        },
+        {
+          "label": "T+2:26",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:32",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+3:02",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+3:28",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+6:01",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:09",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:10",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+7:27",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+7:57",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+46:32",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+46:37",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+51:04",
+          "event": "Payload Separation"
+        },
+        {
+          "label": "T+56:24",
+          "event": "Payload Separation"
+        },
+        {
+          "label": "T+1:54:36",
+          "event": "SES-3"
+        },
+        {
+          "label": "T+1:55:13",
+          "event": "SECO-3"
+        },
+        {
+          "label": "T+2:00:38",
+          "event": "Payload Separation"
+        },
+        {
+          "label": "T+2:00:58",
+          "event": "Payload Separation"
+        },
+        {
+          "label": "T+2:01:18",
+          "event": "Payload Separation"
         }
       ]
     },
@@ -2208,7 +2333,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": false,
@@ -2320,7 +2445,8 @@
           "landpadName": "Unknown",
           "landpadLocation": null
         }
-      ]
+      ],
+      "timeline": []
     },
     "0f867f0c-5422-4d44-93b8-d7faaae7019b": {
       "id": "0f867f0c-5422-4d44-93b8-d7faaae7019b",
@@ -2443,6 +2569,160 @@
           "landpadName": "Orbital Launch Mount B",
           "landpadLocation": "SpaceX Starbase, TX, USA"
         }
+      ],
+      "timeline": [
+        {
+          "label": "T-50:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:33",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-35:30",
+          "event": "Stage 1 LNG Load"
+        },
+        {
+          "label": "T-35:12",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-35:11",
+          "event": "Stage 2 LNG Load"
+        },
+        {
+          "label": "T-21:40",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-2:50",
+          "event": "Stage 1 Propellant Load Complete"
+        },
+        {
+          "label": "T-2:10",
+          "event": "Stage 2 Propellant Load Complete"
+        },
+        {
+          "label": "T-0:30",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:17",
+          "event": "Flame Deflector Activation"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Excitement Guaranteed"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+0:58",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:19",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:21",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:26",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+3:02",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+6:10",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+6:35",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:09",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+26:10",
+          "event": "Orbital Insertion Burn Start"
+        },
+        {
+          "label": "T+26:30",
+          "event": "Orbital Insertion Burn End"
+        },
+        {
+          "label": "T+35:01",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:17:40",
+          "event": "Payload Deployment Sequence End"
+        },
+        {
+          "label": "T+1:27:46",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+7:15:35",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+20:41:55",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+21:35:57",
+          "event": "Deorbit Burn Start"
+        },
+        {
+          "label": "T+21:36:07",
+          "event": "Deorbit Burn End"
+        },
+        {
+          "label": "T+22:10:46",
+          "event": "Atmospheric Entry"
+        },
+        {
+          "label": "T+22:29:34",
+          "event": "Starship Transonic"
+        },
+        {
+          "label": "T+22:30:13",
+          "event": "Starship Subsonic"
+        },
+        {
+          "label": "T+22:32:16",
+          "event": "Starship Landing Burn"
+        },
+        {
+          "label": "T+22:32:18",
+          "event": "Landing Flip"
+        },
+        {
+          "label": "T+22:32:26",
+          "event": "Starship Landing"
+        },
+        {
+          "label": "T+22:32:33",
+          "event": "Starship Landing"
+        },
+        {
+          "label": "T+22:32:34",
+          "event": "Starship Catch"
+        }
       ]
     },
     "b0d27def-0a88-44c3-a947-1fd5b8503e2c": {
@@ -2464,7 +2744,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -2555,49 +2835,127 @@
           "landpadName": "Of Course I Still Love You",
           "landpadLocation": null
         }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:57",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:27",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:02",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:25",
+          "event": "Stage 1 Landing"
+        }
       ]
     },
-    "8bf5f61e-a7e1-41e6-aede-7b87e4beebab": {
-      "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
-      "name": "CHORUS",
+    "5591cfa3-6336-41ab-a37a-7c57aa28ab5f": {
+      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+      "name": "NROL-132",
       "flightNumber": 753,
       "upcoming": true,
       "success": null,
-      "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivalled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
-      "dateUtc": "2026-12-04T12:55:00Z",
-      "dateUnix": 1796388900,
-      "dateLocal": "2026-12-04T12:55:00Z",
+      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+      "dateUtc": "2026-12-04T20:02:00Z",
+      "dateUnix": 1796414520,
+      "dateLocal": "2026-12-04T20:02:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
       "crewCount": 0,
-      "payloadCount": 2,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
-        "article": "https://www.spacex.com/launches/mdachorus",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
+        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
+        "article": "https://www.spacex.com/launches/nrol132",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
         "redditMedia": null,
         "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
+        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
         "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
+          "/data/spacex/images/d82eada65c0c22d6.jpg"
         ]
       },
       "staticFireDateUtc": null,
-      "window": 1740,
+      "window": 10800,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -2618,31 +2976,36 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/d82eada65c0c22d6.jpg"
         ]
       },
       "launchpad": {
-        "id": "80",
-        "name": "Space Launch Complex 40",
-        "fullName": "Space Launch Complex 40",
-        "locality": "Cape Canaveral SFS, FL, USA",
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
         "region": null,
-        "timezone": "America/New_York",
+        "timezone": "America/Los_Angeles",
         "status": null,
-        "details": "",
-        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "6657",
-          "name": "CHORUS",
-          "type": "Earth Science",
-          "customers": [],
+          "id": "7908",
+          "name": "NROL-132",
+          "type": "Government/Top Secret",
+          "customers": [
+            "National Reconnaissance Office"
+          ],
           "manufacturers": [
             "SpaceX"
           ],
-          "nationalities": [],
+          "nationalities": [
+            "USA"
+          ],
           "orbit": "Low Earth Orbit",
           "regime": "LEO",
           "massKg": null,
@@ -2652,15 +3015,93 @@
       "capsules": [],
       "cores": [
         {
-          "id": "190",
-          "serial": "B1090",
-          "flight": 15,
+          "id": "153",
+          "serial": "B1088",
+          "flight": 21,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Landing Zone 40",
-          "landpadLocation": "Cape Canaveral SFS, FL, USA"
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:05",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:27",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
         }
       ]
     },
@@ -2774,7 +3215,8 @@
           "landpadName": "Landing Zone 4",
           "landpadLocation": "Vandenberg SFB, CA, USA"
         }
-      ]
+      ],
+      "timeline": []
     },
     "d74afbc7-0de5-491c-be05-4e9c31f736ac": {
       "id": "d74afbc7-0de5-491c-be05-4e9c31f736ac",
@@ -2795,7 +3237,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 1,
       "coreCount": 1,
       "hasExactTime": true,
@@ -2899,6 +3341,104 @@
           "landpadName": "Landing Zone 40",
           "landpadLocation": "Cape Canaveral SFS, FL, USA"
         }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:08",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:13",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:17",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:21",
+          "event": "Stage 1 Flip"
+        },
+        {
+          "label": "T+2:24",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+2:53",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+3:21",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+6:09",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:24",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+7:49",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:32",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+14:35",
+          "event": "Payload Separation"
+        }
       ]
     },
     "460d9db7-eaf6-4cd9-b095-cff433534c09": {
@@ -2920,7 +3460,7 @@
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "crewCount": 0,
-      "payloadCount": 1,
+      "payloadCount": null,
       "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
@@ -3011,16 +3551,89 @@
           "landpadName": "Of Course I Still Love You",
           "landpadLocation": null
         }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:03",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:27",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
       ]
     }
   },
   "cadence": {
     "points": [
-      {
-        "monthKey": "2025-12",
-        "label": "Dec 25",
-        "count": 13
-      },
       {
         "monthKey": "2026-01",
         "label": "Jan 26",
@@ -3075,9 +3688,14 @@
         "monthKey": "2026-11",
         "label": "Nov 26",
         "count": 8
+      },
+      {
+        "monthKey": "2026-12",
+        "label": "Dec 26",
+        "count": 0
       }
     ],
-    "rangeLabel": "Dec 25 – Nov 26",
-    "generatedAt": "2026-11-30T22:44:33.722Z"
+    "rangeLabel": "Jan 26 – Dec 26",
+    "generatedAt": "2026-12-02T07:04:23.179Z"
   }
 }
