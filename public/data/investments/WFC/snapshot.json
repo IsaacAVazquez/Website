@@ -1,14 +1,11 @@
 {
   "symbol": "WFC",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.0962,
-      "ttmPe": 11.41,
-      "marketCap": 242952652566,
-      "psRatio": 2.79,
-      "pbRatio": 1.38,
+      "ttmPe": 11.48,
+      "marketCap": 244603553961,
+      "psRatio": 2.8,
+      "pbRatio": 1.39,
       "pegRatio": 0.89
     },
     "profitability": {
@@ -6681,15 +6678,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.44,
-      "costOfEquity": 12.19,
+      "wacc": 8.540000000000001,
+      "costOfEquity": 12.34,
       "costOfDebt": 5.1499999999999995,
       "taxRate": 16,
-      "beta": 0.9147,
-      "marketCap": 242952652566
+      "beta": 0.9329,
+      "marketCap": 244603553961
     },
     "beta": {
-      "beta5y": 0.9147
+      "beta5y": 0.9329
     },
     "price": [
       {
@@ -8751,19 +8748,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "36289b94-02ed-32e4-9796-d2be8c79a593",
-        "title": "‘Sell America’ Is Back as Moody’s Pushes 30-Year Yield to 5%",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
         "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "36289b94-02ed-32e4-9796-d2be8c79a593",
+        "title": "‘Sell America’ Is Back as Moody’s Pushes 30-Year Yield to 5%",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
         "type": "STORY"
       },
       {
@@ -8815,6 +8812,13 @@
         "title": "Director of Investor Relations"
       },
       {
+        "name": "Mr. Kleber R. Santos",
+        "title": "Senior EVP, CEO of Consumer Banking & Lending",
+        "age": 51,
+        "yearBorn": 1974,
+        "totalPay": 8271000
+      },
+      {
         "name": "Mr. Michael P. Santomassimo",
         "title": "Senior EVP & CFO",
         "age": 50,
@@ -8827,12 +8831,6 @@
         "age": 63,
         "yearBorn": 1962,
         "totalPay": 4616050
-      },
-      {
-        "name": "Ms. Bei Ling",
-        "title": "Senior EVP & Head of Human Resources",
-        "age": 54,
-        "yearBorn": 1971
       },
       {
         "name": "Ms. Bridget E. Engle",
@@ -8858,18 +8856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.44,
-        "industryAvg": 11.8
+        "value": 11.48,
+        "industryAvg": 11.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.79,
-        "industryAvg": 3.24
+        "value": 2.8,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
         "value": 1.39,
-        "industryAvg": 1.49
+        "industryAvg": 1.51
       },
       {
         "metric": "ROE",

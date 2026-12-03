@@ -1,8 +1,8 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 35.37,
-      "marketCap": 63149264736,
-      "psRatio": 12.55,
-      "pbRatio": 4.35,
+      "ttmPe": 34.39,
+      "marketCap": 61391070224,
+      "psRatio": 12.2,
+      "pbRatio": 4.23,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,15 +5198,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.610000000000001,
-      "costOfEquity": 11.37,
+      "wacc": 9.54,
+      "costOfEquity": 11.33,
       "costOfDebt": 0.84,
       "taxRate": 40,
-      "beta": 0.8131,
-      "marketCap": 63149264736
+      "beta": 0.8066,
+      "marketCap": 61391070224
     },
     "beta": {
-      "beta5y": 0.8131
+      "beta5y": 0.8066
     },
     "price": [
       {
@@ -7236,6 +7236,22 @@
         "type": "STORY"
       },
       {
+        "uuid": "f952f447-6617-385c-befb-c9e098554a3f",
+        "title": "Public Storage (PSA) Q1 Earnings: How Key Metrics Compare to Wall Street Estimates",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-psa-q1-earnings-220010141.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "baa82238-85e5-3e2b-8a78-faf5ff1814e6",
+        "title": "Public Storage Q1 FFO Beats Estimates, Occupancy Falls",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-q1-ffo-beats-155000901.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
         "title": "Public Storage: Q1 Earnings Snapshot",
         "publisher": "Associated Press Finance",
@@ -7249,22 +7265,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/public-storage-psa-q1-ffo-212006960.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "baa82238-85e5-3e2b-8a78-faf5ff1814e6",
-        "title": "Public Storage Q1 FFO Beats Estimates, Occupancy Falls",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-q1-ffo-beats-155000901.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "f952f447-6617-385c-befb-c9e098554a3f",
-        "title": "Public Storage (PSA) Q1 Earnings: How Key Metrics Compare to Wall Street Estimates",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-psa-q1-earnings-220010141.html",
         "type": "STORY"
       },
       {
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.37,
-        "industryAvg": 29.16
+        "value": 34.39,
+        "industryAvg": 28.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.55,
-        "industryAvg": 8.75
+        "value": 12.2,
+        "industryAvg": 8.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.35,
-        "industryAvg": 2.25
+        "value": 4.23,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "ACN",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 13.5663,
-      "ttmPe": 17.73,
-      "marketCap": 143219755219,
-      "psRatio": 1.93,
-      "pbRatio": 4.54,
-      "pegRatio": 0.38
+      "ttmPe": 16.78,
+      "marketCap": 135579065546,
+      "psRatio": 1.83,
+      "pbRatio": 4.29,
+      "pegRatio": 0.36
     },
     "profitability": {
       "roe": 6.279999999999999,
@@ -6020,15 +6020,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.86,
-      "costOfEquity": 12.920000000000002,
+      "wacc": 11.61,
+      "costOfEquity": 12.7,
       "costOfDebt": 0.77,
       "taxRate": 27,
-      "beta": 1.0068,
-      "marketCap": 143219755219
+      "beta": 0.979,
+      "marketCap": 135579065546
     },
     "beta": {
-      "beta5y": 1.0068
+      "beta5y": 0.979
     },
     "price": [
       {
@@ -8136,10 +8136,10 @@
         "title": "Chief Technology Officer"
       },
       {
-        "name": "Mr. John Walsh",
+        "name": "Mr. John F. Walsh",
         "title": "CEO of the Americas & Market Unit Lead of US",
-        "age": 60,
-        "yearBorn": 1965,
+        "age": 61,
+        "yearBorn": 1964,
         "totalPay": 3078144
       },
       {
@@ -8194,18 +8194,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.73,
-        "industryAvg": 16.22
+        "value": 16.78,
+        "industryAvg": 15.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.93,
-        "industryAvg": 1.54
+        "value": 1.83,
+        "industryAvg": 1.52
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.54,
-        "industryAvg": 3.56
+        "value": 4.29,
+        "industryAvg": 3.54
       },
       {
         "metric": "ROE",

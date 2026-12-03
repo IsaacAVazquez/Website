@@ -1,8 +1,8 @@
 {
   "symbol": "CVS",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6027,
-      "ttmPe": 9.6,
+      "ttmPe": 9.42,
       "pegRatio": 0.06,
-      "marketCap": 105740800000,
+      "marketCap": 103680000000,
       "psRatio": 0.25,
-      "pbRatio": 1.31
+      "pbRatio": 1.29
     },
     "profitability": {
       "roe": 2.71,
@@ -5798,15 +5798,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.93,
-      "costOfEquity": 9.62,
+      "wacc": 5.7,
+      "costOfEquity": 9.29,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 24,
-      "beta": 0.5896,
-      "marketCap": 105740800000
+      "beta": 0.549,
+      "marketCap": 103680000000
     },
     "beta": {
-      "beta5y": 0.5896
+      "beta5y": 0.549
     },
     "price": [
       {
@@ -7836,19 +7836,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
-        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51553283-f460-34be-9ced-b04dec0abc5b",
         "title": "Why Eli Lilly, Viking Therapeutics, and Novo Nordisk Stocks All Popped Friday",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/51553283-f460-34be-9ced-b04dec0abc5b/why-eli-lilly%2C-viking.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
+        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
         "type": "STORY"
       },
       {
@@ -7868,19 +7868,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "85dc8dd6-94c5-3bdf-bfcc-5fc0c17ef9ac",
-        "title": "AVNS Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/avns-stock-gains-post-q1-165000634.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d683abdc-c490-3754-ab14-e0891e03c8e6",
         "title": "MASI Stock Slips Despite Q1 Earnings and Revenue Beat, Margins Expand",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/masi-stock-slips-despite-q1-162700258.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "85dc8dd6-94c5-3bdf-bfcc-5fc0c17ef9ac",
+        "title": "AVNS Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/avns-stock-gains-post-q1-165000634.html",
         "type": "STORY"
       },
       {
@@ -7900,11 +7900,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "05c0ea41-f713-3abc-bac5-4735abe28c53",
-        "title": "TMDX Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
+        "uuid": "2ae57d9c-b9b9-376d-bf2b-539f1d358547",
+        "title": "PacBio Stock Down Despite Q1 Earnings & Revenue Beat Estimates",
         "publisher": "Zacks",
         "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/tmdx-stock-gains-post-q1-160300345.html",
+        "link": "https://finance.yahoo.com/news/pacbio-stock-down-despite-q1-160000954.html",
         "type": "STORY"
       }
     ],
@@ -7978,8 +7978,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.6,
-        "industryAvg": 16.19
+        "value": 9.42,
+        "industryAvg": 15.99
       },
       {
         "metric": "P/S Ratio",
@@ -7988,8 +7988,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.31,
-        "industryAvg": 2.11
+        "value": 1.29,
+        "industryAvg": 2.15
       },
       {
         "metric": "ROE",

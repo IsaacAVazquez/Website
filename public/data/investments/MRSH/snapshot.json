@@ -1,8 +1,8 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.96,
-      "marketCap": 103002568926,
-      "psRatio": 3.62,
-      "pbRatio": 7.02,
-      "pegRatio": 2.25
+      "ttmPe": 25.29,
+      "marketCap": 100340266766,
+      "psRatio": 3.53,
+      "pbRatio": 6.84,
+      "pegRatio": 2.19
     },
     "profitability": {
       "roe": 5.41,
@@ -3678,15 +3678,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.249999999999999,
-      "costOfEquity": 8.63,
+      "wacc": 7.340000000000001,
+      "costOfEquity": 8.780000000000001,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4711,
-      "marketCap": 103002568926
+      "beta": 0.4851,
+      "marketCap": 100340266766
     },
     "beta": {
-      "beta5y": 0.4711
+      "beta5y": 0.4851
     },
     "price": [
       {
@@ -5724,6 +5724,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
+        "title": "Marsh & McLennan Companies, Inc. (MMC): A Bull Case Theory",
+        "publisher": "Insider Monkey",
+        "reportDate": "2026-01-20",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-inc-mmc-221719641.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
         "title": "Davos CEO Brief for Monday, January 19, 2026",
         "publisher": "WSJ",
@@ -5740,27 +5748,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
-        "title": "Marsh & McLennan Companies, Inc. (MMC): A Bull Case Theory",
-        "publisher": "Insider Monkey",
-        "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-inc-mmc-221719641.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
         "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-21",
         "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
-        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
         "type": "STORY"
       },
       {
@@ -5772,11 +5764,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f0b7d32-adff-37f9-bfc0-193e2def2181",
-        "title": "Is Marsh & McLennan (MRSH) Offering Value After Its Recent One Year Share Price Decline?",
+        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
+        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
         "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-22",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
+        "reportDate": "2026-01-21",
+        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
         "type": "STORY"
       },
       {
@@ -5785,6 +5777,14 @@
         "publisher": "Zacks",
         "reportDate": "2026-01-22",
         "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9f0b7d32-adff-37f9-bfc0-193e2def2181",
+        "title": "Is Marsh & McLennan (MRSH) Offering Value After Its Recent One Year Share Price Decline?",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-22",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
         "type": "STORY"
       }
     ],
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.96,
-        "industryAvg": 25.43
+        "value": 25.29,
+        "industryAvg": 24.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.62,
-        "industryAvg": 3.56
+        "value": 3.53,
+        "industryAvg": 3.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.02,
-        "industryAvg": 4.52
+        "value": 6.84,
+        "industryAvg": 4.42
       },
       {
         "metric": "ROE",

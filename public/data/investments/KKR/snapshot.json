@@ -1,8 +1,8 @@
 {
   "symbol": "KKR",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4253,
-      "ttmPe": 27.96,
-      "marketCap": 85846493374,
-      "psRatio": 4.27,
-      "pbRatio": 2.84,
-      "pegRatio": 0.87
+      "ttmPe": 28.12,
+      "marketCap": 86330489056,
+      "psRatio": 4.3,
+      "pbRatio": 2.85,
+      "pegRatio": 0.88
     },
     "profitability": {
       "roe": 3.66,
@@ -5986,15 +5986,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.57,
-      "costOfEquity": 18.25,
+      "wacc": 11.709999999999999,
+      "costOfEquity": 18.44,
       "costOfDebt": 1.31,
       "taxRate": 18,
-      "beta": 1.6779,
-      "marketCap": 85846493374
+      "beta": 1.7021,
+      "marketCap": 86330489056
     },
     "beta": {
-      "beta5y": 1.6779
+      "beta5y": 1.7021
     },
     "price": [
       {
@@ -8159,17 +8159,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.96,
-        "industryAvg": 19.12
+        "value": 28.12,
+        "industryAvg": 19.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.27,
-        "industryAvg": 3.39
+        "value": 4.3,
+        "industryAvg": 3.4
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.84,
+        "value": 2.85,
         "industryAvg": 2.79
       },
       {

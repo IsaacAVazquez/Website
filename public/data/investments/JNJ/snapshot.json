@@ -1,8 +1,8 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 41.79,
+      "ttmPe": 40.32,
       "pegRatio": 0.45,
-      "marketCap": 663185080180,
-      "psRatio": 6.68,
-      "pbRatio": 8.13
+      "marketCap": 639836035580,
+      "psRatio": 6.44,
+      "pbRatio": 7.85
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,15 +6077,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.069999999999999,
-      "costOfEquity": 6.460000000000001,
+      "wacc": 5.93,
+      "costOfEquity": 6.32,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1921,
-      "marketCap": 663185080180
+      "beta": 0.1753,
+      "marketCap": 639836035580
     },
     "beta": {
-      "beta5y": 0.1921
+      "beta5y": 0.1753
     },
     "price": [
       {
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 41.79,
-        "industryAvg": 30.25
+        "value": 40.32,
+        "industryAvg": 29.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.68,
-        "industryAvg": 5.15
+        "value": 6.44,
+        "industryAvg": 5.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.13,
-        "industryAvg": 6.34
+        "value": 7.85,
+        "industryAvg": 6.25
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 37.03,
-      "marketCap": 71848844235,
-      "psRatio": 8.48,
-      "pbRatio": 16.22,
-      "pegRatio": 3.05
+      "ttmPe": 35.85,
+      "marketCap": 69554396415,
+      "psRatio": 8.21,
+      "pbRatio": 15.7,
+      "pegRatio": 2.95
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,15 +6236,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.19,
-      "costOfEquity": 11.73,
+      "wacc": 11.48,
+      "costOfEquity": 12.049999999999999,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8579,
-      "marketCap": 71848844235
+      "beta": 0.8966,
+      "marketCap": 69554396415
     },
     "beta": {
-      "beta5y": 0.8579
+      "beta5y": 0.8966
     },
     "price": [
       {
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "bad8b102-1dfc-3b76-9374-02a496d137e8",
+        "title": "Are Aerospace Stocks Lagging  CurtissWright (CW) This Year?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-24",
+        "link": "https://finance.yahoo.com/news/aerospace-stocks-lagging-curtisswright-cw-134004780.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "af5baeca-6bbc-32dc-b0d0-cfcdf1ea283f",
         "title": "Is DXP Enterprises (DXPE) Outperforming Other Industrial Products Stocks This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
         "link": "https://finance.yahoo.com/news/dxp-enterprises-dxpe-outperforming-other-134003274.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
-        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.03,
-        "industryAvg": 29.92
+        "value": 35.85,
+        "industryAvg": 32.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.48,
-        "industryAvg": 1.23
+        "value": 8.21,
+        "industryAvg": 1.33
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.22,
-        "industryAvg": 2.28
+        "value": 15.7,
+        "industryAvg": 2.44
       },
       {
         "metric": "ROE",

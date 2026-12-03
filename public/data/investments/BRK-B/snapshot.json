@@ -1,8 +1,8 @@
 {
   "symbol": "BRK-B",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 39.7715,
-      "ttmPe": 14.57,
-      "marketCap": 1244112293480,
-      "psRatio": 2.83,
-      "pbRatio": 1.63,
-      "pegRatio": 0.14
+      "ttmPe": 14.43,
+      "marketCap": 1232086075080,
+      "psRatio": 2.81,
+      "pbRatio": 1.62,
+      "pegRatio": 0.13
     },
     "profitability": {
       "roe": 2.93,
@@ -4696,15 +4696,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.35,
-      "costOfEquity": 9.139999999999999,
+      "wacc": 8.43,
+      "costOfEquity": 9.24,
       "costOfDebt": 1.04,
       "taxRate": 18,
-      "beta": 0.5344,
-      "marketCap": 1244112293480
+      "beta": 0.5428,
+      "marketCap": 1232086075080
     },
     "beta": {
-      "beta5y": 0.5344
+      "beta5y": 0.5428
     },
     "price": [
       {
@@ -6726,19 +6726,19 @@
     ],
     "news": [
       {
-        "uuid": "e639ac18-fd5d-3ca1-8153-f24518c68b25",
-        "title": "Q1 Earnings Season Scorecard and Analyst Reports for NVIDIA, Alphabet & Berkshire Hathaway",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-23",
-        "link": "https://finance.yahoo.com/news/q1-earnings-season-scorecard-analyst-174200345.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8643fa56-7879-3ab3-9ce8-e818efe35e7a",
         "title": "The Zacks Analyst Blog Highlights NVIDIA, Alphabet, Berkshire Hathaway, BK Technologies and Aware",
         "publisher": "Zacks",
         "reportDate": "2025-04-23",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-131400052.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e639ac18-fd5d-3ca1-8153-f24518c68b25",
+        "title": "Q1 Earnings Season Scorecard and Analyst Reports for NVIDIA, Alphabet & Berkshire Hathaway",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-23",
+        "link": "https://finance.yahoo.com/news/q1-earnings-season-scorecard-analyst-174200345.html",
         "type": "STORY"
       },
       {
@@ -6758,6 +6758,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
         "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
         "publisher": "Yahoo Finance",
@@ -6771,14 +6779,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-alphabet-130500593.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
-        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       },
       {
@@ -6866,18 +6866,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.57,
-        "industryAvg": 15.75
+        "value": 14.43,
+        "industryAvg": 15.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.83,
-        "industryAvg": 2.68
+        "value": 2.81,
+        "industryAvg": 2.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.63,
-        "industryAvg": 1.62
+        "value": 1.62,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",

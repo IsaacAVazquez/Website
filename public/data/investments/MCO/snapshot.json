@@ -1,8 +1,8 @@
 {
   "symbol": "MCO",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.4085,
-      "ttmPe": 29.74,
-      "marketCap": 84132615354,
-      "psRatio": 10.29,
-      "pbRatio": 25.74,
-      "pegRatio": 1.68
+      "ttmPe": 29.23,
+      "marketCap": 82706668047,
+      "psRatio": 10.12,
+      "pbRatio": 25.31,
+      "pegRatio": 1.65
     },
     "profitability": {
       "roe": 23.330000000000002,
@@ -6632,15 +6632,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.87,
-      "costOfEquity": 15.049999999999999,
+      "wacc": 14.02,
+      "costOfEquity": 15.229999999999999,
       "costOfDebt": 0.84,
       "taxRate": 24,
-      "beta": 1.2752,
-      "marketCap": 84132615354
+      "beta": 1.2973,
+      "marketCap": 82706668047
     },
     "beta": {
-      "beta5y": 1.2752
+      "beta5y": 1.2973
     },
     "price": [
       {
@@ -8686,19 +8686,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "36289b94-02ed-32e4-9796-d2be8c79a593",
-        "title": "‘Sell America’ Is Back as Moody’s Pushes 30-Year Yield to 5%",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
         "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "36289b94-02ed-32e4-9796-d2be8c79a593",
+        "title": "‘Sell America’ Is Back as Moody’s Pushes 30-Year Yield to 5%",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
         "type": "STORY"
       },
       {
@@ -8718,14 +8718,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "39b810d6-2380-3bd5-af6e-82c1cf21f74f",
-        "title": "US Long-Term Borrowing Costs Surge Over Deficit Concerns",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/us-long-term-borrowing-costs-102812011.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2f0a958f-b5f6-3545-bc25-ee6da6d07ef3",
         "title": "Stock Market Ignoring Trump’s Trade War After Wild April Ride",
         "publisher": "Bloomberg",
@@ -8740,30 +8732,30 @@
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/bofa-hartnett-says-buy-dip-094509231.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "39b810d6-2380-3bd5-af6e-82c1cf21f74f",
+        "title": "US Long-Term Borrowing Costs Surge Over Deficit Concerns",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/us-long-term-borrowing-costs-102812011.html",
+        "type": "STORY"
       }
     ],
     "officers": [
       {
-        "name": "Chelsey Remme",
-        "title": "Chief Audit Executive"
-      },
-      {
-        "name": "Chris Cashman",
-        "title": "Senior Vice President of Corporate Affairs - Corporate & Enterprise Communications"
-      },
-      {
-        "name": "Mr. Daniel Keane",
-        "title": "Chief Tax Officer"
-      },
-      {
-        "name": "Mr. Francisco Martinez-Garcia",
-        "title": "Chief Diversity, Equity & Inclusion Officer"
+        "name": "Mr. Andrew Weinberg",
+        "title": "Chief Compliance Officer"
       },
       {
         "name": "Mr. Jason Phillips",
         "title": "Chief Accounting Officer & Corporate Controller",
         "age": 48,
         "yearBorn": 1977
+      },
+      {
+        "name": "Mr. Michael Adler",
+        "title": "Senior Vice President of Corporate Communications"
       },
       {
         "name": "Mr. Michael L. West",
@@ -8773,6 +8765,13 @@
         "totalPay": 2299671
       },
       {
+        "name": "Mr. Richard Steele",
+        "title": "Senior VP & Chief Legal Officer",
+        "age": 55,
+        "yearBorn": 1970,
+        "totalPay": 1205813
+      },
+      {
         "name": "Mr. Robert Scott Fauber",
         "title": "President, CEO & Director",
         "age": 55,
@@ -8780,12 +8779,14 @@
         "totalPay": 3368212
       },
       {
-        "name": "Ms. Atsi Sheth",
-        "title": "Chief Credit Officer"
+        "name": "Ms. Christine Elliott",
+        "title": "MD & Chief Corporate Affairs Officer"
       },
       {
-        "name": "Ms. Deepali Chawla",
-        "title": "Chief Treasury Officer"
+        "name": "Ms. Maral Kazanjian",
+        "title": "Senior VP & Chief People Officer",
+        "age": 51,
+        "yearBorn": 1974
       },
       {
         "name": "Ms. Noemie Clemence Heuland CPA",
@@ -8793,23 +8794,27 @@
         "age": 47,
         "yearBorn": 1978,
         "totalPay": 1894500
+      },
+      {
+        "name": "Ms. Shivani Kak",
+        "title": "Head of Investor Relations"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 29.74,
-        "industryAvg": 26.26
+        "value": 29.23,
+        "industryAvg": 26.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.29,
-        "industryAvg": 8.05
+        "value": 10.12,
+        "industryAvg": 8.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.74,
-        "industryAvg": 4.55
+        "value": 25.31,
+        "industryAvg": 4.57
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 25.67,
-      "marketCap": 112489973110,
-      "psRatio": 16.13,
-      "pbRatio": 4.24,
-      "pegRatio": 1.58
+      "ttmPe": 26.14,
+      "marketCap": 114548636623,
+      "psRatio": 16.43,
+      "pbRatio": 4.31,
+      "pegRatio": 1.61
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,15 +5611,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.21,
-      "costOfEquity": 6.370000000000001,
+      "wacc": 6.15,
+      "costOfEquity": 6.3,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1808,
-      "marketCap": 112489973110
+      "beta": 0.1722,
+      "marketCap": 114548636623
     },
     "beta": {
-      "beta5y": 0.1808
+      "beta5y": 0.1722
     },
     "price": [
       {
@@ -7697,19 +7697,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
-        "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "31cac532-4fb9-34d3-a594-e266bef346bf",
         "title": "CME (CME) Up 7.1% Since Last Earnings Report: Can It Continue?",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
+        "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.67,
-        "industryAvg": 26.26
+        "value": 26.14,
+        "industryAvg": 26.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.13,
-        "industryAvg": 8.05
+        "value": 16.43,
+        "industryAvg": 8.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.24,
-        "industryAvg": 4.55
+        "value": 4.31,
+        "industryAvg": 4.57
       },
       {
         "metric": "ROE",

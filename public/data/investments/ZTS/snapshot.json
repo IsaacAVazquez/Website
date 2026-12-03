@@ -1,8 +1,8 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.52,
+      "ttmPe": 17.75,
       "pegRatio": 7.61,
-      "marketCap": 34146997300,
-      "psRatio": 3.59,
-      "pbRatio": 10.34
+      "marketCap": 32734732160,
+      "psRatio": 3.44,
+      "pbRatio": 9.91
     },
     "profitability": {
       "roe": 18.32,
@@ -6195,15 +6195,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.02,
-      "costOfEquity": 10.040000000000001,
+      "wacc": 7.85,
+      "costOfEquity": 9.91,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.643,
-      "marketCap": 34146997300
+      "beta": 0.6267,
+      "marketCap": 32734732160
     },
     "beta": {
-      "beta5y": 0.643
+      "beta5y": 0.6267
     },
     "price": [
       {
@@ -8249,6 +8249,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
+        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
         "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
         "publisher": "Insider Monkey",
@@ -8265,11 +8273,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
-        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "uuid": "88887a40-e847-3362-87f6-b87053fcada7",
+        "title": "Dr. Mark Stetter Elected to Zoetis Board of Directors",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/dr-mark-stetter-elected-zoetis-201500469.html",
         "type": "STORY"
       },
       {
@@ -8286,14 +8294,6 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/zoetis-nyse-zts-declares-us-174943464.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "88887a40-e847-3362-87f6-b87053fcada7",
-        "title": "Dr. Mark Stetter Elected to Zoetis Board of Directors",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/dr-mark-stetter-elected-zoetis-201500469.html",
         "type": "STORY"
       },
       {
@@ -8327,11 +8327,31 @@
         "totalPay": 1742448
       },
       {
+        "name": "Mr. Keith Sarbaugh",
+        "title": "Executive VP & Chief Digital and Technology Officer",
+        "age": 46,
+        "yearBorn": 1979
+      },
+      {
+        "name": "Mr. Mathieu Aussermeier",
+        "title": "Senior Vice President of Corporate Finance"
+      },
+      {
+        "name": "Mr. Steven Frank",
+        "title": "Vice President of Investor Relations"
+      },
+      {
         "name": "Mr. Wetteny N. Joseph C.P.A.",
         "title": "Special Advisor to the CEO",
         "age": 53,
         "yearBorn": 1972,
         "totalPay": 1796941
+      },
+      {
+        "name": "Ms. Julie A. Fuller",
+        "title": "Executive VP, Chief Human Resources Officer & Global Operations",
+        "age": 52,
+        "yearBorn": 1973
       },
       {
         "name": "Ms. Kristin C. Peck",
@@ -8351,18 +8371,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.52,
-        "industryAvg": 38.44
+        "value": 17.75,
+        "industryAvg": 37.36
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.59,
-        "industryAvg": 2.46
+        "value": 3.44,
+        "industryAvg": 2.4
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.34,
-        "industryAvg": 2.58
+        "value": 9.91,
+        "industryAvg": 2.53
       },
       {
         "metric": "ROE",

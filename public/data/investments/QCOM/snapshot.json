@@ -1,8 +1,8 @@
 {
   "symbol": "QCOM",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6978,
-      "ttmPe": 13.28,
-      "marketCap": 180803520000,
-      "psRatio": 4.19,
-      "pbRatio": 5.95,
-      "pegRatio": 0.09
+      "ttmPe": 13.44,
+      "marketCap": 182958240000,
+      "psRatio": 4.24,
+      "pbRatio": 6.02,
+      "pegRatio": 0.1
     },
     "profitability": {
       "roe": 4.31,
@@ -6188,15 +6188,15 @@
       ]
     },
     "wacc": {
-      "wacc": 17.01,
-      "costOfEquity": 18.38,
+      "wacc": 17.299999999999997,
+      "costOfEquity": 18.67,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 40,
-      "beta": 1.6871,
-      "marketCap": 180803520000
+      "beta": 1.7307,
+      "marketCap": 182958240000
     },
     "beta": {
-      "beta5y": 1.6871
+      "beta5y": 1.7307
     },
     "price": [
       {
@@ -8234,19 +8234,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0d986859-8b62-3e6a-b14b-1ad89eb1e3c6",
-        "title": "Visteon and Qualcomm partner on AI-driven cockpit system",
-        "publisher": "Just Auto",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/m/0d986859-8b62-3e6a-b14b-1ad89eb1e3c6/visteon-and-qualcomm-partner.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "24997f10-d503-364e-97df-c293ed247214",
         "title": "Buy These 3 Stocks That Declared Dividend Hikes Amid Market Volatility",
         "publisher": "Zacks",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/news/buy-3-stocks-declared-dividend-124200168.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0d986859-8b62-3e6a-b14b-1ad89eb1e3c6",
+        "title": "Visteon and Qualcomm partner on AI-driven cockpit system",
+        "publisher": "Just Auto",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/m/0d986859-8b62-3e6a-b14b-1ad89eb1e3c6/visteon-and-qualcomm-partner.html",
         "type": "STORY"
       },
       {
@@ -8365,18 +8365,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.28,
-        "industryAvg": 16.98
+        "value": 13.44,
+        "industryAvg": 18.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.19,
-        "industryAvg": 8.31
+        "value": 4.24,
+        "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.95,
-        "industryAvg": 7.54
+        "value": 6.02,
+        "industryAvg": 8.42
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "AXP",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.7575,
-      "ttmPe": 17.82,
-      "marketCap": 212304400000,
-      "psRatio": 2.74,
-      "pbRatio": 5.93,
-      "pegRatio": 0.58
+      "ttmPe": 17.71,
+      "marketCap": 211036210000,
+      "psRatio": 2.72,
+      "pbRatio": 5.9,
+      "pegRatio": 0.57
     },
     "profitability": {
       "roe": 10.41,
@@ -5979,15 +5979,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11,
-      "costOfEquity": 13.370000000000001,
+      "wacc": 10.979999999999999,
+      "costOfEquity": 13.350000000000001,
       "costOfDebt": 3.2,
       "taxRate": 18,
-      "beta": 1.0632,
-      "marketCap": 212304400000
+      "beta": 1.0604,
+      "marketCap": 211036210000
     },
     "beta": {
-      "beta5y": 1.0632
+      "beta5y": 1.0604
     },
     "price": [
       {
@@ -8065,19 +8065,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6aab8472-3560-3f6a-86f5-e5c442ddc1a3",
-        "title": "The Zacks Analyst Blog Highlights Costco, American Express, Goldman Sachs, Willis Lease Finance and CPS Technologies",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-costco-084900829.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
         "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
         "publisher": "Zacks",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6aab8472-3560-3f6a-86f5-e5c442ddc1a3",
+        "title": "The Zacks Analyst Blog Highlights Costco, American Express, Goldman Sachs, Willis Lease Finance and CPS Technologies",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-costco-084900829.html",
         "type": "STORY"
       },
       {
@@ -8158,18 +8158,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.82,
-        "industryAvg": 23.56
+        "value": 17.71,
+        "industryAvg": 23.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.74,
-        "industryAvg": 5.51
+        "value": 2.72,
+        "industryAvg": 5.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.93,
-        "industryAvg": 6.03
+        "value": 5.9,
+        "industryAvg": 5.98
       },
       {
         "metric": "ROE",

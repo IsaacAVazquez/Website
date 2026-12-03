@@ -1,8 +1,8 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 59.97,
+      "ttmPe": 59.3,
       "pegRatio": 1.54,
-      "marketCap": 1310508056000,
-      "psRatio": 15.16,
-      "pbRatio": 32.54
+      "marketCap": 1295975833880,
+      "psRatio": 14.99,
+      "pbRatio": 32.18
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,15 +6202,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.84,
-      "costOfEquity": 8.08,
+      "wacc": 7.670000000000001,
+      "costOfEquity": 7.91,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.3959,
-      "marketCap": 1310508056000
+      "beta": 0.3753,
+      "marketCap": 1295975833880
     },
     "beta": {
-      "beta5y": 0.3959
+      "beta5y": 0.3753
     },
     "price": [
       {
@@ -8379,18 +8379,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 59.97,
-        "industryAvg": 30.25
+        "value": 59.3,
+        "industryAvg": 29.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.16,
-        "industryAvg": 5.15
+        "value": 14.99,
+        "industryAvg": 5.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 32.54,
-        "industryAvg": 6.34
+        "value": 32.18,
+        "industryAvg": 6.25
       },
       {
         "metric": "ROE",

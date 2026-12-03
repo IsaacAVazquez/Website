@@ -1,8 +1,8 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 27.54,
-      "marketCap": 231104316450,
-      "psRatio": 8.85,
-      "pbRatio": 16.62,
-      "pegRatio": 0.36
+      "ttmPe": 30.83,
+      "marketCap": 258747895300,
+      "psRatio": 9.9,
+      "pbRatio": 18.6,
+      "pegRatio": 0.4
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,15 +5781,15 @@
       ]
     },
     "wacc": {
-      "wacc": 20.919999999999998,
-      "costOfEquity": 21.240000000000002,
+      "wacc": 20.74,
+      "costOfEquity": 21.029999999999998,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.0434,
-      "marketCap": 231104316450
+      "beta": 2.0276,
+      "marketCap": 258747895300
     },
     "beta": {
-      "beta5y": 2.0434
+      "beta5y": 2.0276
     },
     "price": [
       {
@@ -7827,19 +7827,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
-        "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
         "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
+        "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
         "type": "STORY"
       },
       {
@@ -7875,19 +7875,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
-        "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
         "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
         "publisher": "Zacks",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
+        "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
         "type": "STORY"
       }
     ],
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.54,
-        "industryAvg": 30.09
+        "value": 30.83,
+        "industryAvg": 33.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.85,
-        "industryAvg": 8.71
+        "value": 9.9,
+        "industryAvg": 9.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.62,
-        "industryAvg": 12.05
+        "value": 18.6,
+        "industryAvg": 13.87
       },
       {
         "metric": "ROE",

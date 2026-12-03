@@ -1,8 +1,8 @@
 {
   "symbol": "TXN",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.7074,
-      "ttmPe": 35.06,
-      "marketCap": 246953660000,
-      "psRatio": 11.89,
-      "pbRatio": 12.87,
-      "pegRatio": 0.46
+      "ttmPe": 38.27,
+      "marketCap": 269630000000,
+      "psRatio": 12.98,
+      "pbRatio": 14.05,
+      "pegRatio": 0.5
     },
     "profitability": {
       "roe": 12.97,
@@ -5771,15 +5771,15 @@
       ]
     },
     "wacc": {
-      "wacc": 15.24,
-      "costOfEquity": 16.03,
+      "wacc": 15.36,
+      "costOfEquity": 16.09,
       "costOfDebt": 1.04,
       "taxRate": 14.000000000000002,
-      "beta": 1.3936,
-      "marketCap": 246953660000
+      "beta": 1.4052,
+      "marketCap": 269630000000
     },
     "beta": {
-      "beta5y": 1.3936
+      "beta5y": 1.4052
     },
     "price": [
       {
@@ -7944,18 +7944,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.06,
-        "industryAvg": 16.98
+        "value": 38.27,
+        "industryAvg": 18.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.89,
-        "industryAvg": 8.31
+        "value": 12.98,
+        "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.87,
-        "industryAvg": 7.54
+        "value": 14.05,
+        "industryAvg": 8.42
       },
       {
         "metric": "ROE",

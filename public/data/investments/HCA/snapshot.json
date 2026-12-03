@@ -1,13 +1,14 @@
 {
   "symbol": "HCA",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
     "retainedSections": [
-      "fundamentals"
+      "fundamentals",
+      "industry"
     ]
   },
   "source": "prefetched",
@@ -43,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 30.1817,
-      "ttmPe": 16.6,
-      "pegRatio": 3.69,
-      "marketCap": 109193074401,
-      "psRatio": 1.39,
-      "pbRatio": -13.52
+      "ttmPe": 15.45,
+      "pegRatio": 3.43,
+      "marketCap": 101621029359,
+      "psRatio": 1.29,
+      "pbRatio": -12.58
     },
     "profitability": {
       "roe": -21.46,
@@ -5109,15 +5110,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.27,
-      "costOfEquity": 13.28,
+      "wacc": 9.02,
+      "costOfEquity": 13.200000000000001,
       "costOfDebt": 1.16,
       "taxRate": 22,
-      "beta": 1.0519,
-      "marketCap": 109193074401
+      "beta": 1.041,
+      "marketCap": 101621029359
     },
     "beta": {
-      "beta5y": 1.0519
+      "beta5y": 1.041
     },
     "price": [
       {

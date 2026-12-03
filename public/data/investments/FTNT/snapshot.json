@@ -1,8 +1,8 @@
 {
   "symbol": "FTNT",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0755,
-      "ttmPe": 43.88,
-      "marketCap": 99006656000,
-      "psRatio": 12.56,
-      "pbRatio": 44.07,
-      "pegRatio": 1.15
+      "ttmPe": 47.31,
+      "marketCap": 106738800000,
+      "psRatio": 13.54,
+      "pbRatio": 47.51,
+      "pegRatio": 1.24
     },
     "profitability": {
       "roe": 33.47,
@@ -5905,15 +5905,15 @@
       ]
     },
     "wacc": {
-      "wacc": 12.83,
-      "costOfEquity": 12.889999999999999,
+      "wacc": 12.690000000000001,
+      "costOfEquity": 12.75,
       "costOfDebt": 0.6,
       "taxRate": 16,
-      "beta": 1.0022,
-      "marketCap": 99006656000
+      "beta": 0.9843,
+      "marketCap": 106738800000
     },
     "beta": {
-      "beta5y": 1.0022
+      "beta5y": 0.9843
     },
     "price": [
       {
@@ -7951,19 +7951,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "eed47d1e-34f8-3033-86b2-82909f127cad",
-        "title": "Dow Jones Futures Rise As Trump To Unveil 'Major Trade Deal' With U.K.; MercadoLibre, AppLovin Soar",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/m/eed47d1e-34f8-3033-86b2-82909f127cad/dow-jones-futures-rise-as.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4a311f79-4b04-3e67-9e21-fe4c2e7072d4",
         "title": "Fortinet Q1 Non-GAAP Earnings, Revenue Rise; Full-Year Non-GAAP Earnings Outlook Lifted",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/fortinet-q1-non-gaap-earnings-202117731.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "eed47d1e-34f8-3033-86b2-82909f127cad",
+        "title": "Dow Jones Futures Rise As Trump To Unveil 'Major Trade Deal' With U.K.; MercadoLibre, AppLovin Soar",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/m/eed47d1e-34f8-3033-86b2-82909f127cad/dow-jones-futures-rise-as.html",
         "type": "STORY"
       },
       {
@@ -8025,6 +8025,10 @@
         "title": "Vice President of Investor Relations"
       },
       {
+        "name": "Mr. Anthony Walter",
+        "title": "Senior Vice President of Worldwide Human Resources"
+      },
+      {
         "name": "Mr. Carl Windsor",
         "title": "Chief Information Security Officer"
       },
@@ -8068,18 +8072,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 43.88,
-        "industryAvg": 29.33
+        "value": 47.31,
+        "industryAvg": 29.38
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.56,
-        "industryAvg": 6.72
+        "value": 13.54,
+        "industryAvg": 6.97
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.07,
-        "industryAvg": 7.27
+        "value": 47.51,
+        "industryAvg": 7.52
       },
       {
         "metric": "ROE",

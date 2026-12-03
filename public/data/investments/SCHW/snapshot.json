@@ -1,8 +1,8 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 16.05,
-      "marketCap": 162546891952,
-      "psRatio": 6.01,
-      "pbRatio": 3.16,
-      "pegRatio": 0.56
+      "ttmPe": 15.95,
+      "marketCap": 161579145200,
+      "psRatio": 5.97,
+      "pbRatio": 3.14,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 5.53,
@@ -6240,15 +6240,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.88,
-      "costOfEquity": 10.63,
+      "wacc": 8.81,
+      "costOfEquity": 10.56,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7172,
-      "marketCap": 162546891952
+      "beta": 0.7085,
+      "marketCap": 161579145200
     },
     "beta": {
-      "beta5y": 0.7172
+      "beta5y": 0.7085
     },
     "price": [
       {
@@ -8270,11 +8270,11 @@
     ],
     "news": [
       {
-        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
-        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
+        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
+        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
         "type": "STORY"
       },
       {
@@ -8294,11 +8294,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
-        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
+        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
+        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
         "type": "STORY"
       },
       {
@@ -8334,19 +8334,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
-        "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "06d1444e-b766-3a02-a4ab-bbb55bbbc47c",
         "title": "Update On TD Bank; Up 0.6% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/td-bank-0-6-u-121826487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b7e7da70-9197-39d9-9e3e-55b23b78ca26",
+        "title": "TD Bank Up 0.3% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/td-bank-0-3-u-102912943.html",
         "type": "STORY"
       }
     ],
@@ -8411,18 +8411,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.05,
-        "industryAvg": 13.57
+        "value": 15.95,
+        "industryAvg": 13.86
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.01,
-        "industryAvg": 1.89
+        "value": 5.97,
+        "industryAvg": 1.94
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.16,
-        "industryAvg": 2.18
+        "value": 3.14,
+        "industryAvg": 2.24
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "GS",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 69.5502,
-      "ttmPe": 11.69,
-      "marketCap": 240284372000,
-      "psRatio": 3.45,
-      "pbRatio": 1.92,
-      "pegRatio": 0.3
+      "ttmPe": 12.21,
+      "marketCap": 250970312000,
+      "psRatio": 3.6,
+      "pbRatio": 2.01,
+      "pegRatio": 0.31
     },
     "profitability": {
       "roe": 4.12,
@@ -6535,15 +6535,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.07,
-      "costOfEquity": 15.17,
+      "wacc": 7.21,
+      "costOfEquity": 15.25,
       "costOfDebt": 3.9600000000000004,
       "taxRate": 24,
-      "beta": 1.2903,
-      "marketCap": 240284372000
+      "beta": 1.2997,
+      "marketCap": 250970312000
     },
     "beta": {
-      "beta5y": 1.2903
+      "beta5y": 1.2997
     },
     "price": [
       {
@@ -8589,19 +8589,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f1e194fe-0d9c-3a7a-99fd-efdbbb87fce0",
-        "title": "Princeton CorpGov Forum Featuring Alternative Investments with NYSE, Goldman Sachs, May 22",
-        "publisher": "CorpGov.com",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/princeton-corpgov-forum-featuring-alternative-171528249.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5993ebe9-4760-34f1-805f-60ebd30f6f39",
         "title": "Wall Street Sees Higher China Growth, Less Stimulus on US Truce",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/wall-street-sees-higher-china-032012202.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f1e194fe-0d9c-3a7a-99fd-efdbbb87fce0",
+        "title": "Princeton CorpGov Forum Featuring Alternative Investments with NYSE, Goldman Sachs, May 22",
+        "publisher": "CorpGov.com",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/princeton-corpgov-forum-featuring-alternative-171528249.html",
         "type": "STORY"
       },
       {
@@ -8637,11 +8637,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "82bb8bb2-b015-3d63-ad38-fef7f33a4c72",
-        "title": "Tariff Ruling Threatens a $2 Trillion Fiscal Hole in Trump Plan",
+        "uuid": "8aa45d72-cd98-3a93-9044-f2eac11837af",
+        "title": "Earnings show ‘uncertainty’ is only sure thing for investors",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/tariff-ruling-threatens-2-trillion-113000185.html",
+        "link": "https://finance.yahoo.com/news/earnings-show-uncertainty-only-sure-114412102.html",
         "type": "STORY"
       }
     ],
@@ -8704,18 +8704,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.69,
-        "industryAvg": 13.57
+        "value": 12.21,
+        "industryAvg": 13.86
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.45,
-        "industryAvg": 1.89
+        "value": 3.6,
+        "industryAvg": 1.94
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.92,
-        "industryAvg": 2.18
+        "value": 2.01,
+        "industryAvg": 2.24
       },
       {
         "metric": "ROE",

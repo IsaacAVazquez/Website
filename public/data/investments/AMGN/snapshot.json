@@ -1,8 +1,8 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 27.49,
-      "pegRatio": 1.42,
-      "marketCap": 256477280000,
-      "psRatio": 6.59,
-      "pbRatio": 17.87
+      "ttmPe": 27.06,
+      "pegRatio": 1.4,
+      "marketCap": 252446830000,
+      "psRatio": 6.49,
+      "pbRatio": 17.59
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,15 +5506,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.950000000000001,
-      "costOfEquity": 8.21,
+      "wacc": 6.800000000000001,
+      "costOfEquity": 8.04,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.4129,
-      "marketCap": 256477280000
+      "beta": 0.3912,
+      "marketCap": 252446830000
     },
     "beta": {
-      "beta5y": 0.4129
+      "beta5y": 0.3912
     },
     "price": [
       {
@@ -7633,13 +7633,6 @@
         "title": "Senior VP of Global Research & Chief Scientific Officer"
       },
       {
-        "name": "Mr. Jonathan P. Graham J.D.",
-        "title": "Executive VP, General Counsel & Secretary",
-        "age": 64,
-        "yearBorn": 1961,
-        "totalPay": 2440307
-      },
-      {
         "name": "Mr. Matthew C. Busch",
         "title": "Chief Accounting Officer & VP of Finance",
         "age": 50,
@@ -7672,23 +7665,27 @@
         "title": "Executive VP & CFO",
         "age": 61,
         "yearBorn": 1964
+      },
+      {
+        "name": "Ms. Arleen Paulino",
+        "title": "Executive Vice President of Operations"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.49,
-        "industryAvg": 30.25
+        "value": 27.06,
+        "industryAvg": 29.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.59,
-        "industryAvg": 5.15
+        "value": 6.49,
+        "industryAvg": 5.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.87,
-        "industryAvg": 6.34
+        "value": 17.59,
+        "industryAvg": 6.25
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 88.28,
-      "marketCap": 662640960000,
-      "psRatio": 14.58,
-      "pbRatio": 9.69,
-      "pegRatio": 0.95
+      "ttmPe": 100.82,
+      "marketCap": 756758400000,
+      "psRatio": 16.66,
+      "pbRatio": 11.07,
+      "pegRatio": 1.09
     },
     "profitability": {
       "roe": 3.58,
@@ -6209,15 +6209,15 @@
       ]
     },
     "wacc": {
-      "wacc": 25.1,
-      "costOfEquity": 25.430000000000003,
+      "wacc": 25.419999999999998,
+      "costOfEquity": 25.71,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.566,
-      "marketCap": 662640960000
+      "beta": 2.6172,
+      "marketCap": 756758400000
     },
     "beta": {
-      "beta5y": 2.566
+      "beta5y": 2.6172
     },
     "price": [
       {
@@ -8255,19 +8255,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "38332cb6-375c-3d3f-866e-110979b991dc",
-        "title": "1 of Wall Street’s Favorite Stock to Keep an Eye On and 2 to Avoid",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-09",
-        "link": "https://finance.yahoo.com/news/1-wall-street-favorite-stock-130304939.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9eeeb70a-4a36-3460-aa56-174cd3b4e291",
         "title": "AMD downgraded, Dollar General upgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-04-09",
         "link": "https://finance.yahoo.com/news/amd-downgraded-dollar-general-upgraded-133520598.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "38332cb6-375c-3d3f-866e-110979b991dc",
+        "title": "1 of Wall Street’s Favorite Stock to Keep an Eye On and 2 to Avoid",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-09",
+        "link": "https://finance.yahoo.com/news/1-wall-street-favorite-stock-130304939.html",
         "type": "STORY"
       },
       {
@@ -8321,6 +8321,12 @@
     ],
     "officers": [
       {
+        "name": "Dr. Fei-Fei Li Ph.D.",
+        "title": "Executive VP & Chief Scientist",
+        "age": 49,
+        "yearBorn": 1976
+      },
+      {
         "name": "Dr. Lisa T. Su Ph.D.",
         "title": "Chair, President & CEO",
         "age": 55,
@@ -8368,23 +8374,27 @@
         "age": 62,
         "yearBorn": 1963,
         "totalPay": 1976642
+      },
+      {
+        "name": "Ms. Ruth Cotter",
+        "title": "Senior VP & Chief Administrative Officer"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 88.28,
-        "industryAvg": 16.98
+        "value": 100.82,
+        "industryAvg": 18.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.58,
-        "industryAvg": 8.31
+        "value": 16.66,
+        "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.69,
-        "industryAvg": 7.54
+        "value": 11.07,
+        "industryAvg": 8.42
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "REGN",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.2973,
-      "ttmPe": 21.9,
-      "pegRatio": 0.62,
-      "marketCap": 102587276000,
-      "psRatio": 6.07,
-      "pbRatio": 3.06
+      "ttmPe": 21.59,
+      "pegRatio": 0.61,
+      "marketCap": 101107622000,
+      "psRatio": 5.98,
+      "pbRatio": 3.02
     },
     "profitability": {
       "roe": 5.9799999999999995,
@@ -5895,15 +5895,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.4,
-      "costOfEquity": 5.53,
+      "wacc": 5.52,
+      "costOfEquity": 5.66,
       "costOfDebt": 0.38999999999999996,
       "taxRate": 15,
-      "beta": 0.0741,
-      "marketCap": 102587276000
+      "beta": 0.0914,
+      "marketCap": 101107622000
     },
     "beta": {
-      "beta5y": 0.0741
+      "beta5y": 0.0914
     },
     "price": [
       {
@@ -7973,19 +7973,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f33622c-258b-3263-82b6-5b6151f9d673",
-        "title": "Jim Cramer on Regeneron Pharmaceuticals, Inc. (REGN): ‘Arguably The Most Innovative Biopharma Company I’ve Seen In The Last Two Decades’",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/jim-cramer-regeneron-pharmaceuticals-inc-194014134.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a15e3647-b6c1-34e2-86ad-b1f5d1a28efb",
         "title": "Alnylam Q1 Earnings Beat Estimates, Product Revenues Rise Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/alnylam-q1-earnings-beat-estimates-145100032.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9f33622c-258b-3263-82b6-5b6151f9d673",
+        "title": "Jim Cramer on Regeneron Pharmaceuticals, Inc. (REGN): ‘Arguably The Most Innovative Biopharma Company I’ve Seen In The Last Two Decades’",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/jim-cramer-regeneron-pharmaceuticals-inc-194014134.html",
         "type": "STORY"
       },
       {
@@ -8068,18 +8068,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.9,
-        "industryAvg": 23.43
+        "value": 21.59,
+        "industryAvg": 23.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.07,
-        "industryAvg": 11.09
+        "value": 5.98,
+        "industryAvg": 11.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.06,
-        "industryAvg": 4.71
+        "value": 3.02,
+        "industryAvg": 4.78
       },
       {
         "metric": "ROE",

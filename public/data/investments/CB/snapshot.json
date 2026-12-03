@@ -1,8 +1,8 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-11-27T18:44:31.715019+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-27T18:44:31.715019+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 28.5733,
-      "ttmPe": 13.32,
-      "marketCap": 146737593340,
-      "psRatio": 2.35,
-      "pbRatio": 2,
-      "pegRatio": 2.94
+      "ttmPe": 13.08,
+      "marketCap": 144099856780,
+      "psRatio": 2.31,
+      "pbRatio": 1.97,
+      "pegRatio": 2.89
     },
     "profitability": {
       "roe": 3.83,
@@ -5728,15 +5728,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.279999999999999,
-      "costOfEquity": 6.97,
+      "wacc": 6.3,
+      "costOfEquity": 7.01,
       "costOfDebt": 1.09,
       "taxRate": 20,
-      "beta": 0.264,
-      "marketCap": 146737593340
+      "beta": 0.2617,
+      "marketCap": 144099856780
     },
     "beta": {
-      "beta5y": 0.264
+      "beta5y": 0.2617
     },
     "price": [
       {
@@ -7758,14 +7758,6 @@
     ],
     "news": [
       {
-        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
-        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
         "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
         "publisher": "Zacks",
@@ -7774,11 +7766,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "620c0335-ead1-3f65-9f49-8c719c4cef3f",
-        "title": "First American Q1 Earnings Surpass Estimates on Higher Revenues",
+        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
+        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
         "publisher": "Zacks",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/news/first-american-q1-earnings-surpass-134200770.html",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
         "type": "STORY"
       },
       {
@@ -7790,19 +7782,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "620c0335-ead1-3f65-9f49-8c719c4cef3f",
+        "title": "First American Q1 Earnings Surpass Estimates on Higher Revenues",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/news/first-american-q1-earnings-surpass-134200770.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "5aecb3c4-d13b-3cdc-87dc-3c341b51029f",
         "title": "Willis Towers Q1 Earnings Miss Estimates, Revenues Decline Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/news/willis-towers-q1-earnings-miss-122700400.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "7157263e-9335-325f-9342-9023ba098971",
-        "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
         "type": "STORY"
       },
       {
@@ -7814,6 +7806,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "7157263e-9335-325f-9342-9023ba098971",
+        "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "2713c9b0-1daa-3306-85eb-ba562f33c9c8",
         "title": "Tim Boroughs Named Vice Chairman, Chubb Group and Executive Chairman, Asset Management; Chris Hogan Succeeds Boroughs as Chubb Group Chief Investment Officer",
         "publisher": "PR Newswire",
@@ -7822,11 +7822,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
-        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
-        "publisher": "MT Newswires",
+        "uuid": "8e43ad91-9211-34f7-9c0d-ee98cb851263",
+        "title": "CB Raises Dividend, Okays Buyback: Is the Stock a Buy Now?",
+        "publisher": "Zacks",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
+        "link": "https://finance.yahoo.com/news/cb-raises-dividend-okays-buyback-182400982.html",
         "type": "STORY"
       },
       {
@@ -7902,18 +7902,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.32,
-        "industryAvg": 33.48
+        "value": 13.08,
+        "industryAvg": 33.92
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.35,
-        "industryAvg": 4.09
+        "value": 2.31,
+        "industryAvg": 4.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 2,
-        "industryAvg": 5.02
+        "value": 1.97,
+        "industryAvg": 5.61
       },
       {
         "metric": "ROE",

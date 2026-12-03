@@ -1,8 +1,8 @@
 {
   "symbol": "SPGI",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
     "sections": {
       "price": "2026-12-01"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 16.812,
-      "ttmPe": 27.44,
-      "marketCap": 133713476000,
-      "psRatio": 8.4,
-      "pbRatio": 6.78,
+      "ttmPe": 27.39,
+      "marketCap": 133487354000,
+      "psRatio": 8.39,
+      "pbRatio": 6.77,
       "pegRatio": 2.71
     },
     "profitability": {
@@ -5935,15 +5935,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.81,
-      "costOfEquity": 12.950000000000001,
+      "wacc": 11.84,
+      "costOfEquity": 12.98,
       "costOfDebt": 0.65,
       "taxRate": 25,
-      "beta": 1.0097,
-      "marketCap": 133713476000
+      "beta": 1.0134,
+      "marketCap": 133487354000
     },
     "beta": {
-      "beta5y": 1.0097
+      "beta5y": 1.0134
     },
     "price": [
       {
@@ -8065,12 +8065,6 @@
         "totalPay": 4905668
       },
       {
-        "name": "Mr. Firdaus Bhathena",
-        "title": "Executive VP and Chief Technology & Transformation Officer",
-        "age": 54,
-        "yearBorn": 1971
-      },
-      {
         "name": "Mr. Girish Ganesan",
         "title": "Executive VP & Chief People Officer",
         "age": 44,
@@ -8100,6 +8094,11 @@
         "yearBorn": 1981
       },
       {
+        "name": "Ms. Martina L. Cheung",
+        "title": "President, CEO & Director",
+        "totalPay": 3850628
+      },
+      {
         "name": "Ms. Sally Moore",
         "title": "Executive VP, Chief Client Officer & Co-Head of Market Intelligence Kensho Data & Platforms",
         "age": 49,
@@ -8110,18 +8109,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.44,
-        "industryAvg": 26.26
+        "value": 27.39,
+        "industryAvg": 26.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.4,
-        "industryAvg": 8.05
+        "value": 8.39,
+        "industryAvg": 8.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.78,
-        "industryAvg": 4.55
+        "value": 6.77,
+        "industryAvg": 4.57
       },
       {
         "metric": "ROE",
