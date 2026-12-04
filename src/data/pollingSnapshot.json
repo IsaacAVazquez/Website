@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-03T05:40:13.442Z",
-  "sourceAsOf": "2026-11-23",
+  "generatedAt": "2026-12-04T06:23:37.862Z",
+  "sourceAsOf": "2026-12-01",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
-    "approve": 36.1,
-    "disapprove": 61.1,
-    "net": -25
+    "approve": 36.4,
+    "disapprove": 60.8,
+    "net": -24.4
   },
   "approvalTrend": [
     {
@@ -60,11 +60,69 @@
     },
     {
       "date": "2026-11-15",
-      "approve": 36.1,
-      "disapprove": 61.1
+      "approve": 36.5,
+      "disapprove": 60.6
+    },
+    {
+      "date": "2026-12-15",
+      "approve": 33,
+      "disapprove": 65
     }
   ],
   "approvalPolls": [
+    {
+      "id": "appdonpro1d2beb69",
+      "pollster": "Prolific",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-01",
+      "sampleSize": 1509,
+      "sampleType": "A",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 33,
+      "disapprove": 65,
+      "unsure": 2
+    },
+    {
+      "id": "appdonyoua1190ea0",
+      "pollster": "YouGov",
+      "sponsor": "The Economist",
+      "startDate": "2026-11-27",
+      "endDate": "2026-11-30",
+      "sampleSize": 1633,
+      "sampleType": "A",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 37,
+      "disapprove": 60,
+      "unsure": 3
+    },
+    {
+      "id": "appdonact6055f6e9",
+      "pollster": "ActiVote",
+      "startDate": "2026-11-01",
+      "endDate": "2026-11-30",
+      "sampleSize": 816,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 36,
+      "disapprove": 59,
+      "unsure": 5
+    },
+    {
+      "id": "appdonmorbbff626a",
+      "pollster": "Morning Consult",
+      "startDate": "2026-11-27",
+      "endDate": "2026-11-29",
+      "sampleSize": 2205,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 41,
+      "disapprove": 57,
+      "unsure": 2
+    },
     {
       "id": "appdonyoue3cb5b62",
       "pollster": "YouGov",
@@ -78,6 +136,20 @@
       "approve": 35,
       "disapprove": 63,
       "unsure": 2
+    },
+    {
+      "id": "appdonhar50f7c9aa",
+      "pollster": "HarrisX",
+      "sponsor": "Harvard CAPS",
+      "startDate": "2026-11-20",
+      "endDate": "2026-11-23",
+      "sampleSize": 2150,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 41,
+      "disapprove": 56,
+      "unsure": 3
     },
     {
       "id": "appdonmor6b7cbfe9",
@@ -403,75 +475,6 @@
       "approve": 42,
       "disapprove": 55,
       "unsure": 3
-    },
-    {
-      "id": "appdonnob90e4a532",
-      "pollster": "Noble Predictive Insights",
-      "sponsor": "The Center Square",
-      "startDate": "2026-08-12",
-      "endDate": "2026-08-16",
-      "sampleSize": 2533,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 42,
-      "disapprove": 56,
-      "unsure": 2
-    },
-    {
-      "id": "appdonyou319bfe49",
-      "pollster": "YouGov",
-      "sponsor": "The Economist",
-      "startDate": "2026-06-26",
-      "endDate": "2026-06-29",
-      "sampleSize": 1428,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 40,
-      "disapprove": 58,
-      "unsure": 2
-    },
-    {
-      "id": "appdonbig21afe736",
-      "pollster": "Big Data Poll",
-      "sponsor": "Public Polling Project",
-      "startDate": "2026-06-26",
-      "endDate": "2026-06-28",
-      "sampleSize": 2604,
-      "sampleType": "LV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 44.4,
-      "disapprove": 53.3,
-      "unsure": 2.3
-    },
-    {
-      "id": "appdonrmgbdce1d04",
-      "pollster": "RMG Research",
-      "sponsor": "Napolitan News Service",
-      "startDate": "2026-06-16",
-      "endDate": "2026-06-23",
-      "sampleSize": 3000,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 43,
-      "disapprove": 55,
-      "unsure": 2
-    },
-    {
-      "id": "appdonmcl82c5b1de",
-      "pollster": "McLaughlin & Associates",
-      "startDate": "2026-06-17",
-      "endDate": "2026-06-23",
-      "sampleSize": 1000,
-      "sampleType": "LV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 46,
-      "disapprove": 50,
-      "unsure": 4
     }
   ],
   "genericBallotAvg": {
