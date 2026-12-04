@@ -1,10 +1,10 @@
 {
   "symbol": "MMM",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.7093,
-      "ttmPe": 28.44,
-      "marketCap": 98597174976,
+      "ttmPe": 28.46,
+      "marketCap": 98679851712,
       "psRatio": 3.91,
-      "pbRatio": 23.89,
+      "pbRatio": 23.91,
       "pegRatio": 0.41
     },
     "profitability": {
@@ -6491,28 +6491,12 @@
       "costOfDebt": 1.4500000000000002,
       "taxRate": 16,
       "beta": 0.9364,
-      "marketCap": 98597174976
+      "marketCap": 98679851712
     },
     "beta": {
       "beta5y": 0.9364
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 170.68,
-        "high": 171.98,
-        "low": 169.61,
-        "close": 170.48,
-        "volume": 2244600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 170.88,
-        "high": 171.93,
-        "low": 169.65,
-        "close": 171.56,
-        "volume": 1928500
-      },
       {
         "date": "2025-12-03",
         "open": 172.05,
@@ -8512,6 +8496,22 @@
         "low": 186.22,
         "close": 190.81,
         "volume": 3142500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 191.37,
+        "high": 193.08,
+        "low": 190.76,
+        "close": 191.92,
+        "volume": 2826800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 191.1,
+        "high": 192.46,
+        "low": 189.65,
+        "close": 190.97,
+        "volume": 2423600
       }
     ],
     "news": [
@@ -8524,19 +8524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6d9a7253-8ac5-33a7-9b81-df1ab5bd86af",
-        "title": "3M Co: A company with a sound balance sheet, and mixed shareholder distributions.",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/3m-co-company-sound-balance-114624844.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0d0d4523-46ca-314f-bd26-a36814c66eee",
         "title": "Rogers, Enviri, 3M, Gates Industrial Corporation, and Helios Stocks Trade Up, What You Need To Know",
         "publisher": "StockStory",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/rogers-enviri-3m-gates-industrial-180105331.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6d9a7253-8ac5-33a7-9b81-df1ab5bd86af",
+        "title": "3M Co: A company with a sound balance sheet, and mixed shareholder distributions.",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/3m-co-company-sound-balance-114624844.html",
         "type": "STORY"
       },
       {
@@ -8658,18 +8658,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.44,
-        "industryAvg": 19.32
+        "value": 28.46,
+        "industryAvg": 19.92
       },
       {
         "metric": "P/S Ratio",
         "value": 3.91,
-        "industryAvg": 1.3
+        "industryAvg": 1.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.89,
-        "industryAvg": 2.65
+        "value": 23.91,
+        "industryAvg": 2.73
       },
       {
         "metric": "ROE",

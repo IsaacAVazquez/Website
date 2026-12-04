@@ -1,10 +1,10 @@
 {
   "symbol": "MDT",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1952,
-      "ttmPe": 18.37,
+      "ttmPe": 17.9,
       "pegRatio": 0.17,
-      "marketCap": 122129274729,
-      "psRatio": 3.25,
-      "pbRatio": 2.43
+      "marketCap": 119005960293,
+      "psRatio": 3.17,
+      "pbRatio": 2.37
     },
     "profitability": {
       "roe": 2.9499999999999997,
@@ -5946,33 +5946,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.71,
-      "costOfEquity": 9.36,
+      "wacc": 7.85,
+      "costOfEquity": 9.569999999999999,
       "costOfDebt": 0.66,
       "taxRate": 16,
-      "beta": 0.558,
-      "marketCap": 122129274729
+      "beta": 0.5763,
+      "marketCap": 119005960293
     },
     "beta": {
-      "beta5y": 0.558
+      "beta5y": 0.5763
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 105,
-        "high": 105.73,
-        "low": 103.31,
-        "close": 103.34,
-        "volume": 6666300
-      },
-      {
-        "date": "2025-12-02",
-        "open": 103.42,
-        "high": 103.47,
-        "low": 101.71,
-        "close": 102.03,
-        "volume": 5797400
-      },
       {
         "date": "2025-12-03",
         "open": 102.54,
@@ -7972,6 +7956,22 @@
         "low": 92.82,
         "close": 93.11,
         "volume": 9575100
+      },
+      {
+        "date": "2026-12-02",
+        "open": 93.65,
+        "high": 94.69,
+        "low": 93.55,
+        "close": 94.56,
+        "volume": 8061900
+      },
+      {
+        "date": "2026-12-03",
+        "open": 93.13,
+        "high": 93.68,
+        "low": 92.01,
+        "close": 92.97,
+        "volume": 9030000
       }
     ],
     "news": [
@@ -8040,19 +8040,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "940e6104-e3f4-3bbe-9b75-88ea96d84d70",
-        "title": "Medtronic chairman and CEO Geoff Martha to speak at Bernstein's Strategic Decisions Conference",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/medtronic-chairman-ceo-geoff-martha-205900126.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "90506fc7-276f-37e8-8bab-5a0a1b6094f4",
         "title": "Medtronic's (NYSE:MDT) Upcoming Dividend Will Be Larger Than Last Year's",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/medtronics-nyse-mdt-upcoming-dividend-132923227.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "940e6104-e3f4-3bbe-9b75-88ea96d84d70",
+        "title": "Medtronic chairman and CEO Geoff Martha to speak at Bernstein's Strategic Decisions Conference",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/medtronic-chairman-ceo-geoff-martha-205900126.html",
         "type": "STORY"
       }
     ],
@@ -8117,18 +8117,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.37,
-        "industryAvg": 26.44
+        "value": 17.9,
+        "industryAvg": 25.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.25,
-        "industryAvg": 3.31
+        "value": 3.17,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.43,
-        "industryAvg": 3.21
+        "value": 2.37,
+        "industryAvg": 3.13
       },
       {
         "metric": "ROE",

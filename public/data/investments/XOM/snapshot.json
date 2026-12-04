@@ -1,10 +1,10 @@
 {
   "symbol": "XOM",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.7294,
-      "ttmPe": 16.66,
-      "marketCap": 666596320000,
-      "psRatio": 1.72,
-      "pbRatio": 2.51,
+      "ttmPe": 16.59,
+      "marketCap": 663553440000,
+      "psRatio": 1.71,
+      "pbRatio": 2.5,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -5374,33 +5374,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.22,
-      "costOfEquity": 6.52,
+      "wacc": 6.329999999999999,
+      "costOfEquity": 6.64,
       "costOfDebt": 0.53,
       "taxRate": 25,
       "beta": 0.2006,
-      "marketCap": 666596320000
+      "marketCap": 663553440000
     },
     "beta": {
       "beta5y": 0.2006
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 116.1,
-        "high": 117.41,
-        "low": 116.1,
-        "close": 116.63,
-        "volume": 12658100
-      },
-      {
-        "date": "2025-12-02",
-        "open": 116.44,
-        "high": 116.6,
-        "low": 114.69,
-        "close": 115.38,
-        "volume": 14607700
-      },
       {
         "date": "2025-12-03",
         "open": 115.95,
@@ -7400,6 +7384,22 @@
         "low": 161.98,
         "close": 162.11,
         "volume": 13456500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 165.12,
+        "high": 165.6,
+        "low": 162.64,
+        "close": 163.06,
+        "volume": 10949600
+      },
+      {
+        "date": "2026-12-03",
+        "open": 161.07,
+        "high": 163,
+        "low": 161.03,
+        "close": 161.37,
+        "volume": 10185300
       }
     ],
     "news": [
@@ -7460,19 +7460,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3a9cec62-7b2a-3b13-9156-c2910a14e7e0",
-        "title": "StoneCo   and RH have been highlighted as Zacks Bull and Bear of the Day",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/stoneco-rh-highlighted-zacks-bull-104000245.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "455e64a8-8e8e-3019-8c69-a0a13994ef31",
         "title": "ExxonMobil Begins Installing Fourth FPSO to Tap Guyana's Reserves",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/exxonmobil-begins-installing-fourth-fpso-120500291.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3a9cec62-7b2a-3b13-9156-c2910a14e7e0",
+        "title": "StoneCo   and RH have been highlighted as Zacks Bull and Bear of the Day",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/stoneco-rh-highlighted-zacks-bull-104000245.html",
         "type": "STORY"
       },
       {
@@ -7551,17 +7551,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.66,
-        "industryAvg": 9.28
+        "value": 16.59,
+        "industryAvg": 9.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.72,
+        "value": 1.71,
         "industryAvg": 0.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.51,
+        "value": 2.5,
         "industryAvg": 1.53
       },
       {

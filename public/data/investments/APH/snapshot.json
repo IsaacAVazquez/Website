@@ -1,10 +1,10 @@
 {
   "symbol": "APH",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "profitability",
@@ -44,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3017,
-      "ttmPe": 36.41,
-      "marketCap": 206608412000,
-      "psRatio": 7.98,
-      "pbRatio": 12.07,
-      "pegRatio": 0.58
+      "ttmPe": 35.66,
+      "marketCap": 202343616000,
+      "psRatio": 7.81,
+      "pbRatio": 11.82,
+      "pegRatio": 0.57
     },
     "profitability": {
       "roe": 6.81,
@@ -5480,33 +5480,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.719999999999999,
-      "costOfEquity": 14.829999999999998,
+      "wacc": 13.66,
+      "costOfEquity": 14.790000000000001,
       "costOfDebt": 1.1900000000000002,
       "taxRate": 27,
-      "beta": 1.247,
-      "marketCap": 206608412000
+      "beta": 1.2471,
+      "marketCap": 202343616000
     },
     "beta": {
-      "beta5y": 1.247
+      "beta5y": 1.2471
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 69.82,
-        "high": 70.045,
-        "low": 68.65,
-        "close": 69.61,
-        "volume": 14675800
-      },
-      {
-        "date": "2025-12-02",
-        "open": 71,
-        "high": 71.74,
-        "low": 70.45,
-        "close": 70.745,
-        "volume": 17445800
-      },
       {
         "date": "2025-12-03",
         "open": 70.465,
@@ -7506,6 +7490,22 @@
         "low": 80.2,
         "close": 83.81,
         "volume": 18672400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 83.3,
+        "high": 84.8,
+        "low": 81.74,
+        "close": 81.86,
+        "volume": 13896600
+      },
+      {
+        "date": "2026-12-03",
+        "open": 81.95,
+        "high": 83.98,
+        "low": 81.95,
+        "close": 82.08,
+        "volume": 11596800
       }
     ],
     "news": [
@@ -7542,14 +7542,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "40de7d5f-e710-39e6-a3d3-3994e03989ae",
-        "title": "COMM Stock Surges 378.2% in a Year: Is it Still Worth Buying?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/comm-stock-surges-378-2-180800505.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
         "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
         "publisher": "Zacks",
@@ -7558,11 +7550,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "77157e20-209b-33bc-b69e-3d9030d48cfc",
-        "title": "The stock market’s bulls are charged up. But this S&P 500 target is the test.",
-        "publisher": "MarketWatch",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
+        "uuid": "40de7d5f-e710-39e6-a3d3-3994e03989ae",
+        "title": "COMM Stock Surges 378.2% in a Year: Is it Still Worth Buying?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/comm-stock-surges-378-2-180800505.html",
         "type": "STORY"
       },
       {
@@ -7579,6 +7571,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/5-stocks-recent-price-strength-102100070.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "77157e20-209b-33bc-b69e-3d9030d48cfc",
+        "title": "The stock market’s bulls are charged up. But this S&P 500 target is the test.",
+        "publisher": "MarketWatch",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
         "type": "STORY"
       },
       {
@@ -7638,8 +7638,8 @@
       {
         "name": "Mr. Richard Adam Norwitt J.D.",
         "title": "President, CEO & Chairman",
-        "age": 55,
-        "yearBorn": 1970,
+        "age": 56,
+        "yearBorn": 1969,
         "totalPay": 7692082
       },
       {
@@ -7657,17 +7657,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.41,
-        "industryAvg": 34.05
+        "value": 35.66,
+        "industryAvg": 33.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.98,
-        "industryAvg": 2.87
+        "value": 7.81,
+        "industryAvg": 2.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.07,
+        "value": 11.82,
         "industryAvg": 5.23
       },
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 16.17,
-      "marketCap": 3633882030000,
-      "psRatio": 11.99,
-      "pbRatio": 15.87,
+      "ttmPe": 16.18,
+      "marketCap": 3635813790000,
+      "psRatio": 12,
+      "pbRatio": 15.88,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -5937,33 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.05,
-      "costOfEquity": 23.29,
+      "wacc": 23.27,
+      "costOfEquity": 23.51,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.3137,
-      "marketCap": 3633882030000
+      "beta": 2.3663,
+      "marketCap": 3635813790000
     },
     "beta": {
-      "beta5y": 2.3137
+      "beta5y": 2.3663
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 174.76,
-        "high": 180.3,
-        "low": 173.68,
-        "close": 179.92,
-        "volume": 188131000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 181.76,
-        "high": 185.66,
-        "low": 180,
-        "close": 181.46,
-        "volume": 182632200
-      },
       {
         "date": "2025-12-03",
         "open": 181.08,
@@ -7962,7 +7946,23 @@
         "high": 159.98,
         "low": 155.57,
         "close": 156.67,
-        "volume": 231589900
+        "volume": 233019800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 153.1,
+        "high": 153.43,
+        "low": 149.22,
+        "close": 151.72,
+        "volume": 206435700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 146.17,
+        "high": 152.33,
+        "low": 146.1,
+        "close": 150.57,
+        "volume": 264097100
       }
     ],
     "news": [
@@ -7999,19 +7999,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9fa0933e-573c-36a8-8e69-eacfa956fa70",
-        "title": "Accenture reports Q2 beat, Apple TV+ losing $1B annually: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-22",
-        "link": "https://finance.yahoo.com/news/accenture-reports-q2-beat-apple-161626223.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6847b701-a805-3273-8363-1f5569a55995",
         "title": "Stereotaxis Jumps 15% on NVIDIA's AI-Driven Collaboration: Is It a Buy Now?",
         "publisher": "Zacks",
         "reportDate": "2025-03-22",
         "link": "https://finance.yahoo.com/news/stereotaxis-jumps-15-nvidias-ai-160200798.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9fa0933e-573c-36a8-8e69-eacfa956fa70",
+        "title": "Accenture reports Q2 beat, Apple TV+ losing $1B annually: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-22",
+        "link": "https://finance.yahoo.com/news/accenture-reports-q2-beat-apple-161626223.html",
         "type": "STORY"
       },
       {
@@ -8055,7 +8055,7 @@
       },
       {
         "name": "Mr. Jen-Hsun Huang",
-        "title": "Co-Founder, CEO & Director",
+        "title": "Co-Founder, President, CEO & Director",
         "age": 62,
         "yearBorn": 1963,
         "totalPay": 11543318
@@ -8080,8 +8080,8 @@
       {
         "name": "Ms. Alison Berkley Wagonfeld",
         "title": "Chief Marketing Officer",
-        "age": 54,
-        "yearBorn": 1971
+        "age": 55,
+        "yearBorn": 1970
       },
       {
         "name": "Ms. Colette M. Kress",
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.17,
-        "industryAvg": 17.59
+        "value": 16.18,
+        "industryAvg": 18.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.99,
-        "industryAvg": 8.61
+        "value": 12,
+        "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.87,
-        "industryAvg": 7.84
+        "value": 15.88,
+        "industryAvg": 8.42
       },
       {
         "metric": "ROE",

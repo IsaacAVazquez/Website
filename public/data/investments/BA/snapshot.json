@@ -1,10 +1,10 @@
 {
   "symbol": "BA",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "profitability",
@@ -6070,33 +6070,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.83,
-      "costOfEquity": 15.39,
+      "wacc": 11.790000000000001,
+      "costOfEquity": 15.340000000000002,
       "costOfDebt": 1.25,
       "taxRate": 6,
-      "beta": 1.3174,
+      "beta": 1.3175,
       "marketCap": 137449440791
     },
     "beta": {
-      "beta5y": 1.3174
+      "beta5y": 1.3175
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 188.96,
-        "high": 189.95,
-        "low": 186.41,
-        "close": 186.46,
-        "volume": 6763700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 198.3,
-        "high": 205.78,
-        "low": 195.51,
-        "close": 205.38,
-        "volume": 22624000
-      },
       {
         "date": "2025-12-03",
         "open": 204.6,
@@ -8096,6 +8080,22 @@
         "low": 169.1,
         "close": 173.57,
         "volume": 5927400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 174.29,
+        "high": 177.8,
+        "low": 172.88,
+        "close": 172.9,
+        "volume": 5347500
+      },
+      {
+        "date": "2026-12-03",
+        "open": 172.89,
+        "high": 173.57,
+        "low": 171.23,
+        "close": 173.57,
+        "volume": 5795600
       }
     ],
     "news": [
@@ -8140,19 +8140,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "19ccc5df-2651-3aab-9365-7eb3d83b9965",
-        "title": "Trump says will ‘protect our farmers’ amid tariff negotiation with China",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/trump-says-protect-farmers-amid-145834613.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
         "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "19ccc5df-2651-3aab-9365-7eb3d83b9965",
+        "title": "Trump says will ‘protect our farmers’ amid tariff negotiation with China",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/trump-says-protect-farmers-amid-145834613.html",
         "type": "STORY"
       },
       {
@@ -8243,42 +8243,42 @@
       {
         "metric": "P/E (TTM)",
         "value": 19.12,
-        "industryAvg": 32.93
+        "industryAvg": 33.72
       },
       {
         "metric": "P/S Ratio",
         "value": 1.49,
-        "industryAvg": 5.56
+        "industryAvg": 5.65
       },
       {
         "metric": "P/B Ratio",
         "value": 20.99,
-        "industryAvg": 7.31
+        "industryAvg": 7.45
       },
       {
         "metric": "ROE",
         "value": -1.5699999999999998,
-        "industryAvg": 12.26
+        "industryAvg": 12.33
       },
       {
         "metric": "ROA",
         "value": -0.05,
-        "industryAvg": 3.7699999999999996
+        "industryAvg": 3.81
       },
       {
         "metric": "Gross Margin",
         "value": 8.959999999999999,
-        "industryAvg": 20.82
+        "industryAvg": 20.86
       },
       {
         "metric": "EBITDA Margin",
         "value": 4.2700000000000005,
-        "industryAvg": 15.040000000000001
+        "industryAvg": 15.09
       },
       {
         "metric": "Net Margin",
         "value": -0.84,
-        "industryAvg": 6.419999999999999
+        "industryAvg": 6.460000000000001
       }
     ]
   }

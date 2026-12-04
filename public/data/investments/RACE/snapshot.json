@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 35.85,
-      "marketCap": 69554396415,
-      "psRatio": 8.21,
-      "pbRatio": 15.7,
-      "pegRatio": 2.95
+      "ttmPe": 36.18,
+      "marketCap": 70192912475,
+      "psRatio": 8.28,
+      "pbRatio": 15.84,
+      "pegRatio": 2.98
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,33 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.48,
-      "costOfEquity": 12.049999999999999,
+      "wacc": 11.49,
+      "costOfEquity": 12.06,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
       "beta": 0.8966,
-      "marketCap": 69554396415
+      "marketCap": 70192912475
     },
     "beta": {
       "beta5y": 0.8966
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 387.95,
-        "high": 390.615,
-        "low": 386.67,
-        "close": 386.93,
-        "volume": 405200
-      },
-      {
-        "date": "2025-12-02",
-        "open": 385.61,
-        "high": 387.891,
-        "low": 384.34,
-        "close": 386.56,
-        "volume": 454200
-      },
       {
         "date": "2025-12-03",
         "open": 388.02,
@@ -8262,6 +8246,22 @@
         "low": 394.9,
         "close": 396.51,
         "volume": 538500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 397.41,
+        "high": 403.1,
+        "low": 395.64,
+        "close": 402.09,
+        "volume": 380100
+      },
+      {
+        "date": "2026-12-03",
+        "open": 393.95,
+        "high": 400.75,
+        "low": 393.75,
+        "close": 400.15,
+        "volume": 355000
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bad8b102-1dfc-3b76-9374-02a496d137e8",
-        "title": "Are Aerospace Stocks Lagging  CurtissWright (CW) This Year?",
+        "uuid": "b310c041-b391-3fda-b664-048a835d90db",
+        "title": "Is Air Lease (AL) Stock Outpacing Its Transportation Peers This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/aerospace-stocks-lagging-curtisswright-cw-134004780.html",
+        "link": "https://finance.yahoo.com/news/air-lease-al-stock-outpacing-134005698.html",
         "type": "STORY"
       },
       {
-        "uuid": "af5baeca-6bbc-32dc-b0d0-cfcdf1ea283f",
-        "title": "Is DXP Enterprises (DXPE) Outperforming Other Industrial Products Stocks This Year?",
+        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
+        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/dxp-enterprises-dxpe-outperforming-other-134003274.html",
+        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.85,
-        "industryAvg": 32.13
+        "value": 36.18,
+        "industryAvg": 31.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.21,
-        "industryAvg": 1.33
+        "value": 8.28,
+        "industryAvg": 1.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.7,
-        "industryAvg": 2.44
+        "value": 15.84,
+        "industryAvg": 2.42
       },
       {
         "metric": "ROE",

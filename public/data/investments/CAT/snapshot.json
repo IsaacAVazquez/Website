@@ -1,10 +1,10 @@
 {
   "symbol": "CAT",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 18.3624,
-      "ttmPe": 32.13,
-      "marketCap": 271212787749,
-      "psRatio": 3.49,
-      "pbRatio": 12.62,
+      "ttmPe": 32.46,
+      "marketCap": 274016804639,
+      "psRatio": 3.52,
+      "pbRatio": 12.76,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -5704,33 +5704,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.290000000000001,
-      "costOfEquity": 17.8,
+      "wacc": 15.229999999999999,
+      "costOfEquity": 17.71,
       "costOfDebt": 0.29,
       "taxRate": 23,
-      "beta": 1.6215,
-      "marketCap": 271212787749
+      "beta": 1.6216,
+      "marketCap": 274016804639
     },
     "beta": {
-      "beta5y": 1.6215
+      "beta5y": 1.6216
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 570.41,
-        "high": 575.59,
-        "low": 567,
-        "close": 568.06,
-        "volume": 1764500
-      },
-      {
-        "date": "2025-12-02",
-        "open": 571.33,
-        "high": 585.56,
-        "low": 569.06,
-        "close": 582.47,
-        "volume": 2749500
-      },
       {
         "date": "2025-12-03",
         "open": 581.4,
@@ -7730,6 +7714,22 @@
         "low": 581.77,
         "close": 590.01,
         "volume": 3053700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 586,
+        "high": 602.01,
+        "low": 586,
+        "close": 586.16,
+        "volume": 2433600
+      },
+      {
+        "date": "2026-12-03",
+        "open": 590.82,
+        "high": 604.67,
+        "low": 587,
+        "close": 596.11,
+        "volume": 3441400
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
-        "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
         "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
         "publisher": "StockStory",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
+        "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
         "type": "STORY"
       },
       {
@@ -7876,18 +7876,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.13,
-        "industryAvg": 25.93
+        "value": 32.46,
+        "industryAvg": 26.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.49,
-        "industryAvg": 2.53
+        "value": 3.52,
+        "industryAvg": 2.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.62,
-        "industryAvg": 5.54
+        "value": 12.76,
+        "industryAvg": 5.61
       },
       {
         "metric": "ROE",

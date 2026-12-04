@@ -1,10 +1,10 @@
 {
   "symbol": "DUK",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.8569,
-      "ttmPe": 26.86,
-      "marketCap": 101743200000,
-      "psRatio": 3.01,
-      "pbRatio": 1.84,
+      "ttmPe": 27.04,
+      "marketCap": 102453000000,
+      "psRatio": 3.03,
+      "pbRatio": 1.85,
       "pegRatio": 1.61
     },
     "profitability": {
@@ -6551,33 +6551,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.12,
-      "costOfEquity": 7.109999999999999,
+      "wacc": 4.19,
+      "costOfEquity": 7.22,
       "costOfDebt": 1.03,
       "taxRate": 15,
       "beta": 0.275,
-      "marketCap": 101743200000
+      "marketCap": 102453000000
     },
     "beta": {
       "beta5y": 0.275
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 123.21,
-        "high": 123.46,
-        "low": 120.67,
-        "close": 120.75,
-        "volume": 4050600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 121.1,
-        "high": 121.14,
-        "low": 119.37,
-        "close": 119.69,
-        "volume": 3554400
-      },
       {
         "date": "2025-12-03",
         "open": 119.87,
@@ -8577,6 +8561,22 @@
         "low": 129.72,
         "close": 130.44,
         "volume": 4461500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 131.02,
+        "high": 132.13,
+        "low": 130.79,
+        "close": 131.31,
+        "volume": 4264200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 130.61,
+        "high": 131.67,
+        "low": 130.19,
+        "close": 131.35,
+        "volume": 4543400
       }
     ],
     "news": [
@@ -8653,11 +8653,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5e5e28bc-e1ed-34fa-a0e4-5f19ec49d58d",
-        "title": "Duke Energy Indiana agrees to Cayuga coal unit feasibility study in addition to building new gas units on-site",
-        "publisher": "PR Newswire",
+        "uuid": "5079d3be-0540-34cc-832b-08bff2082c50",
+        "title": "Morgan Stanley Adjusts Price Target on Duke Energy to $124 From $125, Maintains Equalweight Rating",
+        "publisher": "MT Newswires",
         "reportDate": "2025-06-18",
-        "link": "https://finance.yahoo.com/news/duke-energy-indiana-agrees-cayuga-185500767.html",
+        "link": "https://finance.yahoo.com/news/morgan-stanley-adjusts-price-target-102559479.html",
         "type": "STORY"
       }
     ],
@@ -8727,18 +8727,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.86,
-        "industryAvg": 16.04
+        "value": 27.04,
+        "industryAvg": 16.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.01,
-        "industryAvg": 2.25
+        "value": 3.03,
+        "industryAvg": 2.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.84,
-        "industryAvg": 1.75
+        "value": 1.85,
+        "industryAvg": 1.78
       },
       {
         "metric": "ROE",

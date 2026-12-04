@@ -1,10 +1,10 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 34.39,
-      "marketCap": 61391070224,
-      "psRatio": 12.2,
-      "pbRatio": 4.23,
+      "ttmPe": 35.06,
+      "marketCap": 62584998272,
+      "psRatio": 12.44,
+      "pbRatio": 4.32,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,33 +5198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.54,
-      "costOfEquity": 11.33,
+      "wacc": 9.59,
+      "costOfEquity": 11.360000000000001,
       "costOfDebt": 0.84,
       "taxRate": 40,
       "beta": 0.8066,
-      "marketCap": 61391070224
+      "marketCap": 62584998272
     },
     "beta": {
       "beta5y": 0.8066
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 273.03,
-        "high": 275.2,
-        "low": 270.97,
-        "close": 271.15,
-        "volume": 1105000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 272.57,
-        "high": 273.73,
-        "low": 270.03,
-        "close": 273.16,
-        "volume": 792200
-      },
       {
         "date": "2025-12-03",
         "open": 273.46,
@@ -7224,6 +7208,22 @@
         "low": 326.51,
         "close": 328.57,
         "volume": 775200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 330,
+        "high": 334.03,
+        "low": 327.31,
+        "close": 333.96,
+        "volume": 785800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 332.76,
+        "high": 335.94,
+        "low": 330.48,
+        "close": 334.96,
+        "volume": 712200
       }
     ],
     "news": [
@@ -7244,6 +7244,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "1ca8c2ff-e64d-3ebf-a9ed-1e05cf7f3ec8",
+        "title": "Public Storage (PSA) Q1 FFO and Revenues Top Estimates",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-psa-q1-ffo-212006960.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "baa82238-85e5-3e2b-8a78-faf5ff1814e6",
         "title": "Public Storage Q1 FFO Beats Estimates, Occupancy Falls",
         "publisher": "Zacks",
@@ -7257,14 +7265,6 @@
         "publisher": "Associated Press Finance",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "1ca8c2ff-e64d-3ebf-a9ed-1e05cf7f3ec8",
-        "title": "Public Storage (PSA) Q1 FFO and Revenues Top Estimates",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-psa-q1-ffo-212006960.html",
         "type": "STORY"
       },
       {
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.39,
-        "industryAvg": 28.89
+        "value": 35.06,
+        "industryAvg": 29.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.2,
-        "industryAvg": 8.67
+        "value": 12.44,
+        "industryAvg": 8.72
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.23,
-        "industryAvg": 2.23
+        "value": 4.32,
+        "industryAvg": 2.25
       },
       {
         "metric": "ROE",

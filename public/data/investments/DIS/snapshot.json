@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -32,7 +32,7 @@
       "country": "United States",
       "industry": "Entertainment",
       "sector": "Communication Services",
-      "longBusinessSummary": "The Walt Disney Company operates as an entertainment company in Americas, Europe, and the Asia Pacific. It operates in three segments: Entertainment, Sports, and Experiences. The company produces and distributes film and television content under the ABC Television Network, Disney, Freeform, FX, Fox, National Geographic, and Star brand television channels, as well as ABC television stations and A+E television networks; and produces original content under the Disney Branded Television, FX Productions, Lucasfilm, Marvel, National Geographic Studios, Pixar, Searchlight Pictures, Twentieth Century Studios, 20th Television, and Walt Disney Pictures banners. It also provides direct-to-consumer streaming services through Disney+, Disney+ Hotstar, and Hulu; sports-related video streaming content through ESPN, ESPN on ABC, ESPN+ DTC, and Star; sale/licensing of film and episodic content to television and video-on-demand services; theatrical, home entertainment, and music distribution services; DVD and Blu-ray discs, electronic home video licenses, and VOD rental services; staging and licensing of live entertainment events; and post-production services. In addition, the company operates theme parks and resorts, such as Walt Disney World Resort, Disneyland Resort, Disneyland Paris, Hong Kong Disneyland Resort, Shanghai Disney Resort, Disney Cruise Line, Disney Vacation Club, National Geographic Expeditions, and Adventures by Disney, as well as Aulani, a Disney resort and spa in Hawaii. Further, it licenses its intellectual property (IP) to a third party that owns and operates Tokyo Disney Resort; licenses trade names, characters, visual, literary, and other IP for use on merchandise, published materials, and games; operates a direct-to-home satellite distribution platform; sells branded merchandise through retail, online, and wholesale businesses; and develops and publishes books, comic books, and magazines. The company was founded in 1923 and is based in Burbank, California.",
+      "longBusinessSummary": "The Walt Disney Company operates as an entertainment company in Americas, Europe, and the Asia Pacific. It operates in three segments: Entertainment, Sports, and Experiences. It produces and distributes film and television content under the ABC Television Network, Disney, Freeform, FX, Fox, National Geographic, and Star brand television channels, as well as ABC television stations and A+E television networks; and produces original content under the Disney Branded Television, FX Productions, Lucasfilm, Marvel, National Geographic Studios, Pixar, Searchlight Pictures, Twentieth Century Studios, 20th Television, and Walt Disney Pictures banners. It provides consumer streaming services through Disney+, Disney+ Hotstar, and Hulu; sports-related video streaming content through ESPN, ESPN on ABC, ESPN+ DTC, and Star; sale/licensing of film and episodic content to television and video-on-demand services; theatrical, home entertainment, and music distribution services; DVD and Blu-ray discs, electronic home video licenses, and VOD rental services; staging and licensing of live entertainment events; and post-production services. Further, it licenses its intellectual property (IP) to a third party that owns and operates Tokyo Disney Resort; licenses trade names, characters, visual, literary, and other IP for use on merchandise, published materials, and games; operates a direct-to-home satellite distribution platform; sells branded merchandise through retail, online, and wholesale businesses; and publishes books, comic books, and magazines. The company has strategic alliance with Adobe to support Disney innovation with new AI-powered tools. The company was founded in 1923 and is based in Burbank, California.",
       "fullTimeEmployees": 180180,
       "website": "https://thewaltdisneycompany.com",
       "shortName": "Walt Disney Company",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 31.78,
-      "marketCap": 226595400000,
-      "psRatio": 2.21,
-      "pbRatio": 2.03,
+      "ttmPe": 31.53,
+      "marketCap": 224813500000,
+      "psRatio": 2.2,
+      "pbRatio": 2.01,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,33 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.05,
-      "costOfEquity": 15.590000000000002,
+      "wacc": 12.989999999999998,
+      "costOfEquity": 15.540000000000001,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.3431,
-      "marketCap": 226595400000
+      "beta": 1.3432,
+      "marketCap": 224813500000
     },
     "beta": {
-      "beta5y": 1.3431
+      "beta5y": 1.3432
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 104.92,
-        "high": 106.83,
-        "low": 104.47,
-        "close": 106.77,
-        "volume": 12628900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 106.53,
-        "high": 106.57,
-        "low": 104.82,
-        "close": 104.83,
-        "volume": 8548200
-      },
       {
         "date": "2025-12-03",
         "open": 104.9,
@@ -8509,7 +8493,23 @@
         "high": 131.59,
         "low": 128.03,
         "close": 130.98,
-        "volume": 15954600
+        "volume": 15969000
+      },
+      {
+        "date": "2026-12-02",
+        "open": 130.72,
+        "high": 131.64,
+        "low": 129.38,
+        "close": 131.35,
+        "volume": 12002000
+      },
+      {
+        "date": "2026-12-03",
+        "open": 129.65,
+        "high": 130.96,
+        "low": 129.36,
+        "close": 129.95,
+        "volume": 12281600
       }
     ],
     "news": [
@@ -8546,19 +8546,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
-        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "998fd320-797b-39de-bf46-2ac265db1f69",
         "title": "Movie studio stocks slide after Trump proposes new foreign film tariff",
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/movie-studio-stocks-slide-trump-142058995.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
+        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8655,43 +8655,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.78,
-        "industryAvg": 20.56
+        "value": 31.53,
+        "industryAvg": 20.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.21,
+        "value": 2.2,
         "industryAvg": 2.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.03,
-        "industryAvg": 3.08
+        "value": 2.01,
+        "industryAvg": 3.05
       },
       {
         "metric": "ROE",
         "value": 2.36,
-        "industryAvg": 10.37
+        "industryAvg": 10.4
       },
       {
         "metric": "ROA",
         "value": 1.27,
-        "industryAvg": 4.3999999999999995
+        "industryAvg": 4.44
       },
       {
         "metric": "Gross Margin",
         "value": 39.28,
-        "industryAvg": 41.21
+        "industryAvg": 40.92
       },
       {
         "metric": "EBITDA Margin",
         "value": 21.21,
-        "industryAvg": 26.99
+        "industryAvg": 27.060000000000002
       },
       {
         "metric": "Net Margin",
         "value": 10.07,
-        "industryAvg": 7.91
+        "industryAvg": 7.9799999999999995
       }
     ]
   }

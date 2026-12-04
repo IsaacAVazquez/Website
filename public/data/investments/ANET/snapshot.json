@@ -1,14 +1,11 @@
 {
   "symbol": "ANET",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-03"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.7236,
-      "ttmPe": 46.93,
-      "marketCap": 220369476000,
-      "psRatio": 18.53,
-      "pbRatio": 13.4,
-      "pegRatio": 0.57
+      "ttmPe": 54.02,
+      "marketCap": 253690380000,
+      "psRatio": 21.34,
+      "pbRatio": 15.43,
+      "pegRatio": 0.65
     },
     "profitability": {
       "roe": 9.99,
@@ -5490,25 +5487,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.5848
+      "beta5y": 1.5576
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 128.98,
-        "high": 129.504,
-        "low": 126.14,
-        "close": 128.11,
-        "volume": 4690600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 129.75,
-        "high": 131.04,
-        "low": 126.27,
-        "close": 127.22,
-        "volume": 5619000
-      },
       {
         "date": "2025-12-03",
         "open": 126.16,
@@ -7507,7 +7488,23 @@
         "high": 197.56,
         "low": 184.665,
         "close": 195.71,
-        "volume": 8191000
+        "volume": 8206600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 194.47,
+        "high": 199.61,
+        "low": 193.87,
+        "close": 198.88,
+        "volume": 9401200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 201.48,
+        "high": 204.66,
+        "low": 192.51,
+        "close": 201.15,
+        "volume": 10217000
       }
     ],
     "news": [
@@ -7584,11 +7581,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c5387320-7e0a-3c5c-98ce-eec930f7dbc2",
-        "title": "The New York Times Company Leverages Digital Subscriptions for Growth",
+        "uuid": "f090691f-d60d-31b4-8801-b74f7623f74f",
+        "title": "Buy 5 Internet-Centric AI Stocks on the Dip to Boost Portfolio Returns",
         "publisher": "Zacks",
         "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/york-times-company-leverages-digital-144500877.html",
+        "link": "https://finance.yahoo.com/news/buy-5-internet-centric-ai-120200754.html",
         "type": "STORY"
       }
     ],
@@ -7651,18 +7648,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 44.04,
-        "industryAvg": 17.95
+        "value": 54.02,
+        "industryAvg": 15.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 17.39,
-        "industryAvg": 2.04
+        "value": 21.34,
+        "industryAvg": 2.33
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.58,
-        "industryAvg": 5.18
+        "value": 15.43,
+        "industryAvg": 5.46
       },
       {
         "metric": "ROE",

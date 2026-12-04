@@ -1,10 +1,10 @@
 {
   "symbol": "TGT",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.7727,
-      "ttmPe": 15.9,
-      "marketCap": 77544382288,
-      "psRatio": 0.72,
-      "pbRatio": 4.35,
-      "pegRatio": 0.21
+      "ttmPe": 16.33,
+      "marketCap": 79658652870,
+      "psRatio": 0.74,
+      "pbRatio": 4.46,
+      "pegRatio": 0.22
     },
     "profitability": {
       "roe": 10.96,
@@ -5423,33 +5423,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.75,
-      "costOfEquity": 12,
+      "wacc": 9.81,
+      "costOfEquity": 12.02,
       "costOfDebt": 0.52,
       "taxRate": 24,
       "beta": 0.891,
-      "marketCap": 77544382288
+      "marketCap": 79658652870
     },
     "beta": {
       "beta5y": 0.891
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 90.4,
-        "high": 93.11,
-        "low": 90.14,
-        "close": 91.36,
-        "volume": 6570600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 91.75,
-        "high": 91.75,
-        "low": 89.36,
-        "close": 90.47,
-        "volume": 5863800
-      },
       {
         "date": "2025-12-03",
         "open": 90.67,
@@ -7449,6 +7433,22 @@
         "low": 168.37,
         "close": 171.28,
         "volume": 3340900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 169.27,
+        "high": 176.58,
+        "low": 168.39,
+        "close": 176.26,
+        "volume": 5790400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 174.12,
+        "high": 178.41,
+        "low": 173.25,
+        "close": 175.95,
+        "volume": 2896700
       }
     ],
     "news": [
@@ -7555,7 +7555,7 @@
         "totalPay": 1303933
       },
       {
-        "name": "Mr. Justin Madsen",
+        "name": "Mr. John Hulbert",
         "title": "Vice President of Investor Relations"
       },
       {
@@ -7598,18 +7598,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.9,
-        "industryAvg": 41.17
+        "value": 16.33,
+        "industryAvg": 41.18
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.72,
-        "industryAvg": 1.38
+        "value": 0.74,
+        "industryAvg": 1.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.35,
-        "industryAvg": 9.98
+        "value": 4.46,
+        "industryAvg": 9.82
       },
       {
         "metric": "ROE",

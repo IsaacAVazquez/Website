@@ -1,10 +1,10 @@
 {
   "symbol": "ADBE",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.9251,
-      "ttmPe": 13.1,
-      "marketCap": 91802890000,
-      "psRatio": 3.53,
-      "pbRatio": 7.8,
-      "pegRatio": 1.24
+      "ttmPe": 12.15,
+      "marketCap": 85163710000,
+      "psRatio": 3.28,
+      "pbRatio": 7.24,
+      "pegRatio": 1.15
     },
     "profitability": {
       "roe": 15.690000000000001,
@@ -6060,33 +6060,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.81,
-      "costOfEquity": 15.840000000000002,
+      "wacc": 15.18,
+      "costOfEquity": 16.32,
       "costOfDebt": 0.98,
       "taxRate": 22,
-      "beta": 1.375,
-      "marketCap": 91802890000
+      "beta": 1.4431,
+      "marketCap": 85163710000
     },
     "beta": {
-      "beta5y": 1.375
+      "beta5y": 1.4431
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 316.39,
-        "high": 326.14,
-        "low": 316.11,
-        "close": 322.85,
-        "volume": 3651300
-      },
-      {
-        "date": "2025-12-02",
-        "open": 321.62,
-        "high": 325.96,
-        "low": 318.08,
-        "close": 322.81,
-        "volume": 3959500
-      },
       {
         "date": "2025-12-03",
         "open": 321.98,
@@ -8086,6 +8070,22 @@
         "low": 221.4,
         "close": 223.14,
         "volume": 3447300
+      },
+      {
+        "date": "2026-12-02",
+        "open": 223.33,
+        "high": 225.29,
+        "low": 220.31,
+        "close": 222.81,
+        "volume": 2978800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 215.75,
+        "high": 219.03,
+        "low": 213.38,
+        "close": 217.81,
+        "volume": 4023700
       }
     ],
     "news": [
@@ -8138,14 +8138,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "b77d1727-4d59-3130-983d-a06105fa7081",
-        "title": "Should You Invest in Adobe (ADBE) Based on Bullish Wall Street Views?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/invest-adobe-adbe-based-bullish-133009472.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "59b99a57-d7ad-34d0-856d-87429aba674f",
         "title": "3 Tech Stocks You Can Buy and Hold for the Next Decade",
         "publisher": "Motley Fool",
@@ -8159,6 +8151,14 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/m/bc3d4456-aa33-362d-8cac-8dbf5605d6c3/2-cheap-tech-stocks-to-buy.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b77d1727-4d59-3130-983d-a06105fa7081",
+        "title": "Should You Invest in Adobe (ADBE) Based on Bullish Wall Street Views?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/invest-adobe-adbe-based-bullish-133009472.html",
         "type": "STORY"
       },
       {
@@ -8232,18 +8232,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.1,
-        "industryAvg": 26.91
+        "value": 12.15,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.53,
-        "industryAvg": 4.61
+        "value": 3.28,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.8,
-        "industryAvg": 4.88
+        "value": 7.24,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
@@ -8263,12 +8263,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 39.019999999999996,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 27.029999999999998,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.91
       }
     ]
   }

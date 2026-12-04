@@ -1,10 +1,10 @@
 {
   "symbol": "FDX",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.8824,
-      "ttmPe": 27.14,
-      "marketCap": 75465000000,
-      "psRatio": 0.79,
-      "pbRatio": 2.18,
+      "ttmPe": 27.34,
+      "marketCap": 76028940000,
+      "psRatio": 0.8,
+      "pbRatio": 2.2,
       "pegRatio": 0.51
     },
     "profitability": {
@@ -5732,22 +5732,6 @@
     },
     "price": [
       {
-        "date": "2025-12-01",
-        "open": 221.6519,
-        "high": 222.3207,
-        "low": 219.7583,
-        "close": 220.2579,
-        "volume": 1522831
-      },
-      {
-        "date": "2025-12-02",
-        "open": 219.9839,
-        "high": 220.3384,
-        "low": 215.3666,
-        "close": 217.8646,
-        "volume": 2004587
-      },
-      {
         "date": "2025-12-03",
         "open": 218.2836,
         "high": 220.9589,
@@ -7746,6 +7730,22 @@
         "low": 313.21,
         "close": 322.5,
         "volume": 1183200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 323.77,
+        "high": 327.03,
+        "low": 322.79,
+        "close": 323.99,
+        "volume": 946400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 321.95,
+        "high": 325.66,
+        "low": 319.42,
+        "close": 324.91,
+        "volume": 1204200
       }
     ],
     "news": [
@@ -7833,15 +7833,9 @@
     "officers": [
       {
         "name": "Mr. Claude F. Russ",
-        "title": "Enterprise VP of Finance & Interim Chief Accounting Officer",
+        "title": "Enterprise VP of Finance, Interim CFO & Interim Chief Accounting Officer",
         "age": 49,
         "yearBorn": 1976
-      },
-      {
-        "name": "Mr. Jamere Jackson C.P.A.",
-        "title": "Executive VP & CFO",
-        "age": 56,
-        "yearBorn": 1969
       },
       {
         "name": "Mr. R. Brad Martin",
@@ -7888,6 +7882,12 @@
         "yearBorn": 1964
       },
       {
+        "name": "Ms. Lisa Suzanne Lisson",
+        "title": "President of Air Operations",
+        "age": 56,
+        "yearBorn": 1969
+      },
+      {
         "name": "Ms. Tracy B. Brightman",
         "title": "Executive VP & Chief People Officer",
         "age": 62,
@@ -7898,43 +7898,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.14,
-        "industryAvg": 20.8
+        "value": 27.34,
+        "industryAvg": 21.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.79,
-        "industryAvg": 1
+        "value": 0.8,
+        "industryAvg": 1.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.18,
-        "industryAvg": 3.59
+        "value": 2.2,
+        "industryAvg": 3.66
       },
       {
         "metric": "ROE",
         "value": 0.88,
-        "industryAvg": 17.32
+        "industryAvg": 18.01
       },
       {
         "metric": "ROA",
         "value": 0.3,
-        "industryAvg": 3.0700000000000003
+        "industryAvg": 2.48
       },
       {
         "metric": "Gross Margin",
         "value": 20.79,
-        "industryAvg": 19.040000000000003
+        "industryAvg": 20.11
       },
       {
         "metric": "EBITDA Margin",
         "value": 4.67,
-        "industryAvg": 12.45
+        "industryAvg": 13.200000000000001
       },
       {
         "metric": "Net Margin",
         "value": 1.27,
-        "industryAvg": 5.55
+        "industryAvg": 6.21
       }
     ]
   }

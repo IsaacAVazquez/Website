@@ -1,10 +1,10 @@
 {
   "symbol": "TJX",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5174,
-      "ttmPe": 24.71,
-      "marketCap": 150122192541,
-      "psRatio": 2.41,
-      "pbRatio": 14.09,
-      "pegRatio": 2.86
+      "ttmPe": 24.93,
+      "marketCap": 151443593781,
+      "psRatio": 2.43,
+      "pbRatio": 14.22,
+      "pegRatio": 2.89
     },
     "profitability": {
       "roe": 14.44,
@@ -5545,33 +5545,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.6,
-      "costOfEquity": 9.41,
+      "wacc": 8.67,
+      "costOfEquity": 9.48,
       "costOfDebt": 0.13,
       "taxRate": 25,
       "beta": 0.5647,
-      "marketCap": 150122192541
+      "marketCap": 151443593781
     },
     "beta": {
       "beta5y": 0.5647
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 151.5,
-        "high": 152.74,
-        "low": 150.71,
-        "close": 151.13,
-        "volume": 4598200
-      },
-      {
-        "date": "2025-12-02",
-        "open": 151.69,
-        "high": 151.74,
-        "low": 149.41,
-        "close": 150.02,
-        "volume": 5336400
-      },
       {
         "date": "2025-12-03",
         "open": 150.37,
@@ -7571,6 +7555,22 @@
         "low": 136.19,
         "close": 136.33,
         "volume": 6686400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 136,
+        "high": 137.45,
+        "low": 135.15,
+        "close": 136.62,
+        "volume": 6619100
+      },
+      {
+        "date": "2026-12-03",
+        "open": 135,
+        "high": 138.16,
+        "low": 134.76,
+        "close": 137.53,
+        "volume": 5417000
       }
     ],
     "news": [
@@ -7599,19 +7599,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
-        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
         "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
+        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
         "type": "STORY"
       },
       {
@@ -7639,11 +7639,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "a33e6f17-9cf5-3ecd-b2ea-0a29b462994a",
-        "title": "NYSE Content Advisory: Pre-Market update + Retailers report earnings",
-        "publisher": "CNW Group",
+        "uuid": "e678c910-efc6-3e2e-b7d7-30f7395f728e",
+        "title": "TJX Earnings and Sales Surpass Estimates in Q1, Comp Sales Rise",
+        "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500529.html",
+        "link": "https://finance.yahoo.com/news/tjx-earnings-sales-surpass-estimates-145700362.html",
         "type": "STORY"
       },
       {
@@ -7720,18 +7720,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.71,
-        "industryAvg": 22.09
+        "value": 24.93,
+        "industryAvg": 22.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.41,
+        "value": 2.43,
         "industryAvg": 2.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.09,
-        "industryAvg": 7.77
+        "value": 14.22,
+        "industryAvg": 7.76
       },
       {
         "metric": "ROE",

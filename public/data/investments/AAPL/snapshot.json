@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 39.95,
-      "marketCap": 5210396141860,
-      "psRatio": 10.88,
-      "pbRatio": 46.48,
-      "pegRatio": 2.94
+      "ttmPe": 38.65,
+      "marketCap": 5040514034150,
+      "psRatio": 10.53,
+      "pbRatio": 44.97,
+      "pegRatio": 2.84
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,33 +5486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.03,
-      "costOfEquity": 13.29,
+      "wacc": 13.04,
+      "costOfEquity": 13.309999999999999,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.053,
-      "marketCap": 5210396141860
+      "beta": 1.0563,
+      "marketCap": 5040514034150
     },
     "beta": {
-      "beta5y": 1.053
+      "beta5y": 1.0563
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 278.01,
-        "high": 283.42,
-        "low": 276.14,
-        "close": 283.1,
-        "volume": 46587700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 283,
-        "high": 287.4,
-        "low": 282.63,
-        "close": 286.19,
-        "volume": 53669500
-      },
       {
         "date": "2025-12-03",
         "open": 286.2,
@@ -7511,7 +7495,23 @@
         "high": 351.72,
         "low": 348.45,
         "close": 351.19,
-        "volume": 38396200
+        "volume": 38480700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 352.07,
+        "high": 352.31,
+        "low": 349.46,
+        "close": 350.95,
+        "volume": 30797300
+      },
+      {
+        "date": "2026-12-03",
+        "open": 349.49,
+        "high": 349.49,
+        "low": 343.72,
+        "close": 346.85,
+        "volume": 33510000
       }
     ],
     "news": [
@@ -7604,10 +7604,6 @@
         "yearBorn": 1981
       },
       {
-        "name": "Mr. Greg Joswiak",
-        "title": "Senior Vice President of Worldwide Marketing"
-      },
-      {
         "name": "Mr. John Ternus",
         "title": "CEO & Director",
         "age": 49,
@@ -7626,6 +7622,13 @@
         "age": 58,
         "yearBorn": 1967,
         "totalPay": 5021905
+      },
+      {
+        "name": "Mr. Timothy Donald Cook",
+        "title": "Executive Chairman of the Board",
+        "age": 65,
+        "yearBorn": 1960,
+        "totalPay": 16759518
       },
       {
         "name": "Ms. Deirdre O'Brien",
@@ -7659,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.95,
-        "industryAvg": 39.41
+        "value": 38.65,
+        "industryAvg": 38.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.88,
-        "industryAvg": 8.33
+        "value": 10.53,
+        "industryAvg": 8.05
       },
       {
         "metric": "P/B Ratio",
-        "value": 46.48,
-        "industryAvg": 23.95
+        "value": 44.97,
+        "industryAvg": 23.14
       },
       {
         "metric": "ROE",

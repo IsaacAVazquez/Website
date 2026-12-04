@@ -1,10 +1,10 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 30.83,
-      "marketCap": 258747895300,
-      "psRatio": 9.9,
-      "pbRatio": 18.6,
-      "pegRatio": 0.4
+      "ttmPe": 31.4,
+      "marketCap": 263494646300,
+      "psRatio": 10.08,
+      "pbRatio": 18.94,
+      "pegRatio": 0.41
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,33 +5781,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.74,
-      "costOfEquity": 21.029999999999998,
+      "wacc": 20.599999999999998,
+      "costOfEquity": 20.880000000000003,
       "costOfDebt": 0.98,
       "taxRate": 17,
       "beta": 2.0276,
-      "marketCap": 258747895300
+      "marketCap": 263494646300
     },
     "beta": {
       "beta5y": 2.0276
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 154.85,
-        "high": 156.79,
-        "low": 153.25,
-        "close": 154.79,
-        "volume": 7416700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 155.85,
-        "high": 159.45,
-        "low": 155.66,
-        "close": 158.19,
-        "volume": 10711900
-      },
       {
         "date": "2025-12-03",
         "open": 156.89,
@@ -7806,7 +7790,23 @@
         "high": 208.42,
         "low": 198.79,
         "close": 207.14,
-        "volume": 11029300
+        "volume": 11041600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 201.54,
+        "high": 203.51,
+        "low": 195.37,
+        "close": 199.11,
+        "volume": 11292400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 200.58,
+        "high": 214.39,
+        "low": 199.2,
+        "close": 210.94,
+        "volume": 11731500
       }
     ],
     "news": [
@@ -7827,19 +7827,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
-        "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
         "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
+        "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
         "type": "STORY"
       },
       {
@@ -7859,14 +7859,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "af0d9419-10be-3fc3-95c2-7602b7866c4f",
-        "title": "3 Reasons Growth Investors Will Love Lam Research (LRCX)",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/3-reasons-growth-investors-love-164507608.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3fd416d3-44c0-32de-a211-5ceed23a66c3",
         "title": "Zacks Investment Ideas feature highlights: CyberArk, Lam Research and monday.com",
         "publisher": "Zacks",
@@ -7875,11 +7867,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
-        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "uuid": "af0d9419-10be-3fc3-95c2-7602b7866c4f",
+        "title": "3 Reasons Growth Investors Will Love Lam Research (LRCX)",
         "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/3-reasons-growth-investors-love-164507608.html",
         "type": "STORY"
       },
       {
@@ -7888,6 +7880,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
+        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
         "type": "STORY"
       }
     ],
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.83,
-        "industryAvg": 33.12
+        "value": 31.4,
+        "industryAvg": 33.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.9,
-        "industryAvg": 9.86
+        "value": 10.08,
+        "industryAvg": 10.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.6,
-        "industryAvg": 13.87
+        "value": 18.94,
+        "industryAvg": 14.02
       },
       {
         "metric": "ROE",

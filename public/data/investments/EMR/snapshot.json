@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -32,7 +32,7 @@
       "country": "United States",
       "industry": "Specialty Industrial Machinery",
       "sector": "Industrials",
-      "longBusinessSummary": "Emerson Electric Co., a technology and software company, provides various solutions in the Americas, Asia, the Middle East, Africa, and Europe. It operates through Final Control, Measurement & Analytical, Discrete Automation, Safety & Productivity, Control Systems & Software, and Test & Measurement segments. The Final Control segment provides control valves, isolation valves, shutoff valves, pressure relief valves, pressure safety valves, actuators, and regulators for process and hybrid industries under Anderson Greenwood, Bettis, Crosby, Fisher, Keystone, KTM, and Vanessa brands. The Measurement & Analytical segment supplies intelligent instrumentation measuring the physical properties of liquids or gases, such as pressure, temperature, level, flow, acoustics, corrosion, pH, conductivity, water quality, toxic gases, and flame under the Flexim, Micro Motion, and Rosemount brands. The Discrete Automation segment includes solenoid valves, pneumatic valves, valve position indicators, pneumatic cylinders and actuators, air preparation equipment, pressure and temperature switches, electric linear motion solutions, programmable automation control systems and software, electrical distribution equipment, and materials joining solutions used primarily in discrete industries under the Afag, Appleton, ASCO, Aventics, Branson, Movicon, PACSystems, SolaHD, TESCOM, and TopWorx brands. The Safety & Productivity segment delivers tools for professionals and homeowners that support infrastructure, promote safety, and enhance productivity under the Greenlee, Klauke, ProTeam, and RIDGID brands. The Control Systems & Software segment provides control systems and software that control plant processes by collecting and analyzing information from measurement devices in the plant under the DeltaV and Ovation brands. The Test & Measurement offers software-connected automated test and measurement systems. The company was incorporated in 1890 and is headquartered in Saint Louis, Missouri.",
+      "longBusinessSummary": "Emerson Electric Co., an automation company, provides various solutions in the Americas, Asia, the Middle East, Africa, and Europe. It operates through five segments: Control Systems & Software; Test & Measurement; Sensors; Final Control; and Safety & Productivity. The Control Systems & Software segment provides automation systems, intelligent software, and industrial AI solutions for industrial organizations under the DeltaV and Ovation brands, as well as Aspentech's asset optimization software; and programmable automation controllers. The Test & Measurement segment offers intelligent test platforms, modular hardware, and software which enables customers to connect data and automation, optimize testing processes, and assist in reliable performance. The Sensors segment delivers sensing and measurement solutions that provide real-time data to monitor critical parameters, optimize operations, and support performance. This segment's portfolio includes secure, wireless, and non-intrusive instrumentation to detect, analyze and respond to changing conditions in even the harshest environments. The Final Control segment offers control, isolation and pressure relief valves, solenoid and pneumatic valves, valve position indicators, cylinders, air preparation equipment, and electric linear motion, as well as engages in the fluid and motion control business. The Safety & Productivity segment offers mechanical, electrical and diagnostic solutions to professionals that support infrastructure, promote safety, and enhance productivity across construction, maintenance, and industrial environments; and electrical equipment and materials. The company was incorporated in 1890 and is headquartered in Saint Louis, Missouri.",
       "fullTimeEmployees": 70000,
       "website": "https://www.emerson.com",
       "shortName": "Emerson Electric Co.",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 35.61,
-      "marketCap": 94937560000,
-      "psRatio": 5,
-      "pbRatio": 4.58,
-      "pegRatio": 1.98
+      "ttmPe": 35.47,
+      "marketCap": 94547100000,
+      "psRatio": 4.98,
+      "pbRatio": 4.56,
+      "pegRatio": 1.97
     },
     "profitability": {
       "roe": 3.65,
@@ -6487,33 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.690000000000001,
-      "costOfEquity": 14.330000000000002,
+      "wacc": 12.67,
+      "costOfEquity": 14.31,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1845,
-      "marketCap": 94937560000
+      "beta": 1.1846,
+      "marketCap": 94547100000
     },
     "beta": {
-      "beta5y": 1.1845
+      "beta5y": 1.1846
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 132.17,
-        "high": 133.78,
-        "low": 131.87,
-        "close": 131.94,
-        "volume": 2517800
-      },
-      {
-        "date": "2025-12-02",
-        "open": 132.5,
-        "high": 132.6,
-        "low": 130.23,
-        "close": 131.84,
-        "volume": 2049700
-      },
       {
         "date": "2025-12-03",
         "open": 131.99,
@@ -8513,6 +8497,22 @@
         "low": 163.17,
         "close": 170.2,
         "volume": 2731900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 170,
+        "high": 170.88,
+        "low": 167.69,
+        "close": 167.8,
+        "volume": 2878400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 167.39,
+        "high": 172.29,
+        "low": 167.04,
+        "close": 169.5,
+        "volume": 2098500
       }
     ],
     "news": [
@@ -8549,6 +8549,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
+        "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "c836c773-8e11-3036-9ef2-ef666517922d",
         "title": "JPMorgan Adjusts Price Target on Emerson Electric to $133 From $113, Maintains Neutral Rating",
         "publisher": "MT Newswires",
@@ -8565,14 +8573,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
-        "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "818f6acd-b246-3fe0-80c9-8362811fc57f",
         "title": "Emerson Electric Co. (NYSE:EMR) is a favorite amongst institutional investors who own 83%",
         "publisher": "Simply Wall St.",
@@ -8581,11 +8581,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
-        "title": "3 Large-Cap Stocks in Hot Water",
-        "publisher": "StockStory",
+        "uuid": "f6a1359b-cb8a-30d0-a8d1-682ec7309443",
+        "title": "Emerson's 'Project Beyond' to Modernize and Seamlessly Integrate the Industrial Automation Technology Stack",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
+        "link": "https://finance.yahoo.com/news/emersons-project-beyond-modernize-seamlessly-130000736.html",
         "type": "STORY"
       },
       {
@@ -8626,8 +8626,8 @@
       {
         "name": "Mr. Nick J. Piazza",
         "title": "Senior VP & Chief People Officer",
-        "age": 47,
-        "yearBorn": 1978
+        "age": 46,
+        "yearBorn": 1979
       },
       {
         "name": "Mr. Ram R. Krishnan",
@@ -8638,7 +8638,9 @@
       },
       {
         "name": "Mr. Rudy Sengupta",
-        "title": "Senior VP and Chief Technology & AI Officer"
+        "title": "Senior VP and Chief Technology & AI Officer",
+        "age": 42,
+        "yearBorn": 1983
       },
       {
         "name": "Mr. Surendralal Lanca Karsanbhai",
@@ -8656,25 +8658,25 @@
       {
         "name": "Ms. Vidya Ramnath",
         "title": "Senior VP & Chief Marketing Officer",
-        "age": 58,
-        "yearBorn": 1967
+        "age": 57,
+        "yearBorn": 1968
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.61,
-        "industryAvg": 26.69
+        "value": 35.47,
+        "industryAvg": 27
       },
       {
         "metric": "P/S Ratio",
-        "value": 5,
-        "industryAvg": 3.23
+        "value": 4.98,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.58,
-        "industryAvg": 5.83
+        "value": 4.56,
+        "industryAvg": 5.87
       },
       {
         "metric": "ROE",

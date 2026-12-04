@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 19.85,
-      "marketCap": 132788700000,
-      "psRatio": 1.47,
-      "pbRatio": -17.86,
-      "pegRatio": 5.64
+      "ttmPe": 19.96,
+      "marketCap": 133562880000,
+      "psRatio": 1.48,
+      "pbRatio": -17.96,
+      "pegRatio": 5.67
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,33 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.38,
-      "costOfEquity": 10.81,
+      "wacc": 8.42,
+      "costOfEquity": 10.85,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
       "beta": 0.7405,
-      "marketCap": 132788700000
+      "marketCap": 133562880000
     },
     "beta": {
       "beta5y": 0.7405
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 242,
-        "high": 249.44,
-        "low": 241.26,
-        "close": 246.39,
-        "volume": 4083100
-      },
-      {
-        "date": "2025-12-02",
-        "open": 246.31,
-        "high": 247.22,
-        "low": 242.6,
-        "close": 243.17,
-        "volume": 3886100
-      },
       {
         "date": "2025-12-03",
         "open": 243.18,
@@ -7884,6 +7868,22 @@
         "low": 234.75,
         "close": 236.7,
         "volume": 2552200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 237.63,
+        "high": 239.45,
+        "low": 236.32,
+        "close": 236.47,
+        "volume": 2303000
+      },
+      {
+        "date": "2026-12-03",
+        "open": 234.63,
+        "high": 239.22,
+        "low": 233.93,
+        "close": 238.08,
+        "volume": 2238500
       }
     ],
     "news": [
@@ -7944,20 +7944,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
-        "title": "Lowe's Just Issued a Warning About Its Coming Quarters. Should You Consider Buying the Stock Anyway?",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
         "title": "Homeowners are feeling especially stressed about home repairs",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-25",
         "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
+        "title": "Lowe's Just Issued a Warning About Its Coming Quarters. Should You Consider Buying the Stock Anyway?",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-25",
+        "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
+        "type": "STORY"
       },
       {
         "uuid": "aff55959-70ca-319c-bee0-b6838ba8d029",
@@ -8033,18 +8033,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.85,
-        "industryAvg": 23.21
+        "value": 19.96,
+        "industryAvg": 23.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.47,
+        "value": 1.48,
         "industryAvg": 1.84
       },
       {
         "metric": "P/B Ratio",
-        "value": -17.86,
-        "industryAvg": 16.85
+        "value": -17.96,
+        "industryAvg": 16.83
       },
       {
         "metric": "ROE",

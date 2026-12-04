@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 24.69,
-      "marketCap": 354569440000,
+      "ttmPe": 24.66,
+      "marketCap": 354160260000,
       "psRatio": 2.07,
-      "pbRatio": 19.55,
-      "pegRatio": 8.85
+      "pbRatio": 19.53,
+      "pegRatio": 8.84
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,33 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.34,
-      "costOfEquity": 12.02,
+      "wacc": 10.35,
+      "costOfEquity": 12.04,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
       "beta": 0.8933,
-      "marketCap": 354569440000
+      "marketCap": 354160260000
     },
     "beta": {
       "beta5y": 0.8933
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 354.05,
-        "high": 362.29,
-        "low": 352.88,
-        "close": 357.33,
-        "volume": 5107100
-      },
-      {
-        "date": "2025-12-02",
-        "open": 356.83,
-        "high": 357.5,
-        "low": 351.3,
-        "close": 354.03,
-        "volume": 3965300
-      },
       {
         "date": "2025-12-03",
         "open": 354.5,
@@ -7618,6 +7602,22 @@
         "low": 348,
         "close": 355.28,
         "volume": 4805700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 357.31,
+        "high": 360.61,
+        "low": 354.31,
+        "close": 356.33,
+        "volume": 3640100
+      },
+      {
+        "date": "2026-12-03",
+        "open": 351.48,
+        "high": 355.1,
+        "low": 350.5,
+        "close": 354.87,
+        "volume": 3184300
       }
     ],
     "news": [
@@ -7678,6 +7678,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
+        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
+        "type": "VIDEO"
+      },
+      {
         "uuid": "9f2764b1-3a4c-3f9f-8251-57e17cb449eb",
         "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
         "publisher": "PR Newswire",
@@ -7692,14 +7700,6 @@
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
         "type": "VIDEO"
-      },
-      {
-        "uuid": "6de80f5d-3e1e-354a-a33e-7414775e46a2",
-        "title": "Jefferies Adjusts Home Depot Price Target to $456 From $461",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/jefferies-adjusts-home-depot-price-155048144.html",
-        "type": "STORY"
       }
     ],
     "officers": [
@@ -7767,8 +7767,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.69,
-        "industryAvg": 23.21
+        "value": 24.66,
+        "industryAvg": 23.22
       },
       {
         "metric": "P/S Ratio",
@@ -7777,8 +7777,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.55,
-        "industryAvg": 16.85
+        "value": 19.53,
+        "industryAvg": 16.83
       },
       {
         "metric": "ROE",

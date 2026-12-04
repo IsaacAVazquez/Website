@@ -1,10 +1,10 @@
 {
   "symbol": "CRM",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.9721,
-      "ttmPe": 18.06,
-      "marketCap": 163126830000,
-      "psRatio": 3.71,
-      "pbRatio": 4.25,
-      "pegRatio": 0.15
+      "ttmPe": 16.67,
+      "marketCap": 150510240000,
+      "psRatio": 3.43,
+      "pbRatio": 3.92,
+      "pegRatio": 0.14
     },
     "profitability": {
       "roe": 9.71,
@@ -5557,33 +5557,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.02,
-      "costOfEquity": 14.879999999999999,
+      "wacc": 12.1,
+      "costOfEquity": 15.22,
       "costOfDebt": 1.13,
       "taxRate": 23,
-      "beta": 1.2539,
-      "marketCap": 163126830000
+      "beta": 1.3021,
+      "marketCap": 150510240000
     },
     "beta": {
-      "beta5y": 1.2539
+      "beta5y": 1.3021
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 228.67,
-        "high": 234.25,
-        "low": 228.6,
-        "close": 232.83,
-        "volume": 5634700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 233.02,
-        "high": 236.65,
-        "low": 231.62,
-        "close": 234.71,
-        "volume": 7626200
-      },
       {
         "date": "2025-12-03",
         "open": 235.36,
@@ -7583,6 +7567,22 @@
         "low": 190.32,
         "close": 194.49,
         "volume": 6491700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 193.97,
+        "high": 196.57,
+        "low": 191,
+        "close": 192.37,
+        "volume": 15495300
+      },
+      {
+        "date": "2026-12-03",
+        "open": 172.44,
+        "high": 183.14,
+        "low": 167.88,
+        "close": 182.88,
+        "volume": 25199600
       }
     ],
     "news": [
@@ -7669,10 +7669,6 @@
     ],
     "officers": [
       {
-        "name": "Mr. Andy White",
-        "title": "Senior Vice President of Technology"
-      },
-      {
         "name": "Mr. Guy Wanger",
         "title": "Chief Accounting Officer",
         "age": 62,
@@ -7711,6 +7707,13 @@
         "totalPay": 3918008
       },
       {
+        "name": "Mr. Srinivas D. Tallapragada",
+        "title": "Special Advisor to the Chief Executive Officer",
+        "age": 55,
+        "yearBorn": 1970,
+        "totalPay": 3139934
+      },
+      {
         "name": "Ms. Alexa Vignone",
         "title": "President & Chief Revenue Officer"
       },
@@ -7719,7 +7722,7 @@
         "title": "President & Chief Marketing Officer"
       },
       {
-        "name": "Ms. Robin L. Washington C.P.A.",
+        "name": "Ms. Robin L. Washington CPA",
         "title": "President, Chief Operating & Financial Officer and Director",
         "age": 62,
         "yearBorn": 1963,
@@ -7729,18 +7732,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.06,
-        "industryAvg": 26.91
+        "value": 16.67,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.71,
-        "industryAvg": 4.61
+        "value": 3.43,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.25,
-        "industryAvg": 4.88
+        "value": 3.92,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
@@ -7760,12 +7763,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 52.81,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 31.080000000000002,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.91
       }
     ]
   }

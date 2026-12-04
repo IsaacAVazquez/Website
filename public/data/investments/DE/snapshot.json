@@ -1,10 +1,10 @@
 {
   "symbol": "DE",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.9531,
-      "ttmPe": 36.38,
-      "marketCap": 176103133756,
-      "psRatio": 3.76,
-      "pbRatio": 6.29,
+      "ttmPe": 37.08,
+      "marketCap": 179513895066,
+      "psRatio": 3.83,
+      "pbRatio": 6.41,
       "pegRatio": 5.17
     },
     "profitability": {
@@ -6788,33 +6788,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.030000000000001,
-      "costOfEquity": 12.030000000000001,
+      "wacc": 9.08,
+      "costOfEquity": 12.04,
       "costOfDebt": 1.11,
       "taxRate": 28.000000000000004,
       "beta": 0.8936,
-      "marketCap": 176103133756
+      "marketCap": 179513895066
     },
     "beta": {
       "beta5y": 0.8936
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 463.72,
-        "high": 474.5,
-        "low": 461.41,
-        "close": 468.11,
-        "volume": 1824400
-      },
-      {
-        "date": "2025-12-02",
-        "open": 471.72,
-        "high": 473.77,
-        "low": 466.43,
-        "close": 469.15,
-        "volume": 1303600
-      },
       {
         "date": "2025-12-03",
         "open": 471,
@@ -8814,6 +8798,22 @@
         "low": 648.76,
         "close": 653.14,
         "volume": 1699800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 656.29,
+        "high": 659.47,
+        "low": 641.29,
+        "close": 645.51,
+        "volume": 1164500
+      },
+      {
+        "date": "2026-12-03",
+        "open": 644.11,
+        "high": 672.89,
+        "low": 642.74,
+        "close": 665.79,
+        "volume": 1043400
       }
     ],
     "news": [
@@ -8890,11 +8890,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e2172edb-fe3c-3850-92bd-2d27a0683b0d",
-        "title": "Company News for May 16, 2025",
+        "uuid": "eb1c925a-7dc4-3517-af71-a95b66837f2b",
+        "title": "Deere Q2 Earnings Top Estimates, Dip Y/Y on Lower Shipment Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/company-news-may-16-2025-132700526.html",
+        "link": "https://finance.yahoo.com/news/deere-q2-earnings-top-estimates-164200944.html",
         "type": "STORY"
       }
     ],
@@ -8958,18 +8958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.38,
-        "industryAvg": 25.93
+        "value": 37.08,
+        "industryAvg": 26.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.76,
-        "industryAvg": 2.53
+        "value": 3.83,
+        "industryAvg": 2.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.29,
-        "industryAvg": 5.54
+        "value": 6.41,
+        "industryAvg": 5.61
       },
       {
         "metric": "ROE",

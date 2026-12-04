@@ -1,10 +1,10 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 15.43,
-      "marketCap": 179775810000,
-      "psRatio": 6.24,
-      "pbRatio": 2.92,
+      "ttmPe": 15.74,
+      "marketCap": 183361680000,
+      "psRatio": 6.36,
+      "pbRatio": 2.98,
       "pegRatio": 0.17
     },
     "profitability": {
@@ -6068,33 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.970000000000001,
-      "costOfEquity": 9.46,
+      "wacc": 6.05,
+      "costOfEquity": 9.520000000000001,
       "costOfDebt": 0.44,
       "taxRate": 40,
       "beta": 0.5705,
-      "marketCap": 179775810000
+      "marketCap": 183361680000
     },
     "beta": {
       "beta5y": 0.5705
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 85.59,
-        "high": 85.67,
-        "low": 84.39,
-        "close": 84.65,
-        "volume": 7986600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 84.91,
-        "high": 85.28,
-        "low": 84.25,
-        "close": 84.58,
-        "volume": 7087000
-      },
       {
         "date": "2025-12-03",
         "open": 84.66,
@@ -8094,17 +8078,25 @@
         "low": 84.49,
         "close": 85.73,
         "volume": 12949200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 86.25,
+        "high": 87.97,
+        "low": 86.18,
+        "close": 87.47,
+        "volume": 13561000
+      },
+      {
+        "date": "2026-12-03",
+        "open": 86.88,
+        "high": 87.9,
+        "low": 86.8,
+        "close": 87.44,
+        "volume": 9146300
       }
     ],
     "news": [
-      {
-        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
-        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
-        "type": "VIDEO"
-      },
       {
         "uuid": "03e55f62-1ff6-3798-8ef9-27158b99013d",
         "title": "SunRun and Other Solar Stocks Fall on Tax Bill",
@@ -8112,6 +8104,14 @@
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/m/03e55f62-1ff6-3798-8ef9-27158b99013d/sunrun-and-other-solar-stocks.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
+        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "4150e7ba-4c41-3339-a01a-07b6567d5930",
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.43,
-        "industryAvg": 16.04
+        "value": 15.74,
+        "industryAvg": 16.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.24,
-        "industryAvg": 2.25
+        "value": 6.36,
+        "industryAvg": 2.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.92,
-        "industryAvg": 1.75
+        "value": 2.98,
+        "industryAvg": 1.78
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "CI",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.198,
-      "ttmPe": 15.82,
+      "ttmPe": 15.65,
       "pegRatio": 1.13,
-      "marketCap": 71758044000,
+      "marketCap": 70993314000,
       "psRatio": 0.25,
-      "pbRatio": 1.65
+      "pbRatio": 1.64
     },
     "profitability": {
       "roe": 3.35,
@@ -6089,33 +6089,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.21,
-      "costOfEquity": 7.1,
+      "wacc": 4.9799999999999995,
+      "costOfEquity": 6.78,
       "costOfDebt": 1.0699999999999998,
       "taxRate": 19,
-      "beta": 0.272,
-      "marketCap": 71758044000
+      "beta": 0.218,
+      "marketCap": 70993314000
     },
     "beta": {
-      "beta5y": 0.272
+      "beta5y": 0.218
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 277.07,
-        "high": 278.69,
-        "low": 273.27,
-        "close": 273.57,
-        "volume": 1978700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 274.47,
-        "high": 276.12,
-        "low": 271.31,
-        "close": 274.1,
-        "volume": 1534600
-      },
       {
         "date": "2025-12-03",
         "open": 276,
@@ -8115,6 +8099,22 @@
         "low": 266.33,
         "close": 267.48,
         "volume": 1772300
+      },
+      {
+        "date": "2026-12-02",
+        "open": 269.91,
+        "high": 272.63,
+        "low": 267.93,
+        "close": 269.59,
+        "volume": 1514800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 265.94,
+        "high": 269.96,
+        "low": 265.48,
+        "close": 269.22,
+        "volume": 1580800
       }
     ],
     "news": [
@@ -8151,14 +8151,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "72ae963e-6170-3791-9c2f-d77469c5531d",
-        "title": "CMS to recover ‘uncollected overpayments’ amid Medicare audits",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cms-recover-uncollected-overpayments-amid-205523484.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "57db747c-5305-374e-9a78-ade7bacdd84e",
         "title": "Cigna Announced a New Agreement for Copay Caps on Eli Lilly and Novo Nordisk Weight Loss Drugs",
         "publisher": "Insider Monkey",
@@ -8167,11 +8159,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "6d519243-cdb3-3011-b8a2-fbc3145f3e38",
-        "title": "CI's Unit Unveils Offering to Expand Access to GLP-1 Medications",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/cis-unit-unveils-offering-expand-191100569.html",
+        "uuid": "72ae963e-6170-3791-9c2f-d77469c5531d",
+        "title": "CMS to recover ‘uncollected overpayments’ amid Medicare audits",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cms-recover-uncollected-overpayments-amid-205523484.html",
         "type": "STORY"
       },
       {
@@ -8180,6 +8172,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/top-research-reports-costco-chubb-210000731.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6d519243-cdb3-3011-b8a2-fbc3145f3e38",
+        "title": "CI's Unit Unveils Offering to Expand Access to GLP-1 Medications",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/cis-unit-unveils-offering-expand-191100569.html",
         "type": "STORY"
       },
       {
@@ -8261,18 +8261,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.82,
-        "industryAvg": 16.19
+        "value": 15.65,
+        "industryAvg": 16.54
       },
       {
         "metric": "P/S Ratio",
         "value": 0.25,
-        "industryAvg": 0.38
+        "industryAvg": 0.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.65,
-        "industryAvg": 2.11
+        "value": 1.64,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

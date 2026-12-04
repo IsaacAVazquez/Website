@@ -1,11 +1,14 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
-    }
+      "price": "2026-12-03"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -41,7 +44,7 @@
     "fundamentals": {
       "ttmEps": 28.5733,
       "ttmPe": 13.08,
-      "marketCap": 144099856780,
+      "marketCap": 144176983580,
       "psRatio": 2.31,
       "pbRatio": 1.97,
       "pegRatio": 2.89
@@ -5728,33 +5731,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.3,
-      "costOfEquity": 7.01,
+      "wacc": 6.4,
+      "costOfEquity": 7.12,
       "costOfDebt": 1.09,
       "taxRate": 20,
       "beta": 0.2617,
-      "marketCap": 144099856780
+      "marketCap": 144176983580
     },
     "beta": {
       "beta5y": 0.2617
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 296.57,
-        "high": 297.91,
-        "low": 293.21,
-        "close": 293.88,
-        "volume": 1484700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 293.33,
-        "high": 295.24,
-        "low": 291.03,
-        "close": 294.5,
-        "volume": 1671000
-      },
       {
         "date": "2025-12-03",
         "open": 294.88,
@@ -7754,6 +7741,22 @@
         "low": 372.52,
         "close": 373.67,
         "volume": 1400500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 375.06,
+        "high": 377.8,
+        "low": 375.02,
+        "close": 376.83,
+        "volume": 2134900
+      },
+      {
+        "date": "2026-12-03",
+        "open": 371.64,
+        "high": 374.82,
+        "low": 371.1,
+        "close": 373.87,
+        "volume": 1263500
       }
     ],
     "news": [
@@ -7822,19 +7825,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8e43ad91-9211-34f7-9c0d-ee98cb851263",
-        "title": "CB Raises Dividend, Okays Buyback: Is the Stock a Buy Now?",
-        "publisher": "Zacks",
+        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
+        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/cb-raises-dividend-okays-buyback-182400982.html",
+        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
         "type": "STORY"
       },
       {
-        "uuid": "8e275efe-3b8c-3fc2-8c11-0992983bc8e1",
-        "title": "Deutsche Bank cuts Chubb rating on ’slowing growth and peaking margins’",
-        "publisher": "Investing.com",
+        "uuid": "23c03313-94ba-3621-96f0-9965660917fe",
+        "title": "Chubb rejigs investment and asset management leadership",
+        "publisher": "Life Insurance International",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/deutsche-bank-cuts-chubb-rating-140513816.html",
+        "link": "https://finance.yahoo.com/m/23c03313-94ba-3621-96f0-9965660917fe/chubb-rejigs-investment-and.html",
         "type": "STORY"
       }
     ],

@@ -1,10 +1,10 @@
 {
   "symbol": "INTC",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -41,9 +41,9 @@
     "fundamentals": {
       "ttmEps": -2.3911,
       "ttmPe": 3518.87,
-      "marketCap": 332087400000,
-      "psRatio": 5.54,
-      "pbRatio": 2.89,
+      "marketCap": 334848600000,
+      "psRatio": 5.59,
+      "pbRatio": 2.91,
       "pegRatio": 28.58
     },
     "profitability": {
@@ -6198,33 +6198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.96,
-      "costOfEquity": 24.04,
+      "wacc": 20.8,
+      "costOfEquity": 23.830000000000002,
       "costOfDebt": 0.65,
       "taxRate": 12,
       "beta": 2.407,
-      "marketCap": 332087400000
+      "marketCap": 334848600000
     },
     "beta": {
       "beta5y": 2.407
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 39.86,
-        "high": 40.38,
-        "low": 39.6,
-        "close": 40.01,
-        "volume": 74534900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 40.47,
-        "high": 43.68,
-        "low": 40.05,
-        "close": 43.47,
-        "volume": 167205800
-      },
       {
         "date": "2025-12-03",
         "open": 43.39,
@@ -8223,7 +8207,23 @@
         "high": 63.09,
         "low": 59.64,
         "close": 62.54,
-        "volume": 102793400
+        "volume": 103152000
+      },
+      {
+        "date": "2026-12-02",
+        "open": 60.82,
+        "high": 61.74,
+        "low": 58.82,
+        "close": 60.5,
+        "volume": 92942800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 60.91,
+        "high": 63.92,
+        "low": 60.86,
+        "close": 63.06,
+        "volume": 100819300
       }
     ],
     "news": [
@@ -8369,16 +8369,16 @@
       {
         "metric": "P/E (TTM)",
         "value": 3518.87,
-        "industryAvg": 18.87
+        "industryAvg": 18.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.54,
+        "value": 5.59,
         "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.89,
+        "value": 2.91,
         "industryAvg": 8.42
       },
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 35.11,
-      "marketCap": 136503360000,
-      "psRatio": 4.27,
-      "pbRatio": 6.51,
-      "pegRatio": 5.11
+      "ttmPe": 35.58,
+      "marketCap": 138309885000,
+      "psRatio": 4.32,
+      "pbRatio": 6.59,
+      "pegRatio": 5.18
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5430,33 +5430,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.27,
-      "costOfEquity": 14.04,
+      "wacc": 12.280000000000001,
+      "costOfEquity": 14.02,
       "costOfDebt": 0.95,
       "taxRate": 21,
-      "beta": 1.1473,
-      "marketCap": 136503360000
+      "beta": 1.1474,
+      "marketCap": 138309885000
     },
     "beta": {
-      "beta5y": 1.1473
+      "beta5y": 1.1474
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 342.65,
-        "high": 343.89,
-        "low": 338.4,
-        "close": 339.71,
-        "volume": 2248800
-      },
-      {
-        "date": "2025-12-02",
-        "open": 343.5,
-        "high": 343.78,
-        "low": 332.88,
-        "close": 333.11,
-        "volume": 3850000
-      },
       {
         "date": "2025-12-03",
         "open": 330.5,
@@ -7456,6 +7440,22 @@
         "low": 337.28,
         "close": 351.36,
         "volume": 3117200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 348.38,
+        "high": 356,
+        "low": 347.66,
+        "close": 352.11,
+        "volume": 2094800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 355.19,
+        "high": 362.95,
+        "low": 352.25,
+        "close": 356.01,
+        "volume": 1988500
       }
     ],
     "news": [
@@ -7492,20 +7492,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "2532544e-b84d-3cd4-8c6d-d91282a2b05a",
-        "title": "Eaton Corp PLC (ETN) Q1 2025 Earnings Call Highlights: Record Revenue and Raised Growth Outlook",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-05-03",
-        "link": "https://finance.yahoo.com/news/eaton-corp-plc-etn-q1-070710850.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d07ce0f5-814c-3059-908d-6176e1690e81",
         "title": "Here are the latest companies warning about tariffs",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/video/latest-companies-warning-tariffs-204022408.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "2532544e-b84d-3cd4-8c6d-d91282a2b05a",
+        "title": "Eaton Corp PLC (ETN) Q1 2025 Earnings Call Highlights: Record Revenue and Raised Growth Outlook",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-05-03",
+        "link": "https://finance.yahoo.com/news/eaton-corp-plc-etn-q1-070710850.html",
+        "type": "STORY"
       },
       {
         "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
@@ -7601,18 +7601,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.11,
-        "industryAvg": 26.69
+        "value": 35.58,
+        "industryAvg": 27
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.27,
-        "industryAvg": 3.23
+        "value": 4.32,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.51,
-        "industryAvg": 5.83
+        "value": 6.59,
+        "industryAvg": 5.87
       },
       {
         "metric": "ROE",

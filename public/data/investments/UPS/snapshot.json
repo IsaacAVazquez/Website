@@ -1,10 +1,10 @@
 {
   "symbol": "UPS",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.1909,
-      "ttmPe": 22.21,
-      "marketCap": 98108770000,
-      "psRatio": 1.07,
-      "pbRatio": 6.54,
+      "ttmPe": 22.95,
+      "marketCap": 101367717000,
+      "psRatio": 1.11,
+      "pbRatio": 6.76,
       "pegRatio": 3.46
     },
     "profitability": {
@@ -5612,33 +5612,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.36,
-      "costOfEquity": 12.030000000000001,
+      "wacc": 9.44,
+      "costOfEquity": 12.049999999999999,
       "costOfDebt": 0.95,
       "taxRate": 26,
       "beta": 0.8942,
-      "marketCap": 98108770000
+      "marketCap": 101367717000
     },
     "beta": {
       "beta5y": 0.8942
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 95.54,
-        "high": 96.66,
-        "low": 95.03,
-        "close": 95.22,
-        "volume": 4772500
-      },
-      {
-        "date": "2025-12-02",
-        "open": 95.44,
-        "high": 96,
-        "low": 94.5,
-        "close": 95.58,
-        "volume": 4854500
-      },
       {
         "date": "2025-12-03",
         "open": 96.06,
@@ -7638,6 +7622,22 @@
         "low": 113.59,
         "close": 115.3,
         "volume": 5745800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 116.5,
+        "high": 118.33,
+        "low": 115.72,
+        "close": 117.76,
+        "volume": 6446300
+      },
+      {
+        "date": "2026-12-03",
+        "open": 117.49,
+        "high": 119.33,
+        "low": 116.93,
+        "close": 119.13,
+        "volume": 4955600
       }
     ],
     "news": [
@@ -7714,11 +7714,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "1aeb326d-bd7e-31e3-8c71-1560136cb176",
-        "title": "Freight industry layoffs surge across California, Texas",
-        "publisher": "FreightWaves",
+        "uuid": "0fba0a98-39a0-3601-a7ee-58e518cda02b",
+        "title": "Argus Cuts Price Target on United Parcel Service to $120 From $150",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/1aeb326d-bd7e-31e3-8c71-1560136cb176/freight-industry-layoffs.html",
+        "link": "https://finance.yahoo.com/news/argus-cuts-price-target-united-183911996.html",
         "type": "STORY"
       }
     ],
@@ -7786,43 +7786,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.21,
-        "industryAvg": 20.8
+        "value": 22.95,
+        "industryAvg": 21.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.07,
-        "industryAvg": 1
+        "value": 1.11,
+        "industryAvg": 1.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.54,
-        "industryAvg": 3.59
+        "value": 6.76,
+        "industryAvg": 3.66
       },
       {
         "metric": "ROE",
         "value": 7.739999999999999,
-        "industryAvg": 17.32
+        "industryAvg": 18.01
       },
       {
         "metric": "ROA",
         "value": 1.6199999999999999,
-        "industryAvg": 3.0700000000000003
+        "industryAvg": 2.48
       },
       {
         "metric": "Gross Margin",
         "value": 16.98,
-        "industryAvg": 19.040000000000003
+        "industryAvg": 20.11
       },
       {
         "metric": "EBITDA Margin",
         "value": 12.36,
-        "industryAvg": 12.45
+        "industryAvg": 13.200000000000001
       },
       {
         "metric": "Net Margin",
         "value": 5.09,
-        "industryAvg": 5.55
+        "industryAvg": 6.21
       }
     ]
   }

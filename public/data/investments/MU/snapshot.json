@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 74.2111,
-      "ttmPe": 9.86,
-      "marketCap": 827416980000,
-      "psRatio": 6.21,
-      "pbRatio": 5.98,
+      "ttmPe": 10.26,
+      "marketCap": 860804100000,
+      "psRatio": 6.46,
+      "pbRatio": 6.22,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,33 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24.16,
-      "costOfEquity": 24.310000000000002,
+      "wacc": 23.95,
+      "costOfEquity": 24.09,
       "costOfDebt": 0,
       "taxRate": 15,
       "beta": 2.4405,
-      "marketCap": 827416980000
+      "marketCap": 860804100000
     },
     "beta": {
       "beta5y": 2.4405
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 232.29,
-        "high": 242.36,
-        "low": 231.5,
-        "close": 240.46,
-        "volume": 18238200
-      },
-      {
-        "date": "2025-12-02",
-        "open": 238.75,
-        "high": 244.37,
-        "low": 234.33,
-        "close": 239.49,
-        "volume": 18166200
-      },
       {
         "date": "2025-12-03",
         "open": 236.39,
@@ -7989,7 +7973,23 @@
         "high": 738.3,
         "low": 686.64,
         "close": 731.58,
-        "volume": 36581500
+        "volume": 37034600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 713.55,
+        "high": 759.72,
+        "low": 712.93,
+        "close": 719.51,
+        "volume": 32932700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 738.47,
+        "high": 774.8,
+        "low": 736.01,
+        "close": 761.1,
+        "volume": 34572600
       }
     ],
     "news": [
@@ -8026,6 +8026,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
+        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-06-03",
+        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
         "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
         "publisher": "Zacks",
@@ -8034,11 +8042,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
-        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-06-03",
-        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
+        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
+        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
         "type": "STORY"
       },
       {
@@ -8050,19 +8058,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "29a5977c-32e7-3ab0-8167-d6a7447ca16d",
-        "title": "Mizuho Adjusts Price Target on Micron Technology to $130 From $124, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
+        "uuid": "b4a81ac4-d05c-3f12-9400-520f57e38b19",
+        "title": "Why Micron (MU) is a Top Momentum Stock for the Long-Term",
+        "publisher": "Zacks",
         "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-micron-095539930.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
-        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
+        "link": "https://finance.yahoo.com/news/why-micron-mu-top-momentum-135009027.html",
         "type": "STORY"
       },
       {
@@ -8140,17 +8140,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.86,
-        "industryAvg": 18.87
+        "value": 10.26,
+        "industryAvg": 18.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.21,
+        "value": 6.46,
         "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.98,
+        "value": 6.22,
         "industryAvg": 8.42
       },
       {

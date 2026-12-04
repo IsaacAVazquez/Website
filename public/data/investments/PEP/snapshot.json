@@ -1,10 +1,10 @@
 {
   "symbol": "PEP",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.9572,
-      "ttmPe": 18.17,
-      "pegRatio": 1.04,
-      "marketCap": 197234400000,
-      "psRatio": 2.01,
-      "pbRatio": 8.85
+      "ttmPe": 17.53,
+      "pegRatio": 1,
+      "marketCap": 190291640000,
+      "psRatio": 1.94,
+      "pbRatio": 8.54
     },
     "profitability": {
       "roe": 13.73,
@@ -6068,33 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.86,
+      "wacc": 5.82,
       "costOfEquity": 7.31,
       "costOfDebt": 0.47000000000000003,
       "taxRate": 21,
-      "beta": 0.2989,
-      "marketCap": 197234400000
+      "beta": 0.2864,
+      "marketCap": 190291640000
     },
     "beta": {
-      "beta5y": 0.2989
+      "beta5y": 0.2864
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 148.63,
-        "high": 149.82,
-        "low": 148.51,
-        "close": 149.51,
-        "volume": 7623300
-      },
-      {
-        "date": "2025-12-02",
-        "open": 149.46,
-        "high": 149.51,
-        "low": 146.53,
-        "close": 148.61,
-        "volume": 6830300
-      },
       {
         "date": "2025-12-03",
         "open": 148.69,
@@ -8094,6 +8078,22 @@
         "low": 140.11,
         "close": 141.28,
         "volume": 9003900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 142.89,
+        "high": 143.33,
+        "low": 141.15,
+        "close": 141.37,
+        "volume": 6348200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 139.6,
+        "high": 140.55,
+        "low": 138.8,
+        "close": 139.51,
+        "volume": 7231300
       }
     ],
     "news": [
@@ -8106,19 +8106,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
-        "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-10",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
         "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
         "publisher": "Zacks",
         "reportDate": "2025-04-10",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
+        "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-10",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
         "type": "STORY"
       },
       {
@@ -8130,19 +8130,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "65b85794-20ef-394d-962f-903aa52a43b9",
-        "title": "Got 10 Years and $1,000? 3 Dividend Stocks That Are High-Yield Bargains.",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/m/65b85794-20ef-394d-962f-903aa52a43b9/got-10-years-and-%241%2C000%3F-3.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fa4bc551-7638-3921-8570-d3b32d9ac253",
         "title": "HHS, FDA to phase out petroleum-based synthetic dyes in foods",
         "publisher": "TipRanks",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/m/fa4bc551-7638-3921-8570-d3b32d9ac253/hhs%2C-fda-to-phase-out.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "65b85794-20ef-394d-962f-903aa52a43b9",
+        "title": "Got 10 Years and $1,000? 3 Dividend Stocks That Are High-Yield Bargains.",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/m/65b85794-20ef-394d-962f-903aa52a43b9/got-10-years-and-%241%2C000%3F-3.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.17,
-        "industryAvg": 24.2
+        "value": 17.53,
+        "industryAvg": 23.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.01,
-        "industryAvg": 3.3
+        "value": 1.94,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.85,
-        "industryAvg": 6.28
+        "value": 8.54,
+        "industryAvg": 6.16
       },
       {
         "metric": "ROE",

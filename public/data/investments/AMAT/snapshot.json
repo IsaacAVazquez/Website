@@ -1,10 +1,10 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 27.38,
-      "marketCap": 274235517544,
-      "psRatio": 8.89,
-      "pbRatio": 10.7,
-      "pegRatio": 0.64
+      "ttmPe": 27.26,
+      "marketCap": 273060993392,
+      "psRatio": 8.85,
+      "pbRatio": 10.66,
+      "pegRatio": 0.63
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,33 +6401,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.82,
-      "costOfEquity": 18.240000000000002,
+      "wacc": 17.72,
+      "costOfEquity": 18.14,
       "costOfDebt": 2.29,
       "taxRate": 13,
       "beta": 1.6763,
-      "marketCap": 274235517544
+      "marketCap": 273060993392
     },
     "beta": {
       "beta5y": 1.6763
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 250.23,
-        "high": 255.79,
-        "low": 248.53,
-        "close": 254.75,
-        "volume": 6842400
-      },
-      {
-        "date": "2025-12-02",
-        "open": 255.63,
-        "high": 267.05,
-        "low": 255.63,
-        "close": 265.33,
-        "volume": 9196800
-      },
       {
         "date": "2025-12-03",
         "open": 265.3,
@@ -8426,7 +8410,23 @@
         "high": 346.27,
         "low": 332.36,
         "close": 345.56,
-        "volume": 8178700
+        "volume": 8213700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 339.5,
+        "high": 339.97,
+        "low": 326.26,
+        "close": 331.23,
+        "volume": 7153800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 334.87,
+        "high": 350.12,
+        "low": 330,
+        "close": 344.08,
+        "volume": 5990200
       }
     ],
     "news": [
@@ -8463,6 +8463,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
+        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
         "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
         "publisher": "GuruFocus.com",
@@ -8476,14 +8484,6 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
-        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
         "type": "STORY"
       },
       {
@@ -8580,18 +8580,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.38,
-        "industryAvg": 33.12
+        "value": 27.26,
+        "industryAvg": 33.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.89,
-        "industryAvg": 9.86
+        "value": 8.85,
+        "industryAvg": 10.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.7,
-        "industryAvg": 13.87
+        "value": 10.66,
+        "industryAvg": 14.02
       },
       {
         "metric": "ROE",

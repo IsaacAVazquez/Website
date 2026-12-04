@@ -1,10 +1,10 @@
 {
   "symbol": "WDAY",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.9529,
-      "ttmPe": 36.73,
-      "marketCap": 43481270000,
-      "psRatio": 4.28,
-      "pbRatio": 6.73,
-      "pegRatio": 13.5
+      "ttmPe": 34.43,
+      "marketCap": 40761450000,
+      "psRatio": 4.01,
+      "pbRatio": 6.31,
+      "pegRatio": 12.66
     },
     "profitability": {
       "roe": 9.62,
@@ -5792,33 +5792,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12,
-      "costOfEquity": 13,
+      "wacc": 12.06,
+      "costOfEquity": 13.139999999999999,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.0164,
-      "marketCap": 43481270000
+      "beta": 1.0344,
+      "marketCap": 40761450000
     },
     "beta": {
-      "beta5y": 1.0164
+      "beta5y": 1.0344
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 213.74,
-        "high": 215.81,
-        "low": 212.4,
-        "close": 213.35,
-        "volume": 3789900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 213.53,
-        "high": 214.23,
-        "low": 210.06,
-        "close": 213.06,
-        "volume": 3589000
-      },
       {
         "date": "2025-12-03",
         "open": 211.94,
@@ -7818,6 +7802,22 @@
         "low": 169.85,
         "close": 173.2,
         "volume": 3425500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 173.16,
+        "high": 177.01,
+        "low": 170.82,
+        "close": 176.15,
+        "volume": 1849200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 169.74,
+        "high": 172,
+        "low": 166,
+        "close": 170.55,
+        "volume": 2492200
       }
     ],
     "news": [
@@ -7894,12 +7894,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "a8a7c6bc-d151-3b29-bb14-3b60f20774ca",
-        "title": "Workday Q1 Earnings Beat Estimates on Solid Revenue Growth",
-        "publisher": "Zacks",
+        "uuid": "3cde1379-a5ed-38e8-912f-564b5cfa411a",
+        "title": "Quantum stocks, MNTN IPO, Workday earnings: Trending tickers",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/workday-q1-earnings-beat-estimates-154200149.html",
-        "type": "STORY"
+        "link": "https://finance.yahoo.com/video/quantum-stocks-mntn-ipo-workday-144923004.html",
+        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7968,18 +7968,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.73,
-        "industryAvg": 26.91
+        "value": 34.43,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.28,
-        "industryAvg": 4.61
+        "value": 4.01,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.73,
-        "industryAvg": 4.88
+        "value": 6.31,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
@@ -7999,12 +7999,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 16.84,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 23.86,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.91
       }
     ]
   }

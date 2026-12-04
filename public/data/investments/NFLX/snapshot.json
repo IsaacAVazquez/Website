@@ -1,10 +1,10 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 17.63,
-      "marketCap": 250568006418,
-      "psRatio": 5.04,
-      "pbRatio": 8.56,
-      "pegRatio": 0.36
+      "ttmPe": 17.27,
+      "marketCap": 245476162302,
+      "psRatio": 4.94,
+      "pbRatio": 8.38,
+      "pegRatio": 0.35
     },
     "profitability": {
       "roe": 12.33,
@@ -5084,33 +5084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.79,
-      "costOfEquity": 17.740000000000002,
+      "wacc": 16.68,
+      "costOfEquity": 17.65,
       "costOfDebt": 1.22,
       "taxRate": 15,
       "beta": 1.6139,
-      "marketCap": 250568006418
+      "marketCap": 245476162302
     },
     "beta": {
       "beta5y": 1.6139
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 106.51,
-        "high": 109.34,
-        "low": 106.31,
-        "close": 109.13,
-        "volume": 24873400
-      },
-      {
-        "date": "2025-12-02",
-        "open": 109.21,
-        "high": 109.73,
-        "low": 107.52,
-        "close": 109.35,
-        "volume": 25763000
-      },
       {
         "date": "2025-12-03",
         "open": 106.59,
@@ -7109,24 +7093,40 @@
         "high": 61.9,
         "low": 60.79,
         "close": 61.02,
-        "volume": 32293300
+        "volume": 32330400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 61,
+        "high": 61.29,
+        "low": 59.65,
+        "close": 60.2,
+        "volume": 33318600
+      },
+      {
+        "date": "2026-12-03",
+        "open": 59.3,
+        "high": 59.9,
+        "low": 58.72,
+        "close": 59.78,
+        "volume": 32909800
       }
     ],
     "news": [
-      {
-        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
-        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-12",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
-        "type": "STORY"
-      },
       {
         "uuid": "112b9ed0-72fc-39b4-b756-ca1c14975bc9",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Netflix, Alibaba and CSP",
         "publisher": "Zacks",
         "reportDate": "2025-03-12",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-133900108.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
+        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-12",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
         "type": "STORY"
       },
       {
@@ -7170,14 +7170,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
-        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05dbfc24-c26d-3a9b-8683-7997581c6245",
         "title": "Stock Market Today: Dow Jones, S&P 500 Close Lower; But This Recent IPO Name Bolts Higher For 3rd Straight Day (Live Coverage)",
         "publisher": "Investor's Business Daily",
@@ -7191,6 +7183,14 @@
         "publisher": "TipRanks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
+        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
         "type": "STORY"
       }
     ],
@@ -7256,43 +7256,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.63,
-        "industryAvg": 20.56
+        "value": 17.27,
+        "industryAvg": 20.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.04,
+        "value": 4.94,
         "industryAvg": 2.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.56,
-        "industryAvg": 3.08
+        "value": 8.38,
+        "industryAvg": 3.05
       },
       {
         "metric": "ROE",
         "value": 12.33,
-        "industryAvg": 10.37
+        "industryAvg": 10.4
       },
       {
         "metric": "ROA",
         "value": 6.260000000000001,
-        "industryAvg": 4.3999999999999995
+        "industryAvg": 4.44
       },
       {
         "metric": "Gross Margin",
         "value": 52.78,
-        "industryAvg": 41.21
+        "industryAvg": 40.92
       },
       {
         "metric": "EBITDA Margin",
         "value": 68.7,
-        "industryAvg": 26.99
+        "industryAvg": 27.060000000000002
       },
       {
         "metric": "Net Margin",
         "value": 28.46,
-        "industryAvg": 7.91
+        "industryAvg": 7.9799999999999995
       }
     ]
   }

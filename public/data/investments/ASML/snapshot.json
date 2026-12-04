@@ -1,10 +1,10 @@
 {
   "symbol": "ASML",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 40.597,
-      "ttmPe": 32.66,
-      "marketCap": 510994456472.23,
-      "psRatio": 11.43,
-      "pbRatio": 20.45,
+      "ttmPe": 33.7,
+      "marketCap": 527336205494,
+      "psRatio": 11.79,
+      "pbRatio": 21.1,
       "pegRatio": 0.25
     },
     "profitability": {
@@ -6145,33 +6145,17 @@
       ]
     },
     "wacc": {
-      "wacc": 19.11,
-      "costOfEquity": 19.28,
+      "wacc": 19.18,
+      "costOfEquity": 19.34,
       "costOfDebt": 0.25,
       "taxRate": 15,
-      "beta": 1.8088,
-      "marketCap": 510994456472.23
+      "beta": 1.8303,
+      "marketCap": 527336205494
     },
     "beta": {
-      "beta5y": 1.8088
+      "beta5y": 1.8303
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 1056.03,
-        "high": 1091.3,
-        "low": 1054.47,
-        "close": 1087.99,
-        "volume": 2103100
-      },
-      {
-        "date": "2025-12-02",
-        "open": 1089.61,
-        "high": 1113.21,
-        "low": 1088.6801,
-        "close": 1108.78,
-        "volume": 1426000
-      },
       {
         "date": "2025-12-03",
         "open": 1110.24,
@@ -8171,6 +8155,22 @@
         "low": 1292.25,
         "close": 1332.5,
         "volume": 2204200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 1313.37,
+        "high": 1324.6899,
+        "low": 1289,
+        "close": 1311.45,
+        "volume": 1300700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 1332.51,
+        "high": 1379.17,
+        "low": 1327.6801,
+        "close": 1368.22,
+        "volume": 1776800
       }
     ],
     "news": [
@@ -8239,19 +8239,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "cf65fdbe-ff73-3e8d-9162-f16a47573a8b",
+        "title": "ASML Holding N.V. (ASML) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/asml-holding-n-v-asml-130014706.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "bc155dde-75b1-32a4-8e95-930c51b3acb0",
         "title": "ASML Holding Stock Soars 17% in a Month: Should You Bet on It Now?",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/asml-holding-stock-soars-17-131400634.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "565bcd88-476f-35bb-b736-8293be6c6500",
-        "title": "Beyond Tariffs: Why Berenberg Still Sees a “Buy” in ASML’s Future",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/beyond-tariffs-why-berenberg-still-200027130.html",
         "type": "STORY"
       }
     ],
@@ -8315,18 +8315,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.66,
-        "industryAvg": 31.94
+        "value": 33.7,
+        "industryAvg": 33.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.43,
-        "industryAvg": 9.65
+        "value": 11.79,
+        "industryAvg": 10.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 20.45,
-        "industryAvg": 13.41
+        "value": 21.1,
+        "industryAvg": 14.02
       },
       {
         "metric": "ROE",

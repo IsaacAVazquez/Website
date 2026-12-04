@@ -1,10 +1,10 @@
 {
   "symbol": "SHOP",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.6391,
-      "ttmPe": 86.5,
-      "marketCap": 182383367562,
-      "psRatio": 12.87,
-      "pbRatio": 14.31,
-      "pegRatio": 1.11
+      "ttmPe": 85.97,
+      "marketCap": 181277078268,
+      "psRatio": 12.8,
+      "pbRatio": 14.22,
+      "pegRatio": 1.1
     },
     "profitability": {
       "roe": 3.63,
@@ -6031,33 +6031,17 @@
       ]
     },
     "wacc": {
-      "wacc": 25.7,
-      "costOfEquity": 25.869999999999997,
+      "wacc": 26.029999999999998,
+      "costOfEquity": 26.200000000000003,
       "costOfDebt": 0.02,
       "taxRate": 40,
-      "beta": 2.6388,
-      "marketCap": 182383367562
+      "beta": 2.7108,
+      "marketCap": 181277078268
     },
     "beta": {
-      "beta5y": 2.6388
+      "beta5y": 2.7108
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 152.8,
-        "high": 155.56,
-        "low": 149.09,
-        "close": 149.28,
-        "volume": 11746800
-      },
-      {
-        "date": "2025-12-02",
-        "open": 153.46,
-        "high": 158.74,
-        "low": 152.13,
-        "close": 156.83,
-        "volume": 8429300
-      },
       {
         "date": "2025-12-03",
         "open": 156,
@@ -8057,6 +8041,22 @@
         "low": 134.84,
         "close": 140.88,
         "volume": 9013600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 140.73,
+        "high": 143.665,
+        "low": 139.18,
+        "close": 142.56,
+        "volume": 5759700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 139.245,
+        "high": 142.57,
+        "low": 137.53,
+        "close": 140.92,
+        "volume": 5881800
       }
     ],
     "news": [
@@ -8077,14 +8077,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2c7705bb-7fc7-3f89-919a-6f977813128a",
-        "title": "Shopify Inc to Join the Nasdaq-100 Index® Beginning May 19, 2025",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/shopify-inc-join-nasdaq-100-000000866.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "127420de-f523-347a-ac88-313c41c0756c",
         "title": "Trump announces trade deal, BoE lowers Bank Rate: Morning Buzz",
         "publisher": "TipRanks",
@@ -8093,11 +8085,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "66866936-5cb5-36c2-84ed-a79cc17df6da",
-        "title": "Exploring High Growth US Tech Stocks for May 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
+        "uuid": "2c7705bb-7fc7-3f89-919a-6f977813128a",
+        "title": "Shopify Inc to Join the Nasdaq-100 Index® Beginning May 19, 2025",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-05-10",
+        "link": "https://finance.yahoo.com/news/shopify-inc-join-nasdaq-100-000000866.html",
         "type": "STORY"
       },
       {
@@ -8106,6 +8098,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "66866936-5cb5-36c2-84ed-a79cc17df6da",
+        "title": "Exploring High Growth US Tech Stocks for May 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
         "type": "STORY"
       },
       {
@@ -8201,18 +8201,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 86.5,
-        "industryAvg": 26.91
+        "value": 85.97,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.87,
-        "industryAvg": 4.61
+        "value": 12.8,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.31,
-        "industryAvg": 4.88
+        "value": 14.22,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
@@ -8232,12 +8232,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 18.57,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 12.35,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.91
       }
     ]
   }

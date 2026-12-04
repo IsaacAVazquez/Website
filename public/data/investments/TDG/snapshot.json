@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -32,7 +32,7 @@
       "country": "United States",
       "industry": "Aerospace & Defense",
       "sector": "Industrials",
-      "longBusinessSummary": "TransDigm Group Incorporated designs, produces, and supplies aircraft components in the United States and internationally. The Power & Control segment offers mechanical/electro-mechanical actuators and controls, ignition systems and engine technology, specialized pumps and valves, power conditioning devices, specialized AC/DC electric motors and generators, batteries and chargers, databus and power controls, sensor products, switches and relay panels, hoists, winches and lifting devices, cargo loading and handling systems, delivery systems, and electronic components. Its Airframe segment provides engineered latching and locking devices, engineered rods, engineered connectors and elastomer sealing solutions, cockpit security components and systems, cockpit displays, lavatory components, seat belts and safety restraints, engineered and customized interior surfaces and related components, thermal protection and insulation products, lighting and control technology, parachutes, specialized flight, wind tunnel and jet engine testing services and equipment, and testing and instrumentation solutions, as well as engineered audio, radio, and antenna systems. The Non-Aviation segment offers seat belts and safety restraints; mechanical/electromechanical actuators and controls; hydraulic/electromechanical actuators and fuel valves; refueling systems; and turbine controls. It serves engine and power system and subsystem suppliers, airlines, third party maintenance suppliers, military buying agencies, and repair depots; airframe manufacturers, cabin system and subsystem suppliers, airlines, and third party maintenance suppliers; and off-road vehicle and subsystem suppliers, child restraint system suppliers, and satellite and space system suppliers, as well as manufacturers of heavy equipment. The company was formerly known as TD Holding Corporation and changed its name to TransDigm Group Incorporated in 2006. The company was founded in 1993 and is headquartered in Cleveland, Ohio.",
+      "longBusinessSummary": "TransDigm Group Incorporated designs, produces, and supplies aircraft components in the United States and internationally. The Power & Control segment offers mechanical/electro-mechanical actuators and controls, ignition systems and engine technology, specialized pumps and valves, power conditioning devices, specialized AC/DC electric motors and generators, batteries and chargers, databus and power controls, sensor products, switches and relay panels, hoists, winches and lifting devices, cargo loading and handling and delivery systems, and electronic components. Its Airframe segment provides engineered latching and locking devices, engineered rods, engineered connectors and elastomer sealing solutions, cockpit security components and systems, cockpit displays, lavatory components, seat belts and safety restraints, engineered and customized interior surfaces and related components, thermal protection and insulation products, lighting and control technology, parachutes, specialized flight, wind tunnel and jet engine testing services and equipment, and testing and instrumentation solutions, as well as engineered audio, radio, and antenna systems. The Non-Aviation segment offers seat belts and safety restraints; mechanical/electromechanical actuators and controls; hydraulic/electromechanical actuators and fuel valves; refueling systems; and turbine controls. It serves engine and power system and subsystem suppliers, airlines, third party maintenance suppliers, military buying agencies, and repair depots; airframe manufacturers, cabin system and subsystem suppliers, airlines, and maintenance suppliers; and off-road vehicle and subsystem suppliers, child restraint system suppliers, and satellite and space system suppliers, as well as manufacturers of heavy equipment. The company was formerly known as TD Holding Corporation and changed its name to TransDigm Group Incorporated in January 2006. The company was founded in 1993 and is headquartered in Cleveland, Ohio.",
       "fullTimeEmployees": 19100,
       "website": "https://www.transdigm.com",
       "shortName": "TransDigm Group Incorporated",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 33.59,
-      "marketCap": 65171828620,
-      "psRatio": 6.17,
-      "pbRatio": -6.52,
-      "pegRatio": 1.01
+      "ttmPe": 34.29,
+      "marketCap": 66537375184,
+      "psRatio": 6.3,
+      "pbRatio": -6.65,
+      "pegRatio": 1.03
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,33 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.32,
-      "costOfEquity": 12.139999999999999,
+      "wacc": 8.38,
+      "costOfEquity": 12.16,
       "costOfDebt": 1.54,
       "taxRate": 25,
       "beta": 0.9086,
-      "marketCap": 65171828620
+      "marketCap": 66537375184
     },
     "beta": {
       "beta5y": 0.9086
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 1351.0601,
-        "high": 1359.17,
-        "low": 1340.04,
-        "close": 1354.86,
-        "volume": 202400
-      },
-      {
-        "date": "2025-12-02",
-        "open": 1360,
-        "high": 1360,
-        "low": 1332.6801,
-        "close": 1343.65,
-        "volume": 193800
-      },
       {
         "date": "2025-12-03",
         "open": 1347.52,
@@ -8497,6 +8481,22 @@
         "low": 1178.83,
         "close": 1194.1,
         "volume": 236700
+      },
+      {
+        "date": "2026-12-02",
+        "open": 1196.45,
+        "high": 1216.1899,
+        "low": 1191.79,
+        "close": 1203.28,
+        "volume": 201900
+      },
+      {
+        "date": "2026-12-03",
+        "open": 1200,
+        "high": 1221.67,
+        "low": 1198.3,
+        "close": 1219.12,
+        "volume": 174400
       }
     ],
     "news": [
@@ -8557,19 +8557,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "28cf1455-f3f5-3322-b721-77dafa9041c3",
-        "title": "TransDigm Agrees to Buy Servotronics for $110M, Expands Portfolio",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/transdigm-agrees-buy-servotronics-110m-154100080.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ed77a5e7-8829-3f7a-b272-30e43dbd5d3d",
         "title": "Alembic Global Advisory Adjusts TransDigm Group Price Target to $1,537 From $1,463",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/alembic-global-advisory-adjusts-transdigm-113010660.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "28cf1455-f3f5-3322-b721-77dafa9041c3",
+        "title": "TransDigm Agrees to Buy Servotronics for $110M, Expands Portfolio",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/transdigm-agrees-buy-servotronics-110m-154100080.html",
         "type": "STORY"
       },
       {
@@ -8640,43 +8640,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.59,
-        "industryAvg": 32.93
+        "value": 34.29,
+        "industryAvg": 33.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.17,
-        "industryAvg": 5.56
+        "value": 6.3,
+        "industryAvg": 5.65
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.52,
-        "industryAvg": 7.31
+        "value": -6.65,
+        "industryAvg": 7.45
       },
       {
         "metric": "ROE",
         "value": -5.94,
-        "industryAvg": 12.26
+        "industryAvg": 12.33
       },
       {
         "metric": "ROA",
         "value": 2.15,
-        "industryAvg": 3.7699999999999996
+        "industryAvg": 3.81
       },
       {
         "metric": "Gross Margin",
         "value": 59,
-        "industryAvg": 20.82
+        "industryAvg": 20.86
       },
       {
         "metric": "EBITDA Margin",
         "value": 48.06,
-        "industryAvg": 15.040000000000001
+        "industryAvg": 15.09
       },
       {
         "metric": "Net Margin",
         "value": 19.68,
-        "industryAvg": 6.419999999999999
+        "industryAvg": 6.460000000000001
       }
     ]
   }

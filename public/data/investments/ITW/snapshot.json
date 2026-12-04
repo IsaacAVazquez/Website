@@ -1,10 +1,10 @@
 {
   "symbol": "ITW",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.2185,
-      "ttmPe": 25.47,
-      "marketCap": 81370208000,
+      "ttmPe": 25.46,
+      "marketCap": 81353120000,
       "psRatio": 4.89,
-      "pbRatio": 25.91,
+      "pbRatio": 25.9,
       "pegRatio": 3.86
     },
     "profitability": {
@@ -6330,33 +6330,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.95,
-      "costOfEquity": 12.13,
+      "wacc": 10.96,
+      "costOfEquity": 12.139999999999999,
       "costOfDebt": 0.89,
       "taxRate": 24,
       "beta": 0.9067,
-      "marketCap": 81370208000
+      "marketCap": 81353120000
     },
     "beta": {
       "beta5y": 0.9067
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 247.32,
-        "high": 250.29,
-        "low": 247.13,
-        "close": 247.49,
-        "volume": 1066900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 248.4,
-        "high": 249.37,
-        "low": 245.77,
-        "close": 248.38,
-        "volume": 825200
-      },
       {
         "date": "2025-12-03",
         "open": 249.31,
@@ -8356,6 +8340,22 @@
         "low": 281.29,
         "close": 285.71,
         "volume": 1095200
+      },
+      {
+        "date": "2026-12-02",
+        "open": 286.14,
+        "high": 287.78,
+        "low": 283.92,
+        "close": 284.52,
+        "volume": 1377700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 282.52,
+        "high": 285.84,
+        "low": 280.9,
+        "close": 285.65,
+        "volume": 1045600
       }
     ],
     "news": [
@@ -8384,14 +8384,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "884ed253-b5ca-32ef-bff6-8ce35782c6f2",
-        "title": "Goldman Sachs Adjusts Price Target on Illinois Tool Works to $253 From $257",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/goldman-sachs-adjusts-price-target-144344318.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f6581e87-f1ee-3e5e-96fd-d911447ff624",
         "title": "Citigroup Adjusts Price Target on Illinois Tool Works to $254 From $253",
         "publisher": "MT Newswires",
@@ -8400,11 +8392,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d4dcfc3a-dd7b-30fd-bd95-f92a9a333c07",
-        "title": "ITW Board of Directors Declares Quarterly Dividend",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/itw-board-directors-declares-quarterly-151300939.html",
+        "uuid": "884ed253-b5ca-32ef-bff6-8ce35782c6f2",
+        "title": "Goldman Sachs Adjusts Price Target on Illinois Tool Works to $253 From $257",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/goldman-sachs-adjusts-price-target-144344318.html",
         "type": "STORY"
       },
       {
@@ -8413,6 +8405,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d4dcfc3a-dd7b-30fd-bd95-f92a9a333c07",
+        "title": "ITW Board of Directors Declares Quarterly Dividend",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/itw-board-directors-declares-quarterly-151300939.html",
         "type": "STORY"
       },
       {
@@ -8432,11 +8432,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "bba3ec84-f34c-38a2-a622-52d7620b5e43",
-        "title": "AMD upgraded, Electronic Arts downgraded: Wall Street's top analyst calls",
-        "publisher": "The Fly",
+        "uuid": "bb123e11-c5fd-3977-a73d-496abb4ad87d",
+        "title": "Implied Volatility Surging for Illinois Tool Works Stock Options",
+        "publisher": "Zacks",
         "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/amd-upgraded-electronic-arts-downgraded-133848313.html",
+        "link": "https://finance.yahoo.com/news/implied-volatility-surging-illinois-tool-134000247.html",
         "type": "STORY"
       }
     ],
@@ -8508,18 +8508,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.47,
-        "industryAvg": 26.69
+        "value": 25.46,
+        "industryAvg": 27
       },
       {
         "metric": "P/S Ratio",
         "value": 4.89,
-        "industryAvg": 3.23
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.91,
-        "industryAvg": 5.83
+        "value": 25.9,
+        "industryAvg": 5.87
       },
       {
         "metric": "ROE",

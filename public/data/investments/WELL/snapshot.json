@@ -1,10 +1,10 @@
 {
   "symbol": "WELL",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "profitability",
@@ -45,9 +45,9 @@
     "fundamentals": {
       "ttmEps": -0.5799,
       "ttmPe": 141.68,
-      "marketCap": 177135566846,
-      "psRatio": 15.29,
-      "pbRatio": 3.65,
+      "marketCap": 183540526596,
+      "psRatio": 15.84,
+      "pbRatio": 3.78,
       "pegRatio": 3.5
     },
     "profitability": {
@@ -5559,33 +5559,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.879999999999999,
-      "costOfEquity": 10.95,
+      "wacc": 9.950000000000001,
+      "costOfEquity": 10.99,
       "costOfDebt": 0.91,
       "taxRate": 2,
       "beta": 0.7587,
-      "marketCap": 177135566846
+      "marketCap": 183540526596
     },
     "beta": {
       "beta5y": 0.7587
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 207.6,
-        "high": 208.12,
-        "low": 203.72,
-        "close": 203.9,
-        "volume": 2573000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 204.19,
-        "high": 204.75,
-        "low": 202.35,
-        "close": 203.2,
-        "volume": 2576500
-      },
       {
         "date": "2025-12-03",
         "open": 202.77,
@@ -7585,6 +7569,22 @@
         "low": 240.35,
         "close": 241.99,
         "volume": 3133600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 242.92,
+        "high": 246.14,
+        "low": 242.31,
+        "close": 245.24,
+        "volume": 3062100
+      },
+      {
+        "date": "2026-12-03",
+        "open": 244.51,
+        "high": 250.84,
+        "low": 242.22,
+        "close": 250.74,
+        "volume": 2426000
       }
     ],
     "news": [
@@ -7621,14 +7621,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
-        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bc41e0cd-3b1b-3c8d-a2da-6519281550c3",
         "title": "Terreno Realty Expands Portfolio With Property Buyout in Redmond",
         "publisher": "Zacks",
@@ -7637,11 +7629,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
-        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
+        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
+        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
         "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
         "type": "STORY"
       },
       {
@@ -7653,6 +7645,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
+        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "98c1c2e2-dea3-3751-bd49-8afb96bc5212",
         "title": "Welltower (NYSE:WELL) Increases Dividend And Raises 2025 Earnings Guidance",
         "publisher": "Simply Wall St.",
@@ -7661,11 +7661,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d330e486-d14e-3b8d-b368-dfbe97bf79d9",
-        "title": "Welltower Inc (WELL) Q1 2025 Earnings Call Highlights: Strong FFO Growth and Strategic ...",
-        "publisher": "GuruFocus.com",
+        "uuid": "4f40111d-551f-37eb-97c5-15cf5acf2705",
+        "title": "Welltower's Q1 FFO & Revenues Beat Estimates, Same Store NOI Rises",
+        "publisher": "Zacks",
         "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/welltower-inc-well-q1-2025-071314978.html",
+        "link": "https://finance.yahoo.com/news/welltowers-q1-ffo-revenues-beat-162300193.html",
         "type": "STORY"
       }
     ],
@@ -7732,42 +7732,42 @@
       {
         "metric": "P/E (TTM)",
         "value": 141.68,
-        "industryAvg": 59.24
+        "industryAvg": 61.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.29,
-        "industryAvg": 9.24
+        "value": 15.84,
+        "industryAvg": 9
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.65,
-        "industryAvg": 2.77
+        "value": 3.78,
+        "industryAvg": 2.56
       },
       {
         "metric": "ROE",
         "value": 1.7000000000000002,
-        "industryAvg": 3.73
+        "industryAvg": 2.07
       },
       {
         "metric": "ROA",
         "value": 1.08,
-        "industryAvg": 1.9
+        "industryAvg": 1.03
       },
       {
         "metric": "Gross Margin",
         "value": 39.18,
-        "industryAvg": 48.78
+        "industryAvg": 50.06
       },
       {
         "metric": "EBITDA Margin",
         "value": 33.77,
-        "industryAvg": 49.97
+        "industryAvg": 47.13
       },
       {
         "metric": "Net Margin",
         "value": 10.74,
-        "industryAvg": 11.29
+        "industryAvg": 6.65
       }
     ]
   }

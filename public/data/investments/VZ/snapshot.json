@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 11.94,
-      "marketCap": 193986000000,
-      "psRatio": 1.39,
-      "pbRatio": 1.83,
-      "pegRatio": 1.75
+      "ttmPe": 12.1,
+      "marketCap": 196597350000,
+      "psRatio": 1.41,
+      "pbRatio": 1.85,
+      "pegRatio": 1.77
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,33 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.85,
-      "costOfEquity": 6.81,
+      "wacc": 3.92,
+      "costOfEquity": 6.92,
       "costOfDebt": 1.03,
       "taxRate": 22,
       "beta": 0.2363,
-      "marketCap": 193986000000
+      "marketCap": 196597350000
     },
     "beta": {
       "beta5y": 0.2363
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 40.96,
-        "high": 41.09,
-        "low": 40.68,
-        "close": 40.74,
-        "volume": 19655900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 40.75,
-        "high": 40.76,
-        "low": 40.36,
-        "close": 40.61,
-        "volume": 23194100
-      },
       {
         "date": "2025-12-03",
         "open": 40.74,
@@ -6473,6 +6457,22 @@
         "low": 46.33,
         "close": 46.8,
         "volume": 15190600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 47.32,
+        "high": 47.83,
+        "low": 47.05,
+        "close": 47.82,
+        "volume": 15898200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 47.3,
+        "high": 47.74,
+        "low": 47.2,
+        "close": 47.43,
+        "volume": 13239500
       }
     ],
     "news": [
@@ -6485,19 +6485,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
-        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b4401fae-303e-3049-8618-fe2694977919",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
+        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
         "type": "STORY"
       },
       {
@@ -6525,11 +6525,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
+        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
+        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
         "type": "STORY"
       },
       {
@@ -6541,11 +6541,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
-        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
+        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
         "type": "STORY"
       },
       {
@@ -6618,17 +6618,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.94,
-        "industryAvg": 12.6
+        "value": 12.1,
+        "industryAvg": 12.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.39,
+        "value": 1.41,
         "industryAvg": 1.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.83,
+        "value": 1.85,
         "industryAvg": 1.55
       },
       {

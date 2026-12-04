@@ -1,10 +1,10 @@
 {
   "symbol": "UNP",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.8245,
-      "ttmPe": 23.6,
-      "marketCap": 179772965190,
-      "psRatio": 6.82,
-      "pbRatio": 8.16,
+      "ttmPe": 23.55,
+      "marketCap": 179351255720,
+      "psRatio": 6.8,
+      "pbRatio": 8.15,
       "pegRatio": 1.49
     },
     "profitability": {
@@ -5159,33 +5159,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.9,
-      "costOfEquity": 11.48,
+      "wacc": 9.92,
+      "costOfEquity": 11.51,
       "costOfDebt": 1,
       "taxRate": 24,
       "beta": 0.8254,
-      "marketCap": 179772965190
+      "marketCap": 179351255720
     },
     "beta": {
       "beta5y": 0.8254
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 231.46,
-        "high": 234.12,
-        "low": 231.14,
-        "close": 231.36,
-        "volume": 3463000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 231.59,
-        "high": 233.81,
-        "low": 229.37,
-        "close": 232.24,
-        "volume": 5190100
-      },
       {
         "date": "2025-12-03",
         "open": 232.78,
@@ -7185,6 +7169,22 @@
         "low": 298.01,
         "close": 302.67,
         "volume": 3412900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 302.68,
+        "high": 306.74,
+        "low": 299.73,
+        "close": 303.54,
+        "volume": 3297300
+      },
+      {
+        "date": "2026-12-03",
+        "open": 301.25,
+        "high": 303.74,
+        "low": 300.4,
+        "close": 301.96,
+        "volume": 2752200
       }
     ],
     "news": [
@@ -7221,14 +7221,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
-        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
         "title": "Why Railroad Stocks Are Moving Higher Today",
         "publisher": "Motley Fool",
@@ -7237,19 +7229,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
+        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "55e29cc4-a1c7-3570-a4d4-4e9fb736b1a2",
         "title": "Some Class I railroads take fresh look at mergers",
         "publisher": "FreightWaves",
         "reportDate": "2025-05-15",
         "link": "https://finance.yahoo.com/news/class-railroads-fresh-look-mergers-150000401.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "c60edc5e-6f41-3a85-8023-3a659ec26fe8",
-        "title": "BofA Securities Adjusts Price Target on Union Pacific to $262 From $256, Maintains Buy Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/bofa-securities-adjusts-price-target-141706657.html",
         "type": "STORY"
       },
       {
@@ -7266,6 +7258,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c60edc5e-6f41-3a85-8023-3a659ec26fe8",
+        "title": "BofA Securities Adjusts Price Target on Union Pacific to $262 From $256, Maintains Buy Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/bofa-securities-adjusts-price-target-141706657.html",
         "type": "STORY"
       }
     ],
@@ -7336,18 +7336,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.6,
-        "industryAvg": 25.95
+        "value": 23.55,
+        "industryAvg": 26.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.82,
-        "industryAvg": 5.88
+        "value": 6.8,
+        "industryAvg": 5.91
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.16,
-        "industryAvg": 4.43
+        "value": 8.15,
+        "industryAvg": 4.45
       },
       {
         "metric": "ROE",

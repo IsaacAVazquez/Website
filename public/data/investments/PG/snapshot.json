@@ -1,10 +1,10 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.05,
-      "pegRatio": 31.39,
-      "marketCap": 401692068000,
-      "psRatio": 4.57,
-      "pbRatio": 7.29
+      "ttmPe": 26.39,
+      "pegRatio": 31.8,
+      "marketCap": 407013570000,
+      "psRatio": 4.63,
+      "pbRatio": 7.39
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,33 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.92,
-      "costOfEquity": 7.55,
+      "wacc": 6.81,
+      "costOfEquity": 7.42,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.3292,
-      "marketCap": 401692068000
+      "beta": 0.3006,
+      "marketCap": 407013570000
     },
     "beta": {
-      "beta5y": 0.3292
+      "beta5y": 0.3006
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 148.1,
-        "high": 148.89,
-        "low": 147.35,
-        "close": 147.44,
-        "volume": 8240700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 145.29,
-        "high": 146.19,
-        "low": 142.51,
-        "close": 145.86,
-        "volume": 16376800
-      },
       {
         "date": "2025-12-03",
         "open": 145.92,
@@ -7981,23 +7965,39 @@
         "low": 170.94,
         "close": 172.02,
         "volume": 8680800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 172.52,
+        "high": 174.41,
+        "low": 172,
+        "close": 174.32,
+        "volume": 9014700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 173.53,
+        "high": 175.37,
+        "low": 173.21,
+        "close": 175.15,
+        "volume": 10835100
       }
     ],
     "news": [
-      {
-        "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
-        "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-10",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
-        "type": "STORY"
-      },
       {
         "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
         "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
         "publisher": "Zacks",
         "reportDate": "2025-04-10",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
+        "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-10",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
         "type": "STORY"
       },
       {
@@ -8057,11 +8057,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d648ba01-435f-3d01-ae5d-c4060f97a638",
-        "title": "How Trump Inspired One Law Firm to Blitz Brands With ‘Made in USA’ Challenges",
-        "publisher": "The Wall Street Journal",
+        "uuid": "648c87cc-233c-3f92-938d-b8793ce7d880",
+        "title": "Clorox (CLX) Down 3.7% Since Last Earnings Report: Can It Rebound?",
+        "publisher": "Zacks",
         "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/m/d648ba01-435f-3d01-ae5d-c4060f97a638/how-trump-inspired-one-law.html",
+        "link": "https://finance.yahoo.com/news/clorox-clx-down-3-7-153027205.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.05,
-        "industryAvg": 26.34
+        "value": 26.39,
+        "industryAvg": 26.63
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.57,
-        "industryAvg": 3.38
+        "value": 4.63,
+        "industryAvg": 3.42
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.29,
-        "industryAvg": 7.17
+        "value": 7.39,
+        "industryAvg": 7.19
       },
       {
         "metric": "ROE",

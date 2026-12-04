@@ -1,10 +1,10 @@
 {
   "symbol": "CVX",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.672,
-      "ttmPe": 15.62,
-      "marketCap": 422044507393,
-      "psRatio": 1.87,
-      "pbRatio": 2.17,
+      "ttmPe": 15.53,
+      "marketCap": 419515520129,
+      "psRatio": 1.86,
+      "pbRatio": 2.16,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -5622,33 +5622,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.23,
-      "costOfEquity": 8.83,
+      "wacc": 8.3,
+      "costOfEquity": 8.91,
       "costOfDebt": 0.91,
       "taxRate": 26,
       "beta": 0.4915,
-      "marketCap": 422044507393
+      "marketCap": 419515520129
     },
     "beta": {
       "beta5y": 0.4915
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 151.75,
-        "high": 153.95,
-        "low": 151.5,
-        "close": 152.54,
-        "volume": 8209000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 152.02,
-        "high": 152.46,
-        "low": 149.26,
-        "close": 150.25,
-        "volume": 9196300
-      },
       {
         "date": "2025-12-03",
         "open": 151.04,
@@ -7648,6 +7632,22 @@
         "low": 213.17,
         "close": 213.61,
         "volume": 8849900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 216.12,
+        "high": 217.83,
+        "low": 214.8,
+        "close": 215.67,
+        "volume": 7583800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 211.53,
+        "high": 215.05,
+        "low": 211.49,
+        "close": 212.33,
+        "volume": 5158100
       }
     ],
     "news": [
@@ -7668,19 +7668,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
-        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bbf455ff-77a4-32a7-81aa-06dd1d624504",
         "title": "The Zacks Analyst Blog Highlights Apple, Meta Platforms, Chevron, Taylor Devices and GSI Technology",
         "publisher": "Zacks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-apple-085500208.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
+        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
         "type": "STORY"
       },
       {
@@ -7802,17 +7802,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.62,
-        "industryAvg": 9.28
+        "value": 15.53,
+        "industryAvg": 9.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.87,
+        "value": 1.86,
         "industryAvg": 0.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.17,
+        "value": 2.16,
         "industryAvg": 1.53
       },
       {

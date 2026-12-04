@@ -1,10 +1,10 @@
 {
   "symbol": "AVGO",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.8333,
-      "ttmPe": 39.87,
-      "marketCap": 1491111160000,
-      "psRatio": 16.73,
-      "pbRatio": 14.96,
-      "pegRatio": 0.19
+      "ttmPe": 43.93,
+      "marketCap": 1642637920000,
+      "psRatio": 18.44,
+      "pbRatio": 16.48,
+      "pegRatio": 0.2
     },
     "profitability": {
       "roe": 13.969999999999999,
@@ -6215,33 +6215,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.13,
-      "costOfEquity": 16.73,
+      "wacc": 15.8,
+      "costOfEquity": 16.33,
       "costOfDebt": 1.31,
       "taxRate": 14.000000000000002,
-      "beta": 1.4862,
-      "marketCap": 1491111160000
+      "beta": 1.4436,
+      "marketCap": 1642637920000
     },
     "beta": {
-      "beta5y": 1.4862
+      "beta5y": 1.4436
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 394.85,
-        "high": 395.42,
-        "low": 385.1,
-        "close": 386.08,
-        "volume": 23252000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 388.31,
-        "high": 393.5,
-        "low": 379.79,
-        "close": 381.57,
-        "volume": 22207000
-      },
       {
         "date": "2025-12-03",
         "open": 380,
@@ -8240,7 +8224,23 @@
         "high": 346.06,
         "low": 330,
         "close": 341.86,
-        "volume": 26325400
+        "volume": 26396900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 340.04,
+        "high": 343.88,
+        "low": 334.93,
+        "close": 340.36,
+        "volume": 17673800
+      },
+      {
+        "date": "2026-12-03",
+        "open": 343.57,
+        "high": 345.67,
+        "low": 337.81,
+        "close": 344.08,
+        "volume": 16518900
       }
     ],
     "news": [
@@ -8384,18 +8384,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.87,
-        "industryAvg": 17.59
+        "value": 43.93,
+        "industryAvg": 18.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.73,
-        "industryAvg": 8.61
+        "value": 18.44,
+        "industryAvg": 9.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.96,
-        "industryAvg": 7.84
+        "value": 16.48,
+        "industryAvg": 8.42
       },
       {
         "metric": "ROE",

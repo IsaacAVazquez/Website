@@ -1,10 +1,10 @@
 {
   "symbol": "WM",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -41,7 +41,7 @@
     "fundamentals": {
       "ttmEps": 7.624,
       "ttmPe": 31.76,
-      "marketCap": 96311342448,
+      "marketCap": 96295433736,
       "psRatio": 3.69,
       "pbRatio": 9.76,
       "pegRatio": 0.85
@@ -5681,33 +5681,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.41,
-      "costOfEquity": 7.7700000000000005,
+      "wacc": 6.4799999999999995,
+      "costOfEquity": 7.86,
       "costOfDebt": 1.01,
       "taxRate": 22,
-      "beta": 0.3576,
-      "marketCap": 96311342448
+      "beta": 0.3575,
+      "marketCap": 96295433736
     },
     "beta": {
-      "beta5y": 0.3576
+      "beta5y": 0.3575
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 217.94,
-        "high": 219.48,
-        "low": 215.43,
-        "close": 215.93,
-        "volume": 2809900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 216.15,
-        "high": 216.77,
-        "low": 213.51,
-        "close": 214.54,
-        "volume": 1886400
-      },
       {
         "date": "2025-12-03",
         "open": 214.96,
@@ -7707,6 +7691,22 @@
         "low": 241.9,
         "close": 242.16,
         "volume": 1613400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 244.35,
+        "high": 245.69,
+        "low": 242.8,
+        "close": 244.45,
+        "volume": 1824900
+      },
+      {
+        "date": "2026-12-03",
+        "open": 242.33,
+        "high": 244.07,
+        "low": 241.26,
+        "close": 242.12,
+        "volume": 1921300
       }
     ],
     "news": [
@@ -7751,14 +7751,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2c7a8e80-fcac-3d00-accf-d41a7dc503a8",
-        "title": "WM Q1 Earnings Call: Margin Pressure Despite Revenue Growth and Sustainability Investments",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/wm-q1-earnings-call-margin-182355199.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ed234077-1961-3f76-9ef4-41a280a24eea",
         "title": "Why Waste Management Stock Is Sinking Today",
         "publisher": "Motley Fool",
@@ -7772,6 +7764,14 @@
         "publisher": "Business Wire",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2c7a8e80-fcac-3d00-accf-d41a7dc503a8",
+        "title": "WM Q1 Earnings Call: Margin Pressure Despite Revenue Growth and Sustainability Investments",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/wm-q1-earnings-call-margin-182355199.html",
         "type": "STORY"
       },
       {
@@ -7858,17 +7858,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 31.76,
-        "industryAvg": 33.19
+        "industryAvg": 33.04
       },
       {
         "metric": "P/S Ratio",
         "value": 3.69,
-        "industryAvg": 3.75
+        "industryAvg": 3.73
       },
       {
         "metric": "P/B Ratio",
         "value": 9.76,
-        "industryAvg": 5.87
+        "industryAvg": 5.85
       },
       {
         "metric": "ROE",

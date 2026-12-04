@@ -1,10 +1,10 @@
 {
   "symbol": "KO",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.3915,
-      "ttmPe": 28.72,
-      "pegRatio": 3.4,
-      "marketCap": 419014800000,
-      "psRatio": 8.21,
-      "pbRatio": 11.21
+      "ttmPe": 27.97,
+      "pegRatio": 3.31,
+      "marketCap": 408044700000,
+      "psRatio": 7.99,
+      "pbRatio": 10.92
     },
     "profitability": {
       "roe": 10.91,
@@ -6299,33 +6299,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.419999999999999,
-      "costOfEquity": 6.99,
+      "wacc": 6.34,
+      "costOfEquity": 6.909999999999999,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 16,
-      "beta": 0.2585,
-      "marketCap": 419014800000
+      "beta": 0.2346,
+      "marketCap": 408044700000
     },
     "beta": {
-      "beta5y": 0.2585
+      "beta5y": 0.2346
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 72.6,
-        "high": 72.91,
-        "low": 71.93,
-        "close": 71.95,
-        "volume": 14388100
-      },
-      {
-        "date": "2025-12-02",
-        "open": 71.8,
-        "high": 71.8,
-        "low": 70.43,
-        "close": 70.67,
-        "volume": 19871300
-      },
       {
         "date": "2025-12-03",
         "open": 70.88,
@@ -8324,7 +8308,23 @@
         "high": 95.64,
         "low": 93.82,
         "close": 93.98,
-        "volume": 22833900
+        "volume": 22852800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 94.5,
+        "high": 95.63,
+        "low": 94.37,
+        "close": 94.58,
+        "volume": 28811100
+      },
+      {
+        "date": "2026-12-03",
+        "open": 93.83,
+        "high": 95.03,
+        "low": 93.61,
+        "close": 94.85,
+        "volume": 14525700
       }
     ],
     "news": [
@@ -8385,19 +8385,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "51f1a256-8110-3900-a4ff-8424a1cdb869",
-        "title": "Here Are All the Dividend Kings Beating the S&P 500 in 2025 -- and the 2 That Are the Best Stocks to Buy Now",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/m/51f1a256-8110-3900-a4ff-8424a1cdb869/here-are-all-the-dividend.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
         "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
         "publisher": "Zacks",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "51f1a256-8110-3900-a4ff-8424a1cdb869",
+        "title": "Here Are All the Dividend Kings Beating the S&P 500 in 2025 -- and the 2 That Are the Best Stocks to Buy Now",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/m/51f1a256-8110-3900-a4ff-8424a1cdb869/here-are-all-the-dividend.html",
         "type": "STORY"
       },
       {
@@ -8475,18 +8475,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.72,
-        "industryAvg": 24.2
+        "value": 27.97,
+        "industryAvg": 23.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.21,
-        "industryAvg": 3.3
+        "value": 7.99,
+        "industryAvg": 3.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.21,
-        "industryAvg": 6.28
+        "value": 10.92,
+        "industryAvg": 6.16
       },
       {
         "metric": "ROE",

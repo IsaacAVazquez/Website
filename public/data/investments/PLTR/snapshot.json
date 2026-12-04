@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 120.68,
-      "marketCap": 414783872010,
-      "psRatio": 56.91,
-      "pbRatio": 36.94,
-      "pegRatio": 0.88
+      "ttmPe": 127.41,
+      "marketCap": 437911740810,
+      "psRatio": 60.08,
+      "pbRatio": 39,
+      "pegRatio": 0.93
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,33 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.79,
-      "costOfEquity": 17.8,
+      "wacc": 18.27,
+      "costOfEquity": 18.279999999999998,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6213,
-      "marketCap": 414783872010
+      "beta": 1.6942,
+      "marketCap": 437911740810
     },
     "beta": {
-      "beta5y": 1.6213
+      "beta5y": 1.6942
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 165,
-        "high": 169.1,
-        "low": 163.12,
-        "close": 167.49,
-        "volume": 27779600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 169.59,
-        "high": 175.75,
-        "low": 169.59,
-        "close": 170.69,
-        "volume": 35368000
-      },
       {
         "date": "2025-12-03",
         "open": 170.14,
@@ -7326,18 +7310,26 @@
         "high": 182.37,
         "low": 170.65,
         "close": 180.55,
-        "volume": 27128800
+        "volume": 27195900
+      },
+      {
+        "date": "2026-12-02",
+        "open": 180.56,
+        "high": 184.36,
+        "low": 179.911,
+        "close": 183.84,
+        "volume": 18289200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 183.725,
+        "high": 184.885,
+        "low": 180.93,
+        "close": 181.77,
+        "volume": 15373000
       }
     ],
     "news": [
-      {
-        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
-        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
-        "type": "STORY"
-      },
       {
         "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
         "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
@@ -7352,6 +7344,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-03-14",
         "link": "https://finance.yahoo.com/news/palantir-pltr-joins-forces-ondas-151809996.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
+        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-14",
+        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
         "type": "STORY"
       },
       {
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 120.68,
-        "industryAvg": 29.62
+        "value": 127.41,
+        "industryAvg": 29.63
       },
       {
         "metric": "P/S Ratio",
-        "value": 56.91,
-        "industryAvg": 7
+        "value": 60.08,
+        "industryAvg": 7.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 36.94,
-        "industryAvg": 7.56
+        "value": 39,
+        "industryAvg": 7.62
       },
       {
         "metric": "ROE",
@@ -7505,12 +7505,12 @@
       {
         "metric": "Gross Margin",
         "value": 83.43,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 47.199999999999996,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",

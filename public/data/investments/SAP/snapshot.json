@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 25.13,
-      "marketCap": 232053426760,
-      "psRatio": 5.2,
-      "pbRatio": 4.46,
-      "pegRatio": 2.23
+      "ttmPe": 24.72,
+      "marketCap": 228282586800,
+      "psRatio": 5.12,
+      "pbRatio": 4.39,
+      "pegRatio": 2.2
     },
     "profitability": {
       "roe": 4.96,
@@ -6276,33 +6276,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.04,
-      "costOfEquity": 13.61,
+      "wacc": 13.01,
+      "costOfEquity": 13.59,
       "costOfDebt": 2.71,
       "taxRate": 24,
       "beta": 1.093,
-      "marketCap": 232053426760
+      "marketCap": 228282586800
     },
     "beta": {
       "beta5y": 1.093
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 241.55,
-        "high": 244.1,
-        "low": 241.16,
-        "close": 242.08,
-        "volume": 1352600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 241.34,
-        "high": 243.02,
-        "low": 240.94,
-        "close": 241.72,
-        "volume": 1626100
-      },
       {
         "date": "2025-12-03",
         "open": 241.08,
@@ -8302,6 +8286,22 @@
         "low": 204.69,
         "close": 205.54,
         "volume": 1869300
+      },
+      {
+        "date": "2026-12-02",
+        "open": 204.79,
+        "high": 206.34,
+        "low": 203.61,
+        "close": 205.44,
+        "volume": 1374900
+      },
+      {
+        "date": "2026-12-03",
+        "open": 202.79,
+        "high": 202.9,
+        "low": 199.75,
+        "close": 202.2,
+        "volume": 1631300
       }
     ],
     "news": [
@@ -8346,27 +8346,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
-        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9bc7d1d4-d380-37d3-bcfd-7923984abb2c",
-        "title": "’Best of both worlds:’ Wells Fargo starts SAP coverage at Buy",
-        "publisher": "Investing.com",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/best-both-worlds-wells-fargo-130238554.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9cb35d97-fe51-3712-8b96-bd733c33494f",
         "title": "SAP Reimagines How Enterprises Run With Business AI",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/sap-reimagines-enterprises-run-business-131600231.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
+        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
         "type": "STORY"
       },
       {
@@ -8378,11 +8370,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7f6fe3a9-58be-3b3b-b6ab-8f6850d4fd81",
-        "title": "SAP & Accenture Unveil ADVANCE to Boost Cloud-First Transformation",
+        "uuid": "9bc7d1d4-d380-37d3-bcfd-7923984abb2c",
+        "title": "’Best of both worlds:’ Wells Fargo starts SAP coverage at Buy",
+        "publisher": "Investing.com",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/best-both-worlds-wells-fargo-130238554.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "07739d8e-52a4-3a1d-aded-54246d8f3c40",
+        "title": "Nebius' Q1 Loss Widens Y/Y, Revenues Rise on Strong Core AI Growth",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/sap-accenture-unveil-advance-boost-111200942.html",
+        "link": "https://finance.yahoo.com/news/nebius-q1-loss-widens-y-140200681.html",
         "type": "STORY"
       }
     ],
@@ -8424,7 +8424,7 @@
       },
       {
         "name": "Mr. Muhammad Alam",
-        "title": "Lead Product Engineering & Member of Executive Board",
+        "title": "Product Experience & Advisory and Member of Executive Board",
         "age": 47,
         "yearBorn": 1978,
         "totalPay": 2522078
@@ -8461,23 +8461,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.13,
-        "industryAvg": 26.5
+        "value": 24.72,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.2,
-        "industryAvg": 4.56
+        "value": 5.12,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.46,
-        "industryAvg": 4.84
+        "value": 4.39,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
         "value": 4.96,
-        "industryAvg": -0.6799999999999999
+        "industryAvg": -0.67
       },
       {
         "metric": "ROA",
@@ -8497,7 +8497,7 @@
       {
         "metric": "Net Margin",
         "value": 21.9,
-        "industryAvg": -0.9299999999999999
+        "industryAvg": -0.91
       }
     ]
   }

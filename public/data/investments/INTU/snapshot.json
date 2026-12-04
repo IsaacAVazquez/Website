@@ -1,10 +1,10 @@
 {
   "symbol": "INTU",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,9 +40,9 @@
     },
     "fundamentals": {
       "ttmEps": 17.5043,
-      "ttmPe": 15.54,
-      "marketCap": 71941998940,
-      "psRatio": 3.28,
+      "ttmPe": 15.57,
+      "marketCap": 72092793010,
+      "psRatio": 3.29,
       "pbRatio": 3.95,
       "pegRatio": 0.25
     },
@@ -6818,33 +6818,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.44,
-      "costOfEquity": 12.590000000000002,
+      "wacc": 11.49,
+      "costOfEquity": 12.65,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 28.000000000000004,
-      "beta": 0.9651,
-      "marketCap": 71941998940
+      "beta": 0.9716,
+      "marketCap": 72092793010
     },
     "beta": {
-      "beta5y": 0.9651
+      "beta5y": 0.9716
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 629.11,
-        "high": 635.9,
-        "low": 627.14,
-        "close": 631.62,
-        "volume": 1864900
-      },
-      {
-        "date": "2025-12-02",
-        "open": 632.39,
-        "high": 635.74,
-        "low": 623.99,
-        "close": 635.63,
-        "volume": 1537300
-      },
       {
         "date": "2025-12-03",
         "open": 630.86,
@@ -8844,6 +8828,22 @@
         "low": 266.26,
         "close": 273.72,
         "volume": 3578400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 274.36,
+        "high": 280.3,
+        "low": 269.79,
+        "close": 276.53,
+        "volume": 3501400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 268.8,
+        "high": 273.39,
+        "low": 263.13,
+        "close": 272.51,
+        "volume": 3557900
       }
     ],
     "news": [
@@ -8880,19 +8880,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "319684ea-ed04-3cd3-abf1-dde606bed5e9",
-        "title": "A Nuclear Power Play And TurboTax Stock Reach New Highs",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/319684ea-ed04-3cd3-abf1-dde606bed5e9/a-nuclear-power-play-and.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
         "title": "Morning Movers: Apple slips following President Trump tariff threat",
         "publisher": "TipRanks",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "319684ea-ed04-3cd3-abf1-dde606bed5e9",
+        "title": "A Nuclear Power Play And TurboTax Stock Reach New Highs",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/m/319684ea-ed04-3cd3-abf1-dde606bed5e9/a-nuclear-power-play-and.html",
         "type": "STORY"
       },
       {
@@ -8934,19 +8934,20 @@
         "title": "Senior Vice President of Investor Relations, Corporate & Strategic Finance"
       },
       {
-        "name": "Mr. David Hahn",
-        "title": "Executive VP & GM of Services Group"
+        "name": "Kendra Goodenough",
+        "title": "VP & Head of Investor Relations"
       },
       {
-        "name": "Mr. Gregory N. Johnson",
-        "title": "Executive VP & Chief Commercial Officer",
-        "age": 57,
-        "yearBorn": 1968,
-        "totalPay": 1585000
+        "name": "Mr. Alex G. Balazs",
+        "title": "Executive VP & CTO",
+        "age": 54,
+        "yearBorn": 1971,
+        "totalPay": 1704000
       },
       {
-        "name": "Mr. Lionel Mohri",
-        "title": "Senior VP & Chief Transformation Officer"
+        "name": "Mr. Anton Hanebrink",
+        "title": "Executive VP and Chief Corporate Strategy & Development Officer",
+        "totalPay": 1392600
       },
       {
         "name": "Mr. Sandeep Singh Aujla",
@@ -8970,38 +8971,41 @@
         "totalPay": 1235000
       },
       {
-        "name": "Ms. Ashley Still",
-        "title": "Executive VP & GM of Mid-Market Group and Small Business Group",
-        "age": 49,
-        "yearBorn": 1976
+        "name": "Mr. Tyler Cozzens",
+        "title": "Executive VP, General Counsel and Corporate Secretary",
+        "age": 57,
+        "yearBorn": 1968
       },
       {
-        "name": "Ms. Laura A. Fennell J.D.",
-        "title": "Executive Officer",
-        "age": 64,
-        "yearBorn": 1961,
-        "totalPay": 1657800
+        "name": "Ms. Caryl Hilliard",
+        "title": "Executive VP and Chief People & Places Officer",
+        "age": 59,
+        "yearBorn": 1966,
+        "totalPay": 1296300
       },
       {
-        "name": "Ms. Sarah Kim",
-        "title": "Executive VP & Chief Customer Success Officer"
+        "name": "Ms. Lauren D. Hotz",
+        "title": "Senior VP & Chief Accounting Officer",
+        "age": 50,
+        "yearBorn": 1975,
+        "totalPay": 1041616
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.54,
-        "industryAvg": 26.91
+        "value": 15.57,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.28,
-        "industryAvg": 4.61
+        "value": 3.29,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
         "value": 3.95,
-        "industryAvg": 4.88
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
@@ -9021,12 +9025,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 28.71,
-        "industryAvg": 17.36
+        "industryAvg": 17.349999999999998
       },
       {
         "metric": "Net Margin",
         "value": 15.959999999999999,
-        "industryAvg": -0.9199999999999999
+        "industryAvg": -0.91
       }
     ]
   }

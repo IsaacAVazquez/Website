@@ -1,10 +1,10 @@
 {
   "symbol": "UBER",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.6864,
-      "ttmPe": 39.11,
-      "marketCap": 134511238600,
-      "psRatio": 2.38,
-      "pbRatio": 4.86,
+      "ttmPe": 38.75,
+      "marketCap": 133246881900,
+      "psRatio": 2.36,
+      "pbRatio": 4.82,
       "pegRatio": 0.18
     },
     "profitability": {
@@ -6507,33 +6507,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.33,
-      "costOfEquity": 15.010000000000002,
+      "wacc": 13.270000000000001,
+      "costOfEquity": 14.96,
       "costOfDebt": 0.86,
       "taxRate": 28.999999999999996,
       "beta": 1.2689,
-      "marketCap": 134511238600
+      "marketCap": 133246881900
     },
     "beta": {
       "beta5y": 1.2689
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 86.99,
-        "high": 87.61,
-        "low": 85.475,
-        "close": 86.57,
-        "volume": 17517200
-      },
-      {
-        "date": "2025-12-02",
-        "open": 86.03,
-        "high": 88.44,
-        "low": 85.63,
-        "close": 87.57,
-        "volume": 18930400
-      },
       {
         "date": "2025-12-03",
         "open": 89.845,
@@ -8533,6 +8517,22 @@
         "low": 64.645,
         "close": 65.96,
         "volume": 15820500
+      },
+      {
+        "date": "2026-12-02",
+        "open": 66.5,
+        "high": 67.09,
+        "low": 65.89,
+        "close": 66.13,
+        "volume": 21543600
+      },
+      {
+        "date": "2026-12-03",
+        "open": 65.2,
+        "high": 65.47,
+        "low": 63.73,
+        "close": 65.34,
+        "volume": 18983900
       }
     ],
     "news": [
@@ -8561,19 +8561,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0a54d078-790a-3283-8d0f-0649b721ad65",
-        "title": "Serve Robotics Launches Autonomous Deliveries in Dallas-Fort Worth Metro Area With Uber Eats",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/serve-robotics-launches-autonomous-deliveries-120046988.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "647a03ed-7d8c-3cc5-94cd-83f3d801bdd6",
         "title": "Serve Robotics Saddles Up for Autonomous Delivery in Dallas-Fort Worth Via Uber Eats",
         "publisher": "GlobeNewswire",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/serve-robotics-saddles-autonomous-delivery-113000233.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0a54d078-790a-3283-8d0f-0649b721ad65",
+        "title": "Serve Robotics Launches Autonomous Deliveries in Dallas-Fort Worth Metro Area With Uber Eats",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/serve-robotics-launches-autonomous-deliveries-120046988.html",
         "type": "STORY"
       },
       {
@@ -8669,34 +8669,37 @@
         "yearBorn": 1974
       },
       {
-        "name": "Mr. Pradeep Parameswaran",
-        "title": "Global Head of Mobility"
-      },
-      {
         "name": "Mr. Praveen Neppalli Naga",
         "title": "Chief Technology Officer"
+      },
+      {
+        "name": "Ms. Jill Hazelbaker",
+        "title": "President & Chief Corporate Affairs Officer",
+        "age": 43,
+        "yearBorn": 1982,
+        "totalPay": 2369988
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.11,
-        "industryAvg": 26.5
+        "value": 38.75,
+        "industryAvg": 25.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.38,
-        "industryAvg": 4.56
+        "value": 2.36,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.86,
-        "industryAvg": 4.84
+        "value": 4.82,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
         "value": 1.8599999999999999,
-        "industryAvg": -0.6799999999999999
+        "industryAvg": -0.67
       },
       {
         "metric": "ROA",
@@ -8716,7 +8719,7 @@
       {
         "metric": "Net Margin",
         "value": 3.47,
-        "industryAvg": -0.9299999999999999
+        "industryAvg": -0.91
       }
     ]
   }

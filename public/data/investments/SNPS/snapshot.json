@@ -1,10 +1,10 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.6605,
-      "ttmPe": 74.21,
-      "marketCap": 80487512350,
-      "psRatio": 8.55,
-      "pbRatio": 2.58,
-      "pegRatio": 0.83
+      "ttmPe": 75.25,
+      "marketCap": 81614149750,
+      "psRatio": 8.67,
+      "pbRatio": 2.62,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 1.77,
@@ -6282,33 +6282,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.9,
-      "costOfEquity": 14.510000000000002,
+      "wacc": 12.8,
+      "costOfEquity": 14.37,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.2073,
-      "marketCap": 80487512350
+      "beta": 1.1927,
+      "marketCap": 81614149750
     },
     "beta": {
-      "beta5y": 1.2073
+      "beta5y": 1.1927
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 446,
-        "high": 447,
-        "low": 429.2,
-        "close": 438.29,
-        "volume": 5307000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 441.56,
-        "high": 453.54,
-        "low": 440.1,
-        "close": 449.35,
-        "volume": 2740900
-      },
       {
         "date": "2025-12-03",
         "open": 445.28,
@@ -8308,6 +8292,22 @@
         "low": 427,
         "close": 435.92,
         "volume": 1986300
+      },
+      {
+        "date": "2026-12-02",
+        "open": 430.15,
+        "high": 432.61,
+        "low": 419.29,
+        "close": 427.35,
+        "volume": 1603200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 424.97,
+        "high": 433.8,
+        "low": 422.01,
+        "close": 425.95,
+        "volume": 1481600
       }
     ],
     "news": [
@@ -8336,11 +8336,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
-        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
-        "publisher": "Verdict",
+        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
+        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
+        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
         "type": "STORY"
       },
       {
@@ -8352,14 +8352,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
-        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
         "title": "US Tightens China Chip Curbs by Targeting Design Software",
         "publisher": "Bloomberg",
@@ -8368,11 +8360,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
-        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
-        "publisher": "Investing.com",
+        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
+        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
+        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
         "type": "STORY"
       },
       {
@@ -8381,6 +8373,14 @@
         "publisher": "Barrons.com",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
+        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
+        "publisher": "Verdict",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
         "type": "STORY"
       },
       {
@@ -8405,10 +8405,6 @@
         "title": "Chief Strategy Officer"
       },
       {
-        "name": "Mr. Raja Tabet",
-        "title": "SVP of Strategic Missions & Technologies"
-      },
-      {
         "name": "Mr. Sassine Ghazi",
         "title": "CEO, President & Director",
         "age": 55,
@@ -8420,6 +8416,10 @@
         "title": "Chief Accounting Officer",
         "age": 54,
         "yearBorn": 1971
+      },
+      {
+        "name": "Mr. Tushar Jain",
+        "title": "Vice President of Investor Relations"
       },
       {
         "name": "Ms. Alessandra Costa",
@@ -8453,18 +8453,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 74.21,
-        "industryAvg": 29.62
+        "value": 75.25,
+        "industryAvg": 29.63
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.55,
-        "industryAvg": 7
+        "value": 8.67,
+        "industryAvg": 7.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.58,
-        "industryAvg": 7.56
+        "value": 2.62,
+        "industryAvg": 7.62
       },
       {
         "metric": "ROE",
@@ -8479,12 +8479,12 @@
       {
         "metric": "Gross Margin",
         "value": 72.57000000000001,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 51.35999999999999,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",

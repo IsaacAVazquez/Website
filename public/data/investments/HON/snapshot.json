@@ -1,10 +1,10 @@
 {
   "symbol": "HON",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 23.4105,
-      "ttmPe": 9.99,
-      "marketCap": 74217458810,
-      "psRatio": 2.42,
-      "pbRatio": 3.31,
+      "ttmPe": 10.14,
+      "marketCap": 75315519220,
+      "psRatio": 2.45,
+      "pbRatio": 3.36,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -6703,33 +6703,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.24,
-      "costOfEquity": 11.129999999999999,
+      "wacc": 9.3,
+      "costOfEquity": 11.17,
       "costOfDebt": 0.86,
       "taxRate": 6,
       "beta": 0.7813,
-      "marketCap": 74217458810
+      "marketCap": 75315519220
     },
     "beta": {
       "beta5y": 0.7813
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 199.5595,
-        "high": 201.5312,
-        "low": 199.2449,
-        "close": 199.4966,
-        "volume": 3070461
-      },
-      {
-        "date": "2025-12-02",
-        "open": 200.1049,
-        "high": 203.1778,
-        "low": 198.7729,
-        "close": 202.5695,
-        "volume": 4269010
-      },
       {
         "date": "2025-12-03",
         "open": 202.7583,
@@ -8729,6 +8713,22 @@
         "low": 226.48,
         "close": 233.86,
         "volume": 2642000
+      },
+      {
+        "date": "2026-12-02",
+        "open": 233.81,
+        "high": 237.48,
+        "low": 232.7,
+        "close": 236.28,
+        "volume": 2315000
+      },
+      {
+        "date": "2026-12-03",
+        "open": 232.89,
+        "high": 238.45,
+        "low": 232,
+        "close": 237.32,
+        "volume": 3163600
       }
     ],
     "news": [
@@ -8781,6 +8781,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
+        "title": "Honeywell Strikes Deal With Activist Investor Elliott, Adds Partner to Board",
+        "publisher": "Investopedia",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/m/eae5f931-de46-349a-97b9-b42260f80e74/honeywell-strikes-deal-with.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "14e5df13-7da2-3ba7-b773-34b9cdc72082",
         "title": "Honeywell, Joby, Fannie Mae & Freddie Mac: Trending Tickers",
         "publisher": "Yahoo Finance Video",
@@ -8797,19 +8805,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
-        "title": "Honeywell Strikes Deal With Activist Investor Elliott, Adds Partner to Board",
-        "publisher": "Investopedia",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/eae5f931-de46-349a-97b9-b42260f80e74/honeywell-strikes-deal-with.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "75d38bd4-ebde-3496-88f8-9b8ccd44f07d",
-        "title": "Honeywell International (HON) Up 6.7% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
+        "uuid": "8f56767b-647b-39f8-bdb1-a18c334b5a17",
+        "title": "Honeywell Stock Is Rising. An Activist Is Joining the Board.",
+        "publisher": "Barrons.com",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/honeywell-international-hon-6-7-153052103.html",
+        "link": "https://finance.yahoo.com/m/8f56767b-647b-39f8-bdb1-a18c334b5a17/honeywell-stock-is-rising.-an.html",
         "type": "STORY"
       }
     ],
@@ -8874,18 +8874,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.99,
-        "industryAvg": 19.32
+        "value": 10.14,
+        "industryAvg": 19.92
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.42,
-        "industryAvg": 1.3
+        "value": 2.45,
+        "industryAvg": 1.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.31,
-        "industryAvg": 2.65
+        "value": 3.36,
+        "industryAvg": 2.73
       },
       {
         "metric": "ROE",

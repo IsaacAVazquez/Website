@@ -1,10 +1,10 @@
 {
   "symbol": "NET",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     },
     "retainedSections": [
       "fundamentals",
@@ -44,9 +44,9 @@
     },
     "fundamentals": {
       "ttmEps": -0.6745,
-      "marketCap": 106322049600,
-      "psRatio": 38.91,
-      "pbRatio": 72.58,
+      "marketCap": 133856376000,
+      "psRatio": 48.98,
+      "pbRatio": 91.38,
       "ttmPe": -1118.24
     },
     "profitability": {
@@ -5824,33 +5824,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.81,
-      "costOfEquity": 15.459999999999999,
+      "wacc": 15.440000000000001,
+      "costOfEquity": 15.98,
       "costOfDebt": 0.08,
       "taxRate": 40,
-      "beta": 1.3264,
-      "marketCap": 106322049600
+      "beta": 1.3994,
+      "marketCap": 133856376000
     },
     "beta": {
-      "beta5y": 1.3264
+      "beta5y": 1.3994
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 197.33,
-        "high": 199.91,
-        "low": 195.14,
-        "close": 197.2,
-        "volume": 2114700
-      },
-      {
-        "date": "2025-12-02",
-        "open": 203.62,
-        "high": 207.18,
-        "low": 200.8,
-        "close": 201.26,
-        "volume": 2493400
-      },
       {
         "date": "2025-12-03",
         "open": 199.7,
@@ -7849,7 +7833,23 @@
         "high": 338.066,
         "low": 323.62,
         "close": 332.5,
-        "volume": 3593800
+        "volume": 3610600
+      },
+      {
+        "date": "2026-12-02",
+        "open": 330.8,
+        "high": 332.48,
+        "low": 320.7,
+        "close": 329.98,
+        "volume": 2671400
+      },
+      {
+        "date": "2026-12-03",
+        "open": 368,
+        "high": 389,
+        "low": 363.09,
+        "close": 373.65,
+        "volume": 9911100
       }
     ],
     "news": [
@@ -7945,7 +7945,7 @@
       },
       {
         "name": "Mr. Mark F. Anderson",
-        "title": "President of Revenue",
+        "title": "Executive Officer",
         "age": 63,
         "yearBorn": 1962,
         "totalPay": 7665
@@ -7995,18 +7995,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "industryAvg": 29.62,
+        "industryAvg": 29.63,
         "value": -1118.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 38.91,
-        "industryAvg": 7
+        "value": 48.98,
+        "industryAvg": 7.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 72.58,
-        "industryAvg": 7.56
+        "value": 91.38,
+        "industryAvg": 7.62
       },
       {
         "metric": "ROE",
@@ -8021,12 +8021,12 @@
       {
         "metric": "Gross Margin",
         "value": 71.21,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 5.57,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",

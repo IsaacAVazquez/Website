@@ -1,10 +1,10 @@
 {
   "symbol": "MO",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.3386,
-      "ttmPe": 22.66,
-      "marketCap": 125858016248,
-      "psRatio": 6.1,
-      "pbRatio": -56.57,
+      "ttmPe": 23.1,
+      "marketCap": 128337239466,
+      "psRatio": 6.22,
+      "pbRatio": -57.68,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -6205,33 +6205,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.31,
-      "costOfEquity": 8.55,
+      "wacc": 7.3999999999999995,
+      "costOfEquity": 8.63,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 24,
       "beta": 0.4556,
-      "marketCap": 125858016248
+      "marketCap": 128337239466
     },
     "beta": {
       "beta5y": 0.4556
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 59,
-        "high": 59.18,
-        "low": 58.7,
-        "close": 59.14,
-        "volume": 7823400
-      },
-      {
-        "date": "2025-12-02",
-        "open": 59.11,
-        "high": 59.35,
-        "low": 58.48,
-        "close": 58.82,
-        "volume": 8318800
-      },
       {
         "date": "2025-12-03",
         "open": 59.01,
@@ -8231,6 +8215,22 @@
         "low": 75.41,
         "close": 75.64,
         "volume": 6204800
+      },
+      {
+        "date": "2026-12-02",
+        "open": 76.48,
+        "high": 77.44,
+        "low": 76.03,
+        "close": 77.34,
+        "volume": 6248000
+      },
+      {
+        "date": "2026-12-03",
+        "open": 76.96,
+        "high": 77.5,
+        "low": 76.51,
+        "close": 77.13,
+        "volume": 5224900
       }
     ],
     "news": [
@@ -8267,14 +8267,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
-        "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
         "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
         "publisher": "Zacks",
@@ -8283,11 +8275,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ae2be766-8f7d-3119-85dd-05c4fbbb61cd",
-        "title": "Needham Initiates Altria Group at Hold",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/needham-initiates-altria-group-hold-105119077.html",
+        "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
+        "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
         "type": "STORY"
       },
       {
@@ -8296,6 +8288,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/intrinsic-calculation-altria-group-inc-140011687.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ae2be766-8f7d-3119-85dd-05c4fbbb61cd",
+        "title": "Needham Initiates Altria Group at Hold",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/needham-initiates-altria-group-hold-105119077.html",
         "type": "STORY"
       },
       {
@@ -8380,18 +8380,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.66,
-        "industryAvg": 21.52
+        "value": 23.1,
+        "industryAvg": 22.34
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.1,
-        "industryAvg": 5.82
+        "value": 6.22,
+        "industryAvg": 6.04
       },
       {
         "metric": "P/B Ratio",
-        "value": -56.57,
-        "industryAvg": 1.98
+        "value": -57.68,
+        "industryAvg": 1.96
       },
       {
         "metric": "ROE",

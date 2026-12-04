@@ -1,10 +1,10 @@
 {
   "symbol": "MSFT",
-  "lastUpdated": "2026-11-28T17:27:54.105227+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-11-28T17:27:54.105227+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 19.1482,
-      "ttmPe": 25.74,
-      "marketCap": 3660396950000,
-      "psRatio": 10.57,
-      "pbRatio": 7.78,
-      "pegRatio": 0.8
+      "ttmPe": 24.39,
+      "marketCap": 3469225970000,
+      "psRatio": 10.01,
+      "pbRatio": 7.37,
+      "pegRatio": 0.75
     },
     "profitability": {
       "roe": 8.02,
@@ -6116,33 +6116,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.04,
-      "costOfEquity": 13.22,
+      "wacc": 13.11,
+      "costOfEquity": 13.309999999999999,
       "costOfDebt": 1.52,
       "taxRate": 20,
-      "beta": 1.0446,
-      "marketCap": 3660396950000
+      "beta": 1.057,
+      "marketCap": 3469225970000
     },
     "beta": {
-      "beta5y": 1.0446
+      "beta5y": 1.057
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 488.44,
-        "high": 489.86,
-        "low": 484.65,
-        "close": 486.74,
-        "volume": 23964000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 486.72,
-        "high": 493.5,
-        "low": 486.32,
-        "close": 490,
-        "volume": 19562700
-      },
       {
         "date": "2025-12-03",
         "open": 476.32,
@@ -8141,7 +8125,23 @@
         "high": 484.8,
         "low": 471.96,
         "close": 475.46,
-        "volume": 34178800
+        "volume": 34237000
+      },
+      {
+        "date": "2026-12-02",
+        "open": 475.95,
+        "high": 478.22,
+        "low": 468.07,
+        "close": 476.54,
+        "volume": 22974200
+      },
+      {
+        "date": "2026-12-03",
+        "open": 470.31,
+        "high": 470.31,
+        "low": 465.51,
+        "close": 467.11,
+        "volume": 20373000
       }
     ],
     "news": [
@@ -8178,19 +8178,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
         "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
         "type": "STORY"
       },
       {
@@ -8290,18 +8290,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.74,
-        "industryAvg": 29.62
+        "value": 24.39,
+        "industryAvg": 29.63
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.57,
-        "industryAvg": 7
+        "value": 10.01,
+        "industryAvg": 7.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.78,
-        "industryAvg": 7.56
+        "value": 7.37,
+        "industryAvg": 7.62
       },
       {
         "metric": "ROE",
@@ -8316,12 +8316,12 @@
       {
         "metric": "Gross Margin",
         "value": 67.78999999999999,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 63.470000000000006,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",

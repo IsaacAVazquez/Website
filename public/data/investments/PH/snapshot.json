@@ -1,10 +1,10 @@
 {
   "symbol": "PH",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 22.1957,
-      "ttmPe": 43.2,
-      "marketCap": 120806280000,
-      "psRatio": 5.39,
-      "pbRatio": 7.57,
+      "ttmPe": 43.28,
+      "marketCap": 121041900000,
+      "psRatio": 5.4,
+      "pbRatio": 7.58,
       "pegRatio": 1.76
     },
     "profitability": {
@@ -6531,33 +6531,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.139999999999999,
-      "costOfEquity": 13.8,
+      "wacc": 12.120000000000001,
+      "costOfEquity": 13.780000000000001,
       "costOfDebt": 0.84,
       "taxRate": 22,
       "beta": 1.117,
-      "marketCap": 120806280000
+      "marketCap": 121041900000
     },
     "beta": {
       "beta5y": 1.117
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 855.72,
-        "high": 865.12,
-        "low": 852.5,
-        "close": 856.12,
-        "volume": 466600
-      },
-      {
-        "date": "2025-12-02",
-        "open": 858.53,
-        "high": 860.97,
-        "low": 851.56,
-        "close": 858.94,
-        "volume": 453300
-      },
       {
         "date": "2025-12-03",
         "open": 863.1,
@@ -8557,6 +8541,22 @@
         "low": 935,
         "close": 958.78,
         "volume": 527000
+      },
+      {
+        "date": "2026-12-02",
+        "open": 958.78,
+        "high": 964.99,
+        "low": 951.01,
+        "close": 955.17,
+        "volume": 615700
+      },
+      {
+        "date": "2026-12-03",
+        "open": 955.4,
+        "high": 969.48,
+        "low": 955,
+        "close": 960.65,
+        "volume": 606000
       }
     ],
     "news": [
@@ -8585,19 +8585,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
-        "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
         "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
+        "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
         "type": "STORY"
       },
       {
@@ -8625,19 +8625,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "55157d6b-29f4-3192-93e4-7d3057390e36",
-        "title": "PH Q1 Earnings Call: Margin Expansion and Aerospace Strength Offset Industrial Weakness",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/ph-q1-earnings-call-margin-183647985.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4aa3fa22-0d89-3432-96cb-c874e085e05f",
         "title": "Mizuho Adjusts Price Target on Parker-Hannifin to $785 From $680, Maintains Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-parker-115616526.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "55157d6b-29f4-3192-93e4-7d3057390e36",
+        "title": "PH Q1 Earnings Call: Margin Expansion and Aerospace Strength Offset Industrial Weakness",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/ph-q1-earnings-call-margin-183647985.html",
         "type": "STORY"
       }
     ],
@@ -8705,18 +8705,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 43.2,
-        "industryAvg": 26.69
+        "value": 43.28,
+        "industryAvg": 27
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.39,
-        "industryAvg": 3.23
+        "value": 5.4,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.57,
-        "industryAvg": 5.83
+        "value": 7.58,
+        "industryAvg": 5.87
       },
       {
         "metric": "ROE",

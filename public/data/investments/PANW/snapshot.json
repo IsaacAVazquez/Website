@@ -1,10 +1,10 @@
 {
   "symbol": "PANW",
-  "lastUpdated": "2026-12-02T06:23:07.143758+00:00",
+  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-02T06:23:07.143758+00:00",
+    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
     "sections": {
-      "price": "2026-12-01"
+      "price": "2026-12-03"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.6166,
-      "ttmPe": 644.78,
-      "marketCap": 325609830000,
-      "psRatio": 26.15,
-      "pbRatio": 11.36,
-      "pegRatio": 29.18
+      "ttmPe": 749.12,
+      "marketCap": 378304290000,
+      "psRatio": 30.38,
+      "pbRatio": 13.2,
+      "pegRatio": 33.9
     },
     "profitability": {
       "roe": 1.72,
@@ -6081,33 +6081,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.31,
-      "costOfEquity": 12.4,
+      "wacc": 12.33,
+      "costOfEquity": 12.41,
       "costOfDebt": 0,
       "taxRate": 40,
-      "beta": 0.941,
-      "marketCap": 325609830000
+      "beta": 0.9412,
+      "marketCap": 378304290000
     },
     "beta": {
-      "beta5y": 0.941
+      "beta5y": 0.9412
     },
     "price": [
-      {
-        "date": "2025-12-01",
-        "open": 189.54,
-        "high": 189.87,
-        "low": 185.62,
-        "close": 187.73,
-        "volume": 6692000
-      },
-      {
-        "date": "2025-12-02",
-        "open": 189.49,
-        "high": 192.08,
-        "low": 188.15,
-        "close": 189.88,
-        "volume": 5874300
-      },
       {
         "date": "2025-12-03",
         "open": 190.08,
@@ -8107,6 +8091,22 @@
         "low": 386.45,
         "close": 397.57,
         "volume": 7737400
+      },
+      {
+        "date": "2026-12-02",
+        "open": 391.63,
+        "high": 407.05,
+        "low": 386.45,
+        "close": 404.58,
+        "volume": 5731500
+      },
+      {
+        "date": "2026-12-03",
+        "open": 446.39,
+        "high": 474.29,
+        "low": 444.91,
+        "close": 461.91,
+        "volume": 20013300
       }
     ],
     "news": [
@@ -8135,20 +8135,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "903b328c-0aa3-377c-bff1-9b907a104577",
-        "title": "Alphabet Traders Look to Developer Event to Shift AI Narrative",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/alphabet-traders-look-developer-event-093534219.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
         "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "903b328c-0aa3-377c-bff1-9b907a104577",
+        "title": "Alphabet Traders Look to Developer Event to Shift AI Narrative",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/alphabet-traders-look-developer-event-093534219.html",
+        "type": "STORY"
       },
       {
         "uuid": "f5b81787-2ebe-34d1-92b0-5caff846147b",
@@ -8175,19 +8175,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "992777e0-468b-3487-8ba6-3fdf32f0f4c1",
-        "title": "Billionaire Stanley Druckenmiller Just Sold One of Wall Street's Hottest Stock-Split Stocks and Is Piling Into a Promising Drugmaker Instead",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/992777e0-468b-3487-8ba6-3fdf32f0f4c1/billionaire-stanley.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "09a680da-9506-38ad-9747-6af408c93d73",
         "title": "Zscaler (ZS) Reports Earnings Tomorrow: What To Expect",
         "publisher": "StockStory",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/zscaler-zs-reports-earnings-tomorrow-070335179.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "992777e0-468b-3487-8ba6-3fdf32f0f4c1",
+        "title": "Billionaire Stanley Druckenmiller Just Sold One of Wall Street's Hottest Stock-Split Stocks and Is Piling Into a Promising Drugmaker Instead",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/m/992777e0-468b-3487-8ba6-3fdf32f0f4c1/billionaire-stanley.html",
         "type": "STORY"
       }
     ],
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 644.78,
-        "industryAvg": 29.38
+        "value": 749.12,
+        "industryAvg": 29.63
       },
       {
         "metric": "P/S Ratio",
-        "value": 26.15,
-        "industryAvg": 6.97
+        "value": 30.38,
+        "industryAvg": 7.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.36,
-        "industryAvg": 7.52
+        "value": 13.2,
+        "industryAvg": 7.62
       },
       {
         "metric": "ROE",
@@ -8278,12 +8278,12 @@
       {
         "metric": "Gross Margin",
         "value": 67.97999999999999,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 12.86,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",
