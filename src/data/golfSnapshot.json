@@ -16,7 +16,7 @@
       "cutLine": null,
       "cutState": "none",
       "cutCount": null,
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "heroStats": {
       "leaderName": "Scottie Scheffler",
@@ -299,25 +299,10 @@
         "movement": 2
       },
       {
-        "playerId": "justin-thomas",
-        "playerName": "Justin Thomas",
-        "country": "USA",
-        "position": "T17",
-        "totalToPar": 2,
-        "today": null,
-        "thru": "—",
-        "status": "Scheduled",
-        "roundScores": [
-          75,
-          71
-        ],
-        "movement": -2
-      },
-      {
         "playerId": "tiger-woods",
         "playerName": "Tiger Woods",
         "country": "USA",
-        "position": "20",
+        "position": "19",
         "totalToPar": 8,
         "today": null,
         "thru": "—",
@@ -325,6 +310,21 @@
         "roundScores": [
           77,
           75
+        ],
+        "movement": -1
+      },
+      {
+        "playerId": "justin-thomas",
+        "playerName": "Justin Thomas",
+        "country": "USA",
+        "position": "-",
+        "totalToPar": 2,
+        "today": null,
+        "thru": "F",
+        "status": "Withdrawn",
+        "roundScores": [
+          75,
+          71
         ],
         "movement": 0
       }
@@ -382,7 +382,7 @@
         "id": "tiger-woods",
         "name": "Tiger Woods",
         "country": "USA",
-        "position": "20"
+        "position": "19"
       },
       {
         "id": "chris-gotterup",
@@ -394,7 +394,7 @@
         "id": "justin-thomas",
         "name": "Justin Thomas",
         "country": "USA",
-        "position": "T17"
+        "position": "-"
       },
       {
         "id": "michael-brennan",
@@ -487,7 +487,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "j-j-spaun": {
       "player": {
@@ -523,7 +523,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "robert-macintyre": {
       "player": {
@@ -559,7 +559,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "rickie-fowler": {
       "player": {
@@ -595,7 +595,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "akshay-bhatia": {
       "player": {
@@ -631,7 +631,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "cameron-young": {
       "player": {
@@ -667,7 +667,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "keegan-bradley": {
       "player": {
@@ -703,7 +703,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "tom-kim": {
       "player": {
@@ -739,7 +739,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "tiger-woods": {
       "player": {
@@ -748,12 +748,12 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "20",
+        "position": "19",
         "totalToPar": 8,
         "today": null,
         "thru": "—",
         "status": "Scheduled",
-        "movement": 0,
+        "movement": -1,
         "nextTeeTime": "11:11 AM EST"
       },
       "roundByRound": [
@@ -775,7 +775,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "chris-gotterup": {
       "player": {
@@ -811,7 +811,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "justin-thomas": {
       "player": {
@@ -820,13 +820,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T17",
+        "position": "-",
         "totalToPar": 2,
         "today": null,
-        "thru": "—",
-        "status": "Scheduled",
-        "movement": -2,
-        "nextTeeTime": "11:22 AM EST"
+        "thru": "F",
+        "status": "Withdrawn",
+        "movement": 0,
+        "nextTeeTime": "10:46 AM EST"
       },
       "roundByRound": [
         {
@@ -847,7 +847,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "michael-brennan": {
       "player": {
@@ -883,7 +883,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "jacob-bridgeman": {
       "player": {
@@ -919,7 +919,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "ryan-gerard": {
       "player": {
@@ -955,7 +955,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "hideki-matsuyama": {
       "player": {
@@ -991,7 +991,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "si-woo-kim": {
       "player": {
@@ -1027,7 +1027,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "sepp-straka": {
       "player": {
@@ -1063,7 +1063,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "matt-fitzpatrick": {
       "player": {
@@ -1099,7 +1099,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "scottie-scheffler": {
       "player": {
@@ -1135,7 +1135,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     },
     "sam-burns": {
       "player": {
@@ -1171,7 +1171,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-04T22:41:51.189Z"
+      "generatedAt": "2026-12-05T08:20:23.168Z"
     }
   }
 }
