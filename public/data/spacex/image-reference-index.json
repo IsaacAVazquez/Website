@@ -756,6 +756,37 @@
       "crew": []
     }
   },
+  "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
+    "launchId": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+    "launchName": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+    "window": "upcoming",
+    "images": {
+      "launch": [
+        {
+          "label": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+          "localPath": "/data/spacex/images/56003ef67adca6f6.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_42_dur_image_20261118092530.jpeg"
+        }
+      ],
+      "patch": [
+        {
+          "label": "Space X Starlink Mission Patch",
+          "localPath": "/data/spacex/images/1927035cad14a77c.png",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/space2520x252_mission_patch_20221011205756.png"
+        }
+      ],
+      "rocket": [],
+      "spacecraft": [],
+      "pad": [
+        {
+          "label": "Orbital Launch Pad 2",
+          "localPath": "/data/spacex/images/71650fb231037f47.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_orbital_launch_mount_b_20241126031254.jpg"
+        }
+      ],
+      "crew": []
+    }
+  },
   "8bf5f61e-a7e1-41e6-aede-7b87e4beebab": {
     "launchId": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
     "launchName": "Falcon 9 Block 5 | CHORUS",
