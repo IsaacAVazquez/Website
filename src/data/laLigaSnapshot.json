@@ -1,8 +1,8 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-04T23:25:24.647Z",
-  "updatedAt": "2026-12-04",
+  "generatedAt": "2026-12-05T08:10:05.005Z",
+  "updatedAt": "2026-12-05",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
     "standings": "https://www.football-data.org/documentation/api",
@@ -1451,7 +1451,7 @@
         "goalsFor": 10,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "fcb": {
       "team": {
@@ -1747,7 +1747,7 @@
         "goalsFor": 18,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "cel": {
       "team": {
@@ -2043,7 +2043,7 @@
         "goalsFor": 2,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "elc": {
       "team": {
@@ -2339,7 +2339,7 @@
         "goalsFor": 6,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "esp": {
       "team": {
@@ -2636,7 +2636,7 @@
         "goalsFor": 4,
         "goalsAgainst": 2
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "get": {
       "team": {
@@ -2932,7 +2932,7 @@
         "goalsFor": 3,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "lev": {
       "team": {
@@ -3228,7 +3228,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "mal": {
       "team": {
@@ -3524,7 +3524,7 @@
         "goalsFor": 6,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "osa": {
       "team": {
@@ -3820,7 +3820,7 @@
         "goalsFor": 4,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "ray": {
       "team": {
@@ -4115,7 +4115,7 @@
         "goalsFor": 4,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "bet": {
       "team": {
@@ -4411,7 +4411,7 @@
         "goalsFor": 5,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "rma": {
       "team": {
@@ -4707,7 +4707,7 @@
         "goalsFor": 13,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "rso": {
       "team": {
@@ -5003,7 +5003,7 @@
         "goalsFor": 6,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "sev": {
       "team": {
@@ -5299,7 +5299,7 @@
         "goalsFor": 8,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "val": {
       "team": {
@@ -5595,7 +5595,7 @@
         "goalsFor": 4,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "vil": {
       "team": {
@@ -5891,7 +5891,7 @@
         "goalsFor": 8,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "ala": {
       "team": {
@@ -6188,7 +6188,7 @@
         "goalsFor": 8,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "ath": {
       "team": {
@@ -6483,7 +6483,7 @@
         "goalsFor": 11,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "dep": {
       "team": {
@@ -6779,7 +6779,7 @@
         "goalsFor": 4,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     },
     "san": {
       "team": {
@@ -7075,7 +7075,7 @@
         "goalsFor": 10,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-04T23:25:24.647Z"
+      "generatedAt": "2026-12-05T08:10:05.005Z"
     }
   }
 }
