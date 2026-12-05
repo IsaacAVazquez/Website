@@ -1,10 +1,10 @@
 {
   "symbol": "FTNT",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0755,
-      "ttmPe": 47.31,
-      "marketCap": 106738800000,
-      "psRatio": 13.54,
-      "pbRatio": 47.51,
-      "pegRatio": 1.24
+      "ttmPe": 57.96,
+      "marketCap": 130764200000,
+      "psRatio": 16.59,
+      "pbRatio": 58.2,
+      "pegRatio": 1.52
     },
     "profitability": {
       "roe": 33.47,
@@ -5905,25 +5905,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.690000000000001,
-      "costOfEquity": 12.75,
+      "wacc": 12.479999999999999,
+      "costOfEquity": 12.53,
       "costOfDebt": 0.6,
       "taxRate": 16,
-      "beta": 0.9843,
-      "marketCap": 106738800000
+      "beta": 0.956,
+      "marketCap": 130764200000
     },
     "beta": {
-      "beta5y": 0.9843
+      "beta5y": 0.956
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 82.21,
-        "high": 82.96,
-        "low": 81.42,
-        "close": 82.76,
-        "volume": 5133700
-      },
       {
         "date": "2025-12-04",
         "open": 82.98,
@@ -7930,7 +7922,15 @@
         "high": 170.31,
         "low": 157.76,
         "close": 164.58,
-        "volume": 10555400
+        "volume": 10565900
+      },
+      {
+        "date": "2026-12-04",
+        "open": 171.17,
+        "high": 179.28,
+        "low": 168.7,
+        "close": 178.25,
+        "volume": 9773600
       }
     ],
     "news": [
@@ -8072,18 +8072,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.31,
-        "industryAvg": 29.38
+        "value": 57.96,
+        "industryAvg": 28.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.54,
-        "industryAvg": 6.97
+        "value": 16.59,
+        "industryAvg": 6.88
       },
       {
         "metric": "P/B Ratio",
-        "value": 47.51,
-        "industryAvg": 7.52
+        "value": 58.2,
+        "industryAvg": 7.42
       },
       {
         "metric": "ROE",
@@ -8098,12 +8098,12 @@
       {
         "metric": "Gross Margin",
         "value": 78.95,
-        "industryAvg": 51.55
+        "industryAvg": 51.54
       },
       {
         "metric": "EBITDA Margin",
         "value": 38.37,
-        "industryAvg": 37.059999999999995
+        "industryAvg": 37.07
       },
       {
         "metric": "Net Margin",

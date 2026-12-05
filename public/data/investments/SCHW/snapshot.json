@@ -1,10 +1,10 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 15.95,
-      "marketCap": 161579145200,
-      "psRatio": 5.97,
-      "pbRatio": 3.14,
-      "pegRatio": 0.55
+      "ttmPe": 15.33,
+      "marketCap": 155340634888,
+      "psRatio": 5.74,
+      "pbRatio": 3.02,
+      "pegRatio": 0.53
     },
     "profitability": {
       "roe": 5.53,
@@ -6240,25 +6240,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.81,
-      "costOfEquity": 10.56,
+      "wacc": 8.82,
+      "costOfEquity": 10.639999999999999,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7085,
-      "marketCap": 161579145200
+      "beta": 0.7131,
+      "marketCap": 155340634888
     },
     "beta": {
-      "beta5y": 0.7085
+      "beta5y": 0.7131
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 92.02,
-        "high": 94.02,
-        "low": 91.6,
-        "close": 93.99,
-        "volume": 9688300
-      },
       {
         "date": "2025-12-04",
         "open": 94.12,
@@ -8266,17 +8258,17 @@
         "low": 89.73,
         "close": 90.53,
         "volume": 10022400
+      },
+      {
+        "date": "2026-12-04",
+        "open": 91.31,
+        "high": 91.52,
+        "low": 89.34,
+        "close": 89.89,
+        "volume": 10692100
       }
     ],
     "news": [
-      {
-        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
-        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
-        "type": "STORY"
-      },
       {
         "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
         "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
@@ -8286,19 +8278,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "f279374e-b88f-36fd-804a-55cef6678dcd",
-        "title": "Tariffs, Trump, and Turmoil",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/m/f279374e-b88f-36fd-804a-55cef6678dcd/tariffs%2C-trump%2C-and-turmoil.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
         "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
+        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f279374e-b88f-36fd-804a-55cef6678dcd",
+        "title": "Tariffs, Trump, and Turmoil",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/m/f279374e-b88f-36fd-804a-55cef6678dcd/tariffs%2C-trump%2C-and-turmoil.html",
         "type": "STORY"
       },
       {
@@ -8334,11 +8334,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "06d1444e-b766-3a02-a4ab-bbb55bbbc47c",
-        "title": "Update On TD Bank; Up 0.6% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
-        "publisher": "MT Newswires",
+        "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
+        "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
+        "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/td-bank-0-6-u-121826487.html",
+        "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
         "type": "STORY"
       },
       {
@@ -8411,18 +8411,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.95,
-        "industryAvg": 13.86
+        "value": 15.33,
+        "industryAvg": 13.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.97,
-        "industryAvg": 1.94
+        "value": 5.74,
+        "industryAvg": 1.87
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.14,
-        "industryAvg": 2.24
+        "value": 3.02,
+        "industryAvg": 2.16
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 26.14,
-      "marketCap": 114548636623,
-      "psRatio": 16.43,
-      "pbRatio": 4.31,
+      "ttmPe": 26.19,
+      "marketCap": 114764203483,
+      "psRatio": 16.46,
+      "pbRatio": 4.32,
       "pegRatio": 1.61
     },
     "profitability": {
@@ -5611,25 +5611,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.15,
-      "costOfEquity": 6.3,
+      "wacc": 6.260000000000001,
+      "costOfEquity": 6.419999999999999,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1722,
-      "marketCap": 114548636623
+      "beta": 0.1719,
+      "marketCap": 114764203483
     },
     "beta": {
-      "beta5y": 0.1722
+      "beta5y": 0.1719
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 276.05,
-        "high": 279.81,
-        "low": 273.12,
-        "close": 274.34,
-        "volume": 1847500
-      },
       {
         "date": "2025-12-04",
         "open": 275.97,
@@ -7637,6 +7629,14 @@
         "low": 316.77,
         "close": 317.08,
         "volume": 1584300
+      },
+      {
+        "date": "2026-12-04",
+        "open": 320.87,
+        "high": 323.44,
+        "low": 317.52,
+        "close": 319.43,
+        "volume": 1682700
       }
     ],
     "news": [
@@ -7657,19 +7657,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
-        "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
-        "publisher": "CoinDesk",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/m/3d0293bd-a346-3599-9053-cd40e908fe56/cme%27s-xrp-futures-have-pulled.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
         "title": "XRP futures bag $19M on launch day",
         "publisher": "TheStreet",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
+        "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
+        "publisher": "CoinDesk",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/m/3d0293bd-a346-3599-9053-cd40e908fe56/cme%27s-xrp-futures-have-pulled.html",
         "type": "STORY"
       },
       {
@@ -7681,19 +7681,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6fb8f08d-bdea-3a06-84de-d9f87aeb542f",
-        "title": "Here's Why We Think CME Group (NASDAQ:CME) Might Deserve Your Attention Today",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/heres-why-think-cme-group-110053430.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "46b7a220-ca41-30c8-bbc7-9560f27e7ff6",
         "title": "Market Chatter: CME Group in Talks to Add Hong Kong to Aluminum Delivery Network",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/market-chatter-cme-group-talks-172140861.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6fb8f08d-bdea-3a06-84de-d9f87aeb542f",
+        "title": "Here's Why We Think CME Group (NASDAQ:CME) Might Deserve Your Attention Today",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/heres-why-think-cme-group-110053430.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.14,
-        "industryAvg": 26.39
+        "value": 26.19,
+        "industryAvg": 26.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.43,
-        "industryAvg": 8.1
+        "value": 16.46,
+        "industryAvg": 8.11
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.31,
-        "industryAvg": 4.57
+        "value": 4.32,
+        "industryAvg": 4.56
       },
       {
         "metric": "ROE",

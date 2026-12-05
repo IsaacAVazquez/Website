@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -39,12 +39,12 @@
       "longName": "Marvell Technology, Inc."
     },
     "fundamentals": {
-      "ttmEps": 3.0369,
-      "ttmPe": 50.6,
-      "marketCap": 134737856000,
-      "psRatio": 14.26,
-      "pbRatio": 7.27,
-      "pegRatio": 1.02
+      "ttmEps": 1.5871,
+      "ttmPe": 95.72,
+      "marketCap": 133376980000,
+      "psRatio": 14.11,
+      "pbRatio": 7.2,
+      "pegRatio": 1.31
     },
     "profitability": {
       "roe": 1.68,
@@ -81,7 +81,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 49.419999999999995
+        "yoyGrowth": -65.86
       }
     ],
     "income_statement": {
@@ -5955,25 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 22.5,
-      "costOfEquity": 23.34,
+      "wacc": 22.259999999999998,
+      "costOfEquity": 23.09,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.3185,
-      "marketCap": 134737856000
+      "beta": 2.3115,
+      "marketCap": 133376980000
     },
     "beta": {
-      "beta5y": 2.3185
+      "beta5y": 2.3115
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 100.04,
-        "high": 102.11,
-        "low": 95.79,
-        "close": 100.2,
-        "volume": 52833700
-      },
       {
         "date": "2025-12-04",
         "open": 99.41,
@@ -7980,7 +7972,15 @@
         "high": 165.76,
         "low": 155.51,
         "close": 161.45,
-        "volume": 35934900
+        "volume": 36056900
+      },
+      {
+        "date": "2026-12-04",
+        "open": 152.26,
+        "high": 155.09,
+        "low": 147.83,
+        "close": 151.91,
+        "volume": 28971100
       }
     ],
     "news": [
@@ -8025,19 +8025,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
-        "title": "3 Hyped Up  Stocks with Mounting Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
         "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
         "publisher": "Zacks",
         "reportDate": "2025-05-26",
         "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
+        "title": "3 Hyped Up  Stocks with Mounting Challenges",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
         "type": "STORY"
       },
       {
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 50.6,
-        "industryAvg": 18.87
+        "value": 95.72,
+        "industryAvg": 17.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.26,
-        "industryAvg": 9.25
+        "value": 14.11,
+        "industryAvg": 8.66
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.27,
-        "industryAvg": 8.42
+        "value": 7.2,
+        "industryAvg": 7.88
       },
       {
         "metric": "ROE",

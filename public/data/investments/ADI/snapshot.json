@@ -1,10 +1,10 @@
 {
   "symbol": "ADI",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.2297,
-      "ttmPe": 36.09,
-      "marketCap": 178199300116,
-      "psRatio": 12.84,
-      "pbRatio": 5.31,
-      "pegRatio": 0.32
+      "ttmPe": 34.22,
+      "marketCap": 168980180876,
+      "psRatio": 12.17,
+      "pbRatio": 5.04,
+      "pegRatio": 0.3
     },
     "profitability": {
       "roe": 3.9800000000000004,
@@ -6102,25 +6102,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.66,
-      "costOfEquity": 15.370000000000001,
+      "wacc": 14.580000000000002,
+      "costOfEquity": 15.32,
       "costOfDebt": 0.97,
       "taxRate": 13,
-      "beta": 1.3151,
-      "marketCap": 178199300116
+      "beta": 1.3149,
+      "marketCap": 168980180876
     },
     "beta": {
-      "beta5y": 1.3151
+      "beta5y": 1.3149
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 274.49,
-        "high": 278.78,
-        "low": 271.58,
-        "close": 278.24,
-        "volume": 4203100
-      },
       {
         "date": "2025-12-04",
         "open": 277.36,
@@ -8128,6 +8120,14 @@
         "low": 350.01,
         "close": 365.89,
         "volume": 3978000
+      },
+      {
+        "date": "2026-12-04",
+        "open": 353.1,
+        "high": 358.97,
+        "low": 349.9,
+        "close": 350.09,
+        "volume": 4084500
       }
     ],
     "news": [
@@ -8180,19 +8180,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "65e9ae31-50a3-3afc-be78-09c46be08d27",
-        "title": "Analog Devices to Participate in Bernstein Strategic Decisions Conference",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/analog-devices-participate-bernstein-strategic-200000274.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e475f2ac-cd94-38a1-812b-ee573876a8ee",
         "title": "JPMorgan Reaffirms $300 Price Target for Analog Devices After Strong Q2",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/jpmorgan-reaffirms-300-price-target-082801242.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "65e9ae31-50a3-3afc-be78-09c46be08d27",
+        "title": "Analog Devices to Participate in Bernstein Strategic Decisions Conference",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/analog-devices-participate-bernstein-strategic-200000274.html",
         "type": "STORY"
       },
       {
@@ -8204,11 +8204,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "4fbba8b0-da15-3c03-ab7c-5e1942f29f06",
-        "title": "UBS Lowers Analog Devices (ADI) Price Target, Keeps Buy Rating",
+        "uuid": "5ead9e7d-2158-3a29-857d-bd0cb801f5f4",
+        "title": "Morgan Stanley Maintains a Buy Rating on Analog Devices (ADI), Cuts PT",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/news/ubs-lowers-analog-devices-adi-194048708.html",
+        "link": "https://finance.yahoo.com/news/morgan-stanley-maintains-buy-rating-094831412.html",
         "type": "STORY"
       }
     ],
@@ -8281,18 +8281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.09,
-        "industryAvg": 18.87
+        "value": 34.22,
+        "industryAvg": 17.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.84,
-        "industryAvg": 9.25
+        "value": 12.17,
+        "industryAvg": 8.66
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.31,
-        "industryAvg": 8.42
+        "value": 5.04,
+        "industryAvg": 7.88
       },
       {
         "metric": "ROE",

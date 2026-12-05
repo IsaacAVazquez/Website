@@ -1,11 +1,14 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
-    }
+      "price": "2026-12-04"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 11.32,
-      "marketCap": 90644440000,
-      "psRatio": 3,
-      "pbRatio": 1.36,
-      "pegRatio": 1.08
+      "ttmPe": 11.04,
+      "marketCap": 88369760000,
+      "psRatio": 2.92,
+      "pbRatio": 1.33,
+      "pegRatio": 1.05
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5830,25 +5833,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.83,
-      "costOfEquity": 13.059999999999999,
+      "wacc": 8.780000000000001,
+      "costOfEquity": 13.08,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0244,
-      "marketCap": 90644440000
+      "beta": 1.0271,
+      "marketCap": 88369760000
     },
     "beta": {
-      "beta5y": 1.0244
+      "beta5y": 1.0271
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 49.96,
-        "high": 50.96,
-        "low": 49.79,
-        "close": 50.93,
-        "volume": 9578400
-      },
       {
         "date": "2025-12-04",
         "open": 50.95,
@@ -7856,6 +7851,14 @@
         "low": 56.21,
         "close": 56.94,
         "volume": 7180700
+      },
+      {
+        "date": "2026-12-04",
+        "open": 57.3,
+        "high": 57.46,
+        "low": 56.53,
+        "close": 56.72,
+        "volume": 6430100
       }
     ],
     "news": [
@@ -7876,19 +7879,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
-        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d119e81-aafb-368f-9975-7bef99a50a08",
         "title": "Bank Honored for Financial Literacy, Support to High School for Teen Moms",
         "publisher": "ACCESS Newswire",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/bank-honored-financial-literacy-support-140000123.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
+        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
         "type": "STORY"
       },
       {
@@ -7924,19 +7927,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1c4ace91-bde0-3d00-ad69-392883db971c",
-        "title": "Oppenheimer Adjusts Price Target on U.S. Bancorp to $63 From $59, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-15",
-        "link": "https://finance.yahoo.com/news/oppenheimer-adjusts-price-target-u-104520418.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d31b2fb1-3c25-3cf4-ab04-90ffb7d23d8d",
         "title": "TD Cowen Initiates U.S. Bancorp at Buy With $60 Price Target",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-15",
         "link": "https://finance.yahoo.com/news/td-cowen-initiates-u-bancorp-100544819.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1c4ace91-bde0-3d00-ad69-392883db971c",
+        "title": "Oppenheimer Adjusts Price Target on U.S. Bancorp to $63 From $59, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-15",
+        "link": "https://finance.yahoo.com/news/oppenheimer-adjusts-price-target-u-104520418.html",
         "type": "STORY"
       }
     ],

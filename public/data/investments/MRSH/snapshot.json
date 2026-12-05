@@ -1,10 +1,10 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.29,
-      "marketCap": 100340266766,
-      "psRatio": 3.53,
-      "pbRatio": 6.84,
-      "pegRatio": 2.19
+      "ttmPe": 25.79,
+      "marketCap": 102346501608,
+      "psRatio": 3.6,
+      "pbRatio": 6.97,
+      "pegRatio": 2.23
     },
     "profitability": {
       "roe": 5.41,
@@ -3678,25 +3678,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.340000000000001,
-      "costOfEquity": 8.780000000000001,
+      "wacc": 7.42,
+      "costOfEquity": 8.85,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4851,
-      "marketCap": 100340266766
+      "beta": 0.4845,
+      "marketCap": 102346501608
     },
     "beta": {
-      "beta5y": 0.4851
+      "beta5y": 0.4845
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 183.29,
-        "high": 184.78,
-        "low": 182.79,
-        "close": 183.87,
-        "volume": 2394400
-      },
       {
         "date": "2025-12-04",
         "open": 184.16,
@@ -5704,23 +5696,31 @@
         "low": 210.22,
         "close": 213.47,
         "volume": 1774900
+      },
+      {
+        "date": "2026-12-04",
+        "open": 217.73,
+        "high": 219.9,
+        "low": 214.98,
+        "close": 215.28,
+        "volume": 1934800
       }
     ],
     "news": [
-      {
-        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
-        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-19",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
-        "type": "STORY"
-      },
       {
         "uuid": "cb38c028-4465-3a17-b3b6-be65defe0342",
         "title": "2 Oversold Stocks Primed to Rebound and 1 Facing Challenges",
         "publisher": "StockStory",
         "reportDate": "2026-01-19",
         "link": "https://finance.yahoo.com/news/2-oversold-stocks-primed-rebound-043639375.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
+        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-19",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
         "type": "STORY"
       },
       {
@@ -5748,11 +5748,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
-        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
+        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
+        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
+        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
         "type": "STORY"
       },
       {
@@ -5764,19 +5764,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
-        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
+        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
+        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "04061779-be28-3eeb-b473-e9f9e6a93ba0",
-        "title": "Marsh (MRSH) Reports Next Week: Wall Street Expects Earnings Growth",
-        "publisher": "Zacks",
-        "reportDate": "2026-01-22",
-        "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
+        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
         "type": "STORY"
       },
       {
@@ -5785,6 +5777,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-22",
         "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "04061779-be28-3eeb-b473-e9f9e6a93ba0",
+        "title": "Marsh (MRSH) Reports Next Week: Wall Street Expects Earnings Growth",
+        "publisher": "Zacks",
+        "reportDate": "2026-01-22",
+        "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
         "type": "STORY"
       }
     ],
@@ -5807,7 +5807,7 @@
         "yearBorn": 1972
       },
       {
-        "name": "Mr. John Quinlan Doyle",
+        "name": "Mr. John Q. Doyle",
         "title": "President, CEO & Director",
         "age": 61,
         "yearBorn": 1964,
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.29,
-        "industryAvg": 24.09
+        "value": 25.79,
+        "industryAvg": 25.07
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.53,
-        "industryAvg": 3.46
+        "value": 3.6,
+        "industryAvg": 3.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.84,
-        "industryAvg": 4.42
+        "value": 6.97,
+        "industryAvg": 4.48
       },
       {
         "metric": "ROE",

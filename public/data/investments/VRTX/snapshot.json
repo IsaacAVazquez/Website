@@ -1,10 +1,10 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 33.43,
+      "ttmPe": 35.21,
       "pegRatio": 3.82,
-      "marketCap": 131763300898,
-      "psRatio": 10.17,
-      "pbRatio": 6.3
+      "marketCap": 138763059884,
+      "psRatio": 10.71,
+      "pbRatio": 6.64
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,25 +5661,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.65,
-      "costOfEquity": 6.950000000000001,
+      "wacc": 6.7299999999999995,
+      "costOfEquity": 7.02,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2539,
-      "marketCap": 131763300898
+      "beta": 0.2485,
+      "marketCap": 138763059884
     },
     "beta": {
-      "beta5y": 0.2539
+      "beta5y": 0.2485
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 440.31,
-        "high": 463.85,
-        "low": 439.35,
-        "close": 463.13,
-        "volume": 2542200
-      },
       {
         "date": "2025-12-04",
         "open": 462,
@@ -7687,6 +7679,14 @@
         "low": 526.12,
         "close": 532.75,
         "volume": 1050100
+      },
+      {
+        "date": "2026-12-04",
+        "open": 536.29,
+        "high": 548.42,
+        "low": 533.49,
+        "close": 547.34,
+        "volume": 1247300
       }
     ],
     "news": [
@@ -7707,6 +7707,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
+        "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/m/2a52960f-5f7d-319d-8850-8de18c4df34b/stock-market-today%3A-dow.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "bb8a4622-9ea5-346d-9b42-b1d653307b4a",
         "title": "Stocks to Watch Recap: Palantir, Ford, Mattel, DoorDash",
         "publisher": "The Wall Street Journal",
@@ -7721,14 +7729,6 @@
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
         "type": "VIDEO"
-      },
-      {
-        "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
-        "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/m/2a52960f-5f7d-319d-8850-8de18c4df34b/stock-market-today%3A-dow.html",
-        "type": "STORY"
       },
       {
         "uuid": "f9f53c24-fd35-3af4-8128-7145d69de473",
@@ -7839,43 +7839,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.43,
-        "industryAvg": 23.12
+        "value": 35.21,
+        "industryAvg": 23.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.17,
-        "industryAvg": 11.23
+        "value": 10.71,
+        "industryAvg": 11.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.3,
-        "industryAvg": 4.78
+        "value": 6.64,
+        "industryAvg": 4.93
       },
       {
         "metric": "ROE",
         "value": 3.18,
-        "industryAvg": -18.099999999999998
+        "industryAvg": -18.21
       },
       {
         "metric": "ROA",
         "value": 2.17,
-        "industryAvg": -10.91
+        "industryAvg": -10.97
       },
       {
         "metric": "Gross Margin",
         "value": 84.71,
-        "industryAvg": 82.15
+        "industryAvg": 82.16
       },
       {
         "metric": "EBITDA Margin",
         "value": 25.83,
-        "industryAvg": -29.43
+        "industryAvg": -29.53
       },
       {
         "metric": "Net Margin",
         "value": 19,
-        "industryAvg": -32.24
+        "industryAvg": -32.37
       }
     ]
   }

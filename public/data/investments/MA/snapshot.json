@@ -1,10 +1,10 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 47.8,
-      "marketCap": 577419660000,
-      "psRatio": 15.91,
-      "pbRatio": 85.51,
+      "ttmPe": 48.28,
+      "marketCap": 583216380000,
+      "psRatio": 16.07,
+      "pbRatio": 86.36,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5641,25 +5641,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.26,
-      "costOfEquity": 10.65,
+      "wacc": 10.299999999999999,
+      "costOfEquity": 10.69,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7204,
-      "marketCap": 577419660000
+      "beta": 0.7198,
+      "marketCap": 583216380000
     },
     "beta": {
-      "beta5y": 0.7204
+      "beta5y": 0.7198
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 547.32,
-        "high": 555.07,
-        "low": 546.5,
-        "close": 553.73,
-        "volume": 2687900
-      },
       {
         "date": "2025-12-04",
         "open": 557.03,
@@ -7667,6 +7659,14 @@
         "low": 657.16,
         "close": 666.83,
         "volume": 2412600
+      },
+      {
+        "date": "2026-12-04",
+        "open": 673.86,
+        "high": 676.49,
+        "low": 664.48,
+        "close": 668.06,
+        "volume": 2337400
       }
     ],
     "news": [
@@ -7735,19 +7735,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
-        "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
         "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
         "publisher": "MT Newswires",
         "reportDate": "2025-06-04",
         "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
+        "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-04",
+        "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
         "type": "STORY"
       }
     ],
@@ -7817,18 +7817,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.8,
-        "industryAvg": 23.16
+        "value": 48.28,
+        "industryAvg": 23.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.91,
-        "industryAvg": 5.46
+        "value": 16.07,
+        "industryAvg": 5.48
       },
       {
         "metric": "P/B Ratio",
-        "value": 85.51,
-        "industryAvg": 5.98
+        "value": 86.36,
+        "industryAvg": 6.04
       },
       {
         "metric": "ROE",

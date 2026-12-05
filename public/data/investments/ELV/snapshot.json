@@ -1,10 +1,10 @@
 {
   "symbol": "ELV",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.4569,
-      "ttmPe": 16.06,
-      "pegRatio": 0.89,
-      "marketCap": 81399300435,
-      "psRatio": 0.4,
-      "pbRatio": 1.82
+      "ttmPe": 16.58,
+      "pegRatio": 0.92,
+      "marketCap": 84059662544,
+      "psRatio": 0.42,
+      "pbRatio": 1.88
     },
     "profitability": {
       "roe": 3.05,
@@ -5210,25 +5210,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.290000000000001,
-      "costOfEquity": 9.719999999999999,
+      "wacc": 7.39,
+      "costOfEquity": 9.77,
       "costOfDebt": 1.16,
       "taxRate": 25,
-      "beta": 0.603,
-      "marketCap": 81399300435
+      "beta": 0.6024,
+      "marketCap": 84059662544
     },
     "beta": {
-      "beta5y": 0.603
+      "beta5y": 0.6024
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 332.03,
-        "high": 334.97,
-        "low": 329.63,
-        "close": 330.75,
-        "volume": 1691800
-      },
       {
         "date": "2025-12-04",
         "open": 330.74,
@@ -7236,6 +7228,14 @@
         "low": 378.98,
         "close": 387.47,
         "volume": 1256500
+      },
+      {
+        "date": "2026-12-04",
+        "open": 391.38,
+        "high": 392.99,
+        "low": 387.07,
+        "close": 388.96,
+        "volume": 1029900
       }
     ],
     "news": [
@@ -7304,19 +7304,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1a762e27-ea8c-35f7-b55f-93be8e209562",
-        "title": "1 S&P 500 Stock to Own for Decades and 2 to Ignore",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/1-p-500-stock-own-043936277.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6b9d1eaf-da89-3f7d-9300-45c919f0806f",
         "title": "Top Analyst Reports for Walmart, Palantir & Uber",
         "publisher": "Zacks",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-walmart-palantir-210700298.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1a762e27-ea8c-35f7-b55f-93be8e209562",
+        "title": "1 S&P 500 Stock to Own for Decades and 2 to Ignore",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/1-p-500-stock-own-043936277.html",
         "type": "STORY"
       }
     ],
@@ -7384,18 +7384,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.06,
-        "industryAvg": 15.99
+        "value": 16.58,
+        "industryAvg": 16.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.4,
-        "industryAvg": 0.38
+        "value": 0.42,
+        "industryAvg": 0.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.82,
-        "industryAvg": 2.15
+        "value": 1.88,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

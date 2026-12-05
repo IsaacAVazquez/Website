@@ -1,10 +1,10 @@
 {
   "symbol": "REGN",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.2973,
-      "ttmPe": 21.59,
-      "pegRatio": 0.61,
-      "marketCap": 101107622000,
-      "psRatio": 5.98,
-      "pbRatio": 3.02
+      "ttmPe": 22.49,
+      "pegRatio": 0.63,
+      "marketCap": 105348056000,
+      "psRatio": 6.24,
+      "pbRatio": 3.14
     },
     "profitability": {
       "roe": 5.9799999999999995,
@@ -5895,25 +5895,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.52,
-      "costOfEquity": 5.66,
+      "wacc": 5.609999999999999,
+      "costOfEquity": 5.75,
       "costOfDebt": 0.38999999999999996,
       "taxRate": 15,
-      "beta": 0.0914,
-      "marketCap": 101107622000
+      "beta": 0.0864,
+      "marketCap": 105348056000
     },
     "beta": {
-      "beta5y": 0.0914
+      "beta5y": 0.0864
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 730.36,
-        "high": 744.23,
-        "low": 720.07,
-        "close": 723.67,
-        "volume": 1238500
-      },
       {
         "date": "2025-12-04",
         "open": 732.45,
@@ -7921,23 +7913,31 @@
         "low": 985.01,
         "close": 1001.37,
         "volume": 628700
+      },
+      {
+        "date": "2026-12-04",
+        "open": 1011.14,
+        "high": 1022.69,
+        "low": 1002,
+        "close": 1018.84,
+        "volume": 985800
       }
     ],
     "news": [
-      {
-        "uuid": "aeaafdcd-7d73-3a09-a3c2-004f2810e27a",
-        "title": "Sector Update: Health Care Stocks Rise in Afternoon Trading",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-15",
-        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-175408390.html",
-        "type": "STORY"
-      },
       {
         "uuid": "a1261d76-bd14-306c-8ca0-f1dd4ac1adaf",
         "title": "Sector Update: Health Care Stocks Rise in Late Afternoon Trading",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-15",
         "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-195050024.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "aeaafdcd-7d73-3a09-a3c2-004f2810e27a",
+        "title": "Sector Update: Health Care Stocks Rise in Afternoon Trading",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-15",
+        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-175408390.html",
         "type": "STORY"
       },
       {
@@ -7973,19 +7973,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a15e3647-b6c1-34e2-86ad-b1f5d1a28efb",
-        "title": "Alnylam Q1 Earnings Beat Estimates, Product Revenues Rise Y/Y",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/alnylam-q1-earnings-beat-estimates-145100032.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9f33622c-258b-3263-82b6-5b6151f9d673",
         "title": "Jim Cramer on Regeneron Pharmaceuticals, Inc. (REGN): ‘Arguably The Most Innovative Biopharma Company I’ve Seen In The Last Two Decades’",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/jim-cramer-regeneron-pharmaceuticals-inc-194014134.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a15e3647-b6c1-34e2-86ad-b1f5d1a28efb",
+        "title": "Alnylam Q1 Earnings Beat Estimates, Product Revenues Rise Y/Y",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/alnylam-q1-earnings-beat-estimates-145100032.html",
         "type": "STORY"
       },
       {
@@ -8068,43 +8068,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.59,
-        "industryAvg": 23.12
+        "value": 22.49,
+        "industryAvg": 23.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.98,
-        "industryAvg": 11.23
+        "value": 6.24,
+        "industryAvg": 11.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.02,
-        "industryAvg": 4.78
+        "value": 3.14,
+        "industryAvg": 4.93
       },
       {
         "metric": "ROE",
         "value": 5.9799999999999995,
-        "industryAvg": -18.099999999999998
+        "industryAvg": -18.21
       },
       {
         "metric": "ROA",
         "value": 4.52,
-        "industryAvg": -10.91
+        "industryAvg": -10.97
       },
       {
         "metric": "Gross Margin",
         "value": 88.79,
-        "industryAvg": 82.15
+        "industryAvg": 82.16
       },
       {
         "metric": "EBITDA Margin",
         "value": 47.22,
-        "industryAvg": -29.43
+        "industryAvg": -29.53
       },
       {
         "metric": "Net Margin",
         "value": 38.09,
-        "industryAvg": -32.24
+        "industryAvg": -32.37
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "CVS",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6027,
-      "ttmPe": 9.42,
-      "pegRatio": 0.06,
-      "marketCap": 103680000000,
-      "psRatio": 0.25,
-      "pbRatio": 1.29
+      "ttmPe": 10,
+      "pegRatio": 0.07,
+      "marketCap": 110144000000,
+      "psRatio": 0.26,
+      "pbRatio": 1.37
     },
     "profitability": {
       "roe": 2.71,
@@ -5798,25 +5798,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.7,
-      "costOfEquity": 9.29,
+      "wacc": 5.84,
+      "costOfEquity": 9.31,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 24,
-      "beta": 0.549,
-      "marketCap": 103680000000
+      "beta": 0.5428,
+      "marketCap": 110144000000
     },
     "beta": {
-      "beta5y": 0.549
+      "beta5y": 0.5428
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 77.87,
-        "high": 77.88,
-        "low": 75,
-        "close": 75,
-        "volume": 8164500
-      },
       {
         "date": "2025-12-04",
         "open": 75.12,
@@ -7824,17 +7816,17 @@
         "low": 83.85,
         "close": 85.31,
         "volume": 12166400
+      },
+      {
+        "date": "2026-12-04",
+        "open": 86.43,
+        "high": 86.75,
+        "low": 85.54,
+        "close": 86.05,
+        "volume": 9202700
       }
     ],
     "news": [
-      {
-        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
-        "title": "3 things we've learned from healthcare earnings",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
-        "type": "VIDEO"
-      },
       {
         "uuid": "51553283-f460-34be-9ced-b04dec0abc5b",
         "title": "Why Eli Lilly, Viking Therapeutics, and Novo Nordisk Stocks All Popped Friday",
@@ -7842,6 +7834,14 @@
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/51553283-f460-34be-9ced-b04dec0abc5b/why-eli-lilly%2C-viking.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
+        "title": "3 things we've learned from healthcare earnings",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
@@ -7978,18 +7978,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.42,
-        "industryAvg": 15.99
+        "value": 10,
+        "industryAvg": 16.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.25,
-        "industryAvg": 0.38
+        "value": 0.26,
+        "industryAvg": 0.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.29,
-        "industryAvg": 2.15
+        "value": 1.37,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

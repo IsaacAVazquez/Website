@@ -1,10 +1,10 @@
 {
   "symbol": "CI",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.198,
-      "ttmPe": 15.65,
+      "ttmPe": 15.92,
       "pegRatio": 1.13,
-      "marketCap": 70993314000,
+      "marketCap": 72206334000,
       "psRatio": 0.25,
-      "pbRatio": 1.64
+      "pbRatio": 1.66
     },
     "profitability": {
       "roe": 3.35,
@@ -6089,25 +6089,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.9799999999999995,
-      "costOfEquity": 6.78,
+      "wacc": 4.99,
+      "costOfEquity": 6.77,
       "costOfDebt": 1.0699999999999998,
       "taxRate": 19,
-      "beta": 0.218,
-      "marketCap": 70993314000
+      "beta": 0.2172,
+      "marketCap": 72206334000
     },
     "beta": {
-      "beta5y": 0.218
+      "beta5y": 0.2172
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 276,
-        "high": 277.96,
-        "low": 270.06,
-        "close": 270.32,
-        "volume": 1925700
-      },
       {
         "date": "2025-12-04",
         "open": 270,
@@ -8115,6 +8107,14 @@
         "low": 265.48,
         "close": 269.22,
         "volume": 1580800
+      },
+      {
+        "date": "2026-12-04",
+        "open": 272.66,
+        "high": 275.92,
+        "low": 271.69,
+        "close": 273.82,
+        "volume": 2397200
       }
     ],
     "news": [
@@ -8261,8 +8261,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.65,
-        "industryAvg": 16.54
+        "value": 15.92,
+        "industryAvg": 16.58
       },
       {
         "metric": "P/S Ratio",
@@ -8271,7 +8271,7 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.64,
+        "value": 1.66,
         "industryAvg": 2.23
       },
       {

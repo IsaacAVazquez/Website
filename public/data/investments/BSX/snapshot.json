@@ -1,10 +1,10 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 18.77,
+      "ttmPe": 19.04,
       "pegRatio": 1.17,
-      "marketCap": 64117996624,
-      "psRatio": 3.04,
-      "pbRatio": 2.5
+      "marketCap": 65058355329,
+      "psRatio": 3.09,
+      "pbRatio": 2.54
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,25 +6853,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.82,
-      "costOfEquity": 9.15,
+      "wacc": 7.88,
+      "costOfEquity": 9.21,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.5311,
-      "marketCap": 64117996624
+      "beta": 0.5301,
+      "marketCap": 65058355329
     },
     "beta": {
-      "beta5y": 0.5311
+      "beta5y": 0.5301
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 99,
-        "high": 99.34,
-        "low": 97.64,
-        "close": 98.57,
-        "volume": 9868900
-      },
       {
         "date": "2025-12-04",
         "open": 98.65,
@@ -8879,6 +8871,14 @@
         "low": 42.94,
         "close": 44.1,
         "volume": 14544100
+      },
+      {
+        "date": "2026-12-04",
+        "open": 44.54,
+        "high": 45.7,
+        "low": 44.37,
+        "close": 44.97,
+        "volume": 14681900
       }
     ],
     "news": [
@@ -8965,6 +8965,10 @@
     ],
     "officers": [
       {
+        "name": "Dr. Kenneth M. Stein FACC, M.D.",
+        "title": "Senior VP & Global Chief Medical Officer"
+      },
+      {
         "name": "Mr. Adam Smith",
         "title": "General Manager of Global Sales & Marketing"
       },
@@ -9010,12 +9014,6 @@
         "totalPay": 1602123
       },
       {
-        "name": "Ms. Brenda Becker",
-        "title": "Senior Vice President of Global Government Affairs",
-        "age": 65,
-        "yearBorn": 1960
-      },
-      {
         "name": "Ms. Emily M. Woodworth",
         "title": "Senior VP, Global Controller & Chief Accounting Officer",
         "age": 47,
@@ -9031,18 +9029,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.77,
-        "industryAvg": 26.03
+        "value": 19.04,
+        "industryAvg": 26.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.04,
-        "industryAvg": 3.27
+        "value": 3.09,
+        "industryAvg": 3.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.5,
-        "industryAvg": 3.17
+        "value": 2.54,
+        "industryAvg": 3.18
       },
       {
         "metric": "ROE",

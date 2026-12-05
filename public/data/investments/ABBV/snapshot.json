@@ -1,10 +1,10 @@
 {
   "symbol": "ABBV",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8178,
-      "ttmPe": 48.96,
+      "ttmPe": 49.77,
       "pegRatio": 0.02,
-      "marketCap": 503314348719,
-      "psRatio": 7.62,
-      "pbRatio": -109.82
+      "marketCap": 511654915815,
+      "psRatio": 7.75,
+      "pbRatio": -111.64
     },
     "profitability": {
       "roe": -79.96,
@@ -5785,25 +5785,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.35,
-      "costOfEquity": 6.069999999999999,
+      "wacc": 5.489999999999999,
+      "costOfEquity": 6.22,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 13,
-      "beta": 0.1434,
-      "marketCap": 503314348719
+      "beta": 0.1457,
+      "marketCap": 511654915815
     },
     "beta": {
-      "beta5y": 0.1434
+      "beta5y": 0.1457
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 224.84,
-        "high": 230.79,
-        "low": 224.52,
-        "close": 230.24,
-        "volume": 4872900
-      },
       {
         "date": "2025-12-04",
         "open": 230.11,
@@ -7811,6 +7803,14 @@
         "low": 283.39,
         "close": 285.6,
         "volume": 3889500
+      },
+      {
+        "date": "2026-12-04",
+        "open": 289.06,
+        "high": 290.29,
+        "low": 285.42,
+        "close": 289.55,
+        "volume": 6295500
       }
     ],
     "news": [
@@ -7855,19 +7855,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
-        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
         "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
+        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
         "type": "STORY"
       },
       {
@@ -7959,18 +7959,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 48.96,
-        "industryAvg": 29.82
+        "value": 49.77,
+        "industryAvg": 30.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.62,
-        "industryAvg": 5.08
+        "value": 7.75,
+        "industryAvg": 5.2
       },
       {
         "metric": "P/B Ratio",
-        "value": -109.82,
-        "industryAvg": 6.25
+        "value": -111.64,
+        "industryAvg": 6.41
       },
       {
         "metric": "ROE",

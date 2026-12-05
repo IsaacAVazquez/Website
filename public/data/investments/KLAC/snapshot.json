@@ -1,10 +1,10 @@
 {
   "symbol": "KLAC",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.0009,
-      "ttmPe": 38.16,
-      "marketCap": 199524024780,
-      "psRatio": 13.75,
-      "pbRatio": 30.59,
-      "pegRatio": 0.97
+      "ttmPe": 36.4,
+      "marketCap": 190362073950,
+      "psRatio": 13.12,
+      "pbRatio": 29.18,
+      "pegRatio": 0.93
     },
     "profitability": {
       "roe": 24.060000000000002,
@@ -6461,25 +6461,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.259999999999998,
-      "costOfEquity": 16.72,
+      "wacc": 16.17,
+      "costOfEquity": 16.650000000000002,
       "costOfDebt": 1.13,
       "taxRate": 15,
-      "beta": 1.4843,
-      "marketCap": 199524024780
+      "beta": 1.4855,
+      "marketCap": 190362073950
     },
     "beta": {
-      "beta5y": 1.4843
+      "beta5y": 1.4855
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 118.6,
-        "high": 121.596,
-        "low": 116.622,
-        "close": 121.175,
-        "volume": 8104000
-      },
       {
         "date": "2025-12-04",
         "open": 120.256,
@@ -8487,6 +8479,14 @@
         "low": 147.97,
         "close": 154.29,
         "volume": 8612200
+      },
+      {
+        "date": "2026-12-04",
+        "open": 145.71,
+        "high": 148.27,
+        "low": 143.44,
+        "close": 145.65,
+        "volume": 14375600
       }
     ],
     "news": [
@@ -8563,11 +8563,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7d244f54-1547-3e57-9402-fe0b6840571f",
-        "title": "KLA Corporation Reports Fiscal 2025 Third Quarter Results; Announces an Increase in the Dividend Level to $1.90 Per Share and a $5 billion Increase in Share Repurchase Authorization",
-        "publisher": "PR Newswire",
+        "uuid": "7b284d14-6b62-3ee7-a618-c21dd56b00bc",
+        "title": "KLA Corp (KLAC) Q3 2025 Earnings Call Highlights: Surpassing Revenue Expectations and Strategic ...",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/kla-corporation-reports-fiscal-2025-200500861.html",
+        "link": "https://finance.yahoo.com/news/kla-corp-klac-q3-2025-071854024.html",
         "type": "STORY"
       }
     ],
@@ -8637,18 +8637,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.16,
-        "industryAvg": 33.12
+        "value": 36.4,
+        "industryAvg": 32.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.75,
-        "industryAvg": 9.86
+        "value": 13.12,
+        "industryAvg": 9.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 30.59,
-        "industryAvg": 13.87
+        "value": 29.18,
+        "industryAvg": 13.14
       },
       {
         "metric": "ROE",

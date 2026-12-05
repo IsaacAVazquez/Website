@@ -1,10 +1,10 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 27.06,
-      "pegRatio": 1.4,
-      "marketCap": 252446830000,
-      "psRatio": 6.49,
-      "pbRatio": 17.59
+      "ttmPe": 28.15,
+      "pegRatio": 1.46,
+      "marketCap": 262574350000,
+      "psRatio": 6.75,
+      "pbRatio": 18.3
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,25 +5506,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.800000000000001,
-      "costOfEquity": 8.04,
+      "wacc": 6.890000000000001,
+      "costOfEquity": 8.1,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.3912,
-      "marketCap": 252446830000
+      "beta": 0.3873,
+      "marketCap": 262574350000
     },
     "beta": {
-      "beta5y": 0.3912
+      "beta5y": 0.3873
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 340.54,
-        "high": 346.38,
-        "low": 338.85,
-        "close": 345.42,
-        "volume": 2839100
-      },
       {
         "date": "2025-12-04",
         "open": 344.23,
@@ -7532,6 +7524,14 @@
         "low": 474.82,
         "close": 477.52,
         "volume": 1651000
+      },
+      {
+        "date": "2026-12-04",
+        "open": 482.7,
+        "high": 488.53,
+        "low": 482.01,
+        "close": 485.35,
+        "volume": 2302200
       }
     ],
     "news": [
@@ -7568,19 +7568,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a0707555-af10-361d-be3c-77f32d3980d7",
-        "title": "Regeneron defeats Amgen in PCSK9 case; 2 cell therapy biotechs cut staff",
-        "publisher": "BioPharma Dive",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/m/a0707555-af10-361d-be3c-77f32d3980d7/regeneron-defeats-amgen-in.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bbb82497-a426-3bce-81c3-efa6923f220d",
         "title": "Novo Nordisk Sheds 3% After Ousting CEO As Eli Lilly Rivalry Slams Stock Price",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/m/bbb82497-a426-3bce-81c3-efa6923f220d/novo-nordisk-sheds-3%25-after.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a0707555-af10-361d-be3c-77f32d3980d7",
+        "title": "Regeneron defeats Amgen in PCSK9 case; 2 cell therapy biotechs cut staff",
+        "publisher": "BioPharma Dive",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/m/a0707555-af10-361d-be3c-77f32d3980d7/regeneron-defeats-amgen-in.html",
         "type": "STORY"
       },
       {
@@ -7608,11 +7608,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2ae33d5c-c3e6-3385-bf18-c31dafc8863f",
-        "title": "With 81% institutional ownership, Amgen Inc. (NASDAQ:AMGN) is a favorite amongst the big guns",
-        "publisher": "Simply Wall St.",
+        "uuid": "a5c3d64b-cace-3675-a8fc-06676a70e152",
+        "title": "The Smartest High-Yielding Dividend Stocks in the Nasdaq Composite Index to Buy With $1,500 Right Now",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/81-institutional-ownership-amgen-inc-140011063.html",
+        "link": "https://finance.yahoo.com/m/a5c3d64b-cace-3675-a8fc-06676a70e152/the-smartest-high-yielding.html",
         "type": "STORY"
       }
     ],
@@ -7674,18 +7674,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.06,
-        "industryAvg": 29.82
+        "value": 28.15,
+        "industryAvg": 30.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.49,
-        "industryAvg": 5.08
+        "value": 6.75,
+        "industryAvg": 5.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.59,
-        "industryAvg": 6.25
+        "value": 18.3,
+        "industryAvg": 6.41
       },
       {
         "metric": "ROE",

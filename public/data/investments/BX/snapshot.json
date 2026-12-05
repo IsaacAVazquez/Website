@@ -1,10 +1,10 @@
 {
   "symbol": "BX",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4872,
-      "ttmPe": 26.92,
-      "marketCap": 150203360240,
-      "psRatio": 10.9,
-      "pbRatio": 16.99,
-      "pegRatio": 7.26
+      "ttmPe": 27.16,
+      "marketCap": 151546237964,
+      "psRatio": 10.99,
+      "pbRatio": 17.15,
+      "pegRatio": 7.32
     },
     "profitability": {
       "roe": 7.42,
@@ -2554,25 +2554,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.75,
-      "costOfEquity": 17.16,
+      "wacc": 15.67,
+      "costOfEquity": 17.06,
       "costOfDebt": 0.9400000000000001,
       "taxRate": 17,
-      "beta": 1.5404,
-      "marketCap": 150203360240
+      "beta": 1.538,
+      "marketCap": 151546237964
     },
     "beta": {
-      "beta5y": 1.5404
+      "beta5y": 1.538
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 147.16,
-        "high": 151.82,
-        "low": 146.4,
-        "close": 151.52,
-        "volume": 3678200
-      },
       {
         "date": "2025-12-04",
         "open": 151.97,
@@ -4580,6 +4572,14 @@
         "low": 119.66,
         "close": 124.05,
         "volume": 3433300
+      },
+      {
+        "date": "2026-12-04",
+        "open": 126.67,
+        "high": 126.67,
+        "low": 121.2,
+        "close": 121.88,
+        "volume": 3415800
       }
     ],
     "news": [
@@ -4608,19 +4608,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
-        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b4401fae-303e-3049-8618-fe2694977919",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
+        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
         "type": "STORY"
       },
       {
@@ -4648,19 +4648,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f1e194fe-0d9c-3a7a-99fd-efdbbb87fce0",
-        "title": "Princeton CorpGov Forum Featuring Alternative Investments with NYSE, Goldman Sachs, May 22",
-        "publisher": "CorpGov.com",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/princeton-corpgov-forum-featuring-alternative-171528249.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
         "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f1e194fe-0d9c-3a7a-99fd-efdbbb87fce0",
+        "title": "Princeton CorpGov Forum Featuring Alternative Investments with NYSE, Goldman Sachs, May 22",
+        "publisher": "CorpGov.com",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/princeton-corpgov-forum-featuring-alternative-171528249.html",
         "type": "STORY"
       }
     ],
@@ -4726,18 +4726,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.92,
-        "industryAvg": 19.15
+        "value": 27.16,
+        "industryAvg": 19.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.9,
-        "industryAvg": 3.4
+        "value": 10.99,
+        "industryAvg": 3.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.99,
-        "industryAvg": 2.79
+        "value": 17.15,
+        "industryAvg": 2.77
       },
       {
         "metric": "ROE",

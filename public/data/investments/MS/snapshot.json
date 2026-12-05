@@ -1,10 +1,10 @@
 {
   "symbol": "MS",
-  "lastUpdated": "2026-12-03T10:53:51.316632+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-03T10:53:51.316632+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6077,
-      "ttmPe": 13.87,
-      "marketCap": 274817040000,
-      "psRatio": 3.67,
-      "pbRatio": 2.35,
-      "pegRatio": 1.68
+      "ttmPe": 13.48,
+      "marketCap": 267082800000,
+      "psRatio": 3.57,
+      "pbRatio": 2.28,
+      "pegRatio": 1.63
     },
     "profitability": {
       "roe": 4.07,
@@ -6098,25 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.28,
-      "costOfEquity": 14.69,
+      "wacc": 7.19,
+      "costOfEquity": 14.66,
       "costOfDebt": 3.11,
       "taxRate": 23,
-      "beta": 1.2291,
-      "marketCap": 274817040000
+      "beta": 1.23,
+      "marketCap": 267082800000
     },
     "beta": {
-      "beta5y": 1.2291
+      "beta5y": 1.23
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 168.55,
-        "high": 174,
-        "low": 168.1,
-        "close": 173.72,
-        "volume": 6223300
-      },
       {
         "date": "2025-12-04",
         "open": 174.32,
@@ -8124,6 +8116,14 @@
         "low": 171.4,
         "close": 173.73,
         "volume": 4408900
+      },
+      {
+        "date": "2026-12-04",
+        "open": 172.84,
+        "high": 173.86,
+        "low": 168.85,
+        "close": 169.9,
+        "volume": 6537300
       }
     ],
     "news": [
@@ -8184,11 +8184,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "3666397c-e7c8-30e3-aeaf-dd0102f07b1e",
-        "title": "Hinge Health Jumps 17% After Top-Priced $437 Million IPO",
+        "uuid": "da76727f-9f6d-37e6-99cd-6150f46cea47",
+        "title": "Ryan Reynolds’ MNTN Shares Rise 65% After $187 Million IPO",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/hinge-health-jumps-17-top-201219815.html",
+        "link": "https://finance.yahoo.com/news/ryan-reynolds-mntn-shares-rise-164200595.html",
         "type": "STORY"
       },
       {
@@ -8200,11 +8200,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "da76727f-9f6d-37e6-99cd-6150f46cea47",
-        "title": "Ryan Reynolds’ MNTN Shares Rise 65% After $187 Million IPO",
+        "uuid": "3666397c-e7c8-30e3-aeaf-dd0102f07b1e",
+        "title": "Hinge Health Jumps 17% After Top-Priced $437 Million IPO",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/ryan-reynolds-mntn-shares-rise-164200595.html",
+        "link": "https://finance.yahoo.com/news/hinge-health-jumps-17-top-201219815.html",
         "type": "STORY"
       }
     ],
@@ -8270,18 +8270,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.87,
-        "industryAvg": 13.86
+        "value": 13.48,
+        "industryAvg": 13.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.67,
-        "industryAvg": 1.94
+        "value": 3.57,
+        "industryAvg": 1.87
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.35,
-        "industryAvg": 2.24
+        "value": 2.28,
+        "industryAvg": 2.16
       },
       {
         "metric": "ROE",

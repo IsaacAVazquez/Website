@@ -1,10 +1,10 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
     "sections": {
-      "price": "2026-12-03"
+      "price": "2026-12-04"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 10.47,
+      "ttmPe": 10.39,
       "pegRatio": 0.13,
-      "marketCap": 139121628030,
-      "psRatio": 2.75,
-      "pbRatio": 4.22
+      "marketCap": 137950570555,
+      "psRatio": 2.73,
+      "pbRatio": 4.18
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,25 +6359,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.2,
-      "costOfEquity": 10.41,
+      "wacc": 9.180000000000001,
+      "costOfEquity": 10.4,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6842,
-      "marketCap": 139121628030
+      "beta": 0.6828,
+      "marketCap": 137950570555
     },
     "beta": {
-      "beta5y": 0.6842
+      "beta5y": 0.6828
     },
     "price": [
-      {
-        "date": "2025-12-03",
-        "open": 47.63,
-        "high": 48.11,
-        "low": 47.3,
-        "close": 47.57,
-        "volume": 11472500
-      },
       {
         "date": "2025-12-04",
         "open": 47.98,
@@ -8385,6 +8377,14 @@
         "low": 41.5,
         "close": 41.58,
         "volume": 10495500
+      },
+      {
+        "date": "2026-12-04",
+        "open": 41.38,
+        "high": 42.13,
+        "low": 41.13,
+        "close": 41.23,
+        "volume": 9452500
       }
     ],
     "news": [
@@ -8413,14 +8413,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "4d2bbcd6-b191-3dbc-8487-70b5b09eb0a4",
-        "title": "Lexicon Pharmaceuticals Enters License Agreement With Novo Nordisk for Obesity Drug; Shares Jump",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-28",
-        "link": "https://finance.yahoo.com/news/lexicon-pharmaceuticals-enters-license-agreement-121107728.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1ff404cb-1787-3b95-9a69-2a731fe8b761",
         "title": "Novo gains Lexicon obesity drug; CRISPR COO to step down",
         "publisher": "BioPharma Dive",
@@ -8429,11 +8421,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
-        "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
-        "publisher": "Pharmaceutical Technology",
-        "reportDate": "2025-03-29",
-        "link": "https://finance.yahoo.com/m/5f09b787-e949-3a08-babf-84e7425b5e17/novo-nordisk-strikes-%241bn.html",
+        "uuid": "4d2bbcd6-b191-3dbc-8487-70b5b09eb0a4",
+        "title": "Lexicon Pharmaceuticals Enters License Agreement With Novo Nordisk for Obesity Drug; Shares Jump",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-28",
+        "link": "https://finance.yahoo.com/news/lexicon-pharmaceuticals-enters-license-agreement-121107728.html",
         "type": "STORY"
       },
       {
@@ -8442,6 +8434,14 @@
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-03-29",
         "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
+        "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
+        "publisher": "Pharmaceutical Technology",
+        "reportDate": "2025-03-29",
+        "link": "https://finance.yahoo.com/m/5f09b787-e949-3a08-babf-84e7425b5e17/novo-nordisk-strikes-%241bn.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.47,
-        "industryAvg": 30.17
+        "value": 10.39,
+        "industryAvg": 30.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.75,
-        "industryAvg": 5.13
+        "value": 2.73,
+        "industryAvg": 5.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.22,
-        "industryAvg": 6.33
+        "value": 4.18,
+        "industryAvg": 6.41
       },
       {
         "metric": "ROE",
