@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:44:48.654Z",
+  "generatedAt": "2026-12-06T14:44:05.999Z",
   "sourceAsOf": "2026-12-01",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -8,11 +8,6 @@
     "net": -24.4
   },
   "approvalTrend": [
-    {
-      "date": "2025-11-15",
-      "approve": 43,
-      "disapprove": 53.5
-    },
     {
       "date": "2025-12-15",
       "approve": 43.7,
@@ -1579,52 +1574,6 @@
             {
               "name": "Mike Collins",
               "support": 45
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "senate-id",
-      "state": "Idaho",
-      "stateAbbr": "ID",
-      "office": "Senate",
-      "year": 2026,
-      "candidates": [
-        {
-          "name": "Jim Risch",
-          "support": 34
-        },
-        {
-          "name": "Todd Achilles",
-          "support": 30
-        }
-      ],
-      "margin": 4,
-      "pollCount": 1,
-      "lastPolled": "2026-08-07",
-      "polls": [
-        {
-          "id": "us-202the39a65ca5",
-          "pollster": "The Bullfinch Group",
-          "startDate": "2026-08-04",
-          "endDate": "2026-08-07",
-          "sampleSize": 608,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Jim Risch",
-              "support": 34
-            },
-            {
-              "name": "Todd Achilles",
-              "support": 30
-            },
-            {
-              "name": "Matt Loesby",
-              "support": 4
             }
           ]
         }
@@ -7210,48 +7159,6 @@
             {
               "name": "Stephen Villee",
               "support": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "governor-nm",
-      "state": "New Mexico",
-      "stateAbbr": "NM",
-      "office": "Governor",
-      "year": 2026,
-      "candidates": [
-        {
-          "name": "Deb Haaland",
-          "support": 41
-        },
-        {
-          "name": "Greg Hull",
-          "support": 24
-        }
-      ],
-      "margin": 17,
-      "pollCount": 1,
-      "lastPolled": "2026-08-07",
-      "polls": [
-        {
-          "id": "gov202bsp2d805e65",
-          "pollster": "BSP Research",
-          "startDate": "2026-07-22",
-          "endDate": "2026-08-07",
-          "sampleSize": 800,
-          "sampleType": "RV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Deb Haaland",
-              "support": 41
-            },
-            {
-              "name": "Greg Hull",
-              "support": 24
             }
           ]
         }
