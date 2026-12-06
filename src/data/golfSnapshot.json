@@ -10,18 +10,18 @@
       "startDate": "2026-12-03",
       "endDate": "2026-12-06",
       "roundLabel": "Round 3",
-      "status": "Round 3 - In Progress",
-      "completed": false,
+      "status": "Round 3 - Play Complete",
+      "completed": true,
       "fieldSize": 20,
       "cutLine": null,
       "cutState": "none",
       "cutCount": null,
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "heroStats": {
       "leaderName": "Scottie Scheffler",
-      "leaderScore": -11,
-      "playersUnderPar": 17,
+      "leaderScore": -14,
+      "playersUnderPar": 15,
       "cutLine": null,
       "cutState": "none",
       "cutCount": null,
@@ -32,31 +32,15 @@
         "playerId": "scottie-scheffler",
         "playerName": "Scottie Scheffler",
         "country": "USA",
-        "position": "1",
-        "totalToPar": -11,
-        "today": -1,
-        "thru": "2",
-        "status": "In Progress",
+        "position": "T1",
+        "totalToPar": -14,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           67,
           67,
-          6
-        ],
-        "movement": 0
-      },
-      {
-        "playerId": "xander-schauffele",
-        "playerName": "Xander Schauffele",
-        "country": "USA",
-        "position": "T2",
-        "totalToPar": -9,
-        "today": 0,
-        "thru": "2",
-        "status": "In Progress",
-        "roundScores": [
-          66,
-          69,
-          7
+          68
         ],
         "movement": 0
       },
@@ -64,95 +48,31 @@
         "playerId": "sam-burns",
         "playerName": "Sam Burns",
         "country": "USA",
-        "position": "T2",
-        "totalToPar": -9,
-        "today": -3,
-        "thru": "4",
-        "status": "In Progress",
+        "position": "T1",
+        "totalToPar": -14,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           67,
           71,
-          13
+          64
         ],
-        "movement": -3
+        "movement": -4
       },
       {
-        "playerId": "j-j-spaun",
-        "playerName": "J.J. Spaun",
+        "playerId": "xander-schauffele",
+        "playerName": "Xander Schauffele",
         "country": "USA",
-        "position": "T4",
-        "totalToPar": -8,
-        "today": 0,
-        "thru": "3",
-        "status": "In Progress",
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
-          70,
           66,
-          12
-        ],
-        "movement": 1
-      },
-      {
-        "playerId": "matt-fitzpatrick",
-        "playerName": "Matt Fitzpatrick",
-        "country": "England",
-        "position": "T4",
-        "totalToPar": -8,
-        "today": -1,
-        "thru": "3",
-        "status": "In Progress",
-        "roundScores": [
-          65,
-          72,
-          11
-        ],
-        "movement": 0
-      },
-      {
-        "playerId": "michael-brennan",
-        "playerName": "Michael Brennan",
-        "country": "USA",
-        "position": "T6",
-        "totalToPar": -7,
-        "today": -4,
-        "thru": "7",
-        "status": "In Progress",
-        "roundScores": [
-          68,
-          73,
-          24
-        ],
-        "movement": -5
-      },
-      {
-        "playerId": "jacob-bridgeman",
-        "playerName": "Jacob Bridgeman",
-        "country": "USA",
-        "position": "T6",
-        "totalToPar": -7,
-        "today": -2,
-        "thru": "4",
-        "status": "In Progress",
-        "roundScores": [
-          74,
-          65,
-          14
-        ],
-        "movement": -2
-      },
-      {
-        "playerId": "si-woo-kim",
-        "playerName": "Si Woo Kim",
-        "country": "South Korea",
-        "position": "T6",
-        "totalToPar": -7,
-        "today": -1,
-        "thru": "3",
-        "status": "In Progress",
-        "roundScores": [
-          70,
-          68,
-          11
+          69,
+          68
         ],
         "movement": 1
       },
@@ -160,145 +80,225 @@
         "playerId": "cameron-young",
         "playerName": "Cameron Young",
         "country": "USA",
-        "position": "T9",
-        "totalToPar": -6,
-        "today": -1,
-        "thru": "5",
-        "status": "In Progress",
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           70,
           69,
-          18
+          64
+        ],
+        "movement": -5
+      },
+      {
+        "playerId": "matt-fitzpatrick",
+        "playerName": "Matt Fitzpatrick",
+        "country": "England",
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          65,
+          72,
+          66
+        ],
+        "movement": -1
+      },
+      {
+        "playerId": "j-j-spaun",
+        "playerName": "J.J. Spaun",
+        "country": "USA",
+        "position": "T6",
+        "totalToPar": -12,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          70,
+          66,
+          68
+        ],
+        "movement": 3
+      },
+      {
+        "playerId": "si-woo-kim",
+        "playerName": "Si Woo Kim",
+        "country": "South Korea",
+        "position": "T6",
+        "totalToPar": -12,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          70,
+          68,
+          66
         ],
         "movement": 1
+      },
+      {
+        "playerId": "jacob-bridgeman",
+        "playerName": "Jacob Bridgeman",
+        "country": "USA",
+        "position": "8",
+        "totalToPar": -8,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          74,
+          65,
+          69
+        ],
+        "movement": 0
       },
       {
         "playerId": "ryan-gerard",
         "playerName": "Ryan Gerard",
         "country": "USA",
-        "position": "T9",
-        "totalToPar": -6,
-        "today": -3,
-        "thru": "7",
-        "status": "In Progress",
+        "position": "9",
+        "totalToPar": -7,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           71,
           70,
-          25
+          68
         ],
         "movement": -2
-      },
-      {
-        "playerId": "hideki-matsuyama",
-        "playerName": "Hideki Matsuyama",
-        "country": "Japan",
-        "position": "T9",
-        "totalToPar": -6,
-        "today": 0,
-        "thru": "4",
-        "status": "In Progress",
-        "roundScores": [
-          69,
-          69,
-          16
-        ],
-        "movement": 4
       },
       {
         "playerId": "keegan-bradley",
         "playerName": "Keegan Bradley",
         "country": "USA",
-        "position": "12",
-        "totalToPar": -5,
-        "today": -2,
-        "thru": "7",
-        "status": "In Progress",
+        "position": "T10",
+        "totalToPar": -6,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           71,
           70,
-          26
+          69
         ],
-        "movement": 1
+        "movement": -1
       },
       {
-        "playerId": "akshay-bhatia",
-        "playerName": "Akshay Bhatia",
+        "playerId": "michael-brennan",
+        "playerName": "Michael Brennan",
         "country": "USA",
-        "position": "13",
-        "totalToPar": -4,
-        "today": -3,
-        "thru": "8",
-        "status": "In Progress",
+        "position": "T10",
+        "totalToPar": -6,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
-          74,
-          69,
-          28
+          68,
+          73,
+          69
         ],
-        "movement": -2
+        "movement": -1
+      },
+      {
+        "playerId": "hideki-matsuyama",
+        "playerName": "Hideki Matsuyama",
+        "country": "Japan",
+        "position": "12",
+        "totalToPar": -5,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          69,
+          69,
+          73
+        ],
+        "movement": 7
       },
       {
         "playerId": "rickie-fowler",
         "playerName": "Rickie Fowler",
         "country": "USA",
-        "position": "T14",
-        "totalToPar": -2,
-        "today": 0,
-        "thru": "8",
-        "status": "In Progress",
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           68,
           74,
-          31
+          70
         ],
-        "movement": 0
+        "movement": -1
       },
       {
         "playerId": "tom-kim",
         "playerName": "Tom Kim",
         "country": "South Korea",
-        "position": "T14",
-        "totalToPar": -2,
-        "today": -4,
-        "thru": "10",
-        "status": "In Progress",
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           72,
           74,
-          36
+          66
         ],
-        "movement": -3
+        "movement": -4
       },
       {
         "playerId": "sepp-straka",
         "playerName": "Sepp Straka",
         "country": "Austria",
-        "position": "T14",
-        "totalToPar": -2,
-        "today": 3,
-        "thru": "5",
-        "status": "In Progress",
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           71,
           68,
-          22
+          73
         ],
-        "movement": 6
+        "movement": 5
+      },
+      {
+        "playerId": "akshay-bhatia",
+        "playerName": "Akshay Bhatia",
+        "country": "USA",
+        "position": "T16",
+        "totalToPar": 0,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "roundScores": [
+          74,
+          69,
+          73
+        ],
+        "movement": 1
       },
       {
         "playerId": "chris-gotterup",
         "playerName": "Chris Gotterup",
         "country": "USA",
-        "position": "17",
-        "totalToPar": -1,
-        "today": 0,
-        "thru": "8",
-        "status": "In Progress",
+        "position": "T16",
+        "totalToPar": 0,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           73,
           70,
-          31
+          73
         ],
-        "movement": 2
+        "movement": 1
       },
       {
         "playerId": "robert-macintyre",
@@ -306,13 +306,13 @@
         "country": "Scotland",
         "position": "18",
         "totalToPar": 3,
-        "today": 1,
-        "thru": "9",
-        "status": "In Progress",
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           71,
           75,
-          37
+          73
         ],
         "movement": 1
       },
@@ -321,14 +321,14 @@
         "playerName": "Tiger Woods",
         "country": "USA",
         "position": "19",
-        "totalToPar": 11,
-        "today": 3,
-        "thru": "9",
-        "status": "In Progress",
+        "totalToPar": 9,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "roundScores": [
           77,
           75,
-          39
+          73
         ],
         "movement": 0
       },
@@ -353,13 +353,13 @@
         "id": "xander-schauffele",
         "name": "Xander Schauffele",
         "country": "USA",
-        "position": "T2"
+        "position": "T3"
       },
       {
         "id": "j-j-spaun",
         "name": "J.J. Spaun",
         "country": "USA",
-        "position": "T4"
+        "position": "T6"
       },
       {
         "id": "robert-macintyre",
@@ -371,31 +371,31 @@
         "id": "rickie-fowler",
         "name": "Rickie Fowler",
         "country": "USA",
-        "position": "T14"
+        "position": "T13"
       },
       {
         "id": "akshay-bhatia",
         "name": "Akshay Bhatia",
         "country": "USA",
-        "position": "13"
+        "position": "T16"
       },
       {
         "id": "cameron-young",
         "name": "Cameron Young",
         "country": "USA",
-        "position": "T9"
+        "position": "T3"
       },
       {
         "id": "keegan-bradley",
         "name": "Keegan Bradley",
         "country": "USA",
-        "position": "12"
+        "position": "T10"
       },
       {
         "id": "tom-kim",
         "name": "Tom Kim",
         "country": "South Korea",
-        "position": "T14"
+        "position": "T13"
       },
       {
         "id": "tiger-woods",
@@ -407,7 +407,7 @@
         "id": "chris-gotterup",
         "name": "Chris Gotterup",
         "country": "USA",
-        "position": "17"
+        "position": "T16"
       },
       {
         "id": "justin-thomas",
@@ -419,25 +419,25 @@
         "id": "michael-brennan",
         "name": "Michael Brennan",
         "country": "USA",
-        "position": "T6"
+        "position": "T10"
       },
       {
         "id": "jacob-bridgeman",
         "name": "Jacob Bridgeman",
         "country": "USA",
-        "position": "T6"
+        "position": "8"
       },
       {
         "id": "ryan-gerard",
         "name": "Ryan Gerard",
         "country": "USA",
-        "position": "T9"
+        "position": "9"
       },
       {
         "id": "hideki-matsuyama",
         "name": "Hideki Matsuyama",
         "country": "Japan",
-        "position": "T9"
+        "position": "12"
       },
       {
         "id": "si-woo-kim",
@@ -449,25 +449,25 @@
         "id": "sepp-straka",
         "name": "Sepp Straka",
         "country": "Austria",
-        "position": "T14"
+        "position": "T13"
       },
       {
         "id": "matt-fitzpatrick",
         "name": "Matt Fitzpatrick",
         "country": "England",
-        "position": "T4"
+        "position": "T3"
       },
       {
         "id": "scottie-scheffler",
         "name": "Scottie Scheffler",
         "country": "USA",
-        "position": "1"
+        "position": "T1"
       },
       {
         "id": "sam-burns",
         "name": "Sam Burns",
         "country": "USA",
-        "position": "T2"
+        "position": "T1"
       }
     ]
   },
@@ -479,13 +479,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T2",
-        "totalToPar": -9,
-        "today": 0,
-        "thru": "2",
-        "status": "In Progress",
-        "movement": 0,
-        "nextTeeTime": "12:55 PM EST"
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 1,
+        "nextTeeTime": "12:08 PM EST"
       },
       "roundByRound": [
         {
@@ -500,8 +500,8 @@
         },
         {
           "round": 3,
-          "score": 7,
-          "relativeToPar": null
+          "score": 68,
+          "relativeToPar": -4
         }
       ],
       "scoring": {
@@ -511,7 +511,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "j-j-spaun": {
       "player": {
@@ -520,13 +520,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T4",
-        "totalToPar": -8,
-        "today": 0,
-        "thru": "3",
-        "status": "In Progress",
-        "movement": 1,
-        "nextTeeTime": "12:44 PM EST"
+        "position": "T6",
+        "totalToPar": -12,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 3,
+        "nextTeeTime": "11:57 AM EST"
       },
       "roundByRound": [
         {
@@ -541,8 +541,8 @@
         },
         {
           "round": 3,
-          "score": 12,
-          "relativeToPar": null
+          "score": 68,
+          "relativeToPar": -4
         }
       ],
       "scoring": {
@@ -552,7 +552,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "robert-macintyre": {
       "player": {
@@ -563,11 +563,11 @@
       "tournamentStatus": {
         "position": "18",
         "totalToPar": 3,
-        "today": 1,
-        "thru": "9",
-        "status": "In Progress",
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "movement": 1,
-        "nextTeeTime": "11:11 AM EST"
+        "nextTeeTime": "10:57 AM EST"
       },
       "roundByRound": [
         {
@@ -582,8 +582,8 @@
         },
         {
           "round": 3,
-          "score": 37,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -593,7 +593,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "rickie-fowler": {
       "player": {
@@ -602,13 +602,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T14",
-        "totalToPar": -2,
-        "today": 0,
-        "thru": "8",
-        "status": "In Progress",
-        "movement": 0,
-        "nextTeeTime": "11:44 AM EST"
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -1,
+        "nextTeeTime": "11:19 AM EST"
       },
       "roundByRound": [
         {
@@ -623,8 +623,8 @@
         },
         {
           "round": 3,
-          "score": 31,
-          "relativeToPar": null
+          "score": 70,
+          "relativeToPar": -2
         }
       ],
       "scoring": {
@@ -634,7 +634,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "akshay-bhatia": {
       "player": {
@@ -643,13 +643,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "13",
-        "totalToPar": -4,
-        "today": -3,
-        "thru": "8",
-        "status": "In Progress",
-        "movement": -2,
-        "nextTeeTime": "11:33 AM EST"
+        "position": "T16",
+        "totalToPar": 0,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 1,
+        "nextTeeTime": "11:08 AM EST"
       },
       "roundByRound": [
         {
@@ -664,8 +664,8 @@
         },
         {
           "round": 3,
-          "score": 28,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -675,7 +675,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "cameron-young": {
       "player": {
@@ -684,13 +684,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T9",
-        "totalToPar": -6,
-        "today": -1,
-        "thru": "5",
-        "status": "In Progress",
-        "movement": 1,
-        "nextTeeTime": "12:11 PM EST"
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -5,
+        "nextTeeTime": "12:19 PM EST"
       },
       "roundByRound": [
         {
@@ -705,8 +705,8 @@
         },
         {
           "round": 3,
-          "score": 18,
-          "relativeToPar": null
+          "score": 64,
+          "relativeToPar": -8
         }
       ],
       "scoring": {
@@ -716,7 +716,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "keegan-bradley": {
       "player": {
@@ -725,13 +725,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "12",
-        "totalToPar": -5,
-        "today": -2,
-        "thru": "7",
-        "status": "In Progress",
-        "movement": 1,
-        "nextTeeTime": "11:55 AM EST"
+        "position": "T10",
+        "totalToPar": -6,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -1,
+        "nextTeeTime": "11:30 AM EST"
       },
       "roundByRound": [
         {
@@ -746,8 +746,8 @@
         },
         {
           "round": 3,
-          "score": 26,
-          "relativeToPar": null
+          "score": 69,
+          "relativeToPar": -3
         }
       ],
       "scoring": {
@@ -757,7 +757,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "tom-kim": {
       "player": {
@@ -766,13 +766,13 @@
         "country": "South Korea"
       },
       "tournamentStatus": {
-        "position": "T14",
-        "totalToPar": -2,
-        "today": -4,
-        "thru": "10",
-        "status": "In Progress",
-        "movement": -3,
-        "nextTeeTime": "11:22 AM EST"
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -4,
+        "nextTeeTime": "11:19 AM EST"
       },
       "roundByRound": [
         {
@@ -787,8 +787,8 @@
         },
         {
           "round": 3,
-          "score": 36,
-          "relativeToPar": null
+          "score": 66,
+          "relativeToPar": -6
         }
       ],
       "scoring": {
@@ -798,7 +798,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "tiger-woods": {
       "player": {
@@ -808,12 +808,12 @@
       },
       "tournamentStatus": {
         "position": "19",
-        "totalToPar": 11,
-        "today": 3,
-        "thru": "9",
-        "status": "In Progress",
+        "totalToPar": 9,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "movement": 0,
-        "nextTeeTime": "11:11 AM EST"
+        "nextTeeTime": "10:46 AM EST"
       },
       "roundByRound": [
         {
@@ -828,8 +828,8 @@
         },
         {
           "round": 3,
-          "score": 39,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -839,7 +839,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "chris-gotterup": {
       "player": {
@@ -848,13 +848,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "17",
-        "totalToPar": -1,
-        "today": 0,
-        "thru": "8",
-        "status": "In Progress",
-        "movement": 2,
-        "nextTeeTime": "11:33 AM EST"
+        "position": "T16",
+        "totalToPar": 0,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 1,
+        "nextTeeTime": "10:57 AM EST"
       },
       "roundByRound": [
         {
@@ -869,8 +869,8 @@
         },
         {
           "round": 3,
-          "score": 31,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -880,7 +880,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "justin-thomas": {
       "player": {
@@ -916,7 +916,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "michael-brennan": {
       "player": {
@@ -925,13 +925,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T6",
-        "totalToPar": -7,
-        "today": -4,
-        "thru": "7",
-        "status": "In Progress",
-        "movement": -5,
-        "nextTeeTime": "11:44 AM EST"
+        "position": "T10",
+        "totalToPar": -6,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -1,
+        "nextTeeTime": "11:46 AM EST"
       },
       "roundByRound": [
         {
@@ -946,8 +946,8 @@
         },
         {
           "round": 3,
-          "score": 24,
-          "relativeToPar": null
+          "score": 69,
+          "relativeToPar": -3
         }
       ],
       "scoring": {
@@ -957,7 +957,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "jacob-bridgeman": {
       "player": {
@@ -966,13 +966,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T6",
-        "totalToPar": -7,
-        "today": -2,
-        "thru": "4",
-        "status": "In Progress",
-        "movement": -2,
-        "nextTeeTime": "12:22 PM EST"
+        "position": "8",
+        "totalToPar": -8,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 0,
+        "nextTeeTime": "11:57 AM EST"
       },
       "roundByRound": [
         {
@@ -987,8 +987,8 @@
         },
         {
           "round": 3,
-          "score": 14,
-          "relativeToPar": null
+          "score": 69,
+          "relativeToPar": -3
         }
       ],
       "scoring": {
@@ -998,7 +998,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "ryan-gerard": {
       "player": {
@@ -1007,13 +1007,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T9",
-        "totalToPar": -6,
-        "today": -3,
-        "thru": "7",
-        "status": "In Progress",
+        "position": "9",
+        "totalToPar": -7,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "movement": -2,
-        "nextTeeTime": "11:55 AM EST"
+        "nextTeeTime": "11:46 AM EST"
       },
       "roundByRound": [
         {
@@ -1028,8 +1028,8 @@
         },
         {
           "round": 3,
-          "score": 25,
-          "relativeToPar": null
+          "score": 68,
+          "relativeToPar": -4
         }
       ],
       "scoring": {
@@ -1039,7 +1039,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "hideki-matsuyama": {
       "player": {
@@ -1048,13 +1048,13 @@
         "country": "Japan"
       },
       "tournamentStatus": {
-        "position": "T9",
-        "totalToPar": -6,
-        "today": 0,
-        "thru": "4",
-        "status": "In Progress",
-        "movement": 4,
-        "nextTeeTime": "12:33 PM EST"
+        "position": "12",
+        "totalToPar": -5,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 7,
+        "nextTeeTime": "11:30 AM EST"
       },
       "roundByRound": [
         {
@@ -1069,8 +1069,8 @@
         },
         {
           "round": 3,
-          "score": 16,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -1080,7 +1080,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "si-woo-kim": {
       "player": {
@@ -1090,12 +1090,12 @@
       },
       "tournamentStatus": {
         "position": "T6",
-        "totalToPar": -7,
-        "today": -1,
-        "thru": "3",
-        "status": "In Progress",
+        "totalToPar": -12,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "movement": 1,
-        "nextTeeTime": "12:33 PM EST"
+        "nextTeeTime": "12:08 PM EST"
       },
       "roundByRound": [
         {
@@ -1110,8 +1110,8 @@
         },
         {
           "round": 3,
-          "score": 11,
-          "relativeToPar": null
+          "score": 66,
+          "relativeToPar": -6
         }
       ],
       "scoring": {
@@ -1121,7 +1121,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "sepp-straka": {
       "player": {
@@ -1130,13 +1130,13 @@
         "country": "Austria"
       },
       "tournamentStatus": {
-        "position": "T14",
-        "totalToPar": -2,
-        "today": 3,
-        "thru": "5",
-        "status": "In Progress",
-        "movement": 6,
-        "nextTeeTime": "12:11 PM EST"
+        "position": "T13",
+        "totalToPar": -4,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": 5,
+        "nextTeeTime": "11:08 AM EST"
       },
       "roundByRound": [
         {
@@ -1151,8 +1151,8 @@
         },
         {
           "round": 3,
-          "score": 22,
-          "relativeToPar": null
+          "score": 73,
+          "relativeToPar": 1
         }
       ],
       "scoring": {
@@ -1162,7 +1162,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "matt-fitzpatrick": {
       "player": {
@@ -1171,13 +1171,13 @@
         "country": "England"
       },
       "tournamentStatus": {
-        "position": "T4",
-        "totalToPar": -8,
-        "today": -1,
-        "thru": "3",
-        "status": "In Progress",
-        "movement": 0,
-        "nextTeeTime": "12:44 PM EST"
+        "position": "T3",
+        "totalToPar": -13,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -1,
+        "nextTeeTime": "12:19 PM EST"
       },
       "roundByRound": [
         {
@@ -1192,8 +1192,8 @@
         },
         {
           "round": 3,
-          "score": 11,
-          "relativeToPar": null
+          "score": 66,
+          "relativeToPar": -6
         }
       ],
       "scoring": {
@@ -1203,7 +1203,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "scottie-scheffler": {
       "player": {
@@ -1212,13 +1212,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "1",
-        "totalToPar": -11,
-        "today": -1,
-        "thru": "2",
-        "status": "In Progress",
+        "position": "T1",
+        "totalToPar": -14,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
         "movement": 0,
-        "nextTeeTime": "12:55 PM EST"
+        "nextTeeTime": "12:30 PM EST"
       },
       "roundByRound": [
         {
@@ -1233,8 +1233,8 @@
         },
         {
           "round": 3,
-          "score": 6,
-          "relativeToPar": null
+          "score": 68,
+          "relativeToPar": -4
         }
       ],
       "scoring": {
@@ -1244,7 +1244,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     },
     "sam-burns": {
       "player": {
@@ -1253,13 +1253,13 @@
         "country": "USA"
       },
       "tournamentStatus": {
-        "position": "T2",
-        "totalToPar": -9,
-        "today": -3,
-        "thru": "4",
-        "status": "In Progress",
-        "movement": -3,
-        "nextTeeTime": "12:22 PM EST"
+        "position": "T1",
+        "totalToPar": -14,
+        "today": null,
+        "thru": "—",
+        "status": "Scheduled",
+        "movement": -4,
+        "nextTeeTime": "12:30 PM EST"
       },
       "roundByRound": [
         {
@@ -1274,8 +1274,8 @@
         },
         {
           "round": 3,
-          "score": 13,
-          "relativeToPar": null
+          "score": 64,
+          "relativeToPar": -8
         }
       ],
       "scoring": {
@@ -1285,7 +1285,7 @@
         "doubleBogeys": 0,
         "pars": 0
       },
-      "generatedAt": "2026-12-05T18:21:58.216Z"
+      "generatedAt": "2026-12-06T00:30:22.530Z"
     }
   }
 }
