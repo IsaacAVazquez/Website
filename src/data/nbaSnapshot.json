@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-05T17:17:44.458Z",
-  "updatedAt": "2026-12-05",
+  "generatedAt": "2026-12-06T01:46:15.852Z",
+  "updatedAt": "2026-12-06",
   "sourceLabel": "ESPN",
   "sourceUrls": {
     "standings": "https://www.espn.com/nba/standings",
@@ -1216,7 +1216,7 @@
     {
       "id": "401909452",
       "utcDate": "2026-12-06T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_HALFTIME",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1235,8 +1235,8 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 59,
+        "away": 51
       }
     },
     {
@@ -2067,7 +2067,7 @@
         "pointsFor": 524,
         "pointsAgainst": 525
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "mil": {
       "team": {
@@ -2359,7 +2359,7 @@
         "pointsFor": 560,
         "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "chi": {
       "team": {
@@ -2651,7 +2651,7 @@
         "pointsFor": 564,
         "pointsAgainst": 553
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "cle": {
       "team": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 552,
         "pointsAgainst": 595
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "bos": {
       "team": {
@@ -3094,7 +3094,7 @@
         {
           "id": "401909452",
           "utcDate": "2026-12-06T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -3113,8 +3113,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 59,
+            "away": 51
           }
         },
         {
@@ -3235,7 +3235,7 @@
         "pointsFor": 552,
         "pointsAgainst": 529
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "lac": {
       "team": {
@@ -3527,7 +3527,7 @@
         "pointsFor": 530,
         "pointsAgainst": 543
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "mem": {
       "team": {
@@ -3819,7 +3819,7 @@
         "pointsFor": 510,
         "pointsAgainst": 509
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 545,
         "pointsAgainst": 524
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "mia": {
       "team": {
@@ -4403,7 +4403,7 @@
         "pointsFor": 566,
         "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "cha": {
       "team": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 546,
         "pointsAgainst": 550
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 536,
         "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "sac": {
       "team": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 521,
         "pointsAgainst": 597
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "ny": {
       "team": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 554,
         "pointsAgainst": 579
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 542,
         "pointsAgainst": 521
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "orl": {
       "team": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 510,
         "pointsAgainst": 508
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 552,
         "pointsAgainst": 568
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "bkn": {
       "team": {
@@ -6739,7 +6739,7 @@
         "pointsFor": 542,
         "pointsAgainst": 557
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 528,
         "pointsAgainst": 576
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "ind": {
       "team": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 570,
         "pointsAgainst": 565
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "no": {
       "team": {
@@ -7615,7 +7615,7 @@
         "pointsFor": 569,
         "pointsAgainst": 573
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "det": {
       "team": {
@@ -7766,7 +7766,7 @@
         {
           "id": "401909452",
           "utcDate": "2026-12-06T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -7785,8 +7785,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 59,
+            "away": 51
           }
         },
         {
@@ -7907,7 +7907,7 @@
         "pointsFor": 527,
         "pointsAgainst": 480
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "tor": {
       "team": {
@@ -8199,7 +8199,7 @@
         "pointsFor": 576,
         "pointsAgainst": 560
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "hou": {
       "team": {
@@ -8491,7 +8491,7 @@
         "pointsFor": 592,
         "pointsAgainst": 520
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "sa": {
       "team": {
@@ -8640,6 +8640,32 @@
       ],
       "upcomingFixtures": [
         {
+          "id": "401937080",
+          "utcDate": "2026-12-08T05:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "tbd",
+            "name": "TBD",
+            "shortName": "TBD",
+            "abbreviation": "TBD",
+            "crest": null
+          },
+          "awayTeam": {
+            "id": "sa",
+            "name": "San Antonio Spurs",
+            "shortName": "Spurs",
+            "abbreviation": "SA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
+        },
+        {
           "id": "401910102",
           "utcDate": "2026-12-14T00:00Z",
           "status": "STATUS_SCHEDULED",
@@ -8742,32 +8768,6 @@
             "home": null,
             "away": null
           }
-        },
-        {
-          "id": "401910155",
-          "utcDate": "2026-12-21T00:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "awayTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
         }
       ],
       "form": {
@@ -8783,7 +8783,7 @@
         "pointsFor": 599,
         "pointsAgainst": 564
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "phx": {
       "team": {
@@ -9075,7 +9075,7 @@
         "pointsFor": 528,
         "pointsAgainst": 546
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 557,
         "pointsAgainst": 577
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "min": {
       "team": {
@@ -9659,7 +9659,7 @@
         "pointsFor": 575,
         "pointsAgainst": 544
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "por": {
       "team": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 566,
         "pointsAgainst": 536
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "gs": {
       "team": {
@@ -10243,7 +10243,7 @@
         "pointsFor": 526,
         "pointsAgainst": 530
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     },
     "wsh": {
       "team": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 547,
         "pointsAgainst": 583
       },
-      "generatedAt": "2026-12-05T17:17:44.458Z"
+      "generatedAt": "2026-12-06T01:46:15.852Z"
     }
   }
 }
