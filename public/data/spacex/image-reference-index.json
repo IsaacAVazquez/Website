@@ -40,37 +40,6 @@
       "crew": []
     }
   },
-  "17c71937-dd80-406f-bb47-0c9ee9a24276": {
-    "launchId": "17c71937-dd80-406f-bb47-0c9ee9a24276",
-    "launchName": "Falcon 9 Block 5 | USSF-259",
-    "window": "upcoming",
-    "images": {
-      "launch": [
-        {
-          "label": "Falcon 9 Block 5 | USSF-259",
-          "localPath": "/data/spacex/images/11492e0a09c1640e.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20260816171423.jpg"
-        }
-      ],
-      "patch": [],
-      "rocket": [
-        {
-          "label": "Falcon 9 Block 5",
-          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
-        }
-      ],
-      "spacecraft": [],
-      "pad": [
-        {
-          "label": "Space Launch Complex 4E",
-          "localPath": "/data/spacex/images/b752567507d74cae.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_16_20200803143532.jpg"
-        }
-      ],
-      "crew": []
-    }
-  },
   "18441371-8b2e-457c-afb5-1ec1b11ab630": {
     "launchId": "18441371-8b2e-457c-afb5-1ec1b11ab630",
     "launchName": "Falcon 9 Block 5 | Crew-13",
@@ -472,13 +441,18 @@
   "5591cfa3-6336-41ab-a37a-7c57aa28ab5f": {
     "launchId": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
     "launchName": "Falcon 9 Block 5 | NROL-132",
-    "window": "upcoming",
+    "window": "previous",
     "images": {
       "launch": [
         {
           "label": "Falcon 9 Block 5 | NROL-132",
           "localPath": "/data/spacex/images/d82eada65c0c22d6.jpg",
           "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241024165956.jpg"
+        },
+        {
+          "label": "Falcon 9 Block 5 | NROL-132",
+          "localPath": "/data/spacex/images/99efe4f506c5afef.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg"
         }
       ],
       "patch": [
@@ -970,6 +944,64 @@
         }
       ],
       "crew": []
+    }
+  },
+  "a5556e79-a01f-48c6-b822-69bbadb4460d": {
+    "launchId": "a5556e79-a01f-48c6-b822-69bbadb4460d",
+    "launchName": "Falcon 9 Block 5 | Crew-14",
+    "window": "upcoming",
+    "images": {
+      "launch": [
+        {
+          "label": "Falcon 9 Block 5 | Crew-14",
+          "localPath": "/data/spacex/images/b210241b31da2900.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20220301072106.jpeg"
+        }
+      ],
+      "patch": [],
+      "rocket": [
+        {
+          "label": "Falcon 9 Block 5",
+          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
+        }
+      ],
+      "spacecraft": [
+        {
+          "label": "Crew Dragon 2",
+          "localPath": "/data/spacex/images/8e44a7b5ef5d4d75.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/spacex_dm-2_cre_image_20200504065311.jpeg"
+        }
+      ],
+      "pad": [
+        {
+          "label": "Space Launch Complex 40",
+          "localPath": "/data/spacex/images/9b1f5cf5035d37b9.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_80_20200803143323.jpg"
+        }
+      ],
+      "crew": [
+        {
+          "label": "Arutyun Kiviryan",
+          "localPath": "/data/spacex/images/fa641366962e645b.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/arutyun_kivirya_image_20260925013635.jpg"
+        },
+        {
+          "label": "Christina Birch",
+          "localPath": "/data/spacex/images/0528cf30ef63b449.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/christina_birch_image_20211206185347.jpg"
+        },
+        {
+          "label": "Kayla Barron",
+          "localPath": "/data/spacex/images/1a7d074791dc573b.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/kayla_barron_image_20211001184846.jpg"
+        },
+        {
+          "label": "Makoto Suwa",
+          "localPath": "/data/spacex/images/b9170e4f6dc0dcfa.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/makoto_suwa_off_image_20260925012547.jpg"
+        }
+      ]
     }
   },
   "a9ee8337-127d-4f17-9e3a-a07999f80099": {
