@@ -1,105 +1,25 @@
 {
-  "generatedAt": "2026-12-07T02:42:14.212Z",
+  "generatedAt": "2026-12-07T23:03:44.911Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "name": "OneWeb 21",
-      "flightNumber": 754,
+      "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
+      "name": "NROL-53",
+      "flightNumber": 755,
       "upcoming": true,
       "success": null,
-      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-      "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
+      "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+      "dateUtc": "2026-12-10T14:01:00Z",
+      "dateUnix": 1796911260,
+      "dateLocal": "2026-12-10T14:01:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
-      "payloadCount": 32,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      }
-    },
-    "nextLaunch": {
-      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "name": "OneWeb 21",
-      "flightNumber": 754,
-      "upcoming": true,
-      "success": null,
-      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-      "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
-      "payloadCount": 32,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      }
-    },
-    "fallbackLaunch": {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
-      "flightNumber": 753,
-      "upcoming": false,
-      "success": true,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-05T21:00:00Z",
-      "dateUnix": 1796504400,
-      "dateLocal": "2026-12-05T21:00:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
+      "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "crewCount": 0,
       "payloadCount": null,
       "capsuleCount": 0,
@@ -107,18 +27,98 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
-        "article": "https://www.spacex.com/launches/nrol132",
+        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "article": "https://www.spacex.com/launches/nrol53",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
         "presskit": null,
         "redditLaunch": null,
         "redditCampaign": null,
         "redditMedia": null,
         "youtubeId": null,
-        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
-        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
         "flickrOriginal": [
-          "/data/spacex/images/99efe4f506c5afef.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
+        ]
+      }
+    },
+    "nextLaunch": {
+      "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
+      "name": "NROL-53",
+      "flightNumber": 755,
+      "upcoming": true,
+      "success": null,
+      "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
+      "dateUtc": "2026-12-10T14:01:00Z",
+      "dateUnix": 1796911260,
+      "dateLocal": "2026-12-10T14:01:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "article": "https://www.spacex.com/launches/nrol53",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+        "flickrOriginal": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
+        ]
+      }
+    },
+    "fallbackLaunch": {
+      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+      "name": "OneWeb 21",
+      "flightNumber": 754,
+      "upcoming": false,
+      "success": true,
+      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
+      "dateUtc": "2026-12-07T15:50:00Z",
+      "dateUnix": 1796658600,
+      "dateLocal": "2026-12-07T15:50:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
+      "crewCount": 0,
+      "payloadCount": 32,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
+        "article": "https://www.spacex.com/launches/oneweblaunch21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/cf16114172058b43.jpg"
         ]
       }
     },
@@ -134,7 +134,7 @@
       {
         "id": "past",
         "label": "Completed archive",
-        "value": "753",
+        "value": "754",
         "description": "historical SpaceX launches available from the active provider"
       },
       {
@@ -150,49 +150,9 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-07T02:42:10.655Z"
+    "generatedAt": "2026-12-07T23:03:36.971Z"
   },
   "upcomingLaunches": [
-    {
-      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "name": "OneWeb 21",
-      "flightNumber": 754,
-      "upcoming": true,
-      "success": null,
-      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-      "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
-      "payloadCount": 32,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      }
-    },
     {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "name": "NROL-53",
@@ -235,14 +195,54 @@
     },
     {
       "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-      "name": "USSF-xxx (\"TH-4\")",
+      "name": "USSF-321",
       "flightNumber": 756,
       "upcoming": true,
       "success": null,
-      "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
       "dateUtc": "2026-12-13T00:20:00Z",
       "dateUnix": 1797121200,
       "dateLocal": "2026-12-13T00:20:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
+        "article": "https://www.spacex.com/launches/ussf321",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      }
+    },
+    {
+      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+      "name": "USSF-xxx (\"R-8\")",
+      "flightNumber": 757,
+      "upcoming": true,
+      "success": null,
+      "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2026-12-16T02:35:00Z",
+      "dateUnix": 1797388500,
+      "dateLocal": "2026-12-16T02:35:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -270,6 +270,46 @@
         "patchLarge": null,
         "flickrOriginal": [
           "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      }
+    },
+    {
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 758,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-18T21:14:00Z",
+      "dateUnix": 1797628440,
+      "dateLocal": "2026-12-18T21:14:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "crewCount": 0,
+      "payloadCount": 27,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://starlink.com",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
+        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
+        "flickrOriginal": [
+          "/data/spacex/images/b317ff9ea04bd623.png"
         ]
       }
     },
@@ -474,46 +514,6 @@
       }
     },
     {
-      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "name": "Starlink Group 15-21",
-      "flightNumber": 767,
-      "upcoming": true,
-      "success": null,
-      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
-      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
-      "payloadCount": 27,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://starlink.com",
-        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
-      }
-    },
-    {
       "id": "e61d353c-db55-4a57-8184-0fab187231e6",
       "name": "Globalstar 2-R Mission 2 (x 9)",
       "flightNumber": 767,
@@ -714,46 +714,6 @@
       }
     },
     {
-      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
-      "name": "Griffin Mission One",
-      "flightNumber": 768,
-      "upcoming": true,
-      "success": null,
-      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-      "dateUtc": "2027-01-06T00:00:00Z",
-      "dateUnix": 1799193600,
-      "dateLocal": "2027-01-06T00:00:00Z",
-      "datePrecision": "day",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon Heavy",
-      "launchpadName": "Launch Complex 39A",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 3,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
-      }
-    },
-    {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
       "flightNumber": 772,
@@ -830,6 +790,46 @@
         "patchLarge": "/data/spacex/images/46273d1610459cce.png",
         "flickrOriginal": [
           "/data/spacex/images/77e6ae370a1968ae.jpg"
+        ]
+      }
+    },
+    {
+      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
+      "name": "Griffin Mission One",
+      "flightNumber": 772,
+      "upcoming": true,
+      "success": null,
+      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "dateUnix": 1801353600,
+      "dateLocal": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon Heavy",
+      "launchpadName": "Launch Complex 39A",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 3,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/c62ac3115cf4d061.jpg"
         ]
       }
     },
@@ -1076,7 +1076,7 @@
     {
       "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
       "name": "SDA Tranche 2 Transport Layer H",
-      "flightNumber": 782,
+      "flightNumber": 783,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -1115,6 +1115,46 @@
     }
   ],
   "pastLaunches": [
+    {
+      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+      "name": "OneWeb 21",
+      "flightNumber": 754,
+      "upcoming": false,
+      "success": true,
+      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
+      "dateUtc": "2026-12-07T15:50:00Z",
+      "dateUnix": 1796658600,
+      "dateLocal": "2026-12-07T15:50:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
+      "crewCount": 0,
+      "payloadCount": 32,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
+        "article": "https://www.spacex.com/launches/oneweblaunch21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/cf16114172058b43.jpg"
+        ]
+      }
+    },
     {
       "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
       "name": "NROL-132",
@@ -1220,8 +1260,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB",
-        "article": "https://www.spacex.com/launches/ussf380",
+        "webcast": null,
+        "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null,
         "redditLaunch": null,
@@ -2034,715 +2074,9 @@
           "/data/spacex/images/11492e0a09c1640e.jpg"
         ]
       }
-    },
-    {
-      "id": "d1471f9d-e9d0-4146-8e97-90863e48bfc8",
-      "name": "Starlink Group 15-27",
-      "flightNumber": 730,
-      "upcoming": false,
-      "success": true,
-      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-09-20T01:47:00Z",
-      "dateUnix": 1789868820,
-      "dateLocal": "2026-09-20T01:47:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
-      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
-      "payloadCount": 27,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://starlink.com",
-        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
-      }
     }
   ],
   "launchDetails": {
-    "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c": {
-      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "name": "OneWeb 21",
-      "flightNumber": 754,
-      "upcoming": true,
-      "success": null,
-      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-      "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
-      "payloadCount": 32,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "boosters": 0,
-        "stages": 2,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "country": "USA",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7865",
-          "name": "OneWeb 21",
-          "type": "Communications",
-          "customers": [
-            "Eutelsat OneWeb"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "GBR"
-          ],
-          "orbit": "Polar Orbit",
-          "regime": "PO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "196",
-          "serial": "B1095",
-          "flight": 9,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Landing Zone 4",
-          "landpadLocation": "Vandenberg SFB, CA, USA"
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:05",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:12",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:16",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:24",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Booster Boostback Burn Startup"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Booster Boostback Burn Shutdown"
-        },
-        {
-          "label": "T+2:58",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:02",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:17",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+7:09",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+7:42",
-          "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:08",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+50:58",
-          "event": "SES-2"
-        },
-        {
-          "label": "T+51:02",
-          "event": "SECO-2"
-        },
-        {
-          "label": "T+55:10",
-          "event": "Payload Deployment Sequence Start"
-        },
-        {
-          "label": "T+1:29:00",
-          "event": "Payload Deployment Sequence End"
-        }
-      ]
-    },
-    "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 767,
-      "upcoming": true,
-      "success": null,
-      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
-      "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Orbital Launch Pad 2",
-      "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 1,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/c044d36407569003.png",
-        "patchLarge": "/data/spacex/images/c044d36407569003.png",
-        "flickrOriginal": [
-          "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "522",
-        "name": "Starship V3",
-        "type": "V3",
-        "active": true,
-        "boosters": 0,
-        "stages": 2,
-        "costPerLaunch": null,
-        "successRatePct": 100,
-        "firstFlight": "2026-05-22",
-        "company": "SpaceX",
-        "country": "USA",
-        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
-        "heightMeters": 124.4,
-        "diameterMeters": 9,
-        "massKg": 5250000,
-        "image": null,
-        "flickrImages": [
-          "/data/spacex/images/56003ef67adca6f6.jpg",
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_during_image_20250824175325.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "235",
-        "name": "Orbital Launch Pad 2",
-        "fullName": "Orbital Launch Pad 2",
-        "locality": "SpaceX Starbase, TX, USA",
-        "region": null,
-        "timezone": "America/Chicago",
-        "status": null,
-        "details": "The second launch and landing pad of the full version of the combined SpaceX Starship and Superheavy booster. To be first used for launch in 2025 with version 3 of Starship and the Superheavy booster.\r\n\r\nThe launch mount itself is named Orbital Launch Mount B.",
-        "image": "/data/spacex/images/71650fb231037f47.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7913",
-          "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "type": "Communications",
-          "customers": [
-            "SpaceX"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [
-        {
-          "id": "639",
-          "serial": "S43",
-          "status": "Active",
-          "type": "Reuseable Upper Stage",
-          "reuseCount": 0,
-          "waterLandings": null,
-          "landLandings": null,
-          "lastUpdate": null
-        }
-      ],
-      "cores": [
-        {
-          "id": "263",
-          "serial": "Booster 23",
-          "flight": 1,
-          "reused": false,
-          "landingAttempt": null,
-          "landingSuccess": null,
-          "landingType": null,
-          "landpadName": null,
-          "landpadLocation": null
-        }
-      ],
-      "timeline": []
-    },
-    "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
-      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
-      "name": "Griffin Mission One",
-      "flightNumber": 768,
-      "upcoming": true,
-      "success": null,
-      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-      "dateUtc": "2027-01-06T00:00:00Z",
-      "dateUnix": 1799193600,
-      "dateLocal": "2027-01-06T00:00:00Z",
-      "datePrecision": "day",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon Heavy",
-      "launchpadName": "Launch Complex 39A",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 3,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "161",
-        "name": "Falcon Heavy",
-        "type": "Heavy",
-        "active": true,
-        "boosters": 2,
-        "stages": 3,
-        "costPerLaunch": 90000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-02-06",
-        "company": "SpaceX",
-        "country": "USA",
-        "description": "The Falcon Heavy is a variant of the Falcon 9 full thrust launch vehicle and consists of a standard Falcon 9 rocket core, with two additional boosters derived from the Falcon 9 first stage.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_Heavy",
-        "heightMeters": 70,
-        "diameterMeters": 12.2,
-        "massKg": 1400000,
-        "image": "/data/spacex/images/c62ac3115cf4d061.jpg",
-        "flickrImages": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "87",
-        "name": "Launch Complex 39A",
-        "fullName": "Launch Complex 39A",
-        "locality": "Kennedy Space Center, FL, USA",
-        "region": null,
-        "timezone": "America/New_York",
-        "status": null,
-        "details": "",
-        "image": "/data/spacex/images/14b5a064429f38e9.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "1267",
-          "name": "Griffin Mission One",
-          "type": "Lunar Exploration",
-          "customers": [
-            "Voyager Technologies"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Lunar Orbit",
-          "regime": "LO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "117",
-          "serial": "Unknown FH",
-          "flight": null,
-          "reused": null,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Unknown",
-          "landpadLocation": null
-        },
-        {
-          "id": "117",
-          "serial": "Unknown FH",
-          "flight": null,
-          "reused": null,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Unknown",
-          "landpadLocation": null
-        },
-        {
-          "id": "117",
-          "serial": "Unknown FH",
-          "flight": null,
-          "reused": null,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Unknown",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": []
-    },
-    "5591cfa3-6336-41ab-a37a-7c57aa28ab5f": {
-      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
-      "name": "NROL-132",
-      "flightNumber": 753,
-      "upcoming": false,
-      "success": true,
-      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2026-12-05T21:00:00Z",
-      "dateUnix": 1796504400,
-      "dateLocal": "2026-12-05T21:00:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
-        "article": "https://www.spacex.com/launches/nrol132",
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
-        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
-        "flickrOriginal": [
-          "/data/spacex/images/99efe4f506c5afef.jpg"
-        ]
-      },
-      "staticFireDateUtc": null,
-      "window": 14400,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "boosters": 0,
-        "stages": 2,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "country": "USA",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/99efe4f506c5afef.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7908",
-          "name": "NROL-132",
-          "type": "Government/Top Secret",
-          "customers": [
-            "National Reconnaissance Office"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "153",
-          "serial": "B1088",
-          "flight": 21,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": true,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:07",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:30",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:56",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:05",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:27",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:01",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:23",
-          "event": "Stage 1 Landing"
-        }
-      ]
-    },
     "8fca9e92-5fe8-405e-8713-a4c9ccff9c95": {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "name": "NROL-53",
@@ -2940,16 +2274,682 @@
         }
       ]
     },
+    "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "name": "Starlink Group 31-3 (Starship Flight 16)",
+      "flightNumber": 767,
+      "upcoming": true,
+      "success": null,
+      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
+      "dateUtc": "2026-12-31T00:00:00Z",
+      "dateUnix": 1798675200,
+      "dateLocal": "2026-12-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Orbital Launch Pad 2",
+      "launchpadLocation": "SpaceX Starbase, TX, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 1,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/c044d36407569003.png",
+        "patchLarge": "/data/spacex/images/c044d36407569003.png",
+        "flickrOriginal": [
+          "/data/spacex/images/56003ef67adca6f6.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "522",
+        "name": "Starship V3",
+        "type": "V3",
+        "active": true,
+        "boosters": 0,
+        "stages": 2,
+        "costPerLaunch": null,
+        "successRatePct": 100,
+        "firstFlight": "2026-05-22",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
+        "heightMeters": 124.4,
+        "diameterMeters": 9,
+        "massKg": 5250000,
+        "image": null,
+        "flickrImages": [
+          "/data/spacex/images/56003ef67adca6f6.jpg",
+          "/data/spacex/images/60c7d400e27d7eb3.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "235",
+        "name": "Orbital Launch Pad 2",
+        "fullName": "Orbital Launch Pad 2",
+        "locality": "SpaceX Starbase, TX, USA",
+        "region": null,
+        "timezone": "America/Chicago",
+        "status": null,
+        "details": "The second launch and landing pad of the full version of the combined SpaceX Starship and Superheavy booster. To be first used for launch in 2025 with version 3 of Starship and the Superheavy booster.\r\n\r\nThe launch mount itself is named Orbital Launch Mount B.",
+        "image": "/data/spacex/images/71650fb231037f47.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7913",
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [
+        {
+          "id": "639",
+          "serial": "S43",
+          "status": "Active",
+          "type": "Reuseable Upper Stage",
+          "reuseCount": 0,
+          "waterLandings": null,
+          "landLandings": null,
+          "lastUpdate": null
+        }
+      ],
+      "cores": [
+        {
+          "id": "263",
+          "serial": "Booster 23",
+          "flight": 1,
+          "reused": false,
+          "landingAttempt": null,
+          "landingSuccess": null,
+          "landingType": null,
+          "landpadName": null,
+          "landpadLocation": null
+        }
+      ],
+      "timeline": []
+    },
+    "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
+      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
+      "name": "Griffin Mission One",
+      "flightNumber": 772,
+      "upcoming": true,
+      "success": null,
+      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "dateUnix": 1801353600,
+      "dateLocal": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon Heavy",
+      "launchpadName": "Launch Complex 39A",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 3,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/c62ac3115cf4d061.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "161",
+        "name": "Falcon Heavy",
+        "type": "Heavy",
+        "active": true,
+        "boosters": 2,
+        "stages": 3,
+        "costPerLaunch": 90000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-02-06",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "The Falcon Heavy is a variant of the Falcon 9 full thrust launch vehicle and consists of a standard Falcon 9 rocket core, with two additional boosters derived from the Falcon 9 first stage.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_Heavy",
+        "heightMeters": 70,
+        "diameterMeters": 12.2,
+        "massKg": 1400000,
+        "image": "/data/spacex/images/c62ac3115cf4d061.jpg",
+        "flickrImages": [
+          "/data/spacex/images/c62ac3115cf4d061.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "87",
+        "name": "Launch Complex 39A",
+        "fullName": "Launch Complex 39A",
+        "locality": "Kennedy Space Center, FL, USA",
+        "region": null,
+        "timezone": "America/New_York",
+        "status": null,
+        "details": "",
+        "image": "/data/spacex/images/14b5a064429f38e9.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "1267",
+          "name": "Griffin Mission One",
+          "type": "Lunar Exploration",
+          "customers": [
+            "Voyager Technologies"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Lunar Orbit",
+          "regime": "LO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "117",
+          "serial": "Unknown FH",
+          "flight": null,
+          "reused": null,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Unknown",
+          "landpadLocation": null
+        },
+        {
+          "id": "117",
+          "serial": "Unknown FH",
+          "flight": null,
+          "reused": null,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Return to Launch Site",
+          "landpadName": "Unknown",
+          "landpadLocation": null
+        },
+        {
+          "id": "117",
+          "serial": "Unknown FH",
+          "flight": null,
+          "reused": null,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Return to Launch Site",
+          "landpadName": "Unknown",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": []
+    },
+    "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c": {
+      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
+      "name": "OneWeb 21",
+      "flightNumber": 754,
+      "upcoming": false,
+      "success": true,
+      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
+      "dateUtc": "2026-12-07T15:50:00Z",
+      "dateUnix": 1796658600,
+      "dateLocal": "2026-12-07T15:50:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
+      "crewCount": 0,
+      "payloadCount": 32,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
+        "article": "https://www.spacex.com/launches/oneweblaunch21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/cf16114172058b43.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "boosters": 0,
+        "stages": 2,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/cf16114172058b43.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7865",
+          "name": "OneWeb 21",
+          "type": "Communications",
+          "customers": [
+            "Eutelsat OneWeb"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "GBR"
+          ],
+          "orbit": "Polar Orbit",
+          "regime": "PO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "196",
+          "serial": "B1095",
+          "flight": 9,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Return to Launch Site",
+          "landpadName": "Landing Zone 4",
+          "landpadLocation": "Vandenberg SFB, CA, USA"
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:05",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:12",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:16",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:24",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+2:58",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:02",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:17",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:09",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+7:42",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:08",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+50:58",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+51:02",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+55:10",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:29:00",
+          "event": "Payload Deployment Sequence End"
+        }
+      ]
+    },
     "204d06d4-dc38-4551-9f8b-129db30504c5": {
       "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-      "name": "USSF-xxx (\"TH-4\")",
+      "name": "USSF-321",
       "flightNumber": 756,
       "upcoming": true,
       "success": null,
-      "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
       "dateUtc": "2026-12-13T00:20:00Z",
       "dateUnix": 1797121200,
       "dateLocal": "2026-12-13T00:20:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
+        "article": "https://www.spacex.com/launches/ussf321",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": null,
+        "patchLarge": null,
+        "flickrOriginal": [
+          "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "boosters": 0,
+        "stages": 2,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7911",
+          "name": "USSF-321",
+          "type": "Government/Top Secret",
+          "customers": [
+            "United States Space Force"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Polar Orbit",
+          "regime": "PO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "193",
+          "serial": "B1093",
+          "flight": 19,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:03",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
+      ]
+    },
+    "05ffd064-8ad7-417e-a36c-905f046c602f": {
+      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+      "name": "USSF-xxx (\"R-8\")",
+      "flightNumber": 757,
+      "upcoming": true,
+      "success": null,
+      "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2026-12-16T02:35:00Z",
+      "dateUnix": 1797388500,
+      "dateLocal": "2026-12-16T02:35:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -3019,8 +3019,8 @@
       "crew": [],
       "payloads": [
         {
-          "id": "7911",
-          "name": "USSF-xxx (\"TH-4\")",
+          "id": "7919",
+          "name": "USSF-xxx (\"R-8\")",
           "type": "Government/Top Secret",
           "customers": [
             "United States Space Force"
@@ -3031,8 +3031,8 @@
           "nationalities": [
             "USA"
           ],
-          "orbit": "Polar Orbit",
-          "regime": "PO",
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
           "massKg": null,
           "massLbs": null
         }
@@ -3052,6 +3052,196 @@
         }
       ],
       "timeline": []
+    },
+    "5591cfa3-6336-41ab-a37a-7c57aa28ab5f": {
+      "id": "5591cfa3-6336-41ab-a37a-7c57aa28ab5f",
+      "name": "NROL-132",
+      "flightNumber": 753,
+      "upcoming": false,
+      "success": true,
+      "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+      "dateUtc": "2026-12-05T21:00:00Z",
+      "dateUnix": 1796504400,
+      "dateLocal": "2026-12-05T21:00:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
+        "article": "https://www.spacex.com/launches/nrol132",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
+        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
+        "flickrOriginal": [
+          "/data/spacex/images/99efe4f506c5afef.jpg"
+        ]
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "boosters": 0,
+        "stages": 2,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "country": "USA",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/99efe4f506c5afef.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7908",
+          "name": "NROL-132",
+          "type": "Government/Top Secret",
+          "customers": [
+            "National Reconnaissance Office"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "153",
+          "serial": "B1088",
+          "flight": 21,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:05",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:27",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
+      ]
     },
     "8bf5f61e-a7e1-41e6-aede-7b87e4beebab": {
       "id": "8bf5f61e-a7e1-41e6-aede-7b87e4beebab",
@@ -3289,196 +3479,6 @@
           "event": "Payload Separation"
         }
       ]
-    },
-    "b0d27def-0a88-44c3-a947-1fd5b8503e2c": {
-      "id": "b0d27def-0a88-44c3-a947-1fd5b8503e2c",
-      "name": "USSF-380",
-      "flightNumber": 751,
-      "upcoming": false,
-      "success": true,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-11-30T04:22:05Z",
-      "dateUnix": 1796012525,
-      "dateLocal": "2026-11-30T04:22:05Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2ybQqgpAAEJmBB",
-        "article": "https://www.spacex.com/launches/ussf380",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
-      },
-      "staticFireDateUtc": null,
-      "window": 14400,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "boosters": 0,
-        "stages": 2,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "country": "USA",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7901",
-          "name": "USSF-380",
-          "type": "Government/Top Secret",
-          "customers": [
-            "United States Space Force"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "125",
-          "serial": "B1082",
-          "flight": 27,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": true,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:07",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:57",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:04",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:27",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:02",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:25",
-          "event": "Stage 1 Landing"
-        }
-      ]
     }
   },
   "cadence": {
@@ -3541,10 +3541,10 @@
       {
         "monthKey": "2026-12",
         "label": "Dec 26",
-        "count": 2
+        "count": 3
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-07T02:42:13.878Z"
+    "generatedAt": "2026-12-07T23:03:44.422Z"
   }
 }
