@@ -10,7 +10,7 @@
     "constructorStandings": "https://api.openf1.org/v1/championship_teams?session_key=11436"
   },
   "season": 2026,
-  "generatedAt": "2026-12-07T00:06:09.244Z",
+  "generatedAt": "2026-12-07T21:48:22.357Z",
   "defaultMeetingKey": "1302",
   "standingsMeetingKey": "1302",
   "meetings": [
@@ -10680,9 +10680,9 @@
       "teamName": "Mercedes",
       "teamColor": "#00D7B6",
       "headshotUrl": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/1col/image.png",
-      "points": 292,
+      "points": 294,
       "pointsBeforeRace": 282,
-      "pointsDelta": 10
+      "pointsDelta": 12
     },
     {
       "position": 4,
@@ -10694,9 +10694,9 @@
       "teamName": "McLaren",
       "teamColor": "#F47600",
       "headshotUrl": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/1col/image.png",
-      "points": 286,
+      "points": 284,
       "pointsBeforeRace": 274,
-      "pointsDelta": 12
+      "pointsDelta": 10
     },
     {
       "position": 5,
@@ -10999,9 +10999,9 @@
       "previousPosition": 1,
       "teamName": "Mercedes",
       "teamColor": "#00D7B6",
-      "points": 734,
+      "points": 736,
       "pointsBeforeRace": 709,
-      "pointsDelta": 25
+      "pointsDelta": 27
     },
     {
       "position": 2,
@@ -11014,21 +11014,21 @@
     },
     {
       "position": 3,
-      "previousPosition": 4,
-      "teamName": "McLaren",
-      "teamColor": "#F47600",
-      "points": 486,
-      "pointsBeforeRace": 456,
-      "pointsDelta": 30
-    },
-    {
-      "position": 4,
       "previousPosition": 3,
       "teamName": "Red Bull Racing",
       "teamColor": "#4781D7",
       "points": 485,
       "pointsBeforeRace": 456,
       "pointsDelta": 29
+    },
+    {
+      "position": 4,
+      "previousPosition": 4,
+      "teamName": "McLaren",
+      "teamColor": "#F47600",
+      "points": 484,
+      "pointsBeforeRace": 456,
+      "pointsDelta": 28
     },
     {
       "position": 5,
