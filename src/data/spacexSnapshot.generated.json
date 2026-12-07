@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:28:44.674Z",
+  "generatedAt": "2026-12-07T02:42:14.212Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -99,7 +99,7 @@
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
+      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
       "crewCount": 0,
       "payloadCount": null,
       "capsuleCount": 0,
@@ -118,7 +118,7 @@
         "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
         "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
         "flickrOriginal": [
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg"
+          "/data/spacex/images/99efe4f506c5afef.jpg"
         ]
       }
     },
@@ -128,7 +128,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "134",
+        "value": "135",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -150,7 +150,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-06T02:28:35.028Z"
+    "generatedAt": "2026-12-07T02:42:10.655Z"
   },
   "upcomingLaunches": [
     {
@@ -1034,6 +1034,46 @@
       }
     },
     {
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 783,
+      "upcoming": true,
+      "success": null,
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "dateUnix": 1806451200,
+      "dateLocal": "2027-03-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "crewCount": 0,
+      "payloadCount": null,
+      "capsuleCount": 0,
+      "coreCount": 2,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
+        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
+        "flickrOriginal": [
+          "/data/spacex/images/56003ef67adca6f6.jpg"
+        ]
+      }
+    },
+    {
       "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
       "name": "SDA Tranche 2 Transport Layer H",
       "flightNumber": 782,
@@ -1072,46 +1112,6 @@
           "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       }
-    },
-    {
-      "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
-      "name": "Crew-14",
-      "flightNumber": 782,
-      "upcoming": true,
-      "success": null,
-      "details": "SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
-      "dateUtc": "2027-03-31T00:00:00Z",
-      "dateUnix": 1806451200,
-      "dateLocal": "2027-03-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
-        "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/b210241b31da2900.jpg"
-        ]
-      }
     }
   ],
   "pastLaunches": [
@@ -1132,7 +1132,7 @@
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
+      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
       "crewCount": 0,
       "payloadCount": null,
       "capsuleCount": 0,
@@ -1151,7 +1151,7 @@
         "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
         "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
         "flickrOriginal": [
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg"
+          "/data/spacex/images/99efe4f506c5afef.jpg"
         ]
       }
     },
@@ -2570,7 +2570,7 @@
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg",
+      "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
       "crewCount": 0,
       "payloadCount": null,
       "capsuleCount": 0,
@@ -2589,7 +2589,7 @@
         "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
         "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
         "flickrOriginal": [
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg"
+          "/data/spacex/images/99efe4f506c5afef.jpg"
         ]
       },
       "staticFireDateUtc": null,
@@ -2615,7 +2615,7 @@
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
           "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20261205204358.jpg"
+          "/data/spacex/images/99efe4f506c5afef.jpg"
         ]
       },
       "launchpad": {
@@ -3545,6 +3545,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-06T02:28:43.577Z"
+    "generatedAt": "2026-12-07T02:42:13.878Z"
   }
 }
