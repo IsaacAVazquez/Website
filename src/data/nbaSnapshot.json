@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-07T08:34:49.647Z",
-  "updatedAt": "2026-12-07",
+  "generatedAt": "2026-12-08T02:18:13.160Z",
+  "updatedAt": "2026-12-08",
   "sourceLabel": "ESPN",
   "sourceUrls": {
     "standings": "https://www.espn.com/nba/standings",
@@ -680,18 +680,18 @@
       "name": "Luka Doncic",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 726,
-      "appearances": 20,
-      "perGame": 36.3
+      "total": 753,
+      "appearances": 21,
+      "perGame": 35.857143
     },
     {
       "rank": 2,
       "name": "Shai Gilgeous-Alexander",
       "teamId": "okc",
       "teamAbbreviation": "OKC",
-      "total": 672,
-      "appearances": 21,
-      "perGame": 32
+      "total": 695,
+      "appearances": 22,
+      "perGame": 31.59091
     },
     {
       "rank": 3,
@@ -725,9 +725,9 @@
       "name": "Jamal Murray",
       "teamId": "den",
       "teamAbbreviation": "DEN",
-      "total": 506,
-      "appearances": 19,
-      "perGame": 26.631578
+      "total": 521,
+      "appearances": 20,
+      "perGame": 26.05
     },
     {
       "rank": 7,
@@ -743,27 +743,27 @@
       "name": "Jalen Brunson",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 557,
-      "appearances": 22,
-      "perGame": 25.318182
+      "total": 594,
+      "appearances": 23,
+      "perGame": 25.826086
     },
     {
       "rank": 9,
-      "name": "Cooper Flagg",
-      "teamId": "dal",
-      "teamAbbreviation": "DAL",
-      "total": 530,
-      "appearances": 21,
-      "perGame": 25.238094
+      "name": "Anthony Davis",
+      "teamId": "wsh",
+      "teamAbbreviation": "WSH",
+      "total": 511,
+      "appearances": 20,
+      "perGame": 25.55
     },
     {
       "rank": 10,
       "name": "Donovan Mitchell",
       "teamId": "cle",
       "teamAbbreviation": "CLE",
-      "total": 526,
-      "appearances": 21,
-      "perGame": 25.047619
+      "total": 557,
+      "appearances": 22,
+      "perGame": 25.318182
     }
   ],
   "rebounders": [
@@ -772,18 +772,18 @@
       "name": "Karl-Anthony Towns",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 266,
-      "appearances": 20,
-      "perGame": 13.3
+      "total": 279,
+      "appearances": 21,
+      "perGame": 13.285714
     },
     {
       "rank": 2,
       "name": "Domantas Sabonis",
       "teamId": "sac",
       "teamAbbreviation": "SAC",
-      "total": 263,
-      "appearances": 20,
-      "perGame": 13.15
+      "total": 276,
+      "appearances": 21,
+      "perGame": 13.142858
     },
     {
       "rank": 3,
@@ -805,6 +805,15 @@
     },
     {
       "rank": 5,
+      "name": "Nikola Jokic",
+      "teamId": "den",
+      "teamAbbreviation": "DEN",
+      "total": 236,
+      "appearances": 21,
+      "perGame": 11.238095
+    },
+    {
+      "rank": 6,
       "name": "Donovan Clingan",
       "teamId": "por",
       "teamAbbreviation": "POR",
@@ -813,49 +822,40 @@
       "perGame": 11.217391
     },
     {
-      "rank": 6,
-      "name": "Nikola Jokic",
-      "teamId": "den",
-      "teamAbbreviation": "DEN",
-      "total": 223,
-      "appearances": 20,
-      "perGame": 11.15
-    },
-    {
       "rank": 7,
       "name": "Walker Kessler",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 234,
-      "appearances": 21,
-      "perGame": 11.142858
+      "total": 245,
+      "appearances": 22,
+      "perGame": 11.136364
     },
     {
       "rank": 8,
       "name": "Isaiah Hartenstein",
       "teamId": "okc",
       "teamAbbreviation": "OKC",
-      "total": 242,
-      "appearances": 22,
-      "perGame": 11
+      "total": 255,
+      "appearances": 23,
+      "perGame": 11.086957
     },
     {
       "rank": 9,
+      "name": "Anthony Davis",
+      "teamId": "wsh",
+      "teamAbbreviation": "WSH",
+      "total": 212,
+      "appearances": 20,
+      "perGame": 10.6
+    },
+    {
+      "rank": 10,
       "name": "Moussa Diabate",
       "teamId": "cha",
       "teamAbbreviation": "CHA",
       "total": 178,
       "appearances": 17,
       "perGame": 10.470589
-    },
-    {
-      "rank": 10,
-      "name": "Anthony Davis",
-      "teamId": "wsh",
-      "teamAbbreviation": "WSH",
-      "total": 196,
-      "appearances": 19,
-      "perGame": 10.315789
     }
   ],
   "assistLeaders": [
@@ -870,6 +870,24 @@
     },
     {
       "rank": 2,
+      "name": "Trae Young",
+      "teamId": "wsh",
+      "teamAbbreviation": "WSH",
+      "total": 206,
+      "appearances": 23,
+      "perGame": 8.956522
+    },
+    {
+      "rank": 3,
+      "name": "Nikola Jokic",
+      "teamId": "den",
+      "teamAbbreviation": "DEN",
+      "total": 188,
+      "appearances": 21,
+      "perGame": 8.952381
+    },
+    {
+      "rank": 4,
       "name": "Davion Mitchell",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
@@ -878,40 +896,22 @@
       "perGame": 8.904762
     },
     {
-      "rank": 3,
-      "name": "Nikola Jokic",
-      "teamId": "den",
-      "teamAbbreviation": "DEN",
-      "total": 178,
-      "appearances": 20,
-      "perGame": 8.9
-    },
-    {
-      "rank": 4,
-      "name": "Trae Young",
-      "teamId": "wsh",
-      "teamAbbreviation": "WSH",
-      "total": 194,
-      "appearances": 22,
-      "perGame": 8.818182
-    },
-    {
       "rank": 5,
       "name": "Luka Doncic",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 157,
-      "appearances": 20,
-      "perGame": 7.85
+      "total": 165,
+      "appearances": 21,
+      "perGame": 7.857143
     },
     {
       "rank": 6,
       "name": "Franz Wagner",
       "teamId": "orl",
       "teamAbbreviation": "ORL",
-      "total": 157,
-      "appearances": 20,
-      "perGame": 7.85
+      "total": 164,
+      "appearances": 21,
+      "perGame": 7.8095236
     },
     {
       "rank": 7,
@@ -927,9 +927,9 @@
       "name": "Alperen Sengun",
       "teamId": "hou",
       "teamAbbreviation": "HOU",
-      "total": 143,
-      "appearances": 20,
-      "perGame": 7.15
+      "total": 151,
+      "appearances": 21,
+      "perGame": 7.1904764
     },
     {
       "rank": 9,
@@ -945,9 +945,9 @@
       "name": "Darius Acuff Jr.",
       "teamId": "sac",
       "teamAbbreviation": "SAC",
-      "total": 147,
-      "appearances": 21,
-      "perGame": 7
+      "total": 152,
+      "appearances": 22,
+      "perGame": 6.909091
     }
   ],
   "recentFixtures": [
@@ -1216,7 +1216,7 @@
     {
       "id": "401937103",
       "utcDate": "2026-12-08T00:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1235,14 +1235,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 128,
+        "away": 106
       }
     },
     {
       "id": "401937104",
       "utcDate": "2026-12-08T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1261,14 +1261,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 78,
+        "away": 71
       }
     },
     {
       "id": "401937105",
       "utcDate": "2026-12-08T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_HALFTIME",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1287,14 +1287,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 53,
+        "away": 63
       }
     },
     {
       "id": "401937106",
       "utcDate": "2026-12-08T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1313,8 +1313,8 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 51,
+        "away": 56
       }
     },
     {
@@ -2067,7 +2067,7 @@
         "pointsFor": 524,
         "pointsAgainst": 525
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "mil": {
       "team": {
@@ -2359,7 +2359,7 @@
         "pointsFor": 572,
         "pointsAgainst": 588
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "chi": {
       "team": {
@@ -2510,7 +2510,7 @@
         {
           "id": "401937105",
           "utcDate": "2026-12-08T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -2529,8 +2529,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 53,
+            "away": 63
           }
         },
         {
@@ -2651,7 +2651,7 @@
         "pointsFor": 564,
         "pointsAgainst": 553
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "cle": {
       "team": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 549,
         "pointsAgainst": 591
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "bos": {
       "team": {
@@ -3235,7 +3235,7 @@
         "pointsFor": 538,
         "pointsAgainst": 516
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "lac": {
       "team": {
@@ -3527,7 +3527,7 @@
         "pointsFor": 537,
         "pointsAgainst": 533
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "mem": {
       "team": {
@@ -3819,7 +3819,7 @@
         "pointsFor": 497,
         "pointsAgainst": 500
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 545,
         "pointsAgainst": 524
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "mia": {
       "team": {
@@ -4262,7 +4262,7 @@
         {
           "id": "401937103",
           "utcDate": "2026-12-08T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -4403,7 +4403,7 @@
         "pointsFor": 566,
         "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "cha": {
       "team": {
@@ -4554,7 +4554,7 @@
         {
           "id": "401937104",
           "utcDate": "2026-12-08T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 546,
         "pointsAgainst": 550
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 578,
         "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "sac": {
       "team": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 516,
         "pointsAgainst": 589
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "ny": {
       "team": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 545,
         "pointsAgainst": 592
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 550,
         "pointsAgainst": 540
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "orl": {
       "team": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 532,
         "pointsAgainst": 497
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 552,
         "pointsAgainst": 568
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "bkn": {
       "team": {
@@ -6598,7 +6598,7 @@
         {
           "id": "401937105",
           "utcDate": "2026-12-08T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -6617,8 +6617,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 53,
+            "away": 63
           }
         },
         {
@@ -6739,7 +6739,7 @@
         "pointsFor": 542,
         "pointsAgainst": 557
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 542,
         "pointsAgainst": 558
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "ind": {
       "team": {
@@ -7182,7 +7182,7 @@
         {
           "id": "401937103",
           "utcDate": "2026-12-08T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 570,
         "pointsAgainst": 565
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "no": {
       "team": {
@@ -7474,7 +7474,7 @@
         {
           "id": "401937106",
           "utcDate": "2026-12-08T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -7615,7 +7615,7 @@
         "pointsFor": 569,
         "pointsAgainst": 573
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "det": {
       "team": {
@@ -7907,7 +7907,7 @@
         "pointsFor": 526,
         "pointsAgainst": 511
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "tor": {
       "team": {
@@ -8058,7 +8058,7 @@
         {
           "id": "401937104",
           "utcDate": "2026-12-08T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -8199,7 +8199,7 @@
         "pointsFor": 576,
         "pointsAgainst": 560
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "hou": {
       "team": {
@@ -8491,7 +8491,7 @@
         "pointsFor": 597,
         "pointsAgainst": 526
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "sa": {
       "team": {
@@ -8783,7 +8783,7 @@
         "pointsFor": 599,
         "pointsAgainst": 564
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "phx": {
       "team": {
@@ -9075,7 +9075,7 @@
         "pointsFor": 534,
         "pointsAgainst": 551
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 550,
         "pointsAgainst": 569
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "min": {
       "team": {
@@ -9659,7 +9659,7 @@
         "pointsFor": 567,
         "pointsAgainst": 542
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "por": {
       "team": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 538,
         "pointsAgainst": 527
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "gs": {
       "team": {
@@ -10102,7 +10102,7 @@
         {
           "id": "401937106",
           "utcDate": "2026-12-08T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -10243,7 +10243,7 @@
         "pointsFor": 526,
         "pointsAgainst": 530
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     },
     "wsh": {
       "team": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 546,
         "pointsAgainst": 599
       },
-      "generatedAt": "2026-12-07T08:34:49.647Z"
+      "generatedAt": "2026-12-08T02:18:13.160Z"
     }
   }
 }
