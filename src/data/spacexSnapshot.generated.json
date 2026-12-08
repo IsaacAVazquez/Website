@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:03:44.911Z",
+  "generatedAt": "2026-12-08T21:28:28.636Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -128,7 +128,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "135",
+        "value": "136",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -150,7 +150,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-07T23:03:36.971Z"
+    "generatedAt": "2026-12-08T21:28:22.756Z"
   },
   "upcomingLaunches": [
     {
@@ -314,9 +314,49 @@
       }
     },
     {
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
+      "flightNumber": 759,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-21T20:30:00Z",
+      "dateUnix": 1797885000,
+      "dateLocal": "2026-12-21T20:30:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "crewCount": 0,
+      "payloadCount": 27,
+      "capsuleCount": 0,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://starlink.com",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null,
+        "redditLaunch": null,
+        "redditCampaign": null,
+        "redditMedia": null,
+        "youtubeId": null,
+        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
+        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
+        "flickrOriginal": [
+          "/data/spacex/images/b317ff9ea04bd623.png"
+        ]
+      }
+    },
+    {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
@@ -356,7 +396,7 @@
     {
       "id": "c5783e2b-d458-4b99-9936-4043c236190b",
       "name": "SDA Tranche 1 Transport Layer F",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
@@ -396,7 +436,7 @@
     {
       "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
       "name": "NROL-195",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
@@ -436,7 +476,7 @@
     {
       "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
       "name": "SDA Tranche 1 Tracking Layer D",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -476,7 +516,7 @@
     {
       "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
       "name": "SDA Tranche 1 Tracking Layer C",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -516,7 +556,7 @@
     {
       "id": "e61d353c-db55-4a57-8184-0fab187231e6",
       "name": "Globalstar 2-R Mission 2 (x 9)",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
@@ -556,7 +596,7 @@
     {
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Amazon Leo (LF-04)",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -596,7 +636,7 @@
     {
       "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
       "name": "SDA Tranche 1 Transport Layer D",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
@@ -636,7 +676,7 @@
     {
       "id": "4c78e865-8f03-4f47-a081-b507da270d19",
       "name": "USSF-31",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Classified US Space Force carrying two payloads directly to geostationary orbit.",
@@ -676,7 +716,7 @@
     {
       "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
       "name": "SDA Tranche 1 Tracking Layer A",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
@@ -716,7 +756,7 @@
     {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -756,7 +796,7 @@
     {
       "id": "de3d5d91-f115-4a86-b923-203a91a08735",
       "name": "Axiom Space Mission 5",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
@@ -796,7 +836,7 @@
     {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
@@ -836,7 +876,7 @@
     {
       "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
       "name": "Amazon Leo (LF-05)",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -876,7 +916,7 @@
     {
       "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
       "name": "SDA Tranche 2 Transport Layer C",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -916,7 +956,7 @@
     {
       "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
       "name": "SICRAL 3A",
-      "flightNumber": 775,
+      "flightNumber": 776,
       "upcoming": true,
       "success": null,
       "details": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements.",
@@ -956,7 +996,7 @@
     {
       "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
       "name": "Transporter 19 (Dedicated SSO Rideshare)",
-      "flightNumber": 775,
+      "flightNumber": 776,
       "upcoming": true,
       "success": null,
       "details": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
@@ -996,7 +1036,7 @@
     {
       "id": "3624047e-9891-420b-820f-7db4a7570383",
       "name": "SDA Tranche 2 Transport Layer G",
-      "flightNumber": 775,
+      "flightNumber": 776,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -1036,7 +1076,7 @@
     {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
       "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 783,
+      "flightNumber": 784,
       "upcoming": true,
       "success": null,
       "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
@@ -1070,46 +1110,6 @@
         "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
         "flickrOriginal": [
           "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
-      }
-    },
-    {
-      "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
-      "name": "SDA Tranche 2 Transport Layer H",
-      "flightNumber": 783,
-      "upcoming": true,
-      "success": null,
-      "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-      "dateUtc": "2027-03-31T00:00:00Z",
-      "dateUnix": 1806451200,
-      "dateLocal": "2027-03-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       }
     }
@@ -2277,7 +2277,7 @@
     "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 767,
+      "flightNumber": 768,
       "upcoming": true,
       "success": null,
       "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
@@ -2401,7 +2401,7 @@
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
@@ -2850,9 +2850,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "193",
-          "serial": "B1093",
-          "flight": 19,
+          "id": "248",
+          "serial": "B1103",
+          "flight": 8,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -3545,6 +3545,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-07T23:03:44.422Z"
+    "generatedAt": "2026-12-08T21:28:28.297Z"
   }
 }
