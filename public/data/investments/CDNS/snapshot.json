@@ -1,10 +1,10 @@
 {
   "symbol": "CDNS",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.0302,
-      "ttmPe": 60.87,
-      "marketCap": 84014849800,
-      "psRatio": 13.7,
-      "pbRatio": 12.22,
-      "pegRatio": 164.51
+      "ttmPe": 57.68,
+      "marketCap": 79608323060,
+      "psRatio": 12.98,
+      "pbRatio": 11.58,
+      "pegRatio": 155.89
     },
     "profitability": {
       "roe": 4.22,
@@ -6178,25 +6178,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.22,
-      "costOfEquity": 13.639999999999999,
+      "wacc": 13.270000000000001,
+      "costOfEquity": 13.71,
       "costOfDebt": 1.08,
       "taxRate": 28.999999999999996,
-      "beta": 1.0992,
-      "marketCap": 84014849800
+      "beta": 1.1072,
+      "marketCap": 79608323060
     },
     "beta": {
-      "beta5y": 1.0992
+      "beta5y": 1.1072
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 336.87,
-        "high": 339.59,
-        "low": 334.32,
-        "close": 337.3,
-        "volume": 1348600
-      },
       {
         "date": "2025-12-05",
         "open": 338.43,
@@ -8204,6 +8196,14 @@
         "low": 289.47,
         "close": 292.62,
         "volume": 2427500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 289.15,
+        "high": 293.93,
+        "low": 285.55,
+        "close": 290.14,
+        "volume": 2365400
       }
     ],
     "news": [
@@ -8280,11 +8280,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "72d87bff-a7c0-383a-a06c-bbf2cb3547fd",
-        "title": "Why Cadence Design Systems Plunged Late in the Day Today",
-        "publisher": "Motley Fool",
+        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
+        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
+        "publisher": "Barrons.com",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/72d87bff-a7c0-383a-a06c-bbf2cb3547fd/why-cadence-design-systems.html",
+        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
         "type": "STORY"
       }
     ],
@@ -8353,18 +8353,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 60.87,
-        "industryAvg": 25.74
+        "value": 57.68,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.7,
-        "industryAvg": 4.49
+        "value": 12.98,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.22,
-        "industryAvg": 4.7
+        "value": 11.58,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

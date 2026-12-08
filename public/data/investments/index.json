@@ -1,54 +1,5 @@
 {
   "symbols": [
-    "MRSH",
-    "STZ",
-    "FTNT",
-    "ECL",
-    "KLAC",
-    "MRVL",
-    "ADI",
-    "NXPI",
-    "ON",
-    "BRK-B",
-    "JPM",
-    "V",
-    "MA",
-    "BAC",
-    "WFC",
-    "GS",
-    "MS",
-    "AXP",
-    "BLK",
-    "SCHW",
-    "CME",
-    "SPGI",
-    "MCO",
-    "PNC",
-    "USB",
-    "BX",
-    "KKR",
-    "APO",
-    "UNH",
-    "LLY",
-    "JNJ",
-    "ABBV",
-    "PFE",
-    "AMGN",
-    "ISRG",
-    "TMO",
-    "VRTX",
-    "BSX",
-    "GILD",
-    "REGN",
-    "ZTS",
-    "ELV",
-    "CVS",
-    "HCA",
-    "CI",
-    "MDT",
-    "GEHC",
-    "NVO",
-    "WMT",
     "COST",
     "KO",
     "PG",
@@ -150,13 +101,62 @@
     "RACE",
     "GM",
     "MMM",
-    "CB"
+    "CB",
+    "MRSH",
+    "STZ",
+    "FTNT",
+    "ECL",
+    "KLAC",
+    "MRVL",
+    "ADI",
+    "NXPI",
+    "ON",
+    "BRK-B",
+    "JPM",
+    "V",
+    "MA",
+    "BAC",
+    "WFC",
+    "GS",
+    "MS",
+    "AXP",
+    "BLK",
+    "SCHW",
+    "CME",
+    "SPGI",
+    "MCO",
+    "PNC",
+    "USB",
+    "BX",
+    "KKR",
+    "APO",
+    "UNH",
+    "LLY",
+    "JNJ",
+    "ABBV",
+    "PFE",
+    "AMGN",
+    "ISRG",
+    "TMO",
+    "VRTX",
+    "BSX",
+    "GILD",
+    "REGN",
+    "ZTS",
+    "ELV",
+    "CVS",
+    "HCA",
+    "CI",
+    "MDT",
+    "GEHC",
+    "NVO",
+    "WMT"
   ],
   "failed": [],
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
-  "refreshAttemptedAt": "2026-12-05T17:46:31.357767+00:00",
-  "freshCount": 49,
-  "staleCount": 102,
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "refreshAttemptedAt": "2026-12-08T21:05:52.411310+00:00",
+  "freshCount": 104,
+  "staleCount": 47,
   "fetchAttempts": {
     "APO": "2026-12-05T17:39:49.655158+00:00",
     "UNH": "2026-12-05T17:39:52.140182+00:00",
@@ -180,110 +180,110 @@
     "GEHC": "2026-12-05T17:46:15.149212+00:00",
     "NVO": "2026-12-05T17:46:17.481152+00:00",
     "WMT": "2026-12-05T17:46:20.159020+00:00",
-    "COST": "2026-12-04T17:18:50.169800+00:00",
-    "KO": "2026-12-04T17:18:52.201665+00:00",
-    "PG": "2026-12-04T17:19:10.398296+00:00",
-    "PEP": "2026-12-04T17:19:36.045968+00:00",
-    "MCD": "2026-12-04T17:19:38.345424+00:00",
-    "CDNS": "2026-12-04T17:20:07.031348+00:00",
-    "SNPS": "2026-12-04T17:21:11.250804+00:00",
-    "NET": "2026-12-04T17:21:51.895161+00:00",
-    "AAPL": "2026-12-04T17:21:53.962962+00:00",
-    "MSFT": "2026-12-04T17:22:06.943257+00:00",
-    "NVDA": "2026-12-04T17:22:09.215579+00:00",
-    "GOOGL": "2026-12-04T17:22:41.941864+00:00",
-    "AMZN": "2026-12-04T17:23:05.641285+00:00",
-    "META": "2026-12-04T17:23:20.941395+00:00",
-    "TSLA": "2026-12-04T17:23:23.175698+00:00",
-    "AVGO": "2026-12-04T17:23:41.822845+00:00",
-    "TSM": "2026-12-04T17:23:44.051966+00:00",
-    "ASML": "2026-12-04T17:23:46.398262+00:00",
-    "ORCL": "2026-12-04T17:24:11.088974+00:00",
-    "CRM": "2026-12-04T17:24:13.505918+00:00",
-    "ADBE": "2026-12-04T17:24:14.984554+00:00",
-    "NOW": "2026-12-04T17:24:17.057795+00:00",
-    "INTU": "2026-12-04T17:24:19.044683+00:00",
-    "IBM": "2026-12-04T17:24:21.195335+00:00",
-    "PLTR": "2026-12-04T17:24:49.477864+00:00",
-    "WDAY": "2026-12-04T17:24:51.445228+00:00",
-    "APP": "2026-12-04T17:24:53.454612+00:00",
-    "SHOP": "2026-12-04T17:25:15.985671+00:00",
-    "ANET": "2026-12-04T17:25:18.114900+00:00",
-    "PANW": "2026-12-04T17:25:35.288846+00:00",
-    "CRWD": "2026-12-04T17:25:37.389232+00:00",
-    "PM": "2026-12-04T17:25:39.331948+00:00",
-    "MO": "2026-12-04T17:25:55.728467+00:00",
-    "SBUX": "2026-12-04T17:25:57.941300+00:00",
-    "MDLZ": "2026-12-04T17:26:00.137782+00:00",
-    "TJX": "2026-12-04T17:26:09.085277+00:00",
-    "TGT": "2026-12-04T17:26:29.217941+00:00",
-    "LOW": "2026-12-04T17:26:31.350592+00:00",
-    "HD": "2026-12-04T17:26:40.721038+00:00",
-    "NKE": "2026-12-04T17:26:42.211682+00:00",
-    "ORLY": "2026-12-04T17:26:55.122258+00:00",
-    "BKNG": "2026-12-04T17:27:20.126631+00:00",
-    "ABNB": "2026-12-04T17:27:33.025494+00:00",
-    "PYPL": "2026-12-04T17:27:34.991227+00:00",
-    "UBER": "2026-12-04T17:27:55.744024+00:00",
-    "NFLX": "2026-12-04T17:27:57.750784+00:00",
-    "DIS": "2026-12-04T17:28:16.548950+00:00",
-    "TMUS": "2026-12-04T17:28:18.723197+00:00",
-    "VZ": "2026-12-04T17:29:00.354266+00:00",
-    "T": "2026-12-04T17:29:02.521394+00:00",
-    "CMCSA": "2026-12-04T17:29:05.888350+00:00",
-    "SPOT": "2026-12-04T17:29:08.009901+00:00",
-    "SAP": "2026-12-04T17:29:09.997245+00:00",
-    "GE": "2026-12-04T17:29:12.156019+00:00",
-    "CAT": "2026-12-04T17:29:58.327212+00:00",
-    "HON": "2026-12-04T17:30:15.835278+00:00",
-    "RTX": "2026-12-04T17:30:40.952690+00:00",
-    "BA": "2026-12-04T17:30:43.082147+00:00",
-    "LMT": "2026-12-04T17:30:45.236702+00:00",
-    "SPY": "2026-12-04T17:30:47.313693+00:00",
-    "UNP": "2026-12-04T17:30:48.990343+00:00",
-    "UPS": "2026-12-04T17:31:04.280098+00:00",
-    "SLB": "2026-12-04T17:31:19.927194+00:00",
-    "DE": "2026-12-04T17:31:39.844420+00:00",
-    "GD": "2026-12-04T17:31:41.992446+00:00",
-    "NOC": "2026-12-04T17:31:44.044832+00:00",
-    "ETN": "2026-12-04T17:31:46.158145+00:00",
-    "ITW": "2026-12-04T17:32:29.830032+00:00",
-    "EMR": "2026-12-04T17:32:32.114353+00:00",
-    "WM": "2026-12-04T17:32:34.272715+00:00",
-    "FDX": "2026-12-04T17:32:46.626688+00:00",
-    "CARR": "2026-12-04T17:32:48.161433+00:00",
-    "GWW": "2026-12-04T17:33:10.548374+00:00",
-    "TDG": "2026-12-04T17:33:30.660217+00:00",
-    "ROP": "2026-12-04T17:33:32.333489+00:00",
-    "MSI": "2026-12-04T17:33:34.672350+00:00",
-    "APH": "2026-12-04T17:34:00.615248+00:00",
-    "PH": "2026-12-04T17:34:31.306145+00:00",
-    "XOM": "2026-12-04T17:34:33.129922+00:00",
-    "CVX": "2026-12-04T17:34:59.950243+00:00",
-    "COP": "2026-12-04T17:35:02.136889+00:00",
-    "EOG": "2026-12-04T17:35:42.224384+00:00",
-    "NEE": "2026-12-04T17:35:44.471512+00:00",
-    "SO": "2026-12-04T17:36:20.384790+00:00",
-    "DUK": "2026-12-04T17:36:22.778227+00:00",
-    "AMT": "2026-12-04T17:36:25.110917+00:00",
-    "PLD": "2026-12-04T17:36:39.986887+00:00",
-    "WELL": "2026-12-04T17:36:51.764841+00:00",
-    "AMD": "2026-12-04T17:37:06.070164+00:00",
-    "INTC": "2026-12-04T17:37:08.340666+00:00",
-    "QCOM": "2026-12-04T17:37:10.668591+00:00",
-    "TXN": "2026-12-04T17:37:12.984085+00:00",
-    "AMAT": "2026-12-04T17:37:14.678808+00:00",
-    "MU": "2026-12-04T17:37:16.966168+00:00",
-    "LRCX": "2026-12-04T17:37:19.230654+00:00",
-    "PSA": "2026-12-04T17:37:21.564416+00:00",
-    "CCI": "2026-12-04T17:37:23.866663+00:00",
-    "ACN": "2026-12-04T17:37:26.071793+00:00",
-    "RACE": "2026-12-04T17:37:28.337612+00:00",
-    "GM": "2026-12-04T17:37:30.515580+00:00",
-    "MMM": "2026-12-04T17:37:32.798272+00:00",
-    "CB": "2026-12-04T17:37:35.086239+00:00",
-    "MRSH": "2026-12-05T17:25:03.804230+00:00",
-    "STZ": "2026-12-05T17:25:36.893643+00:00",
+    "COST": "2026-12-08T20:44:31.150677+00:00",
+    "KO": "2026-12-08T20:44:59.074286+00:00",
+    "PG": "2026-12-08T20:45:22.821135+00:00",
+    "PEP": "2026-12-08T20:45:53.286036+00:00",
+    "MCD": "2026-12-08T20:45:55.459251+00:00",
+    "CDNS": "2026-12-08T20:46:28.964293+00:00",
+    "SNPS": "2026-12-08T20:47:42.489150+00:00",
+    "NET": "2026-12-08T20:48:26.258874+00:00",
+    "AAPL": "2026-12-08T20:48:28.494679+00:00",
+    "MSFT": "2026-12-08T20:48:41.541705+00:00",
+    "NVDA": "2026-12-08T20:48:43.903589+00:00",
+    "GOOGL": "2026-12-08T20:49:19.230588+00:00",
+    "AMZN": "2026-12-08T20:49:45.510401+00:00",
+    "META": "2026-12-08T20:50:00.827416+00:00",
+    "TSLA": "2026-12-08T20:50:03.121718+00:00",
+    "AVGO": "2026-12-08T20:50:22.472115+00:00",
+    "TSM": "2026-12-08T20:50:24.775954+00:00",
+    "ASML": "2026-12-08T20:50:26.470945+00:00",
+    "ORCL": "2026-12-08T20:50:51.316194+00:00",
+    "CRM": "2026-12-08T20:50:53.770446+00:00",
+    "ADBE": "2026-12-08T20:50:56.123728+00:00",
+    "NOW": "2026-12-08T20:50:58.446160+00:00",
+    "INTU": "2026-12-08T20:51:00.553972+00:00",
+    "IBM": "2026-12-08T20:51:02.913225+00:00",
+    "PLTR": "2026-12-08T20:51:33.706831+00:00",
+    "WDAY": "2026-12-08T20:51:36.052010+00:00",
+    "APP": "2026-12-08T20:51:38.334057+00:00",
+    "SHOP": "2026-12-08T20:52:03.029885+00:00",
+    "ANET": "2026-12-08T20:52:05.224214+00:00",
+    "PANW": "2026-12-08T20:52:24.353994+00:00",
+    "CRWD": "2026-12-08T20:52:26.646734+00:00",
+    "PM": "2026-12-08T20:52:28.802768+00:00",
+    "MO": "2026-12-08T20:52:46.030996+00:00",
+    "SBUX": "2026-12-08T20:52:48.286138+00:00",
+    "MDLZ": "2026-12-08T20:52:50.691590+00:00",
+    "TJX": "2026-12-08T20:52:59.884627+00:00",
+    "TGT": "2026-12-08T20:53:20.334682+00:00",
+    "LOW": "2026-12-08T20:53:22.611278+00:00",
+    "HD": "2026-12-08T20:53:33.258224+00:00",
+    "NKE": "2026-12-08T20:53:34.977051+00:00",
+    "ORLY": "2026-12-08T20:53:48.639179+00:00",
+    "BKNG": "2026-12-08T20:54:15.674209+00:00",
+    "ABNB": "2026-12-08T20:54:29.298083+00:00",
+    "PYPL": "2026-12-08T20:54:31.576952+00:00",
+    "UBER": "2026-12-08T20:54:54.007889+00:00",
+    "NFLX": "2026-12-08T20:54:56.048968+00:00",
+    "DIS": "2026-12-08T20:55:16.345346+00:00",
+    "TMUS": "2026-12-08T20:55:18.649403+00:00",
+    "VZ": "2026-12-08T20:56:03.523299+00:00",
+    "T": "2026-12-08T20:56:05.764593+00:00",
+    "CMCSA": "2026-12-08T20:56:09.127898+00:00",
+    "SPOT": "2026-12-08T20:56:11.474157+00:00",
+    "SAP": "2026-12-08T20:56:13.490749+00:00",
+    "GE": "2026-12-08T20:56:15.891778+00:00",
+    "CAT": "2026-12-08T20:57:06.349853+00:00",
+    "HON": "2026-12-08T20:57:25.215798+00:00",
+    "RTX": "2026-12-08T20:57:52.526303+00:00",
+    "BA": "2026-12-08T20:57:55.000320+00:00",
+    "LMT": "2026-12-08T20:57:57.270530+00:00",
+    "SPY": "2026-12-08T20:57:59.547102+00:00",
+    "UNP": "2026-12-08T20:58:01.528941+00:00",
+    "UPS": "2026-12-08T20:58:17.824611+00:00",
+    "SLB": "2026-12-08T20:58:34.783598+00:00",
+    "DE": "2026-12-08T20:58:55.371153+00:00",
+    "GD": "2026-12-08T20:58:57.761772+00:00",
+    "NOC": "2026-12-08T20:58:59.822416+00:00",
+    "ETN": "2026-12-08T20:59:02.111608+00:00",
+    "ITW": "2026-12-08T20:59:47.649649+00:00",
+    "EMR": "2026-12-08T20:59:49.953833+00:00",
+    "WM": "2026-12-08T20:59:52.208780+00:00",
+    "FDX": "2026-12-08T21:00:05.867955+00:00",
+    "CARR": "2026-12-08T21:00:07.524209+00:00",
+    "GWW": "2026-12-08T21:00:30.688226+00:00",
+    "TDG": "2026-12-08T21:00:51.286062+00:00",
+    "ROP": "2026-12-08T21:00:52.985510+00:00",
+    "MSI": "2026-12-08T21:00:55.291486+00:00",
+    "APH": "2026-12-08T21:01:21.398924+00:00",
+    "PH": "2026-12-08T21:01:52.778080+00:00",
+    "XOM": "2026-12-08T21:01:54.594286+00:00",
+    "CVX": "2026-12-08T21:02:21.954068+00:00",
+    "COP": "2026-12-08T21:02:24.357074+00:00",
+    "EOG": "2026-12-08T21:03:04.765373+00:00",
+    "NEE": "2026-12-08T21:03:07.198457+00:00",
+    "SO": "2026-12-08T21:03:43.934610+00:00",
+    "DUK": "2026-12-08T21:03:46.332681+00:00",
+    "AMT": "2026-12-08T21:03:48.588904+00:00",
+    "PLD": "2026-12-08T21:04:02.763524+00:00",
+    "WELL": "2026-12-08T21:04:14.389167+00:00",
+    "AMD": "2026-12-08T21:04:28.835367+00:00",
+    "INTC": "2026-12-08T21:04:31.301133+00:00",
+    "QCOM": "2026-12-08T21:04:33.788252+00:00",
+    "TXN": "2026-12-08T21:04:36.006624+00:00",
+    "AMAT": "2026-12-08T21:04:37.690246+00:00",
+    "MU": "2026-12-08T21:04:39.314550+00:00",
+    "LRCX": "2026-12-08T21:04:41.607103+00:00",
+    "PSA": "2026-12-08T21:04:43.920951+00:00",
+    "CCI": "2026-12-08T21:04:46.235403+00:00",
+    "ACN": "2026-12-08T21:04:48.437494+00:00",
+    "RACE": "2026-12-08T21:04:50.622440+00:00",
+    "GM": "2026-12-08T21:04:53.025783+00:00",
+    "MMM": "2026-12-08T21:04:55.130971+00:00",
+    "CB": "2026-12-08T21:04:57.497947+00:00",
+    "MRSH": "2026-12-08T21:05:26.485946+00:00",
+    "STZ": "2026-12-08T21:05:41.805139+00:00",
     "FTNT": "2026-12-05T17:25:54.304542+00:00",
     "ECL": "2026-12-05T17:27:09.895532+00:00",
     "KLAC": "2026-12-05T17:27:57.352527+00:00",
@@ -313,1440 +313,1330 @@
   "fetchFailures": {},
   "entries": [
     {
-      "symbol": "MRSH",
-      "shortName": "Marsh & McLennan Companies, Inc.",
-      "longName": "Marsh & McLennan Companies, Inc.",
-      "searchText": "mrsh marsh & mclennan companies, inc. marsh & mclennan companies, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "STZ",
-      "shortName": "Constellation Brands, Inc.",
-      "longName": "Constellation Brands, Inc.",
-      "searchText": "stz constellation brands, inc. constellation brands, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "FTNT",
-      "shortName": "Fortinet, Inc.",
-      "longName": "Fortinet, Inc.",
-      "searchText": "ftnt fortinet, inc. fortinet, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ECL",
-      "shortName": "Ecolab Inc.",
-      "longName": "Ecolab Inc.",
-      "searchText": "ecl ecolab inc. ecolab inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "KLAC",
-      "shortName": "KLA Corporation",
-      "longName": "KLA Corporation",
-      "searchText": "klac kla corporation kla corporation",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "MRVL",
-      "shortName": "Marvell Technology, Inc.",
-      "longName": "Marvell Technology, Inc.",
-      "searchText": "mrvl marvell technology, inc. marvell technology, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ADI",
-      "shortName": "Analog Devices, Inc.",
-      "longName": "Analog Devices, Inc.",
-      "searchText": "adi analog devices, inc. analog devices, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "NXPI",
-      "shortName": "NXP Semiconductors N.V.",
-      "longName": "NXP Semiconductors N.V.",
-      "searchText": "nxpi nxp semiconductors n.v. nxp semiconductors n.v.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ON",
-      "shortName": "ON Semiconductor Corporation",
-      "longName": "ON Semiconductor Corporation",
-      "searchText": "on on semiconductor corporation on semiconductor corporation",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "BRK-B",
-      "shortName": "Berkshire Hathaway Inc.",
-      "longName": "Berkshire Hathaway Inc.",
-      "searchText": "brk-b berkshire hathaway inc. berkshire hathaway inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "JPM",
-      "shortName": "JPMorgan Chase & Co.",
-      "longName": "JPMorgan Chase & Co.",
-      "searchText": "jpm jpmorgan chase & co. jpmorgan chase & co.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "V",
-      "shortName": "Visa Inc.",
-      "longName": "Visa Inc.",
-      "searchText": "v visa inc. visa inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "MA",
-      "shortName": "Mastercard Incorporated",
-      "longName": "Mastercard Incorporated",
-      "searchText": "ma mastercard incorporated mastercard incorporated",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "BAC",
-      "shortName": "Bank of America Corporation",
-      "longName": "Bank of America Corporation",
-      "searchText": "bac bank of america corporation bank of america corporation",
-      "partial": true,
-      "retainedSections": [
-        "profitability",
-        "industry"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "WFC",
-      "shortName": "Wells Fargo & Company",
-      "longName": "Wells Fargo & Company",
-      "searchText": "wfc wells fargo & company wells fargo & company",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "GS",
-      "shortName": "Goldman Sachs Group, Inc.",
-      "longName": "Goldman Sachs Group, Inc.",
-      "searchText": "gs goldman sachs group, inc. goldman sachs group, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "MS",
-      "shortName": "Morgan Stanley",
-      "longName": "Morgan Stanley",
-      "searchText": "ms morgan stanley morgan stanley",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "AXP",
-      "shortName": "American Express Company",
-      "longName": "American Express Company",
-      "searchText": "axp american express company american express company",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "BLK",
-      "shortName": "BlackRock, Inc.",
-      "longName": "BlackRock, Inc.",
-      "searchText": "blk blackrock, inc. blackrock, inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "SCHW",
-      "shortName": "Charles Schwab Corporation",
-      "longName": "Charles Schwab Corporation",
-      "searchText": "schw charles schwab corporation charles schwab corporation",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "CME",
-      "shortName": "CME Group Inc.",
-      "longName": "CME Group Inc.",
-      "searchText": "cme cme group inc. cme group inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "SPGI",
-      "shortName": "S&P Global Inc.",
-      "longName": "S&P Global Inc.",
-      "searchText": "spgi s&p global inc. s&p global inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "MCO",
-      "shortName": "Moody's Corporation",
-      "longName": "Moody's Corporation",
-      "searchText": "mco moody's corporation moody's corporation",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "PNC",
-      "shortName": "PNC Financial Services Group",
-      "longName": "PNC Financial Services Group",
-      "searchText": "pnc pnc financial services group pnc financial services group",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "USB",
-      "shortName": "U.S. Bancorp",
-      "longName": "U.S. Bancorp",
-      "searchText": "usb u.s. bancorp u.s. bancorp",
-      "partial": true,
-      "retainedSections": [
-        "industry"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "BX",
-      "shortName": "Blackstone Inc.",
-      "longName": "Blackstone Inc.",
-      "searchText": "bx blackstone inc. blackstone inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "KKR",
-      "shortName": "KKR & Co. Inc.",
-      "longName": "KKR & Co. Inc.",
-      "searchText": "kkr kkr & co. inc. kkr & co. inc.",
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "APO",
-      "shortName": "Apollo Global Management, Inc.",
-      "longName": "Apollo Global Management, Inc.",
-      "searchText": "apo apollo global management, inc. apollo global management, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "UNH",
-      "shortName": "UnitedHealth Group Incorporated",
-      "longName": "UnitedHealth Group Incorporated",
-      "searchText": "unh unitedhealth group incorporated unitedhealth group incorporated",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "LLY",
-      "shortName": "Eli Lilly and Company",
-      "longName": "Eli Lilly and Company",
-      "searchText": "lly eli lilly and company eli lilly and company",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "JNJ",
-      "shortName": "Johnson & Johnson",
-      "longName": "Johnson & Johnson",
-      "searchText": "jnj johnson & johnson johnson & johnson",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ABBV",
-      "shortName": "AbbVie Inc.",
-      "longName": "AbbVie Inc.",
-      "searchText": "abbv abbvie inc. abbvie inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "PFE",
-      "shortName": "Pfizer Inc.",
-      "longName": "Pfizer Inc.",
-      "searchText": "pfe pfizer inc. pfizer inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "AMGN",
-      "shortName": "Amgen Inc.",
-      "longName": "Amgen Inc.",
-      "searchText": "amgn amgen inc. amgen inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ISRG",
-      "shortName": "Intuitive Surgical, Inc.",
-      "longName": "Intuitive Surgical, Inc.",
-      "searchText": "isrg intuitive surgical, inc. intuitive surgical, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "TMO",
-      "shortName": "Thermo Fisher Scientific Inc.",
-      "longName": "Thermo Fisher Scientific Inc.",
-      "searchText": "tmo thermo fisher scientific inc. thermo fisher scientific inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "VRTX",
-      "shortName": "Vertex Pharmaceuticals Incorporated",
-      "longName": "Vertex Pharmaceuticals Incorporated",
-      "searchText": "vrtx vertex pharmaceuticals incorporated vertex pharmaceuticals incorporated",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "BSX",
-      "shortName": "Boston Scientific Corporation",
-      "longName": "Boston Scientific Corporation",
-      "searchText": "bsx boston scientific corporation boston scientific corporation",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "GILD",
-      "shortName": "Gilead Sciences, Inc.",
-      "longName": "Gilead Sciences, Inc.",
-      "searchText": "gild gilead sciences, inc. gilead sciences, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "REGN",
-      "shortName": "Regeneron Pharmaceuticals, Inc.",
-      "longName": "Regeneron Pharmaceuticals, Inc.",
-      "searchText": "regn regeneron pharmaceuticals, inc. regeneron pharmaceuticals, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ZTS",
-      "shortName": "Zoetis Inc.",
-      "longName": "Zoetis Inc.",
-      "searchText": "zts zoetis inc. zoetis inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "ELV",
-      "shortName": "Elevance Health, Inc.",
-      "longName": "Elevance Health, Inc.",
-      "searchText": "elv elevance health, inc. elevance health, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "CVS",
-      "shortName": "CVS Health Corporation",
-      "longName": "CVS Health Corporation",
-      "searchText": "cvs cvs health corporation cvs health corporation",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "HCA",
-      "shortName": "HCA Healthcare, Inc.",
-      "longName": "HCA Healthcare, Inc.",
-      "searchText": "hca hca healthcare, inc. hca healthcare, inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "CI",
-      "shortName": "Cigna Group",
-      "longName": "Cigna Group",
-      "searchText": "ci cigna group cigna group",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "MDT",
-      "shortName": "Medtronic plc",
-      "longName": "Medtronic plc",
-      "searchText": "mdt medtronic plc medtronic plc",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "GEHC",
-      "shortName": "GE HealthCare Technologies Inc.",
-      "longName": "GE HealthCare Technologies Inc.",
-      "searchText": "gehc ge healthcare technologies inc. ge healthcare technologies inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "NVO",
-      "shortName": "Novo Nordisk A/S",
-      "longName": "Novo Nordisk A/S",
-      "searchText": "nvo novo nordisk a/s novo nordisk a/s",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
-      "symbol": "WMT",
-      "shortName": "Walmart Inc.",
-      "longName": "Walmart Inc.",
-      "searchText": "wmt walmart inc. walmart inc.",
-      "partial": true,
-      "retainedSections": [
-        "fundamentals",
-        "industry"
-      ],
-      "priceAsOf": "2026-12-04"
-    },
-    {
       "symbol": "COST",
       "shortName": "Costco Wholesale Corporation",
       "longName": "Costco Wholesale Corporation",
       "searchText": "cost costco wholesale corporation costco wholesale corporation",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "KO",
       "shortName": "Coca-Cola Company",
       "longName": "Coca-Cola Company",
       "searchText": "ko coca-cola company coca-cola company",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PG",
       "shortName": "Procter & Gamble Company",
       "longName": "Procter & Gamble Company",
       "searchText": "pg procter & gamble company procter & gamble company",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PEP",
       "shortName": "PepsiCo, Inc.",
       "longName": "PepsiCo, Inc.",
       "searchText": "pep pepsico, inc. pepsico, inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MCD",
       "shortName": "McDonald's Corporation",
       "longName": "McDonald's Corporation",
       "searchText": "mcd mcdonald's corporation mcdonald's corporation",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CDNS",
       "shortName": "Cadence Design Systems, Inc.",
       "longName": "Cadence Design Systems, Inc.",
       "searchText": "cdns cadence design systems, inc. cadence design systems, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SNPS",
       "shortName": "Synopsys, Inc.",
       "longName": "Synopsys, Inc.",
       "searchText": "snps synopsys, inc. synopsys, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NET",
       "shortName": "Cloudflare, Inc.",
       "longName": "Cloudflare, Inc.",
       "searchText": "net cloudflare, inc. cloudflare, inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "fundamentals",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AAPL",
       "shortName": "Apple Inc.",
       "longName": "Apple Inc.",
       "searchText": "aapl apple inc. apple inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MSFT",
       "shortName": "Microsoft Corporation",
       "longName": "Microsoft Corporation",
       "searchText": "msft microsoft corporation microsoft corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NVDA",
       "shortName": "NVIDIA Corporation",
       "longName": "NVIDIA Corporation",
       "searchText": "nvda nvidia corporation nvidia corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "GOOGL",
       "shortName": "Alphabet Inc.",
       "longName": "Alphabet Inc.",
       "searchText": "googl alphabet inc. alphabet inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AMZN",
       "shortName": "Amazon.com, Inc.",
       "longName": "Amazon.com, Inc.",
       "searchText": "amzn amazon.com, inc. amazon.com, inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "profitability",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "META",
       "shortName": "Meta Platforms, Inc.",
       "longName": "Meta Platforms, Inc.",
       "searchText": "meta meta platforms, inc. meta platforms, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TSLA",
       "shortName": "Tesla, Inc.",
       "longName": "Tesla, Inc.",
       "searchText": "tsla tesla, inc. tesla, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AVGO",
       "shortName": "Broadcom Inc.",
       "longName": "Broadcom Inc.",
       "searchText": "avgo broadcom inc. broadcom inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TSM",
       "shortName": "Taiwan Semiconductor Manufacturing",
       "longName": "Taiwan Semiconductor Manufacturing",
       "searchText": "tsm taiwan semiconductor manufacturing taiwan semiconductor manufacturing",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ASML",
       "shortName": "ASML Holding N.V.",
       "longName": "ASML Holding N.V.",
       "searchText": "asml asml holding n.v. asml holding n.v.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ORCL",
       "shortName": "Oracle Corporation",
       "longName": "Oracle Corporation",
       "searchText": "orcl oracle corporation oracle corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CRM",
       "shortName": "Salesforce, Inc.",
       "longName": "Salesforce, Inc.",
       "searchText": "crm salesforce, inc. salesforce, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ADBE",
       "shortName": "Adobe Inc.",
       "longName": "Adobe Inc.",
       "searchText": "adbe adobe inc. adobe inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NOW",
       "shortName": "ServiceNow, Inc.",
       "longName": "ServiceNow, Inc.",
       "searchText": "now servicenow, inc. servicenow, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "INTU",
       "shortName": "Intuit Inc.",
       "longName": "Intuit Inc.",
       "searchText": "intu intuit inc. intuit inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "IBM",
       "shortName": "International Business Machines",
       "longName": "International Business Machines",
       "searchText": "ibm international business machines international business machines",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PLTR",
       "shortName": "Palantir Technologies Inc.",
       "longName": "Palantir Technologies Inc.",
       "searchText": "pltr palantir technologies inc. palantir technologies inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "WDAY",
       "shortName": "Workday, Inc.",
       "longName": "Workday, Inc.",
       "searchText": "wday workday, inc. workday, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "APP",
       "shortName": "AppLovin Corporation",
       "longName": "AppLovin Corporation",
       "searchText": "app applovin corporation applovin corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SHOP",
       "shortName": "Shopify Inc.",
       "longName": "Shopify Inc.",
       "searchText": "shop shopify inc. shopify inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ANET",
       "shortName": "Arista Networks, Inc.",
       "longName": "Arista Networks, Inc.",
       "searchText": "anet arista networks, inc. arista networks, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PANW",
       "shortName": "Palo Alto Networks, Inc.",
       "longName": "Palo Alto Networks, Inc.",
       "searchText": "panw palo alto networks, inc. palo alto networks, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CRWD",
       "shortName": "CrowdStrike Holdings, Inc.",
       "longName": "CrowdStrike Holdings, Inc.",
       "searchText": "crwd crowdstrike holdings, inc. crowdstrike holdings, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PM",
       "shortName": "Philip Morris International Inc.",
       "longName": "Philip Morris International Inc.",
       "searchText": "pm philip morris international inc. philip morris international inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MO",
       "shortName": "Altria Group, Inc.",
       "longName": "Altria Group, Inc.",
       "searchText": "mo altria group, inc. altria group, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SBUX",
       "shortName": "Starbucks Corporation",
       "longName": "Starbucks Corporation",
       "searchText": "sbux starbucks corporation starbucks corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MDLZ",
       "shortName": "Mondelez International, Inc.",
       "longName": "Mondelez International, Inc.",
       "searchText": "mdlz mondelez international, inc. mondelez international, inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "profitability",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TJX",
       "shortName": "TJX Companies, Inc.",
       "longName": "TJX Companies, Inc.",
       "searchText": "tjx tjx companies, inc. tjx companies, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TGT",
       "shortName": "Target Corporation",
       "longName": "Target Corporation",
       "searchText": "tgt target corporation target corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "LOW",
       "shortName": "Lowe's Companies, Inc.",
       "longName": "Lowe's Companies, Inc.",
       "searchText": "low lowe's companies, inc. lowe's companies, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "HD",
       "shortName": "Home Depot, Inc.",
       "longName": "Home Depot, Inc.",
       "searchText": "hd home depot, inc. home depot, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NKE",
       "shortName": "NIKE, Inc.",
       "longName": "NIKE, Inc.",
       "searchText": "nke nike, inc. nike, inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "info"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ORLY",
       "shortName": "O'Reilly Automotive, Inc.",
       "longName": "O'Reilly Automotive, Inc.",
       "searchText": "orly o'reilly automotive, inc. o'reilly automotive, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "BKNG",
       "shortName": "Booking Holdings Inc.",
       "longName": "Booking Holdings Inc.",
       "searchText": "bkng booking holdings inc. booking holdings inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ABNB",
       "shortName": "Airbnb, Inc.",
       "longName": "Airbnb, Inc.",
       "searchText": "abnb airbnb, inc. airbnb, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PYPL",
       "shortName": "PayPal Holdings, Inc.",
       "longName": "PayPal Holdings, Inc.",
       "searchText": "pypl paypal holdings, inc. paypal holdings, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "UBER",
       "shortName": "Uber Technologies, Inc.",
       "longName": "Uber Technologies, Inc.",
       "searchText": "uber uber technologies, inc. uber technologies, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NFLX",
       "shortName": "Netflix, Inc.",
       "longName": "Netflix, Inc.",
       "searchText": "nflx netflix, inc. netflix, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "DIS",
       "shortName": "Walt Disney Company",
       "longName": "Walt Disney Company",
       "searchText": "dis walt disney company walt disney company",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TMUS",
       "shortName": "T-Mobile US, Inc.",
       "longName": "T-Mobile US, Inc.",
       "searchText": "tmus t-mobile us, inc. t-mobile us, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "VZ",
       "shortName": "Verizon Communications Inc.",
       "longName": "Verizon Communications Inc.",
       "searchText": "vz verizon communications inc. verizon communications inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "T",
       "shortName": "AT&T Inc.",
       "longName": "AT&T Inc.",
       "searchText": "t at&t inc. at&t inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CMCSA",
       "shortName": "Comcast Corporation",
       "longName": "Comcast Corporation",
       "searchText": "cmcsa comcast corporation comcast corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SPOT",
       "shortName": "Spotify Technology S.A.",
       "longName": "Spotify Technology S.A.",
       "searchText": "spot spotify technology s.a. spotify technology s.a.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SAP",
       "shortName": "SAP SE",
       "longName": "SAP SE",
       "searchText": "sap sap se sap se",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "GE",
       "shortName": "GE Aerospace",
       "longName": "GE Aerospace",
       "searchText": "ge ge aerospace ge aerospace",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CAT",
       "shortName": "Caterpillar Inc.",
       "longName": "Caterpillar Inc.",
       "searchText": "cat caterpillar inc. caterpillar inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "HON",
       "shortName": "Honeywell International Inc.",
       "longName": "Honeywell International Inc.",
       "searchText": "hon honeywell international inc. honeywell international inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "RTX",
       "shortName": "RTX Corporation",
       "longName": "RTX Corporation",
       "searchText": "rtx rtx corporation rtx corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "BA",
       "shortName": "Boeing Company",
       "longName": "Boeing Company",
       "searchText": "ba boeing company boeing company",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "profitability",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "LMT",
       "shortName": "Lockheed Martin Corporation",
       "longName": "Lockheed Martin Corporation",
       "searchText": "lmt lockheed martin corporation lockheed martin corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SPY",
       "shortName": "SPDR S&P 500 ETF Trust",
       "longName": "SPDR S&P 500 ETF Trust",
       "searchText": "spy spdr s&p 500 etf trust spdr s&p 500 etf trust",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "UNP",
       "shortName": "Union Pacific Corporation",
       "longName": "Union Pacific Corporation",
       "searchText": "unp union pacific corporation union pacific corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "UPS",
       "shortName": "United Parcel Service, Inc.",
       "longName": "United Parcel Service, Inc.",
       "searchText": "ups united parcel service, inc. united parcel service, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SLB",
       "shortName": "SLB",
       "longName": "SLB",
       "searchText": "slb slb slb",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "DE",
       "shortName": "Deere & Company",
       "longName": "Deere & Company",
       "searchText": "de deere & company deere & company",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "info"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "GD",
       "shortName": "General Dynamics Corporation",
       "longName": "General Dynamics Corporation",
       "searchText": "gd general dynamics corporation general dynamics corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NOC",
       "shortName": "Northrop Grumman Corporation",
       "longName": "Northrop Grumman Corporation",
       "searchText": "noc northrop grumman corporation northrop grumman corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ETN",
       "shortName": "Eaton Corporation plc",
       "longName": "Eaton Corporation plc",
       "searchText": "etn eaton corporation plc eaton corporation plc",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ITW",
       "shortName": "Illinois Tool Works Inc.",
       "longName": "Illinois Tool Works Inc.",
       "searchText": "itw illinois tool works inc. illinois tool works inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "EMR",
       "shortName": "Emerson Electric Co.",
       "longName": "Emerson Electric Co.",
       "searchText": "emr emerson electric co. emerson electric co.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "WM",
       "shortName": "Waste Management, Inc.",
       "longName": "Waste Management, Inc.",
       "searchText": "wm waste management, inc. waste management, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "FDX",
       "shortName": "FedEx Corporation",
       "longName": "FedEx Corporation",
       "searchText": "fdx fedex corporation fedex corporation",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "info"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CARR",
       "shortName": "Carrier Global Corporation",
       "longName": "Carrier Global Corporation",
       "searchText": "carr carrier global corporation carrier global corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "GWW",
       "shortName": "W.W. Grainger, Inc.",
       "longName": "W.W. Grainger, Inc.",
       "searchText": "gww w.w. grainger, inc. w.w. grainger, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TDG",
       "shortName": "TransDigm Group Incorporated",
       "longName": "TransDigm Group Incorporated",
       "searchText": "tdg transdigm group incorporated transdigm group incorporated",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ROP",
       "shortName": "Roper Technologies, Inc.",
       "longName": "Roper Technologies, Inc.",
       "searchText": "rop roper technologies, inc. roper technologies, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MSI",
       "shortName": "Motorola Solutions, Inc.",
       "longName": "Motorola Solutions, Inc.",
       "searchText": "msi motorola solutions, inc. motorola solutions, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "APH",
       "shortName": "Amphenol Corporation",
       "longName": "Amphenol Corporation",
       "searchText": "aph amphenol corporation amphenol corporation",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "profitability",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PH",
       "shortName": "Parker-Hannifin Corporation",
       "longName": "Parker-Hannifin Corporation",
       "searchText": "ph parker-hannifin corporation parker-hannifin corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "XOM",
       "shortName": "Exxon Mobil Corporation",
       "longName": "Exxon Mobil Corporation",
       "searchText": "xom exxon mobil corporation exxon mobil corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CVX",
       "shortName": "Chevron Corporation",
       "longName": "Chevron Corporation",
       "searchText": "cvx chevron corporation chevron corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "COP",
       "shortName": "ConocoPhillips",
       "longName": "ConocoPhillips",
       "searchText": "cop conocophillips conocophillips",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "EOG",
       "shortName": "EOG Resources, Inc.",
       "longName": "EOG Resources, Inc.",
       "searchText": "eog eog resources, inc. eog resources, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "NEE",
       "shortName": "NextEra Energy, Inc.",
       "longName": "NextEra Energy, Inc.",
       "searchText": "nee nextera energy, inc. nextera energy, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "SO",
       "shortName": "Southern Company",
       "longName": "Southern Company",
       "searchText": "so southern company southern company",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "DUK",
       "shortName": "Duke Energy Corporation",
       "longName": "Duke Energy Corporation",
       "searchText": "duk duke energy corporation duke energy corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AMT",
       "shortName": "American Tower Corporation",
       "longName": "American Tower Corporation",
       "searchText": "amt american tower corporation american tower corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PLD",
       "shortName": "Prologis, Inc.",
       "longName": "Prologis, Inc.",
       "searchText": "pld prologis, inc. prologis, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "WELL",
       "shortName": "Welltower Inc.",
       "longName": "Welltower Inc.",
       "searchText": "well welltower inc. welltower inc.",
-      "stale": true,
       "partial": true,
       "retainedSections": [
         "profitability",
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AMD",
       "shortName": "Advanced Micro Devices, Inc.",
       "longName": "Advanced Micro Devices, Inc.",
       "searchText": "amd advanced micro devices, inc. advanced micro devices, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "INTC",
       "shortName": "Intel Corporation",
       "longName": "Intel Corporation",
       "searchText": "intc intel corporation intel corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "QCOM",
       "shortName": "QUALCOMM Incorporated",
       "longName": "QUALCOMM Incorporated",
       "searchText": "qcom qualcomm incorporated qualcomm incorporated",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "TXN",
       "shortName": "Texas Instruments Incorporated",
       "longName": "Texas Instruments Incorporated",
       "searchText": "txn texas instruments incorporated texas instruments incorporated",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "AMAT",
       "shortName": "Applied Materials, Inc.",
       "longName": "Applied Materials, Inc.",
       "searchText": "amat applied materials, inc. applied materials, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MU",
       "shortName": "Micron Technology, Inc.",
       "longName": "Micron Technology, Inc.",
       "searchText": "mu micron technology, inc. micron technology, inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "LRCX",
       "shortName": "Lam Research Corporation",
       "longName": "Lam Research Corporation",
       "searchText": "lrcx lam research corporation lam research corporation",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "PSA",
       "shortName": "Public Storage",
       "longName": "Public Storage",
       "searchText": "psa public storage public storage",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CCI",
       "shortName": "Crown Castle Inc.",
       "longName": "Crown Castle Inc.",
       "searchText": "cci crown castle inc. crown castle inc.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "ACN",
       "shortName": "Accenture plc",
       "longName": "Accenture plc",
       "searchText": "acn accenture plc accenture plc",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "RACE",
       "shortName": "Ferrari N.V.",
       "longName": "Ferrari N.V.",
       "searchText": "race ferrari n.v. ferrari n.v.",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "GM",
       "shortName": "General Motors Company",
       "longName": "General Motors Company",
       "searchText": "gm general motors company general motors company",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "MMM",
       "shortName": "3M Company",
       "longName": "3M Company",
       "searchText": "mmm 3m company 3m company",
-      "stale": true,
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "priceAsOf": "2026-12-07"
     },
     {
       "symbol": "CB",
       "shortName": "Chubb Limited",
       "longName": "Chubb Limited",
       "searchText": "cb chubb limited chubb limited",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MRSH",
+      "shortName": "Marsh & McLennan Companies, Inc.",
+      "longName": "Marsh & McLennan Companies, Inc.",
+      "searchText": "mrsh marsh & mclennan companies, inc. marsh & mclennan companies, inc.",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "STZ",
+      "shortName": "Constellation Brands, Inc.",
+      "longName": "Constellation Brands, Inc.",
+      "searchText": "stz constellation brands, inc. constellation brands, inc.",
+      "partial": true,
+      "retainedSections": [
+        "industry"
+      ],
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "FTNT",
+      "shortName": "Fortinet, Inc.",
+      "longName": "Fortinet, Inc.",
+      "searchText": "ftnt fortinet, inc. fortinet, inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ECL",
+      "shortName": "Ecolab Inc.",
+      "longName": "Ecolab Inc.",
+      "searchText": "ecl ecolab inc. ecolab inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "KLAC",
+      "shortName": "KLA Corporation",
+      "longName": "KLA Corporation",
+      "searchText": "klac kla corporation kla corporation",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MRVL",
+      "shortName": "Marvell Technology, Inc.",
+      "longName": "Marvell Technology, Inc.",
+      "searchText": "mrvl marvell technology, inc. marvell technology, inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ADI",
+      "shortName": "Analog Devices, Inc.",
+      "longName": "Analog Devices, Inc.",
+      "searchText": "adi analog devices, inc. analog devices, inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "NXPI",
+      "shortName": "NXP Semiconductors N.V.",
+      "longName": "NXP Semiconductors N.V.",
+      "searchText": "nxpi nxp semiconductors n.v. nxp semiconductors n.v.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ON",
+      "shortName": "ON Semiconductor Corporation",
+      "longName": "ON Semiconductor Corporation",
+      "searchText": "on on semiconductor corporation on semiconductor corporation",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "BRK-B",
+      "shortName": "Berkshire Hathaway Inc.",
+      "longName": "Berkshire Hathaway Inc.",
+      "searchText": "brk-b berkshire hathaway inc. berkshire hathaway inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "JPM",
+      "shortName": "JPMorgan Chase & Co.",
+      "longName": "JPMorgan Chase & Co.",
+      "searchText": "jpm jpmorgan chase & co. jpmorgan chase & co.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "V",
+      "shortName": "Visa Inc.",
+      "longName": "Visa Inc.",
+      "searchText": "v visa inc. visa inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MA",
+      "shortName": "Mastercard Incorporated",
+      "longName": "Mastercard Incorporated",
+      "searchText": "ma mastercard incorporated mastercard incorporated",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "BAC",
+      "shortName": "Bank of America Corporation",
+      "longName": "Bank of America Corporation",
+      "searchText": "bac bank of america corporation bank of america corporation",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "profitability",
+        "industry"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "WFC",
+      "shortName": "Wells Fargo & Company",
+      "longName": "Wells Fargo & Company",
+      "searchText": "wfc wells fargo & company wells fargo & company",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "GS",
+      "shortName": "Goldman Sachs Group, Inc.",
+      "longName": "Goldman Sachs Group, Inc.",
+      "searchText": "gs goldman sachs group, inc. goldman sachs group, inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MS",
+      "shortName": "Morgan Stanley",
+      "longName": "Morgan Stanley",
+      "searchText": "ms morgan stanley morgan stanley",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "AXP",
+      "shortName": "American Express Company",
+      "longName": "American Express Company",
+      "searchText": "axp american express company american express company",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "BLK",
+      "shortName": "BlackRock, Inc.",
+      "longName": "BlackRock, Inc.",
+      "searchText": "blk blackrock, inc. blackrock, inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "SCHW",
+      "shortName": "Charles Schwab Corporation",
+      "longName": "Charles Schwab Corporation",
+      "searchText": "schw charles schwab corporation charles schwab corporation",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "CME",
+      "shortName": "CME Group Inc.",
+      "longName": "CME Group Inc.",
+      "searchText": "cme cme group inc. cme group inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "SPGI",
+      "shortName": "S&P Global Inc.",
+      "longName": "S&P Global Inc.",
+      "searchText": "spgi s&p global inc. s&p global inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MCO",
+      "shortName": "Moody's Corporation",
+      "longName": "Moody's Corporation",
+      "searchText": "mco moody's corporation moody's corporation",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "PNC",
+      "shortName": "PNC Financial Services Group",
+      "longName": "PNC Financial Services Group",
+      "searchText": "pnc pnc financial services group pnc financial services group",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "USB",
+      "shortName": "U.S. Bancorp",
+      "longName": "U.S. Bancorp",
+      "searchText": "usb u.s. bancorp u.s. bancorp",
       "stale": true,
       "partial": true,
       "retainedSections": [
         "industry"
       ],
-      "asOf": "2026-12-04T17:37:52.531184+00:00",
-      "priceAsOf": "2026-12-04"
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "BX",
+      "shortName": "Blackstone Inc.",
+      "longName": "Blackstone Inc.",
+      "searchText": "bx blackstone inc. blackstone inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "KKR",
+      "shortName": "KKR & Co. Inc.",
+      "longName": "KKR & Co. Inc.",
+      "searchText": "kkr kkr & co. inc. kkr & co. inc.",
+      "stale": true,
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "APO",
+      "shortName": "Apollo Global Management, Inc.",
+      "longName": "Apollo Global Management, Inc.",
+      "searchText": "apo apollo global management, inc. apollo global management, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "UNH",
+      "shortName": "UnitedHealth Group Incorporated",
+      "longName": "UnitedHealth Group Incorporated",
+      "searchText": "unh unitedhealth group incorporated unitedhealth group incorporated",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "LLY",
+      "shortName": "Eli Lilly and Company",
+      "longName": "Eli Lilly and Company",
+      "searchText": "lly eli lilly and company eli lilly and company",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "JNJ",
+      "shortName": "Johnson & Johnson",
+      "longName": "Johnson & Johnson",
+      "searchText": "jnj johnson & johnson johnson & johnson",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ABBV",
+      "shortName": "AbbVie Inc.",
+      "longName": "AbbVie Inc.",
+      "searchText": "abbv abbvie inc. abbvie inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "PFE",
+      "shortName": "Pfizer Inc.",
+      "longName": "Pfizer Inc.",
+      "searchText": "pfe pfizer inc. pfizer inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "AMGN",
+      "shortName": "Amgen Inc.",
+      "longName": "Amgen Inc.",
+      "searchText": "amgn amgen inc. amgen inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ISRG",
+      "shortName": "Intuitive Surgical, Inc.",
+      "longName": "Intuitive Surgical, Inc.",
+      "searchText": "isrg intuitive surgical, inc. intuitive surgical, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "TMO",
+      "shortName": "Thermo Fisher Scientific Inc.",
+      "longName": "Thermo Fisher Scientific Inc.",
+      "searchText": "tmo thermo fisher scientific inc. thermo fisher scientific inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "VRTX",
+      "shortName": "Vertex Pharmaceuticals Incorporated",
+      "longName": "Vertex Pharmaceuticals Incorporated",
+      "searchText": "vrtx vertex pharmaceuticals incorporated vertex pharmaceuticals incorporated",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "BSX",
+      "shortName": "Boston Scientific Corporation",
+      "longName": "Boston Scientific Corporation",
+      "searchText": "bsx boston scientific corporation boston scientific corporation",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "GILD",
+      "shortName": "Gilead Sciences, Inc.",
+      "longName": "Gilead Sciences, Inc.",
+      "searchText": "gild gilead sciences, inc. gilead sciences, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "REGN",
+      "shortName": "Regeneron Pharmaceuticals, Inc.",
+      "longName": "Regeneron Pharmaceuticals, Inc.",
+      "searchText": "regn regeneron pharmaceuticals, inc. regeneron pharmaceuticals, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ZTS",
+      "shortName": "Zoetis Inc.",
+      "longName": "Zoetis Inc.",
+      "searchText": "zts zoetis inc. zoetis inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "ELV",
+      "shortName": "Elevance Health, Inc.",
+      "longName": "Elevance Health, Inc.",
+      "searchText": "elv elevance health, inc. elevance health, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "CVS",
+      "shortName": "CVS Health Corporation",
+      "longName": "CVS Health Corporation",
+      "searchText": "cvs cvs health corporation cvs health corporation",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "HCA",
+      "shortName": "HCA Healthcare, Inc.",
+      "longName": "HCA Healthcare, Inc.",
+      "searchText": "hca hca healthcare, inc. hca healthcare, inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "CI",
+      "shortName": "Cigna Group",
+      "longName": "Cigna Group",
+      "searchText": "ci cigna group cigna group",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "MDT",
+      "shortName": "Medtronic plc",
+      "longName": "Medtronic plc",
+      "searchText": "mdt medtronic plc medtronic plc",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "GEHC",
+      "shortName": "GE HealthCare Technologies Inc.",
+      "longName": "GE HealthCare Technologies Inc.",
+      "searchText": "gehc ge healthcare technologies inc. ge healthcare technologies inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "NVO",
+      "shortName": "Novo Nordisk A/S",
+      "longName": "Novo Nordisk A/S",
+      "searchText": "nvo novo nordisk a/s novo nordisk a/s",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
+    },
+    {
+      "symbol": "WMT",
+      "shortName": "Walmart Inc.",
+      "longName": "Walmart Inc.",
+      "searchText": "wmt walmart inc. walmart inc.",
+      "stale": true,
+      "partial": true,
+      "retainedSections": [
+        "fundamentals",
+        "industry"
+      ],
+      "asOf": "2026-12-05T17:46:31.357767+00:00",
+      "priceAsOf": "2026-12-07"
     }
   ],
   "partialCount": 39,
   "priceHealth": {
-    "assessedAt": "2026-12-05T17:46:31.357767+00:00",
+    "assessedAt": "2026-12-08T21:05:52.411310+00:00",
     "maxAgeDays": 7,
     "pricedCount": 151,
     "recentCount": 151,
     "delayedCount": 0,
     "missingCount": 0,
-    "oldestAsOf": "2026-12-04",
-    "latestAsOf": "2026-12-04"
+    "oldestAsOf": "2026-12-07",
+    "latestAsOf": "2026-12-07"
   }
 }

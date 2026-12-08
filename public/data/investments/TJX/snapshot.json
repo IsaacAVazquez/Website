@@ -1,10 +1,10 @@
 {
   "symbol": "TJX",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5174,
-      "ttmPe": 24.93,
-      "marketCap": 151443593781,
-      "psRatio": 2.43,
-      "pbRatio": 14.22,
-      "pegRatio": 2.89
+      "ttmPe": 24.88,
+      "marketCap": 151157290179,
+      "psRatio": 2.42,
+      "pbRatio": 14.19,
+      "pegRatio": 2.88
     },
     "profitability": {
       "roe": 14.44,
@@ -5545,25 +5545,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.67,
-      "costOfEquity": 9.48,
+      "wacc": 8.649999999999999,
+      "costOfEquity": 9.46,
       "costOfDebt": 0.13,
       "taxRate": 25,
-      "beta": 0.5647,
-      "marketCap": 151443593781
+      "beta": 0.5665,
+      "marketCap": 151157290179
     },
     "beta": {
-      "beta5y": 0.5647
+      "beta5y": 0.5665
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 150.09,
-        "high": 151.31,
-        "low": 150.06,
-        "close": 150.3,
-        "volume": 4075400
-      },
       {
         "date": "2025-12-05",
         "open": 150.08,
@@ -7571,23 +7563,31 @@
         "low": 137.66,
         "close": 138.83,
         "volume": 7616600
+      },
+      {
+        "date": "2026-12-07",
+        "open": 139.43,
+        "high": 140.93,
+        "low": 137.16,
+        "close": 137.27,
+        "volume": 7602100
       }
     ],
     "news": [
-      {
-        "uuid": "bc384cdc-c2a8-3c40-8561-b2d2746f3a9e",
-        "title": "Block upgraded, Nvidia downgraded: Wall Street’s top analyst calls",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-04",
-        "link": "https://finance.yahoo.com/news/block-upgraded-nvidia-downgraded-wall-134047763.html",
-        "type": "STORY"
-      },
       {
         "uuid": "165f6e57-3343-3dd2-a85b-a91349831079",
         "title": "5 Stocks That Recently Hiked Their Dividend Amid Market Mayhem",
         "publisher": "Zacks",
         "reportDate": "2025-04-04",
         "link": "https://finance.yahoo.com/news/5-stocks-recently-hiked-dividend-120800238.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bc384cdc-c2a8-3c40-8561-b2d2746f3a9e",
+        "title": "Block upgraded, Nvidia downgraded: Wall Street’s top analyst calls",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-04",
+        "link": "https://finance.yahoo.com/news/block-upgraded-nvidia-downgraded-wall-134047763.html",
         "type": "STORY"
       },
       {
@@ -7639,11 +7639,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e678c910-efc6-3e2e-b7d7-30f7395f728e",
-        "title": "TJX Earnings and Sales Surpass Estimates in Q1, Comp Sales Rise",
+        "uuid": "9a965619-0d00-38cd-8688-ecf9a8d18f7f",
+        "title": "Q1 Retailers Report Earnings: TGT Misses, LOW & TJX Beat",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/tjx-earnings-sales-surpass-estimates-145700362.html",
+        "link": "https://finance.yahoo.com/news/q1-retailers-report-earnings-tgt-142600297.html",
         "type": "STORY"
       },
       {
@@ -7720,18 +7720,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.93,
-        "industryAvg": 22.08
+        "value": 24.88,
+        "industryAvg": 21.92
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.43,
-        "industryAvg": 2.24
+        "value": 2.42,
+        "industryAvg": 2.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.22,
-        "industryAvg": 7.76
+        "value": 14.19,
+        "industryAvg": 7.71
       },
       {
         "metric": "ROE",

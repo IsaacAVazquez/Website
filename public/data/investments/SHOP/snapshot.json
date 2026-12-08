@@ -1,10 +1,10 @@
 {
   "symbol": "SHOP",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.6391,
-      "ttmPe": 85.97,
-      "marketCap": 181277078268,
-      "psRatio": 12.8,
-      "pbRatio": 14.22,
-      "pegRatio": 1.1
+      "ttmPe": 89.7,
+      "marketCap": 189124013958,
+      "psRatio": 13.35,
+      "pbRatio": 14.83,
+      "pegRatio": 1.15
     },
     "profitability": {
       "roe": 3.63,
@@ -6031,25 +6031,17 @@
       ]
     },
     "wacc": {
-      "wacc": 26.029999999999998,
-      "costOfEquity": 26.200000000000003,
+      "wacc": 25.96,
+      "costOfEquity": 26.119999999999997,
       "costOfDebt": 0.02,
       "taxRate": 40,
-      "beta": 2.7108,
-      "marketCap": 181277078268
+      "beta": 2.6854,
+      "marketCap": 189124013958
     },
     "beta": {
-      "beta5y": 2.7108
+      "beta5y": 2.6854
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 160.34,
-        "high": 163.26,
-        "low": 157.87,
-        "close": 162.31,
-        "volume": 5415000
-      },
       {
         "date": "2025-12-05",
         "open": 161.95,
@@ -8057,6 +8049,14 @@
         "low": 139.03,
         "close": 141.67,
         "volume": 5731200
+      },
+      {
+        "date": "2026-12-07",
+        "open": 149,
+        "high": 156.24,
+        "low": 146.71,
+        "close": 147.02,
+        "volume": 14638800
       }
     ],
     "news": [
@@ -8093,19 +8093,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c7534cd2-6874-332c-b15b-f41ab84cd81f",
-        "title": "Shopify vs. Etsy: Which E-Commerce Stock Has More Fuel for Growth?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "66866936-5cb5-36c2-84ed-a79cc17df6da",
         "title": "Exploring High Growth US Tech Stocks for May 2025",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c7534cd2-6874-332c-b15b-f41ab84cd81f",
+        "title": "Shopify vs. Etsy: Which E-Commerce Stock Has More Fuel for Growth?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
         "type": "STORY"
       },
       {
@@ -8201,18 +8201,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 85.97,
-        "industryAvg": 25.74
+        "value": 89.7,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.8,
-        "industryAvg": 4.49
+        "value": 13.35,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.22,
-        "industryAvg": 4.7
+        "value": 14.83,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

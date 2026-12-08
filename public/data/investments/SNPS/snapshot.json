@@ -1,10 +1,10 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.6605,
-      "ttmPe": 75.25,
-      "marketCap": 81614149750,
-      "psRatio": 8.67,
-      "pbRatio": 2.62,
-      "pegRatio": 0.84
+      "ttmPe": 70.65,
+      "marketCap": 76622839500,
+      "psRatio": 8.14,
+      "pbRatio": 2.46,
+      "pegRatio": 0.79
     },
     "profitability": {
       "roe": 1.77,
@@ -6282,25 +6282,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.8,
-      "costOfEquity": 14.37,
+      "wacc": 12.78,
+      "costOfEquity": 14.45,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1927,
-      "marketCap": 81614149750
+      "beta": 1.2012,
+      "marketCap": 76622839500
     },
     "beta": {
-      "beta5y": 1.1927
+      "beta5y": 1.2012
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 462.7,
-        "high": 465.7,
-        "low": 460.2,
-        "close": 463.74,
-        "volume": 1511500
-      },
       {
         "date": "2025-12-05",
         "open": 464.98,
@@ -8308,6 +8300,14 @@
         "low": 404.33,
         "close": 406.45,
         "volume": 2343800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 405.84,
+        "high": 405.84,
+        "low": 391.86,
+        "close": 399.9,
+        "volume": 2333200
       }
     ],
     "news": [
@@ -8336,14 +8336,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
-        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
         "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
         "publisher": "Insider Monkey",
@@ -8352,11 +8344,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
-        "title": "US Tightens China Chip Curbs by Targeting Design Software",
-        "publisher": "Bloomberg",
+        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
+        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
+        "publisher": "Investing.com",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
+        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
+        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
+        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
+        "publisher": "Verdict",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
         "type": "STORY"
       },
       {
@@ -8368,19 +8376,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
-        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
-        "publisher": "Barrons.com",
+        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
+        "title": "US Tightens China Chip Curbs by Targeting Design Software",
+        "publisher": "Bloomberg",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
-        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
-        "publisher": "Verdict",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
+        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
         "type": "STORY"
       },
       {
@@ -8453,18 +8453,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 75.25,
-        "industryAvg": 29.63
+        "value": 70.65,
+        "industryAvg": 28.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.67,
-        "industryAvg": 7.07
+        "value": 8.14,
+        "industryAvg": 6.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.62,
-        "industryAvg": 7.62
+        "value": 2.46,
+        "industryAvg": 7.36
       },
       {
         "metric": "ROE",

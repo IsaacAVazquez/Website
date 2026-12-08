@@ -1,10 +1,10 @@
 {
   "symbol": "UNP",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.8245,
-      "ttmPe": 23.55,
-      "marketCap": 179351255720,
-      "psRatio": 6.8,
-      "pbRatio": 8.15,
-      "pegRatio": 1.49
+      "ttmPe": 23.33,
+      "marketCap": 177741632250,
+      "psRatio": 6.74,
+      "pbRatio": 8.07,
+      "pegRatio": 1.48
     },
     "profitability": {
       "roe": 9.73,
@@ -5159,25 +5159,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.92,
-      "costOfEquity": 11.51,
+      "wacc": 9.87,
+      "costOfEquity": 11.469999999999999,
       "costOfDebt": 1,
       "taxRate": 24,
-      "beta": 0.8254,
-      "marketCap": 179351255720
+      "beta": 0.8222,
+      "marketCap": 177741632250
     },
     "beta": {
-      "beta5y": 0.8254
+      "beta5y": 0.8222
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 235.72,
-        "high": 237.72,
-        "low": 234.32,
-        "close": 237.29,
-        "volume": 3162200
-      },
       {
         "date": "2025-12-05",
         "open": 235.76,
@@ -7185,6 +7177,14 @@
         "low": 301.44,
         "close": 302.24,
         "volume": 2562200
+      },
+      {
+        "date": "2026-12-07",
+        "open": 305.1,
+        "high": 306.05,
+        "low": 298.31,
+        "close": 299.25,
+        "volume": 2469200
       }
     ],
     "news": [
@@ -7213,6 +7213,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
+        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "2a45ddb4-58b4-3e4a-af45-f8feeeb2d743",
         "title": "Transport Stocks Warm as Tariffs Cool. Difficulties Remain.",
         "publisher": "Barrons.com",
@@ -7226,14 +7234,6 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/m/dbb50989-5ece-3897-80fa-8dc913bc3bc2/why-railroad-stocks-are.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
-        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
         "type": "STORY"
       },
       {
@@ -7253,19 +7253,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
-        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c60edc5e-6f41-3a85-8023-3a659ec26fe8",
         "title": "BofA Securities Adjusts Price Target on Union Pacific to $262 From $256, Maintains Buy Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/bofa-securities-adjusts-price-target-141706657.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
+        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
         "type": "STORY"
       }
     ],
@@ -7336,18 +7336,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.55,
-        "industryAvg": 26.1
+        "value": 23.33,
+        "industryAvg": 25.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.8,
-        "industryAvg": 5.91
+        "value": 6.74,
+        "industryAvg": 5.83
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.15,
-        "industryAvg": 4.45
+        "value": 8.07,
+        "industryAvg": 4.39
       },
       {
         "metric": "ROE",

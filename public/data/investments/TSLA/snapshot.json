@@ -1,10 +1,10 @@
 {
   "symbol": "TSLA",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9091,
-      "ttmPe": 467.23,
-      "marketCap": 1679076280000,
-      "psRatio": 16.21,
-      "pbRatio": 18.8,
+      "ttmPe": 404.93,
+      "marketCap": 1455178360000,
+      "psRatio": 14.05,
+      "pbRatio": 16.3,
       "pegRatio": 23.5
     },
     "profitability": {
@@ -6208,25 +6208,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.32,
-      "costOfEquity": 18.490000000000002,
+      "wacc": 18.48,
+      "costOfEquity": 18.68,
       "costOfDebt": 0.5499999999999999,
       "taxRate": 16,
-      "beta": 1.7219,
-      "marketCap": 1679076280000
+      "beta": 1.7389,
+      "marketCap": 1455178360000
     },
     "beta": {
-      "beta5y": 1.7219
+      "beta5y": 1.7389
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 449.94,
-        "high": 454.63,
-        "low": 445.39,
-        "close": 454.53,
-        "volume": 71906500
-      },
       {
         "date": "2025-12-05",
         "open": 453.03,
@@ -8233,7 +8225,15 @@
         "high": 424.57,
         "low": 408.35,
         "close": 410.65,
-        "volume": 31163200
+        "volume": 31365800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 370.81,
+        "high": 371.6,
+        "low": 357.7,
+        "close": 368.12,
+        "volume": 73427200
       }
     ],
     "news": [
@@ -8270,19 +8270,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0f7139d3-271d-3e22-b37b-14abca6b8855",
-        "title": "These Stocks Moved the Most Today: Nvidia, Tesla, Rivian, Accenture, Carvana, D-Wave Quantum, and More",
-        "publisher": "Barrons.com",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/m/0f7139d3-271d-3e22-b37b-14abca6b8855/these-stocks-moved-the-most.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
         "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0f7139d3-271d-3e22-b37b-14abca6b8855",
+        "title": "These Stocks Moved the Most Today: Nvidia, Tesla, Rivian, Accenture, Carvana, D-Wave Quantum, and More",
+        "publisher": "Barrons.com",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/m/0f7139d3-271d-3e22-b37b-14abca6b8855/these-stocks-moved-the-most.html",
         "type": "STORY"
       },
       {
@@ -8374,18 +8374,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 467.23,
-        "industryAvg": 31.99
+        "value": 404.93,
+        "industryAvg": 29.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.21,
-        "industryAvg": 1.32
+        "value": 14.05,
+        "industryAvg": 1.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.8,
-        "industryAvg": 2.42
+        "value": 16.3,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

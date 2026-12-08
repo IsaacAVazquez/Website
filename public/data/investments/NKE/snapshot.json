@@ -1,10 +1,10 @@
 {
   "symbol": "NKE",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0864,
-      "ttmPe": 17.29,
-      "marketCap": 53491810000,
-      "psRatio": 1.17,
-      "pbRatio": 3.51,
+      "ttmPe": 16.39,
+      "marketCap": 50703770000,
+      "psRatio": 1.1,
+      "pbRatio": 3.33,
       "pegRatio": 0.05
     },
     "profitability": {
@@ -5597,17 +5597,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.0409
+      "beta5y": 1.043
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 65.6,
-        "high": 66.1,
-        "low": 65.01,
-        "close": 65.69,
-        "volume": 10619500
-      },
       {
         "date": "2025-12-05",
         "open": 65.7,
@@ -7614,7 +7606,15 @@
         "high": 36.32,
         "low": 34.74,
         "close": 34.74,
-        "volume": 17840200
+        "volume": 17882700
+      },
+      {
+        "date": "2026-12-07",
+        "open": 34.83,
+        "high": 35.19,
+        "low": 34.11,
+        "close": 34.19,
+        "volume": 20538300
       }
     ],
     "news": [
@@ -7643,19 +7643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9297adde-72dc-3939-90ef-da9acee1ded6",
-        "title": "Strategic Education (STRA) Reports Earnings Tomorrow: What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-23",
-        "link": "https://finance.yahoo.com/news/strategic-education-stra-reports-earnings-120152882.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c65b5284-c937-30fd-b168-79a09c7c4e99",
         "title": "Brunswick (BC) Q1 Earnings: What To Expect",
         "publisher": "StockStory",
         "reportDate": "2025-04-23",
         "link": "https://finance.yahoo.com/news/brunswick-bc-q1-earnings-expect-120216579.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9297adde-72dc-3939-90ef-da9acee1ded6",
+        "title": "Strategic Education (STRA) Reports Earnings Tomorrow: What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-23",
+        "link": "https://finance.yahoo.com/news/strategic-education-stra-reports-earnings-120152882.html",
         "type": "STORY"
       },
       {
@@ -7761,18 +7761,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.29,
-        "industryAvg": 15.4
+        "value": 16.39,
+        "industryAvg": 14.68
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.17,
-        "industryAvg": 1.32
+        "value": 1.1,
+        "industryAvg": 1.26
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.51,
-        "industryAvg": 3.31
+        "value": 3.33,
+        "industryAvg": 3.15
       },
       {
         "metric": "ROE",

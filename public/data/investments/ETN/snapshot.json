@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 35.58,
-      "marketCap": 138309885000,
-      "psRatio": 4.32,
-      "pbRatio": 6.59,
-      "pegRatio": 5.18
+      "ttmPe": 32.8,
+      "marketCap": 127509585000,
+      "psRatio": 3.99,
+      "pbRatio": 6.08,
+      "pegRatio": 4.77
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5430,25 +5430,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.280000000000001,
+      "wacc": 12.15,
       "costOfEquity": 14.02,
       "costOfDebt": 0.95,
       "taxRate": 21,
-      "beta": 1.1474,
-      "marketCap": 138309885000
+      "beta": 1.1459,
+      "marketCap": 127509585000
     },
     "beta": {
-      "beta5y": 1.1474
+      "beta5y": 1.1459
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 335.48,
-        "high": 340.9,
-        "low": 332.5,
-        "close": 338.93,
-        "volume": 2351500
-      },
       {
         "date": "2025-12-05",
         "open": 338.89,
@@ -7456,6 +7448,14 @@
         "low": 340.94,
         "close": 342.78,
         "volume": 2318800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 331.05,
+        "high": 335,
+        "low": 326.46,
+        "close": 328.21,
+        "volume": 2952900
       }
     ],
     "news": [
@@ -7476,14 +7476,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b1f9a32-8f98-3e6c-a815-862c5aae8bdb",
-        "title": "Eaton Reports Record First Quarter 2025 Results, with Accelerating Organic Growth; Raises Full-Year Organic Growth Guidance",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/eaton-reports-record-first-quarter-103000345.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "514d68fe-9e46-3355-97b4-005d7bb11ba7",
         "title": "Eaton: Q1 Earnings Snapshot",
         "publisher": "Associated Press Finance",
@@ -7492,12 +7484,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "d07ce0f5-814c-3059-908d-6176e1690e81",
-        "title": "Here are the latest companies warning about tariffs",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-03",
-        "link": "https://finance.yahoo.com/video/latest-companies-warning-tariffs-204022408.html",
-        "type": "VIDEO"
+        "uuid": "7b1f9a32-8f98-3e6c-a815-862c5aae8bdb",
+        "title": "Eaton Reports Record First Quarter 2025 Results, with Accelerating Organic Growth; Raises Full-Year Organic Growth Guidance",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/eaton-reports-record-first-quarter-103000345.html",
+        "type": "STORY"
       },
       {
         "uuid": "2532544e-b84d-3cd4-8c6d-d91282a2b05a",
@@ -7514,6 +7506,14 @@
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "d07ce0f5-814c-3059-908d-6176e1690e81",
+        "title": "Here are the latest companies warning about tariffs",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-03",
+        "link": "https://finance.yahoo.com/video/latest-companies-warning-tariffs-204022408.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "f5675682-9157-39e7-9a91-2a6739ec90d0",
@@ -7601,18 +7601,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.58,
-        "industryAvg": 27
+        "value": 32.8,
+        "industryAvg": 25.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.32,
-        "industryAvg": 3.27
+        "value": 3.99,
+        "industryAvg": 3.13
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.59,
-        "industryAvg": 5.87
+        "value": 6.08,
+        "industryAvg": 5.66
       },
       {
         "metric": "ROE",

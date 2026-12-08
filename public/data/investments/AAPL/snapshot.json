@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 38.65,
-      "marketCap": 5040514034150,
-      "psRatio": 10.53,
-      "pbRatio": 44.97,
-      "pegRatio": 2.84
+      "ttmPe": 38.94,
+      "marketCap": 5078443230140,
+      "psRatio": 10.61,
+      "pbRatio": 45.31,
+      "pegRatio": 2.87
     },
     "profitability": {
       "roe": 27.97,
@@ -5490,21 +5490,13 @@
       "costOfEquity": 13.309999999999999,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0563,
-      "marketCap": 5040514034150
+      "beta": 1.0566,
+      "marketCap": 5078443230140
     },
     "beta": {
-      "beta5y": 1.0563
+      "beta5y": 1.0566
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 284.1,
-        "high": 284.73,
-        "low": 278.59,
-        "close": 280.7,
-        "volume": 43989100
-      },
       {
         "date": "2025-12-05",
         "open": 280.54,
@@ -7511,16 +7503,24 @@
         "high": 350.92,
         "low": 344.27,
         "close": 345.87,
-        "volume": 34364000
+        "volume": 34402400
+      },
+      {
+        "date": "2026-12-07",
+        "open": 348.84,
+        "high": 352.16,
+        "low": 345.33,
+        "close": 349.46,
+        "volume": 29988900
       }
     ],
     "news": [
       {
-        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
-        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
-        "publisher": "Zacks",
+        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
+        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
+        "publisher": "TipRanks",
         "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
+        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
         "type": "STORY"
       },
       {
@@ -7532,11 +7532,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
-        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
-        "publisher": "TipRanks",
+        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
+        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
+        "publisher": "Zacks",
         "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
+        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
         "type": "STORY"
       },
       {
@@ -7662,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.65,
-        "industryAvg": 38.13
+        "value": 38.94,
+        "industryAvg": 38.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.53,
-        "industryAvg": 8.05
+        "value": 10.61,
+        "industryAvg": 8.11
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.97,
-        "industryAvg": 23.14
+        "value": 45.31,
+        "industryAvg": 23.3
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 74.2111,
-      "ttmPe": 10.26,
-      "marketCap": 860804100000,
-      "psRatio": 6.46,
-      "pbRatio": 6.22,
+      "ttmPe": 9.14,
+      "marketCap": 766953720000,
+      "psRatio": 5.76,
+      "pbRatio": 5.54,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,25 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.95,
-      "costOfEquity": 24.09,
+      "wacc": 24.05,
+      "costOfEquity": 24.21,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.4405,
-      "marketCap": 860804100000
+      "beta": 2.4424,
+      "marketCap": 766953720000
     },
     "beta": {
-      "beta5y": 2.4405
+      "beta5y": 2.4424
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 230.28,
-        "high": 234.16,
-        "low": 223.33,
-        "close": 226.65,
-        "volume": 23513900
-      },
       {
         "date": "2025-12-05",
         "open": 228.95,
@@ -7989,7 +7981,15 @@
         "high": 743.43,
         "low": 705.61,
         "close": 727.08,
-        "volume": 36169900
+        "volume": 36436000
+      },
+      {
+        "date": "2026-12-07",
+        "open": 682.13,
+        "high": 682.13,
+        "low": 653.88,
+        "close": 678.12,
+        "volume": 30653400
       }
     ],
     "news": [
@@ -8026,6 +8026,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
+        "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-103900131.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
         "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
         "publisher": "GlobeNewswire",
@@ -8034,11 +8042,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
-        "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
+        "uuid": "29a5977c-32e7-3ab0-8167-d6a7447ca16d",
+        "title": "Mizuho Adjusts Price Target on Micron Technology to $130 From $124, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-micron-095539930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
+        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
         "publisher": "Zacks",
-        "reportDate": "2025-06-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-103900131.html",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       },
       {
@@ -8055,22 +8071,6 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-06-05",
         "link": "https://finance.yahoo.com/m/afe5011f-cf74-3c69-8069-3feb8d628358/micron-technology%3A-smart.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "b4a81ac4-d05c-3f12-9400-520f57e38b19",
-        "title": "Why Micron (MU) is a Top Momentum Stock for the Long-Term",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/why-micron-mu-top-momentum-135009027.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
-        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       }
     ],
@@ -8140,18 +8140,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.26,
-        "industryAvg": 18.88
+        "value": 9.14,
+        "industryAvg": 16.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.46,
-        "industryAvg": 9.25
+        "value": 5.76,
+        "industryAvg": 8.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.22,
-        "industryAvg": 8.42
+        "value": 5.54,
+        "industryAvg": 7.49
       },
       {
         "metric": "ROE",

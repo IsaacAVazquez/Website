@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 15.23,
-      "marketCap": 3586282740000,
-      "psRatio": 7.61,
-      "pbRatio": 5.29,
+      "ttmPe": 15.02,
+      "marketCap": 3537598500000,
+      "psRatio": 7.51,
+      "pbRatio": 5.22,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,25 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.87,
-      "costOfEquity": 14.399999999999999,
+      "wacc": 13.889999999999999,
+      "costOfEquity": 14.430000000000001,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.1963,
-      "marketCap": 3586282740000
+      "beta": 1.1988,
+      "marketCap": 3537598500000
     },
     "beta": {
-      "beta5y": 1.1963
+      "beta5y": 1.1988
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 322.23,
-        "high": 322.36,
-        "low": 314.7,
-        "close": 317.62,
-        "volume": 31240900
-      },
       {
         "date": "2025-12-05",
         "open": 319.49,
@@ -8123,7 +8115,15 @@
         "high": 294.42,
         "low": 283.34,
         "close": 285.39,
-        "volume": 28694100
+        "volume": 28817100
+      },
+      {
+        "date": "2026-12-07",
+        "open": 290.52,
+        "high": 291.76,
+        "low": 286.74,
+        "close": 287.75,
+        "volume": 25557200
       }
     ],
     "news": [
@@ -8136,11 +8136,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
-        "title": "3 Cheap Tech Stocks to Buy Right Now",
+        "uuid": "239097ec-365f-3453-b91e-0c08a6414799",
+        "title": "3 Top Quantum Computing Stocks to Buy in 2025",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
+        "link": "https://finance.yahoo.com/m/239097ec-365f-3453-b91e-0c08a6414799/3-top-quantum-computing.html",
         "type": "STORY"
       },
       {
@@ -8152,11 +8152,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "1f65352e-e780-3b0a-9802-fdd0d6359ce8",
-        "title": "Streaming Surpasses Combined Cable, Broadcast Viewing for First Time in May, Nielsen Reports",
-        "publisher": "MT Newswires",
+        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
+        "title": "3 Cheap Tech Stocks to Buy Right Now",
+        "publisher": "Motley Fool",
         "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/news/streaming-surpasses-combined-cable-broadcast-140549520.html",
+        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
         "type": "STORY"
       },
       {
@@ -8168,19 +8168,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "239097ec-365f-3453-b91e-0c08a6414799",
-        "title": "3 Top Quantum Computing Stocks to Buy in 2025",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/m/239097ec-365f-3453-b91e-0c08a6414799/3-top-quantum-computing.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "31850e85-b8d2-37c3-962b-d509fb5b370d",
-        "title": "Sector Update: Consumer Stocks Decline Late Afternoon",
+        "uuid": "1f65352e-e780-3b0a-9802-fdd0d6359ce8",
+        "title": "Streaming Surpasses Combined Cable, Broadcast Viewing for First Time in May, Nielsen Reports",
         "publisher": "MT Newswires",
-        "reportDate": "2025-06-18",
-        "link": "https://finance.yahoo.com/news/sector-consumer-stocks-decline-afternoon-194457472.html",
+        "reportDate": "2025-06-17",
+        "link": "https://finance.yahoo.com/news/streaming-surpasses-combined-cable-broadcast-140549520.html",
         "type": "STORY"
       },
       {
@@ -8192,11 +8184,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4d96e147-0572-3919-abe2-9e78a89c6f88",
-        "title": "Got $5,000? 3 Tech Stocks to Buy and Hold for the Long Term.",
+        "uuid": "31850e85-b8d2-37c3-962b-d509fb5b370d",
+        "title": "Sector Update: Consumer Stocks Decline Late Afternoon",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-18",
+        "link": "https://finance.yahoo.com/news/sector-consumer-stocks-decline-afternoon-194457472.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "39f83f45-7225-377c-98bd-298bd43e5330",
+        "title": "2 Ad Tech Stocks That Could Help Make You a Fortune",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/4d96e147-0572-3919-abe2-9e78a89c6f88/got-%245%2C000%3F-3-tech-stocks-to.html",
+        "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
         "type": "STORY"
       },
       {
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.23,
-        "industryAvg": 16.15
+        "value": 15.02,
+        "industryAvg": 16.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.61,
-        "industryAvg": 6.89
+        "value": 7.51,
+        "industryAvg": 6.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.29,
-        "industryAvg": 5.02
+        "value": 5.22,
+        "industryAvg": 5
       },
       {
         "metric": "ROE",

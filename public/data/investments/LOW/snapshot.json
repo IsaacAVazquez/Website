@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 19.96,
-      "marketCap": 133562880000,
-      "psRatio": 1.48,
-      "pbRatio": -17.96,
-      "pegRatio": 5.67
+      "ttmPe": 19.57,
+      "marketCap": 130909350000,
+      "psRatio": 1.45,
+      "pbRatio": -17.6,
+      "pegRatio": 5.56
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,25 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.42,
-      "costOfEquity": 10.85,
+      "wacc": 8.37,
+      "costOfEquity": 10.83,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
-      "beta": 0.7405,
-      "marketCap": 133562880000
+      "beta": 0.7399,
+      "marketCap": 130909350000
     },
     "beta": {
-      "beta5y": 0.7405
+      "beta5y": 0.7399
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 246.6,
-        "high": 248.16,
-        "low": 245,
-        "close": 246.17,
-        "volume": 4092800
-      },
       {
         "date": "2025-12-05",
         "open": 246.15,
@@ -7884,6 +7876,14 @@
         "low": 239.17,
         "close": 239.53,
         "volume": 2583300
+      },
+      {
+        "date": "2026-12-07",
+        "open": 240.76,
+        "high": 241.92,
+        "low": 232.89,
+        "close": 233.35,
+        "volume": 2885100
       }
     ],
     "news": [
@@ -7904,19 +7904,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "84fa3dac-1ce0-3da0-ab28-b322a428e7fc",
-        "title": "Top Research Reports for AMD, Union Pacific & Lowe's",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/top-research-reports-amd-union-205400329.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
         "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "84fa3dac-1ce0-3da0-ab28-b322a428e7fc",
+        "title": "Top Research Reports for AMD, Union Pacific & Lowe's",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/top-research-reports-amd-union-205400329.html",
         "type": "STORY"
       },
       {
@@ -8033,18 +8033,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.96,
-        "industryAvg": 23.22
+        "value": 19.57,
+        "industryAvg": 22.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.48,
-        "industryAvg": 1.84
+        "value": 1.45,
+        "industryAvg": 1.82
       },
       {
         "metric": "P/B Ratio",
-        "value": -17.96,
-        "industryAvg": 16.83
+        "value": -17.6,
+        "industryAvg": 16.7
       },
       {
         "metric": "ROE",

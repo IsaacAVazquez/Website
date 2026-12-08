@@ -1,10 +1,10 @@
 {
   "symbol": "T",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.8546,
-      "ttmPe": 12.34,
-      "marketCap": 154769357022,
-      "psRatio": 1.2,
-      "pbRatio": 1.45,
+      "ttmPe": 12.39,
+      "marketCap": 155377886604,
+      "psRatio": 1.21,
+      "pbRatio": 1.46,
       "pegRatio": 1.17
     },
     "profitability": {
@@ -6549,25 +6549,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.5700000000000003,
-      "costOfEquity": 6.92,
+      "wacc": 3.56,
+      "costOfEquity": 6.88,
       "costOfDebt": 1.11,
       "taxRate": 40,
-      "beta": 0.2361,
-      "marketCap": 154769357022
+      "beta": 0.2373,
+      "marketCap": 155377886604
     },
     "beta": {
-      "beta5y": 0.2361
+      "beta5y": 0.2373
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 25.37,
-        "high": 25.56,
-        "low": 25.23,
-        "close": 25.39,
-        "volume": 33035200
-      },
       {
         "date": "2025-12-05",
         "open": 25.36,
@@ -8575,6 +8567,14 @@
         "low": 22.88,
         "close": 22.9,
         "volume": 38578300
+      },
+      {
+        "date": "2026-12-07",
+        "open": 23.4,
+        "high": 23.48,
+        "low": 22.95,
+        "close": 22.98,
+        "volume": 52219900
       }
     ],
     "news": [
@@ -8643,19 +8643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
-        "title": "Charter is in talks to combine with rival Cox Communications",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "52572ff0-8db9-302d-b5b4-509603ed432f",
         "title": "Wireless, Cable and Satellite Stocks Q1 Earnings Review: Comcast (NASDAQ:CMCSA) Shines",
         "publisher": "StockStory",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/wireless-cable-satellite-stocks-q1-033338038.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
+        "title": "Charter is in talks to combine with rival Cox Communications",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
         "type": "STORY"
       }
     ],
@@ -8725,18 +8725,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.34,
-        "industryAvg": 12.61
+        "value": 12.39,
+        "industryAvg": 12.7
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.2,
-        "industryAvg": 1.15
+        "value": 1.21,
+        "industryAvg": 1.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.45,
-        "industryAvg": 1.55
+        "value": 1.46,
+        "industryAvg": 1.56
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "UBER",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.6864,
-      "ttmPe": 38.75,
-      "marketCap": 133246881900,
-      "psRatio": 2.36,
-      "pbRatio": 4.82,
+      "ttmPe": 37.87,
+      "marketCap": 130228740100,
+      "psRatio": 2.3,
+      "pbRatio": 4.71,
       "pegRatio": 0.18
     },
     "profitability": {
@@ -6508,24 +6508,16 @@
     },
     "wacc": {
       "wacc": 13.270000000000001,
-      "costOfEquity": 14.96,
+      "costOfEquity": 15,
       "costOfDebt": 0.86,
       "taxRate": 28.999999999999996,
-      "beta": 1.2689,
-      "marketCap": 133246881900
+      "beta": 1.2715,
+      "marketCap": 130228740100
     },
     "beta": {
-      "beta5y": 1.2689
+      "beta5y": 1.2715
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 90.18,
-        "high": 91,
-        "low": 89.45,
-        "close": 90.99,
-        "volume": 13145300
-      },
       {
         "date": "2025-12-05",
         "open": 90.72,
@@ -8532,7 +8524,15 @@
         "high": 66.21,
         "low": 64.45,
         "close": 64.56,
-        "volume": 16709200
+        "volume": 16732500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 64.895,
+        "high": 65.627,
+        "low": 63.39,
+        "close": 63.86,
+        "volume": 21825800
       }
     ],
     "news": [
@@ -8561,19 +8561,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "647a03ed-7d8c-3cc5-94cd-83f3d801bdd6",
-        "title": "Serve Robotics Saddles Up for Autonomous Delivery in Dallas-Fort Worth Via Uber Eats",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/serve-robotics-saddles-autonomous-delivery-113000233.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0a54d078-790a-3283-8d0f-0649b721ad65",
         "title": "Serve Robotics Launches Autonomous Deliveries in Dallas-Fort Worth Metro Area With Uber Eats",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/serve-robotics-launches-autonomous-deliveries-120046988.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "647a03ed-7d8c-3cc5-94cd-83f3d801bdd6",
+        "title": "Serve Robotics Saddles Up for Autonomous Delivery in Dallas-Fort Worth Via Uber Eats",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/serve-robotics-saddles-autonomous-delivery-113000233.html",
         "type": "STORY"
       },
       {
@@ -8623,7 +8623,7 @@
         "title": "Head of Investor Relations"
       },
       {
-        "name": "Mr. Andrew G. Macdonald",
+        "name": "Mr. Andrew G. MacDonald",
         "title": "President & COO",
         "age": 40,
         "yearBorn": 1985,
@@ -8669,32 +8669,29 @@
         "yearBorn": 1974
       },
       {
-        "name": "Mr. Praveen Neppalli Naga",
-        "title": "Chief Technology Officer"
+        "name": "Mr. Pradeep Parameswaran",
+        "title": "Global Head of Mobility"
       },
       {
-        "name": "Ms. Jill Hazelbaker",
-        "title": "President & Chief Corporate Affairs Officer",
-        "age": 43,
-        "yearBorn": 1982,
-        "totalPay": 2369988
+        "name": "Mr. Praveen Neppalli Naga",
+        "title": "Chief Technology Officer"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.75,
-        "industryAvg": 25.74
+        "value": 37.87,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.36,
-        "industryAvg": 4.49
+        "value": 2.3,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.82,
-        "industryAvg": 4.7
+        "value": 4.71,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

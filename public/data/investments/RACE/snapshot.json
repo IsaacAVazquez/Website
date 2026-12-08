@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 36.18,
-      "marketCap": 70192912475,
-      "psRatio": 8.28,
-      "pbRatio": 15.84,
-      "pegRatio": 2.98
+      "ttmPe": 37.2,
+      "marketCap": 72168102265,
+      "psRatio": 8.51,
+      "pbRatio": 16.29,
+      "pegRatio": 3.06
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,25 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.49,
-      "costOfEquity": 12.06,
+      "wacc": 11.450000000000001,
+      "costOfEquity": 12,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8966,
-      "marketCap": 70192912475
+      "beta": 0.8898,
+      "marketCap": 72168102265
     },
     "beta": {
-      "beta5y": 0.8966
+      "beta5y": 0.8898
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 399.96,
-        "high": 399.96,
-        "low": 392.68,
-        "close": 393.23,
-        "volume": 355200
-      },
       {
         "date": "2025-12-05",
         "open": 394.52,
@@ -8262,6 +8254,14 @@
         "low": 403.22,
         "close": 405.22,
         "volume": 324000
+      },
+      {
+        "date": "2026-12-07",
+        "open": 409,
+        "high": 413.18,
+        "low": 407.32,
+        "close": 411.41,
+        "volume": 326800
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b310c041-b391-3fda-b664-048a835d90db",
-        "title": "Is Air Lease (AL) Stock Outpacing Its Transportation Peers This Year?",
+        "uuid": "1bd401d7-9a6f-3b96-9a23-0b650ba3477d",
+        "title": "Are Basic Materials Stocks Lagging  CF Industries (CF) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/air-lease-al-stock-outpacing-134005698.html",
+        "link": "https://finance.yahoo.com/news/basic-materials-stocks-lagging-cf-134003198.html",
         "type": "STORY"
       },
       {
-        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
-        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
+        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
+        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
+        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.18,
-        "industryAvg": 31.99
+        "value": 37.2,
+        "industryAvg": 29.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.28,
-        "industryAvg": 1.32
+        "value": 8.51,
+        "industryAvg": 1.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.84,
-        "industryAvg": 2.42
+        "value": 16.29,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",

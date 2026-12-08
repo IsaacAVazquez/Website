@@ -1,10 +1,10 @@
 {
   "symbol": "CRWD",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.0357,
-      "ttmPe": 7608.4,
-      "marketCap": 278096778900,
-      "psRatio": 51.54,
-      "pbRatio": 54.51,
-      "pegRatio": 70.93
+      "ttmPe": 6875.91,
+      "marketCap": 251323232150,
+      "psRatio": 46.57,
+      "pbRatio": 49.26,
+      "pegRatio": 64.11
     },
     "profitability": {
       "roe": 0.11,
@@ -6028,25 +6028,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.299999999999999,
-      "costOfEquity": 14.34,
+      "wacc": 14.249999999999998,
+      "costOfEquity": 14.299999999999999,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.189,
-      "marketCap": 278096778900
+      "beta": 1.1819,
+      "marketCap": 251323232150
     },
     "beta": {
-      "beta5y": 1.189
+      "beta5y": 1.1819
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 130.9775,
-        "high": 131.3175,
-        "low": 127.565,
-        "close": 128.28,
-        "volume": 9909200
-      },
       {
         "date": "2025-12-05",
         "open": 129.035,
@@ -8053,7 +8045,15 @@
         "high": 274.664,
         "low": 262.3,
         "close": 267.31,
-        "volume": 11710300
+        "volume": 11741600
+      },
+      {
+        "date": "2026-12-07",
+        "open": 268.145,
+        "high": 268.61,
+        "low": 243.5,
+        "close": 245.47,
+        "volume": 13730800
       }
     ],
     "news": [
@@ -8158,7 +8158,7 @@
         "title": "Chief Communications Officer"
       },
       {
-        "name": "Mr. Burt W. Podbere C.P.A.",
+        "name": "Mr. Burt W. Podbere CPA",
         "title": "Chief Financial Officer",
         "age": 59,
         "yearBorn": 1966,
@@ -8196,18 +8196,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7608.4,
-        "industryAvg": 29.63
+        "value": 6875.91,
+        "industryAvg": 28.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 51.54,
-        "industryAvg": 7.07
+        "value": 46.57,
+        "industryAvg": 6.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 54.51,
-        "industryAvg": 7.62
+        "value": 49.26,
+        "industryAvg": 7.36
       },
       {
         "metric": "ROE",

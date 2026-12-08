@@ -1,10 +1,10 @@
 {
   "symbol": "PYPL",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.2425,
-      "ttmPe": 11.07,
-      "marketCap": 48571110000,
-      "psRatio": 1.42,
-      "pbRatio": 2.49,
+      "ttmPe": 11.03,
+      "marketCap": 48412080000,
+      "psRatio": 1.41,
+      "pbRatio": 2.48,
       "pegRatio": 0.21
     },
     "profitability": {
@@ -5912,25 +5912,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.85,
-      "costOfEquity": 14.92,
+      "wacc": 11.84,
+      "costOfEquity": 14.91,
       "costOfDebt": 1.02,
       "taxRate": 22,
-      "beta": 1.2636,
-      "marketCap": 48571110000
+      "beta": 1.2593,
+      "marketCap": 48412080000
     },
     "beta": {
-      "beta5y": 1.2636
+      "beta5y": 1.2593
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 60.5,
-        "high": 62.1,
-        "low": 60.385,
-        "close": 61.73,
-        "volume": 15994300
-      },
       {
         "date": "2025-12-05",
         "open": 61.67,
@@ -7938,6 +7930,14 @@
         "low": 56.98,
         "close": 57.51,
         "volume": 7623500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 57.88,
+        "high": 58.93,
+        "low": 57.62,
+        "close": 57.84,
+        "volume": 7589200
       }
     ],
     "news": [
@@ -7982,19 +7982,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6e21c432-40d9-32e7-b141-7c9c78c408a7",
-        "title": "Boeing upgraded, PayPal initiated: Wall Street's top analyst calls",
-        "publisher": "The Fly",
-        "reportDate": "2025-06-02",
-        "link": "https://finance.yahoo.com/news/boeing-upgraded-paypal-initiated-wall-134407712.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dd249649-9658-3812-8958-99484302c249",
         "title": "This Week In Digital Payment - Africa's Fintech Surge Fuels Financial Inclusion Growth",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-06-02",
         "link": "https://finance.yahoo.com/news/week-digital-payment-africas-fintech-123737084.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6e21c432-40d9-32e7-b141-7c9c78c408a7",
+        "title": "Boeing upgraded, PayPal initiated: Wall Street's top analyst calls",
+        "publisher": "The Fly",
+        "reportDate": "2025-06-02",
+        "link": "https://finance.yahoo.com/news/boeing-upgraded-paypal-initiated-wall-134407712.html",
         "type": "STORY"
       },
       {
@@ -8031,7 +8031,7 @@
       },
       {
         "name": "Mr. Bimal Patel",
-        "title": "Chief Legal Officer"
+        "title": "Chief Legal Officer & Corporate Secretary"
       },
       {
         "name": "Mr. Christopher Natali",
@@ -8085,18 +8085,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.07,
-        "industryAvg": 23.28
+        "value": 11.03,
+        "industryAvg": 23.36
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.42,
-        "industryAvg": 6.22
+        "value": 1.41,
+        "industryAvg": 5.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.49,
-        "industryAvg": 6.01
+        "value": 2.48,
+        "industryAvg": 6.03
       },
       {
         "metric": "ROE",

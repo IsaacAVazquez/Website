@@ -1,10 +1,10 @@
 {
   "symbol": "INTU",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.5043,
-      "ttmPe": 15.57,
-      "marketCap": 72092793010,
-      "psRatio": 3.29,
-      "pbRatio": 3.95,
+      "ttmPe": 15.64,
+      "marketCap": 72426127270,
+      "psRatio": 3.3,
+      "pbRatio": 3.97,
       "pegRatio": 0.25
     },
     "profitability": {
@@ -6818,25 +6818,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.49,
-      "costOfEquity": 12.65,
+      "wacc": 11.43,
+      "costOfEquity": 12.58,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 28.000000000000004,
-      "beta": 0.9716,
-      "marketCap": 72092793010
+      "beta": 0.9627,
+      "marketCap": 72426127270
     },
     "beta": {
-      "beta5y": 0.9716
+      "beta5y": 0.9627
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 648.59,
-        "high": 665.32,
-        "low": 647.51,
-        "close": 663.08,
-        "volume": 2174200
-      },
       {
         "date": "2025-12-05",
         "open": 664.48,
@@ -8844,6 +8836,14 @@
         "low": 274.82,
         "close": 276.65,
         "volume": 4885600
+      },
+      {
+        "date": "2026-12-07",
+        "open": 283.66,
+        "high": 288.77,
+        "low": 272.88,
+        "close": 273.77,
+        "volume": 3921400
       }
     ],
     "news": [
@@ -8880,11 +8880,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
-        "title": "Morning Movers: Apple slips following President Trump tariff threat",
-        "publisher": "TipRanks",
+        "uuid": "99a5b781-cc62-3939-ae81-f87ab95339fa",
+        "title": "Nuclear rally, Deckers Outdoor, Intuit gains: Trending Tickers",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
+        "link": "https://finance.yahoo.com/video/nuclear-rally-deckers-outdoor-intuit-195330148.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
+        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
         "type": "STORY"
       },
       {
@@ -8896,27 +8904,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
-        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
-        "publisher": "The Wall Street Journal",
+        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
+        "title": "Morning Movers: Apple slips following President Trump tariff threat",
+        "publisher": "TipRanks",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "99a5b781-cc62-3939-ae81-f87ab95339fa",
-        "title": "Nuclear rally, Deckers Outdoor, Intuit gains: Trending Tickers",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/video/nuclear-rally-deckers-outdoor-intuit-195330148.html",
-        "type": "VIDEO"
-      },
-      {
-        "uuid": "3024a26e-773e-3ff1-9165-4dedc0d118e5",
-        "title": "US High Growth Tech Stocks to Watch in May 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-27",
-        "link": "https://finance.yahoo.com/news/us-high-growth-tech-stocks-113809175.html",
+        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
         "type": "STORY"
       },
       {
@@ -8925,6 +8917,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-27",
         "link": "https://finance.yahoo.com/news/company-news-may-27-2025-132300202.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3024a26e-773e-3ff1-9165-4dedc0d118e5",
+        "title": "US High Growth Tech Stocks to Watch in May 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-27",
+        "link": "https://finance.yahoo.com/news/us-high-growth-tech-stocks-113809175.html",
         "type": "STORY"
       }
     ],
@@ -8994,18 +8994,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.57,
-        "industryAvg": 25.74
+        "value": 15.64,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.29,
-        "industryAvg": 4.49
+        "value": 3.3,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.95,
-        "industryAvg": 4.7
+        "value": 3.97,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

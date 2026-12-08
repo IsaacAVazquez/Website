@@ -1,10 +1,10 @@
 {
   "symbol": "PEP",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.9572,
-      "ttmPe": 17.53,
-      "pegRatio": 1,
-      "marketCap": 190291640000,
-      "psRatio": 1.94,
-      "pbRatio": 8.54
+      "ttmPe": 17.3,
+      "pegRatio": 0.99,
+      "marketCap": 187754600000,
+      "psRatio": 1.91,
+      "pbRatio": 8.42
     },
     "profitability": {
       "roe": 13.73,
@@ -6068,25 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.82,
-      "costOfEquity": 7.31,
+      "wacc": 5.800000000000001,
+      "costOfEquity": 7.3,
       "costOfDebt": 0.47000000000000003,
       "taxRate": 21,
-      "beta": 0.2864,
-      "marketCap": 190291640000
+      "beta": 0.2909,
+      "marketCap": 187754600000
     },
     "beta": {
-      "beta5y": 0.2864
+      "beta5y": 0.2909
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 147.75,
-        "high": 148.25,
-        "low": 146.13,
-        "close": 146.91,
-        "volume": 6803000
-      },
       {
         "date": "2025-12-05",
         "open": 145.62,
@@ -8094,6 +8086,14 @@
         "low": 137.58,
         "close": 138.17,
         "volume": 7197400
+      },
+      {
+        "date": "2026-12-07",
+        "open": 139.67,
+        "high": 139.91,
+        "low": 137.5,
+        "close": 137.65,
+        "volume": 9964900
       }
     ],
     "news": [
@@ -8130,19 +8130,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fa4bc551-7638-3921-8570-d3b32d9ac253",
-        "title": "HHS, FDA to phase out petroleum-based synthetic dyes in foods",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/m/fa4bc551-7638-3921-8570-d3b32d9ac253/hhs%2C-fda-to-phase-out.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "65b85794-20ef-394d-962f-903aa52a43b9",
         "title": "Got 10 Years and $1,000? 3 Dividend Stocks That Are High-Yield Bargains.",
         "publisher": "Motley Fool",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/m/65b85794-20ef-394d-962f-903aa52a43b9/got-10-years-and-%241%2C000%3F-3.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fa4bc551-7638-3921-8570-d3b32d9ac253",
+        "title": "HHS, FDA to phase out petroleum-based synthetic dyes in foods",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/m/fa4bc551-7638-3921-8570-d3b32d9ac253/hhs%2C-fda-to-phase-out.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.53,
-        "industryAvg": 23.72
+        "value": 17.3,
+        "industryAvg": 23.96
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.94,
-        "industryAvg": 3.23
+        "value": 1.91,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.54,
-        "industryAvg": 6.16
+        "value": 8.42,
+        "industryAvg": 6.23
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 24.72,
-      "marketCap": 228282586800,
-      "psRatio": 5.12,
-      "pbRatio": 4.39,
-      "pegRatio": 2.2
+      "ttmPe": 25.11,
+      "marketCap": 231884077660,
+      "psRatio": 5.2,
+      "pbRatio": 4.46,
+      "pegRatio": 2.23
     },
     "profitability": {
       "roe": 4.96,
@@ -6276,25 +6276,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.01,
+      "wacc": 13.020000000000001,
       "costOfEquity": 13.59,
       "costOfDebt": 2.71,
       "taxRate": 24,
-      "beta": 1.093,
-      "marketCap": 228282586800
+      "beta": 1.0915,
+      "marketCap": 231884077660
     },
     "beta": {
-      "beta5y": 1.093
+      "beta5y": 1.0915
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 248.6,
-        "high": 248.86,
-        "low": 244.91,
-        "close": 245.47,
-        "volume": 1706600
-      },
       {
         "date": "2025-12-05",
         "open": 246.82,
@@ -8302,6 +8294,14 @@
         "low": 203.59,
         "close": 204.46,
         "volume": 1134100
+      },
+      {
+        "date": "2026-12-07",
+        "open": 206.06,
+        "high": 209.27,
+        "low": 204.79,
+        "close": 205.39,
+        "volume": 1181700
       }
     ],
     "news": [
@@ -8346,11 +8346,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9cb35d97-fe51-3712-8b96-bd733c33494f",
-        "title": "SAP Reimagines How Enterprises Run With Business AI",
-        "publisher": "PR Newswire",
+        "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
+        "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
+        "publisher": "Bloomberg",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/sap-reimagines-enterprises-run-business-131600231.html",
+        "link": "https://finance.yahoo.com/news/tariff-driven-dollar-woes-help-120000170.html",
         "type": "STORY"
       },
       {
@@ -8362,11 +8362,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
-        "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
-        "publisher": "Bloomberg",
+        "uuid": "9cb35d97-fe51-3712-8b96-bd733c33494f",
+        "title": "SAP Reimagines How Enterprises Run With Business AI",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/tariff-driven-dollar-woes-help-120000170.html",
+        "link": "https://finance.yahoo.com/news/sap-reimagines-enterprises-run-business-131600231.html",
         "type": "STORY"
       },
       {
@@ -8461,18 +8461,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.72,
-        "industryAvg": 25.74
+        "value": 25.11,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.12,
-        "industryAvg": 4.49
+        "value": 5.2,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.39,
-        "industryAvg": 4.7
+        "value": 4.46,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

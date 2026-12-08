@@ -1,10 +1,10 @@
 {
   "symbol": "CAT",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 18.3624,
-      "ttmPe": 32.46,
-      "marketCap": 274016804639,
-      "psRatio": 3.52,
-      "pbRatio": 12.76,
+      "ttmPe": 30.7,
+      "marketCap": 259114144381,
+      "psRatio": 3.33,
+      "pbRatio": 12.06,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -5704,25 +5704,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.229999999999999,
-      "costOfEquity": 17.71,
+      "wacc": 15.15,
+      "costOfEquity": 17.75,
       "costOfDebt": 0.29,
       "taxRate": 23,
-      "beta": 1.6216,
-      "marketCap": 274016804639
+      "beta": 1.6214,
+      "marketCap": 259114144381
     },
     "beta": {
-      "beta5y": 1.6216
+      "beta5y": 1.6214
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 590.18,
-        "high": 602.72,
-        "low": 587,
-        "close": 599.15,
-        "volume": 2313600
-      },
       {
         "date": "2025-12-05",
         "open": 604,
@@ -7730,6 +7722,14 @@
         "low": 581.07,
         "close": 586.44,
         "volume": 2989400
+      },
+      {
+        "date": "2026-12-07",
+        "open": 567.09,
+        "high": 573,
+        "low": 558,
+        "close": 563.69,
+        "volume": 2817800
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
-        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
         "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
+        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
         "type": "STORY"
       },
       {
@@ -7876,18 +7876,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.46,
-        "industryAvg": 26.27
+        "value": 30.7,
+        "industryAvg": 25.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.52,
-        "industryAvg": 2.56
+        "value": 3.33,
+        "industryAvg": 2.47
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.76,
-        "industryAvg": 5.61
+        "value": 12.06,
+        "industryAvg": 5.42
       },
       {
         "metric": "ROE",
