@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 127.41,
-      "marketCap": 437911740810,
-      "psRatio": 60.08,
-      "pbRatio": 39,
-      "pegRatio": 0.93
+      "ttmPe": 124.46,
+      "marketCap": 427769206680,
+      "psRatio": 58.69,
+      "pbRatio": 38.1,
+      "pegRatio": 0.91
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,25 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.27,
-      "costOfEquity": 18.279999999999998,
+      "wacc": 18.26,
+      "costOfEquity": 18.27,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6942,
-      "marketCap": 437911740810
+      "beta": 1.6866,
+      "marketCap": 427769206680
     },
     "beta": {
-      "beta5y": 1.6942
+      "beta5y": 1.6866
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 176.365,
-        "high": 178.44,
-        "low": 174.43,
-        "close": 177.92,
-        "volume": 29217800
-      },
       {
         "date": "2025-12-05",
         "open": 178.23,
@@ -7326,18 +7318,18 @@
         "high": 184.395,
         "low": 176.822,
         "close": 177.92,
-        "volume": 14713200
+        "volume": 14798300
+      },
+      {
+        "date": "2026-12-07",
+        "open": 176.21,
+        "high": 181.09,
+        "low": 174.28,
+        "close": 177.56,
+        "volume": 14143100
       }
     ],
     "news": [
-      {
-        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
-        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
-        "type": "STORY"
-      },
       {
         "uuid": "944b24c7-5dc1-3bf4-a1c9-ea3e0b527d80",
         "title": "Palantir (PLTR) Joins Forces with Ondas to Elevate AI-Powered Autonomous Drones",
@@ -7352,6 +7344,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
         "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
+        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-03-14",
+        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
         "type": "STORY"
       },
       {
@@ -7395,20 +7395,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
-        "title": "Nebius Group Stock Earns 84 RS Rating",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5f3936c2-86dc-3310-a7c4-553590e3dde3",
         "title": "Palantir declines, Lemonade lifts guidance, Celsius Q1 miss",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/palantir-declines-lemonade-lifts-guidance-151158298.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
+        "title": "Nebius Group Stock Earns 84 RS Rating",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
+        "type": "STORY"
       }
     ],
     "officers": [
@@ -7433,8 +7433,8 @@
       {
         "name": "Mr. David B. MacNaughton",
         "title": "President of Palantir Canada",
-        "age": 75,
-        "yearBorn": 1950
+        "age": 76,
+        "yearBorn": 1949
       },
       {
         "name": "Mr. Jeffrey Buckley B.S., CPA",
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 127.41,
-        "industryAvg": 29.63
+        "value": 124.46,
+        "industryAvg": 28.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 60.08,
-        "industryAvg": 7.07
+        "value": 58.69,
+        "industryAvg": 6.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 39,
-        "industryAvg": 7.62
+        "value": 38.1,
+        "industryAvg": 7.36
       },
       {
         "metric": "ROE",

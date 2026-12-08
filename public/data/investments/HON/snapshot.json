@@ -1,10 +1,10 @@
 {
   "symbol": "HON",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 23.4105,
-      "ttmPe": 10.14,
-      "marketCap": 75315519220,
-      "psRatio": 2.45,
-      "pbRatio": 3.36,
+      "ttmPe": 9.84,
+      "marketCap": 73071794625,
+      "psRatio": 2.38,
+      "pbRatio": 3.26,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -6703,25 +6703,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.3,
-      "costOfEquity": 11.17,
+      "wacc": 9.2,
+      "costOfEquity": 11.110000000000001,
       "costOfDebt": 0.86,
       "taxRate": 6,
-      "beta": 0.7813,
-      "marketCap": 75315519220
+      "beta": 0.7764,
+      "marketCap": 73071794625
     },
     "beta": {
-      "beta5y": 0.7813
+      "beta5y": 0.7764
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 202.8946,
-        "high": 203.377,
-        "low": 200.7971,
-        "close": 201.6046,
-        "volume": 3819912
-      },
       {
         "date": "2025-12-05",
         "open": 202.1709,
@@ -8729,6 +8721,14 @@
         "low": 232.34,
         "close": 232.74,
         "volume": 2665500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 232.58,
+        "high": 233.68,
+        "low": 229.49,
+        "close": 230.25,
+        "volume": 1494900
       }
     ],
     "news": [
@@ -8781,11 +8781,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
-        "title": "Honeywell Strikes Deal With Activist Investor Elliott, Adds Partner to Board",
-        "publisher": "Investopedia",
+        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
+        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
+        "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/eae5f931-de46-349a-97b9-b42260f80e74/honeywell-strikes-deal-with.html",
+        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
         "type": "STORY"
       },
       {
@@ -8797,19 +8797,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
-        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
-        "publisher": "The Wall Street Journal",
+        "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
+        "title": "Honeywell Strikes Deal With Activist Investor Elliott, Adds Partner to Board",
+        "publisher": "Investopedia",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
+        "link": "https://finance.yahoo.com/m/eae5f931-de46-349a-97b9-b42260f80e74/honeywell-strikes-deal-with.html",
         "type": "STORY"
       },
       {
-        "uuid": "8f56767b-647b-39f8-bdb1-a18c334b5a17",
-        "title": "Honeywell Stock Is Rising. An Activist Is Joining the Board.",
-        "publisher": "Barrons.com",
+        "uuid": "75d38bd4-ebde-3496-88f8-9b8ccd44f07d",
+        "title": "Honeywell International (HON) Up 6.7% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/8f56767b-647b-39f8-bdb1-a18c334b5a17/honeywell-stock-is-rising.-an.html",
+        "link": "https://finance.yahoo.com/news/honeywell-international-hon-6-7-153052103.html",
         "type": "STORY"
       }
     ],
@@ -8874,18 +8874,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.14,
-        "industryAvg": 19.92
+        "value": 9.84,
+        "industryAvg": 19.66
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.45,
-        "industryAvg": 1.34
+        "value": 2.38,
+        "industryAvg": 1.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.36,
-        "industryAvg": 2.73
+        "value": 3.26,
+        "industryAvg": 2.63
       },
       {
         "metric": "ROE",

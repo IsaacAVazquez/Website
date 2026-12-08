@@ -1,10 +1,10 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 15.74,
-      "marketCap": 183361680000,
-      "psRatio": 6.36,
-      "pbRatio": 2.98,
+      "ttmPe": 15.66,
+      "marketCap": 182501910000,
+      "psRatio": 6.33,
+      "pbRatio": 2.97,
       "pegRatio": 0.17
     },
     "profitability": {
@@ -6068,25 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.05,
-      "costOfEquity": 9.520000000000001,
+      "wacc": 5.99,
+      "costOfEquity": 9.44,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5705,
-      "marketCap": 183361680000
+      "beta": 0.5631,
+      "marketCap": 182501910000
     },
     "beta": {
-      "beta5y": 0.5705
+      "beta5y": 0.5631
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 84.52,
-        "high": 84.81,
-        "low": 82.74,
-        "close": 83.39,
-        "volume": 12489600
-      },
       {
         "date": "2025-12-05",
         "open": 83.51,
@@ -8094,6 +8086,14 @@
         "low": 87.2,
         "close": 87.44,
         "volume": 8168800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 87.47,
+        "high": 87.67,
+        "low": 86.64,
+        "close": 87.03,
+        "volume": 9378300
       }
     ],
     "news": [
@@ -8106,20 +8106,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
-        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "4150e7ba-4c41-3339-a01a-07b6567d5930",
         "title": "Crippling Clean-Energy Tax Credits Won’t Fly, GOP Senators Say",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/crippling-clean-energy-tax-credits-192852454.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
+        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "bbf85e9c-6c76-348e-af03-add4ed60974d",
@@ -8154,19 +8154,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
-        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f71c377-d695-3cb2-a196-7bcde1c2d0c4",
         "title": "NextEra Energy price target lowered to $94 from $95 at Morgan Stanley",
         "publisher": "TipRanks",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/news/nextera-energy-price-target-lowered-132104119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
+        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.74,
-        "industryAvg": 16.27
+        "value": 15.66,
+        "industryAvg": 16.18
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.36,
-        "industryAvg": 2.28
+        "value": 6.33,
+        "industryAvg": 2.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.98,
-        "industryAvg": 1.78
+        "value": 2.97,
+        "industryAvg": 1.77
       },
       {
         "metric": "ROE",
@@ -8268,7 +8268,7 @@
       {
         "metric": "Gross Margin",
         "value": 61.35,
-        "industryAvg": 46.150000000000006
+        "industryAvg": 46.07
       },
       {
         "metric": "EBITDA Margin",

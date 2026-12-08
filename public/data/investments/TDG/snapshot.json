@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 34.29,
-      "marketCap": 66537375184,
-      "psRatio": 6.3,
-      "pbRatio": -6.65,
-      "pegRatio": 1.03
+      "ttmPe": 33.58,
+      "marketCap": 65159821416,
+      "psRatio": 6.17,
+      "pbRatio": -6.52,
+      "pegRatio": 1.01
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,25 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.38,
-      "costOfEquity": 12.16,
+      "wacc": 8.3,
+      "costOfEquity": 12.120000000000001,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.9086,
-      "marketCap": 66537375184
+      "beta": 0.9051,
+      "marketCap": 65159821416
     },
     "beta": {
-      "beta5y": 0.9086
+      "beta5y": 0.9051
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 1343.24,
-        "high": 1367.65,
-        "low": 1337.61,
-        "close": 1360.1,
-        "volume": 204400
-      },
       {
         "date": "2025-12-05",
         "open": 1356.49,
@@ -8497,6 +8489,14 @@
         "low": 1211.45,
         "close": 1216.8199,
         "volume": 205300
+      },
+      {
+        "date": "2026-12-07",
+        "open": 1210,
+        "high": 1215,
+        "low": 1188.26,
+        "close": 1193.88,
+        "volume": 215800
       }
     ],
     "news": [
@@ -8533,14 +8533,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
-        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "117a91d7-5980-3f5f-a1b0-2be180327bfa",
         "title": "TransDigm Group's (NYSE:TDG) investors will be pleased with their splendid 299% return over the last five years",
         "publisher": "Simply Wall St.",
@@ -8554,6 +8546,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
+        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
         "type": "STORY"
       },
       {
@@ -8640,43 +8640,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.29,
-        "industryAvg": 33.72
+        "value": 33.58,
+        "industryAvg": 33.04
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.3,
-        "industryAvg": 5.65
+        "value": 6.17,
+        "industryAvg": 5.39
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.65,
-        "industryAvg": 7.45
+        "value": -6.52,
+        "industryAvg": 7.19
       },
       {
         "metric": "ROE",
         "value": -5.94,
-        "industryAvg": 12.33
+        "industryAvg": 13.34
       },
       {
         "metric": "ROA",
         "value": 2.15,
-        "industryAvg": 3.81
+        "industryAvg": 5
       },
       {
         "metric": "Gross Margin",
         "value": 59,
-        "industryAvg": 20.86
+        "industryAvg": 23.419999999999998
       },
       {
         "metric": "EBITDA Margin",
         "value": 48.06,
-        "industryAvg": 15.09
+        "industryAvg": 16.39
       },
       {
         "metric": "Net Margin",
         "value": 19.68,
-        "industryAvg": 6.460000000000001
+        "industryAvg": 8.95
       }
     ]
   }

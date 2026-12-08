@@ -1,11 +1,14 @@
 {
   "symbol": "STZ",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
-    }
+      "price": "2026-12-07"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.1501,
-      "ttmPe": 13.21,
-      "marketCap": 25014107129,
-      "psRatio": 2.72,
-      "pbRatio": 2.91,
+      "ttmPe": 13.13,
+      "marketCap": 24861281819,
+      "psRatio": 2.7,
+      "pbRatio": 2.9,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -6403,25 +6406,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.67,
-      "costOfEquity": 7.739999999999999,
+      "wacc": 5.6000000000000005,
+      "costOfEquity": 7.6499999999999995,
       "costOfDebt": 0.83,
       "taxRate": 20,
-      "beta": 0.341,
-      "marketCap": 25014107129
+      "beta": 0.3363,
+      "marketCap": 24861281819
     },
     "beta": {
-      "beta5y": 0.341
+      "beta5y": 0.3363
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 138.09,
-        "high": 139.4,
-        "low": 136.89,
-        "close": 138.03,
-        "volume": 2204400
-      },
       {
         "date": "2025-12-05",
         "open": 137.71,
@@ -8429,6 +8424,14 @@
         "low": 145.38,
         "close": 147.31,
         "volume": 1455300
+      },
+      {
+        "date": "2026-12-07",
+        "open": 148.28,
+        "high": 149.47,
+        "low": 146.38,
+        "close": 146.41,
+        "volume": 1458100
       }
     ],
     "news": [
@@ -8497,19 +8500,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4dfed969-a57e-390c-b7a0-861961cd04d9",
-        "title": "NYSE Content Advisory: Pre-Market update + Warren Buffett to step down as Berkshire Hathaway CEO",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500699.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
         "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
         "publisher": "Zacks",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4dfed969-a57e-390c-b7a0-861961cd04d9",
+        "title": "NYSE Content Advisory: Pre-Market update + Warren Buffett to step down as Berkshire Hathaway CEO",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500699.html",
         "type": "STORY"
       }
     ],

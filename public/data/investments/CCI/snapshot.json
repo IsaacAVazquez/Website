@@ -1,10 +1,10 @@
 {
   "symbol": "CCI",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.9334,
-      "ttmPe": 21.05,
-      "marketCap": 35272800000,
-      "psRatio": 8.64,
-      "pbRatio": -10.3,
+      "ttmPe": 21.83,
+      "marketCap": 36572100000,
+      "psRatio": 8.95,
+      "pbRatio": -10.68,
       "pegRatio": 0.45
     },
     "profitability": {
@@ -5862,25 +5862,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.48,
-      "costOfEquity": 11.86,
+      "wacc": 7.5200000000000005,
+      "costOfEquity": 11.78,
       "costOfDebt": 0.75,
       "taxRate": 2,
-      "beta": 0.8702,
-      "marketCap": 35272800000
+      "beta": 0.8619,
+      "marketCap": 36572100000
     },
     "beta": {
-      "beta5y": 0.8702
+      "beta5y": 0.8619
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 88.09,
-        "high": 89.07,
-        "low": 87.63,
-        "close": 88.61,
-        "volume": 2330500
-      },
       {
         "date": "2025-12-05",
         "open": 88.53,
@@ -7888,17 +7880,17 @@
         "low": 83.87,
         "close": 85.9,
         "volume": 2731000
+      },
+      {
+        "date": "2026-12-07",
+        "open": 86.99,
+        "high": 87.88,
+        "low": 85.37,
+        "close": 85.85,
+        "volume": 2688500
       }
     ],
     "news": [
-      {
-        "uuid": "67e78153-344f-391e-b3a2-7c41544ac44d",
-        "title": "KeyBanc Adjusts Price Target on Crown Castle to $122 From $120",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/keybanc-adjusts-price-target-crown-155131405.html",
-        "type": "STORY"
-      },
       {
         "uuid": "2519fd03-a890-3a12-971a-c800687dd5c1",
         "title": "Crown Castle Inc (CCI) Q1 2025 Earnings Call Highlights: Strategic Shift Towards Pure-Play ...",
@@ -7908,19 +7900,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d9d2c464-1153-3359-9b60-77757fef2c3f",
-        "title": "Crown Castle's Q1 AFFO Surpasses Estimates, Revenues Fall Y/Y",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/crown-castles-q1-affo-surpasses-175200746.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "f734f670-1f48-3b82-928d-dab535236e9b",
-        "title": "Citigroup Adjusts Crown Castle Price Target to $124 From $108",
+        "uuid": "67e78153-344f-391e-b3a2-7c41544ac44d",
+        "title": "KeyBanc Adjusts Price Target on Crown Castle to $122 From $120",
         "publisher": "MT Newswires",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/citigroup-adjusts-crown-castle-price-130821194.html",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/keybanc-adjusts-price-target-crown-155131405.html",
         "type": "STORY"
       },
       {
@@ -7932,6 +7916,22 @@
         "type": "STORY"
       },
       {
+        "uuid": "f734f670-1f48-3b82-928d-dab535236e9b",
+        "title": "Citigroup Adjusts Crown Castle Price Target to $124 From $108",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/citigroup-adjusts-crown-castle-price-130821194.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d9d2c464-1153-3359-9b60-77757fef2c3f",
+        "title": "Crown Castle's Q1 AFFO Surpasses Estimates, Revenues Fall Y/Y",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/crown-castles-q1-affo-surpasses-175200746.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "0722e51b-eef8-3670-97af-b1556e1fabbd",
         "title": "BMO Capital Adjusts Price Target on Crown Castle to $112 From $108, Maintains Market Perform Rating",
         "publisher": "MT Newswires",
@@ -7940,11 +7940,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d86f16e8-2322-30ca-a1f5-fb5ffaca9456",
-        "title": "Crown Castle Insider Sold Shares Worth $300,389, According to a Recent SEC Filing",
+        "uuid": "02136891-8322-3d3a-9f1e-ea4e3fbd298f",
+        "title": "Crown Castle Insider Sold Shares Worth $850,960, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-213118856.html",
+        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212235953.html",
         "type": "STORY"
       },
       {
@@ -7956,11 +7956,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "02136891-8322-3d3a-9f1e-ea4e3fbd298f",
-        "title": "Crown Castle Insider Sold Shares Worth $850,960, According to a Recent SEC Filing",
+        "uuid": "d86f16e8-2322-30ca-a1f5-fb5ffaca9456",
+        "title": "Crown Castle Insider Sold Shares Worth $300,389, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212235953.html",
+        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-213118856.html",
         "type": "STORY"
       },
       {
@@ -8035,17 +8035,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.05,
-        "industryAvg": 34.97
+        "value": 21.83,
+        "industryAvg": 35.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.64,
-        "industryAvg": 6.48
+        "value": 8.95,
+        "industryAvg": 6.51
       },
       {
         "metric": "P/B Ratio",
-        "value": -10.3,
+        "value": -10.68,
         "industryAvg": 4.2
       },
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "SO",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.6029,
-      "ttmPe": 36.94,
-      "marketCap": 110607402450,
-      "psRatio": 3.55,
-      "pbRatio": 2.63,
+      "ttmPe": 36.7,
+      "marketCap": 109882673760,
+      "psRatio": 3.52,
+      "pbRatio": 2.61,
       "pegRatio": 0.68
     },
     "profitability": {
@@ -6527,25 +6527,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.54,
-      "costOfEquity": 7.02,
+      "wacc": 4.49,
+      "costOfEquity": 6.950000000000001,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 19,
-      "beta": 0.2494,
-      "marketCap": 110607402450
+      "beta": 0.2471,
+      "marketCap": 109882673760
     },
     "beta": {
-      "beta5y": 0.2494
+      "beta5y": 0.2471
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 87.74,
-        "high": 88.62,
-        "low": 86.96,
-        "close": 87.33,
-        "volume": 7651900
-      },
       {
         "date": "2025-12-05",
         "open": 87.44,
@@ -8553,6 +8545,14 @@
         "low": 95.59,
         "close": 95.82,
         "volume": 6024200
+      },
+      {
+        "date": "2026-12-07",
+        "open": 96.5,
+        "high": 96.6,
+        "low": 95.14,
+        "close": 95.52,
+        "volume": 5828700
       }
     ],
     "news": [
@@ -8597,19 +8597,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
-        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8216137b-01d4-33b2-beb1-54973601d4be",
         "title": "Southern Company, PowerSecure collaborate with PGA TOUR to power state-of-the-art PGA TOUR Studios",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/southern-company-powersecure-collaborate-pga-130000423.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
+        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
         "type": "STORY"
       },
       {
@@ -8621,19 +8621,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d289f937-4760-3f28-b6c2-8291514b6567",
-        "title": "Southern Company Prices $1.45 Billion of 2028 Notes in Upsized Private Placement",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/southern-company-prices-1-45-085601322.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8a6dc570-3db0-32d2-9ca4-2ef662fd0020",
         "title": "Southern Company announces upsize and pricing of $1.45 billion in aggregate principal amount of Series 2025A 3.25% Convertible Senior Notes due June 15, 2028",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/southern-company-announces-upsize-pricing-003300450.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d289f937-4760-3f28-b6c2-8291514b6567",
+        "title": "Southern Company Prices $1.45 Billion of 2028 Notes in Upsized Private Placement",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/southern-company-prices-1-45-085601322.html",
         "type": "STORY"
       }
     ],
@@ -8704,18 +8704,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.94,
-        "industryAvg": 16.27
+        "value": 36.7,
+        "industryAvg": 16.18
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.55,
-        "industryAvg": 2.28
+        "value": 3.52,
+        "industryAvg": 2.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.63,
-        "industryAvg": 1.78
+        "value": 2.61,
+        "industryAvg": 1.77
       },
       {
         "metric": "ROE",
@@ -8730,7 +8730,7 @@
       {
         "metric": "Gross Margin",
         "value": 55.16,
-        "industryAvg": 46.150000000000006
+        "industryAvg": 46.07
       },
       {
         "metric": "EBITDA Margin",

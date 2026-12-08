@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 16.18,
-      "marketCap": 3635813790000,
-      "psRatio": 12,
-      "pbRatio": 15.88,
-      "pegRatio": 0.15
+      "ttmPe": 14.06,
+      "marketCap": 3160117890000,
+      "psRatio": 10.43,
+      "pbRatio": 13.8,
+      "pegRatio": 0.13
     },
     "profitability": {
       "roe": 28.12,
@@ -5937,25 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.27,
-      "costOfEquity": 23.51,
+      "wacc": 23.52,
+      "costOfEquity": 23.799999999999997,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.3663,
-      "marketCap": 3635813790000
+      "beta": 2.391,
+      "marketCap": 3160117890000
     },
     "beta": {
-      "beta5y": 2.3663
+      "beta5y": 2.391
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 181.62,
-        "high": 184.52,
-        "low": 179.96,
-        "close": 183.38,
-        "volume": 167364900
-      },
       {
         "date": "2025-12-05",
         "open": 183.89,
@@ -7962,7 +7954,15 @@
         "high": 141.18,
         "low": 136.51,
         "close": 138.81,
-        "volume": 341870600
+        "volume": 345830900
+      },
+      {
+        "date": "2026-12-07",
+        "open": 129.68,
+        "high": 132.46,
+        "low": 126.54,
+        "close": 130.87,
+        "volume": 328936700
       }
     ],
     "news": [
@@ -8015,19 +8015,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
-        "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-03-24",
-        "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
         "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-03-24",
         "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
+        "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-03-24",
+        "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
         "type": "STORY"
       },
       {
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.18,
-        "industryAvg": 18.88
+        "value": 14.06,
+        "industryAvg": 16.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 12,
-        "industryAvg": 9.25
+        "value": 10.43,
+        "industryAvg": 8.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.88,
-        "industryAvg": 8.42
+        "value": 13.8,
+        "industryAvg": 7.49
       },
       {
         "metric": "ROE",

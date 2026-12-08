@@ -1,10 +1,10 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 106.64,
-      "marketCap": 800381760000,
-      "psRatio": 17.62,
-      "pbRatio": 11.7,
-      "pegRatio": 1.15
+      "ttmPe": 93.21,
+      "marketCap": 699622080000,
+      "psRatio": 15.4,
+      "pbRatio": 10.23,
+      "pegRatio": 1.01
     },
     "profitability": {
       "roe": 3.58,
@@ -6209,25 +6209,17 @@
       ]
     },
     "wacc": {
-      "wacc": 25.19,
-      "costOfEquity": 25.47,
+      "wacc": 25.21,
+      "costOfEquity": 25.53,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.6174,
-      "marketCap": 800381760000
+      "beta": 2.6112,
+      "marketCap": 699622080000
     },
     "beta": {
-      "beta5y": 2.6174
+      "beta5y": 2.6112
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 216.88,
-        "high": 219.12,
-        "low": 214.14,
-        "close": 215.98,
-        "volume": 24478200
-      },
       {
         "date": "2025-12-05",
         "open": 217.17,
@@ -8234,7 +8226,15 @@
         "high": 466,
         "low": 441.35,
         "close": 451.14,
-        "volume": 34571500
+        "volume": 34688900
+      },
+      {
+        "date": "2026-12-07",
+        "open": 425.52,
+        "high": 431.97,
+        "low": 417.72,
+        "close": 428.69,
+        "volume": 21992700
       }
     ],
     "news": [
@@ -8303,19 +8303,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
-        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "d7508ced-74ae-3726-bec2-6d547fe0b90b",
         "title": "AMD earnings preview, Datadog, Ferrari profits: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/amd-earnings-preview-datadog-ferrari-145641441.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
+        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
         "type": "VIDEO"
       }
     ],
@@ -8383,18 +8383,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 106.64,
-        "industryAvg": 18.88
+        "value": 93.21,
+        "industryAvg": 16.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 17.62,
-        "industryAvg": 9.25
+        "value": 15.4,
+        "industryAvg": 8.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.7,
-        "industryAvg": 8.42
+        "value": 10.23,
+        "industryAvg": 7.49
       },
       {
         "metric": "ROE",

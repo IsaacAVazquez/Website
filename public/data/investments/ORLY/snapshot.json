@@ -1,10 +1,10 @@
 {
   "symbol": "ORLY",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.2605,
-      "ttmPe": 27.86,
-      "marketCap": 73098591375,
-      "psRatio": 3.85,
-      "pbRatio": -34.93,
-      "pegRatio": 2.04
+      "ttmPe": 28.31,
+      "marketCap": 74281364400,
+      "psRatio": 3.91,
+      "pbRatio": -35.5,
+      "pegRatio": 2.08
     },
     "profitability": {
       "roe": -40,
@@ -5208,25 +5208,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.9399999999999995,
+      "wacc": 7.95,
       "costOfEquity": 8.97,
       "costOfDebt": 0.79,
       "taxRate": 23,
-      "beta": 0.4989,
-      "marketCap": 73098591375
+      "beta": 0.5041,
+      "marketCap": 74281364400
     },
     "beta": {
-      "beta5y": 0.4989
+      "beta5y": 0.5041
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 99.1,
-        "high": 100,
-        "low": 98.78,
-        "close": 99.51,
-        "volume": 3949000
-      },
       {
         "date": "2025-12-05",
         "open": 99.56,
@@ -7234,6 +7226,14 @@
         "low": 90.52,
         "close": 91.07,
         "volume": 5796700
+      },
+      {
+        "date": "2026-12-07",
+        "open": 91.93,
+        "high": 92.89,
+        "low": 91.06,
+        "close": 92.32,
+        "volume": 7968600
       }
     ],
     "news": [
@@ -7262,19 +7262,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d080e955-d819-30b8-9130-a6eb89a91e1f",
-        "title": "3 Big Reasons to Love O'Reilly (ORLY)",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/3-big-reasons-love-oreilly-040130781.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "888164de-9c38-3a1e-a697-022cd3b8f837",
         "title": "1 Unstoppable Stock That Keeps Crushing the Market: Should You Buy It in May and Hold Forever?",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/m/888164de-9c38-3a1e-a697-022cd3b8f837/1-unstoppable-stock-that.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d080e955-d819-30b8-9130-a6eb89a91e1f",
+        "title": "3 Big Reasons to Love O'Reilly (ORLY)",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/3-big-reasons-love-oreilly-040130781.html",
         "type": "STORY"
       },
       {
@@ -7390,18 +7390,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.86,
-        "industryAvg": 17.58
+        "value": 28.31,
+        "industryAvg": 16.37
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.85,
-        "industryAvg": 0.81
+        "value": 3.91,
+        "industryAvg": 0.8
       },
       {
         "metric": "P/B Ratio",
-        "value": -34.93,
-        "industryAvg": 1.53
+        "value": -35.5,
+        "industryAvg": 1.47
       },
       {
         "metric": "ROE",

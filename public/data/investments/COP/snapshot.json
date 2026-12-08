@@ -1,10 +1,10 @@
 {
   "symbol": "COP",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.1685,
-      "ttmPe": 22.29,
-      "marketCap": 165195919625,
-      "psRatio": 2.44,
-      "pbRatio": 2.5,
+      "ttmPe": 22.05,
+      "marketCap": 163393913375,
+      "psRatio": 2.41,
+      "pbRatio": 2.48,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -5791,25 +5791,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.99,
-      "costOfEquity": 6.7299999999999995,
+      "wacc": 5.970000000000001,
+      "costOfEquity": 6.72,
       "costOfDebt": 1.04,
       "taxRate": 33,
-      "beta": 0.212,
-      "marketCap": 165195919625
+      "beta": 0.2176,
+      "marketCap": 163393913375
     },
     "beta": {
-      "beta5y": 0.212
+      "beta5y": 0.2176
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 91.64,
-        "high": 93.2,
-        "low": 91.64,
-        "close": 93.12,
-        "volume": 7312400
-      },
       {
         "date": "2025-12-05",
         "open": 92.27,
@@ -7817,6 +7809,14 @@
         "low": 136.53,
         "close": 137.33,
         "volume": 4392500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 138.45,
+        "high": 139.62,
+        "low": 135.72,
+        "close": 136.01,
+        "volume": 6514300
       }
     ],
     "news": [
@@ -7861,19 +7861,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "dc3a8355-96fa-385e-96a5-a14c75515cf4",
-        "title": "Coterra Energy to Report Q1 Earnings: Key Metrics to Watch",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/coterra-energy-report-q1-earnings-134800445.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "522e3bd7-dfb3-388a-90bf-2a5daf050d02",
         "title": "Suncor Energy to Report Q1 Earnings: Here's What to Expect",
         "publisher": "Zacks",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/suncor-energy-report-q1-earnings-101800012.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dc3a8355-96fa-385e-96a5-a14c75515cf4",
+        "title": "Coterra Energy to Report Q1 Earnings: Key Metrics to Watch",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/coterra-energy-report-q1-earnings-134800445.html",
         "type": "STORY"
       },
       {
@@ -7893,11 +7893,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "164bdc7b-1cbb-3adb-b047-5a86a1dcef5c",
-        "title": "Why Frontline Stock Popped, but Exxon and ConocoPhillips Dropped",
-        "publisher": "Motley Fool",
+        "uuid": "a734f233-b3a7-39f9-a01b-aefeb5a637c3",
+        "title": "OPEC Shifts To Oil Price-War Stance Ahead Of Trump Saudi Visit; These Stocks Rally",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/m/164bdc7b-1cbb-3adb-b047-5a86a1dcef5c/why-frontline-stock-popped%2C.html",
+        "link": "https://finance.yahoo.com/m/a734f233-b3a7-39f9-a01b-aefeb5a637c3/opec-shifts-to-oil-price-war.html",
         "type": "STORY"
       }
     ],
@@ -7966,18 +7966,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.29,
-        "industryAvg": 11.33
+        "value": 22.05,
+        "industryAvg": 11.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.44,
-        "industryAvg": 2.31
+        "value": 2.41,
+        "industryAvg": 2.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.5,
-        "industryAvg": 1.63
+        "value": 2.48,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",

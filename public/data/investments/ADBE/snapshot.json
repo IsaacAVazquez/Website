@@ -1,10 +1,10 @@
 {
   "symbol": "ADBE",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.9251,
-      "ttmPe": 12.15,
-      "marketCap": 85163710000,
-      "psRatio": 3.28,
-      "pbRatio": 7.24,
-      "pegRatio": 1.15
+      "ttmPe": 11.99,
+      "marketCap": 84029810000,
+      "psRatio": 3.24,
+      "pbRatio": 7.14,
+      "pegRatio": 1.14
     },
     "profitability": {
       "roe": 15.690000000000001,
@@ -6060,25 +6060,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.18,
-      "costOfEquity": 16.32,
+      "wacc": 15.2,
+      "costOfEquity": 16.36,
       "costOfDebt": 0.98,
       "taxRate": 22,
-      "beta": 1.4431,
-      "marketCap": 85163710000
+      "beta": 1.4444,
+      "marketCap": 84029810000
     },
     "beta": {
-      "beta5y": 1.4431
+      "beta5y": 1.4444
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 328.57,
-        "high": 330.89,
-        "low": 324.12,
-        "close": 328.73,
-        "volume": 3592300
-      },
       {
         "date": "2025-12-05",
         "open": 330.6,
@@ -8086,6 +8078,14 @@
         "low": 217.01,
         "close": 218.6,
         "volume": 4568900
+      },
+      {
+        "date": "2026-12-07",
+        "open": 221.15,
+        "high": 227.29,
+        "low": 214.49,
+        "close": 214.91,
+        "volume": 4340700
       }
     ],
     "news": [
@@ -8138,6 +8138,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "b77d1727-4d59-3130-983d-a06105fa7081",
+        "title": "Should You Invest in Adobe (ADBE) Based on Bullish Wall Street Views?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/invest-adobe-adbe-based-bullish-133009472.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "59b99a57-d7ad-34d0-856d-87429aba674f",
         "title": "3 Tech Stocks You Can Buy and Hold for the Next Decade",
         "publisher": "Motley Fool",
@@ -8154,26 +8162,18 @@
         "type": "STORY"
       },
       {
-        "uuid": "b77d1727-4d59-3130-983d-a06105fa7081",
-        "title": "Should You Invest in Adobe (ADBE) Based on Bullish Wall Street Views?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/invest-adobe-adbe-based-bullish-133009472.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
-        "title": "5 Brilliant Stocks to Buy in June",
-        "publisher": "Motley Fool",
+        "uuid": "99b5f820-1ff1-32d4-a77d-7c54708c0fc8",
+        "title": "Why The 39% Return On Capital At Adobe (NASDAQ:ADBE) Should Have Your Attention",
+        "publisher": "Simply Wall St.",
         "reportDate": "2025-06-01",
-        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
+        "link": "https://finance.yahoo.com/news/why-39-return-capital-adobe-130012134.html",
         "type": "STORY"
       }
     ],
     "officers": [
       {
         "name": "Dr. Anil S. Chakravarthy",
-        "title": "President of Customer Experience Orchestration Business",
+        "title": "CEO, President & Director",
         "age": 57,
         "yearBorn": 1968,
         "totalPay": 1889926
@@ -8192,7 +8192,7 @@
       },
       {
         "name": "Mr. Shantanu Narayen",
-        "title": "Chairman & CEO",
+        "title": "Executive Chairman",
         "age": 61,
         "yearBorn": 1964,
         "totalPay": 5797825
@@ -8232,18 +8232,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.15,
-        "industryAvg": 25.74
+        "value": 11.99,
+        "industryAvg": 26.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.28,
-        "industryAvg": 4.49
+        "value": 3.24,
+        "industryAvg": 4.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.24,
-        "industryAvg": 4.7
+        "value": 7.14,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

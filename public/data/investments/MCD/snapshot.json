@@ -1,10 +1,10 @@
 {
   "symbol": "MCD",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6407,
-      "ttmPe": 22.23,
-      "pegRatio": 2.16,
-      "marketCap": 198835600000,
-      "psRatio": 7.16,
-      "pbRatio": -579.7
+      "ttmPe": 22.47,
+      "pegRatio": 2.18,
+      "marketCap": 201007932000,
+      "psRatio": 7.24,
+      "pbRatio": -586.03
     },
     "profitability": {
       "roe": -364.25,
@@ -5712,25 +5712,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.41,
-      "costOfEquity": 8.01,
+      "wacc": 6.36,
+      "costOfEquity": 7.93,
       "costOfDebt": 0.75,
       "taxRate": 22,
-      "beta": 0.3765,
-      "marketCap": 198835600000
+      "beta": 0.371,
+      "marketCap": 201007932000
     },
     "beta": {
-      "beta5y": 0.3765
+      "beta5y": 0.371
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 308.53,
-        "high": 313.8,
-        "low": 307.32,
-        "close": 308.54,
-        "volume": 4632200
-      },
       {
         "date": "2025-12-05",
         "open": 308.66,
@@ -7738,23 +7730,31 @@
         "low": 283.17,
         "close": 284.64,
         "volume": 3653200
+      },
+      {
+        "date": "2026-12-07",
+        "open": 287.98,
+        "high": 288.72,
+        "low": 283.79,
+        "close": 284.07,
+        "volume": 4059800
       }
     ],
     "news": [
-      {
-        "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
-        "type": "STORY"
-      },
       {
         "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
         "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
         "type": "STORY"
       },
       {
@@ -7892,18 +7892,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.23,
-        "industryAvg": 23.79
+        "value": 22.47,
+        "industryAvg": 23.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.16,
-        "industryAvg": 3.06
+        "value": 7.24,
+        "industryAvg": 3.1
       },
       {
         "metric": "P/B Ratio",
-        "value": -579.7,
-        "industryAvg": 5.89
+        "value": -586.03,
+        "industryAvg": 5.97
       },
       {
         "metric": "ROE",

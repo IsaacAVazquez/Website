@@ -1,10 +1,10 @@
 {
   "symbol": "FDX",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.8824,
-      "ttmPe": 27.34,
-      "marketCap": 76028940000,
-      "psRatio": 0.8,
-      "pbRatio": 2.2,
+      "ttmPe": 26.02,
+      "marketCap": 72341100000,
+      "psRatio": 0.76,
+      "pbRatio": 2.09,
       "pegRatio": 0.51
     },
     "profitability": {
@@ -5728,17 +5728,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.2347
+      "beta5y": 1.2353
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 218.9766,
-        "high": 222.2643,
-        "low": 214.3433,
-        "close": 220.83,
-        "volume": 2539831
-      },
       {
         "date": "2025-12-05",
         "open": 220.7816,
@@ -7746,6 +7738,14 @@
         "low": 321.62,
         "close": 324.28,
         "volume": 780800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 324.29,
+        "high": 325.68,
+        "low": 307.95,
+        "close": 309.15,
+        "volume": 1455500
       }
     ],
     "news": [
@@ -7833,9 +7833,15 @@
     "officers": [
       {
         "name": "Mr. Claude F. Russ",
-        "title": "Enterprise VP of Finance, Interim CFO & Interim Chief Accounting Officer",
+        "title": "Enterprise VP of Finance & Interim Chief Accounting Officer",
         "age": 49,
         "yearBorn": 1976
+      },
+      {
+        "name": "Mr. Jamere Jackson CPA",
+        "title": "Executive VP & CFO",
+        "age": 56,
+        "yearBorn": 1969
       },
       {
         "name": "Mr. R. Brad Martin",
@@ -7882,12 +7888,6 @@
         "yearBorn": 1964
       },
       {
-        "name": "Ms. Lisa Suzanne Lisson",
-        "title": "President of Air Operations",
-        "age": 56,
-        "yearBorn": 1969
-      },
-      {
         "name": "Ms. Tracy B. Brightman",
         "title": "Executive VP & Chief People Officer",
         "age": 62,
@@ -7898,18 +7898,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.34,
-        "industryAvg": 21.17
+        "value": 26.02,
+        "industryAvg": 20.57
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.8,
-        "industryAvg": 1.03
+        "value": 0.76,
+        "industryAvg": 1
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.2,
-        "industryAvg": 3.66
+        "value": 2.09,
+        "industryAvg": 3.55
       },
       {
         "metric": "ROE",

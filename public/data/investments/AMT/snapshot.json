@@ -1,10 +1,10 @@
 {
   "symbol": "AMT",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.0978,
-      "ttmPe": 25.61,
-      "marketCap": 84377186160,
-      "psRatio": 7.66,
-      "pbRatio": 23.99,
+      "ttmPe": 26.61,
+      "marketCap": 87654240480,
+      "psRatio": 7.96,
+      "pbRatio": 24.93,
       "pegRatio": 0.17
     },
     "profitability": {
@@ -6462,25 +6462,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.630000000000001,
-      "costOfEquity": 11.35,
+      "wacc": 7.66,
+      "costOfEquity": 11.26,
       "costOfDebt": 0.8099999999999999,
       "taxRate": 13,
-      "beta": 0.8046,
-      "marketCap": 84377186160
+      "beta": 0.7951,
+      "marketCap": 87654240480
     },
     "beta": {
-      "beta5y": 0.8046
+      "beta5y": 0.7951
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 175.57,
-        "high": 179.11,
-        "low": 175.4,
-        "close": 178.83,
-        "volume": 2804200
-      },
       {
         "date": "2025-12-05",
         "open": 178.82,
@@ -8488,6 +8480,14 @@
         "low": 184.86,
         "close": 187.78,
         "volume": 2438600
+      },
+      {
+        "date": "2026-12-07",
+        "open": 191.19,
+        "high": 192.33,
+        "low": 187.91,
+        "close": 188.84,
+        "volume": 2162200
       }
     ],
     "news": [
@@ -8524,19 +8524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "86e040fd-325a-3b5d-8f30-0b60d9da9725",
-        "title": "The Zacks Analyst Blog Highlights Novo Nordisk, Honeywell International and American Tower",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-novo-130900334.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
         "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "86e040fd-325a-3b5d-8f30-0b60d9da9725",
+        "title": "The Zacks Analyst Blog Highlights Novo Nordisk, Honeywell International and American Tower",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-novo-130900334.html",
         "type": "STORY"
       },
       {
@@ -8633,17 +8633,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.61,
-        "industryAvg": 34.97
+        "value": 26.61,
+        "industryAvg": 35.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.66,
-        "industryAvg": 6.48
+        "value": 7.96,
+        "industryAvg": 6.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.99,
+        "value": 24.93,
         "industryAvg": 4.2
       },
       {

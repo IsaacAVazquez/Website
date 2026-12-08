@@ -1,10 +1,10 @@
 {
   "symbol": "MDLZ",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     },
     "retainedSections": [
       "profitability",
@@ -44,8 +44,8 @@
     },
     "fundamentals": {
       "ttmEps": 3.1725,
-      "ttmPe": 20.95,
-      "marketCap": 84419000642,
+      "ttmPe": 20.93,
+      "marketCap": 84342787280,
       "psRatio": 2.15,
       "pbRatio": 3.17,
       "pegRatio": 0.27
@@ -6106,25 +6106,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.0600000000000005,
-      "costOfEquity": 7.53,
+      "wacc": 6.03,
+      "costOfEquity": 7.489999999999999,
       "costOfDebt": 0.66,
       "taxRate": 25,
-      "beta": 0.3146,
-      "marketCap": 84419000642
+      "beta": 0.3151,
+      "marketCap": 84342787280
     },
     "beta": {
-      "beta5y": 0.3146
+      "beta5y": 0.3151
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 56.17,
-        "high": 56.31,
-        "low": 55.33,
-        "close": 55.8,
-        "volume": 9805500
-      },
       {
         "date": "2025-12-05",
         "open": 55.71,
@@ -8132,6 +8124,14 @@
         "low": 66.39,
         "close": 66.53,
         "volume": 8015500
+      },
+      {
+        "date": "2026-12-07",
+        "open": 67.16,
+        "high": 67.4,
+        "low": 66.11,
+        "close": 66.4,
+        "volume": 8844700
       }
     ],
     "news": [
@@ -8168,19 +8168,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "95ccc4a4-a3af-39b6-b1d1-1ef0134e0bf4",
-        "title": "Mondelez Q1 Earnings Beat Estimates, Net Revenues Rise 0.2% Y/Y",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/mondelez-q1-earnings-beat-estimates-162200745.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
         "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
         "publisher": "TipRanks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "95ccc4a4-a3af-39b6-b1d1-1ef0134e0bf4",
+        "title": "Mondelez Q1 Earnings Beat Estimates, Net Revenues Rise 0.2% Y/Y",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/mondelez-q1-earnings-beat-estimates-162200745.html",
         "type": "STORY"
       },
       {
@@ -8285,18 +8285,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.95,
-        "industryAvg": 27.5
+        "value": 20.93,
+        "industryAvg": 27.7
       },
       {
         "metric": "P/S Ratio",
         "value": 2.15,
-        "industryAvg": 2.37
+        "industryAvg": 2.39
       },
       {
         "metric": "P/B Ratio",
         "value": 3.17,
-        "industryAvg": 3.72
+        "industryAvg": 3.76
       },
       {
         "metric": "ROE",

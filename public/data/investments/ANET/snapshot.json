@@ -1,10 +1,10 @@
 {
   "symbol": "ANET",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.7236,
-      "ttmPe": 54.02,
-      "marketCap": 253690380000,
-      "psRatio": 21.34,
-      "pbRatio": 15.43,
-      "pegRatio": 0.65
+      "ttmPe": 51.35,
+      "marketCap": 241141440000,
+      "psRatio": 20.28,
+      "pbRatio": 14.66,
+      "pegRatio": 0.62
     },
     "profitability": {
       "roe": 9.99,
@@ -5487,17 +5487,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.5576
+      "beta5y": 1.5468
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 127.08,
-        "high": 130.78,
-        "low": 126.74,
-        "close": 128.55,
-        "volume": 4516400
-      },
       {
         "date": "2025-12-05",
         "open": 128.5,
@@ -7504,7 +7496,15 @@
         "high": 197.38,
         "low": 190.275,
         "close": 196.05,
-        "volume": 6178200
+        "volume": 6204700
+      },
+      {
+        "date": "2026-12-07",
+        "open": 187.41,
+        "high": 194.7,
+        "low": 186.32,
+        "close": 191.2,
+        "volume": 5699600
       }
     ],
     "news": [
@@ -7648,18 +7648,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 54.02,
-        "industryAvg": 15.12
+        "value": 51.35,
+        "industryAvg": 13.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 21.34,
-        "industryAvg": 2.33
+        "value": 20.28,
+        "industryAvg": 2.14
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.43,
-        "industryAvg": 5.46
+        "value": 14.66,
+        "industryAvg": 5.06
       },
       {
         "metric": "ROE",

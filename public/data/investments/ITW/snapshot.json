@@ -1,10 +1,10 @@
 {
   "symbol": "ITW",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.2185,
-      "ttmPe": 25.46,
-      "marketCap": 81353120000,
-      "psRatio": 4.89,
-      "pbRatio": 25.9,
-      "pegRatio": 3.86
+      "ttmPe": 25.16,
+      "marketCap": 80401888000,
+      "psRatio": 4.83,
+      "pbRatio": 25.6,
+      "pegRatio": 3.82
     },
     "profitability": {
       "roe": 28.33,
@@ -6330,25 +6330,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.96,
-      "costOfEquity": 12.139999999999999,
+      "wacc": 10.93,
+      "costOfEquity": 12.120000000000001,
       "costOfDebt": 0.89,
       "taxRate": 24,
-      "beta": 0.9067,
-      "marketCap": 81353120000
+      "beta": 0.905,
+      "marketCap": 80401888000
     },
     "beta": {
-      "beta5y": 0.9067
+      "beta5y": 0.905
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 250.69,
-        "high": 251.55,
-        "low": 248.43,
-        "close": 249.38,
-        "volume": 1021600
-      },
       {
         "date": "2025-12-05",
         "open": 250.12,
@@ -8356,6 +8348,14 @@
         "low": 286.87,
         "close": 288.23,
         "volume": 1172200
+      },
+      {
+        "date": "2026-12-07",
+        "open": 286.91,
+        "high": 287.04,
+        "low": 281.5,
+        "close": 282.31,
+        "volume": 1292700
       }
     ],
     "news": [
@@ -8384,14 +8384,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "f6581e87-f1ee-3e5e-96fd-d911447ff624",
-        "title": "Citigroup Adjusts Price Target on Illinois Tool Works to $254 From $253",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/citigroup-adjusts-price-target-illinois-144053765.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "884ed253-b5ca-32ef-bff6-8ce35782c6f2",
         "title": "Goldman Sachs Adjusts Price Target on Illinois Tool Works to $253 From $257",
         "publisher": "MT Newswires",
@@ -8400,11 +8392,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
-        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
+        "uuid": "f6581e87-f1ee-3e5e-96fd-d911447ff624",
+        "title": "Citigroup Adjusts Price Target on Illinois Tool Works to $254 From $253",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/citigroup-adjusts-price-target-illinois-144053765.html",
         "type": "STORY"
       },
       {
@@ -8413,6 +8405,14 @@
         "publisher": "GlobeNewswire",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/itw-board-directors-declares-quarterly-151300939.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
+        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
         "type": "STORY"
       },
       {
@@ -8432,11 +8432,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "bb123e11-c5fd-3977-a73d-496abb4ad87d",
-        "title": "Implied Volatility Surging for Illinois Tool Works Stock Options",
-        "publisher": "Zacks",
+        "uuid": "bba3ec84-f34c-38a2-a622-52d7620b5e43",
+        "title": "AMD upgraded, Electronic Arts downgraded: Wall Street's top analyst calls",
+        "publisher": "The Fly",
         "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/implied-volatility-surging-illinois-tool-134000247.html",
+        "link": "https://finance.yahoo.com/news/amd-upgraded-electronic-arts-downgraded-133848313.html",
         "type": "STORY"
       }
     ],
@@ -8508,18 +8508,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.46,
-        "industryAvg": 27
+        "value": 25.16,
+        "industryAvg": 25.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.89,
-        "industryAvg": 3.27
+        "value": 4.83,
+        "industryAvg": 3.13
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.9,
-        "industryAvg": 5.87
+        "value": 25.6,
+        "industryAvg": 5.66
       },
       {
         "metric": "ROE",

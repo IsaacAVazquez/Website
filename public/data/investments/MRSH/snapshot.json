@@ -1,10 +1,10 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
+      "price": "2026-12-07"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.79,
-      "marketCap": 102346501608,
-      "psRatio": 3.6,
-      "pbRatio": 6.97,
-      "pegRatio": 2.23
+      "ttmPe": 25.88,
+      "marketCap": 102684043489,
+      "psRatio": 3.61,
+      "pbRatio": 7,
+      "pegRatio": 2.24
     },
     "profitability": {
       "roe": 5.41,
@@ -3678,25 +3678,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.42,
-      "costOfEquity": 8.85,
+      "wacc": 7.380000000000001,
+      "costOfEquity": 8.799999999999999,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4845,
-      "marketCap": 102346501608
+      "beta": 0.4826,
+      "marketCap": 102684043489
     },
     "beta": {
-      "beta5y": 0.4845
+      "beta5y": 0.4826
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 184.16,
-        "high": 185.05,
-        "low": 182.43,
-        "close": 183.2,
-        "volume": 3144700
-      },
       {
         "date": "2025-12-05",
         "open": 183.38,
@@ -5704,23 +5696,31 @@
         "low": 214.98,
         "close": 215.28,
         "volume": 1934800
+      },
+      {
+        "date": "2026-12-07",
+        "open": 217.84,
+        "high": 219.34,
+        "low": 215.57,
+        "close": 215.99,
+        "volume": 2120800
       }
     ],
     "news": [
-      {
-        "uuid": "cb38c028-4465-3a17-b3b6-be65defe0342",
-        "title": "2 Oversold Stocks Primed to Rebound and 1 Facing Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2026-01-19",
-        "link": "https://finance.yahoo.com/news/2-oversold-stocks-primed-rebound-043639375.html",
-        "type": "STORY"
-      },
       {
         "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
         "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-19",
         "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cb38c028-4465-3a17-b3b6-be65defe0342",
+        "title": "2 Oversold Stocks Primed to Rebound and 1 Facing Challenges",
+        "publisher": "StockStory",
+        "reportDate": "2026-01-19",
+        "link": "https://finance.yahoo.com/news/2-oversold-stocks-primed-rebound-043639375.html",
         "type": "STORY"
       },
       {
@@ -5732,14 +5732,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
-        "title": "Davos CEO Brief for Monday, January 19, 2026",
-        "publisher": "WSJ",
-        "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "ef250809-3645-32b5-9e89-0b369b45f9f7",
         "title": "Marsh CEO John Doyle Lays Out the Biggest Risks of 2026",
         "publisher": "WSJ",
@@ -5748,12 +5740,12 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
-        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
-        "type": "STORY"
+        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
+        "title": "Davos CEO Brief for Monday, January 19, 2026",
+        "publisher": "WSJ",
+        "reportDate": "2026-01-20",
+        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
@@ -5761,6 +5753,14 @@
         "publisher": "Business Wire",
         "reportDate": "2026-01-21",
         "link": "https://finance.yahoo.com/news/deep-shifts-human-sentiment-redefining-174300915.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "171d5505-dc56-3308-a908-b956a0833613",
+        "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-21",
+        "link": "https://finance.yahoo.com/news/assessing-marsh-mclennan-mrsh-valuation-011048950.html",
         "type": "STORY"
       },
       {
@@ -5821,7 +5821,7 @@
         "totalPay": 4290519
       },
       {
-        "name": "Mr. Martin C. South",
+        "name": "Mr. Martin South",
         "title": "Senior VP & Chief Client Officer",
         "age": 60,
         "yearBorn": 1965,
@@ -5856,43 +5856,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.79,
-        "industryAvg": 25.07
+        "value": 25.88,
+        "industryAvg": 25.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.6,
-        "industryAvg": 3.51
+        "value": 3.61,
+        "industryAvg": 3.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.97,
-        "industryAvg": 4.48
+        "value": 7,
+        "industryAvg": 4.45
       },
       {
         "metric": "ROE",
         "value": 5.41,
-        "industryAvg": 18.67
+        "industryAvg": 18.6
       },
       {
         "metric": "ROA",
         "value": 1.35,
-        "industryAvg": 4.859999999999999
+        "industryAvg": 4.87
       },
       {
         "metric": "Gross Margin",
         "value": 40.58,
-        "industryAvg": 44.04
+        "industryAvg": 44.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 22.03,
-        "industryAvg": 26.32
+        "industryAvg": 26.200000000000003
       },
       {
         "metric": "Net Margin",
         "value": 11.77,
-        "industryAvg": 13.36
+        "industryAvg": 13.350000000000001
       }
     ]
   }

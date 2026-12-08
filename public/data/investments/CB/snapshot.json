@@ -1,14 +1,11 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-12-04T17:37:52.531184+00:00",
+  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-04T17:37:52.531184+00:00",
+    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
     "sections": {
-      "price": "2026-12-04"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-07"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 28.5733,
-      "ttmPe": 13.08,
-      "marketCap": 144176983580,
-      "psRatio": 2.31,
-      "pbRatio": 1.97,
-      "pegRatio": 2.89
+      "ttmPe": 13.25,
+      "marketCap": 145947043640,
+      "psRatio": 2.34,
+      "pbRatio": 1.99,
+      "pegRatio": 2.92
     },
     "profitability": {
       "roe": 3.83,
@@ -5731,25 +5728,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4,
-      "costOfEquity": 7.12,
+      "wacc": 6.36,
+      "costOfEquity": 7.07,
       "costOfDebt": 1.09,
       "taxRate": 20,
-      "beta": 0.2617,
-      "marketCap": 144176983580
+      "beta": 0.2623,
+      "marketCap": 145947043640
     },
     "beta": {
-      "beta5y": 0.2617
+      "beta5y": 0.2623
     },
     "price": [
-      {
-        "date": "2025-12-04",
-        "open": 295.32,
-        "high": 297.75,
-        "low": 293.59,
-        "close": 294.64,
-        "volume": 1799000
-      },
       {
         "date": "2025-12-05",
         "open": 293.8,
@@ -7757,23 +7746,31 @@
         "low": 374.76,
         "close": 377.29,
         "volume": 2171900
+      },
+      {
+        "date": "2026-12-07",
+        "open": 383.02,
+        "high": 383.46,
+        "low": 378.21,
+        "close": 378.46,
+        "volume": 1578500
       }
     ],
     "news": [
-      {
-        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
-        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
-        "type": "STORY"
-      },
       {
         "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
+        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
         "type": "STORY"
       },
       {
@@ -7825,19 +7822,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
-        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "23c03313-94ba-3621-96f0-9965660917fe",
         "title": "Chubb rejigs investment and asset management leadership",
         "publisher": "Life Insurance International",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/m/23c03313-94ba-3621-96f0-9965660917fe/chubb-rejigs-investment-and.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8e43ad91-9211-34f7-9c0d-ee98cb851263",
+        "title": "CB Raises Dividend, Okays Buyback: Is the Stock a Buy Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/cb-raises-dividend-okays-buyback-182400982.html",
         "type": "STORY"
       }
     ],
@@ -7905,18 +7902,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.08,
-        "industryAvg": 33.92
+        "value": 13.25,
+        "industryAvg": 32.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.31,
-        "industryAvg": 4.15
+        "value": 2.34,
+        "industryAvg": 4.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.97,
-        "industryAvg": 5.61
+        "value": 1.99,
+        "industryAvg": 5.44
       },
       {
         "metric": "ROE",
