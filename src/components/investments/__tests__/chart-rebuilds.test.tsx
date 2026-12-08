@@ -79,4 +79,17 @@ describe("investment charts", () => {
 
     expect(container.querySelector("svg rect")).toBe(bar);
   });
+
+  it("leaves out a growth row that carries no figure instead of printing 0%", () => {
+    const data = mockGrowth.data;
+    mockGrowth.data = [{ metric: "Revenue", yoyGrowth: 12.5 }, { metric: "FCF YoY" } as never];
+    try {
+      const { container } = render(<GrowthPanel symbol="AAPL" />);
+      expect(container).toHaveTextContent("+12.5%");
+      expect(container).not.toHaveTextContent("FCF YoY");
+    } finally {
+      mockGrowth.data = data;
+    }
+  });
 });
+

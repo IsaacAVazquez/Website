@@ -39,3 +39,14 @@ describe("transformSection info", () => {
     expect(result.longName).toBe("Berkshire Hathaway Inc.");
   });
 });
+
+describe("transformSection growth", () => {
+  it("drops a growth row whose latest provider value is not a number", () => {
+    expect(
+      transformSection("growth", {
+        annual_revenue: [{ yoy_growth: "N/A" }],
+        annual_fcf: [{ yoy_growth: 0.1 }],
+      }),
+    ).toEqual([{ metric: "FCF YoY", yoyGrowth: 10 }]);
+  });
+});

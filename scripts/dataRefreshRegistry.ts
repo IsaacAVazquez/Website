@@ -1,4 +1,3 @@
-import path from "node:path";
 import type { DataSurfaceId } from "../src/lib/dataFreshnessPolicy";
 
 export interface RefreshArtifactDefinition {
@@ -25,7 +24,7 @@ const definition = (
   > = {}
 ): RefreshArtifactDefinition => ({
   surface,
-  artifactPath: path.join(process.cwd(), artifactPath),
+  artifactPath,
   sourceAsOfPath,
   ...options,
 });
@@ -74,7 +73,7 @@ export const DATA_REFRESH_ARTIFACTS: Partial<
     "spacex",
     "src/data/spacexSnapshot.generated.json",
     ["generatedAt"],
-    { minimums: { upcomingLaunches: 1, pastLaunches: 10, launchDetails: 5 } }
+    { minimums: { summary: 1, upcomingLaunches: 1, pastLaunches: 10, launchDetails: 5 } }
   ),
   "world-cup": definition(
     "world-cup",

@@ -1,5 +1,3 @@
-"use client";
-
 import { MetricTooltip } from "@/components/investments/MetricTooltip";
 import { getFantasyPointsPerGameTooltip } from "@/lib/fantasyUtils";
 import type { Player } from "@/types";

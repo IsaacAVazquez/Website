@@ -98,7 +98,7 @@ Dated audits and research dossiers. Each one is a point-in-time snapshot rather 
 - `research/world-cup-2026-top-ten.md` (the World Cup 2026 contender dossier, compiled 2026-06-08)
 - `research/world-cup-2026-rerank-template.md` (the template and cadence plan for re-ranking the field as the tournament played out)
 
-Older audits, roadmaps, and research reading were removed on 2026-10-01 and are still in git history.
+Older audits, roadmaps, and research reading were removed on 2026-10-01, the investments `FEATURE_ROADMAP.md` followed on 2026-12-07, and all of them are still in git history.
 
 ---
 
@@ -108,7 +108,6 @@ These remain in the repo for context, but they should not be treated as live sou
 
 - `DATABASE_SCHEMA.md` (historical SQLite fantasy layer; no live `src/lib/database.ts`)
 - `PLAYER_IMAGES_SETUP.md` (historical fantasy player-image workflow; referenced assets no longer exist)
-- `FEATURE_ROADMAP.md`
 - `PROJECTS.md`
 - `PROJECT_PLATES.md` (where the Before You Buy plate image came from, with the prompt that made it)
 - `dashboard-spatial-system.md` (the April 2026 note on the shared three-column tool layout, whose classes and tokens were deleted on 2026-09-27)

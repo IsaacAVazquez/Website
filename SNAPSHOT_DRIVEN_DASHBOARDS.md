@@ -347,7 +347,7 @@ the snapshot type **and** render an on-page disclosure card (mirror `tech-startu
    needs a ledger entry too, since its test fails when a surface in the policy
    has none.
 10. **Docs** — add a row to the table above and to
-    `docs/DATA_UPDATE_OPERATIONS.md`; register in `AGENTS.md` Automation Surfaces.
+    `docs/DATA_UPDATE_OPERATIONS.md`; register in `AGENTS.md` Automation surfaces.
 11. Edge cache. If the page's server render reads no clock, random number, live
     data, or Blobs, add its path to `cdnCachedPages` in `next.config.mjs` and to
     `src/lib/__tests__/edge-cache-policy.test.ts`.

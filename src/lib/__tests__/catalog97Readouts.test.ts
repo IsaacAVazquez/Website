@@ -116,6 +116,26 @@ describe("getSnapshotReadouts", () => {
     expect(readouts.latestPull).toBe("2026-09-22T23:39:00Z");
   });
 
+  it("labels the Premier League table with the competition's matchday when the leader has a game in hand", async () => {
+    serve({
+      launch,
+      premierLeague: {
+        generatedAt: "2026-09-22T23:39:00Z",
+        competition: { currentMatchday: 9 },
+        standings: [club("Arsenal FC", "Arsenal", 8, 7, 22, 1), club("Liverpool FC", "Liverpool", 9, 6, 20, 2)],
+        scorers: [],
+      },
+      laLiga: { generatedAt: "2026-09-22T23:39:00Z", matchday: 5, clubs: [], scorers: [] },
+      transit: { heroStats: {}, system: { seed: true } },
+      investments: { symbols: [], lastUpdated: "" },
+      formula1: new Error("no snapshot"),
+    });
+
+    const readouts = await getSnapshotReadouts();
+
+    expect(readouts.premierLeague).toMatchObject({ matchday: 9, cardLine: "Matchday 9: Arsenal 22, Liverpool 20" });
+  });
+
   it("prints the transit, investments, and Formula 1 lines from a full set of snapshots", async () => {
     serve({
       launch: { generatedAt: "2026-09-22T20:00:00Z", summary: null, pastLaunches: [] },

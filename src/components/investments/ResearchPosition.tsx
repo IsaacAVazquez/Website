@@ -3,26 +3,22 @@
 import React from "react";
 import { TerminalPanel } from "./TerminalPanel";
 import type { EnhancedHolding } from "@/types/investment";
-import { formatPercent as signedPercent } from "@/lib/investmentFormatting";
+import {
+  formatCurrency,
+  formatPercent as signedPercent,
+  formatSignedCurrency,
+} from "@/lib/investmentFormatting";
+import { isFiniteNumber } from "@/lib/utils";
 
 interface Props {
   position: EnhancedHolding;
 }
 
-function currency(n: number | undefined, maximumFractionDigits = 2): string {
-  if (n === undefined || !Number.isFinite(n)) return "—";
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-    maximumFractionDigits,
-  }).format(n);
-}
-
-function signedCurrency(n: number | undefined): string {
-  if (n === undefined || !Number.isFinite(n)) return "—";
-  const sign = n > 0 ? "+" : n < 0 ? "−" : "";
-  return `${sign}${currency(Math.abs(n))}`;
-}
+// The shared formatters with a dash for a figure the position does not have.
+const currency = (n: number | undefined, fractionDigits = 2) =>
+  isFiniteNumber(n) ? formatCurrency(n, fractionDigits) : "—";
+const signedCurrency = (n: number | undefined) =>
+  isFiniteNumber(n) ? formatSignedCurrency(n) : "—";
 
 function shareLabel(n: number): string {
   return n.toLocaleString("en-US", { maximumFractionDigits: 4 });

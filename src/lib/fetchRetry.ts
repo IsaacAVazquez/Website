@@ -60,7 +60,9 @@ function getRetryAfterMs(error: unknown): number | null {
     return Math.max(0, seconds * 1000);
   }
 
-  const dateMs = Date.parse(header);
+  // An HTTP-date names its weekday and month. Without letters the header is
+  // malformed ("5.5"), and Date.parse would read it as a date in 2001.
+  const dateMs = /[a-z]/i.test(header) ? Date.parse(header) : Number.NaN;
   if (Number.isFinite(dateMs)) {
     return Math.max(0, dateMs - Date.now());
   }

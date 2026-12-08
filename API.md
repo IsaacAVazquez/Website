@@ -6,7 +6,7 @@ Current API route inventory for the app.
 
 ---
 
-## Route Inventory
+## Route inventory
 
 ### System and freshness ledger
 
@@ -68,7 +68,7 @@ Current API route inventory for the app.
 
 ---
 
-## Important API Notes
+## Important API notes
 
 ### Search limitations
 
@@ -80,7 +80,7 @@ Current API route inventory for the app.
 
 ### Investments routes
 
-The current investments implementation is **not** a single generic `/api/investments` endpoint.
+The current investments implementation is not a single generic `/api/investments` endpoint.
 
 The live pattern is:
 
@@ -110,7 +110,7 @@ The live fantasy API surface is intentionally narrow:
 - scheduled fantasy refreshes happen through `.github/workflows/update-fantasy.yml`
 - there are no live `/api/fantasy-pros-*`, `/api/data-manager`, `/api/data-metadata`, `/api/sample-data`, or `/api/scheduled-update` routes in the current app tree
 
-## Common Response Shapes
+## Common response shapes
 
 There is no single strict global response contract across every route. Most routes return their payload as the top-level JSON object, and only `/api/fantasy-data` and `/api/newsletter/subscribe` wrap a success in a `success` flag. The fields that recur across those wrappers and the error responses are:
 
@@ -131,7 +131,7 @@ The four rate-limited routes are `/api/fantasy-data`, `/api/investments/quotes`,
 
 ---
 
-## Source Files
+## Source files
 
 Use these as the actual source of truth:
 
@@ -162,7 +162,7 @@ Use these as the actual source of truth:
 
 ---
 
-## Related Docs
+## Related docs
 
 - `ARCHITECTURE.md`
 - `DEVELOPMENT.md`

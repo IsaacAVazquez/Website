@@ -289,8 +289,9 @@ async function fetchAshby(company: AshbyMBACompany): Promise<MBAJob[]> {
         location: location ?? "Remote",
         department: department ?? "General",
         applyUrl: job.jobUrl ?? `https://jobs.ashbyhq.com/${company.sourceKey}/${job.id}`,
+        // Same rule as Greenhouse: an edit moves updatedAt, so it is the last resort.
         postedAt:
-          job.updatedAt ?? job.publishedAt ?? job.publishedDate ?? new Date().toISOString(),
+          job.publishedAt ?? job.publishedDate ?? job.updatedAt ?? new Date().toISOString(),
         snippet,
         roleType: match.roleType,
         roleFamilies: match.roleFamilies,

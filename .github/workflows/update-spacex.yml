@@ -54,10 +54,19 @@ jobs:
           SPACEDEVS_API_TOKEN: ${{ secrets.SPACEDEVS_API_TOKEN }}
 
       # Fails the job on a snapshot older than the policy's maximum age or
-      # under the launch and detail counts in scripts/dataRefreshRegistry.ts,
-      # so the image step and the quality step below only see a fresh board.
+      # under the summary, launch, and detail counts in scripts/dataRefreshRegistry.ts,
+      # so the board commit, the image step, and the quality step only see a fresh board.
       - name: Verify refresh freshness
         run: npx tsx scripts/verifyDataRefresh.ts spacex
+
+      # Push the verified board before the image step, so a throw or a timeout
+      # there cannot take a good board down with it. The commit at the end
+      # carries the image artifacts.
+      - name: Commit and push the verified launch board
+        run: |
+          bash scripts/ci/commit-and-push-snapshot.sh \
+            "chore: refresh spacex snapshots [automated] [skip ci]" \
+            src/data/spacexSnapshot.generated.json
 
       - name: Refresh SpaceX image snapshots
         timeout-minutes: 15

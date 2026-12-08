@@ -45,11 +45,11 @@ const TRAINING_AGENTS = [
 ];
 
 describe("public crawler policy", () => {
+  // Whole lines, since `Allow: /api/rss` contains "Allow: /" and a group's last
+  // `Disallow: /` loses its newline when the file splits into groups.
   it.each(RETRIEVAL_AGENTS)("allows %s to retrieve public pages", (userAgent) => {
-    const rules = rulesFor(userAgent);
-
-    expect(rules).toContain("Allow: /");
-    expect(rules).not.toContain("Disallow: /\n");
+    expect(directiveLines(userAgent, "Allow")).toContain("Allow: /");
+    expect(directiveLines(userAgent, "Disallow")).not.toContain("Disallow: /");
   });
 
   it.each(RETRIEVAL_AGENTS)("lets %s fetch the RSS feed", (userAgent) => {
@@ -59,9 +59,9 @@ describe("public crawler policy", () => {
   it.each(PUBLIC_GENERATIVE_AGENTS)(
     "allows %s to use public pages for grounding",
     (userAgent) => {
-      expect(rulesFor(userAgent)).toContain("Allow: /");
+      expect(directiveLines(userAgent, "Allow")).toContain("Allow: /");
       expect(rulesFor(userAgent)).toContain("Allow: /api/rss");
-      expect(rulesFor(userAgent)).not.toContain("Disallow: /\n");
+      expect(directiveLines(userAgent, "Disallow")).not.toContain("Disallow: /");
     }
   );
 

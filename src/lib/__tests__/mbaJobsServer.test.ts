@@ -381,6 +381,29 @@ describe("getMBAJobsData", () => {
     expect(result.body.jobs.map((job) => job.id)).toEqual(["stripe-7004"]);
   });
 
+  it("dates an Ashby posting from when it was published, not when it was last edited", async () => {
+    installBoards({
+      "https://api.ashbyhq.com/posting-api/job-board/ramp": () =>
+        json({
+          jobs: [
+            {
+              id: "a1",
+              title: "MBA Associate",
+              publishedAt: "2026-06-01T00:00:00.000Z",
+              updatedAt: "2026-10-25T00:00:00.000Z",
+              descriptionPlain: "MBA candidates are welcome.",
+            },
+          ],
+        }),
+    });
+
+    const result = await getMBAJobsData(["ramp"]);
+
+    expect(result.body.jobs.map((job) => [job.id, job.postedAt])).toEqual([
+      ["ramp-a1", "2026-06-01T00:00:00.000Z"],
+    ]);
+  });
+
   it("pages SmartRecruiters until totalFound is reached", async () => {
     const engineers = (count: number, start: number) =>
       Array.from({ length: count }, (_, index) =>

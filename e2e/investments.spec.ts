@@ -311,7 +311,9 @@ test.describe("Investments", () => {
 
     const search = page.getByRole("combobox", { name: /search stock symbol/i });
     await search.fill("SHOP");
-    await page.waitForTimeout(300);
+    // The hint shows once the index has loaded and the input debounce has
+    // settled with no suggestion, which is the state Enter has to act on.
+    await expect(page.getByText(/curated set of tickers only/i)).toBeVisible();
 
     await search.press("Enter");
 

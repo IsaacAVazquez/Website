@@ -12,37 +12,38 @@ Claude Code loads this file into context at the start of every session, walking 
 from the working directory. Keep it focused: durable, cross-cutting context that an
 agent needs in *most* sessions. Anything narrower belongs elsewhere.
 
-- **`AGENTS.md`** is the start-here companion (route map, command reference,
+- `AGENTS.md` is the start-here companion (route map, command reference,
   data-workflow runbooks, guardrails). Read it first; this file holds the deeper
   "why" and the patterns that span surfaces.
-- **`CLAUDE.local.md`** (gitignored) is for personal, machine-specific notes —
+- `CLAUDE.local.md` (gitignored) is for personal, machine-specific notes, such as
   sandbox URLs, local test data, worktree quirks. Do not commit personal setup here.
-- **Subsystem docs** carry the per-surface depth (see [Documentation map](#documentation-map)).
+- Subsystem docs carry the per-surface depth (see [Documentation map](#documentation-map)).
   Prefer pointing at them over re-documenting a subsystem in full here.
 - To pull another file inline, use an `@path` import (e.g. `@AGENTS.md`). Imports load
   at launch like the rest of this file, so use them for organization, not token savings.
 
-**When docs and code disagree, code wins.** Confirm routes from `src/app/**/page.tsx`,
+When docs and code disagree, code wins. Confirm routes from `src/app/**/page.tsx`,
 API routes from `src/app/api/**/route.ts`, and shell behavior from the components below.
 
 ---
 
-## Platform Overview
+## Platform overview
 
-A multi-surface Next.js 16 site for Isaac Vazquez. It is **portfolio-first** with
-secondary authority-building content — not a generic blog template. The surfaces:
+A multi-surface Next.js 16 site for Isaac Vazquez. It is portfolio-first, with
+secondary authority-building content, and it is not a generic blog template. It has eight
+surfaces.
 
-1. **Portfolio** — homepage, about, projects, resume, contact
-2. **Writing** — long-form MDX under `/writing`
-3. **Fantasy football analytics** — rankings, tiers, draft tooling, the in-season weekly
+1. Portfolio, meaning the homepage, about, projects, resume, and contact
+2. Writing, the long-form MDX under `/writing`
+3. Fantasy football analytics, covering rankings, tiers, draft tooling, the in-season weekly
    and waiver boards, and a trade calculator
-4. **Investments + seasonal** — `/investments`, `/march-madness-2026`
-5. **Experimental dashboards** — ~20 standalone data tools (sports, civic polls, science
+4. Investments and seasonal pages, `/investments` and `/march-madness-2026`
+5. Experimental dashboards, about 20 standalone data tools (sports, civic polls, science
    and space, news and data, AI and dev tools, and decision tools); see the route list in
    `AGENTS.md`
-6. **Fintech tools** — calculators under `/fintech-tools/*`
-7. **Full-time job search tracker** — `/mba-internship-notifications` (full-time and internship feed, candidate triage, application pipeline with interview rounds and fit grading, dev-mode file sync)
-8. **Personal-interest tools** — browser-persisted (`/travel`, `/recipe-finder`,
+6. Fintech tools, the calculators under `/fintech-tools/*`
+7. The full-time job search tracker, `/mba-internship-notifications` (full-time and internship feed, candidate triage, application pipeline with interview rounds and fit grading, dev-mode file sync)
+8. Personal-interest tools, which are browser-persisted (`/travel`, `/recipe-finder`,
    `/wine-cellar`, `/museum-log`, `/blackjack-trainer`), plus the curated `/food-map`, which saves a saved flag, a visited flag, and a note per place
 
 The site also has utility pages (`/now`, `/changelog`, `/search`, `/privacy`,
@@ -51,7 +52,7 @@ The site also has utility pages (`/now`, `/changelog`, `/search`, `/privacy`,
 
 ---
 
-## Tech Stack
+## Tech stack
 
 - Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4
 - D3 (charting) · `next-themes` (dark mode)
@@ -75,7 +76,7 @@ data-refresh runbooks live in `AGENTS.md` and `docs/DATA_UPDATE_OPERATIONS.md`.
 
 ---
 
-## Routes, Navigation, and Shell
+## Routes, navigation, and shell
 
 The full route map and header links live in
 `AGENTS.md`. The patterns that matter when editing the shell:
@@ -125,16 +126,16 @@ feed paths. Never create real pages at `/projects`, `/work`, `/blog`, or `/finte
 
 ---
 
-## Content and Data Patterns
+## Content and data patterns
 
 Most surfaces share a few repeating patterns. Learn the pattern once; the per-surface
 specifics live in the subsystem docs.
 
 ### Snapshot-driven dashboards (the dominant pattern)
 
-15+ dashboards follow one shape: a committed TypeScript/JSON **snapshot** → a
-**builder** script (`npm run update:<name>`) → an optional **GitHub Action** that
-commits refreshes → **accessors** → pages and thin **API routes** that read the
+15+ dashboards follow one shape: a committed TypeScript/JSON snapshot → a
+builder script (`npm run update:<name>`) → an optional GitHub Action that
+commits refreshes → accessors → pages and thin API routes that read the
 committed snapshot. Within this pattern the only request-time external fetches are
 the three routes that pass `preferLive: true`, which are the earthquake summary, the Bay
 Area transit summary, and the Bay Area transit station board. `/frontier-models` and
@@ -149,17 +150,17 @@ Canonical reference: `SNAPSHOT_DRIVEN_DASHBOARDS.md`. Per-tool sources, schedule
 
 Shared conventions worth internalizing:
 
-- **Fail-soft refresh:** a failed or empty fetch keeps the previous snapshot rather
-  than wiping it (shared `readGeneratedSnapshot` fallback). Several seeds ship empty
+- A failed or empty fetch keeps the previous snapshot rather
+  than wiping it (the shared `readGeneratedSnapshot` fallback), which is the fail-soft refresh. Several seeds ship empty
   or with a hand-authored seed so the page is useful before the first live refresh.
-- **Curated, unverified datasets** include `/tech-startup-tracker`, `/frontier-models`,
+- The curated, unverified datasets include `/tech-startup-tracker`, `/frontier-models`,
   `/ai-dev-tools`, `/museum-log`, `/travel-deals`, `/food-map`, the retirement
   planner CMAs, and the rent versus buy tax constants. The weekly curated-data audit
   fails a dataset on age or structure, and the verified flag is a label that never
   fails it. When you change a figure in one of these files, name the page it was read
   from and the date it was read, which is how the 2026-09-28 review recorded each
   correction. Keep the on-page source and estimate disclosures intact.
-- **Shared football components** in `src/components/football/*` back the soccer, NBA,
+- The shared football components in `src/components/football/*` back the soccer, NBA,
   MLB, and NFL dashboards (`FixtureLedgerSection`, `LeaderLedger`, `StatFascia`, etc.).
   Golf, Frontier Models, Decision Lab, and GitHub Trending each import a part from the
   same folder, so a change there reaches those pages too.
@@ -176,7 +177,7 @@ Shared conventions worth internalizing:
   `/writing/topics/[topic]`.
   The article HTML renders inside `.c97-article` (`catalog97.css`), which styles the
   whole remark tree; the cover is a `Catalog97Slot` with the credit as its caption.
-- **Cover images are part of publishing, not an afterthought.** Every post has a
+- Cover images are part of publishing. Every post has a
   plan entry in `scripts/data/articleCoverImages.ts` (one per slug): a `wikimedia`
   photo (fetched license-safe by `npm run update:article-images`, saved to
   `public/images/writing/covers/`, written into `coverImage*` frontmatter), an
@@ -192,7 +193,7 @@ Shared conventions worth internalizing:
 - A new post needs exactly one of `cluster` or `archiveBucket` in its frontmatter, which
   `src/lib/__tests__/blog-taxonomy.test.ts` checks, and a regenerated `public/sitemap.xml`.
   `docs/SEO_CONTENT_MAP.md` has the topic hubs and the publishing checklist.
-- **Voice reference articles** (the worked examples for `WRITING_VOICE.md`):
+- The voice reference articles (the worked examples for `WRITING_VOICE.md`):
   `content/blog/rb-vs-wr-draft-strategy-modeling-positional-value.mdx` (data woven into
   prose, clear positional argument) and
   `content/blog/building-an-investment-research-platform.mdx` (product rationale in first
@@ -218,21 +219,21 @@ to the latest validated save. Reference: `PERSONAL_INTEREST_TOOLS.md`, and
 
 ### Engines worth knowing
 
-- **Retirement planner** (`src/lib/retirement/*`) — framework-free, unit-tested
+- The retirement planner (`src/lib/retirement/*`) is a framework-free, unit-tested
   projection + seeded Monte Carlo engine surfaced in the investments dashboard.
   Returns/volatility are derived from the allocation via dated capital-market
   assumptions (`capitalMarketAssumptions.ts`, with `CMA_VERIFIED = false` as of 2026-11-02).
-  Output is **educational only** — keep the disclaimer and assumption disclosure
+  Output is educational only, so keep the disclaimer and assumption disclosure
   intact (compliance). Full spec: `RETIREMENT_PLANNER_ENGINE.md`.
-- **Draft analytics** (`src/lib/draftAnalytics.ts`) — pure, unit-tested engine
+- Draft analytics (`src/lib/draftAnalytics.ts`) is a pure, unit-tested engine
   (reaches/steals vs. an ADP-or-consensus baseline, position-run detection, per-team
   market deltas and roster coverage) rendered in the draft tracker.
-- **Fantasy Draft Outlook** (`src/lib/fantasyTeamValue.ts`) — pure, unit-tested
+- Fantasy Draft Outlook (`src/lib/fantasyTeamValue.ts`) is a pure, unit-tested
   room comparison shared by redraft and best ball. It combines market price,
   roster shape, format fit, and bye coverage, then keeps the user-entered expected
   return calculation separate. Treat the room rank as draft-process guidance, not
   projected points, win probability, or roster-specific payout EV.
-- **Fantasy trade calculator** (`src/lib/fantasyTrade.ts`) — pure, unit-tested
+- The fantasy trade calculator (`src/lib/fantasyTrade.ts`) is a pure, unit-tested
   one-QB redraft estimator behind `/fantasy-football/trade-calculator`. Before
   the season its two legs are expert consensus and mock-draft ADP; from Week 1,
   when the weekly snapshot carries a rest-of-season board, they are that board and
@@ -244,16 +245,16 @@ to the latest validated save. Reference: `PERSONAL_INTEREST_TOOLS.md`, and
   balanced; a clear edge needs 15%, `supported` coverage, and non-overlapping
   ranges. Not a dynasty, superflex, projected-points, or
   win-probability model. Full spec: `docs/FANTASY_DRAFT_MODEL.md`.
-- **Rent vs buy** (`src/lib/rentVsBuy/*`) — pure, unit-tested nominal-dollar
+- Rent vs buy (`src/lib/rentVsBuy/*`) is a pure, unit-tested nominal-dollar
   buy-versus-rent comparison behind `/fintech-tools/rent-vs-buy`. It seeds the
   renter with the buyer's up-front cash and invests each month's cost difference
   on whichever side spends less. Dated tax assumptions (`SALT_CAP`,
   `STANDARD_DEDUCTION`, `CAPITAL_GAINS_EXCLUSION`) live in `defaults.ts`. Output
-  is **educational only** — keep the disclaimer and assumption disclosure intact.
-- **Score pools** (`src/lib/scorePools/*`) — pure, unit-tested exact-score prediction
-  engine: odds de-vig, market-calibrated Dixon-Coles scoreline distribution with a
+  is educational only, so keep the disclaimer and assumption disclosure intact.
+- Score pools (`src/lib/scorePools/*`) is a pure, unit-tested exact-score prediction
+  engine covering odds de-vig, market-calibrated Dixon-Coles scoreline distribution with a
   90-minute vs final-result scoring basis, expected-points optimizer, and a
-  standing-aware leaderboard layer. Calibration compromises surface in `diagnostics` —
+  standing-aware leaderboard layer. Calibration compromises surface in `diagnostics`, so
   keep the honesty framing (as-of stamps, sample/manual labels, residual disclosure)
   intact. Full spec: `SCORE_POOLS_ENGINE.md`.
 
@@ -296,7 +297,7 @@ to the latest validated save. Reference: `PERSONAL_INTEREST_TOOLS.md`, and
   own scale.
 - The redraft tracker keeps two localStorage surfaces beyond the room itself:
   per-turn recommendation telemetry (`fantasy-draft-telemetry-v2-<draftId>`,
-  `src/lib/draftTelemetry.ts` — outcomes derive from the final pick log, never
+  `src/lib/draftTelemetry.ts`, where outcomes derive from the final pick log and are never
   stored) behind the post-draft recap and turn replay, and named league presets
   (`fantasy-draft-presets-v1`, `src/lib/draftPresets.ts`) on the setup screen.
 - `useFantasySnapshot` is the single client entry point for the redraft snapshots.
@@ -304,12 +305,12 @@ to the latest validated save. Reference: `PERSONAL_INTEREST_TOOLS.md`, and
 - The in-season weekly board ships at `public/data/fantasy/weekly.json` (schema v1), built by `npm run update:fantasy:weekly` (`scripts/buildFantasyWeeklySnapshot.ts`) from the FantasyPros weekly FLEX and QB consensus pages through `src/lib/fantasyWeeklySource.ts`. FantasyPros publishes no single overall board in season, so FLEX stands in for the Overall tab, and flex and quarterback ranks stay in separate rank spaces because a flex rank of 12 and a quarterback rank of 12 are not comparable. `src/lib/fantasyWeeklySnapshot.ts` owns the schema, the reader's validator, and the waiver reading, which is a published rank percentile minus a published rostered percentage and models no bid, projection, or points total. Each scoring format also carries FantasyPros' rest-of-season overall board (`restOfSeason`, fetched fail-soft after the weekly pages) for the trade calculator; the server seed leaves it out of the weekly and waiver pages' HTML. The weekly board prints in tiers that `src/lib/fantasyWeeklyTiers.ts` draws from the published averages, since FantasyPros publishes none for weekly boards, through the same `TierSection` and `ExpertSpread` (`src/components/fantasy/TierSection.tsx`) the draft board uses. `/fantasy-football/weekly` renders the snapshot (`weekly-client.tsx`, via `useFantasyWeeklySnapshot`); when the file is missing, as it is before a season's first weekly board publishes, or when it still holds last season's board (`isFantasyWeeklySeasonCurrent` in `src/lib/fantasyWeeklySnapshot.ts`), the hook maps that to a `notPublished` state and the route explains that the board opens with Week 1.
 - `src/components/fantasy/DraftValuePanel.tsx` is the shared UI for Draft Outlook and expected return math. Best Ball Mania VII field economics are published inputs from the dated contest preset. Weekly Winners, Sit and Go, and other variable lobby cards must not receive invented static economics.
 - `/fantasy-football/trade-calculator` reads the same redraft snapshot through `src/lib/fantasyTrade.ts` and `src/hooks/useFantasyTradeCalculator.ts`, and in season the weekly snapshot's rest-of-season board through `useFantasyWeeklySnapshot` (`buildInSeasonTradeBoard` makes the player pool). Selected player IDs persist under `fantasy-trade-calculator-v1-<season>-<scoring>` via `src/lib/fantasyTradePersistence.ts`; scoring, team count, roster size, and lineup preset stay in the URL. It never issues a verdict when the expert board is stale, or, on the preseason basis, when any selected player lacks a reliable current-market reading. In season a player with no scoring log is priced on the experts alone at limited coverage.
-- The **fantasy draft companion** is a private Chrome/Edge side panel, not a deployed surface. Its source is `extension/` (Vite, `service-worker.ts`, `sidepanel.html`, and `autodraft-content.ts`), its shared logic is `src/lib/fantasyCompanion/*`, and it builds with `npm run build:fantasy-companion` (`scripts/buildFantasyCompanionExtension.mjs`), which packages compact snapshot copies into `extension/dist`. At open it fetches the published snapshot from `isaacvazquez.com` and falls back to the packaged copy. Completed picks sync automatically from Underdog draft-room cells, ESPN's read-only league draft detail API (polled from the signed-in draft-room tab), or Sleeper's read-only draft picks API. The reconciliation path only appends a complete, uniquely matched provider sequence and pauses on gaps or conflicts. ESPN and Sleeper redraft rooms can also use the explicit away controller, which binds to that tab and the provider's room identity (disarming on room change or same-doc navigation), requires matching candidate confirmation dialogs, and verifies submitted picks against pre- and post-click provider pick logs. Underdog away mode prepares contest specific rankings and position limits for Underdog's native Autopilot. Runbook: `docs/FANTASY_DRAFT_COMPANION.md`.
+- The fantasy draft companion is a private Chrome/Edge side panel, not a deployed surface. Its source is `extension/` (Vite, `service-worker.ts`, `sidepanel.html`, and `autodraft-content.ts`), its shared logic is `src/lib/fantasyCompanion/*`, and it builds with `npm run build:fantasy-companion` (`scripts/buildFantasyCompanionExtension.mjs`), which packages compact snapshot copies into `extension/dist`. At open it fetches the published snapshot from `isaacvazquez.com` and falls back to the packaged copy. Completed picks sync automatically from Underdog draft-room cells, ESPN's read-only league draft detail API (polled from the signed-in draft-room tab), or Sleeper's read-only draft picks API. The reconciliation path only appends a complete, uniquely matched provider sequence and pauses on gaps or conflicts. ESPN and Sleeper redraft rooms can also use the explicit away controller, which binds to that tab and the provider's room identity (disarming on room change or same-doc navigation), requires matching candidate confirmation dialogs, and verifies submitted picks against pre- and post-click provider pick logs. Underdog away mode prepares contest specific rankings and position limits for Underdog's native Autopilot. Runbook: `docs/FANTASY_DRAFT_COMPANION.md`.
 - `docs/FANTASY_DRAFT_MODEL.md` defines every fantasy draft metric, model limit, and remaining validation requirement.
 
 ---
 
-## Styling Rules
+## Styling rules
 
 Catalog 97 is the design language of the site frame (the header, the one `main`, the footer)
 and the seven designed pages. Since 2026-10-11 each project route owns its design inside that
@@ -322,7 +323,7 @@ shell and the focus ring read onto it. Every route renders inside `Catalog97Shel
 `Catalog97ToolShell`, and the frame's tokens and classes live in
 `src/app/catalog97.css`. `STYLING.md` is the reference for it. `DESIGN.md` describes
 Catalog 97, and where it disagrees with `catalog97.css`, the CSS wins.
-**Before merging any UI, run the single pre-merge `DESIGN_CHECKLIST.md`.**
+Before merging any UI, run the single pre-merge `DESIGN_CHECKLIST.md`.
 
 - Every section sets `data-c97-surface` and reads the `--c97-*` tokens (`--c97-ink`,
   `--c97-accent`, and the rest). Never set a colour on a component directly. The
@@ -378,7 +379,7 @@ Catalog 97, and where it disagrees with `catalog97.css`, the CSS wins.
 - The accent stays reserved for data, state, and action, never decorative washes. Status
   uses `--c97-positive`, `--c97-negative`, and `--c97-warning`; on ink-green those fall back
   to ink, so status lines there sit on a paper plate.
-- Never hardcode hex colors in components — use the CSS variables.
+- Never hardcode hex colors in components, and use the CSS variables instead.
 - A raised block is `.c97-panel` (or `var(--c97-panel)`) on its sheet, never a
   `color-mix(…, white)`, which lightens in both themes and breaks dark mode. Fields paint the
   pale `--c97-field`, so a field inside an espresso, chocolate, or lead-ink sheet sits on a
@@ -396,7 +397,7 @@ Catalog 97, and where it disagrees with `catalog97.css`, the CSS wins.
   re-declare the palette as fresh hex with its own `.dark` mirror.
 - Keep light/dark mode support, 44px minimum touch targets, and `prefers-reduced-motion`
   for animated components. Shared portfolio-shell primitives must not use
-  `transition-all` — transition specific properties.
+  `transition-all`, and transition specific properties instead.
 - Entrances are CSS transitions (`.c97-enter-*` in `catalog97.css`), which the global
   reduced-motion guard covers. JS-driven motion (D3 transitions, scroll behavior) reads
   `useReducedMotion()` from `src/hooks/useReducedMotion.ts`.
@@ -428,7 +429,7 @@ Catalog 97, and where it disagrees with `catalog97.css`, the CSS wins.
 
 Jest for unit/integration, Playwright for browser. Coverage thresholds are
 intentionally modest. Prefer targeted runs while iterating and match the style of
-nearby tests. Full guidance — commands, where tests live, the browser matrix — is in
+nearby tests. Full guidance, covering commands, where tests live, and the browser matrix, is in
 `TESTING.md`.
 
 ```bash
@@ -454,28 +455,28 @@ Current source-of-truth docs:
 
 Subsystem references:
 
-- `SNAPSHOT_DRIVEN_DASHBOARDS.md` — the shared snapshot → builder → action → API pattern
-- `PERSONAL_INTEREST_TOOLS.md` — the browser-persisted localStorage tools
-- `RETIREMENT_PLANNER_ENGINE.md` — the pure projection/Monte Carlo engine
-- `SCORE_POOLS_ENGINE.md` — the exact-score prediction engine (`/score-pools`): de-vig →
+- `SNAPSHOT_DRIVEN_DASHBOARDS.md`, the shared snapshot → builder → action → API pattern
+- `PERSONAL_INTEREST_TOOLS.md`, the browser-persisted localStorage tools
+- `RETIREMENT_PLANNER_ENGINE.md`, the pure projection/Monte Carlo engine
+- `SCORE_POOLS_ENGINE.md`, the exact-score prediction engine (`/score-pools`): de-vig →
   market-calibrated Dixon-Coles scoreline distribution → expected-points optimizer →
   leaderboard layer. Pure modules in `src/lib/scorePools/`; snapshot-driven data with
   capped append-only odds history; pool config/picks in localStorage.
-- `docs/FANTASY_DRAFT_MODEL.md` — every fantasy draft and trade metric, its formula,
+- `docs/FANTASY_DRAFT_MODEL.md`, every fantasy draft and trade metric, its formula,
   its source limits, and the remaining validation requirements
-- `docs/FANTASY_DRAFT_COMPANION.md` — the private Chrome/Edge side panel: build, load,
+- `docs/FANTASY_DRAFT_COMPANION.md`, the private Chrome/Edge side panel's build, load,
   ranking refresh, automatic pick sync, and the opt-in away controller
-- `docs/FANTASY_FOOTBALL_KIT.md` — the kit the eight fantasy football pages draw with, covering
+- `docs/FANTASY_FOOTBALL_KIT.md`, the kit the eight fantasy football pages draw with, covering
   its tokens, classes, cascade, shared parts, and how a page is put together
 - `docs/BEFORE_YOU_BUY.md`, the comparison model and saved state behind `/investments/before-you-buy`
 - `docs/PROJECT_TOOL_WORKFLOWS.md`, the workflows added to the project tools on 2026-10-22 and where each keeps its records
-- `docs/DATA_UPDATE_OPERATIONS.md` — command → artifact → schedule runbook for every refresh
-- `docs/ARTICLE_IMAGE_WORKFLOW.md` — blog cover-image plan, the fetch builder, and the writing-time step
-- `docs/EASTER_EGGS.md` — every easter egg on the site, with its trigger, what it shows, and its code
-- `docs/JOB_SEARCH_PRIVATE_DATA.md` — private job-search pipeline data contract, local directory structure (`private/job-search/`), ATS candidates extraction script, and development sync route
-- `docs/TODO.md` — open items that need Isaac (secrets, dashboards, decisions) or a scheduled run; add blocked work here and delete an item when it is done
+- `docs/DATA_UPDATE_OPERATIONS.md`, the command → artifact → schedule runbook for every refresh
+- `docs/ARTICLE_IMAGE_WORKFLOW.md`, the blog cover-image plan, the fetch builder, and the writing-time step
+- `docs/EASTER_EGGS.md`, every easter egg on the site, with its trigger, what it shows, and its code
+- `docs/JOB_SEARCH_PRIVATE_DATA.md`, the private job-search pipeline data contract, local directory structure (`private/job-search/`), ATS candidates extraction script, and development sync route
+- `docs/TODO.md`, the open items that need Isaac (secrets, dashboards, decisions) or a scheduled run; add blocked work here and delete an item when it is done
 
-**Legacy / historical** (do not quote as current without checking code): the files
+Legacy and historical docs, which you should not quote as current without checking code, are the files
 `docs/README.md` lists under "Historical or reference docs". `SEO.md` is the current SEO
 reference. The older root-level SEO, UX, and performance summaries were all gone by
 2026-08-22, the `docs/archive/*` and `content-redesign/*` trees were deleted on 2026-08-11,

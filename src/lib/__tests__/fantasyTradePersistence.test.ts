@@ -138,7 +138,7 @@ describe("fantasy trade persistence", () => {
 
     expect(writeFantasyTradePersistence(state)).toBe("persistent");
     expect(readFantasyTradePersistence(context)).toEqual({
-      state,
+      value: state,
       persistenceStatus: "persistent",
       source: "valid",
     });
@@ -157,7 +157,7 @@ describe("fantasy trade persistence", () => {
     window.localStorage.setItem(key, invalid);
 
     expect(readFantasyTradePersistence(context)).toEqual({
-      state: createFantasyTradePersistenceState(context),
+      value: createFantasyTradePersistenceState(context),
       persistenceStatus: "persistent",
       source: "invalid",
     });

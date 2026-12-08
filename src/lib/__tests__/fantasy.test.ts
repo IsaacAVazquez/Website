@@ -61,6 +61,18 @@ describe("fantasy snapshot normalization", () => {
     ).toThrow(/scoringFormat.*does not match/i);
   });
 
+  it("dates a snapshot with no usable build date to the epoch, never to now", () => {
+    const { generatedAt: _omitted, ...missing } = buildRuntimeSnapshot();
+    void _omitted;
+    expect(normalizeFantasySnapshot(missing, "ppr").generatedAt).toBe("1970-01-01T00:00:00.000Z");
+    expect(
+      normalizeFantasySnapshot({ ...buildRuntimeSnapshot(), generatedAt: "yesterday" }, "ppr").generatedAt
+    ).toBe("1970-01-01T00:00:00.000Z");
+    expect(normalizeFantasySnapshot(buildRuntimeSnapshot(), "ppr").generatedAt).toBe(
+      "2026-08-09T00:00:00.000Z"
+    );
+  });
+
   it("rejects an empty payload instead of relabeling it as a usable board", () => {
     expect(() => normalizeFantasySnapshot({}, "ppr")).toThrow(/contains no players/i);
   });

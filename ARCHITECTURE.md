@@ -6,7 +6,7 @@ High-level system architecture for the current live application.
 
 ---
 
-## System Summary
+## System summary
 
 This repo is a single Next.js app that serves multiple product surfaces:
 
@@ -15,7 +15,7 @@ This repo is a single Next.js app that serves multiple product surfaces:
 3. fantasy football analytics tools
 4. an investment research platform
 5. a seasonal March Madness editorial analysis route
-6. sports dashboards — Premier League (`/premier-league`), La Liga (`/la-liga`), MLB (`/mlb`), NBA (`/nba`), NFL (`/nfl`), golf (`/golf`), the 2026 World Cup (`/world-cup-2026`), Formula 1 (`/formula-1`), and Fantasy Formula 1 (`/fantasy-formula-1`)
+6. sports dashboards, covering Premier League (`/premier-league`), La Liga (`/la-liga`), MLB (`/mlb`), NBA (`/nba`), NFL (`/nfl`), golf (`/golf`), the 2026 World Cup (`/world-cup-2026`), Formula 1 (`/formula-1`), and Fantasy Formula 1 (`/fantasy-formula-1`)
 7. standalone data tools for AI tools, frontier models, GitHub trends, news, space launches, polling, earthquakes (`/earthquake-pulse`), Bay Area transit (`/bay-area-transit`), startup funding (`/tech-startup-tracker`), exact-score prediction pools (`/score-pools`), product and team tools (`/decision-lab`, `/enablement-assistant`), personal logs and planners (including `/travel` and `/travel-deals`), and fintech calculators
 8. a full-time and internship job search tracker (`/mba-internship-notifications`)
 
@@ -26,7 +26,7 @@ The architecture is intentionally mixed:
 
 ---
 
-## Runtime Shape
+## Runtime shape
 
 ```text
 src/app/layout.tsx
@@ -36,7 +36,7 @@ src/app/layout.tsx
        -> every other route is wrapped in Catalog97ToolShell
 ```
 
-### Key shell facts
+### Shell facts
 
 - `Catalog97Shell` supplies the header, the only `main` landmark, and the espresso footer on every route, either directly or through `Catalog97ToolShell`
 - the seven designed routes are the ones in `src/constants/catalog97Nav.ts`
@@ -46,7 +46,7 @@ src/app/layout.tsx
 
 ---
 
-## Major App Areas
+## Major app areas
 
 ### Portfolio and writing
 
@@ -79,15 +79,15 @@ src/app/layout.tsx
 
 Both `/premier-league` and `/la-liga` are snapshot-driven. Data is fetched from `football-data.org` by builder scripts, run locally or by the GitHub Actions below, and committed as JSON files in `src/data/`, each with a typed `.ts` wrapper. The pages and the team API routes read those committed files, and nothing calls `football-data.org` at runtime.
 
-- `src/data/premierLeagueSnapshot.json` — Premier League standings, fixtures, scorers
-- `src/data/laLigaSnapshot.json` — La Liga standings, fixtures, scorers
+- `src/data/premierLeagueSnapshot.json` holds Premier League standings, fixtures, and scorers
+- `src/data/laLigaSnapshot.json` holds La Liga standings, fixtures, and scorers
 
 Shared UI components for both dashboards live in `src/components/football/`.
 
 Update workflow:
-- `npm run update:football` — full update for both leagues (~16 min, run locally then commit snapshots)
-- `npm run update:premier-league` — PL only
-- `npm run update:la-liga` — La Liga only
+- `npm run update:football` rebuilds both leagues (about 16 minutes, run locally then commit the snapshots)
+- `npm run update:premier-league` rebuilds the Premier League only
+- `npm run update:la-liga` rebuilds La Liga only
 - GitHub Actions refresh each league every four hours from August through May
 - production builds consume committed snapshots without calling football-data.org
 
@@ -138,7 +138,7 @@ The `/mba-internship-notifications` route is a full-time and internship job sear
 
 ---
 
-## Data Sources
+## Data sources
 
 ### Static app data
 
@@ -197,7 +197,7 @@ These are committed JSON files, each with a typed `.ts` wrapper beside it, rebui
 
 ---
 
-## API Architecture
+## API architecture
 
 All API handlers live under `src/app/api/`.
 
@@ -220,7 +220,7 @@ Current caveat:
 
 ---
 
-## Layout And Navigation Rules
+## Layout and navigation rules
 
 - canonical portfolio path is `/portfolio`, not `/projects`
 - canonical writing path is `/writing`, not `/blog`
@@ -231,7 +231,7 @@ See `PAGES.md` and `docs/ai-context/REDIRECTS-AND-NAVIGATION.md` for the detaile
 
 ---
 
-## Styling Architecture
+## Styling architecture
 
 Core styling lives in:
 
@@ -249,7 +249,7 @@ The system is token-driven:
 
 ---
 
-## Deployment And Build
+## Deployment and build
 
 - deployed on Netlify, though Netlify's own git integration does not build production. `.github/workflows/publish-data.yml` builds and uploads it with one `netlify deploy --prod` command on every push to `main` without `[skip ci]`, at 01:15, 07:15, 13:15, and 19:15 UTC, and on manual dispatch, and `scripts/ci/netlify-ignore.sh` cancels Netlify's own builds of `main` and `dependabot/*` branches, so human pull requests still get a Netlify deploy preview
 - build command comes from `netlify.toml`
@@ -265,7 +265,7 @@ Notable build constraints:
 
 ---
 
-## Current Source Of Truth
+## Current source of truth
 
 When architecture docs and code disagree, trust:
 

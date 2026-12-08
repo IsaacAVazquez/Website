@@ -1,6 +1,5 @@
 import { isRecord } from "@/lib/utils";
-import { createActivity } from "@/lib/travelPlanner";
-import { isLocalDateKey } from "@/lib/date-formatters";
+import { addStopToTrip } from "@/lib/travelPlanner";
 import type { Trip } from "@/types/travel";
 import {
   FOOD_MAP_PLACES,
@@ -56,33 +55,14 @@ export function addFoodToTrip(
   place: FoodMapPlace,
   date: string,
 ): Trip {
-  const city = getFoodMapCity(place.city).name;
-  if (
-    !isLocalDateKey(date) ||
-    date < trip.startDate ||
-    date > trip.endDate ||
-    trip.activities.some(
-      (item) =>
-        item.date === date &&
-        item.title === place.name &&
-        item.location === city,
-    )
-  )
-    return trip;
-  return {
-    ...trip,
-    activities: [
-      ...trip.activities,
-      createActivity({
-        title: place.name,
-        date,
-        time: "",
-        endTime: "",
-        location: city,
-        category: "food",
-        cost: null,
-        notes: `${mapsLink(place)}\nSuggested order: ${place.order}\nConfirm the location, opening hours, and price before visiting.`,
-      }),
-    ],
-  };
+  return addStopToTrip(
+    trip,
+    {
+      title: place.name,
+      location: getFoodMapCity(place.city).name,
+      category: "food",
+      notes: `${mapsLink(place)}\nSuggested order: ${place.order}\nConfirm the location, opening hours, and price before visiting.`,
+    },
+    date,
+  );
 }
