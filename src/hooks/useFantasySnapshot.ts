@@ -10,6 +10,7 @@ import {
   FantasySnapshotMetadata,
   FantasySnapshotSliceMap,
   FantasySnapshotSliceMetadata,
+  buildFantasySnapshotMetadata,
   getFantasySliceMetadata,
   getFantasyPlayersForPosition,
   normalizeFantasySnapshot,
@@ -266,22 +267,12 @@ export function useFantasySnapshot({
       return null;
     }
 
-    const slice = all ? null : getFantasySliceMetadata(snapshot, position);
-
-    return {
-      season: snapshot.season,
-      week: snapshot.week,
-      generatedAt: snapshot.generatedAt,
-      upstreamUpdatedAt: snapshot.upstreamUpdatedAt,
-      scoringFormat: snapshot.scoringFormat,
-      source: snapshot.source,
+    return buildFantasySnapshotMetadata(snapshot, {
       position: all ? "all" : position,
       playerCount: players.length,
-      slice,
-      slices: snapshot.sliceMetadata,
-      adpSource: snapshot.adpSource,
-      vorpSource: snapshot.vorpSource,
-    };
+      scoringFormat: snapshot.scoringFormat,
+      slice: all ? null : getFantasySliceMetadata(snapshot, position),
+    });
   }, [all, players.length, position, snapshot]);
 
   const sliceMetadata = useMemo<FantasySnapshotSliceMetadata | null>(() => {

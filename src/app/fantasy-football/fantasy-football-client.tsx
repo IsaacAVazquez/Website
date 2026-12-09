@@ -24,6 +24,7 @@ import { FANTASY_NOTES_STORAGE_KEY } from "@/lib/fantasyLocal";
 import {
   FANTASY_POSITION_LABELS,
   FANTASY_SCORING_LABELS,
+  FANTASY_SCORING_SHORT_LABELS,
   FantasyRoutePosition,
   FantasyRouteScoring,
   getFantasyPlayerSearchText,
@@ -84,11 +85,11 @@ import { IsaacScoutCard } from "@/components/fantasy/IsaacScoutCard";
 import { isScoutQuery } from "@/lib/siteDiscoveries";
 
 const POSITION_OPTIONS: FantasyRoutePosition[] = ["overall", "qb", "rb", "wr", "te", "flex", "k", "dst"];
-/** `shortLabel` is what a phone prints, where the full names do not fit beside the ranking select. */
-const SCORING_OPTIONS: { key: FantasyRouteScoring; label: string; shortLabel: string }[] = [
-  { key: "ppr", label: "PPR", shortLabel: "PPR" },
-  { key: "half_ppr", label: "Half PPR", shortLabel: "Half" },
-  { key: "standard", label: "Standard", shortLabel: "Std" },
+/** A phone prints FANTASY_SCORING_SHORT_LABELS, where the full names do not fit beside the ranking select. */
+const SCORING_OPTIONS: { key: FantasyRouteScoring; label: string }[] = [
+  { key: "ppr", label: "PPR" },
+  { key: "half_ppr", label: "Half PPR" },
+  { key: "standard", label: "Standard" },
 ];
 
 /** Keep each mounted rankings window below the large-list threshold. */
@@ -1463,7 +1464,7 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
                         onClick={() => updateRouteState({ scoring: option.key })}
                         className="ffb-seg-btn"
                       >
-                        <span className="md:hidden">{option.shortLabel}</span>
+                        <span className="md:hidden">{FANTASY_SCORING_SHORT_LABELS[option.key]}</span>
                         <span className="max-md:hidden">{option.label}</span>
                       </button>
                     ))}
