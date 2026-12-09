@@ -67,7 +67,7 @@ function visibleApplication(application: MBATrackedApplication) {
 
 export function useMBAApplications() {
   const storedSnapshot = useLocalStorageString(MBA_APPLICATIONS_STORAGE_KEY, "[]");
-  const privateSync = usePrivatePipelineSync(storedSnapshot);
+  const { state: privateSync, flush: flushPrivateSync } = usePrivatePipelineSync(storedSnapshot);
 
   const applications = useMemo(
     () => parseMBAApplications(storedSnapshot),
@@ -254,6 +254,7 @@ export function useMBAApplications() {
     exportJson,
     exportCsv,
     privateSync,
+    flushPrivateSync,
   };
 }
 
@@ -351,7 +352,7 @@ function usePullOnResume(enabled: boolean, pull: () => void) {
  * `updatedAt` wins); a local edit pushes the whole list 500 ms later with the
  * last seen revision, and a 409 merges the server copy and retries once.
  */
-function usePrivatePipelineSync(storedSnapshot: string): MBAPrivateSyncState | null {
+function usePrivatePipelineSync(storedSnapshot: string) {
   const enabled = privateSyncEnabled();
   const [state, setState] = useState<MBAPrivateSyncState>({ lastSyncedAt: null, error: null });
   const revisionRef = useRef("0");
@@ -430,6 +431,17 @@ function usePrivatePipelineSync(storedSnapshot: string): MBAPrivateSyncState | n
 
   usePullOnResume(enabled, pull);
 
+  // Pushes now instead of in 500 ms, for a caller that must not act before the
+  // file holds the edit. Resolves once the write settles, failed or not.
+  const flush = useCallback(async () => {
+    if (!enabled) return;
+    if (pushTimerRef.current !== null) {
+      window.clearTimeout(pushTimerRef.current);
+      pushTimerRef.current = null;
+    }
+    await push();
+  }, [enabled, push]);
+
   // A local change pushes; a snapshot we just wrote from a pull does not.
   useEffect(() => {
     if (!enabled || !readyRef.current) return;
@@ -442,7 +454,7 @@ function usePrivatePipelineSync(storedSnapshot: string): MBAPrivateSyncState | n
     schedulePush();
   }, [enabled, storedSnapshot, schedulePush, pull]);
 
-  return enabled ? state : null;
+  return { state: enabled ? state : null, flush };
 }
 
 /**
