@@ -1,8 +1,9 @@
 import dynamic from "next/dynamic";
 import { Catalog97Shell } from "./Catalog97Shell";
 
-const ProjectBuildNote = dynamic(() =>
-  import("@/components/ProjectBuildNote").then((mod) => mod.ProjectBuildNote),
+const ProjectBuildNote = dynamic(
+  () => import("@/components/ProjectBuildNote").then((mod) => mod.ProjectBuildNote),
+  { loading: () => null },
 );
 
 interface Catalog97ToolShellProps {
