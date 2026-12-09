@@ -127,7 +127,7 @@ Writing topic pages come from `BLOG_TOPIC_PAGES` in `src/lib/blog-config.ts`, po
 
 ## Build steps (`package.json`)
 
-- `typecheck` runs `tsc --noEmit --pretty false`, the standalone CI type gate
+- `typecheck` runs `next typegen --webpack` and then `tsc --noEmit --pretty false`, the standalone CI type gate. The typegen step writes `next-env.d.ts` and the route types under `.next/types`, which are untracked, so the gate passes in a clone that has never run dev or build
 - `build`: `next build --webpack`
 - `postbuild`: `npm run generate:sitemap && npm run build:llms && node scripts/patch-nft-sharp.mjs` regenerates the sitemap, writes `public/llms-full.txt` through `scripts/buildLlmsFull.mjs`, then patches the function bundle so the optional `sharp` native module never ships
 - `build` passes `--webpack`, and `dev` runs `scripts/dev.cjs`, which starts `next dev --webpack` bound to `localhost` (Turbopack is not used)

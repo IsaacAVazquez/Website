@@ -13,7 +13,7 @@
     "postbuild": "npm run generate:sitemap && npm run build:llms && node scripts/patch-nft-sharp.mjs",
     "start": "next start",
     "lint": "eslint src scripts extension netlify e2e __tests__ '*.{js,ts}' --ignore-pattern extension/dist",
-    "typecheck": "tsc --noEmit --pretty false",
+    "typecheck": "next typegen --webpack && tsc --noEmit --pretty false",
     "analyze": "ANALYZE=true npm run build",
     "build:analyze": "ANALYZE=true next build --webpack",
     "test": "jest",
