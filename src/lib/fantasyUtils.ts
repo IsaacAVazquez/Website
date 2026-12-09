@@ -395,6 +395,13 @@ export function getAdpSurvivalThreshold(player: Player): number {
   return Math.max(ADP_SIGNAL_MIN_UNCERTAINTY_THRESHOLD, Math.ceil(adpSpread));
 }
 
+/** The consensus rank, falling back to the average rank, or null when neither is a finite number. */
+export function consensusRank(player: Player): number | null {
+  if (typeof player.rankEcr === "number" && Number.isFinite(player.rankEcr)) return player.rankEcr;
+  if (typeof player.averageRank === "number" && Number.isFinite(player.averageRank)) return player.averageRank;
+  return null;
+}
+
 /**
  * Compares a player's consensus rank to where drafters actually take him.
  * Positive delta means the market drafts him later than the experts rank him
@@ -414,12 +421,7 @@ export function getAdpSurvivalThreshold(player: Player): number {
 export function getValueVsAdp(
   player: Player
 ): { delta: number; signal: "value" | "reach" | null } | null {
-  const rank =
-    typeof player.rankEcr === "number" && Number.isFinite(player.rankEcr)
-      ? player.rankEcr
-      : typeof player.averageRank === "number" && Number.isFinite(player.averageRank)
-        ? player.averageRank
-        : null;
+  const rank = consensusRank(player);
 
   if (rank === null || !Number.isFinite(player.adp)) {
     return null;
@@ -670,12 +672,7 @@ const CONSENSUS_SPREAD_VOLATILE = 0.22;
 export function getConsensusSpread(
   player: Player,
 ): { level: FantasyConsensusSpread; label: string; ratio: number } | null {
-  const rank =
-    typeof player.rankEcr === "number" && Number.isFinite(player.rankEcr)
-      ? player.rankEcr
-      : typeof player.averageRank === "number" && Number.isFinite(player.averageRank)
-        ? player.averageRank
-        : null;
+  const rank = consensusRank(player);
 
   const standardDeviation = finiteNonNegative(player.standardDeviation);
   if (rank === null || standardDeviation === null) {

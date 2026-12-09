@@ -1,4 +1,5 @@
 import {
+  consensusRank,
   getAdpSignalThreshold,
   hasReliableAdpSample,
 } from "@/lib/fantasyUtils";
@@ -12,11 +13,7 @@ function metricValue(player: Player, key: string): number | null {
     case "posRank":
       return Number.isFinite(player.positionRank) ? (player.positionRank as number) : null;
     case "rank":
-      return Number.isFinite(player.rankEcr)
-        ? (player.rankEcr as number)
-        : Number.isFinite(player.averageRank)
-          ? player.averageRank
-          : null;
+      return consensusRank(player);
     case "tier":
       return Number.isFinite(player.tier) ? (player.tier as number) : null;
     case "adp":
