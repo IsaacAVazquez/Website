@@ -305,32 +305,9 @@ const nextConfig = {
   // Site-wide security headers. Applied to all routes.
   //
   // The enforcing Content-Security-Policy is set per request in src/proxy.ts.
-  // The Report-Only policy below enforces nothing and has no report endpoint.
-  // It is narrower than the proxy's policy (no analytics or Cloudflare hosts),
-  // so a browser logs violations for it that nothing collects.
-  // src/__tests__/proxy.test.ts reads its frame-ancestors directive.
+  // src/__tests__/proxy.test.ts reads the X-Frame-Options value below.
   async headers() {
-    const contentSecurityPolicy = [
-      "default-src 'self'",
-      "base-uri 'self'",
-      "object-src 'none'",
-      // Keep cross-origin embedding blocked while allowing the same-origin
-      // Catalog layouts canvas to review the seven real routes in iframes.
-      "frame-ancestors 'self'",
-      "form-action 'self'",
-      "script-src 'self' 'unsafe-inline' https://unpkg.com",
-      "style-src 'self' 'unsafe-inline' https://unpkg.com",
-      "img-src 'self' data: blob: https:",
-      "font-src 'self'",
-      "connect-src 'self'",
-      "manifest-src 'self'",
-    ].join("; ");
-
     const securityHeaders = [
-      {
-        key: "Content-Security-Policy-Report-Only",
-        value: contentSecurityPolicy,
-      },
       {
         key: "Strict-Transport-Security",
         value: "max-age=63072000; includeSubDomains; preload",
