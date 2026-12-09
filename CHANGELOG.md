@@ -7,6 +7,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 ## 2026-12-09
 
 - Settle the contested audit findings ([#703](https://github.com/IsaacAVazquez/Website/pull/703)).
+- Record the P3 merge and contested pass in the audit status ([#704](https://github.com/IsaacAVazquez/Website/pull/704)).
 
 ---
 
