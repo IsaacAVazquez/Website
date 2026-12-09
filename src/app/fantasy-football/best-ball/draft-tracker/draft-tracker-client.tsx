@@ -930,7 +930,6 @@ function BestBallDraftRoom({
           economics={preset.economics}
           economicsContestName={preset.name}
           economicsSourceUrl={preset.economics?.sourceUrl}
-          defaultEntryCost={preset.economics?.entryFee}
           calculatorValue={returnAssumptions}
           onCalculatorChange={setReturnAssumptions}
           adpAvailable={adpAvailable}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useState, type CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
 import {
   calculateContestFieldEconomics,
   calculateExpectedReturn,
@@ -104,27 +104,17 @@ function parseInput(value: string): number | null {
 
 function ExpectedReturnCalculator({
   id,
-  defaultEntryCost,
   value,
   onChange,
 }: {
   id: string;
-  defaultEntryCost?: number;
-  value?: ExpectedReturnFormState;
-  onChange?: (value: ExpectedReturnFormState) => void;
+  value: ExpectedReturnFormState;
+  onChange: (value: ExpectedReturnFormState) => void;
 }) {
-  const [internalValue, setInternalValue] = useState<ExpectedReturnFormState>(() => ({
-    entryCost: defaultEntryCost === undefined ? "" : String(defaultEntryCost),
-    payoutProbability: "",
-    averagePayout: "",
-  }));
-  const formValue = value ?? internalValue;
-  const { entryCost, payoutProbability, averagePayout } = formValue;
+  const { entryCost, payoutProbability, averagePayout } = value;
 
   function updateField(field: keyof ExpectedReturnFormState, nextValue: string) {
-    const next = { ...formValue, [field]: nextValue };
-    if (onChange) onChange(next);
-    else setInternalValue(next);
+    onChange({ ...value, [field]: nextValue });
   }
 
   const parsedEntryCost = parseInput(entryCost);
@@ -350,7 +340,6 @@ export function DraftValuePanel({
   economics,
   economicsContestName,
   economicsSourceUrl,
-  defaultEntryCost,
   calculatorValue,
   onCalculatorChange,
   unavailableReason,
@@ -362,9 +351,9 @@ export function DraftValuePanel({
   /** The preset's own name, so the heading never hardcodes one contest. */
   economicsContestName?: string;
   economicsSourceUrl?: string;
-  defaultEntryCost?: number;
-  calculatorValue?: ExpectedReturnFormState;
-  onCalculatorChange?: (value: ExpectedReturnFormState) => void;
+  /** The calculator's entries, held by the room so they survive the panel moving between layouts. */
+  calculatorValue: ExpectedReturnFormState;
+  onCalculatorChange: (value: ExpectedReturnFormState) => void;
   unavailableReason?: string | null;
   /**
    * Whether this room prices picks against market ADP. The report cannot say
@@ -522,7 +511,6 @@ export function DraftValuePanel({
 
           <ExpectedReturnCalculator
             id={`${headingId}-return`}
-            defaultEntryCost={defaultEntryCost}
             value={calculatorValue}
             onChange={onCalculatorChange}
           />

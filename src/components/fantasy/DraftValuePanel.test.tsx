@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { DraftValuePanel } from "./DraftValuePanel";
 import type { ExpectedReturnFormState } from "./DraftValuePanel";
 import type { DraftValueReport } from "@/lib/fantasyTeamValue";
@@ -75,10 +75,22 @@ function SharedCalculatorPanels() {
   );
 }
 
+/** Holds the calculator entries the way both draft rooms do. */
+function Panel(
+  props: Omit<ComponentProps<typeof DraftValuePanel>, "calculatorValue" | "onCalculatorChange">
+) {
+  const [value, setValue] = useState<ExpectedReturnFormState>({
+    entryCost: "",
+    payoutProbability: "",
+    averagePayout: "",
+  });
+  return <DraftValuePanel {...props} calculatorValue={value} onCalculatorChange={setValue} />;
+}
+
 describe("DraftValuePanel", () => {
   it("withholds modeled output when its source capability is unavailable", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={REPORT}
         headingId="paused-draft-outlook"
         unavailableReason="The ranking source is stale. Draft Outlook will return after the board refreshes."
@@ -92,7 +104,7 @@ describe("DraftValuePanel", () => {
   });
 
   it("keeps the room outlook separate from payout probability", () => {
-    render(<DraftValuePanel report={REPORT} headingId="draft-value-heading" />);
+    render(<Panel report={REPORT} headingId="draft-value-heading" />);
 
     expect(screen.getByText("3 of 12")).toBeInTheDocument();
     expect(screen.getByText("82nd percentile among same-progress teams")).toBeInTheDocument();
@@ -108,7 +120,7 @@ describe("DraftValuePanel", () => {
 
   it("keeps the market labels for an ADP-backed read", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{
           ...REPORT,
           market: {
@@ -128,7 +140,7 @@ describe("DraftValuePanel", () => {
 
   it("does not describe a consensus-only read as market price", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{
           ...REPORT,
           market: {
@@ -150,7 +162,7 @@ describe("DraftValuePanel", () => {
 
   it("holds the room rank until the sample is big enough to mean anything", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{ ...REPORT, picksDrafted: 3, roomRank: 3, roomSize: 3, roomPercentile: 0 }}
         headingId="early-room-rank-heading"
       />
@@ -163,7 +175,7 @@ describe("DraftValuePanel", () => {
 
   it("does not turn a one-team comparison into a first-place claim", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{ ...REPORT, roomRank: 1, roomSize: 1, roomPercentile: 50 }}
         headingId="one-team-room-heading"
       />
@@ -175,7 +187,7 @@ describe("DraftValuePanel", () => {
 
   it("describes an exact room tie as a midpoint percentile", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{ ...REPORT, roomRank: 1.5, roomSize: 2, roomPercentile: 50, roomTieCount: 2 }}
         headingId="tied-room-heading"
       />
@@ -186,7 +198,7 @@ describe("DraftValuePanel", () => {
   });
 
   it("calculates expected return only from the entered payout assumptions", () => {
-    render(<DraftValuePanel report={REPORT} headingId="draft-return-heading" />);
+    render(<Panel report={REPORT} headingId="draft-return-heading" />);
 
     fireEvent.click(screen.getByText("Expected return calculator"));
     fireEvent.change(screen.getByLabelText(/Entry cost/), { target: { value: "25" } });
@@ -208,7 +220,7 @@ describe("DraftValuePanel", () => {
 
   it("shows the exact published field baseline when contest economics are supplied", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={REPORT}
         headingId="bbm-value-heading"
         economics={{
@@ -220,7 +232,6 @@ describe("DraftValuePanel", () => {
         }}
         economicsContestName="Best Ball Mania VII"
         economicsSourceUrl="https://help.underdogsports.com/en/articles/14785343-best-ball-mania-vii"
-        defaultEntryCost={25}
       />
     );
 
@@ -237,7 +248,7 @@ describe("DraftValuePanel", () => {
 
   it("tones the field net EV by sign and takes the heading from the preset", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={REPORT}
         headingId="positive-field-heading"
         economics={{
@@ -254,7 +265,7 @@ describe("DraftValuePanel", () => {
   });
 
   it("reports invalid payout assumptions without silently clearing the output", () => {
-    render(<DraftValuePanel report={REPORT} headingId="invalid-return-heading" />);
+    render(<Panel report={REPORT} headingId="invalid-return-heading" />);
 
     fireEvent.click(screen.getByText("Expected return calculator"));
     const chanceInput = screen.getByLabelText(/Chance of any payout/);
@@ -275,7 +286,7 @@ describe("DraftValuePanel", () => {
   });
   it("reads a Superflex room as a consensus read, since its format rank is a board position and not a price", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{
           ...REPORT,
           market: { ...REPORT.market, adpPicks: 0, formatRankPicks: 6, consensusRankPicks: 0 },
@@ -294,7 +305,7 @@ describe("DraftValuePanel", () => {
 
   it("keeps the market read while any judged pick was priced by ADP", () => {
     render(
-      <DraftValuePanel
+      <Panel
         report={{
           ...REPORT,
           market: { ...REPORT.market, adpPicks: 1, formatRankPicks: 3, consensusRankPicks: 2 },
@@ -318,19 +329,19 @@ describe("DraftValuePanel", () => {
     const marketParagraph = /the price the market put on each player/;
 
     // A reference contest with no ADP, before its first pick.
-    const { rerender } = render(<DraftValuePanel report={empty} headingId="reference-heading" adpAvailable={false} />);
+    const { rerender } = render(<Panel report={empty} headingId="reference-heading" adpAvailable={false} />);
     expect(screen.getByRole("heading", { name: "Waiting for your first pick" })).toBeInTheDocument();
     expect(screen.getByText(consensusParagraph)).toBeInTheDocument();
     expect(screen.queryByText(marketParagraph)).not.toBeInTheDocument();
 
     // A room with ADP, and a caller that does not say, both keep the market paragraph.
-    rerender(<DraftValuePanel report={empty} headingId="reference-heading" adpAvailable />);
+    rerender(<Panel report={empty} headingId="reference-heading" adpAvailable />);
     expect(screen.getByText(marketParagraph)).toBeInTheDocument();
-    rerender(<DraftValuePanel report={empty} headingId="reference-heading" />);
+    rerender(<Panel report={empty} headingId="reference-heading" />);
     expect(screen.getByText(marketParagraph)).toBeInTheDocument();
 
     // Once picks are judged the report decides, whatever the caller said.
-    rerender(<DraftValuePanel report={REPORT} headingId="reference-heading" adpAvailable={false} />);
+    rerender(<Panel report={REPORT} headingId="reference-heading" adpAvailable={false} />);
     expect(screen.getByText(marketParagraph)).toBeInTheDocument();
   });
 });
