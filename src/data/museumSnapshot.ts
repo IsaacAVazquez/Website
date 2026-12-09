@@ -1,7 +1,11 @@
 import type { MuseumSnapshot } from "@/types/museum";
-import { selectedMuseumExhibitions } from "./museumExhibitions";
 
 export const MUSEUM_SNAPSHOT_VERIFIED = false;
+
+// The day the exhibits that carry a sourceUrl were read from their museum pages. They are
+// two shows the 2026-10-22 calendar pass did not list, and they are a selection, not a
+// complete exhibition calendar.
+export const MUSEUM_EXHIBITIONS_CHECKED_AT = "2026-10-23";
 
 /**
  * Curated, snapshot-driven museum catalog. The catalog itself is the "film
@@ -9,7 +13,7 @@ export const MUSEUM_SNAPSHOT_VERIFIED = false;
  * inline; user-side state (visited / watchlist / liked / personal ratings)
  * lives in browser localStorage via useMuseumLog.
  */
-const baseMuseumSnapshot: MuseumSnapshot = {
+export const museumSnapshot: MuseumSnapshot = {
   generatedAt: "2026-10-22T06:00:00Z",
   sourceLabel: "Curated by Isaac Vazquez",
   curatorName: "Isaac Vazquez",
@@ -86,6 +90,16 @@ const baseMuseumSnapshot: MuseumSnapshot = {
       visitMinutesAvg: 180,
       admissionUSD: 30,
       exhibits: [
+        {
+          id: "moma-surrealist-book-2026",
+          title: "The Surrealist Book: Tomorrow Lives in Mirrors",
+          startDate: "2026-10-04",
+          endDate: "2027-01-23",
+          ticketed: false,
+          blurb: "Books and printed work associated with Surrealism.",
+          sourceUrl: "https://www.moma.org/calendar/exhibitions/5918",
+          checkedAt: MUSEUM_EXHIBITIONS_CHECKED_AT,
+        },
         {
           id: "m-moma-x2",
           title: "Brancusi: The Artist and His Studio",
@@ -507,6 +521,16 @@ const baseMuseumSnapshot: MuseumSnapshot = {
       visitMinutesAvg: 180,
       admissionUSD: 30,
       exhibits: [
+        {
+          id: "sfmoma-chacon-2026",
+          title: "New Work: Raven Chacon",
+          startDate: "2026-10-24",
+          endDate: "2027-11-07",
+          ticketed: false,
+          blurb: "A video and sound installation by Raven Chacon.",
+          sourceUrl: "https://www.sfmoma.org/exhibition/new-work-raven-chacon/",
+          checkedAt: MUSEUM_EXHIBITIONS_CHECKED_AT,
+        },
         {
           id: "m-sfmoma-x1",
           title: "RM x SFMOMA: Between You and Me",
@@ -963,12 +987,4 @@ const baseMuseumSnapshot: MuseumSnapshot = {
       updatedAt: "2026-01-12",
     },
   ],
-};
-
-export const museumSnapshot: MuseumSnapshot = {
-  ...baseMuseumSnapshot,
-  museums: baseMuseumSnapshot.museums.map(museum => ({
-    ...museum,
-    exhibits: [...(Object.hasOwn(selectedMuseumExhibitions, museum.id) ? selectedMuseumExhibitions[museum.id] : []), ...museum.exhibits],
-  })),
 };
