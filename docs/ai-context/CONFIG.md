@@ -94,7 +94,7 @@ Important facts:
 ### `jest.config.js`
 
 - jsdom environment
-- global coverage thresholds: branches 52, functions 62, lines 66, statements 65
+- global coverage thresholds: branches 78, functions 86, lines 88, statements 86, set on 2026-12-09 a few points under that day's measured 81.41, 89.57, 91.39, and 89.64
 - ignores `e2e/`, `__tests__/fixtures/`, `.next/`, and the worktree clones under `.claude/` and `.worktrees/`
 
 ### `playwright.config.ts`

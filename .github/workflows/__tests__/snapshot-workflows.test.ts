@@ -562,7 +562,9 @@ describe("snapshot refresh workflow infrastructure", () => {
       fs.readFileSync(path.join(process.cwd(), "package.json"), "utf8")
     ) as { scripts?: Record<string, string> };
 
-    expect(packageJson.scripts?.typecheck).toBe("tsc --noEmit --pretty false");
+    expect(packageJson.scripts?.typecheck).toBe(
+      "next typegen --webpack && tsc --noEmit --pretty false"
+    );
     expect(packageJson.scripts?.prebuild).toBeUndefined();
     expect(workflow.indexOf("run: npm run typecheck")).toBeGreaterThan(-1);
     expect(workflow.indexOf("run: npm run typecheck")).toBeLessThan(
