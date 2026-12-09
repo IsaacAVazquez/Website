@@ -17,34 +17,79 @@ const { getPublicSitemapEntries } = require("../../../src/lib/sitemap.js") as {
   }>;
 };
 
+// sitemap.js leaves a post out until its publish date, read from the clock.
+// On that date the committed file still lacks the post until the next refresh
+// commit regenerates it (scripts/ci/commit-and-push-snapshot.sh), so a file
+// built the day before also counts.
+function expectCommittedInventory() {
+  const sitemap = fs.readFileSync("public/sitemap.xml", "utf8");
+  const siteUrl = "https://isaacvazquez.com";
+  const readTag = (block: string, tag: string) =>
+    block.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))?.[1];
+
+  const actual = Array.from(sitemap.matchAll(/<url>(.*?)<\/url>/gs), (match) => {
+    const block = match[1];
+    const loc = readTag(block, "loc") ?? "";
+    return {
+      loc: loc === siteUrl ? "/" : loc.replace(siteUrl, ""),
+      lastmod: readTag(block, "lastmod"),
+      changefreq: readTag(block, "changefreq"),
+      priority: Number(readTag(block, "priority")),
+    };
+  }).sort((a, b) => a.loc.localeCompare(b.loc));
+
+  const inventoryAt = (now: number) => {
+    jest.useFakeTimers({ now });
+    try {
+      let entries: ReturnType<typeof getPublicSitemapEntries> = [];
+      jest.isolateModules(() => {
+        // eslint-disable-next-line @typescript-eslint/no-require-imports
+        entries = (require("../sitemap.js") as { getPublicSitemapEntries: typeof getPublicSitemapEntries })
+          .getPublicSitemapEntries();
+      });
+      return entries
+        .map((entry) => ({
+          loc: entry.loc,
+          lastmod: entry.lastmod,
+          changefreq: entry.changefreq,
+          priority: entry.priority,
+        }))
+        .sort((a, b) => a.loc.localeCompare(b.loc));
+    } finally {
+      jest.useRealTimers();
+    }
+  };
+  const today = inventoryAt(Date.now());
+  const yesterday = inventoryAt(Date.now() - 24 * 60 * 60 * 1000);
+
+  expect(actual).toEqual(JSON.stringify(actual) === JSON.stringify(yesterday) ? yesterday : today);
+}
+
 describe("public sitemap", () => {
   it("matches the canonical route inventory and freshness metadata", () => {
-    const sitemap = fs.readFileSync("public/sitemap.xml", "utf8");
-    const siteUrl = "https://isaacvazquez.com";
-    const readTag = (block: string, tag: string) =>
-      block.match(new RegExp(`<${tag}>([^<]*)</${tag}>`))?.[1];
+    expectCommittedInventory();
+  });
 
-    const actual = Array.from(sitemap.matchAll(/<url>(.*?)<\/url>/gs), (match) => {
-      const block = match[1];
-      const loc = readTag(block, "loc") ?? "";
-      return {
-        loc: loc === siteUrl ? "/" : loc.replace(siteUrl, ""),
-        lastmod: readTag(block, "lastmod"),
-        changefreq: readTag(block, "changefreq"),
-        priority: Number(readTag(block, "priority")),
-      };
-    }).sort((a, b) => a.loc.localeCompare(b.loc));
-
-    const expected = getPublicSitemapEntries()
-      .map((entry) => ({
-        loc: entry.loc,
-        lastmod: entry.lastmod,
-        changefreq: entry.changefreq,
-        priority: entry.priority,
-      }))
-      .sort((a, b) => a.loc.localeCompare(b.loc));
-
-    expect(actual).toEqual(expected);
+  it("still matches on the publish date of a post the committed file has not picked up", () => {
+    const read = fs.readFileSync;
+    const list = fs.readdirSync;
+    const publishedToday = new Date().toISOString().slice(0, 10);
+    const isScheduled = (file: unknown) => String(file).endsWith("content/blog/zz-scheduled.mdx");
+    const readSpy = jest.spyOn(fs, "readFileSync").mockImplementation((file, options) =>
+      isScheduled(file)
+        ? `---\ntitle: "Later"\nexcerpt: "Later"\ncategory: "Test"\ncluster: "Test"\npublishedAt: "${publishedToday}"\n---\nBody`
+        : read(file, options)
+    );
+    const listSpy = jest.spyOn(fs, "readdirSync").mockImplementation(((dir: string, options: never) => {
+      const entries = list(dir, options) as unknown[];
+      return String(dir).endsWith("content/blog") ? [...entries, "zz-scheduled.mdx"] : entries;
+    }) as typeof fs.readdirSync);
+    try {
+      expectCommittedInventory();
+    } finally {
+      readSpy.mockRestore();
+      listSpy.mockRestore();
+    }
   });
 
   it.each([

@@ -54,7 +54,7 @@ export function useFantasyTradeCalculator(
         latest: FantasyTradePersistenceState
       ) => Pick<FantasyTradePersistenceState, "givePlayerIds" | "getPlayerIds">
     ) => {
-      const latest = readFantasyTradePersistence(context).state;
+      const latest = readFantasyTradePersistence(context).value;
       writeFantasyTradePersistence(
         createFantasyTradePersistenceState(context, update(latest))
       );

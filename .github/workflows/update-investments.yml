@@ -9,8 +9,8 @@ on:
     - cron: "30 8 * * 2-6"
   workflow_dispatch:
 
-# Cancel stacked runs (e.g. dispatch fired while a scheduled run is queued)
-# so a single retry doesn't burn double the minutes.
+# Don't stack a manual dispatch on top of a scheduled run. A second run waits
+# for the first instead of cancelling it, since a run cut off mid-push is not harmless.
 concurrency:
   group: refresh-investments
   cancel-in-progress: false

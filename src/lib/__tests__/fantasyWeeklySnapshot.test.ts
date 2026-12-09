@@ -87,6 +87,7 @@ describe("normalizeFantasyWeeklySnapshot", () => {
   });
 
   it("drops a malformed rest-of-season board instead of failing the weekly boards", () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
     const rest = { provider: "FantasyPros rest-of-season board", url: "https://example.com/ros", asOf: "2026-09-09T12:00:00.000Z", expertCount: 5, playerCount: 1 };
     const snapshot = normalizeFantasyWeeklySnapshot(
       snapshotWith({
@@ -99,6 +100,24 @@ describe("normalizeFantasyWeeklySnapshot", () => {
     expect(snapshot.boards.ppr.flex).toHaveLength(2);
     expect(snapshot.boards.ppr).not.toHaveProperty("restOfSeason");
     expect(snapshot.boards.ppr).not.toHaveProperty("restOfSeasonSource");
+    expect(warn).toHaveBeenCalledWith(
+      expect.stringContaining("Dropped the ppr rest-of-season board"),
+      ""
+    );
+    warn.mockRestore();
+  });
+
+  it("rejects a player whose position is not one of the six", () => {
+    expect(() =>
+      normalizeFantasyWeeklySnapshot(
+        snapshotWith({ ppr: board({ flex: [player(1, { position: "banana" as never })] }) })
+      )
+    ).toThrow("ppr.flex[0] has an invalid position");
+    expect(() =>
+      normalizeFantasyWeeklySnapshot(
+        snapshotWith({ ppr: board({ quarterbacks: [player(1, { position: undefined as never })] }) })
+      )
+    ).toThrow("ppr.quarterbacks[0] has an invalid position");
   });
 
   it("rejects a week outside the regular season", () => {

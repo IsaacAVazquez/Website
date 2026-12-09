@@ -44,7 +44,7 @@ A simple comparison can easily mislead. At Juno, advising meetings superficially
 - [Fantasy Football Suite](https://isaacvazquez.com/fantasy-football): Snapshot-backed rankings, weekly board, waiver target analyzer, trade calculator, and best ball draft assistants with Underdog ADP.
 - [Frontier Model Tracker](https://isaacvazquez.com/frontier-models): Comparison of leading foundation models across pricing, context windows, modalities, and reasoning capabilities.
 - [AI Dev Tools Directory](https://isaacvazquez.com/ai-dev-tools): Curated catalog of developer AI tooling, pricing, and agent integrations.
-- [Agent Build Index](https://isaacvazquez.com/agent-build-index): Weekly tracking of public GitHub agent repositories and star momentum.
+- [Agent Build Index](https://isaacvazquez.com/agent-build-index): Daily read of public AI agent repositories ranked by seven-day GitHub star movement, with source, freshness, and baseline disclosures.
 - [Decision Lab](https://isaacvazquez.com/decision-lab): Product-bet triage framework scoring impact, confidence, effort, and reversibility.
 - [Automation Enablement Assistant](https://isaacvazquez.com/enablement-assistant): Recommends standard test stacks, builds onboarding plans, and diagnoses automation gaps.
 - [News Pulse](https://isaacvazquez.com/news-pulse): RSS-backed media analytics comparing story frequency, topic coverage, and editorial tone.

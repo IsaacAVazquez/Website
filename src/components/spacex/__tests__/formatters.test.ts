@@ -27,6 +27,7 @@ describe("SpaceX formatters", () => {
     it("scales into billions", () => {
       expect(formatCurrencyCompact(2_000_000_000)).toBe("$2B");
       expect(formatCurrencyCompact(1_200)).toBe("$1.2K");
+      expect(formatCurrencyCompact(999_950)).toBe("$1M");
     });
 
     it("keeps small currency values as standard dollar amounts", () => {

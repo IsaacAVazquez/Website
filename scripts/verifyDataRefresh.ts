@@ -1,5 +1,4 @@
 import { promises as fs } from "node:fs";
-import path from "node:path";
 import {
   getDataFreshnessPolicy,
   type DataSurfaceId,
@@ -94,7 +93,7 @@ export async function buildRefreshManifest(
     schemaVersion: 1,
     surface,
     attemptedAt: now.toISOString(),
-    artifact: path.relative(process.cwd(), artifact.artifactPath),
+    artifact: artifact.artifactPath,
     sourceAsOf,
     ageSeconds: Number.isFinite(ageMs) ? Math.floor(Math.max(0, ageMs) / 1000) : null,
     maxAgeSeconds: Math.floor(policy.maxAgeMs / 1000),

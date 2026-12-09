@@ -70,6 +70,33 @@ describe.each(SURFACES)("%s panel", (surface) => {
   }
 });
 
+/*
+ * Fields paint --c97-field, which is pale in the light theme and near-black in
+ * the dark. On the sheets below the sheet's own ink cannot read on that field,
+ * so STYLING.md puts any field, chip, or code there on a paper plate. Every
+ * other sheet has to clear 4.5:1, so a new sheet cannot join the list unnoticed.
+ */
+const FIELD_NEEDS_PLATE = [
+  "light chocolate",
+  "light espresso",
+  "light ink-blue",
+  "light ink-teal",
+  "dark ink-saffron",
+  "dark ink-peach",
+];
+
+it("keeps ink on --c97-field at 4.5:1 everywhere except the paper-plate sheets", () => {
+  const needsPlate: string[] = [];
+  for (const surface of SURFACES) {
+    for (const theme of ["light", "dark"] as const) {
+      const t = block(`${theme === "dark" ? ".dark " : ""}.c97-page [data-c97-surface="${surface}"]`);
+      expect(t["--c97-field"]).toMatch(/^#[0-9a-f]{6}$/);
+      if (contrast(t["--c97-ink"], t["--c97-field"]) < 4.5) needsPlate.push(`${theme} ${surface}`);
+    }
+  }
+  expect(needsPlate.sort()).toEqual([...FIELD_NEEDS_PLATE].sort());
+});
+
 it("paints panels with the panel token", () => {
   const start = css.indexOf(".c97-panel {");
   expect(css.slice(start, css.indexOf("}", start))).toMatch(/background:\s*var\(--c97-panel\)/);

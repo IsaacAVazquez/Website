@@ -44,6 +44,13 @@ describe("data revision metadata", () => {
     expect(
       getDataDeliveryStatus("2026-07-10T12:00:00.000Z", 60 * 60 * 1000, now)
     ).toEqual({ status: "stale-fallback", ageSeconds: 7200 });
+    // Ahead of the clock by more than five minutes grades stale, as the refresh verifier does.
+    expect(
+      getDataDeliveryStatus("2026-07-10T14:04:00.000Z", 60 * 60 * 1000, now)
+    ).toEqual({ status: "fresh", ageSeconds: 0 });
+    expect(
+      getDataDeliveryStatus("2026-07-20T14:00:00.000Z", 60 * 60 * 1000, now)
+    ).toEqual({ status: "stale-fallback", ageSeconds: 0 });
     expect(getDataDeliveryStatus(null, 60 * 60 * 1000, now)).toEqual({
       status: "unavailable",
       ageSeconds: null,

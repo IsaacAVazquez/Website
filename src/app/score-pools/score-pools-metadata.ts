@@ -1,4 +1,4 @@
-export const SCORE_POOLS_INTERFACE_UPDATED_AT = "2026-10-12";
+export const SCORE_POOLS_INTERFACE_UPDATED_AT = "2026-11-15";
 
 export function getScorePoolsModifiedDate(snapshotGeneratedAt: string): string {
   const snapshotDate = snapshotGeneratedAt.slice(0, 10);

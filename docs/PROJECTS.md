@@ -7,8 +7,6 @@ Last updated: 2026-11-24 (the roadmap was written on 2026-03-04, and the notes t
 
 Prioritized list of improvements identified from a codebase audit (`docs/UNDERUTILIZED_FEATURES.md`, removed 2026-10-01 and still in git history). Items are organized by priority tier, where P0 items are high-impact quick wins and P3 items need a decision before work begins.
 
-For investments-specific enhancements, see [docs/FEATURE_ROADMAP.md](./FEATURE_ROADMAP.md).
-
 ---
 
 ## P0 — Quick Wins (high impact, low effort)

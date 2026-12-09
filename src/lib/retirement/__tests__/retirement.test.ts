@@ -543,4 +543,13 @@ describe("lever targets", () => {
     // Already past the retirement age.
     expect(row({ currentAge: 70, retirementAge: 65 })).toBeUndefined();
   });
+
+  it("names the stock points the shift actually moved, and leaves the row out when none can move", () => {
+    const row = (allocation: RetirementPlanInput["allocation"]) =>
+      computeLevers(quick({ allocation }), REF_YEAR).find((l) => l.id === "more-stocks");
+
+    expect(row({ stocks: 80, bonds: 15, cash: 5, other: 0 })?.changeLabel).toBe("+15 points in stocks");
+    expect(row({ stocks: 95, bonds: 3, cash: 2, other: 0 })?.changeLabel).toBe("+5 points in stocks");
+    expect(row({ stocks: 100, bonds: 0, cash: 0, other: 0 })).toBeUndefined();
+  });
 });

@@ -116,11 +116,8 @@ export function transformSection(section: string, raw: unknown): unknown {
     const d = raw as Record<string, unknown[]>;
 
     const latestGrowth = (arr: unknown[]): number | null => {
-      if (!Array.isArray(arr)) return null;
-      const rec = [...arr]
-        .reverse()
-        .find((r: unknown) => (r as RawRecord).yoy_growth != null) as RawRecord | undefined;
-      return rec ? Number(rec.yoy_growth) * 100 : null;
+      const value = latest(arr, "yoy_growth");
+      return value === undefined ? null : value * 100;
     };
 
     const rows = [

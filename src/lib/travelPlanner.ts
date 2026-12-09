@@ -14,7 +14,7 @@ import type {
   TripSummary,
 } from "@/types/travel";
 import { groupBy, isRecord, prefixedId } from "@/lib/utils";
-import { daysBetween, toLocalDateKey, parseLocalDateKey } from "@/lib/date-formatters";
+import { daysBetween, isLocalDateKey, toLocalDateKey, parseLocalDateKey } from "@/lib/date-formatters";
 
 export const TRAVEL_PLANNER_STORAGE_KEY = "travel_planner_trips_v1";
 
@@ -381,6 +381,37 @@ export function createActivity(input: Omit<TripActivity, "id" | "completed">): T
     notes: clampString(input.notes, 500),
     cost: normalizeActivityCost(input.cost),
     completed: false,
+  };
+}
+
+/**
+ * Adds an untimed stop on a real calendar date inside the trip. The same
+ * title and place on the same date is added once, and any other input
+ * returns the trip unchanged.
+ */
+export function addStopToTrip(
+  trip: Trip,
+  stop: Pick<TripActivity, "title" | "location" | "category" | "notes">,
+  date: string,
+): Trip {
+  if (
+    !isLocalDateKey(date) ||
+    date < trip.startDate ||
+    date > trip.endDate ||
+    trip.activities.some(
+      (item) =>
+        item.date === date &&
+        item.title === stop.title &&
+        item.location === stop.location,
+    )
+  )
+    return trip;
+  return {
+    ...trip,
+    activities: [
+      ...trip.activities,
+      createActivity({ ...stop, date, time: "", endTime: "", cost: null }),
+    ],
   };
 }
 

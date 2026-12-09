@@ -152,7 +152,7 @@ planner.
    their absolute success figures agree with the gauge and a printed target
    reaches the threshold on the gauge when the visitor applies it. The nudges are $5,000 a year more saved (added
    to the account that already receives the most), retiring two years later,
-   10% less spending, and 15 points moved from cash and then bonds into stocks.
+   10% less spending, and up to 15 points moved from cash and then bonds into stocks (fewer when cash and bonds hold less, and the row is left out when nothing can move).
    The threshold search runs only while the plan sits below its threshold, looks
    up to $50,000 a year more, 12 years later, or half the spending, and has no
    counterpart for `more-stocks`. The `retire-later` row is left out when the

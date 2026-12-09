@@ -6,7 +6,7 @@ Operational context for agents working in this repo. Start here, then read `CLAU
 
 ---
 
-## Project Snapshot
+## Project snapshot
 
 This repo is a Next.js 16 personal site with several live product surfaces:
 
@@ -85,7 +85,7 @@ Canonical redirects:
 
 ---
 
-## Navigation and Shell
+## Navigation and shell
 
 Header items (from `catalog97NavLinks` in `src/constants/catalog97Nav.ts`), the same seven links on every route:
 
@@ -124,7 +124,7 @@ Catalog 97 routes:
 
 Footer:
 
-- one footer now, the espresso `Catalog97Footer` inside `Catalog97Shell`, reached by every route through either branch of `ConditionalLayout`
+- one footer since 2026-09-16, the espresso `Catalog97Footer` inside `Catalog97Shell`, reached by every route through either branch of `ConditionalLayout`
 - the old `Footer.tsx` component and its `compact`/`full` variants were deleted on 2026-09-16
 
 ---
@@ -147,7 +147,7 @@ Footer:
 
 ---
 
-## API Surface
+## API surface
 
 Confirm live API routes from `src/app/api/**/route.ts`. Current routes:
 
@@ -178,7 +178,7 @@ Dashboard pages call their `src/lib/*` accessor directly in the server component
 
 ---
 
-## Core Workflows
+## Core workflows
 
 ### Local setup
 
@@ -371,7 +371,7 @@ The MLB, NBA, NFL, golf, and World Cup dashboards read committed JSON snapshots 
 
 ---
 
-## Command Reference
+## Command reference
 
 | Command | Use |
 | --- | --- |
@@ -424,7 +424,7 @@ The MLB, NBA, NFL, golf, and World Cup dashboards read committed JSON snapshots 
 
 ---
 
-## Automation Surfaces
+## Automation surfaces
 
 Checked-in operational workflows:
 
@@ -468,12 +468,12 @@ Current behavior:
 - `update-world-cup.yml` has no schedule, since the tournament ended, and runs on manual dispatch only. Its gate job still skips the refresh unless the run falls between two days before the snapshot's `startDate` and three days after its `endDate`
 - `update-score-pools.yml` runs every six hours. Until both provider keys are set as repository secrets it skips the refresh and passes with a notice. With the keys set it rejects provider-empty or stale live-league output
 - `update-bay-area-transit.yml` runs on manual dispatch and every six hours year-round, then commits `src/data/bayAreaTransitSnapshot.json` when it changes
-- `update-earthquake.yml` runs on manual dispatch and daily at 06:20 UTC, then commits `src/data/earthquakeSnapshot.json` when it changes — a fallback-seed refresh only, since the summary API fetches USGS live at request time
+- `update-earthquake.yml` runs on manual dispatch and daily at 06:20 UTC, then commits `src/data/earthquakeSnapshot.json` when it changes, as a fallback-seed refresh only, since the summary API fetches USGS live at request time
 - `update-polling.yml` runs daily at 05:55 UTC as the fallback-seed refresh; day-to-day polling freshness comes from `netlify/functions/refresh-polling.ts`, a Netlify scheduled function that writes the VoteHub data to the `dashboard-snapshots` blob store every six hours
 - `update-article-images.yml` runs on manual dispatch (with optional `only` slugs and a `force` flag) and every Monday at 06:40 UTC to backfill covers for new articles, then commits `public/images/writing/covers/` and the `content/blog` frontmatter it changed. It runs no deploy step of its own, so the covers go live at the next scheduled `publish-data.yml` run
 - `audit-curated-data.yml` checks review dates and structural integrity every Monday across Frontier Models, Tech Startups, AI Dev Tools, Museum Log, Travel Deals, Food Map, the retirement planner's capital market assumptions, the rent versus buy tax constants, and the March Madness page. A dataset fails on age or structure, and the verified flag is a label that never fails it. A failing run writes its report into the body of the `curated-data-review` issue and ends red
 - `netlify/functions/refresh-frontier-models.ts` is a Netlify scheduled function (daily 07:30 UTC, no GitHub Action) that fact-checks the frontier-models seed against models.dev and OpenRouter, and writes the result to the `dashboard-snapshots` Netlify Blobs store; the committed seed stays the fallback. A fact listed in a model's `pinnedFacts` keeps its curated value, which is how a price read from the provider's own page survives a catalog that states it differently
-- The tech startup tracker has no workflow by design — its dataset is editorially curated, so refreshes happen by editing the seed and running `npm run update:tech-startups` locally
+- The tech startup tracker has no workflow by design, since its dataset is editorially curated, so refreshes happen by editing the seed and running `npm run update:tech-startups` locally
 - Thirteen `update-*.yml` lanes (bay-area-transit, earthquake, formula-1, github-trending, golf, la-liga, mlb, nba, nfl, polling, premier-league, score-pools, world-cup) are callers of the reusable `refresh-snapshot.yml`, which carries the shared job body; World Cup and score pools put a gate job in front of it, and fantasy, investments, SpaceX, and article images keep their own. The shared body runs `npm run update:<id>` and then `scripts/verifyDataRefresh.ts <id>`, which fails the run when the lane's artifact, registered in `scripts/dataRefreshRegistry.ts`, has no usable source date, is older than its limit in `src/lib/dataFreshnessPolicy.ts`, or falls under the registry's count minimums. Fantasy, investments, and SpaceX call the same verifier from their own jobs. Every refresh lane except article images opens or updates a failure issue under its own label through `scripts/ci/failure-issue.cjs`, and the next green run closes it. All of them commit and push through the shared `scripts/ci/commit-and-push-snapshot.sh` helper (usage: `commit-and-push-snapshot.sh <commit-message> <pathspec...>`). It regenerates and stages sitemap freshness metadata with the snapshot, sets the `github-actions[bot]` identity, exits cleanly on a no-op refresh, and pushes to `HEAD:main` with a fetch/`rebase --autostash` retry loop (default 8 attempts, `SNAPSHOT_PUSH_ATTEMPTS` override) and a wait between attempts that grows with each one (attempt squared times two seconds, capped at 30, plus up to four seconds of jitter) to absorb concurrent snapshot-bot pushes. A rebase conflict confined to `public/sitemap.xml` is resolved by regenerating the sitemap, and any other conflict fails the run. Behavior is asserted by `.github/workflows/__tests__/snapshot-workflows.test.ts` and `update-investments.test.ts`.
 - `publish-data.yml` runs on pushes to `main`, at 01:15, 07:15, 13:15, and 19:15 UTC, and on manual dispatch. Refresh commits carry `[skip ci]` and do not trigger it, so each scheduled run coalesces the refreshes that landed since the last one. It builds and uploads the site with one `netlify deploy --prod --context production` command run in GitHub Actions (free Actions minutes on a public repo, and a build that never runs on Netlify's infrastructure does not spend its 300 monthly build minutes, which ran out on 2026-08-06), tries that command up to three times, and verifies the full `/api/data-revisions` ledger before closing publication incidents. The build and the upload stay one command on purpose, since a separate `netlify build` lets `@netlify/plugin-nextjs` swap its static output back out before the upload reads it, which served an unstyled site on 2026-08-20, and `scripts/ci/verify-deploy-assets.mjs` then asks the Netlify API whether the deploy stored its static assets. It reads the ledger from the Netlify origin, `isaacvazquez.netlify.app`, because Cloudflare challenges runner traffic on the custom domain. `scripts/ci/netlify-ignore.sh` keeps Netlify from building `main` or dependabot branches itself. Needs the `NETLIFY_AUTH_TOKEN` repository secret
 - `.github/dependabot.yml` opens weekly Monday update pull requests for npm (grouping `next`, `react`, and the testing packages), GitHub Actions, and the pinned investments requirements in `scripts/`
@@ -482,13 +482,13 @@ For public fantasy updates, GitHub Actions is the source of truth.
 
 ---
 
-## Writing Voice
+## Writing voice
 
 `WRITING_VOICE.md` governs all user-facing text across the site, not just blog articles. This includes UI copy, page descriptions, bios, hero text, section headings, and any other text a user will read. Read it before editing or creating any text. Non-conforming copy should be rewritten to match it, not patched around it.
 
 ---
 
-## Source of Truth Docs
+## Source of truth docs
 
 - `README.md`
 - `AGENTS.md`

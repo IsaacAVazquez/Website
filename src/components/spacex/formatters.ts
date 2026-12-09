@@ -103,7 +103,6 @@ export function formatInteger(value: number | null): string {
 }
 
 function formatCompactMagnitude(value: number): string {
-  const absoluteValue = Math.abs(value);
   const units = [
     { threshold: 1_000_000_000, suffix: "B" },
     { threshold: 1_000_000, suffix: "M" },
@@ -111,11 +110,12 @@ function formatCompactMagnitude(value: number): string {
   ] as const;
 
   for (const unit of units) {
-    if (absoluteValue < unit.threshold) {
+    const scaledValue = Math.round((value / unit.threshold) * 10) / 10;
+    // Compared after rounding, so 999,950 reads 1M rather than 1000K.
+    if (Math.abs(scaledValue) < 1) {
       continue;
     }
 
-    const scaledValue = Math.round((value / unit.threshold) * 10) / 10;
     const scaledLabel = Number.isInteger(scaledValue)
       ? scaledValue.toString()
       : scaledValue.toFixed(1);

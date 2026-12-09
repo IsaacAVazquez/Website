@@ -3,7 +3,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { buildMissionControlSnapshot } from "../src/lib/spacexData";
 import type { MissionControlSnapshot } from "../src/types/spacex";
-import { writeFileAtomic } from "./snapshotFallback";
+import { readJson, writeFileAtomic } from "./snapshotFallback";
 
 export interface BuildSpaceXSnapshotOptions {
   projectRoot?: string;
@@ -30,29 +30,13 @@ function hasSnapshotContents(snapshot: MissionControlSnapshot | null): boolean {
   );
 }
 
-async function readExistingSnapshot(
-  snapshotPath: string
-): Promise<MissionControlSnapshot | null> {
-  try {
-    const rawSnapshot = await fs.readFile(snapshotPath, "utf8");
-    return JSON.parse(rawSnapshot) as MissionControlSnapshot;
-  } catch (error) {
-    const err = error as NodeJS.ErrnoException;
-    if (err.code === "ENOENT") {
-      return null;
-    }
-
-    throw error;
-  }
-}
-
 export async function buildSpaceXSnapshot(
   options: BuildSpaceXSnapshotOptions = {}
 ): Promise<BuildSpaceXSnapshotResult> {
   const projectRoot = options.projectRoot ?? process.cwd();
   const logger = options.logger ?? console;
   const snapshotPath = path.join(projectRoot, ...SNAPSHOT_PATH_SEGMENTS);
-  const existingSnapshot = await readExistingSnapshot(snapshotPath);
+  const existingSnapshot = (await readJson<MissionControlSnapshot>(snapshotPath)) ?? null;
 
   let snapshot: MissionControlSnapshot;
 

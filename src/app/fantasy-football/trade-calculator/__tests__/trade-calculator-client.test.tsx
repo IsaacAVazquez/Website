@@ -507,6 +507,19 @@ describe("TradeCalculatorClient", () => {
     expect(within(screen.getByTestId("trade-verdict-strip")).getByText("You are giving more")).toBeInTheDocument();
   });
 
+  it("names the weekly schedule's 14-day window after January 12", () => {
+    // The draft season has not rolled yet, so Week 18 holds and the note still prints.
+    pinClock("2027-01-20T12:00:00.000Z");
+    const snapshot = buildSnapshot();
+    snapshot.adpSource = { ...snapshot.adpSource!, asOf: "2026-12-01T00:00:00.000Z" };
+    useSnapshot(snapshot);
+    render(<TradeCalculatorClient />);
+
+    expect(screen.getByRole("note")).toHaveTextContent(
+      "last sampled real drafts on Dec 1, 2026, which is past the 14-day window the estimate needs",
+    );
+  });
+
   it("from Week 1 explains a withheld verdict as the feed stopping", async () => {
     pinClock(IN_SEASON_NOW);
     const snapshot = buildSnapshot();
@@ -516,7 +529,7 @@ describe("TradeCalculatorClient", () => {
 
     const note = screen.getByRole("note");
     expect(note).toHaveTextContent(
-      "last sampled real drafts on Sep 5, 2026, which is past the four-day window the estimate needs, so the verdict is withheld",
+      "last sampled real drafts on Sep 5, 2026, which is past the 4-day window the estimate needs, so the verdict is withheld",
     );
     expect(within(note).getByRole("link", { name: "weekly board" })).toBeInTheDocument();
     // The stamp is a date with no time, so the head prints the same date the note does.

@@ -84,6 +84,31 @@ const azerbaijan: Formula1MeetingSummary = {
   resultPublished: true,
 };
 
+const japaneseGp: Formula1MeetingSummary = {
+  key: "1281",
+  name: "Japanese Grand Prix",
+  officialName: "FORMULA 1 JAPANESE GRAND PRIX 2026",
+  location: "Suzuka",
+  countryName: "Japan",
+  countryCode: "JPN",
+  countryFlag: null,
+  circuitKey: "46",
+  circuitShortName: "Suzuka",
+  circuitType: "Permanent",
+  circuitImage: null,
+  gmtOffset: "09:00:00",
+  startAt: "2026-03-27T02:30:00+00:00",
+  endAt: "2026-03-29T07:00:00+00:00",
+  status: "completed",
+  hasSprint: false,
+  raceSessionKey: "11253",
+  raceStartsAt: "2026-03-29T05:00:00+00:00",
+  sessions: [],
+  classification: [],
+  podium: [],
+  resultPublished: false,
+};
+
 const publishedSnapshot: Formula1Snapshot = {
   sourceLabel: "OpenF1 historical snapshot",
   sourceUrls: {
@@ -208,30 +233,7 @@ describe("buildFormula1Snapshot", () => {
       defaultMeetingKey: "1282",
       standingsMeetingKey: "1281",
       meetings: [
-        {
-          key: "1281",
-          name: "Japanese Grand Prix",
-          officialName: "FORMULA 1 JAPANESE GRAND PRIX 2026",
-          location: "Suzuka",
-          countryName: "Japan",
-          countryCode: "JPN",
-          countryFlag: null,
-          circuitKey: "46",
-          circuitShortName: "Suzuka",
-          circuitType: "Permanent",
-          circuitImage: null,
-          gmtOffset: "09:00:00",
-          startAt: "2026-03-27T02:30:00+00:00",
-          endAt: "2026-03-29T07:00:00+00:00",
-          status: "completed",
-          hasSprint: false,
-          raceSessionKey: "11253",
-          raceStartsAt: "2026-03-29T05:00:00+00:00",
-          sessions: [],
-          classification: [],
-          podium: [],
-          resultPublished: false,
-        },
+        japaneseGp,
       ],
       driverStandings: [],
       constructorStandings: [],
@@ -243,30 +245,7 @@ describe("buildFormula1Snapshot", () => {
         sprintWeekends: 0,
       },
       nextMeeting: null,
-      lastCompletedMeeting: {
-        key: "1281",
-        name: "Japanese Grand Prix",
-        officialName: "FORMULA 1 JAPANESE GRAND PRIX 2026",
-        location: "Suzuka",
-        countryName: "Japan",
-        countryCode: "JPN",
-        countryFlag: null,
-        circuitKey: "46",
-        circuitShortName: "Suzuka",
-        circuitType: "Permanent",
-        circuitImage: null,
-        gmtOffset: "09:00:00",
-        startAt: "2026-03-27T02:30:00+00:00",
-        endAt: "2026-03-29T07:00:00+00:00",
-        status: "completed",
-        hasSprint: false,
-        raceSessionKey: "11253",
-        raceStartsAt: "2026-03-29T05:00:00+00:00",
-        sessions: [],
-        classification: [],
-        podium: [],
-        resultPublished: false,
-      },
+      lastCompletedMeeting: japaneseGp,
     };
 
     await fs.mkdir(path.join(projectRoot, "src", "data"), { recursive: true });
@@ -294,30 +273,7 @@ describe("buildFormula1Snapshot", () => {
   it("keeps the completed season when a rollover build returns no standings", async () => {
     const projectRoot = await makeProjectRoot();
 
-    const meeting = {
-      key: "1281",
-      name: "Japanese Grand Prix",
-      officialName: "FORMULA 1 JAPANESE GRAND PRIX 2026",
-      location: "Suzuka",
-      countryName: "Japan",
-      countryCode: "JPN",
-      countryFlag: null,
-      circuitKey: "46",
-      circuitShortName: "Suzuka",
-      circuitType: "Permanent",
-      circuitImage: null,
-      gmtOffset: "09:00:00",
-      startAt: "2026-03-27T02:30:00+00:00",
-      endAt: "2026-03-29T07:00:00+00:00",
-      status: "completed" as const,
-      hasSprint: false,
-      raceSessionKey: "11253",
-      raceStartsAt: "2026-03-29T05:00:00+00:00",
-      sessions: [],
-      classification: [],
-      podium: [],
-      resultPublished: false,
-    };
+    const meeting = japaneseGp;
 
     const completedSeason: Formula1Snapshot = {
       sourceLabel: "OpenF1 historical snapshot",

@@ -92,7 +92,9 @@ describe("loadFantasySnapshotSeed", () => {
   it("seeds the overall board in VORP order when the VORP ranking is requested", async () => {
     const full = await loadFantasySnapshot("ppr");
     const index = buildFantasyVorpIndex(full.vorpRankings, 10);
-    if (!full.vorpSource || index.size === 0) return; // a degraded VORP commit has nothing to order
+    // A degraded VORP commit is a valid publish, and the seed falls back to the
+    // consensus board, so either branch still asserts the order it seeds.
+    const vorpOrder = Boolean(full.vorpSource) && index.size > 0;
 
     const seed = await loadFantasySnapshotSeed({
       scoring: "ppr",
@@ -101,11 +103,12 @@ describe("loadFantasySnapshotSeed", () => {
       teams: 10,
     });
 
-    expect(ids(seed.overall)).toEqual(
-      ids(sortPlayersByVorpRank(full.overall.filter((player) => index.has(player.id)), index).slice(0, 40))
-    );
+    const expected = vorpOrder
+      ? sortPlayersByVorpRank(full.overall.filter((player) => index.has(player.id)), index)
+      : full.overall;
+    expect(ids(seed.overall)).toEqual(ids(expected.slice(0, 40)));
     expect(seed.positions.WR).toEqual([]);
-    expect(seed.vorpRankings["10"]?.length).toBe(40);
+    if (vorpOrder) expect(seed.vorpRankings["10"]?.length).toBe(40);
   });
 });
 

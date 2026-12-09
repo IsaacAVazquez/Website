@@ -117,6 +117,11 @@ function isDailyRefreshWindow(now: Date): boolean {
   return month >= 6 || (month === 0 && now.getUTCDate() <= 12);
 }
 
+/** Days before a source reads stale on this date, four on the daily schedule and fourteen on the weekly one. */
+export function getFantasyStaleDays(now: Date = new Date()): number {
+  return isDailyRefreshWindow(now) ? FANTASY_DAILY_REFRESH_STALE_DAYS : FANTASY_OFFSEASON_STALE_DAYS;
+}
+
 /**
  * Buckets a snapshot timestamp into a freshness band that downstream UI can
  * use to surface a warning. July through January 12 follows the daily refresh
@@ -151,9 +156,7 @@ export function getSnapshotStaleness(
   const agingDays = thresholds?.agingDays ?? (daily
     ? FANTASY_DAILY_REFRESH_AGING_DAYS
     : FANTASY_OFFSEASON_AGING_DAYS);
-  const staleDays = thresholds?.staleDays ?? (daily
-    ? FANTASY_DAILY_REFRESH_STALE_DAYS
-    : FANTASY_OFFSEASON_STALE_DAYS);
+  const staleDays = thresholds?.staleDays ?? getFantasyStaleDays(now);
   const ageDays = (now.getTime() - parsed.getTime()) / MS_PER_DAY;
   if (ageDays < agingDays) {
     return "fresh";
@@ -567,10 +570,7 @@ export function getFantasyAdpFreshness(
     return "prior-season";
   }
 
-  const staleDays = daily
-    ? FANTASY_DAILY_REFRESH_STALE_DAYS
-    : FANTASY_OFFSEASON_STALE_DAYS;
-  if (now.getTime() - parsed.getTime() > staleDays * MS_PER_DAY) {
+  if (now.getTime() - parsed.getTime() > getFantasyStaleDays(now) * MS_PER_DAY) {
     return "stale";
   }
 

@@ -6,7 +6,7 @@ architecture or the per-workflow prose:
 
 - Architecture (seed → builder → Action → accessors → API, the fallback
   contract): `../SNAPSHOT_DRIVEN_DASHBOARDS.md`
-- Per-workflow detail: `CRON_SETUP.md` and the **Automation Surfaces**
+- Per-workflow detail: `CRON_SETUP.md` and the **Automation surfaces**
   section of `../AGENTS.md`. Each script's header comment says what it does.
 
 **Last updated:** 2026-11-24

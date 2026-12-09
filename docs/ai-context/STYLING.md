@@ -28,7 +28,7 @@ The Working Instrument `--home-*` tokens, the legacy `--surface-*` aliases, the 
 
 ## Current visual language
 
-The root `STYLING.md`, `DESIGN_CHECKLIST.md`, and the "Styling Rules" section of `CLAUDE.md` are the current references. The seven designed routes print as riso sheets with poster headlines, and the utility pages use the same bands without the poster hero. Every project route, Score Pools and `/agent-build-index` included, renders its own root inside `Catalog97ToolShell` and makes its own colour and type calls, on the Catalog 97 tokens or on a palette of its own, and none of them opens on a Catalog 97 hero since `Catalog97ProjectHero` was deleted on 2026-10-12. Light and dark come from the surface tokens on the frame and the designed pages, and from the route's own palette on a project route.
+The root `STYLING.md`, `DESIGN_CHECKLIST.md`, and the "Styling rules" section of `CLAUDE.md` are the current references. The seven designed routes print as riso sheets with poster headlines, and the utility pages use the same bands without the poster hero. Every project route, Score Pools and `/agent-build-index` included, renders its own root inside `Catalog97ToolShell` and makes its own colour and type calls, on the Catalog 97 tokens or on a palette of its own, and none of them opens on a Catalog 97 hero since `Catalog97ProjectHero` was deleted on 2026-10-12. Light and dark come from the surface tokens on the frame and the designed pages, and from the route's own palette on a project route.
 
 Historical theme docs are not current source of truth.
 

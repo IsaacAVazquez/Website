@@ -23,6 +23,7 @@ import { formatCurrency, formatPercent } from "./format";
 
 const SAVE_MORE_STEP = 5000;
 const RETIRE_LATER_STEP = 2;
+const MORE_STOCKS_STEP = 15;
 
 // runMonteCarlo defaults to the plan's own simulation count, the one the
 // headline gauge uses.
@@ -198,15 +199,22 @@ export function computeLevers(
       withSpendMultiplier(input, 0.9),
       spendTarget,
     ),
-    build(
-      "more-stocks",
-      "Shift to stocks",
-      "Move 15 points from cash and bonds into equities, for a higher expected return and more volatility.",
-      "+15% stocks",
-      withMoreStocks(input, 15),
-      null,
-    ),
   ];
+  // The shift moves at most what cash and bonds hold, so the row names the
+  // points it actually moved, and there is no row when nothing can move.
+  const movedPoints = Math.min(MORE_STOCKS_STEP, input.allocation.cash + input.allocation.bonds);
+  if (movedPoints > 0) {
+    levers.push(
+      build(
+        "more-stocks",
+        "Shift to stocks",
+        `Move ${movedPoints} points from cash and bonds into equities, for a higher expected return and more volatility.`,
+        `+${movedPoints} points in stocks`,
+        withMoreStocks(input, movedPoints),
+        null,
+      ),
+    );
+  }
   if (canRetireLater) {
     levers.splice(
       1,

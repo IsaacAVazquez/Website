@@ -144,9 +144,11 @@ async function readPremierLeague(): Promise<TableReadout | null> {
     played: row.playedGames,
     points: row.points,
   }));
+  // The competition's own matchday, as La Liga reads it, since the leader can have a game in hand.
+  const matchday = summary.competition?.currentMatchday ?? leader.playedGames;
   return {
-    cardLine: `Matchday ${leader.playedGames}: ${top.map((row) => `${row.name} ${row.points}`).join(", ")}`,
-    matchday: leader.playedGames,
+    cardLine: `Matchday ${matchday}: ${top.map((row) => `${row.name} ${row.points}`).join(", ")}`,
+    matchday,
     top,
     summary: scorer
       ? `${leaderLine} ${scorer.name} leads the scorers with ${scorer.goals}.`

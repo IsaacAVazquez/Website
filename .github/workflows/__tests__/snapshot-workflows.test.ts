@@ -239,6 +239,17 @@ describe("snapshot refresh workflow infrastructure", () => {
     }
   });
 
+  it("pushes the verified SpaceX board before the image step can fail the job", () => {
+    const workflow = fs.readFileSync(path.join(workflowsDir, "update-spacex.yml"), "utf8");
+    const verify = workflow.indexOf("npx tsx scripts/verifyDataRefresh.ts spacex");
+    const boardCommit = workflow.indexOf("- name: Commit and push the verified launch board");
+    const images = workflow.indexOf("run: npm run update:spacex-images");
+    expect(verify).toBeGreaterThan(-1);
+    expect(boardCommit).toBeGreaterThan(verify);
+    expect(images).toBeGreaterThan(boardCommit);
+    expect(workflow.slice(boardCommit, images)).toContain("src/data/spacexSnapshot.generated.json");
+  });
+
   it("holds fantasy source freshness and top-board ADP coverage to the UI contract", () => {
     const workflow = fs.readFileSync(
       path.join(workflowsDir, "update-fantasy.yml"),

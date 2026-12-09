@@ -1,4 +1,9 @@
-import { FANTASY_SCORING_LABELS, type FantasyRouteScoring } from "@/lib/fantasy";
+import {
+  FANTASY_ACTUAL_POSITIONS,
+  FANTASY_SCORING_LABELS,
+  type FantasyRouteScoring,
+} from "@/lib/fantasy";
+import { logger } from "@/lib/logger";
 import { getCurrentDraftSeason, type FantasySnapshotStaleness } from "@/lib/fantasyUtils";
 import type { Position } from "@/types";
 
@@ -197,6 +202,10 @@ function normalizePlayer(raw: unknown, label: string): FantasyWeeklyPlayer {
   if (!id || !name || !Number.isFinite(rank) || rank <= 0) {
     throw new Error(`Weekly fantasy snapshot ${label} is missing an id, name, or rank.`);
   }
+  const position = String(record.position ?? "").toUpperCase();
+  if (!(FANTASY_ACTUAL_POSITIONS as readonly string[]).includes(position)) {
+    throw new Error(`Weekly fantasy snapshot ${label} has an invalid position.`);
+  }
 
   const optionalNumber = (key: string): number | undefined => {
     const value = record[key];
@@ -208,26 +217,20 @@ function normalizePlayer(raw: unknown, label: string): FantasyWeeklyPlayer {
   const ownership = optionalNumber("ownership");
   const opponent = typeof record.opponent === "string" ? record.opponent.trim() : "";
 
-  return {
+  const player: FantasyWeeklyPlayer = {
     id,
     name,
     team: typeof record.team === "string" && record.team.trim() ? record.team.trim() : "FA",
-    position: String(record.position ?? "").toUpperCase() as Position,
+    position: position as Position,
     rank,
-    ...(optionalNumber("rankAverage") !== undefined
-      ? { rankAverage: optionalNumber("rankAverage") }
-      : {}),
-    ...(optionalNumber("positionRank") !== undefined
-      ? { positionRank: optionalNumber("positionRank") }
-      : {}),
-    ...(optionalNumber("standardDeviation") !== undefined
-      ? { standardDeviation: optionalNumber("standardDeviation") }
-      : {}),
-    ...(optionalNumber("minRank") !== undefined ? { minRank: optionalNumber("minRank") } : {}),
-    ...(optionalNumber("maxRank") !== undefined ? { maxRank: optionalNumber("maxRank") } : {}),
-    ...(opponent ? { opponent } : {}),
-    ...(ownership !== undefined && ownership >= 0 && ownership <= 100 ? { ownership } : {}),
   };
+  for (const key of ["rankAverage", "positionRank", "standardDeviation", "minRank", "maxRank"] as const) {
+    const value = optionalNumber(key);
+    if (value !== undefined) player[key] = value;
+  }
+  if (opponent) player.opponent = opponent;
+  if (ownership !== undefined && ownership >= 0 && ownership <= 100) player.ownership = ownership;
+  return player;
 }
 
 function normalizeSource(raw: unknown, label: string): FantasyWeeklyBoardSource {
@@ -315,7 +318,10 @@ export function normalizeFantasyWeeklySnapshot(raw: unknown): FantasyWeeklySnaps
           boardFields.restOfSeasonSource,
           `${scoring}.restOfSeason`
         );
-      } catch {
+      } catch (error) {
+        logger.warn(
+          `Dropped the ${scoring} rest-of-season board: ${error instanceof Error ? error.message : String(error)}`
+        );
         delete boards[scoring].restOfSeason;
         delete boards[scoring].restOfSeasonSource;
       }

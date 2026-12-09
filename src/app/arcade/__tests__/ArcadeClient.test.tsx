@@ -42,6 +42,7 @@ describe("ArcadeClient", () => {
 
   afterEach(() => {
     jest.useRealTimers();
+    jest.restoreAllMocks();
     cleanup();
   });
 
@@ -115,6 +116,9 @@ describe("ArcadeClient", () => {
   });
 
   it("leaves a digit typed in a field to the field while a run is live", () => {
+    // Pins the round to a target in cell 5 with no decoy. A random decoy in a
+    // lower cell would take the 1-to-9 sweep below as a miss first.
+    jest.spyOn(Math, "random").mockReturnValue(0.5);
     boot();
     start();
     act(() => jest.advanceTimersByTime(400));

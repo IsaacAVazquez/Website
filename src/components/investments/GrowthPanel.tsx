@@ -26,10 +26,11 @@ function extractMetrics(raw: unknown): { label: string; growth: number }[] {
     return raw
       .map((r: GrowthRecord) => {
         const label = String(r.metric ?? r.reportDate ?? "");
-        const growth = Number(r.yoyGrowth ?? r.value ?? 0);
+        // A row with no figure is dropped rather than drawn as 0%.
+        const growth = Number(r.yoyGrowth ?? r.value ?? NaN);
         return { label, growth };
       })
-      .filter((r) => r.label && !isNaN(r.growth));
+      .filter((r) => r.label && Number.isFinite(r.growth));
   }
 
   // Object of { metric: growthValue }

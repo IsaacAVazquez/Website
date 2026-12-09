@@ -124,7 +124,7 @@ export const FANTASY_SCORING_LABELS: Record<FantasyRouteScoring, string> = {
 };
 
 const FANTASY_SNAPSHOT_POSITIONS: FantasySnapshotPosition[] = ["QB", "RB", "WR", "TE", "FLEX", "K", "DST"];
-const FANTASY_ACTUAL_POSITIONS = ["QB", "RB", "WR", "TE", "K", "DST"] as const;
+export const FANTASY_ACTUAL_POSITIONS = ["QB", "RB", "WR", "TE", "K", "DST"] as const;
 const FANTASY_FLEX_POSITIONS = ["RB", "WR", "TE"] as const;
 type FantasyActualPosition = (typeof FANTASY_ACTUAL_POSITIONS)[number];
 
@@ -825,10 +825,9 @@ export function normalizeFantasySnapshot(
     schemaVersion: FANTASY_SNAPSHOT_SCHEMA_VERSION,
     season: typeof input.season === "number" ? input.season : 0,
     week: typeof input.week === "number" ? input.week : 0,
-    generatedAt:
-      typeof input.generatedAt === "string" && input.generatedAt
-        ? input.generatedAt
-        : new Date().toISOString(),
+    // A missing or unparseable build date reads as the epoch, so it rates stale
+    // rather than built right now, the same fallback the weekly reader uses.
+    generatedAt: normalizeOptionalTimestamp(input.generatedAt) ?? new Date(0).toISOString(),
     upstreamUpdatedAt,
     scoringFormat: routeScoringToScoringFormat(scoring),
     source:

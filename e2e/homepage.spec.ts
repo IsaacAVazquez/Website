@@ -23,10 +23,9 @@ test.describe('Homepage', () => {
 
     await expect(page.locator('.c97-page')).toBeVisible()
     await expect(
-      page.getByRole('heading', {
-        level: 1,
-        name: /second-year MBA at Berkeley Haas, moving into product/i,
-      })
+      // The hero claim is the page's one h1. Its wording is time-bound copy
+      // that gets rewritten, so the test holds the structure, not the sentence.
+      page.getByRole('heading', { level: 1 })
     ).toBeVisible()
   })
 
@@ -51,10 +50,9 @@ test.describe('Homepage', () => {
     await page.goto('/')
 
     await expect(
-      page.getByRole('heading', {
-        level: 1,
-        name: /second-year MBA at Berkeley Haas, moving into product/i,
-      })
+      // The hero claim is the page's one h1. Its wording is time-bound copy
+      // that gets rewritten, so the test holds the structure, not the sentence.
+      page.getByRole('heading', { level: 1 })
     ).toBeVisible()
     // The primary CTAs sit directly under the hero claim.
     await expect(page.getByRole('link', { name: /see the work/i }).first()).toBeVisible()
@@ -86,10 +84,7 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
 
-    const heroHeading = page.getByRole('heading', {
-      level: 1,
-      name: /second-year MBA at Berkeley Haas, moving into product/i,
-    })
+    const heroHeading = page.getByRole('heading', { level: 1 })
     await expect(heroHeading).toBeVisible()
 
     // The whole heading box must fit inside the initial 844px viewport —

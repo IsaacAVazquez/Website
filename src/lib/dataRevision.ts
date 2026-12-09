@@ -44,6 +44,8 @@ export function createDataLedgerRevision(
   );
 }
 
+const FUTURE_TOLERANCE_MS = 5 * 60 * 1000;
+
 export function getDataDeliveryStatus(
   sourceAsOf: string | null,
   maxAgeMs: number,
@@ -58,9 +60,12 @@ export function getDataDeliveryStatus(
     return { status: "unavailable", ageSeconds: null };
   }
 
-  const ageMs = Math.max(0, now - sourceTime);
+  // Same rule as scripts/verifyDataRefresh.ts: a source time more than five
+  // minutes ahead of the clock is not trusted as fresh.
+  const rawAgeMs = now - sourceTime;
+  const ageMs = Math.max(0, rawAgeMs);
   return {
-    status: ageMs <= maxAgeMs ? "fresh" : "stale-fallback",
+    status: rawAgeMs >= -FUTURE_TOLERANCE_MS && ageMs <= maxAgeMs ? "fresh" : "stale-fallback",
     ageSeconds: Math.floor(ageMs / 1000),
   };
 }

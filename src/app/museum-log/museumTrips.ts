@@ -1,6 +1,6 @@
 import type { Museum, MuseumExhibit } from "@/types/museum";
 import type { Trip } from "@/types/travel";
-import { createActivity } from "@/lib/travelPlanner";
+import { addStopToTrip } from "@/lib/travelPlanner";
 
 export function isMuseumTripDate(value: string): boolean {
   return (
@@ -29,39 +29,21 @@ export function addMuseumToTrip(
   museum: Museum,
   date: string,
 ): Trip {
-  if (
-    !isMuseumTripDate(date) ||
-    date < trip.startDate ||
-    date > trip.endDate ||
-    trip.activities.some(
-      (activity) =>
-        activity.date === date &&
-        activity.title === museum.name &&
-        activity.location === museum.city,
-    )
-  )
-    return trip;
-  return {
-    ...trip,
-    activities: [
-      ...trip.activities,
-      createActivity({
-        title: museum.name,
-        date,
-        time: "",
-        endTime: "",
-        location: museum.city,
-        category: "sight",
-        cost: null,
-        notes: [
-          museum.websiteUrl,
-          museum.admissionUSD === null
-            ? "Listed general admission is free. Verify before visiting."
-            : `Catalog general admission is USD ${museum.admissionUSD}. Check the current ticket price before budgeting.`,
-        ]
-          .filter(Boolean)
-          .join("\n"),
-      }),
-    ],
-  };
+  return addStopToTrip(
+    trip,
+    {
+      title: museum.name,
+      location: museum.city,
+      category: "sight",
+      notes: [
+        museum.websiteUrl,
+        museum.admissionUSD === null
+          ? "Listed general admission is free. Verify before visiting."
+          : `Catalog general admission is USD ${museum.admissionUSD}. Check the current ticket price before budgeting.`,
+      ]
+        .filter(Boolean)
+        .join("\n"),
+    },
+    date,
+  );
 }

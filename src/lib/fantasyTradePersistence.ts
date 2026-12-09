@@ -26,12 +26,6 @@ export interface FantasyTradePersistenceState extends FantasyTradePersistenceCon
   getPlayerIds: string[];
 }
 
-export interface FantasyTradePersistenceRead {
-  state: FantasyTradePersistenceState;
-  persistenceStatus: PersistenceStatus;
-  source: "empty" | "valid" | "invalid";
-}
-
 /**
  * Whether a value can scope a trade-calculator storage key. Exported so the
  * route can validate a snapshot's season BEFORE building the key: the lenient
@@ -187,19 +181,12 @@ export function serializeFantasyTradePersistenceState(
 /** Read and validate the state for one season-and-scoring calculator scope. */
 export function readFantasyTradePersistence(
   context: FantasyTradePersistenceContext,
-): FantasyTradePersistenceRead {
-  const key = getFantasyTradeStorageKey(context);
-  const result = readValidatedBrowserStorage(
-    key,
+) {
+  return readValidatedBrowserStorage(
+    getFantasyTradeStorageKey(context),
     (value) => repairFantasyTradePersistenceState(value, context) ?? undefined,
     () => createFantasyTradePersistenceState(context),
   );
-
-  return {
-    state: result.value,
-    persistenceStatus: result.persistenceStatus,
-    source: result.source,
-  };
 }
 
 /** Canonically serialize and persist a calculator state, including same-tab notification. */

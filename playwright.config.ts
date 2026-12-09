@@ -60,9 +60,11 @@ export default defineConfig({
      Next.js server do not starve each other; Chromium shards retain four. */
   workers: IS_CI_FULL_MATRIX ? 1 : IS_CI ? 4 : 2,
 
-  /* Reporter: list output in CI logs (useful for triage), html locally. */
+  /* Reporter: list output in CI logs (useful for triage), html locally. The
+     github reporter annotates the run with each failure and each test that
+     only passed on retry, so a flake shows on a green run's summary page. */
   reporter: IS_CI
-    ? [['list'], ['html', { open: 'never' }]]
+    ? [['list'], ['github'], ['html', { open: 'never' }]]
     : [['html', { open: 'never' }]],
 
   /* Test timeout — production server doesn't need the dev cold-start budget. */

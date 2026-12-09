@@ -4,8 +4,10 @@ test.describe("Footer CTA cleanup", () => {
   test("uses the Catalog 97 footer after the homepage closing statement", async ({ page }) => {
     await page.goto("/");
 
+    // The closing statement's sentence is time-bound copy, so the test finds
+    // the band by its contact link rather than by the words above it.
     await expect(
-      page.getByText(/hiring for a product role or want to compare notes/i)
+      page.getByRole("main").getByRole("link", { name: "Get in touch", exact: true })
     ).toBeVisible();
 
     const footer = page.getByRole("contentinfo", { name: "Site footer" });

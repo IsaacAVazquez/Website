@@ -29,6 +29,7 @@ import {
   formatUpdatedAt,
   getCurrentDraftSeason,
   getFantasyAdpFreshness,
+  getFantasyStaleDays,
   getNflRegularSeasonWeek,
   getSnapshotStaleness,
   type FantasySnapshotStaleness,
@@ -475,7 +476,7 @@ export function TradeCalculatorClient() {
               <>
                 This calculator prices a preseason draft market, and the mock-draft feed behind it{" "}
                 {marketDate
-                  ? `last sampled real drafts on ${marketDate}, which is past the four-day window the estimate needs, so`
+                  ? `last sampled real drafts on ${marketDate}, which is past the ${getFantasyStaleDays()}-day window the estimate needs, so`
                   : "has no dated sample, so"}{" "}
                 the verdict is withheld. I would rather it say nothing than say something I cannot
                 support.{" "}
