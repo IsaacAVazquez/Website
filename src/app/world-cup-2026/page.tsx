@@ -43,11 +43,7 @@ export default async function WorldCupPage({ searchParams }: WorldCupPageProps) 
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (
-            generateBreadcrumbStructuredData(breadcrumbs) as {
-              itemListElement: object[];
-            }
-          ).itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
       <StructuredData

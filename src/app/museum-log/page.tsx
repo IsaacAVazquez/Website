@@ -43,8 +43,7 @@ export default async function MuseumLogPage({ searchParams }: MuseumLogPageProps
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (generateBreadcrumbStructuredData(breadcrumbs) as { itemListElement: object[] })
-            .itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
       <StructuredData

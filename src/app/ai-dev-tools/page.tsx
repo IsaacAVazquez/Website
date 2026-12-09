@@ -36,8 +36,7 @@ export default async function AiDevToolsPage({ searchParams }: AiDevToolsPagePro
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (generateBreadcrumbStructuredData(breadcrumbs) as { itemListElement: object[] })
-            .itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
       <StructuredData

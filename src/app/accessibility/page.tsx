@@ -94,12 +94,10 @@ export default function AccessibilityPage() {
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (
-            generateBreadcrumbStructuredData([
-              { name: "Home", url: "/" },
-              { name: "Accessibility", url: "/accessibility" },
-            ]) as { itemListElement: object[] }
-          ).itemListElement,
+          items: generateBreadcrumbStructuredData([
+            { name: "Home", url: "/" },
+            { name: "Accessibility", url: "/accessibility" },
+          ]).itemListElement,
         }}
       />
 
