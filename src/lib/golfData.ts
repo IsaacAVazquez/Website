@@ -667,7 +667,7 @@ export async function buildGolfSnapshotData(): Promise<GolfSnapshot> {
   }
 
   // ESPN returns competitors in raw response order, so sort ascending by
-  // to-par (lowest score leads) before deriving hero stats and returning, so
+  // to-par (lowest score leads) before returning, so
   // leaderboard[0] is the actual leader. Prefer a numeric finishing position
   // when one parses cleanly; fall back to to-par for ties / unscored players.
   const finishingPosition = (entry: GolfLeaderboardEntry): number => {
@@ -687,15 +687,6 @@ export async function buildGolfSnapshotData(): Promise<GolfSnapshot> {
 
   const summary: GolfSummary = {
     tournament,
-    heroStats: {
-      leaderName: leaderboard[0]?.playerName ?? null,
-      leaderScore: leaderboard[0]?.totalToPar ?? null,
-      playersUnderPar: leaderboard.filter((entry) => entry.totalToPar < 0).length,
-      cutLine: tournament.cutLine,
-      cutState: tournament.cutState,
-      cutCount: tournament.cutCount,
-      fieldSize: tournament.fieldSize,
-    },
     leaderboard,
     players,
   };

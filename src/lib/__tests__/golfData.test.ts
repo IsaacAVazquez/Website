@@ -181,14 +181,12 @@ describe("buildGolfSnapshotData", () => {
 
     // Leaderboard is sorted by finishing position; leader is Scheffler.
     expect(summary.leaderboard[0].playerName).toBe("Scottie Scheffler");
-    expect(summary.heroStats.leaderName).toBe("Scottie Scheffler");
-    expect(summary.heroStats.fieldSize).toBe(5);
 
     // To-par is the stroke total less par for the rounds played, 132 - 72 * 2.
     expect(summary.leaderboard.map((entry) => entry.totalToPar)).toEqual([-12, -10, -10, 2, 0]);
 
     // Three of the five are under par, and the player yet to start is not.
-    expect(summary.heroStats.playersUnderPar).toBe(3);
+    expect(summary.leaderboard.filter((entry) => entry.totalToPar < 0)).toHaveLength(3);
 
     // Per-player snapshots are keyed by slug and carry round-by-round detail.
     const scheffler = playerSnapshots["scottie-scheffler"];
@@ -893,7 +891,6 @@ describe("buildGolfSnapshotData cut line", () => {
 
     const { summary } = await buildGolfSnapshotData();
     expect(summary.tournament?.cutLine).toBe(-3);
-    expect(summary.heroStats.cutLine).toBe(-3);
   });
 
   it("reports a null cut line for a genuine no-cut event", async () => {

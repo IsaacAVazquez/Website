@@ -92,11 +92,12 @@ export async function buildGolfSnapshot(
   writeFileAtomic(outPath, output);
 
   const tournament = snapshot.summary.tournament;
+  const leader = snapshot.summary.leaderboard[0];
   console.log(
     `⛳ Done. ${tournament?.name ?? "Unknown event"} — ` +
       `${snapshot.summary.leaderboard.length} players, leader ` +
-      `${snapshot.summary.heroStats.leaderName ?? "?"} ` +
-      `(${snapshot.summary.heroStats.leaderScore ?? "?"}).`
+      `${leader?.playerName ?? "?"} ` +
+      `(${leader?.totalToPar ?? "?"}).`
   );
 }
 
