@@ -77,14 +77,8 @@ async function main() {
   const output = JSON.stringify(snapshot, null, 2) + "\n";
   writeFileAtomic(outPath, output);
 
-  const fixtureCount = snapshot.leagues.reduce((sum, league) => sum + league.fixtures.length, 0);
-  const oddsCount = snapshot.leagues.reduce(
-    (sum, league) =>
-      sum + league.fixtures.reduce((inner, fixture) => inner + fixture.odds.length, 0),
-    0,
-  );
   console.log(
-    `⚽ Score-pools snapshot written: ${snapshot.leagues.length} league(s), ${fixtureCount} fixture(s), ${oddsCount} odds snapshot(s).`,
+    `⚽ Score-pools snapshot written: ${snapshot.leagues.length} league(s), ${quality.fixtures} fixture(s), ${quality.odds} odds snapshot(s).`,
   );
   for (const league of snapshot.leagues) {
     for (const note of league.notes) {
