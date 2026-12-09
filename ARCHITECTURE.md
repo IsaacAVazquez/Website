@@ -254,7 +254,7 @@ The system is token-driven:
 - deployed on Netlify, though Netlify's own git integration does not build production. `.github/workflows/publish-data.yml` builds and uploads it with one `netlify deploy --prod` command on every push to `main` without `[skip ci]`, at 01:15, 07:15, 13:15, and 19:15 UTC, and on manual dispatch, and `scripts/ci/netlify-ignore.sh` cancels Netlify's own builds of `main` and `dependabot/*` branches, so human pull requests still get a Netlify deploy preview
 - build command comes from `netlify.toml`
 - production builds consume committed snapshots without running data refreshes, and the refresh workflows commit with `[skip ci]`, so refreshed data goes live at the next scheduled `publish-data.yml` run
-- `postbuild` runs `scripts/generatePublicSitemap.mjs`, then `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`), then `scripts/patch-nft-sharp.mjs`
+- `postbuild` runs `scripts/generatePublicSitemap.mjs`, then `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`)
 - `next.config.mjs` handles redirects, response headers (including CDN caching for the pages in `cdnCachedPages`), tracing exclusions, image config, `optimizePackageImports` for `lucide-react` and `d3`, and hash-validated webpack snapshots for production builds
 - `netlify/functions/` holds two scheduled functions, `refresh-polling.ts` (every six hours) and `refresh-frontier-models.ts` (daily at 07:30 UTC), which write fresh snapshots to Netlify Blobs through `src/lib/netlifyBlobs.ts`
 

@@ -159,7 +159,7 @@ npm run update:spacex-images
 npm run update:article-images
 ```
 
-Football refreshes run through their explicit update commands and scheduled workflows; production builds only consume committed snapshots. `postbuild` runs `scripts/generatePublicSitemap.mjs`, `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`), and `scripts/patch-nft-sharp.mjs`.
+Football refreshes run through their explicit update commands and scheduled workflows; production builds only consume committed snapshots. `postbuild` runs `scripts/generatePublicSitemap.mjs` and `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`).
 
 ---
 

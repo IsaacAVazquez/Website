@@ -10,7 +10,7 @@
     "update:football": "npm run update:premier-league && sleep 30 && npm run update:la-liga",
     "build": "next build --webpack",
     "build:fantasy-companion": "vite build --config extension/vite.config.ts && node scripts/buildFantasyCompanionExtension.mjs",
-    "postbuild": "npm run generate:sitemap && npm run build:llms && node scripts/patch-nft-sharp.mjs",
+    "postbuild": "npm run generate:sitemap && npm run build:llms",
     "start": "next start",
     "lint": "eslint src scripts extension netlify e2e __tests__ '*.{js,ts}' --ignore-pattern extension/dist",
     "typecheck": "next typegen --webpack && tsc --noEmit --pretty false",

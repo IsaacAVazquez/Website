@@ -267,7 +267,7 @@ The root layout provides the baseline for every page:
 
 ## Sitemap — `scripts/generatePublicSitemap.mjs` + `src/lib/sitemap.js`
 
-Runs automatically as the first `postbuild` step (`npm run generate:sitemap && npm run build:llms && node scripts/patch-nft-sharp.mjs`) and writes `public/sitemap.xml`. The snapshot refresh workflows also regenerate it through `scripts/ci/commit-and-push-snapshot.sh` and commit it with each changed snapshot, so snapshot-dated `lastmod` values move with the data.
+Runs automatically as the first `postbuild` step (`npm run generate:sitemap && npm run build:llms`) and writes `public/sitemap.xml`. The snapshot refresh workflows also regenerate it through `scripts/ci/commit-and-push-snapshot.sh` and commit it with each changed snapshot, so snapshot-dated `lastmod` values move with the data.
 
 `scripts/generatePublicSitemap.mjs` writes `PUBLIC_SITEMAP_ENTRIES` from `src/lib/sitemap.js`, prefixing each path with `SITE_URL` (default `https://isaacvazquez.com`). The file lists them in the order `src/lib/sitemap.js` returns them, which is alphabetical by path, under the one sitemap namespace. `src/lib/sitemap.js` walks every `page.tsx` under `src/app`, skipping `api/` and `_`-prefixed folders, and lists each page unless it opts out, either with `noIndex: true` (or `index: false`) in its metadata or by rendering nothing but a redirect. Dynamic segments come from their own builders. Run `npm run generate:sitemap` after any change that alters an entry, such as a new or removed page or post, a post date, a snapshot refresh, or a row in `STATIC_ROUTE_LASTMOD` or `CHANGEFREQ_BY_ROUTE`, because the consistency test compares the committed file.
 

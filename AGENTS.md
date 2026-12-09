@@ -364,7 +364,7 @@ The MLB, NBA, NFL, golf, and World Cup dashboards read committed JSON snapshots 
 
 - `npm run build` runs `next build --webpack` and npm `postbuild`; it does not refresh data
 - `npm run typecheck` runs the standalone TypeScript gate enforced by CI
-- `postbuild` runs `npm run generate:sitemap` (`scripts/generatePublicSitemap.mjs`, which writes `public/sitemap.xml`), then `npm run build:llms` (`scripts/buildLlmsFull.mjs`, which writes `public/llms-full.txt`), then `scripts/patch-nft-sharp.mjs`
+- `postbuild` runs `npm run generate:sitemap` (`scripts/generatePublicSitemap.mjs`, which writes `public/sitemap.xml`), then `npm run build:llms` (`scripts/buildLlmsFull.mjs`, which writes `public/llms-full.txt`)
 - `public/sitemap.xml` and `public/llms-full.txt` are committed files, and `src/lib/__tests__/sitemap-consistency.test.ts` fails when the committed sitemap lags `src/lib/sitemap.js`
 - `npm run analyze` enables bundle analysis and still runs the npm `postbuild` hook
 - `npm run build:analyze` runs `ANALYZE=true next build --webpack` directly and skips npm `postbuild`
