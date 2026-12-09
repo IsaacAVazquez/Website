@@ -33,13 +33,6 @@ const baseLinks = {
   article: null,
   wikipedia: null,
   presskit: null,
-  redditLaunch: null,
-  redditCampaign: null,
-  redditMedia: null,
-  youtubeId: null,
-  patchSmall: null,
-  patchLarge: null,
-  flickrOriginal: [],
 };
 
 const launchCard: MissionLaunchCard = {
@@ -50,8 +43,6 @@ const launchCard: MissionLaunchCard = {
   success: true,
   details: "Crewed demo mission",
   dateUtc: "2020-05-30T19:22:00.000Z",
-  dateUnix: 1590866520,
-  dateLocal: "2020-05-30T15:22:00-04:00",
   datePrecision: "hour",
   tbd: false,
   net: false,
@@ -60,9 +51,7 @@ const launchCard: MissionLaunchCard = {
   launchpadLocation: "Cape Canaveral, Florida",
   patchImage: "https://images.example.com/demo-2-patch.png",
   vehicleImage: "https://images.example.com/demo-2-vehicle.png",
-  crewCount: 2,
   payloadCount: 1,
-  capsuleCount: 1,
   coreCount: 1,
   hasExactTime: true,
   isStaleSchedule: false,

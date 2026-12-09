@@ -246,8 +246,6 @@ describe("spacexData image normalization", () => {
     const launches = await getMissionLaunchCards("upcoming", 1);
 
     expect(launches[0]?.patchImage).toBeNull();
-    expect(launches[0]?.links.patchSmall).toBeNull();
-    expect(launches[0]?.links.patchLarge).toBeNull();
     expect(launches[0]?.vehicleImage).toBe("https://images.example.com/launch-photo.png");
   });
 
@@ -299,8 +297,6 @@ describe("spacexData image normalization", () => {
       success: null,
       details: "Snapshot launch detail",
       dateUtc: "2027-05-02T11:55:10Z",
-      dateUnix: 1809258910,
-      dateLocal: "2027-05-02T11:55:10Z",
       datePrecision: "hour",
       tbd: false,
       net: true,
@@ -309,9 +305,7 @@ describe("spacexData image normalization", () => {
       launchpadLocation: "Cape Canaveral, Florida",
       patchImage: "/data/spacex/images/snapshot-patch.png",
       vehicleImage: "/data/spacex/images/snapshot-vehicle.png",
-      crewCount: 0,
       payloadCount: 1,
-      capsuleCount: 0,
       coreCount: 1,
       hasExactTime: true,
       isStaleSchedule: false,
@@ -320,13 +314,6 @@ describe("spacexData image normalization", () => {
         article: null,
         wikipedia: null,
         presskit: null,
-        redditLaunch: null,
-        redditCampaign: null,
-        redditMedia: null,
-        youtubeId: null,
-        patchSmall: "/data/spacex/images/snapshot-patch.png",
-        patchLarge: "/data/spacex/images/snapshot-patch.png",
-        flickrOriginal: [],
       },
     } satisfies MissionLaunchCard;
     const snapshotSummary: MissionControlSummary = {
@@ -384,8 +371,6 @@ describe("spacexData image normalization", () => {
       success: null,
       details: "Snapshot launch detail",
       dateUtc: "2027-05-02T11:55:10Z",
-      dateUnix: 1809258910,
-      dateLocal: "2027-05-02T11:55:10Z",
       datePrecision: "hour",
       tbd: false,
       net: true,
@@ -394,9 +379,7 @@ describe("spacexData image normalization", () => {
       launchpadLocation: "Cape Canaveral, Florida",
       patchImage: null,
       vehicleImage: "/data/spacex/images/vehicle.png",
-      crewCount: 0,
       payloadCount: 1,
-      capsuleCount: 0,
       coreCount: 1,
       hasExactTime: true,
       isStaleSchedule: false,
@@ -405,13 +388,6 @@ describe("spacexData image normalization", () => {
         article: null,
         wikipedia: null,
         presskit: null,
-        redditLaunch: null,
-        redditCampaign: null,
-        redditMedia: null,
-        youtubeId: null,
-        patchSmall: null,
-        patchLarge: null,
-        flickrOriginal: [],
       },
     } satisfies MissionLaunchCard;
 
@@ -451,10 +427,6 @@ describe("spacexData image normalization", () => {
 
     expect(launches[0]?.patchImage).toBe("/data/spacex/images/mission-patch.png");
     expect(launches[0]?.vehicleImage).toBe("/data/spacex/images/launch-photo.png");
-    expect(launches[0]?.links.patchSmall).toBe("/data/spacex/images/mission-patch.png");
-    expect(launches[0]?.links.flickrOriginal).toEqual([
-      "/data/spacex/images/launch-photo.png",
-    ]);
   });
 
   it("rewrites mapped detail images while keeping unknown remote images unchanged", async () => {
@@ -1261,7 +1233,6 @@ describe("spacexData launch normalization", () => {
     expect(card.name).toBe(baseLaunch.name);
     expect(card.flightNumber).toBe(baseLaunch.orbital_launch_attempt_count);
     expect(card.dateUtc).toBe("2026-10-01T00:00:00Z");
-    expect(card.dateUnix).toBe(Date.parse("2026-10-01T00:00:00Z") / 1000);
     expect(card.net).toBe(false);
     expect(card.payloadCount).toBeNull();
 
@@ -1305,9 +1276,7 @@ describe("spacexData launch normalization", () => {
         spacecraft_stage: { ...baseSpacecraftStage, launch_crew: crew },
       },
     });
-    expect(card.crewCount).toBe(4);
     expect(card.payloadCount).toBe(4);
-    expect(card.capsuleCount).toBe(1);
   });
 
   it("falls back to stage records at the launch root when rocket carries none", async () => {
@@ -1318,8 +1287,7 @@ describe("spacexData launch normalization", () => {
       spacecraft_stage: { ...baseSpacecraftStage, launch_crew: crew },
     });
     expect(card.coreCount).toBe(2);
-    expect(card.crewCount).toBe(4);
-    expect(card.capsuleCount).toBe(1);
+    expect(card.payloadCount).toBe(4);
   });
 
   it("prefers official webcasts and mission articles and finds press kits and program art", async () => {
@@ -1348,14 +1316,13 @@ describe("spacexData launch normalization", () => {
     });
 
     expect(card.links.webcast).toBe("https://youtu.be/OFFICIAL99");
-    expect(card.links.youtubeId).toBe("OFFICIAL99");
     expect(card.links.article).toBe("https://www.spacex.com/launches/mission");
     expect(card.links.presskit).toBe("https://example.com/files/press-kit.pdf");
     expect(card.links.wikipedia).toBe("https://en.wikipedia.org/wiki/Commercial_Crew_Program");
     expect(card.patchImage).toBe("https://images.example.com/program-patch.png");
   });
 
-  it("falls back to the highest-priority links and reports no YouTube id for other hosts", async () => {
+  it("falls back to the highest-priority links", async () => {
     const card = await cardFor({
       mission_patches: [],
       program: [],
@@ -1371,7 +1338,6 @@ describe("spacexData launch normalization", () => {
     });
 
     expect(card.links.webcast).toBe("https://video.example.com/stream");
-    expect(card.links.youtubeId).toBeNull();
     expect(card.links.article).toBe("https://example.com/story");
     expect(card.links.presskit).toBeNull();
     expect(card.links.wikipedia).toBe("https://en.wikipedia.org/wiki/ESA");
@@ -1467,7 +1433,6 @@ describe("spacexData launch normalization", () => {
       name: "Falcon 9 Block 5",
       type: "Block 5",
       active: true,
-      boosters: 0,
       costPerLaunch: 52000000,
       successRatePct: 100,
       massKg: 549000,
@@ -1587,13 +1552,10 @@ describe("spacexData launch normalization", () => {
       id: null,
       type: "Falcon",
       active: false,
-      boosters: 2,
-      stages: 2,
       costPerLaunch: null,
       successRatePct: null,
       massKg: 1420000,
       company: "SpaceX",
-      country: null,
     });
 
     const noPending = await detailFor({
@@ -1602,7 +1564,6 @@ describe("spacexData launch normalization", () => {
     expect(noPending.rocket?.active).toBeNull();
     expect(noPending.rocket?.massKg).toBeNull();
     expect(noPending.rocket?.successRatePct).toBeNull();
-    expect(noPending.rocket?.stages).toBeNull();
 
     const noRocket = await detailFor({ rocket: null });
     expect(noRocket.rocket).toBeNull();

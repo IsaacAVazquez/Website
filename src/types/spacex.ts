@@ -12,13 +12,6 @@ export interface MissionLinkSet {
   article: string | null;
   wikipedia: string | null;
   presskit: string | null;
-  redditLaunch: string | null;
-  redditCampaign: string | null;
-  redditMedia: string | null;
-  youtubeId: string | null;
-  patchSmall: string | null;
-  patchLarge: string | null;
-  flickrOriginal: string[];
 }
 
 export interface MissionLaunchCard {
@@ -29,8 +22,6 @@ export interface MissionLaunchCard {
   success: boolean | null;
   details: string | null;
   dateUtc: string;
-  dateUnix: number | null;
-  dateLocal: string | null;
   datePrecision: string;
   tbd: boolean;
   net: boolean;
@@ -39,10 +30,8 @@ export interface MissionLaunchCard {
   launchpadLocation: string | null;
   patchImage: string | null;
   vehicleImage: string | null;
-  crewCount: number;
   /** Null when Launch Library publishes no count for the mission. */
   payloadCount: number | null;
-  capsuleCount: number;
   coreCount: number;
   hasExactTime: boolean;
   isStaleSchedule: boolean;
@@ -151,13 +140,10 @@ export interface MissionRocket {
   name: string | null;
   type: string | null;
   active: boolean | null;
-  boosters: number | null;
-  stages: number | null;
   costPerLaunch: number | null;
   successRatePct: number | null;
   firstFlight: string | null;
   company: string | null;
-  country: string | null;
   description: string | null;
   wikipedia: string | null;
   heightMeters: number | null;
