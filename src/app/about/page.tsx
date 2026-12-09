@@ -1,6 +1,6 @@
 import { AIStructuredData } from "@/components/AIStructuredData";
 import { constructMetadata } from "@/lib/seo";
-import { profile, profileSameAs } from "@/lib/profile";
+import { profilePageSchema } from "@/lib/profile";
 import { Catalog97About } from "@/components/catalog97/Catalog97About";
 import { ABOUT_FAQ } from "@/constants/aboutFaq";
 
@@ -32,30 +32,10 @@ export default function AboutPage() {
       <AIStructuredData
         schema={{
           type: "ProfilePage",
-          data: {
-            url: "https://isaacvazquez.com/about",
-            lastReviewed: "2026-10-19",
-            description:
-              "Isaac Vazquez is a second-year Berkeley Haas MBA candidate moving into product, with six years in campaign data and QA and a summer 2026 growth internship at Juno.",
-            person: {
-              name: profile.name,
-              jobTitle: profile.fullTitle,
-              description: profile.description,
-              url: "https://isaacvazquez.com/about",
-              email: profile.email,
-              sameAs: profileSameAs,
-              knowsAbout: profile.knowsAbout,
-              affiliation: [
-                {
-                  "@type": "CollegeOrUniversity",
-                  name: profile.education[0].name,
-                  description: profile.education[0].description,
-                  url: profile.education[0].url,
-                },
-              ],
-              alumniOf: [profile.education[1]],
-            },
-          },
+          data: profilePageSchema(
+            "https://isaacvazquez.com/about",
+            "Isaac Vazquez is a second-year Berkeley Haas MBA candidate moving into product, with six years in campaign data and QA and a summer 2026 growth internship at Juno.",
+          ),
         }}
       />
 
