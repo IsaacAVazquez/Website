@@ -43,7 +43,7 @@ These are the open items that need Isaac, either because they need an account, a
 
 ## Calls left by the November 3 audit
 
-These come from the triage of every P3 finding the audit's fix passes skipped or only partly fixed, checked against main on 2026-12-09. The working list with the reports behind it is in `.claude/worktrees/audit-data/remaining-reports/` on the Mac the work ran on. The paper palette question belongs here too and is the last item in the section above. The contested findings #703 left and the P2 findings #688 left are in those pull requests' descriptions.
+These come from the triage of every P3 finding the audit's fix passes skipped or only partly fixed, checked against main on 2026-12-09. The reports behind that triage were deleted on 2026-12-10 once this list was taken from them. Three more items came in the same day from a check of this list against the audit, the curated data review in issue #643, the March Madness figure the P3 pass (#700) asked about, and two unused repository secrets. The paper palette question belongs here too and is the last item in the section above. The contested findings #703 left and the P2 findings #688 left are in those pull requests' descriptions.
 
 ### Settings, keys, and checks only I can do
 
@@ -59,6 +59,8 @@ These come from the triage of every P3 finding the audit's fix passes skipped or
 - [ ] May `mjs` and `cjs` files join the lint glob in `eslint.config.mjs` (a file agents are blocked from editing), with whatever the twelve scripts then report fixed in the same pass? The code is at `eslint.config.mjs:10`, audit findings build-tooling#6, build-tooling#27.
 - [ ] May the dead `src/data/backup` ignore come out of `eslint.config.mjs`? The code is at `eslint.config.mjs:7`, audit finding build-tooling#35.
 - [ ] Pin third-party GitHub Actions such as `codecov/codecov-action@v7` to a commit hash and extend the test, or keep major version tags? The code is at `.github/workflows/test.yml:42`, audit finding refresh-platform#3.
+- [ ] Review the curated datasets the weekly check in issue #643 flags. On 2026-12-08 four were past their windows, frontier-models (71 days against 45), ai-dev-tools (70 against 60), food-map (224 against 180), and capital-market-assumptions (414 against 400), and museum-log failed because three of its exhibitions closed after its as-of date. A corrected figure names the page it was read from and the date it was read, and the lane goes green once every dataset is inside its window. The Food Map date is the one P1 the audit's fix passes left. The code is at `scripts/auditCuratedData.ts`, issue #643.
+- [ ] Delete the `FANTASYPROS_API_KEY` and `NETLIFY_BUILD_HOOK` repository secrets? Nothing in the repository reads either one as of 2026-12-10, and the article image refresh stopped calling the build hook in #688. Left by the P3 pass (#700).
 
 ### Product and behaviour
 
@@ -92,6 +94,7 @@ These come from the triage of every P3 finding the audit's fix passes skipped or
 - [ ] The page overflow check is copied across about twelve specs with 0px or 1px tolerance, and one spec renders all 34 portfolio redirects. Share one helper at 1px and test the redirects as redirects only? The code is at `e2e/all-projects.spec.ts:35`, audit finding e2e#13.
 - [ ] Delete `docs/CRON_SETUP.md` and fold its troubleshooting notes into `docs/DATA_UPDATE_OPERATIONS.md` (five docs link to it), or keep it? The code is at `docs/CRON_SETUP.md`, audit finding refresh-platform#27.
 - [ ] On GitHub Trending two handlers scroll a focused filter pill, one to the edge on any focus and one to the centre on keyboard focus. Which resting spot is right, so the other can go? The code is at `github-trending-client.tsx:117`, audit finding tech-news#6.
+- [ ] March Madness now puts Villanova's travel penalty at −6% and Utah State's at −2%, which matches the page's table. Was −9% meant for Villanova? The code is at `src/app/march-madness-2026/march-madness-data.ts:347`, left by the P3 pass (#700).
 
 ### Time zones
 
@@ -125,7 +128,7 @@ These come from the triage of every P3 finding the audit's fix passes skipped or
 
 ### Left by the contested pass and the P2 pass
 
-The contested pass (#703, merged 2026-12-09) and the P2 pass (#688, merged 2026-12-01) left these. Their BART key, score pools keys, Resend keys, and résumé items are already in the sections above. Of the P2 leftovers, the investments fetch crash (#642) is closed and the `generateAIOptimizedMetadata` wrapper is gone from main as of 2026-12-10.
+The contested pass (#703, merged 2026-12-09) and the P2 pass (#688, merged 2026-11-30) left these. Their BART key, score pools keys, Resend keys, and résumé items are already in the sections above. Of the P2 leftovers, the investments fetch crash (#642) is closed and the `generateAIOptimizedMetadata` wrapper is gone from main as of 2026-12-10.
 
 - [ ] Should a score pools refresh whose notes feed comes back empty clear the old injury notes? Today `scorePoolsData.ts:220` keeps the prior notes whenever a run produces none, and `scorePoolsData.test.ts` pins that on purpose. Audit finding score-pools#7.
 - [ ] MLB and NBA put every game that isn't final under upcoming and print only its start time, so a game in progress reads as not started. Drop live games from the list, or print a status line knowing it can be hours old on a six-hourly refresh? The code is at `mlbData.ts:499` and `nbaData.ts:735`, audit finding us-sports#5.

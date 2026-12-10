@@ -66,7 +66,6 @@ const BREAKEVEN_DOMAIN_LOW = 5;
 const BREAKEVEN_DOMAIN_HIGH = 500;
 
 export interface BreakevenScale {
-  domain: { low: number; high: number };
   ticketFraction: number;
   breakevenFraction: number | null;
 }
@@ -82,7 +81,6 @@ export function breakevenScale(avgTicket: number, breakevenTicket: number | null
   const toFraction = (value: number) => Math.min(1, Math.max(0, (value - BREAKEVEN_DOMAIN_LOW) / span));
 
   return {
-    domain: { low: BREAKEVEN_DOMAIN_LOW, high: BREAKEVEN_DOMAIN_HIGH },
     ticketFraction: toFraction(avgTicket),
     breakevenFraction: breakevenTicket !== null ? toFraction(breakevenTicket) : null,
   };
