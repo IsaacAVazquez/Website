@@ -12,6 +12,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - List the calls the November 3 audit left in TODO ([#708](https://github.com/IsaacAVazquez/Website/pull/708)).
 - Mark the Haas Tech Club footer link done in TODO ([#710](https://github.com/IsaacAVazquez/Website/pull/710)).
 - Add the audit items TODO was missing ([#712](https://github.com/IsaacAVazquez/Website/pull/712)).
+- Name in the homepage h1, posted dates on backdated articles, Perplexity correction ([#713](https://github.com/IsaacAVazquez/Website/pull/713)).
 
 ---
 
