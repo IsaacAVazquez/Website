@@ -4,16 +4,16 @@
       "name": "Bay Area Rapid Transit",
       "abbr": "BART",
       "source": "BART public API (api.bart.gov)",
-      "feedTime": "12/09/2026 03:55:02 AM PST",
-      "generatedAt": "2026-12-09T11:55:09.891Z",
+      "feedTime": "12/09/2026 07:32:02 PM PST",
+      "generatedAt": "2026-12-10T03:32:05.825Z",
       "seed": false
     },
     "heroStats": {
       "lineCount": 6,
       "stationCount": 50,
       "activeAdvisories": 1,
-      "elevatorOutages": 1,
-      "trainsTracked": 66
+      "elevatorOutages": 2,
+      "trainsTracked": 483
     },
     "lines": [
       {
@@ -51,7 +51,7 @@
         "routeId": "ROUTE 6",
         "name": "Daly City to Berryessa/North San Jose",
         "colorName": "Green",
-        "hexColor": "#FF9933",
+        "hexColor": "#339933",
         "origin": "DALY",
         "destination": "BERY",
         "stationCount": 22,
@@ -85,7 +85,7 @@
         "routeId": "ROUTE 19",
         "name": "Oakland Int'l Airport OAK to Coliseum",
         "colorName": "Grey",
-        "hexColor": "#FF9933",
+        "hexColor": "#B0BEC7",
         "origin": "OAKL",
         "destination": "OAKL",
         "stationCount": 2,
@@ -99,7 +99,7 @@
         "routeId": "ROUTE 3",
         "name": "Berryessa/North San Jose to Richmond",
         "colorName": "Orange",
-        "hexColor": "#FF0000",
+        "hexColor": "#FF9933",
         "origin": "BERY",
         "destination": "RICH",
         "stationCount": 21,
@@ -832,7 +832,7 @@
     "elevator": [
       {
         "id": "elevator-0",
-        "description": "There is 1 elevator out of service at this time: MCAR: Station - Richmond/Bay Point",
+        "description": "There are 2 elevators out of service at this time: MCAR: Station - Richmond/Bay Point; WARM: Station - West Access Bridge - Street",
         "posted": ""
       }
     ],
@@ -850,9 +850,21 @@
       "name": "Lake Merritt",
       "departures": [
         {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": null,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 58,
+          "minutes": 2,
           "platform": "2",
           "direction": "South",
           "length": 6,
@@ -864,17 +876,125 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 77,
+          "minutes": 5,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 110,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 9,
           "platform": "1",
           "direction": "North",
           "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 68,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 20,
+          "platform": "1",
+          "direction": "North",
+          "length": 7,
           "colorName": "GREEN",
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 28,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 48,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 58,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "ftvl": {
       "id": "ftvl",
@@ -882,11 +1002,11 @@
       "name": "Fruitvale",
       "departures": [
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 54,
-          "platform": "2",
-          "direction": "South",
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "North",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -896,17 +1016,137 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 81,
+          "minutes": 8,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 65,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 9,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 12,
           "platform": "1",
           "direction": "North",
           "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "North",
+          "length": 7,
           "colorName": "GREEN",
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 29,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 32,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 43,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 52,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 53,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "cols": {
       "id": "cols",
@@ -916,19 +1156,19 @@
         {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 50,
+          "minutes": 5,
           "platform": "2",
           "direction": "South",
           "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 84,
+          "minutes": 7,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -936,9 +1176,129 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 64,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 16,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 25,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "North",
+          "length": 7,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 30,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 35,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 50,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 55,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "sanl": {
       "id": "sanl",
@@ -948,9 +1308,33 @@
         {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 46,
+          "minutes": 1,
           "platform": "2",
           "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "North",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -960,17 +1344,113 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 88,
+          "minutes": 15,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 63,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 19,
           "platform": "1",
           "direction": "North",
           "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 21,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 26,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 31,
+          "platform": "1",
+          "direction": "North",
+          "length": 7,
           "colorName": "GREEN",
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 36,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 39,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 46,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 59,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "bayf": {
       "id": "bayf",
@@ -978,21 +1458,33 @@
       "name": "Bay Fair",
       "departures": [
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 42,
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 2,
           "platform": "2",
-          "direction": "South",
+          "direction": "North",
           "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 92,
+          "minutes": 15,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1000,9 +1492,117 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 22,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 23,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 32,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 35,
+          "platform": "1",
+          "direction": "North",
+          "length": 7,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 42,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 43,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 52,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "hayw": {
       "id": "hayw",
@@ -1010,11 +1610,35 @@
       "name": "Hayward",
       "departures": [
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 38,
-          "platform": "2",
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 3,
+          "platform": "1",
           "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "North",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1024,17 +1648,41 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 96,
+          "minutes": 23,
           "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 38,
+          "platform": "2",
           "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 58,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "shay": {
       "id": "shay",
@@ -1042,11 +1690,11 @@
       "name": "South Hayward",
       "departures": [
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 34,
-          "platform": "2",
-          "direction": "South",
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "North",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1056,7 +1704,31 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 100,
+          "minutes": 7,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 23,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1064,9 +1736,33 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 34,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 54,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "ucty": {
       "id": "ucty",
@@ -1076,7 +1772,7 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 46,
+          "minutes": 9,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1086,9 +1782,33 @@
           "bikesAllowed": true
         },
         {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 9,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 106,
+          "minutes": 12,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 29,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1096,9 +1816,33 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 29,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 49,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "frmt": {
       "id": "frmt",
@@ -1106,9 +1850,21 @@
       "name": "Fremont",
       "departures": [
         {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 5,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 50,
+          "minutes": 13,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1120,7 +1876,31 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 110,
+          "minutes": 17,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 25,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 33,
           "platform": "1",
           "direction": "North",
           "length": 6,
@@ -1128,9 +1908,21 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 45,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "rock": {
       "id": "rock",
@@ -1138,9 +1930,9 @@
       "name": "Rockridge",
       "departures": [
         {
-          "destination": "Antioch",
-          "destinationAbbr": "ANTC",
-          "minutes": 86,
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 2,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1148,9 +1940,105 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 4,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 233,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 9,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 71,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 28,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 29,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 48,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 49,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 68,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "orin": {
       "id": "orin",
@@ -1158,9 +2046,21 @@
       "name": "Orinda",
       "departures": [
         {
-          "destination": "Antioch",
-          "destinationAbbr": "ANTC",
-          "minutes": 92,
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 4,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 85,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 7,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1168,9 +2068,81 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 23,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 35,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 43,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 55,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 63,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "lafy": {
       "id": "lafy",
@@ -1180,7 +2152,7 @@
         {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 97,
+          "minutes": null,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1188,9 +2160,93 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": null,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 106,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 12,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 20,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 40,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 58,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "wcrk": {
       "id": "wcrk",
@@ -1200,7 +2256,7 @@
         {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 101,
+          "minutes": 4,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1208,9 +2264,81 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 16,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 44,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 53,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "phil": {
       "id": "phil",
@@ -1218,9 +2346,21 @@
       "name": "Pleasant Hill/Contra Costa Centre",
       "departures": [
         {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": null,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 119,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 104,
+          "minutes": 7,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1228,9 +2368,81 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 30,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 47,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 50,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "conc": {
       "id": "conc",
@@ -1238,9 +2450,33 @@
       "name": "Concord",
       "departures": [
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 5,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 97,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 109,
+          "minutes": 12,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1248,9 +2484,69 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 25,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 32,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 45,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 52,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "ncon": {
       "id": "ncon",
@@ -1258,9 +2554,33 @@
       "name": "North Concord/Martinez",
       "departures": [
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 2,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 9,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 80,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 113,
+          "minutes": 16,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1268,9 +2588,69 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 21,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Pittsburg/Bay Point",
+          "destinationAbbr": "PITT",
+          "minutes": 28,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 36,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 41,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 56,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "pitt": {
       "id": "pitt",
@@ -1280,7 +2660,31 @@
         {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 120,
+          "minutes": 6,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 193,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 15,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 23,
           "platform": "1",
           "direction": "North",
           "length": 9,
@@ -1288,9 +2692,33 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 35,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 43,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "pctr": {
       "id": "pctr",
@@ -1300,7 +2728,31 @@
         {
           "destination": "SFO/Millbrae",
           "destinationAbbr": "MLBR",
-          "minutes": 65,
+          "minutes": 2,
+          "platform": "2",
+          "direction": "South",
+          "length": 2,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 14,
+          "platform": "1",
+          "direction": "North",
+          "length": 2,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 24,
           "platform": "2",
           "direction": "South",
           "length": 3,
@@ -1310,19 +2762,43 @@
           "bikesAllowed": true
         },
         {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 34,
+          "platform": "1",
+          "direction": "North",
+          "length": 1,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "SFO/Millbrae",
           "destinationAbbr": "MLBR",
-          "minutes": 85,
+          "minutes": 44,
           "platform": "2",
           "direction": "South",
-          "length": 2,
+          "length": 1,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 54,
+          "platform": "1",
+          "direction": "North",
+          "length": 1,
           "colorName": "YELLOW",
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "antc": {
       "id": "antc",
@@ -1332,7 +2808,7 @@
         {
           "destination": "SFO/Millbrae",
           "destinationAbbr": "MLBR",
-          "minutes": 57,
+          "minutes": 16,
           "platform": "2",
           "direction": "South",
           "length": 3,
@@ -1344,17 +2820,29 @@
         {
           "destination": "SFO/Millbrae",
           "destinationAbbr": "MLBR",
-          "minutes": 77,
+          "minutes": 36,
           "platform": "2",
           "direction": "South",
-          "length": 2,
+          "length": 1,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 56,
+          "platform": "2",
+          "direction": "South",
+          "length": 1,
           "colorName": "YELLOW",
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "12th": {
       "id": "12th",
@@ -1362,9 +2850,177 @@
       "name": "12th St. Oakland City Center",
       "departures": [
         {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": null,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 175,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 1,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 78,
+          "minutes": 2,
+          "platform": "1",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 2,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 140,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 62,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 12,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 151,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 20,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 21,
+          "platform": "3",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 21,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 25,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 41,
           "platform": "3",
           "direction": "North",
           "length": 9,
@@ -1374,7 +3030,7 @@
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "19th": {
       "id": "19th",
@@ -1382,9 +3038,165 @@
       "name": "19th St. Oakland",
       "departures": [
         {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": null,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 182,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 80,
+          "minutes": 3,
+          "platform": "3",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 5,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 97,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 192,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 12,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 65,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 16,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 23,
+          "platform": "3",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 23,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 23,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 36,
+          "platform": "2",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 43,
           "platform": "3",
           "direction": "North",
           "length": 9,
@@ -1394,7 +3206,7 @@
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "mcar": {
       "id": "mcar",
@@ -1402,9 +3214,153 @@
       "name": "MacArthur",
       "departures": [
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 1,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 124,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 84,
+          "minutes": 7,
+          "platform": "3",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 7,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 7,
+          "platform": "4",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 210,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 13,
+          "platform": "4",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 62,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 19,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 27,
+          "platform": "3",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 32,
+          "platform": "4",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 34,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 47,
           "platform": "3",
           "direction": "North",
           "length": 9,
@@ -1412,9 +3368,213 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 54,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "cast": {
+      "id": "cast",
+      "abbr": "CAST",
+      "name": "Castro Valley",
+      "departures": [
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 7,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 27,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 47,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 47,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "wdub": {
+      "id": "wdub",
+      "abbr": "WDUB",
+      "name": "West Dublin/Pleasanton",
+      "departures": [
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 2,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 17,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 37,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 57,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "dubl": {
+      "id": "dubl",
+      "abbr": "DUBL",
+      "name": "Dublin/Pleasanton",
+      "departures": [
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 34,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "woak": {
       "id": "woak",
@@ -1422,9 +3582,33 @@
       "name": "West Oakland",
       "departures": [
         {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 4,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 103,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 122,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 64,
+          "minutes": 7,
           "platform": "1",
           "direction": "South",
           "length": 6,
@@ -1434,21 +3618,189 @@
           "bikesAllowed": true
         },
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 71,
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 7,
           "platform": "2",
           "direction": "North",
-          "length": 6,
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 64,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 10,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "North",
+          "length": 7,
           "colorName": "GREEN",
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
         {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 16,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 124,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 73,
+          "minutes": 17,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 22,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 25,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 30,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 36,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 39,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 42,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 42,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 45,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 56,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1458,7 +3810,7 @@
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "embr": {
       "id": "embr",
@@ -1466,12 +3818,48 @@
       "name": "Embarcadero",
       "departures": [
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 64,
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": null,
           "platform": "2",
           "direction": "North",
-          "length": 6,
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 92,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 155,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "North",
+          "length": 7,
           "colorName": "GREEN",
           "hexColor": "#339933",
           "delaySeconds": 0,
@@ -1480,7 +3868,103 @@
         {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 66,
+          "minutes": 10,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 102,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 14,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 15,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 17,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 103,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 26,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 29,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1490,19 +3974,79 @@
           "bikesAllowed": true
         },
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 71,
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 35,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 37,
           "platform": "1",
           "direction": "South",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 49,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 49,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 55,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "mont": {
       "id": "mont",
@@ -1510,11 +4054,83 @@
       "name": "Montgomery St.",
       "departures": [
         {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 125,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 62,
+          "minutes": 5,
           "platform": "2",
           "direction": "North",
+          "length": 7,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 7,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 9,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 65,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 12,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 87,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "South",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1522,9 +4138,57 @@
           "bikesAllowed": true
         },
         {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 18,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 92,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 65,
+          "minutes": 28,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1534,19 +4198,91 @@
           "bikesAllowed": true
         },
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 72,
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 38,
           "platform": "1",
           "direction": "South",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 48,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 51,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 53,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 57,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "powl": {
       "id": "powl",
@@ -1554,11 +4290,107 @@
       "name": "Powell St.",
       "departures": [
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 61,
+          "minutes": 4,
           "platform": "2",
           "direction": "North",
+          "length": 7,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 113,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 72,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 9,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 12,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 14,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 77,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 15,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 17,
+          "platform": "1",
+          "direction": "South",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1566,9 +4398,33 @@
           "bikesAllowed": true
         },
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 20,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 25,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 81,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 63,
+          "minutes": 26,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1580,17 +4436,89 @@
         {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 74,
+          "minutes": 29,
           "platform": "1",
           "direction": "South",
           "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 32,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 35,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 40,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 46,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 52,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 55,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "civc": {
       "id": "civc",
@@ -1600,9 +4528,105 @@
         {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
-          "minutes": 59,
+          "minutes": 2,
           "platform": "2",
           "direction": "North",
+          "length": 7,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 2,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 77,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 7,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 109,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 11,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 62,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 14,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 73,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "South",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1610,9 +4634,21 @@
           "bikesAllowed": true
         },
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 61,
+          "minutes": 24,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1622,19 +4658,103 @@
           "bikesAllowed": true
         },
         {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 77,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 30,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 76,
+          "minutes": 31,
           "platform": "1",
           "direction": "South",
           "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 42,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 44,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 50,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 53,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "16th": {
       "id": "16th",
@@ -1642,11 +4762,11 @@
       "name": "16th St. Mission",
       "departures": [
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 56,
-          "platform": "2",
-          "direction": "North",
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 1,
+          "platform": "1",
+          "direction": "South",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1656,7 +4776,327 @@
         {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 59,
+          "minutes": 3,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 85,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 9,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 70,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 10,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 101,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 12,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 13,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 17,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 65,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 21,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 22,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 27,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 29,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 70,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 31,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 42,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 44,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 47,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 51,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "24th": {
+      "id": "24th",
+      "abbr": "24TH",
+      "name": "24th St. Mission",
+      "departures": [
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 80,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 1,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 98,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 75,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 99,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 63,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 20,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1668,7 +5108,7 @@
         {
           "destination": "Daly City",
           "destinationAbbr": "DALY",
-          "minutes": 78,
+          "minutes": 23,
           "platform": "1",
           "direction": "South",
           "length": 6,
@@ -1676,24 +5116,300 @@
           "hexColor": "#339933",
           "delaySeconds": 0,
           "bikesAllowed": true
-        }
-      ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
-    },
-    "24th": {
-      "id": "24th",
-      "abbr": "24TH",
-      "name": "24th St. Mission",
-      "departures": [
+        },
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 54,
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 25,
           "platform": "2",
           "direction": "North",
           "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 26,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 29,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 45,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 46,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 49,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "glen": {
+      "id": "glen",
+      "abbr": "GLEN",
+      "name": "Glen Park",
+      "departures": [
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 2,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 63,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 4,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 76,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 9,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 14,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 97,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 18,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 61,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 23,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 26,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 26,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 29,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 43,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 46,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 49,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
@@ -1708,65 +5424,9 @@
           "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
-        },
-        {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 80,
-          "platform": "1",
-          "direction": "South",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
-          "delaySeconds": 0,
-          "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
-    },
-    "glen": {
-      "id": "glen",
-      "abbr": "GLEN",
-      "name": "Glen Park",
-      "departures": [
-        {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 52,
-          "platform": "2",
-          "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
-          "delaySeconds": 0,
-          "bikesAllowed": true
-        },
-        {
-          "destination": "Antioch",
-          "destinationAbbr": "ANTC",
-          "minutes": 54,
-          "platform": "2",
-          "direction": "North",
-          "length": 9,
-          "colorName": "YELLOW",
-          "hexColor": "#ffff33",
-          "delaySeconds": 0,
-          "bikesAllowed": true
-        },
-        {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 83,
-          "platform": "1",
-          "direction": "South",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
-          "delaySeconds": 0,
-          "bikesAllowed": true
-        }
-      ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "balb": {
       "id": "balb",
@@ -1774,11 +5434,59 @@
       "name": "Balboa Park",
       "departures": [
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 49,
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 2,
           "platform": "2",
           "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 79,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 5,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 5,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 65,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 8,
+          "platform": "1",
+          "direction": "South",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
@@ -1786,9 +5494,21 @@
           "bikesAllowed": true
         },
         {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Antioch",
           "destinationAbbr": "ANTC",
-          "minutes": 52,
+          "minutes": 15,
           "platform": "2",
           "direction": "North",
           "length": 9,
@@ -1798,19 +5518,139 @@
           "bikesAllowed": true
         },
         {
-          "destination": "Daly City",
-          "destinationAbbr": "DALY",
-          "minutes": 85,
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 17,
           "platform": "1",
           "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 96,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Daly City",
+          "destinationAbbr": "DALY",
+          "minutes": 20,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 20,
+          "platform": "2",
+          "direction": "North",
           "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 24,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 31,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 35,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 44,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 51,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 55,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
     "daly": {
       "id": "daly",
@@ -1818,14 +5658,958 @@
       "name": "Daly City",
       "departures": [
         {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 2,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 80,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 8,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 11,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 16,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "North",
+          "length": 6,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 20,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 21,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 70,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 31,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 36,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Dublin/Pleasanton",
+          "destinationAbbr": "DUBL",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "North",
+          "length": 10,
+          "colorName": "BLUE",
+          "hexColor": "#0099cc",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 51,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 56,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "ashb": {
+      "id": "ashb",
+      "abbr": "ASHB",
+      "name": "Ashby",
+      "departures": [
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 8,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 16,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 28,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 30,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 48,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "dbrk": {
+      "id": "dbrk",
+      "abbr": "DBRK",
+      "name": "Downtown Berkeley",
+      "departures": [
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 1,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 12,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 21,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 26,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
           "destination": "Berryessa",
           "destinationAbbr": "BERY",
           "minutes": 46,
           "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "nbrk": {
+      "id": "nbrk",
+      "abbr": "NBRK",
+      "name": "North Berkeley",
+      "departures": [
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 3,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 11,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 14,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 23,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 23,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 43,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "plza": {
+      "id": "plza",
+      "abbr": "PLZA",
+      "name": "El Cerrito Plaza",
+      "departures": [
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": null,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": null,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 158,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 7,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 20,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 40,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "deln": {
+      "id": "deln",
+      "abbr": "DELN",
+      "name": "El Cerrito del Norte",
+      "departures": [
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 4,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 117,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 4,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "1",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "rich": {
+      "id": "rich",
+      "abbr": "RICH",
+      "name": "Richmond",
+      "departures": [
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": null,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "warm": {
+      "id": "warm",
+      "abbr": "WARM",
+      "name": "Warm Springs/South Fremont",
+      "departures": [
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": null,
+          "platform": "1",
           "direction": "North",
           "length": 6,
           "colorName": "GREEN",
           "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 18,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 38,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "mlpt": {
+      "id": "mlpt",
+      "abbr": "MLPT",
+      "name": "Milpitas",
+      "departures": [
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 8,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 11,
+          "platform": "1",
+          "direction": "South",
+          "length": 6,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 11,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Berryessa",
+          "destinationAbbr": "BERY",
+          "minutes": 28,
+          "platform": "1",
+          "direction": "North",
+          "length": 6,
+          "colorName": "GREEN",
+          "hexColor": "#339933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 31,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "bery": {
+      "id": "bery",
+      "abbr": "BERY",
+      "name": "Berryessa/North San Jose",
+      "departures": [
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 26,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "ORANGE",
+          "hexColor": "#ff9933",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "colm": {
+      "id": "colm",
+      "abbr": "COLM",
+      "name": "Colma",
+      "departures": [
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 3,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 7,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 12,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 17,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 19,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 24,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 28,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 37,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 39,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
@@ -1842,71 +6626,411 @@
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     },
-    "warm": {
-      "id": "warm",
-      "abbr": "WARM",
-      "name": "Warm Springs/South Fremont",
+    "ssan": {
+      "id": "ssan",
+      "abbr": "SSAN",
+      "name": "South San Francisco",
       "departures": [
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 56,
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 2,
           "platform": "1",
-          "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 116,
-          "platform": "1",
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 4,
+          "platform": "2",
           "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
-          "delaySeconds": 0,
-          "bikesAllowed": true
-        }
-      ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
-    },
-    "mlpt": {
-      "id": "mlpt",
-      "abbr": "MLPT",
-      "name": "Milpitas",
-      "departures": [
-        {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 64,
-          "platform": "1",
-          "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
         },
         {
-          "destination": "Berryessa",
-          "destinationAbbr": "BERY",
-          "minutes": 125,
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 6,
           "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 13,
+          "platform": "2",
           "direction": "North",
-          "length": 6,
-          "colorName": "GREEN",
-          "hexColor": "#339933",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 15,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 22,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 24,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 27,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 42,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 44,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
           "delaySeconds": 0,
           "bikesAllowed": true
         }
       ],
-      "generatedAt": "2026-12-09T11:55:09.891Z"
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "sbrn": {
+      "id": "sbrn",
+      "abbr": "SBRN",
+      "name": "San Bruno",
+      "departures": [
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": null,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 153,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 1,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 6,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 9,
+          "platform": "1",
+          "direction": "South",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 10,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SF Airport",
+          "destinationAbbr": "SFIA",
+          "minutes": 18,
+          "platform": "1",
+          "direction": "South",
+          "length": 10,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 21,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 26,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 30,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 41,
+          "platform": "2",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "SFO/Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 46,
+          "platform": "1",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "mlbr": {
+      "id": "mlbr",
+      "abbr": "MLBR",
+      "name": "Millbrae",
+      "departures": [
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": null,
+          "platform": "3",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 20,
+          "platform": "3",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 40,
+          "platform": "3",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
+    },
+    "sfia": {
+      "id": "sfia",
+      "abbr": "SFIA",
+      "name": "San Francisco Int'l Airport",
+      "departures": [
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 6,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 13,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 17,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Richmond",
+          "destinationAbbr": "RICH",
+          "minutes": 26,
+          "platform": "2",
+          "direction": "North",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Millbrae",
+          "destinationAbbr": "MLBR",
+          "minutes": 33,
+          "platform": "2",
+          "direction": "South",
+          "length": 5,
+          "colorName": "RED",
+          "hexColor": "#ff0000",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        },
+        {
+          "destination": "Antioch",
+          "destinationAbbr": "ANTC",
+          "minutes": 37,
+          "platform": "1",
+          "direction": "North",
+          "length": 9,
+          "colorName": "YELLOW",
+          "hexColor": "#ffff33",
+          "delaySeconds": 0,
+          "bikesAllowed": true
+        }
+      ],
+      "generatedAt": "2026-12-10T03:32:05.825Z"
     }
   }
 }
