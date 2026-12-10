@@ -306,8 +306,12 @@ test.describe("Investments", () => {
       }
     });
 
+    // The index is fetched from an effect, so its response means the search
+    // box has hydrated and a fill reaches React instead of a bare input.
+    const indexLoaded = waitForClientInvestmentsIndex(page);
     await page.goto("/investments");
     await expectInvestmentsShell(page);
+    await indexLoaded;
 
     const search = page.getByRole("combobox", { name: /search stock symbol/i });
     await search.fill("SHOP");
