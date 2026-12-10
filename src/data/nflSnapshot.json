@@ -1,8 +1,8 @@
 {
   "season": "2026",
   "week": 13,
-  "updatedAt": "2026-12-08",
-  "generatedAt": "2026-12-08T22:02:08.434Z",
+  "updatedAt": "2026-12-10",
+  "generatedAt": "2026-12-10T01:03:56.270Z",
   "sourceLabel": "NFLverse",
   "sourceUrls": {
     "standings": "https://github.com/nflverse/nfldata/raw/master/data/standings.csv",
@@ -2136,7 +2136,7 @@
         "pointsFor": 117,
         "pointsAgainst": 63
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "den": {
       "team": {
@@ -2421,7 +2421,7 @@
         "pointsFor": 138,
         "pointsAgainst": 106
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "jax": {
       "team": {
@@ -2706,7 +2706,7 @@
         "pointsFor": 137,
         "pointsAgainst": 103
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "pit": {
       "team": {
@@ -2991,7 +2991,7 @@
         "pointsFor": 101,
         "pointsAgainst": 78
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "kc": {
       "team": {
@@ -3276,7 +3276,7 @@
         "pointsFor": 131,
         "pointsAgainst": 55
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "cin": {
       "team": {
@@ -3561,7 +3561,7 @@
         "pointsFor": 121,
         "pointsAgainst": 93
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "ne": {
       "team": {
@@ -3846,7 +3846,7 @@
         "pointsFor": 122,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "cle": {
       "team": {
@@ -4131,7 +4131,7 @@
         "pointsFor": 95,
         "pointsAgainst": 100
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "hou": {
       "team": {
@@ -4416,7 +4416,7 @@
         "pointsFor": 130,
         "pointsAgainst": 88
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "lv": {
       "team": {
@@ -4701,7 +4701,7 @@
         "pointsFor": 108,
         "pointsAgainst": 143
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "nyj": {
       "team": {
@@ -4986,7 +4986,7 @@
         "pointsFor": 107,
         "pointsAgainst": 140
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "bal": {
       "team": {
@@ -5271,7 +5271,7 @@
         "pointsFor": 96,
         "pointsAgainst": 153
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "ind": {
       "team": {
@@ -5556,7 +5556,7 @@
         "pointsFor": 87,
         "pointsAgainst": 151
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "ten": {
       "team": {
@@ -5841,7 +5841,7 @@
         "pointsFor": 136,
         "pointsAgainst": 191
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "lac": {
       "team": {
@@ -6126,7 +6126,7 @@
         "pointsFor": 91,
         "pointsAgainst": 146
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "mia": {
       "team": {
@@ -6411,7 +6411,7 @@
         "pointsFor": 62,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "sf": {
       "team": {
@@ -6696,7 +6696,7 @@
         "pointsFor": 172,
         "pointsAgainst": 107
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "chi": {
       "team": {
@@ -6981,7 +6981,7 @@
         "pointsFor": 148,
         "pointsAgainst": 98
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "nyg": {
       "team": {
@@ -7266,7 +7266,7 @@
         "pointsFor": 120,
         "pointsAgainst": 116
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "car": {
       "team": {
@@ -7551,7 +7551,7 @@
         "pointsFor": 131,
         "pointsAgainst": 126
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "det": {
       "team": {
@@ -7836,7 +7836,7 @@
         "pointsFor": 140,
         "pointsAgainst": 91
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "min": {
       "team": {
@@ -8121,7 +8121,7 @@
         "pointsFor": 104,
         "pointsAgainst": 99
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "gb": {
       "team": {
@@ -8406,7 +8406,7 @@
         "pointsFor": 128,
         "pointsAgainst": 122
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "sea": {
       "team": {
@@ -8691,7 +8691,7 @@
         "pointsFor": 108,
         "pointsAgainst": 80
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "la": {
       "team": {
@@ -8976,7 +8976,7 @@
         "pointsFor": 114,
         "pointsAgainst": 58
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "was": {
       "team": {
@@ -9261,7 +9261,7 @@
         "pointsFor": 106,
         "pointsAgainst": 105
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "dal": {
       "team": {
@@ -9521,7 +9521,7 @@
         "pointsFor": 166,
         "pointsAgainst": 174
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "tb": {
       "team": {
@@ -9806,7 +9806,7 @@
         "pointsFor": 101,
         "pointsAgainst": 108
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "phi": {
       "team": {
@@ -10091,7 +10091,7 @@
         "pointsFor": 117,
         "pointsAgainst": 139
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "ari": {
       "team": {
@@ -10351,7 +10351,7 @@
         "pointsFor": 72,
         "pointsAgainst": 150
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "no": {
       "team": {
@@ -10636,7 +10636,7 @@
         "pointsFor": 82,
         "pointsAgainst": 115
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     },
     "atl": {
       "team": {
@@ -10921,7 +10921,7 @@
         "pointsFor": 56,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-08T22:02:08.434Z"
+      "generatedAt": "2026-12-10T01:03:56.270Z"
     }
   }
 }
