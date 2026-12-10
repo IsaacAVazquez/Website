@@ -185,6 +185,8 @@
   font-size: 0.9375rem;
   font-weight: 700;
   white-space: nowrap;
+  /* The club select gives way, so the label is never cut off on a 320px phone. */
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -209,7 +211,9 @@
 }
 
 .lt-strip-pulse {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Toolbars and switches */
