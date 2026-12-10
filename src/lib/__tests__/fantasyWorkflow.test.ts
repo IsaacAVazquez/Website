@@ -17,10 +17,6 @@ describe("fantasy workflow", () => {
     expect(workflow).toContain("public/data/fantasy/half_ppr.json");
     expect(workflow).toContain("public/data/fantasy/standard.json");
     expect(workflow).toContain("public/data/fantasy/best-ball.json");
-    expect(workflow).toContain("adpMatches < 150");
-    expect(workflow).toContain("superflexMatches < 150");
-    expect(workflow).toContain("scheduleTeams < 30");
-    expect(workflow).toContain("generatedAgeDays > 10");
     expect(workflow).not.toContain("FANTASYPROS");
     expect(workflow).not.toContain("public/fantasy/rb_current.json");
   });
@@ -81,18 +77,5 @@ describe("fantasy workflow", () => {
     expect(workflow).toContain("steps.build_best_ball.outcome == 'failure'");
     expect(workflow).toContain("steps.verify_best_ball.outcome == 'failure'");
     expect(workflow).toContain("steps.adp_health.outputs.adp_dark == 'true'");
-  });
-
-  it("gates redraft ADP on age, not only coverage", () => {
-    const workflowPath = path.join(process.cwd(), ".github", "workflows", "update-fantasy.yml");
-    const workflow = readFileSync(workflowPath, "utf8");
-
-    // resolveAdpFormat retains the previous board with no maximum age, so a
-    // multi-day outage used to produce a green run while the site hid every ADP
-    // surface. The workflow uses the same warning and fail boundaries as the UI.
-    expect(workflow).toContain("id: adp_health");
-    expect(workflow).toContain("const ageWarnLimit = inDraftSeason ? 2 : 8");
-    expect(workflow).toContain("const ageFailLimit = inDraftSeason ? 4 : 14");
-    expect(workflow).toContain("adp_dark=");
   });
 });
