@@ -38,6 +38,10 @@ export interface FeeStatementRow {
  */
 const CENTS = 100;
 
+export function formatFee(dollars: number): string {
+  return `$${dollars.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
+
 export function feeStatement(results: ProcessorResult[]): FeeStatementRow[] {
   if (results.length === 0) return [];
 

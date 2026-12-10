@@ -549,6 +549,170 @@
   line-height: 1.55;
 }
 
+/* ── Statement and quote comparison ────────────────────────────────────── */
+
+.iq-quote-jump {
+  justify-self: start;
+}
+
+.iq-quote-compare {
+  display: grid;
+  gap: var(--c97-sp-2);
+}
+
+.iq-quote-compare h2 {
+  scroll-margin-block-start: var(--c97-sp-4);
+}
+
+.iq-quote-intro {
+  color: var(--iq-ink-2);
+}
+
+.iq-quote-form {
+  display: grid;
+  gap: var(--c97-sp-3);
+  align-items: start;
+}
+
+.iq-quote-form fieldset {
+  display: grid;
+  gap: var(--c97-sp-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.iq-quote-form legend {
+  margin-block-end: var(--c97-sp-1);
+  font-weight: 700;
+}
+
+.iq-quote-field:not([hidden]) {
+  display: grid;
+  gap: 4px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.iq-quote-field :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--c97-sp-1);
+  border: 0;
+  border-bottom: 1px solid var(--iq-ink-2);
+  background: var(--iq-field);
+  color: var(--iq-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.iq .iq-quote-field input:invalid:not(:user-invalid) {
+  border-color: var(--iq-ink-2);
+}
+
+.iq-quote-field .iq-hint {
+  font-weight: 400;
+}
+
+.iq-quote-pricing {
+  position: relative;
+}
+
+.iq-quote-pricing select {
+  appearance: none;
+  padding-inline-end: var(--c97-sp-3);
+  cursor: pointer;
+}
+
+.iq-quote-pricing::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--c97-sp-1);
+  inset-block-end: 19px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--iq-ink-2);
+  border-bottom: 2px solid var(--iq-ink-2);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.iq-quote-submit {
+  grid-column: 1 / -1;
+  justify-self: start;
+  min-height: 44px;
+  padding-inline: var(--c97-sp-2);
+  border: 1px solid var(--iq-input);
+  background: var(--iq-input);
+  color: var(--iq-paper);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.iq-quote-submit:hover {
+  background: var(--iq-paper);
+  color: var(--iq-input);
+}
+
+.iq-quote-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--c97-sp-1);
+  padding-block-start: var(--c97-sp-2);
+  border-top: 2px solid var(--iq-ink);
+}
+
+.iq-quote-result h3 {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  scroll-margin-block-start: var(--c97-sp-4);
+}
+
+.iq-quote-table-scroll {
+  overflow-x: auto;
+}
+
+.iq-quote-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.iq-quote-table :is(th, td) {
+  padding: var(--c97-sp-1) 4px;
+  border-bottom: 1px solid var(--iq-rule);
+  text-align: right;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.iq-quote-table th:first-child {
+  padding-inline-start: 0;
+  text-align: left;
+}
+
+.iq-quote-table td {
+  font-family: var(--c97-font-mono);
+  white-space: nowrap;
+}
+
+.iq-quote-change {
+  display: block;
+  color: var(--iq-ink-2);
+  font-family: var(--c97-font-body);
+  font-size: 0.8125rem;
+  white-space: normal;
+}
+
+@media screen and (min-width: 768px) {
+  .iq-quote-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* ── Primer ─────────────────────────────────────────────────────────────── */
 
 .iq-primer {
@@ -573,7 +737,9 @@
 @media print {
   .iq-link,
   .iq-info,
-  .iq-range {
+  .iq-range,
+  .iq-quote-submit,
+  .iq-quote-compare:not([data-compared]) {
     display: none;
   }
 }
