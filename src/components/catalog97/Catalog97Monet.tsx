@@ -42,7 +42,13 @@ export function Catalog97Monet() {
   const pathname = usePathname();
 
   useEffect(() => {
-    document.documentElement.dataset.c97Daypart = daypart(new Date().getHours());
+    const now = new Date();
+    document.documentElement.dataset.c97Daypart = daypart(now.getHours());
+    // Monet was born on 14 November 1840, and on that day the header name
+    // stays painted without a hover. Listed in docs/EASTER_EGGS.md.
+    if (now.getMonth() === 10 && now.getDate() === 14) {
+      document.documentElement.dataset.c97MonetDay = "true";
+    }
   }, []);
 
   useEffect(() => {

@@ -2749,8 +2749,11 @@ select.c97-field {
   --c97-monet-to: 100% 66%;
 }
 
+/* On Monet's birthday, 14 November, Catalog97Monet sets `data-c97-monet-day`
+   and the letters stay painted all day. */
 .c97-header-brand:hover,
-.c97-header-brand:focus-visible {
+.c97-header-brand:focus-visible,
+:root[data-c97-monet-day] .c97-header-brand {
   color: transparent;
   text-shadow: none;
   filter: url(#c97-monet-brush) saturate(1.6) contrast(1.1)
@@ -2766,6 +2769,20 @@ select.c97-field {
   -webkit-background-clip: text;
   background-clip: text;
   animation: c97-monet-drift 14s ease-in-out infinite alternate;
+}
+
+/* The birthday paint stays on screen. Firefox's engine prints nothing under a
+   filter, so on paper the name goes back to its plain ink. */
+@media print {
+  :root[data-c97-monet-day] .c97-header-brand {
+    color: var(--c97-ink);
+    text-shadow: 0.05em 0.04em 0 var(--c97-overprint);
+    filter: none;
+    background: none;
+    animation: none;
+    /* No fade, or the print can catch the colour while it is still clear. */
+    transition: none;
+  }
 }
 
 @keyframes c97-monet-drift {

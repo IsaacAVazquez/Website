@@ -22,7 +22,9 @@ import { readBrowserStorageString, writeBrowserStorageString } from "@/lib/brows
  * way in for a phone. Holding Option (Alt) lays press-proof marks over the
  * viewport, and the tab title changes while the tab is in the background.
  * Flipping the theme five times inside four seconds puts the page under a
- * darkroom safelight for a few seconds.
+ * darkroom safelight for a few seconds. Losing the connection opens a toast
+ * that leaves when it comes back, and every page but the résumé prints with a
+ * one-line slug in the header's top corner.
  */
 
 const DRIFT_MS = 6000;
@@ -62,6 +64,11 @@ const TOASTS = {
   worn: {
     title: "Worn in",
     body: "That's your hundredth stamp, counting every visit from this browser. The rubber is worn in now, and it will keep printing.",
+    arcade: false,
+  },
+  offline: {
+    title: "Lost the feed",
+    body: "Your connection dropped, so the press can't pull anything new. What's already on the page stays put, and this note leaves when the connection comes back.",
     arcade: false,
   },
 } as const;
@@ -252,6 +259,19 @@ export function Catalog97EasterEggs() {
     };
   }, []);
 
+  // The connection dropping. The toast leaves when the connection comes back,
+  // or on its own timer like the others.
+  useEffect(() => {
+    const onOffline = () => openToast("offline");
+    const onOnline = () => setToast((kind) => (kind === "offline" ? null : kind));
+    window.addEventListener("offline", onOffline);
+    window.addEventListener("online", onOnline);
+    return () => {
+      window.removeEventListener("offline", onOffline);
+      window.removeEventListener("online", onOnline);
+    };
+  }, [openToast]);
+
   // Closing the safelight's toast turns the light off with it, so nobody who
   // dislikes the red has to sit through it.
   const close = useCallback(() => {
@@ -440,9 +460,23 @@ export function Catalog97EasterEggs() {
       ? createPortal(<div className={styles.safelight} aria-hidden="true" />, pageRoot)
       : null;
 
+  // A slug line that only exists on paper. It sits in the header's top
+  // padding, out of the flow, so it can never add a sheet, and the address
+  // comes last so a long one is what gets cut. It waits for the mount, since
+  // the host is only knowable in the browser. The résumé prints as a document
+  // of its own, with no header, so it goes without one.
+  const printSlug =
+    pageRoot && pathname !== "/resume" ? (
+      <p className={styles.printSlug}>
+        Proof 1 of 1 · the screen is the final print · {window.location.host}
+        {pathname}
+      </p>
+    ) : null;
+
   return (
     <>
       <span ref={anchor} hidden />
+      {printSlug}
       {toastPortal}
       {proof}
       {safelightPortal}

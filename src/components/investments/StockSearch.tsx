@@ -11,10 +11,12 @@ import React, {
   useCallback,
 } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useIsClient } from "@/hooks/useIsClient";
 import { isValidSymbol } from "@/lib/investmentSymbol";
 import { getClientInvestmentsIndex } from "@/lib/investmentsClientData";
+import { isScoutQuery } from "@/lib/siteDiscoveries";
 import type { InvestmentIndexEntry, InvestmentsIndex } from "@/types/investment";
 
 interface Props {
@@ -323,7 +325,18 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
           document.querySelector("[data-stock-search-portal]") ?? document.querySelector(".c97-page") ?? document.body
         )}
 
-      {shouldShowCuratedOnlyHint && (
+      {isScoutQuery(debouncedInput) ? (
+        // A novelty line, listed in docs/EASTER_EGGS.md. It never reaches
+        // onChange, so no symbol is selected and nothing is priced.
+        <p className="text-xs text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-0)" }}>
+          ISAAC isn&apos;t listed on any exchange, so there&apos;s no quote to pull. The closest thing I have to
+          investor relations is the{" "}
+          <Link href="/contact" className="c97-link">
+            contact page
+          </Link>
+          .
+        </p>
+      ) : shouldShowCuratedOnlyHint && (
         <p className="flex items-center text-xs text-[var(--c97-warning)]" style={{ gap: "var(--c97-sp-0)", marginTop: "var(--c97-sp-0)" }}>
           <CircleAlert size={13} />
           <span>

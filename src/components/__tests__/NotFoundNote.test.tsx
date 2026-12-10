@@ -17,7 +17,17 @@ describe("getNotFoundNote", () => {
   });
 
   it("answers scanners and the back room without a link", () => {
-    for (const path of ["/wp-admin", "/wp-login.php", "/admin", "/login", "/xmlrpc.php", "/old/index.php"]) {
+    for (const path of [
+      "/wp-admin",
+      "/wp-login.php",
+      "/admin",
+      "/login",
+      "/xmlrpc.php",
+      "/old/index.php",
+      "/.env",
+      "/.env.local",
+      "/.git/config",
+    ]) {
       const note = getNotFoundNote(path);
       expect(note?.text).toMatch(/no back room/);
       expect(note?.link).toBeUndefined();
