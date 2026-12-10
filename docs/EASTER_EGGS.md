@@ -200,7 +200,7 @@ In /score-pools, in a match's detail drawer, typing 15 into both score fields, w
 
 ## Printer's slug
 
-Printing any page but /resume puts one line of mono type in the top right corner of the first sheet, above the name, that reads "Proof 1 of 1 · the screen is the final print · isaacvazquez.com/about", ending in the address of the page being printed. It never shows on screen. It sits inside the header's top padding and out of the flow, so it can't add a sheet, and the address comes last so a long one is what the ellipsis cuts. On 2026-12-10 I printed thirteen routes to PDF from Chromium, in portrait and in landscape, with the slug and without it, and the sheet counts matched every time. Safari's and Firefox's print engines were not checked. /resume prints without the header, as a document of its own, so it has no slug. `Catalog97EasterEggs.tsx`, and `.printSlug` in its module.
+Printing any page but /resume puts one line of mono type in the top right corner of the first sheet, above the name, that reads "Proof 1 of 1 · the screen is the final print · isaacvazquez.com/about", ending in the address of the page being printed. It never shows on screen. It sits inside the header's top padding and out of the flow, so it can't add a sheet, and the address comes last so a long one is what the ellipsis cuts. On 2026-12-10 I printed thirteen routes to PDF from Chromium, in portrait and in landscape, with the slug and without it, and the sheet counts matched every time. The same day I printed /about and /wine-cellar from the deploy preview through Playwright's Firefox build and through the system WebKit, with the slug and without it, and those counts matched too. How much of the address fits depends on the page margins. Through WebKit with one inch side margins the ellipsis cut the path after three letters, and at half inch margins /about printed whole. The Safari app itself was not checked. /resume prints without the header, as a document of its own, so it has no slug. `Catalog97EasterEggs.tsx`, and `.printSlug` in its module.
 
 ## Lost the feed
 
@@ -212,7 +212,7 @@ Every page response carries an `X-Hello` header that reads "Thanks for reading t
 
 ## Monet's birthday
 
-On 14 November, Monet's birthday, the header name stays painted all day without a hover, on whichever canvas the time of day picks. The day is read from the visitor's own clock when the page loads. `Catalog97Monet` sets `data-c97-monet-day` on the root element, and the hover rule in `catalog97.css` lists that attribute beside `:hover`, so the attribute stays until the next full page load. With reduced motion the drift stops the way it does on a hover. The paint is for the screen only, so a page printed that day carries the name in its plain ink.
+On 14 November, Monet's birthday, the header name stays painted all day without a hover, on whichever canvas the time of day picks. The day is read from the visitor's own clock when the page loads. `Catalog97Monet` sets `data-c97-monet-day` on the root element, and the hover rule in `catalog97.css` lists that attribute beside `:hover`, so the attribute stays until the next full page load. With reduced motion the drift stops the way it does on a hover. The paint is for the screen only, so a page printed that day carries the name in its plain ink. On 2026-12-10 I printed /about with the clock set to 14 November from Chromium, Playwright's Firefox build, and the system WebKit, and the name printed in ink in all three.
 
 ## Teapot's birthday
 
