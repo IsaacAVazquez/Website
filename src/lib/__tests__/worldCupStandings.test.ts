@@ -21,7 +21,6 @@ function makeRow(
     goalsAgainst: overrides.goalsAgainst ?? 0,
     goalDifference: overrides.goalDifference ?? 0,
     points: overrides.points ?? 0,
-    form: overrides.form ?? [],
     ...overrides,
   };
 }

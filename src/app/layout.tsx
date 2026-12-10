@@ -15,11 +15,14 @@ import { Providers } from "@/components/Providers";
 
 // Instrument Sans is what Tailwind's font-sans utility names (see
 // tailwind.config.ts). It is left over from the Working Instrument, and the
-// body below is the one element that still sets font-sans.
+// body below is the one element that still sets font-sans. Every route's
+// content sits in .c97-page, which sets its own face, so the skip link is all
+// that shows it and it loads on demand.
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
   variable: "--font-instrument-sans",
   display: "swap",
+  preload: false,
 });
 
 // Fragment Mono (400 only) carries readouts, kickers, and micro-labels. It

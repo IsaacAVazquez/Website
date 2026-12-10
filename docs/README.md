@@ -4,7 +4,7 @@ Current map of tracked Markdown documentation.
 
 **Last updated:** 2026-11-24
 
-Tracked Markdown audit scope: `git ls-files -- '*.md' '*.mdx'` returned 438 tracked files on 2026-11-02, split across `content/blog/` (249 live articles), `content/changelog/` (59), `docs/` (55), `.impeccable/surfaces/` (51), the repository root (23), and `public/project-screenshots/README.md`. `ds-bundle/` is gitignored and not tracked. Only the root and `docs/` files are website documentation, so the working set this index governs is 78 files. On 2026-09-30 the same command returned 621. The cleanups of 2026-10-01 and 2026-10-02 then deleted old docs and the historical `content/` snapshots, and untracked `.agents/` and the Impeccable critique output. Re-run the command rather than trusting these numbers.
+Tracked Markdown audit scope: `git ls-files -- '*.md' '*.mdx'` returned 438 tracked files on 2026-11-02, split across `content/blog/` (249 live articles), `content/changelog/` (59), `docs/` (55), `.impeccable/surfaces/` (51), the repository root (23), and one asset note under `public/` that was deleted on 2026-12-09. `ds-bundle/` is gitignored and not tracked. Only the root and `docs/` files are website documentation, so the working set this index governs is 78 files. On 2026-09-30 the same command returned 621. The cleanups of 2026-10-01 and 2026-10-02 then deleted old docs and the historical `content/` snapshots, and untracked `.agents/` and the Impeccable critique output. Re-run the command rather than trusting these numbers.
 
 The 2026-05-03 project coverage pass adds markdown snapshots for the remaining live portfolio projects listed in `src/constants/caseStudies.ts`. As of 2026-11-02 those snapshots are gone, since the historical `content/` tree was deleted on 2026-10-02, and git history keeps them.
 
@@ -111,7 +111,6 @@ These remain in the repo for context, but they should not be treated as live sou
 - `PROJECTS.md`
 - `PROJECT_PLATES.md` (where the Before You Buy plate image came from, with the prompt that made it)
 - `dashboard-spatial-system.md` (the April 2026 note on the shared three-column tool layout, whose classes and tokens were deleted on 2026-09-27)
-- `../public/project-screenshots/README.md`
 
 The dated design specs and the one implementation plan under `superpowers/` record decisions as they were made. Each opens with its date and a status line, so read that first. The job search spec is listed under planning above.
 

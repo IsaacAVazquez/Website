@@ -53,8 +53,7 @@ export default async function MarchMadnessPage({ searchParams }: MarchMadnessPag
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (generateBreadcrumbStructuredData(breadcrumbs) as { itemListElement: object[] })
-            .itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
 

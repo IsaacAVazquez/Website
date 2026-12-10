@@ -26,7 +26,11 @@ import { positionClass } from "@/components/fantasy/positionClass";
 import type { DraftPick, Player, RedraftLineupSettings, ScoringFormat } from "@/types";
 import { useFantasySnapshot } from "@/hooks/useFantasySnapshot";
 import { readBrowserStorageString, readValidatedBrowserStorage } from "@/lib/browserStorage";
-import { FANTASY_SCORING_LABELS, scoringFormatToRouteScoring } from "@/lib/fantasy";
+import {
+  FANTASY_SCORING_LABELS,
+  FANTASY_SCORING_SHORT_LABELS,
+  scoringFormatToRouteScoring,
+} from "@/lib/fantasy";
 import {
   SHELL_CLASS,
   assignLineupSlots,
@@ -91,8 +95,8 @@ type RoomTransition = "open" | "rerun" | "undo" | null;
 /** `shortLabel` is what a phone prints, where the full names do not fit a third of a field. */
 const SCORING_OPTIONS: { value: ScoringFormat; label: string; shortLabel?: string }[] = [
   { value: "PPR", label: "PPR" },
-  { value: "HALF_PPR", label: "Half PPR", shortLabel: "Half" },
-  { value: "STANDARD", label: "Standard", shortLabel: "Std" },
+  { value: "HALF_PPR", label: "Half PPR", shortLabel: FANTASY_SCORING_SHORT_LABELS.half_ppr },
+  { value: "STANDARD", label: "Standard", shortLabel: FANTASY_SCORING_SHORT_LABELS.standard },
 ];
 
 const ORDER_OPTIONS: { value: "snake" | "linear"; label: string }[] = [

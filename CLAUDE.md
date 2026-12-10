@@ -68,8 +68,7 @@ The site also has utility pages (`/now`, `/changelog`, `/search`, `/privacy`,
 
 Build pipeline: `npm run build` (`next build --webpack`) consumes committed snapshots without
 mutating data; `postbuild` runs `scripts/generatePublicSitemap.mjs` and `scripts/buildLlmsFull.mjs`,
-which rewrite the committed `public/sitemap.xml` and `public/llms-full.txt`, then
-`scripts/patch-nft-sharp.mjs`. Production
+which rewrite the committed `public/sitemap.xml` and `public/llms-full.txt`. Production
 webpack snapshots validate module and dependency contents with hashes (`next.config.mjs`) to
 prevent cached symlink context hash failures on repeated builds. Full command and
 data-refresh runbooks live in `AGENTS.md` and `docs/DATA_UPDATE_OPERATIONS.md`.

@@ -119,7 +119,7 @@ Polling Aggregator and Frontier Models take fresh data without a commit, through
 
 ### Sitemap or metadata output looks wrong
 
-- `npm run build` runs `postbuild`, which runs `npm run generate:sitemap`, then `npm run build:llms`, then `scripts/patch-nft-sharp.mjs`
+- `npm run build` runs `postbuild`, which runs `npm run generate:sitemap`, then `npm run build:llms`
 - check `scripts/generatePublicSitemap.mjs` and `src/lib/sitemap.js`, which lists every `page.tsx` under `src/app` except dynamic, `noindex`, and redirect-only pages, adds the published posts and the writing topic pages, lists no case study that has a `link` (every case study in `src/constants/caseStudies.ts` on 2026-11-02, since `/portfolio/<slug>` only redirects to the tool), and dates each static route from `STATIC_ROUTE_LASTMOD` (a route missing there gets the build date and a build warning)
 - if `src/lib/__tests__/sitemap-consistency.test.ts` fails, the committed `public/sitemap.xml` no longer matches `src/lib/sitemap.js`. Give any route the build warned about a `STATIC_ROUTE_LASTMOD` row, since a build-time timestamp never matches the test's own run, then run `npm run generate:sitemap` and commit the result
 - check `constructMetadata` in `src/lib/seo.ts`, which the root layout and nearly every route build their metadata with, and the route's own `metadata` or `generateMetadata` export. `src/app/metadata.ts` holds only the homepage's metadata

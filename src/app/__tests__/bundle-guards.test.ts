@@ -140,12 +140,13 @@ describe("bundle guards", () => {
   // next/dynamic gives a lazy component its own Suspense boundary only when
   // `loading` is set or `ssr` is false. Without one, mounting it after a click
   // suspends up to the route's loading.tsx, and the whole page is swapped for
-  // the loading band until the chunk arrives.
-  it("gives every lazy component in a client file its own Suspense boundary", () => {
+  // the loading band until the chunk arrives. A file with no directive counts
+  // too, since one a client file imports is a client module all the same.
+  it("gives every lazy component its own Suspense boundary", () => {
     const LAZY = /const\s+(\w+)\s*=\s*dynamic(?:<[^>]*>)?\(([\s\S]*?)\);/g;
     const unguarded = filesMatching("src", (file) => file.endsWith(".tsx")).flatMap((file) => {
       const source = read(file);
-      if (!/^["']use client["']/.test(source) || source.includes("<Suspense")) return [];
+      if (source.includes("<Suspense")) return [];
       return [...source.matchAll(LAZY)]
         .filter(([, , call]) => !/\bloading\s*:/.test(call) && !/\bssr\s*:\s*false/.test(call))
         .map(([, name]) => `${file}: ${name}`);

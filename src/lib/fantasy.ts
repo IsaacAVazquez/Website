@@ -123,6 +123,13 @@ export const FANTASY_SCORING_LABELS: Record<FantasyRouteScoring, string> = {
   standard: "Standard",
 };
 
+/** What a phone prints on a scoring switch; the full label stays the accessible name. */
+export const FANTASY_SCORING_SHORT_LABELS: Record<FantasyRouteScoring, string> = {
+  ppr: "PPR",
+  half_ppr: "Half",
+  standard: "Std",
+};
+
 const FANTASY_SNAPSHOT_POSITIONS: FantasySnapshotPosition[] = ["QB", "RB", "WR", "TE", "FLEX", "K", "DST"];
 export const FANTASY_ACTUAL_POSITIONS = ["QB", "RB", "WR", "TE", "K", "DST"] as const;
 const FANTASY_FLEX_POSITIONS = ["RB", "WR", "TE"] as const;
@@ -854,6 +861,32 @@ export function getFantasyPlayersForPosition(
 
   const snapshotPosition = routePositionToSnapshotPosition(position);
   return snapshotPosition === "OVERALL" ? snapshot.overall : snapshot.positions[snapshotPosition];
+}
+
+/** The response metadata for one read of a snapshot; callers pass the fields that differ by route. */
+export function buildFantasySnapshotMetadata(
+  snapshot: FantasySnapshot,
+  {
+    position,
+    playerCount,
+    scoringFormat,
+    slice,
+  }: Pick<FantasySnapshotMetadata, "position" | "playerCount" | "scoringFormat" | "slice">
+): FantasySnapshotMetadata {
+  return {
+    season: snapshot.season,
+    week: snapshot.week,
+    generatedAt: snapshot.generatedAt,
+    upstreamUpdatedAt: snapshot.upstreamUpdatedAt,
+    scoringFormat,
+    source: snapshot.source,
+    position,
+    playerCount,
+    slice,
+    slices: snapshot.sliceMetadata,
+    adpSource: snapshot.adpSource,
+    vorpSource: snapshot.vorpSource,
+  };
 }
 
 export function getFantasySliceMetadata(

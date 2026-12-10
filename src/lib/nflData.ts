@@ -661,8 +661,6 @@ function topLeaders(
     teamCode: entry.row.team,
     position: entry.row.position,
     total: entry.total,
-    games: entry.row.games,
-    perGame: entry.row.games ? entry.total / entry.row.games : 0,
   }));
 }
 

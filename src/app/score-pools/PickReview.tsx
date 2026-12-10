@@ -1,6 +1,7 @@
 "use client";
 
 import { ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { formatUpdatedAt } from "@/lib/date-formatters";
 import { effectiveResult } from "@/lib/scorePools/poolAnalysis";
 import { scoreReviewedPick } from "@/lib/scorePools/pickReview";
 import type { StoredPool } from "@/lib/scorePools/persistence";
@@ -56,7 +57,8 @@ export function PickReview({
                 {scores ? `${scores.chosen} points` : "Waiting for a result"}
               </p>
               <p className="pw-note">
-                Recorded {review.recordedAt} · source snapshot {review.sourceAt}{" "}
+                Recorded {formatUpdatedAt(review.recordedAt, { year: true })} · source
+                snapshot {formatUpdatedAt(review.sourceAt, { year: true })}{" "}
                 ·{" "}
                 {review.rules.basis === "ninetyMinutes"
                   ? "90-minute result"
@@ -109,7 +111,7 @@ export function PickReview({
                   {review.odds.manual
                     ? "entered by hand"
                     : (review.odds.bookmaker ?? "Published market")}{" "}
-                  · {review.odds.fetchedAt}
+                  · {formatUpdatedAt(review.odds.fetchedAt, { year: true })}
                 </p>
               )}
             </li>

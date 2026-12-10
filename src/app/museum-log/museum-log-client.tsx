@@ -62,7 +62,7 @@ import {
 import { toLocalDateKey } from "@/lib/date-formatters";
 import "./museum-log.css";
 import { MuseumTripPlanner } from "./MuseumTripPlanner";
-import { MUSEUM_EXHIBITIONS_CHECKED_AT } from "@/data/museumExhibitions";
+import { MUSEUM_EXHIBITIONS_CHECKED_AT } from "@/data/museumSnapshot";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useClientNow } from "@/hooks/useClientNow";

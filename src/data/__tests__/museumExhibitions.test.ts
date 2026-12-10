@@ -1,18 +1,18 @@
-import { selectedMuseumExhibitions } from "../museumExhibitions";
-import { museumSnapshot } from "../museumSnapshot";
-import { isMuseumTripDate, museumExhibitsDuring } from "@/app/museum-log/museumTrips";
+import { MUSEUM_EXHIBITIONS_CHECKED_AT, museumSnapshot } from "../museumSnapshot";
+import { museumExhibitsDuring } from "@/app/museum-log/museumTrips";
+import { isLocalDateKey } from "@/lib/date-formatters";
 
 it("ships sourced exhibition dates that connect to the museum catalog", () => {
-  const museumIds = new Set(museumSnapshot.museums.map(museum => museum.id));
-  for (const [id, exhibits] of Object.entries(selectedMuseumExhibitions)) {
-    expect(museumIds.has(id)).toBe(true);
-    for (const exhibit of exhibits) {
-      expect(isMuseumTripDate(exhibit.startDate)).toBe(true);
-      expect(exhibit.endDate && isMuseumTripDate(exhibit.endDate)).toBe(true);
-      expect(exhibit.endDate! >= exhibit.startDate).toBe(true);
-      expect(exhibit.sourceUrl).toMatch(/^https:\/\//);
-      expect(exhibit.checkedAt).toBe("2026-10-23");
-    }
+  const sourced = museumSnapshot.museums.flatMap(museum =>
+    museum.exhibits.filter(exhibit => exhibit.sourceUrl),
+  );
+  expect(sourced.length).toBeGreaterThan(0);
+  for (const exhibit of sourced) {
+    expect(isLocalDateKey(exhibit.startDate)).toBe(true);
+    expect(exhibit.endDate && isLocalDateKey(exhibit.endDate)).toBe(true);
+    expect(exhibit.endDate! >= exhibit.startDate).toBe(true);
+    expect(exhibit.sourceUrl).toMatch(/^https:\/\//);
+    expect(exhibit.checkedAt).toBe(MUSEUM_EXHIBITIONS_CHECKED_AT);
   }
   for (const museum of museumSnapshot.museums) {
     const titles = museum.exhibits.map(exhibit => exhibit.title);

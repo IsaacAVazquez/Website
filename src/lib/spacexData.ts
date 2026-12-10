@@ -692,18 +692,6 @@ function pickVehicleImage(launch: RawLl2Launch): string | null {
   );
 }
 
-function extractYoutubeId(url: string | null): string | null {
-  if (!url) {
-    return null;
-  }
-
-  const youtubeMatch = url.match(
-    /(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/i
-  );
-
-  return youtubeMatch?.[1] ?? null;
-}
-
 function pickLink(
   links: RawLl2ExternalLink[],
   matcher?: (link: RawLl2ExternalLink) => boolean
@@ -727,7 +715,6 @@ function normalizeLinks(launch: RawLl2Launch): MissionLinkSet {
       .filter((link) => Boolean(link.url)),
   ] as RawLl2ExternalLink[];
   const videoLinks = [...(launch.vidURLs ?? []), ...(launch.mission?.vid_urls ?? [])];
-  const patchImage = resolveSpaceXImageUrl(pickMissionPatch(launch));
   // Launch Library names link types "Official Webcast" and "Unofficial
   // Webcast", so the match needs the word boundary or an unofficial stream
   // outranks the official one on priority.
@@ -760,13 +747,6 @@ function normalizeLinks(launch: RawLl2Launch): MissionLinkSet {
     article,
     wikipedia,
     presskit,
-    redditLaunch: null,
-    redditCampaign: null,
-    redditMedia: null,
-    youtubeId: extractYoutubeId(webcast ?? pickLink(videoLinks)),
-    patchSmall: patchImage,
-    patchLarge: patchImage,
-    flickrOriginal: resolveSpaceXImageUrls([launch.image]),
   };
 }
 
@@ -835,9 +815,6 @@ function normalizeLaunchCard(
   upcoming: boolean
 ): MissionLaunchCard {
   const dateUtc = launch.net ?? launch.window_start ?? new Date().toISOString();
-  const dateUnix = Number.isFinite(Date.parse(dateUtc))
-    ? Math.floor(Date.parse(dateUtc) / 1000)
-    : null;
   const links = normalizeLinks(launch);
   const datePrecision = normalizePrecision(launch.net_precision);
   const staleSchedule = upcoming && isPastDate(dateUtc, UPCOMING_STALE_GRACE_MS);
@@ -853,8 +830,6 @@ function normalizeLaunchCard(
     success: normalizeSuccess(launch.status),
     details: launch.mission?.description ?? null,
     dateUtc,
-    dateUnix,
-    dateLocal: dateUtc,
     datePrecision,
     tbd,
     net: Boolean(launch.net),
@@ -866,9 +841,7 @@ function normalizeLaunchCard(
     launchpadLocation: normalizeLocationName(launch.pad?.location),
     patchImage,
     vehicleImage: resolveSpaceXImageUrl(pickVehicleImage(launch)),
-    crewCount: getSpacecraftStage(launch)?.launch_crew?.length ?? 0,
     payloadCount: derivePayloadCount(launch),
-    capsuleCount: getSpacecraftStage(launch)?.spacecraft ? 1 : 0,
     coreCount: deriveCoreCount(launch),
     hasExactTime: datePrecision === "hour" && !tbd && !staleSchedule,
     isStaleSchedule: staleSchedule,
@@ -1016,8 +989,6 @@ function normalizeRocket(launch: RawLl2Launch): MissionRocket | null {
       (configuration.pending_launches !== null && configuration.pending_launches !== undefined
         ? configuration.pending_launches > 0
         : null),
-    boosters: /falcon heavy/i.test(configuration.full_name ?? "") ? 2 : 0,
-    stages: configuration.max_stage ?? configuration.min_stage ?? null,
     costPerLaunch: parseNullableNumber(configuration.launch_cost),
     successRatePct:
       totalKnown && totalKnown > 0 && successful !== null
@@ -1025,7 +996,6 @@ function normalizeRocket(launch: RawLl2Launch): MissionRocket | null {
         : null,
     firstFlight: configuration.maiden_flight ?? null,
     company: configuration.manufacturer?.name ?? launch.launch_service_provider?.name ?? null,
-    country: configuration.manufacturer?.country_code ?? null,
     description: configuration.description ?? null,
     wikipedia: configuration.wiki_url ?? null,
     heightMeters: configuration.length ?? null,
@@ -1455,9 +1425,7 @@ export async function buildMissionControlSnapshot(): Promise<MissionControlSnaps
           ...card,
           links: detail.links,
           patchImage: detail.patchImage,
-          crewCount: detail.crewCount,
           payloadCount: detail.payloadCount,
-          capsuleCount: detail.capsuleCount,
           coreCount: detail.coreCount,
         }
       : card;

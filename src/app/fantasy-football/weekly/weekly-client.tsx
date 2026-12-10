@@ -18,6 +18,7 @@ import { useFantasyWeeklySnapshot } from "@/hooks/useFantasyWeeklySnapshot";
 import {
   FANTASY_RANKINGS_PAGE_SIZE,
   FANTASY_SCORING_LABELS,
+  FANTASY_SCORING_SHORT_LABELS,
   normalizeFantasyRouteScoring,
   type FantasyRouteScoring,
 } from "@/lib/fantasy";
@@ -69,17 +70,6 @@ const VIEWS = {
     ariaLabel: "Fantasy football waiver targets",
   },
 } as const;
-
-/**
- * What a phone prints on the scoring switch, the same three the rankings board
- * prints, so scoring shares a row with the search field. The full label stays
- * each button's accessible name.
- */
-const SCORING_SHORT_LABELS: Record<FantasyRouteScoring, string> = {
-  ppr: "PPR",
-  half_ppr: "Half",
-  standard: "Std",
-};
 
 /** The room left above the toolbar when a filter brings it back on screen. */
 const TOOLBAR_SCROLL_GAP = 8;
@@ -541,7 +531,7 @@ export function WeeklyBoardClient({
                   onClick={() => updateRouteState({ scoring: option })}
                   className="ffb-seg-btn"
                 >
-                  <span className="md:hidden">{SCORING_SHORT_LABELS[option]}</span>
+                  <span className="md:hidden">{FANTASY_SCORING_SHORT_LABELS[option]}</span>
                   <span className="max-md:hidden">{FANTASY_SCORING_LABELS[option]}</span>
                 </button>
               ))}

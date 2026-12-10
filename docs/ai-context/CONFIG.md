@@ -38,7 +38,7 @@ Important current behavior:
   - contact variations (`/get-in-touch`, `/hire-me`) and resume variations (`/cv`, `/resume.pdf`)
 - `poweredByHeader = false`
 - `env.DEPLOYMENT_COMMIT` is inlined at build so `/api/data-revisions` can report the commit the deploy came from. `publish-data.yml` sets it, and it is empty everywhere else
-- site-wide security headers via `async headers()` (HSTS, X-Content-Type-Options, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control) plus a `Content-Security-Policy-Report-Only` header; the enforcing CSP is set in `src/proxy.ts`. Permissions-Policy turns the camera and the microphone off and allows geolocation for the site itself on every route. The one caller is the Nearest station button on `/bay-area-transit`, and the allowance is site-wide because the policy belongs to the document, so a visitor who lands on another page and follows an in-app link to the transit page keeps the policy of the page they landed on. The geolocation allowance is set in both `headers()` and `src/proxy.ts` (the `headers()` value also carries `interest-cohort=()`), and `src/__tests__/proxy.test.ts` holds the two together
+- site-wide security headers via `async headers()` (HSTS, X-Content-Type-Options, X-Frame-Options SAMEORIGIN, Referrer-Policy, Permissions-Policy, X-DNS-Prefetch-Control); the enforcing CSP is set in `src/proxy.ts`, and `next.config.mjs` sends no Content-Security-Policy of its own. Permissions-Policy turns the camera and the microphone off and allows geolocation for the site itself on every route. The one caller is the Nearest station button on `/bay-area-transit`, and the allowance is site-wide because the policy belongs to the document, so a visitor who lands on another page and follows an in-app link to the transit page keeps the policy of the page they landed on. The geolocation allowance is set in both `headers()` and `src/proxy.ts` (the `headers()` value also carries `interest-cohort=()`), and `src/__tests__/proxy.test.ts` holds the two together
 - `headers()` also sends `Netlify-CDN-Cache-Control: public, durable, s-maxage=21600, stale-while-revalidate=86400` and `Netlify-Vary: query` to each path in `cdnCachedPages`, the pages that render per request only because they read `searchParams`. `src/lib/__tests__/edge-cache-policy.test.ts` checks that list
 - `compiler.removeConsole` in production, keeping `console.error` and `console.warn`
 - TypeScript build errors are enforced; `npm run typecheck` also runs explicitly in CI
@@ -94,7 +94,7 @@ Important facts:
 ### `jest.config.js`
 
 - jsdom environment
-- global coverage thresholds: branches 52, functions 62, lines 66, statements 65
+- global coverage thresholds: branches 78, functions 86, lines 88, statements 86, set on 2026-12-09 a few points under that day's measured 81.41, 89.57, 91.39, and 89.64
 - ignores `e2e/`, `__tests__/fixtures/`, `.next/`, and the worktree clones under `.claude/` and `.worktrees/`
 
 ### `playwright.config.ts`
@@ -127,9 +127,9 @@ Writing topic pages come from `BLOG_TOPIC_PAGES` in `src/lib/blog-config.ts`, po
 
 ## Build steps (`package.json`)
 
-- `typecheck` runs `tsc --noEmit --pretty false`, the standalone CI type gate
+- `typecheck` runs `next typegen --webpack` and then `tsc --noEmit --pretty false`, the standalone CI type gate. The typegen step writes `next-env.d.ts` and the route types under `.next/types`, which are untracked, so the gate passes in a clone that has never run dev or build
 - `build`: `next build --webpack`
-- `postbuild`: `npm run generate:sitemap && npm run build:llms && node scripts/patch-nft-sharp.mjs` regenerates the sitemap, writes `public/llms-full.txt` through `scripts/buildLlmsFull.mjs`, then patches the function bundle so the optional `sharp` native module never ships
+- `postbuild`: `npm run generate:sitemap && npm run build:llms` regenerates the sitemap and writes `public/llms-full.txt` through `scripts/buildLlmsFull.mjs`. The optional `sharp` native module stays out of the function bundle through `outputFileTracingExcludes` in `next.config.mjs`
 - `build` passes `--webpack`, and `dev` runs `scripts/dev.cjs`, which starts `next dev --webpack` bound to `localhost` (Turbopack is not used)
 - `analyze` (`ANALYZE=true npm run build`, which still runs `postbuild`) and `build:analyze` (`ANALYZE=true next build --webpack`, which does not) add `webpack-bundle-analyzer` to the build
 

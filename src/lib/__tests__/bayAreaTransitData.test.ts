@@ -234,7 +234,6 @@ function makePreviousBoards(ids: string[]): Record<string, TransitStationBoard> 
             colorName: "Yellow",
             hexColor: "#ffff33",
             delaySeconds: 0,
-            bikesAllowed: true,
           },
         ],
         generatedAt: "2026-06-22T16:15:00.000Z",
@@ -577,9 +576,6 @@ describe("buildBayAreaTransitSnapshotData", () => {
     expect(yellow).toBeDefined();
     expect(yellow?.name).toBe("Antioch to SFO/Millbrae");
     expect(yellow?.hexColor).toBe("#ffff33");
-    expect(yellow?.origin).toBe("ANTC");
-    expect(yellow?.destination).toBe("MLBR");
-    expect(yellow?.stationCount).toBe(3);
     // The first direction's running order, kept as BART lists it.
     expect(yellow?.stationSequence).toEqual(["EMBR", "MONT", "POWL"]);
     // Colors are title-cased and sorted.
@@ -627,11 +623,9 @@ describe("buildBayAreaTransitSnapshotData", () => {
     expect(leaving.destination).toBe("Antioch");
     expect(leaving.destinationAbbr).toBe("ANTC");
     expect(leaving.length).toBe(10);
-    expect(leaving.bikesAllowed).toBe(true);
     expect(leaving.colorName).toBe("YELLOW");
     const delayed = embrBoard.departures.find((d) => d.minutes === 8);
     expect(delayed?.delaySeconds).toBe(60);
-    expect(delayed?.bikesAllowed).toBe(false);
 
     // Hero stats reflect the parsed feeds.
     expect(summary.heroStats.lineCount).toBe(3);

@@ -31,23 +31,15 @@ const SUMMARY: TransitSummary = {
   lines: [
     {
       id: "antioch-sfo",
-      routeId: "ROUTE 1",
       name: "Antioch to SFO",
       colorName: "Yellow",
       hexColor: "#ffff33",
-      origin: "ANTC",
-      destination: "SFIA",
-      stationCount: 12,
     },
     {
       id: "richmond-berryessa",
-      routeId: "ROUTE 3",
       name: "Richmond to Berryessa",
       colorName: "Orange",
       hexColor: "#ff9933",
-      origin: "",
-      destination: "",
-      stationCount: 9,
     },
   ],
   stations: [
@@ -78,7 +70,6 @@ function board(id: string, name: string, destination: string): TransitStationBoa
         colorName: "YELLOW",
         hexColor: "#ffff33",
         delaySeconds: 0,
-        bikesAllowed: true,
       },
     ],
   };

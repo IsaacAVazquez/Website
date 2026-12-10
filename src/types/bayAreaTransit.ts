@@ -9,20 +9,12 @@ export interface TransitRouteState {
 export interface TransitLine {
   /** URL-friendly slug derived from the route name, e.g. "antioch-sfo-millbrae". */
   id: string;
-  /** BART routeID, e.g. "ROUTE 1". */
-  routeId: string;
   /** Full route name, e.g. "Antioch to SFO/Millbrae". */
   name: string;
   /** Human color label, e.g. "Yellow". */
   colorName: string;
   /** Hex color from BART, e.g. "#ffff33". */
   hexColor: string;
-  /** Origin station abbreviation (uppercase, as BART returns it). */
-  origin: string;
-  /** Destination station abbreviation (uppercase). */
-  destination: string;
-  /** Number of stations the route serves end to end. */
-  stationCount: number;
   /**
    * Uppercase station abbreviations in BART's route order, one direction.
    * Optional because snapshots built before it existed carry none.
@@ -75,7 +67,6 @@ export interface TransitDeparture {
   hexColor: string;
   /** Delay in seconds reported by BART. */
   delaySeconds: number;
-  bikesAllowed: boolean;
 }
 
 export interface TransitStationBoard {

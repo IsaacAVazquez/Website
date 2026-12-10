@@ -43,7 +43,7 @@ Notes:
 - `scripts/ci/netlify-ignore.sh` cancels Netlify's own git-triggered builds for `main` and `dependabot/*` branches, so only other pull request branches still get a Netlify deploy preview
 - there is no `prebuild` script, and the build consumes committed snapshots without refreshing data
 - `npm run build` runs `next build --webpack`
-- `postbuild` runs `scripts/generatePublicSitemap.mjs`, `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`), and `scripts/patch-nft-sharp.mjs`
+- `postbuild` runs `scripts/generatePublicSitemap.mjs` and `scripts/buildLlmsFull.mjs` (which writes `public/llms-full.txt`)
 - Netlify then serves the `.next` output through `@netlify/plugin-nextjs`
 
 ---

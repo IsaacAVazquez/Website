@@ -1,5 +1,6 @@
 import { groupBy, isFiniteNumber } from "@/lib/utils";
 import {
+  ADP_COMPARABLE_MAX_RANK,
   getAdpSignalThreshold,
   hasReliableAdpSample,
 } from "@/lib/fantasyUtils";
@@ -205,7 +206,7 @@ export function getRosterNeeds(team: {
  * further as more real drafts land, so the honest cutoff moves through the preseason
  * and nothing here detects that drift.
  */
-export const ECR_BASELINE_MAX_RANK = 150;
+export const ECR_BASELINE_MAX_RANK = ADP_COMPARABLE_MAX_RANK;
 
 /**
  * Underdog-style ADP piles up at the last pick of the draft for everyone who goes

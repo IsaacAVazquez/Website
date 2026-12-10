@@ -26,15 +26,6 @@ const testSummary: GolfSummary = {
     cutCount: 76,
     generatedAt: "2026-04-16T19:05:00.000Z",
   },
-  heroStats: {
-    leaderName: "Scottie Scheffler",
-    leaderScore: -8,
-    playersUnderPar: 40,
-    cutLine: -1,
-    cutState: "made",
-    cutCount: 76,
-    fieldSize: 132,
-  },
   leaderboard: [
     {
       playerId: "scottie-scheffler",

@@ -55,13 +55,9 @@ type Cdata = string | { "#cdata-section"?: string | null } | null | undefined;
 interface BartRoute {
   name?: string | null;
   abbr?: string | null;
-  routeID?: string | null;
   number?: string | null;
   hexcolor?: string | null;
   color?: string | null;
-  origin?: string | null;
-  destination?: string | null;
-  num_stns?: string | number | null;
   config?: { station?: string[] | null } | null;
 }
 
@@ -88,7 +84,6 @@ interface BartEstimate {
   length?: string | null;
   color?: string | null;
   hexcolor?: string | null;
-  bikeflag?: string | null;
   delay?: string | null;
   cancelflag?: string | null;
 }
@@ -238,7 +233,6 @@ function parseDepartures(etdStation: BartEtdStation): TransitDeparture[] {
         colorName: (estimate.color ?? "").trim() || "Line",
         hexColor: estimate.hexcolor ?? "#888888",
         delaySeconds: toNumber(estimate.delay),
-        bikesAllowed: estimate.bikeflag === "1",
       });
     }
   }
@@ -341,7 +335,7 @@ export async function buildBayAreaTransitSnapshotData(
     throw new Error(`BART returned too few routes (${rawRoutes.length}).`);
   }
 
-  // 3. Route detail per route — origin/destination, station list, and the
+  // 3. Route detail per route, for the station list and the
   //    station→lines mapping. Sequential with polite spacing.
   const stationLineNames = new Map<string, Set<string>>();
   const lines: TransitLine[] = [];
@@ -390,13 +384,9 @@ export async function buildBayAreaTransitSnapshotData(
 
     lines.push({
       id,
-      routeId: detail.routeID ?? route.routeID ?? "",
       name,
       colorName: colorName || "Line",
       hexColor: detail.hexcolor ?? route.hexcolor ?? "#888888",
-      origin: detail.origin ?? "",
-      destination: detail.destination ?? "",
-      stationCount: configStations.length || toNumber(detail.num_stns),
       // routeinfo lists the stations in running order, which is what lets the
       // map draw the line instead of only its stops.
       stationSequence: configStations.map((abbr) => abbr.toUpperCase()),

@@ -52,7 +52,7 @@ describe("proxy security headers", () => {
   });
 
   it("keeps the deployment-level framing policy aligned with the proxy", () => {
-    expect(nextConfig).toContain('"frame-ancestors \'self\'"');
+    expect(nextConfig).not.toContain("Content-Security-Policy-Report-Only");
     expect(nextConfig).toMatch(
       /key:\s*["']X-Frame-Options["'][\s\S]*?value:\s*["']SAMEORIGIN["']/,
     );

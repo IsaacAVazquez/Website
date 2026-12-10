@@ -4,6 +4,7 @@ import {
   FANTASY_ROUTE_POSITIONS,
   FantasyPositionResponse,
   FantasyRoutePosition,
+  buildFantasySnapshotMetadata,
   getFantasySliceMetadata,
   getFantasyPlayersForPosition,
   normalizeFantasyRoutePosition,
@@ -81,20 +82,12 @@ export async function GET(request: NextRequest) {
       const response: FantasyAllPositionsResponse = {
         success: true,
         data: snapshot,
-        metadata: {
-          season: snapshot.season,
-          week: snapshot.week,
-          generatedAt: snapshot.generatedAt,
-          upstreamUpdatedAt: snapshot.upstreamUpdatedAt,
-          scoringFormat: snapshot.scoringFormat,
-          source: snapshot.source,
+        metadata: buildFantasySnapshotMetadata(snapshot, {
           position: "all",
           playerCount: snapshot.overall.length,
+          scoringFormat: snapshot.scoringFormat,
           slice: null,
-          slices: snapshot.sliceMetadata,
-          adpSource: snapshot.adpSource,
-          vorpSource: snapshot.vorpSource,
-        },
+        }),
       };
 
       return NextResponse.json(response, {
@@ -114,20 +107,12 @@ export async function GET(request: NextRequest) {
     const response: FantasyPositionResponse = {
       success: true,
       players,
-      metadata: {
-        season: snapshot.season,
-        week: snapshot.week,
-        generatedAt: snapshot.generatedAt,
-        upstreamUpdatedAt: snapshot.upstreamUpdatedAt,
-        scoringFormat: routeScoringToScoringFormat(scoring),
-        source: snapshot.source,
+      metadata: buildFantasySnapshotMetadata(snapshot, {
         position: position as FantasyRoutePosition,
         playerCount: players.length,
+        scoringFormat: routeScoringToScoringFormat(scoring),
         slice: getFantasySliceMetadata(snapshot, position),
-        slices: snapshot.sliceMetadata,
-        adpSource: snapshot.adpSource,
-        vorpSource: snapshot.vorpSource,
-      },
+      }),
     };
 
     return NextResponse.json(response, {

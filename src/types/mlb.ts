@@ -89,8 +89,6 @@ export interface MlbLeader {
   teamId: string;
   teamCode: string;
   total: number;
-  games: number;
-  perGame: number;
 }
 
 export interface MlbHittingLeaders {

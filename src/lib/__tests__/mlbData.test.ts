@@ -436,7 +436,7 @@ describe("getMlbSummary", () => {
     expect(summary.upcomingGames[0].id).toBe("800001");
     expect(summary.upcomingGames[1].id).toBe("800002");
 
-    // --- Leaders: normalized, malformed entries dropped, perGame derived. ---
+    // --- Leaders: normalized, malformed entries dropped. ---
     const hr = summary.hittingLeaders.homeRuns;
     expect(hr).toHaveLength(2); // third entry (null name) dropped
     expect(hr[0]).toMatchObject({
@@ -445,9 +445,7 @@ describe("getMlbSummary", () => {
       teamId: "147",
       teamCode: "NYY",
       total: 30,
-      games: 90,
     });
-    expect(hr[0].perGame).toBeCloseTo(30 / 90, 5);
 
     const avg = summary.hittingLeaders.battingAverage;
     expect(avg[0].total).toBeCloseTo(0.345, 3);
@@ -1016,19 +1014,6 @@ describe("schedule and leader rows from the live API", () => {
 
     expect(summary.recentGames.map((g) => g.id)).toEqual(["823165"]);
     expect(dodgers.recentGames.map((g) => g.id)).toEqual(["823165"]);
-  });
-
-  it("reads games played from the hydrated season line", async () => {
-    mockApi([]);
-
-    const summary = await getMlbSummary();
-
-    // A traded player has a combined split and one per club, and the combined
-    // one is his season total.
-    expect(summary.hittingLeaders.battingAverage.map((l) => [l.name, l.games])).toEqual([
-      ["Yordan Alvarez", 158],
-      ["Luis Arraez", 151],
-    ]);
   });
 });
 

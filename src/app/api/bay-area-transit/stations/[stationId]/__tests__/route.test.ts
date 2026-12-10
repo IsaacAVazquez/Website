@@ -117,7 +117,6 @@ describe("GET /api/bay-area-transit/stations/[stationId]", () => {
           colorName: "ORANGE",
           hexColor: "#ff9933",
           delaySeconds: 0,
-          bikesAllowed: true,
         },
       ],
       generatedAt: "2026-04-03T12:00:00.000Z",

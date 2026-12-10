@@ -16,11 +16,7 @@ const stations = [station("s1", "EMBR", 37.79, -122.39), station("s2", "MONT", 3
 const line = (
   fields: Pick<TransitLine, "id" | "colorName" | "hexColor"> & Partial<TransitLine>
 ): TransitLine => ({
-  routeId: "",
   name: "",
-  origin: "",
-  destination: "",
-  stationCount: 0,
   ...fields,
 });
 const lines = [line({ id: "y", colorName: "Yellow", hexColor: "#ffe800" })];
@@ -104,7 +100,6 @@ function servedBoard(
       colorName: "YELLOW",
       hexColor: "#ffff33",
       delaySeconds: 0,
-      bikesAllowed: true,
     })),
     generatedAt,
     status: "fresh",

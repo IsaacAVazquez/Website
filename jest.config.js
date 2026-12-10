@@ -36,10 +36,11 @@ const customJestConfig = {
   // Start at achievable levels; ratchet upward as coverage improves.
   coverageThreshold: {
     global: {
-      branches: 52,
-      functions: 62,
-      lines: 66,
-      statements: 65,
+      // Measured 2026-12-09: 81.41 branches, 89.57 functions, 91.39 lines, 89.64 statements.
+      branches: 78,
+      functions: 86,
+      lines: 88,
+      statements: 86,
     },
   },
 

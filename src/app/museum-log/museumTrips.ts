@@ -1,21 +1,14 @@
 import type { Museum, MuseumExhibit } from "@/types/museum";
 import type { Trip } from "@/types/travel";
 import { addStopToTrip } from "@/lib/travelPlanner";
-
-export function isMuseumTripDate(value: string): boolean {
-  return (
-    /^\d{4}-\d{2}-\d{2}$/.test(value) &&
-    Number.isFinite(Date.parse(`${value}T00:00:00Z`)) &&
-    new Date(`${value}T00:00:00Z`).toISOString().slice(0, 10) === value
-  );
-}
+import { isLocalDateKey } from "@/lib/date-formatters";
 
 export function museumExhibitsDuring(
   museum: Museum,
   start: string,
   end: string,
 ): MuseumExhibit[] {
-  if (!isMuseumTripDate(start) || !isMuseumTripDate(end) || end < start)
+  if (!isLocalDateKey(start) || !isLocalDateKey(end) || end < start)
     return [];
   return museum.exhibits.filter(
     (exhibit) =>

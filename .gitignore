@@ -49,8 +49,9 @@ server.log
 *.sln
 *.sw?
 
-# Next.js build output
+# Next.js build output, and the type reference file next dev, next build, and next typegen rewrite
 .next/
+next-env.d.ts
 
 # Data backups
 src/data/backup/

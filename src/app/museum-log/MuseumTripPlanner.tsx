@@ -7,8 +7,8 @@ import type { Museum } from "@/types/museum";
 import {
   museumExhibitsDuring,
   addMuseumToTrip,
-  isMuseumTripDate,
 } from "./museumTrips";
+import { isLocalDateKey } from "@/lib/date-formatters";
 import { formatDate } from "./museum-log-helpers";
 
 export function MuseumTripPlanner({
@@ -38,7 +38,7 @@ export function MuseumTripPlanner({
   const through = trip?.endDate ?? end;
   const day = visitDate >= from && visitDate <= through ? visitDate : from;
   const valid =
-    isMuseumTripDate(from) && isMuseumTripDate(through) && from <= through;
+    isLocalDateKey(from) && isLocalDateKey(through) && from <= through;
   const matches = valid
     ? museums
         .filter((m) =>
@@ -57,7 +57,7 @@ export function MuseumTripPlanner({
       const current = latest.find((item) => item.id === tripId);
       if (
         !current ||
-        !isMuseumTripDate(day) ||
+        !isLocalDateKey(day) ||
         day < current.startDate ||
         day > current.endDate
       )
