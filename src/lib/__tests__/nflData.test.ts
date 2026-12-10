@@ -226,9 +226,6 @@ describe("buildNflSnapshot", () => {
     expect(snapshot.leaders.sacks[0].name).toBe("Micah Parsons");
     expect(snapshot.leaders.sacks[0].total).toBe(14);
 
-    // perGame is derived from games played.
-    expect(snapshot.leaders.passing[0].perGame).toBeCloseTo(4800 / 17);
-
     // skipTeamSnapshots was honored.
     expect(snapshot.teamSnapshots).toEqual({});
   });

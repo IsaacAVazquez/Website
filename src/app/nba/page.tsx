@@ -51,8 +51,7 @@ export default async function NbaPage({ searchParams }: NbaPageProps) {
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (generateBreadcrumbStructuredData(breadcrumbs) as { itemListElement: object[] })
-            .itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
       <StructuredData

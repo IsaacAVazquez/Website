@@ -37,8 +37,7 @@ export default async function ScorePoolsPage({ searchParams }: ScorePoolsPagePro
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (generateBreadcrumbStructuredData(breadcrumbs) as { itemListElement: object[] })
-            .itemListElement,
+          items: generateBreadcrumbStructuredData(breadcrumbs).itemListElement,
         }}
       />
       <StructuredData

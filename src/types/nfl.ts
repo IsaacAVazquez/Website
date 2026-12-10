@@ -97,8 +97,6 @@ export interface NFLLeader {
   teamCode: string;
   position: string;
   total: number;
-  perGame: number;
-  games: number;
 }
 
 export interface NFLLeaderboards {

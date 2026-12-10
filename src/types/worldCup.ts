@@ -64,7 +64,6 @@ export interface WorldCupStandingRow {
   goalsAgainst: number;
   goalDifference: number;
   points: number;
-  form: Array<"W" | "D" | "L">;
 }
 
 export interface WorldCupGroup {

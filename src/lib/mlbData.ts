@@ -115,9 +115,6 @@ interface StatsApiLeaderEntry {
   person?: {
     id?: number | null;
     fullName?: string | null;
-    stats?: Array<{
-      splits?: Array<{ stat?: { gamesPlayed?: number | null } | null }> | null;
-    }> | null;
   } | null;
   team?: { id?: number | null; name?: string | null; abbreviation?: string | null } | null;
 }
@@ -326,12 +323,6 @@ function normalizeLeader(entry: StatsApiLeaderEntry, teamLookup: Map<string, Mlb
   const teamId = entry.team?.id;
   if (!name || typeof teamId !== "number") return null;
   const value = Number.parseFloat(entry.value ?? "0");
-  // The leader rows carry no games played, so it is read from the hydrated
-  // season line, where a traded player's combined split is the largest.
-  const games = Math.max(
-    0,
-    ...(entry.person?.stats?.[0]?.splits ?? []).map((split) => split.stat?.gamesPlayed ?? 0)
-  );
   const known = teamLookup.get(String(teamId));
   return {
     rank: entry.rank ?? 0,
@@ -339,8 +330,6 @@ function normalizeLeader(entry: StatsApiLeaderEntry, teamLookup: Map<string, Mlb
     teamId: String(teamId),
     teamCode: known?.abbreviation ?? entry.team?.abbreviation?.trim() ?? String(teamId),
     total: Number.isFinite(value) ? value : 0,
-    games,
-    perGame: games > 0 && Number.isFinite(value) ? value / games : 0,
   };
 }
 
@@ -514,7 +503,6 @@ async function getLeaders(
       sportId: SPORT_ID,
       statGroup,
       limit: "10",
-      hydrate: `person(stats(group=[${statGroup}],type=[season],season=${season}))`,
     })}`
   );
   const leaderGroup = response.leagueLeaders?.[0];

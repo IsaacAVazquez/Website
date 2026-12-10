@@ -37,16 +37,6 @@ export interface GolfTournament {
   generatedAt: string;
 }
 
-interface GolfHeroStats {
-  leaderName: string | null;
-  leaderScore: number | null;
-  playersUnderPar: number;
-  cutLine: number | null;
-  cutState: GolfCutState;
-  cutCount: number | null;
-  fieldSize: number;
-}
-
 export interface GolfPlayerOption {
   id: string;
   name: string;
@@ -71,7 +61,6 @@ export interface GolfLeaderboardEntry {
 
 export interface GolfSummary {
   tournament: GolfTournament | null;
-  heroStats: GolfHeroStats;
   leaderboard: GolfLeaderboardEntry[];
   players: GolfPlayerOption[];
 }

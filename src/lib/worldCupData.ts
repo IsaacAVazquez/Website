@@ -372,7 +372,6 @@ function buildStandingRow(
     goalsAgainst,
     goalDifference,
     points,
-    form: [],
   };
 }
 
@@ -503,7 +502,6 @@ export async function buildWorldCupSnapshotData(): Promise<WorldCupSnapshot> {
     if (standings.length === 0) continue;
 
     for (const row of standings) {
-      row.form = deriveForm(row.teamId, fixtures).sequence;
       teamOptionById.set(row.teamId, {
         id: row.teamId,
         name: row.name,

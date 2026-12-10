@@ -78,7 +78,6 @@ const mockCommitted: TransitSnapshot = {
           colorName: "BLUE",
           hexColor: "#0099cc",
           delaySeconds: 0,
-          bikesAllowed: true,
         },
       ],
       generatedAt: "2026-09-27T17:14:27.469Z",

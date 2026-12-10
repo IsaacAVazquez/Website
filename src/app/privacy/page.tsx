@@ -72,12 +72,10 @@ export default function PrivacyPage() {
       <StructuredData
         type="BreadcrumbList"
         data={{
-          items: (
-            generateBreadcrumbStructuredData([
-              { name: "Home", url: "/" },
-              { name: "Privacy", url: "/privacy" },
-            ]) as { itemListElement: object[] }
-          ).itemListElement,
+          items: generateBreadcrumbStructuredData([
+            { name: "Home", url: "/" },
+            { name: "Privacy", url: "/privacy" },
+          ]).itemListElement,
         }}
       />
 
