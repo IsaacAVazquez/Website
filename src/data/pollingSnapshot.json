@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T19:28:52.218Z",
+  "generatedAt": "2026-12-10T21:27:08.454Z",
   "sourceAsOf": "2026-12-01",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -10,8 +10,8 @@
   "approvalTrend": [
     {
       "date": "2025-12-15",
-      "approve": 43.7,
-      "disapprove": 53.1
+      "approve": 43.6,
+      "disapprove": 53.2
     },
     {
       "date": "2026-01-15",
