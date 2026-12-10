@@ -335,7 +335,7 @@ export async function buildBayAreaTransitSnapshotData(
     throw new Error(`BART returned too few routes (${rawRoutes.length}).`);
   }
 
-  // 3. Route detail per route — station list and the
+  // 3. Route detail per route, for the station list and the
   //    station→lines mapping. Sequential with polite spacing.
   const stationLineNames = new Map<string, Set<string>>();
   const lines: TransitLine[] = [];
