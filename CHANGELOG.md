@@ -11,6 +11,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Add 2026-12-09 SEO and AEO audit and update TODO ([#709](https://github.com/IsaacAVazquez/Website/pull/709)).
 - List the calls the November 3 audit left in TODO ([#708](https://github.com/IsaacAVazquez/Website/pull/708)).
 - Mark the Haas Tech Club footer link done in TODO ([#710](https://github.com/IsaacAVazquez/Website/pull/710)).
+- Add the audit items TODO was missing ([#712](https://github.com/IsaacAVazquez/Website/pull/712)).
 
 ---
 
