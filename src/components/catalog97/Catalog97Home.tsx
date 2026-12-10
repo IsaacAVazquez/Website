@@ -144,7 +144,7 @@ export function Catalog97Home({
           <div className={styles.heroGrid}>
             <div className={styles.heroCopy}>
               <h1 className={`c97-poster ${styles.headline}`}>
-                I’m a second-year MBA at Berkeley Haas, moving into product.
+                I’m Isaac Vazquez, a second-year MBA at Berkeley Haas, moving into product.
               </h1>
               <div className={styles.actions}>
                 <Link className="c97-btn c97-offset" href="/portfolio">
