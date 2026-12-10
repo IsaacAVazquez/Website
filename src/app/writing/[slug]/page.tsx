@@ -210,6 +210,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <time dateTime={post.publishedAt}>
                   {publishedDateFormatter.format(new Date(post.publishedAt))}
                 </time>
+                {post.postedAt ? (
+                  <span>
+                    Posted here{" "}
+                    <time dateTime={post.postedAt}>
+                      {publishedDateFormatter.format(new Date(post.postedAt))}
+                    </time>
+                  </span>
+                ) : null}
                 {post.updatedAt && post.updatedAt !== post.publishedAt ? (
                   <span>
                     Updated{" "}

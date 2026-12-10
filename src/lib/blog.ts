@@ -17,6 +17,8 @@ export interface BlogPostPreview {
   title: string;
   excerpt: string;
   publishedAt: string;
+  /** The day the post first went live, when that came after publishedAt. */
+  postedAt?: string;
   updatedAt?: string;
   category: string;
   tags: string[];
@@ -44,6 +46,8 @@ interface BlogPostMetadata {
   title: string;
   excerpt: string;
   publishedAt: string;
+  /** The day the post first went live, when that came after publishedAt. */
+  postedAt?: string;
   updatedAt?: string;
   category: string;
   tags: string[];
@@ -185,6 +189,7 @@ function buildBlogPostPreview(
     title: metadata.title,
     excerpt: metadata.excerpt,
     publishedAt: metadata.publishedAt,
+    postedAt: metadata.postedAt,
     updatedAt: metadata.updatedAt,
     category: metadata.category,
     tags: metadata.tags || [],

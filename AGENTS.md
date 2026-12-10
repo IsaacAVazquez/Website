@@ -207,6 +207,7 @@ npm run dev
 - Use `npm run typecheck` for the TypeScript check CI runs before the build.
 - Use `npm test` or targeted Jest runs while iterating.
 - An edit to the body text of an existing article in `content/blog/` needs a new `updatedAt` in the same change, or CI's `npm run check:blog-dates` step fails. The new date also moves that post's entry in `public/sitemap.xml`, so run `npm run generate:sitemap` too, or `src/lib/__tests__/sitemap-consistency.test.ts` fails.
+- A post that went live after its `publishedAt` carries `postedAt`, the day it went live, and the article prints it as "Posted here" beside the stated date. The JSON-LD keeps `publishedAt` as `datePublished`. The 108 posts added in bulk on 2026-07-07, 2026-07-20, and 2026-09-29 carry it.
 - Use `npm run test:e2e` for default Playwright end-to-end coverage, which is the Chromium project only; use `npm run test:e2e:full` for the full browser matrix, which adds Firefox, WebKit, and two mobile projects. Outside CI, Playwright starts `npm run dev` with `JOB_SEARCH_PRIVATE_SYNC=0`, but it reuses any server already answering on `E2E_PORT` (then `PORT`, default 3000), so a dev server left running from another checkout is the one it tests.
 - Use `npm run build` before shipping route, config, or deployment-affecting changes.
 

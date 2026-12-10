@@ -200,6 +200,14 @@ describe("article search metadata rules", () => {
         expect(new Date(data.updatedAt).toISOString().slice(0, 10)).toBe(data.updatedAt);
         expect(data.updatedAt >= data.publishedAt).toBe(true);
       }
+
+      // postedAt is the day a backdated post actually went live, so it only
+      // belongs on a post that went live after its stated date.
+      if (data.postedAt) {
+        expect(data.postedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(new Date(data.postedAt).toISOString().slice(0, 10)).toBe(data.postedAt);
+        expect(data.postedAt > data.publishedAt).toBe(true);
+      }
     }
   });
 });
