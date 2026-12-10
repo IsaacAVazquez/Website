@@ -20,7 +20,11 @@ import {
   matchPlayerAdp,
   type FantasyAdpIndex,
 } from "@/lib/fantasyAdpMatcher";
-import { FANTASY_ADP_PROVIDER, FANTASY_ADP_PROVIDER_URL } from "@/lib/fantasyAdpSource";
+import {
+  FANTASY_ADP_PROVIDER,
+  FANTASY_ADP_PROVIDER_URL,
+  type FantasyAdpEntry,
+} from "@/lib/fantasyAdpSource";
 import {
   FANTASY_PROS_VORP_PROVIDER,
   FANTASY_VORP_TEAM_SIZES,
@@ -36,7 +40,7 @@ import {
   getFantasyPositionData,
   getFantasyPositionDataMetadata,
 } from "@/lib/fantasyPositionData";
-import { Player } from "@/types";
+import { Player, type ScoringFormat } from "@/types";
 // The season helpers are pure calendar math and the client surfaces need them
 // too, so they live in fantasyUtils and are re-exported here for the build
 // scripts that already import them from this module.
@@ -233,6 +237,36 @@ function buildUnavailableReason(scoring: FantasyRouteScoring, position: FantasyR
   return `Published ${scoringLabel} ${positionLabel} rankings are unavailable in the current snapshot.`;
 }
 
+function topBoardAdpCoverage(overallPlayers: Player[]) {
+  const topBoard = overallPlayers.slice(0, ADP_TOP_BOARD_SIZE);
+  const matches = topBoard.filter(
+    (player) => typeof player.adp === "number" && Number.isFinite(player.adp)
+  ).length;
+  return {
+    matches,
+    size: topBoard.length,
+    rate: topBoard.length > 0 ? matches / topBoard.length : 0,
+  };
+}
+
+/**
+ * Whether an ADP board would clear the top-board gate in buildFantasySnapshot.
+ * The ADP refresh asks before it replaces a board, so a feed that thinned
+ * cannot fail the whole snapshot build.
+ */
+export function adpCoversTopBoard(
+  scoringFormat: ScoringFormat,
+  entries: FantasyAdpEntry[]
+): boolean {
+  if (entries.length < ADP_MATCH_GATE_MIN_ROWS) return true;
+  const overallPlayers = normalizeSourcedPlayers(
+    getFantasyOverallData(scoringFormat),
+    undefined,
+    buildFantasyAdpIndex(entries)
+  );
+  return topBoardAdpCoverage(overallPlayers).rate >= ADP_TOP_BOARD_MIN_RATE;
+}
+
 export function buildFantasySnapshot(scoring: FantasyRouteScoring): FantasySnapshot {
   const generatedAt = new Date().toISOString();
   const scoringFormat = routeScoringToScoringFormat(scoring);
@@ -396,15 +430,10 @@ export function buildFantasySnapshot(scoring: FantasyRouteScoring): FantasySnaps
       );
     }
 
-    const topBoard = overallPlayers.slice(0, ADP_TOP_BOARD_SIZE);
-    const topBoardMatches = topBoard.filter(
-      (player) => typeof player.adp === "number" && Number.isFinite(player.adp)
-    ).length;
-    const topBoardMatchRate = topBoard.length > 0 ? topBoardMatches / topBoard.length : 0;
-
-    if (topBoardMatchRate < ADP_TOP_BOARD_MIN_RATE) {
+    const topBoard = topBoardAdpCoverage(overallPlayers);
+    if (topBoard.rate < ADP_TOP_BOARD_MIN_RATE) {
       throw new Error(
-        `Fantasy ADP join covered ${topBoardMatches} of the top ${topBoard.length} overall players, below the ${Math.round(ADP_TOP_BOARD_MIN_RATE * 100)}% minimum.`
+        `Fantasy ADP join covered ${topBoard.matches} of the top ${topBoard.size} overall players, below the ${Math.round(ADP_TOP_BOARD_MIN_RATE * 100)}% minimum.`
       );
     }
   }
