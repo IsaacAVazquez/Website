@@ -63,3 +63,30 @@ export const profile = {
 };
 
 export const profileSameAs = Object.values(profile.sameAs);
+
+/** The ProfilePage data About and the résumé hand to AIStructuredData. */
+export function profilePageSchema(url: string, description: string) {
+  return {
+    url,
+    lastReviewed: "2026-10-19",
+    description,
+    person: {
+      name: profile.name,
+      jobTitle: profile.fullTitle,
+      description: profile.description,
+      url,
+      email: profile.email,
+      sameAs: profileSameAs,
+      knowsAbout: profile.knowsAbout,
+      affiliation: [
+        {
+          "@type": "CollegeOrUniversity" as const,
+          name: profile.education[0].name,
+          description: profile.education[0].description,
+          url: profile.education[0].url,
+        },
+      ],
+      alumniOf: [profile.education[1]],
+    },
+  };
+}

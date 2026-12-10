@@ -1664,6 +1664,7 @@ export function MBAJobsClient({
     exportJson,
     exportCsv,
     privateSync,
+    flushPrivateSync,
   } = useMBAApplications();
   const candidates = useMBAJobCandidates();
   // A shared ?view=candidates link falls back to the feed where candidates are off.
@@ -2001,7 +2002,9 @@ export function MBAJobsClient({
             onPromote={(candidate) => {
               const tracked = trackJob(candidate.job);
               if (tracked && candidate.fit) updateApplication(tracked.id, { fit: candidate.fit });
-              candidates.removeCandidate(candidate.id);
+              // The candidate leaves candidates.json only once pipeline.json has the
+              // application, so a failed or slow write never drops it from both files.
+              void flushPrivateSync().then(() => candidates.removeCandidate(candidate.id));
             }}
             onDismiss={(id) => candidates.setTriage(id, "dismissed")}
             onRestore={(id) => candidates.setTriage(id, "reviewed")}

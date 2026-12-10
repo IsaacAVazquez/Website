@@ -3,7 +3,6 @@
  */
 import fs from "fs";
 import path from "path";
-import { getSnapshotStaleness } from "@/lib/fantasyUtils";
 
 const workflowsDir = path.join(process.cwd(), ".github", "workflows");
 const workflowFiles = fs
@@ -250,60 +249,34 @@ describe("snapshot refresh workflow infrastructure", () => {
     expect(workflow.slice(boardCommit, images)).toContain("src/data/spacexSnapshot.generated.json");
   });
 
-  it("holds fantasy source freshness and top-board ADP coverage to the UI contract", () => {
+  // The gates' rules are tested on fixtures in scripts/ci/__tests__; this holds
+  // each step to its script and keeps the outputs the later steps read.
+  it.each([
+    ["update-fantasy.yml", "Verify fantasy snapshot quality", "node scripts/ci/verify-fantasy-snapshots.mjs quality"],
+    ["update-fantasy.yml", "Verify best ball snapshot quality", "node scripts/ci/verify-fantasy-snapshots.mjs best-ball"],
+    ["update-fantasy.yml", "Check ADP coverage and age", "node scripts/ci/verify-fantasy-snapshots.mjs adp"],
+    ["update-investments.yml", "Verify investments snapshot freshness and quality", "node scripts/ci/verify-investments-snapshot.mjs"],
+    ["update-spacex.yml", "Verify SpaceX snapshot quality", "node scripts/ci/verify-spacex-snapshot.mjs"],
+  ])("%s runs the %s gate from scripts/ci", (file, name, command) => {
+    const workflow = fs.readFileSync(path.join(workflowsDir, file), "utf8");
+    const step = workflow.match(new RegExp(`- name: ${name}[\\s\\S]*?(?=\\n\\s+- name:|\\n\\s*$)`))?.[0];
+    expect(step).toContain(`run: ${command}`);
+    expect(workflow).not.toContain("node -e");
+  });
+
+  it("keeps the fantasy freshness gate strict and reads the gates' outputs", () => {
     const workflow = fs.readFileSync(
       path.join(workflowsDir, "update-fantasy.yml"),
       "utf8"
     );
 
-    expect(workflow).toContain("? 4 : 14");
-    expect(workflow).toContain("? 2 : 8");
-    expect(workflow).not.toContain("? 14 : 45");
-    expect(workflow).toContain("const futureSkewToleranceDays = 5 / 1440");
-    expect(workflow).toContain("ageDays < -futureSkewToleranceDays");
-    expect(workflow).toContain("adpAgeDays < -futureSkewToleranceDays");
-    expect(workflow).toContain("checkSourceAge('schedule', scheduleAgeDays)");
-    expect(workflow).toContain("const TOP_BOARD_SIZE = 150");
-    expect(workflow).toContain("const MIN_COVERAGE = 0.9");
-    expect(workflow).toContain("top-board ADP coverage");
-    expect(workflow).toContain("rankingExperts < 4");
     // Draft ADP freezes at Week 1, so in season its age is a warning. The
     // board's own freeze lives in the freshness policy, which leaves the
     // freshness gate strict here and lets the redraft lane commit.
-    expect(workflow).toContain("draft ADP is frozen at its last reading");
     expect(workflow).toContain("steps.verify_freshness.outcome == 'failure' ||");
     expect(workflow).not.toContain("season_open");
-  });
-
-  it("computes the daily-lane window the way the site's freshness bands do", () => {
-    const workflow = fs.readFileSync(
-      path.join(workflowsDir, "update-fantasy.yml"),
-      "utf8"
-    );
-    const expressions = [
-      ...workflow.matchAll(/const today = new Date\(\); const inDraftSeason = (.+?);/g),
-    ].map((match) => match[1]);
-    // The VORP, best ball, and ADP gates each compute it inline.
-    expect(expressions).toHaveLength(3);
-
-    const threeDaysMs = 3 * 86400000;
-    for (const iso of [
-      "2026-01-01T00:00:00Z",
-      "2026-01-12T23:59:59Z",
-      "2026-01-13T00:00:00Z",
-      "2026-06-30T23:59:59Z",
-      "2026-07-01T00:00:00Z",
-      "2026-12-31T23:59:59Z",
-    ]) {
-      const now = new Date(iso);
-      // Three days old is aging on the daily bands (2 and 4 days) and fresh on
-      // the weekly ones (8 and 14), so the band says which window the site is in.
-      const siteIsDaily =
-        getSnapshotStaleness(new Date(now.getTime() - threeDaysMs), now) === "aging";
-      for (const expression of expressions) {
-        expect(new Function("today", `return ${expression}`)(now)).toBe(siteIsDaily);
-      }
-    }
+    expect(workflow).toContain("steps.verify_quality.outputs.vorp_dark == 'true'");
+    expect(workflow).toContain("steps.adp_health.outputs.adp_dark == 'true'");
   });
 
   it("builds and commits the weekly board ahead of the draft boards", () => {
@@ -359,38 +332,16 @@ describe("snapshot refresh workflow infrastructure", () => {
     );
   });
 
-  it("commits the generated VORP source, validates every published VORP board, and only warns when one is absent", () => {
+  it("commits the generated VORP source and puts it back when a gate fails", () => {
     const workflow = fs.readFileSync(
       path.join(workflowsDir, "update-fantasy.yml"),
       "utf8"
     );
-    const qualityStep = workflow.match(
-      /- name: Verify fantasy snapshot quality[\s\S]*?(?=\n\s+- name:)/
-    )?.[0];
 
     // The commit and the discard step.
     expect(
       workflow.match(/src\/data\/fantasyVorpData\.generated\.json/g)
     ).toHaveLength(2);
-    expect(qualityStep).toBeDefined();
-    expect(qualityStep).toContain("const MIN_VORP = 300");
-    expect(qualityStep).toContain(
-      "const VORP_TEAM_SIZES = ['10', '12', '14']"
-    );
-    expect(qualityStep).toContain(
-      "vorpSource?.provider !== 'FantasyPros projected VORP'"
-    );
-    expect(qualityStep).toContain("matchedCount !== count");
-    expect(qualityStep).toContain("parsedUrl.pathname !==");
-    expect(qualityStep).toContain("playerIds.has(entry.playerId)");
-    expect(qualityStep).toContain("ranks.has(rank)");
-    expect(qualityStep).toContain("rank <= previousRank");
-    expect(qualityStep).toContain("value < 0 || value > previousValue");
-    expect(qualityStep).toContain("entries[0]?.rank !== 1");
-    expect(qualityStep).toContain("VORP board is absent");
-    expect(qualityStep).toContain("console.log('::warning::' + warning)");
-    expect(qualityStep).toContain("vorp_dark=");
-    expect(workflow).toContain("steps.verify_quality.outputs.vorp_dark == 'true'");
   });
 
   it("allows every fantasy build lane to finish before validation and publication", () => {

@@ -17,7 +17,7 @@ Current component ownership reference.
 | `Providers` | `src/components/Providers.tsx` | Root provider wrapper |
 | `FragmentLinkNavigation` | `src/components/navigation/FragmentLinkNavigation.tsx` | Mounted once by `Providers`. Follows same-page `#` links from the current address, so Firefox does not load the page again after a route rewrote its URL |
 | `FragmentScrollOnLoad` | `src/components/navigation/FragmentScrollOnLoad.tsx` | Mounted once by `Providers`. Lands a fresh load on the element its URL fragment names and holds it there while the page settles, since React reveals a streamed route after the browser has looked the fragment up |
-| `RouteErrorBoundary` | `src/components/RouteErrorBoundary.tsx` | Shared error fallback rendered by the root `src/app/error.tsx`, by `src/app/global-error.tsx`, and by `src/app/investments/before-you-buy/error.tsx` |
+| `RouteErrorBoundary` | `src/components/RouteErrorBoundary.tsx` | Shared error fallback rendered by the root `src/app/error.tsx` and by `src/app/global-error.tsx` |
 | `RouteLoadingState` | `src/components/RouteLoadingState.tsx` | The matching loading band, rendered by every `loading.tsx` outside the eight fantasy football routes, which use `FantasyLoadingState` |
 | `ProjectBuildNote` | `src/components/ProjectBuildNote.tsx` | The build-note aside `Catalog97ToolShell` adds for a route listed in `projectBuildNoteLinks`, with its prose in `projectBuildNoteContent.ts` |
 | `NotFoundNote` | `src/components/NotFoundNote.tsx` | The line the 404 (`src/app/not-found.tsx`) prints for a few addresses people type on purpose or that scanners try, listed in `docs/EASTER_EGGS.md` |

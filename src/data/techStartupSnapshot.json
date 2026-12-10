@@ -155,7 +155,7 @@
     {
       "id": "scale-ai",
       "name": "Scale AI",
-      "description": "Data engine for AI — labeling, evaluation, and model-readiness infrastructure for enterprises and governments.",
+      "description": "Data engine for AI, with labeling, evaluation, and model-readiness infrastructure for enterprises and governments.",
       "sector": "sector-ai",
       "stage": "stage-late",
       "headquarters": "San Francisco, CA",
@@ -560,7 +560,7 @@
     {
       "id": "rippling",
       "name": "Rippling",
-      "description": "Workforce platform unifying HR, IT, and finance — payroll, devices, and spend in one system of record.",
+      "description": "Workforce platform unifying HR, IT, and finance, with payroll, devices, and spend in one system of record.",
       "sector": "sector-saas",
       "stage": "stage-late",
       "headquarters": "San Francisco, CA",

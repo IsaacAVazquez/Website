@@ -602,6 +602,52 @@ describe("useMBAJobCandidates in development", () => {
       expect(result.current.candidates.map((item) => item.id).sort()).toEqual([kept.id, sourcedSince.id])
     );
   });
+  // The page saves a promoted candidate to the pipeline and then drops it from
+  // candidates.json, and the drop has to wait for the pipeline write, or a
+  // failed or slow write leaves the role in neither file.
+  it("lands the pipeline write before the candidates write when a candidate is promoted", async () => {
+    window.localStorage.clear();
+    const promoted = candidate("promoted");
+    const writes: string[] = [];
+    let finishPipelineWrite = () => {};
+    global.fetch = jest.fn((input: RequestInfo | URL, init?: RequestInit) => {
+      const file = String(input).endsWith("pipeline") ? "pipeline" : "candidates";
+      if (init?.method !== "PUT") {
+        return Promise.resolve(jsonResponse(200, { revision: "100", items: file === "pipeline" ? [] : [promoted] }));
+      }
+      const sent = JSON.parse(String(init.body)) as { items: unknown[] };
+      const answer = () => {
+        writes.push(file);
+        return jsonResponse(200, { revision: "200", items: sent.items });
+      };
+      return file === "pipeline"
+        ? new Promise((resolve) => (finishPipelineWrite = () => resolve(answer())))
+        : Promise.resolve(answer());
+    }) as unknown as typeof fetch;
+
+    const { result } = renderHook(() => ({
+      applications: useMBAApplications(),
+      candidates: useMBAJobCandidates(),
+    }));
+    await waitFor(() => expect(result.current.candidates.candidates).toHaveLength(1));
+    await waitFor(() => expect(result.current.applications.privateSync?.lastSyncedAt).not.toBeNull());
+
+    // What the page's promote handler does.
+    act(() => {
+      result.current.applications.trackJob(promoted.job);
+      void result.current.applications
+        .flushPrivateSync()
+        .then(() => result.current.candidates.removeCandidate(promoted.id));
+    });
+
+    await waitFor(() =>
+      expect((global.fetch as jest.Mock).mock.calls.some(([, init]) => init?.method === "PUT")).toBe(true)
+    );
+    expect(writes).toEqual([]);
+    await act(async () => finishPipelineWrite());
+    await waitFor(() => expect(writes).toEqual(["pipeline", "candidates"]));
+    expect(result.current.candidates.candidates).toEqual([]);
+  });
 });
 
 describe("useMBAJobCandidates save failures in development", () => {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MBAJobsClient } from "../mba-jobs-client";
 import { DEFAULT_MBA_JOBS_STATE } from "../mba-jobs-state";
@@ -142,6 +142,7 @@ function buildApplicationsHookValue(
     exportJson: jest.fn(() => "{}"),
     exportCsv: jest.fn(() => ""),
     privateSync: null,
+    flushPrivateSync: jest.fn(() => Promise.resolve()),
     ...overrides,
   };
 }
@@ -185,12 +186,16 @@ describe("MBAJobsClient", () => {
     expect(screen.queryByTestId("candidates-grid")).not.toBeInTheDocument();
   });
 
-  it("renders sourced candidates by fit and wires promote and dismiss", () => {
+  it("renders sourced candidates by fit and wires promote and dismiss", async () => {
     currentSearchParams = new URLSearchParams("view=candidates");
     const trackJob = jest.fn(() => buildApplication({ id: "app-promoted" }));
     const updateApplication = jest.fn();
     const setTriage = jest.fn();
     const removeCandidate = jest.fn();
+    let finishPipelineWrite = () => {};
+    const flushPrivateSync = jest.fn(
+      () => new Promise<void>((resolve) => (finishPipelineWrite = resolve))
+    );
     const strong = buildCandidate({
       id: "cand-strong",
       job: { ...buildCandidate().job, id: "job-strong", title: "Chief of Staff", companyName: "Brex" },
@@ -198,7 +203,7 @@ describe("MBAJobsClient", () => {
       sourcedAt: "2026-09-30T10:00:00.000Z",
     });
     const weaker = buildCandidate({ id: "cand-weaker", fit: { score: 64, rationale: "Adjacent operations role.", scoredAt: "2026-10-02T10:00:00.000Z" } });
-    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({ trackJob, updateApplication }));
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({ trackJob, updateApplication, flushPrivateSync }));
     mockUseMBAJobCandidates.mockReturnValue(
       buildCandidatesHookValue({ enabled: true, candidates: [strong, weaker], setTriage, removeCandidate })
     );
@@ -215,7 +220,11 @@ describe("MBAJobsClient", () => {
     expect(trackJob).toHaveBeenCalledWith(strong.job);
     // The candidate's fit score goes with it onto the pipeline card.
     expect(updateApplication).toHaveBeenCalledWith("app-promoted", { fit: strong.fit });
-    expect(removeCandidate).toHaveBeenCalledWith("cand-strong");
+    // The candidate stays in its file until the pipeline write settles.
+    expect(flushPrivateSync).toHaveBeenCalledTimes(1);
+    expect(removeCandidate).not.toHaveBeenCalled();
+    finishPipelineWrite();
+    await waitFor(() => expect(removeCandidate).toHaveBeenCalledWith("cand-strong"));
 
     const [dismiss] = screen.getAllByRole("button", { name: "Dismiss" });
     fireEvent.click(dismiss);
