@@ -1,8 +1,8 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-09T18:10:11.663Z",
-  "updatedAt": "2026-12-09",
+  "generatedAt": "2026-12-10T08:59:49.370Z",
+  "updatedAt": "2026-12-10",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
     "standings": "https://www.football-data.org/documentation/api",
@@ -91,11 +91,27 @@
       "accentColor": "#D2001C"
     },
     {
+      "id": "ath",
+      "code": "ATH",
+      "name": "Athletic Club",
+      "shortName": "Athletic",
+      "position": 6,
+      "points": 23,
+      "played": 15,
+      "won": 6,
+      "drawn": 5,
+      "lost": 4,
+      "goalsFor": 25,
+      "goalsAgainst": 16,
+      "goalDifference": 9,
+      "accentColor": "#EE2523"
+    },
+    {
       "id": "rso",
       "code": "RSO",
       "name": "Real Sociedad de Fútbol",
       "shortName": "Real Sociedad",
-      "position": 6,
+      "position": 7,
       "points": 22,
       "played": 16,
       "won": 7,
@@ -111,7 +127,7 @@
       "code": "VIL",
       "name": "Villarreal CF",
       "shortName": "Villarreal",
-      "position": 7,
+      "position": 8,
       "points": 21,
       "played": 15,
       "won": 6,
@@ -121,22 +137,6 @@
       "goalsAgainst": 20,
       "goalDifference": 4,
       "accentColor": "#FDE100"
-    },
-    {
-      "id": "ath",
-      "code": "ATH",
-      "name": "Athletic Club",
-      "shortName": "Athletic",
-      "position": 8,
-      "points": 20,
-      "played": 14,
-      "won": 5,
-      "drawn": 5,
-      "lost": 4,
-      "goalsFor": 20,
-      "goalsAgainst": 16,
-      "goalDifference": 4,
-      "accentColor": "#EE2523"
     },
     {
       "id": "ala",
@@ -209,13 +209,13 @@
       "shortName": "Rayo Vallecano",
       "position": 13,
       "points": 18,
-      "played": 14,
+      "played": 15,
       "won": 5,
       "drawn": 3,
-      "lost": 6,
+      "lost": 7,
       "goalsFor": 18,
-      "goalsAgainst": 23,
-      "goalDifference": -5,
+      "goalsAgainst": 28,
+      "goalDifference": -10,
       "accentColor": "#E30613"
     },
     {
@@ -519,7 +519,7 @@
     },
     {
       "matchday": 8,
-      "totalGoals": 31
+      "totalGoals": 36
     },
     {
       "matchday": 9,
@@ -555,6 +555,32 @@
     }
   ],
   "recentFixtures": [
+    {
+      "id": "564698",
+      "utcDate": "2026-12-09T19:00:00Z",
+      "status": "FINISHED",
+      "matchday": 8,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "87",
+        "name": "Rayo Vallecano de Madrid",
+        "shortName": "Rayo Vallecano",
+        "tla": "RAY",
+        "crest": "https://crests.football-data.org/87.png"
+      },
+      "awayTeam": {
+        "id": "77",
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 0,
+        "away": 5
+      }
+    },
     {
       "id": "564769",
       "utcDate": "2026-12-07T20:00:00Z",
@@ -734,32 +760,6 @@
       "score": {
         "winner": "HOME_TEAM",
         "home": 3,
-        "away": 1
-      }
-    },
-    {
-      "id": "564777",
-      "utcDate": "2026-12-05T15:15:00Z",
-      "status": "FINISHED",
-      "matchday": 15,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "87",
-        "name": "Rayo Vallecano de Madrid",
-        "shortName": "Rayo Vallecano",
-        "tla": "RAY",
-        "crest": "https://crests.football-data.org/87.png"
-      },
-      "awayTeam": {
-        "id": "88",
-        "name": "Levante UD",
-        "shortName": "Levante",
-        "tla": "LEV",
-        "crest": "https://crests.football-data.org/88.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 2,
         "away": 1
       }
     }
@@ -1451,7 +1451,7 @@
         "goalsFor": 13,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "fcb": {
       "team": {
@@ -1747,7 +1747,7 @@
         "goalsFor": 16,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "cel": {
       "team": {
@@ -2043,7 +2043,7 @@
         "goalsFor": 3,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "elc": {
       "team": {
@@ -2339,7 +2339,7 @@
         "goalsFor": 3,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "esp": {
       "team": {
@@ -2635,7 +2635,7 @@
         "goalsFor": 4,
         "goalsAgainst": 2
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "get": {
       "team": {
@@ -2931,7 +2931,7 @@
         "goalsFor": 3,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "lev": {
       "team": {
@@ -3227,7 +3227,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "mal": {
       "team": {
@@ -3523,7 +3523,7 @@
         "goalsFor": 6,
         "goalsAgainst": 15
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "osa": {
       "team": {
@@ -3819,7 +3819,7 @@
         "goalsFor": 6,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "ray": {
       "team": {
@@ -3835,6 +3835,32 @@
         "manager": "Beñat San José"
       },
       "recentFixtures": [
+        {
+          "id": "564698",
+          "utcDate": "2026-12-09T19:00:00Z",
+          "status": "FINISHED",
+          "matchday": 8,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "87",
+            "name": "Rayo Vallecano de Madrid",
+            "shortName": "Rayo Vallecano",
+            "tla": "RAY",
+            "crest": "https://crests.football-data.org/87.png"
+          },
+          "awayTeam": {
+            "id": "77",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "tla": "ATH",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 0,
+            "away": 5
+          }
+        },
         {
           "id": "564777",
           "utcDate": "2026-12-05T15:15:00Z",
@@ -3936,32 +3962,6 @@
           "score": {
             "winner": "HOME_TEAM",
             "home": 1,
-            "away": 0
-          }
-        },
-        {
-          "id": "564735",
-          "utcDate": "2026-10-31T15:15:00Z",
-          "status": "FINISHED",
-          "matchday": 11,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "87",
-            "name": "Rayo Vallecano de Madrid",
-            "shortName": "Rayo Vallecano",
-            "tla": "RAY",
-            "crest": "https://crests.football-data.org/87.png"
-          },
-          "awayTeam": {
-            "id": "558",
-            "name": "RC Celta de Vigo",
-            "shortName": "Celta",
-            "tla": "CEL",
-            "crest": "https://crests.football-data.org/558.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 3,
             "away": 0
           }
         }
@@ -4102,20 +4102,20 @@
       ],
       "form": {
         "sequence": [
+          "L",
           "W",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
-        "wins": 3,
+        "wins": 2,
         "draws": 0,
-        "losses": 2,
-        "points": 9,
-        "goalsFor": 6,
-        "goalsAgainst": 3
+        "losses": 3,
+        "points": 6,
+        "goalsFor": 3,
+        "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "bet": {
       "team": {
@@ -4411,7 +4411,7 @@
         "goalsFor": 11,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "rma": {
       "team": {
@@ -4707,7 +4707,7 @@
         "goalsFor": 11,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "rso": {
       "team": {
@@ -5003,7 +5003,7 @@
         "goalsFor": 6,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "sev": {
       "team": {
@@ -5299,7 +5299,7 @@
         "goalsFor": 12,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "val": {
       "team": {
@@ -5595,7 +5595,7 @@
         "goalsFor": 6,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "vil": {
       "team": {
@@ -5891,7 +5891,7 @@
         "goalsFor": 9,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "ala": {
       "team": {
@@ -6187,7 +6187,7 @@
         "goalsFor": 8,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "ath": {
       "team": {
@@ -6203,6 +6203,32 @@
         "manager": "Edin Terzić"
       },
       "recentFixtures": [
+        {
+          "id": "564698",
+          "utcDate": "2026-12-09T19:00:00Z",
+          "status": "FINISHED",
+          "matchday": 8,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "87",
+            "name": "Rayo Vallecano de Madrid",
+            "shortName": "Rayo Vallecano",
+            "tla": "RAY",
+            "crest": "https://crests.football-data.org/87.png"
+          },
+          "awayTeam": {
+            "id": "77",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "tla": "ATH",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 0,
+            "away": 5
+          }
+        },
         {
           "id": "564775",
           "utcDate": "2026-12-06T15:15:00Z",
@@ -6304,32 +6330,6 @@
           "score": {
             "winner": "DRAW",
             "home": 1,
-            "away": 1
-          }
-        },
-        {
-          "id": "564729",
-          "utcDate": "2026-11-01T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 11,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "77",
-            "name": "Athletic Club",
-            "shortName": "Athletic",
-            "tla": "ATH",
-            "crest": "https://crests.football-data.org/77.png"
-          },
-          "awayTeam": {
-            "id": "92",
-            "name": "Real Sociedad de Fútbol",
-            "shortName": "Real Sociedad",
-            "tla": "RSO",
-            "crest": "https://crests.football-data.org/92.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 2,
             "away": 1
           }
         }
@@ -6470,20 +6470,20 @@
       ],
       "form": {
         "sequence": [
+          "W",
           "D",
           "W",
           "L",
-          "D",
-          "W"
+          "D"
         ],
         "wins": 2,
         "draws": 2,
         "losses": 1,
         "points": 8,
-        "goalsFor": 8,
-        "goalsAgainst": 7
+        "goalsFor": 11,
+        "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "dep": {
       "team": {
@@ -6779,7 +6779,7 @@
         "goalsFor": 6,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     },
     "san": {
       "team": {
@@ -7075,7 +7075,7 @@
         "goalsFor": 9,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-09T18:10:11.663Z"
+      "generatedAt": "2026-12-10T08:59:49.370Z"
     }
   }
 }
