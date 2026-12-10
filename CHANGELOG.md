@@ -7,6 +7,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 ## 2026-12-10
 
 - Work through the audit's remaining fixable findings ([#705](https://github.com/IsaacAVazquez/Website/pull/705)).
+- Wait for the investments search to hydrate before typing a symbol ([#707](https://github.com/IsaacAVazquez/Website/pull/707)).
 
 ---
 
