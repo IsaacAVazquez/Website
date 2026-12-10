@@ -64,7 +64,7 @@ const STATIC_ROUTE_LASTMOD = {
   "/fantasy-football/weekly": latestIso(readWeeklyFantasyLastmod(), "2026-10-15"),
   "/fantasy-football/waivers": latestIso(readWeeklyFantasyLastmod(), "2026-10-13"),
   "/fintech-tools/budget-planner": "2026-11-03",
-  "/fintech-tools/interchange-iq": "2026-10-22",
+  "/fintech-tools/interchange-iq": "2026-12-10",
   "/fintech-tools/rent-vs-buy": "2026-10-25",
   "/fintech-tools/offer-comparison": "2026-11-02",
   "/food-map": "2026-10-25",
