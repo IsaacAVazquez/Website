@@ -16,11 +16,6 @@ import {
 import { breakevenScale, feeStatement } from "./feeStatement";
 import "./interchange-iq.css";
 
-const DEFAULT_VOLUME = DEFAULT_INTERCHANGE_VOLUME;
-const DEFAULT_TICKET = DEFAULT_INTERCHANGE_TICKET;
-const DEFAULT_CREDIT_PCT = DEFAULT_INTERCHANGE_CREDIT_PCT;
-const DEFAULT_AMEX_OF_CREDIT = DEFAULT_INTERCHANGE_AMEX_OF_CREDIT;
-
 const fmtFull = (n: number) =>
   `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
@@ -105,10 +100,10 @@ function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChan
 
 export function InterchangeIQClient() {
   const ids = useId();
-  const [monthlyVolume, setMonthlyVolume] = useState(DEFAULT_VOLUME);
-  const [avgTicket, setAvgTicket] = useState(DEFAULT_TICKET);
-  const [creditPct, setCreditPct] = useState(DEFAULT_CREDIT_PCT);
-  const [amexOfCredit, setAmexOfCredit] = useState(DEFAULT_AMEX_OF_CREDIT);
+  const [monthlyVolume, setMonthlyVolume] = useState(DEFAULT_INTERCHANGE_VOLUME);
+  const [avgTicket, setAvgTicket] = useState(DEFAULT_INTERCHANGE_TICKET);
+  const [creditPct, setCreditPct] = useState(DEFAULT_INTERCHANGE_CREDIT_PCT);
+  const [amexOfCredit, setAmexOfCredit] = useState(DEFAULT_INTERCHANGE_AMEX_OF_CREDIT);
   const [channel, setChannel] = useState<PaymentChannel>("online");
   const [includeContracts, setIncludeContracts] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
@@ -170,10 +165,10 @@ export function InterchangeIQClient() {
   function handleReset() {
     setChannel("online");
     setIncludeContracts(false);
-    setMonthlyVolume(DEFAULT_VOLUME);
-    setAvgTicket(DEFAULT_TICKET);
-    setCreditPct(DEFAULT_CREDIT_PCT);
-    setAmexOfCredit(DEFAULT_AMEX_OF_CREDIT);
+    setMonthlyVolume(DEFAULT_INTERCHANGE_VOLUME);
+    setAvgTicket(DEFAULT_INTERCHANGE_TICKET);
+    setCreditPct(DEFAULT_INTERCHANGE_CREDIT_PCT);
+    setAmexOfCredit(DEFAULT_INTERCHANGE_AMEX_OF_CREDIT);
   }
 
   const cardMixRows = [
