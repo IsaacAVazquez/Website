@@ -59,11 +59,32 @@ function truncatePlainText(value: string, maxLength: number): string {
   return `${candidate.slice(0, cutIndex).trimEnd()}…`;
 }
 
-function normalizeJobSnippet(html: string): string | null {
-  const plainText = decodeHtmlEntities(html)
+function htmlToPlainText(html: string): string {
+  return decodeHtmlEntities(html)
     .replace(/<[^>]*>/g, " ")
+    // A tag the prefix cut below left open.
+    .replace(/<[^>]*$/, " ")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+// A scan downloads about 100 MB of descriptions and keeps the first
+// MAX_SNIPPET_LENGTH characters of each. Decoding all of it took most of the
+// scan's CPU time, so a long description is decoded from its opening, and
+// from the whole text only when the opening holds too little. The margin
+// covers an entity the cut split. On 2026-12-10 an opening this long was
+// enough for all but 15 of 7,449 descriptions.
+const SNIPPET_SOURCE_LENGTH = 1_200;
+const SNIPPET_CUT_MARGIN = 100;
+
+function normalizeJobSnippet(html: string): string | null {
+  let plainText =
+    html.length > SNIPPET_SOURCE_LENGTH
+      ? htmlToPlainText(html.slice(0, SNIPPET_SOURCE_LENGTH))
+      : "";
+  if (plainText.length <= MAX_SNIPPET_LENGTH + SNIPPET_CUT_MARGIN) {
+    plainText = htmlToPlainText(html);
+  }
 
   if (!plainText) return null;
   return truncatePlainText(plainText, MAX_SNIPPET_LENGTH);
@@ -856,6 +877,13 @@ function setBoundedCacheValue<T>(map: Map<string, T>, key: string, value: T): vo
   }
 }
 
+// Netlify ends a function 30 seconds in. On 2026-12-10 its logs showed every
+// refresh running to exactly 30,000 ms and being cut off before it saved
+// anything, which left the feed on its 2026-12-07 copy. A scan settles at
+// this budget instead: a board still running counts as failed for the run,
+// its last good jobs stand in, and the boards that answered are saved.
+const SCAN_BUDGET_MS = 20_000;
+
 function isJobsFresh(entry: JobsCacheEntry, now: number): boolean {
   if (entry.completedAt === null || entry.value === null) {
     return true; // in-flight
@@ -877,14 +905,24 @@ async function fetchAllJobs(
   const errors: MBAJobsApiResponse["errors"] = [];
   const sourceStatuses: MBAJobsSourceStatus[] = [];
 
+  let budgetTimer: ReturnType<typeof setTimeout> | undefined;
+  const budget = new Promise<never>((_resolve, reject) => {
+    budgetTimer = setTimeout(
+      () => reject(new Error("did not finish inside the scan's time budget")),
+      SCAN_BUDGET_MS
+    );
+  });
+  budget.catch(() => {});
+
   const results = await Promise.allSettled(
     targets.map((company) => {
       const fetcher = PROVIDER_FETCHERS[company.atsType] as (
         company: PollableMBACompany
       ) => Promise<MBAJob[]>;
-      return fetcher(company);
+      return Promise.race([fetcher(company), budget]);
     })
   );
+  clearTimeout(budgetTimer);
 
   const externalResult = includeExternalLeads
     ? await fetchAdzunaExternalLeads()
@@ -1150,11 +1188,10 @@ function getSavedJobs(
 
 // A cold instance or an expired entry refreshes by fanning out to every board,
 // and in production requests waiting on that fan-out were cut off 18 to 27
-// seconds in, after the Job Search page's loading shell (what ended them was
-// not confirmed). Callers wait this
+// seconds in, after the Job Search page's loading shell. Callers wait this
 // long at most. Past it they get the last result served for the key, marked
 // stale, or an error when the key has never been served, and the refresh keeps
-// running for the next request.
+// running for the next request, inside SCAN_BUDGET_MS.
 const REFRESH_WAIT_MS = 5_000;
 
 async function waitForRefresh(
