@@ -1,10 +1,10 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 21.12,
-      "marketCap": 67701167200,
-      "psRatio": 4.91,
-      "pbRatio": 5.6,
-      "pegRatio": 0.52
+      "ttmPe": 20.06,
+      "marketCap": 64293424160,
+      "psRatio": 4.66,
+      "pbRatio": 5.32,
+      "pegRatio": 0.5
     },
     "profitability": {
       "roe": 7.53,
@@ -6139,25 +6139,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.76,
-      "costOfEquity": 19.35,
+      "wacc": 16.72,
+      "costOfEquity": 19.439999999999998,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8318,
-      "marketCap": 67701167200
+      "beta": 1.8364,
+      "marketCap": 64293424160
     },
     "beta": {
-      "beta5y": 1.8318
+      "beta5y": 1.8364
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 228.86,
-        "high": 231,
-        "low": 227.83,
-        "close": 227.95,
-        "volume": 2208700
-      },
       {
         "date": "2025-12-08",
         "open": 229.63,
@@ -8165,6 +8157,14 @@
         "low": 257.38,
         "close": 258.26,
         "volume": 4360700
+      },
+      {
+        "date": "2026-12-08",
+        "open": 262.08,
+        "high": 263.38,
+        "low": 254.39,
+        "close": 255.08,
+        "volume": 2585000
       }
     ],
     "news": [
@@ -8193,14 +8193,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "1cccdaf0-90b3-3e43-85e1-78e2bfdf80cd",
-        "title": "NXP Unveils Next-Gen Radar Chip To Boost Autonomous Driving Systems",
-        "publisher": "Benzinga",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/nxp-unveils-next-gen-radar-150939114.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3f316b84-40ec-31d4-989f-9b346880bf80",
         "title": "NXP Unveils Third-Generation Imaging Radar Processors for Level 2+ to 4 Autonomous Driving",
         "publisher": "GlobeNewswire",
@@ -8209,11 +8201,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
-        "title": "3 Profitable Stocks with Mounting Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
+        "uuid": "1cccdaf0-90b3-3e43-85e1-78e2bfdf80cd",
+        "title": "NXP Unveils Next-Gen Radar Chip To Boost Autonomous Driving Systems",
+        "publisher": "Benzinga",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/nxp-unveils-next-gen-radar-150939114.html",
         "type": "STORY"
       },
       {
@@ -8225,11 +8217,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ac3b3228-ed47-3830-b732-094c326d70cf",
-        "title": "NXPI Q1 Earnings Call: Early Cycle Recovery Signals Amid Tariff Uncertainty and Leadership Transition",
+        "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
+        "title": "3 Profitable Stocks with Mounting Challenges",
         "publisher": "StockStory",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/nxpi-q1-earnings-call-early-135931997.html",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
         "type": "STORY"
       },
       {
@@ -8238,6 +8230,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/estimating-intrinsic-value-nxp-semiconductors-110011706.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ac3b3228-ed47-3830-b732-094c326d70cf",
+        "title": "NXPI Q1 Earnings Call: Early Cycle Recovery Signals Amid Tariff Uncertainty and Leadership Transition",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/nxpi-q1-earnings-call-early-135931997.html",
         "type": "STORY"
       },
       {
@@ -8313,18 +8313,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.12,
-        "industryAvg": 17.67
+        "value": 20.06,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.91,
-        "industryAvg": 8.66
+        "value": 4.66,
+        "industryAvg": 8.57
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.6,
-        "industryAvg": 7.88
+        "value": 5.32,
+        "industryAvg": 7.56
       },
       {
         "metric": "ROE",

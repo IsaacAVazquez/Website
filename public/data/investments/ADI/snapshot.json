@@ -1,10 +1,10 @@
 {
   "symbol": "ADI",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.2297,
-      "ttmPe": 34.22,
-      "marketCap": 168980180876,
-      "psRatio": 12.17,
-      "pbRatio": 5.04,
-      "pegRatio": 0.3
+      "ttmPe": 33.06,
+      "marketCap": 163241158480,
+      "psRatio": 11.76,
+      "pbRatio": 4.87,
+      "pegRatio": 0.29
     },
     "profitability": {
       "roe": 3.9800000000000004,
@@ -6102,25 +6102,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.580000000000002,
-      "costOfEquity": 15.32,
+      "wacc": 14.610000000000001,
+      "costOfEquity": 15.379999999999999,
       "costOfDebt": 0.97,
       "taxRate": 13,
-      "beta": 1.3149,
-      "marketCap": 168980180876
+      "beta": 1.3193,
+      "marketCap": 163241158480
     },
     "beta": {
-      "beta5y": 1.3149
+      "beta5y": 1.3193
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 280.12,
-        "high": 283.24,
-        "low": 279.14,
-        "close": 281.29,
-        "volume": 3834100
-      },
       {
         "date": "2025-12-08",
         "open": 281.78,
@@ -8128,6 +8120,14 @@
         "low": 337.46,
         "close": 339.26,
         "volume": 4000400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 342.54,
+        "high": 344.42,
+        "low": 336.85,
+        "close": 338.2,
+        "volume": 3475000
       }
     ],
     "news": [
@@ -8204,11 +8204,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5ead9e7d-2158-3a29-857d-bd0cb801f5f4",
-        "title": "Morgan Stanley Maintains a Buy Rating on Analog Devices (ADI), Cuts PT",
+        "uuid": "4fbba8b0-da15-3c03-ab7c-5e1942f29f06",
+        "title": "UBS Lowers Analog Devices (ADI) Price Target, Keeps Buy Rating",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/news/morgan-stanley-maintains-buy-rating-094831412.html",
+        "link": "https://finance.yahoo.com/news/ubs-lowers-analog-devices-adi-194048708.html",
         "type": "STORY"
       }
     ],
@@ -8281,18 +8281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.22,
-        "industryAvg": 17.67
+        "value": 33.06,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.17,
-        "industryAvg": 8.66
+        "value": 11.76,
+        "industryAvg": 8.57
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.04,
-        "industryAvg": 7.88
+        "value": 4.87,
+        "industryAvg": 7.56
       },
       {
         "metric": "ROE",

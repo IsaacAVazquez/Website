@@ -1,10 +1,10 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.31,
+      "ttmPe": 18.86,
       "pegRatio": 7.61,
-      "marketCap": 33753551000,
-      "psRatio": 3.55,
-      "pbRatio": 10.22
+      "marketCap": 34780652920,
+      "psRatio": 3.66,
+      "pbRatio": 10.53
     },
     "profitability": {
       "roe": 18.32,
@@ -6195,25 +6195,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.920000000000001,
-      "costOfEquity": 9.94,
+      "wacc": 7.91,
+      "costOfEquity": 9.86,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.6235,
-      "marketCap": 33753551000
+      "beta": 0.6169,
+      "marketCap": 34780652920
     },
     "beta": {
-      "beta5y": 0.6235
+      "beta5y": 0.6169
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 120.79,
-        "high": 121.33,
-        "low": 118.47,
-        "close": 118.65,
-        "volume": 4279500
-      },
       {
         "date": "2025-12-08",
         "open": 118.5,
@@ -8221,6 +8213,14 @@
         "low": 81.69,
         "close": 83.32,
         "volume": 5486600
+      },
+      {
+        "date": "2026-12-08",
+        "open": 82.49,
+        "high": 84.44,
+        "low": 82.38,
+        "close": 83.98,
+        "volume": 3896200
       }
     ],
     "news": [
@@ -8249,14 +8249,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
-        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
         "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
         "publisher": "Insider Monkey",
@@ -8273,11 +8265,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "431d6a12-91cb-376f-9c18-10c590035393",
-        "title": "2 Dividend Stocks to Buy With $500 and Hold Forever",
-        "publisher": "Motley Fool",
+        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
+        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "88887a40-e847-3362-87f6-b87053fcada7",
+        "title": "Dr. Mark Stetter Elected to Zoetis Board of Directors",
+        "publisher": "Business Wire",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/m/431d6a12-91cb-376f-9c18-10c590035393/2-dividend-stocks-to-buy-with.html",
+        "link": "https://finance.yahoo.com/news/dr-mark-stetter-elected-zoetis-201500469.html",
         "type": "STORY"
       },
       {
@@ -8289,11 +8289,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "88887a40-e847-3362-87f6-b87053fcada7",
-        "title": "Dr. Mark Stetter Elected to Zoetis Board of Directors",
-        "publisher": "Business Wire",
+        "uuid": "431d6a12-91cb-376f-9c18-10c590035393",
+        "title": "2 Dividend Stocks to Buy With $500 and Hold Forever",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/dr-mark-stetter-elected-zoetis-201500469.html",
+        "link": "https://finance.yahoo.com/m/431d6a12-91cb-376f-9c18-10c590035393/2-dividend-stocks-to-buy-with.html",
         "type": "STORY"
       },
       {
@@ -8371,18 +8371,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.31,
-        "industryAvg": 38.65
+        "value": 18.86,
+        "industryAvg": 38.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.55,
-        "industryAvg": 2.49
+        "value": 3.66,
+        "industryAvg": 2.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.22,
-        "industryAvg": 2.64
+        "value": 10.53,
+        "industryAvg": 2.53
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "PFE",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.6992,
-      "ttmPe": 41.28,
+      "ttmPe": 41.09,
       "pegRatio": 0,
-      "marketCap": 164502000000,
-      "psRatio": 2.59,
-      "pbRatio": 1.85
+      "marketCap": 163761000000,
+      "psRatio": 2.57,
+      "pbRatio": 1.84
     },
     "profitability": {
       "roe": 3.7199999999999998,
@@ -6699,25 +6699,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.52,
-      "costOfEquity": 7.23,
+      "wacc": 5.47,
+      "costOfEquity": 7.180000000000001,
       "costOfDebt": 1.06,
       "taxRate": 4,
-      "beta": 0.2765,
-      "marketCap": 164502000000
+      "beta": 0.276,
+      "marketCap": 163761000000
     },
     "beta": {
-      "beta5y": 0.2765
+      "beta5y": 0.276
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 25.77,
-        "high": 26.12,
-        "low": 25.64,
-        "close": 26.03,
-        "volume": 47443700
-      },
       {
         "date": "2025-12-08",
         "open": 26.04,
@@ -8724,7 +8716,15 @@
         "high": 29.07,
         "low": 28.65,
         "close": 28.92,
-        "volume": 31689200
+        "volume": 31704500
+      },
+      {
+        "date": "2026-12-08",
+        "open": 28.84,
+        "high": 29.4,
+        "low": 28.7,
+        "close": 28.73,
+        "volume": 26422100
       }
     ],
     "news": [
@@ -8753,11 +8753,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1152f165-8c48-32c4-a775-4f515c152ef7",
-        "title": "Pfizer to sell entire Haleon stake",
-        "publisher": "Reuters",
+        "uuid": "418d9b30-a2ae-3a5c-bbba-20acae3495a0",
+        "title": "Haleon Agrees to Buy Back Over 44 Million Shares From Pfizer",
+        "publisher": "MT Newswires",
         "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-sell-entire-haleon-stake-165448665.html",
+        "link": "https://finance.yahoo.com/news/haleon-agrees-buy-back-over-150207516.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4e0619a4-32d0-31f0-bba8-f2ae620ff519",
+        "title": "Pfizer to Reportedly Offload Remaining Stake in Haleon via Share Sale",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/pfizer-reportedly-offload-remaining-stake-180725984.html",
         "type": "STORY"
       },
       {
@@ -8769,19 +8777,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "418d9b30-a2ae-3a5c-bbba-20acae3495a0",
-        "title": "Haleon Agrees to Buy Back Over 44 Million Shares From Pfizer",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/haleon-agrees-buy-back-over-150207516.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "1c278afa-490c-38a3-b9cc-8a26e4829669",
-        "title": "Pfizer sells entire Haleon stake for $3.24 billion",
+        "uuid": "1152f165-8c48-32c4-a775-4f515c152ef7",
+        "title": "Pfizer to sell entire Haleon stake",
         "publisher": "Reuters",
         "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-sells-entire-haleon-stake-072643649.html",
+        "link": "https://finance.yahoo.com/news/pfizer-sell-entire-haleon-stake-165448665.html",
         "type": "STORY"
       },
       {
@@ -8793,11 +8793,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "4e0619a4-32d0-31f0-bba8-f2ae620ff519",
-        "title": "Pfizer to Reportedly Offload Remaining Stake in Haleon via Share Sale",
-        "publisher": "MT Newswires",
+        "uuid": "1c278afa-490c-38a3-b9cc-8a26e4829669",
+        "title": "Pfizer sells entire Haleon stake for $3.24 billion",
+        "publisher": "Reuters",
         "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-reportedly-offload-remaining-stake-180725984.html",
+        "link": "https://finance.yahoo.com/news/pfizer-sells-entire-haleon-stake-072643649.html",
         "type": "STORY"
       },
       {
@@ -8872,18 +8872,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 41.28,
-        "industryAvg": 30.58
+        "value": 41.09,
+        "industryAvg": 30.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.59,
-        "industryAvg": 5.2
+        "value": 2.57,
+        "industryAvg": 5.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.85,
-        "industryAvg": 6.41
+        "value": 1.84,
+        "industryAvg": 6.4
       },
       {
         "metric": "ROE",

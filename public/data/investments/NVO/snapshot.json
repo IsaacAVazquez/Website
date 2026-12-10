@@ -1,10 +1,10 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 10.39,
+      "ttmPe": 10.26,
       "pegRatio": 0.13,
-      "marketCap": 137950570555,
-      "psRatio": 2.73,
-      "pbRatio": 4.18
+      "marketCap": 136311090090,
+      "psRatio": 2.7,
+      "pbRatio": 4.13
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,25 +6359,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.180000000000001,
-      "costOfEquity": 10.4,
+      "wacc": 9.15,
+      "costOfEquity": 10.38,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6828,
-      "marketCap": 137950570555
+      "beta": 0.6837,
+      "marketCap": 136311090090
     },
     "beta": {
-      "beta5y": 0.6828
+      "beta5y": 0.6837
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 48.94,
-        "high": 49.12,
-        "low": 47.83,
-        "close": 47.86,
-        "volume": 15325300
-      },
       {
         "date": "2025-12-08",
         "open": 47.16,
@@ -8385,6 +8377,14 @@
         "low": 40.76,
         "close": 40.91,
         "volume": 9194400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 40.8,
+        "high": 41.36,
+        "low": 40.72,
+        "close": 40.74,
+        "volume": 8636700
       }
     ],
     "news": [
@@ -8429,19 +8429,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "37f312c0-b1a2-341e-8db3-6e35681e8002",
-        "title": "Novo Nordisk Inks Its Second Big Obesity Deal In A Week — And It's Not For A GLP-1",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-03-29",
-        "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
         "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
         "publisher": "Pharmaceutical Technology",
         "reportDate": "2025-03-29",
         "link": "https://finance.yahoo.com/m/5f09b787-e949-3a08-babf-84e7425b5e17/novo-nordisk-strikes-%241bn.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "37f312c0-b1a2-341e-8db3-6e35681e8002",
+        "title": "Novo Nordisk Inks Its Second Big Obesity Deal In A Week — And It's Not For A GLP-1",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-03-29",
+        "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.39,
-        "industryAvg": 30.58
+        "value": 10.26,
+        "industryAvg": 30.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.73,
-        "industryAvg": 5.2
+        "value": 2.7,
+        "industryAvg": 5.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.18,
-        "industryAvg": 6.41
+        "value": 4.13,
+        "industryAvg": 6.4
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "HCA",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 30.1817,
-      "ttmPe": 15.59,
-      "pegRatio": 3.46,
-      "marketCap": 102580067879,
-      "psRatio": 1.3,
-      "pbRatio": -12.7
+      "ttmPe": 15.47,
+      "pegRatio": 3.44,
+      "marketCap": 101749627706,
+      "psRatio": 1.29,
+      "pbRatio": -12.6
     },
     "profitability": {
       "roe": -21.46,
@@ -5109,25 +5109,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.06,
-      "costOfEquity": 13.23,
+      "wacc": 9.049999999999999,
+      "costOfEquity": 13.25,
       "costOfDebt": 1.16,
       "taxRate": 22,
-      "beta": 1.046,
-      "marketCap": 102580067879
+      "beta": 1.0481,
+      "marketCap": 101749627706
     },
     "beta": {
-      "beta5y": 1.046
+      "beta5y": 1.0481
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 489.13,
-        "high": 491.14,
-        "low": 483.74,
-        "close": 486.7,
-        "volume": 947300
-      },
       {
         "date": "2025-12-08",
         "open": 486.7,
@@ -7135,6 +7127,14 @@
         "low": 468.07,
         "close": 475.12,
         "volume": 1163300
+      },
+      {
+        "date": "2026-12-08",
+        "open": 473.05,
+        "high": 473.63,
+        "low": 460.01,
+        "close": 466.82,
+        "volume": 1150100
       }
     ],
     "news": [
@@ -7195,19 +7195,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f094d677-ad3e-3647-b0c9-8ed468075ca2",
-        "title": "2 Safe-and-Steady Stocks for Long-Term Investors and 1 to Avoid",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/2-safe-steady-stocks-long-043946111.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c8ca2118-b547-3e6f-b568-3d5b3ca77a34",
         "title": "Encompass Health to Expand Florida Presence With New 50-bed Facility",
         "publisher": "Zacks",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/encompass-health-expand-florida-presence-122800690.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f094d677-ad3e-3647-b0c9-8ed468075ca2",
+        "title": "2 Safe-and-Steady Stocks for Long-Term Investors and 1 to Avoid",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/2-safe-steady-stocks-long-043946111.html",
         "type": "STORY"
       },
       {
@@ -7284,18 +7284,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.59,
-        "industryAvg": 15.09
+        "value": 15.47,
+        "industryAvg": 14.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.3,
-        "industryAvg": 1.01
+        "value": 1.29,
+        "industryAvg": 1
       },
       {
         "metric": "P/B Ratio",
-        "value": -12.7,
-        "industryAvg": 1.9
+        "value": -12.6,
+        "industryAvg": 1.88
       },
       {
         "metric": "ROE",

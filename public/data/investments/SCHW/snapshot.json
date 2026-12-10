@@ -1,10 +1,10 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 15.33,
-      "marketCap": 155340634888,
-      "psRatio": 5.74,
-      "pbRatio": 3.02,
-      "pegRatio": 0.53
+      "ttmPe": 16.06,
+      "marketCap": 162736985064,
+      "psRatio": 6.01,
+      "pbRatio": 3.16,
+      "pegRatio": 0.56
     },
     "profitability": {
       "roe": 5.53,
@@ -6241,24 +6241,16 @@
     },
     "wacc": {
       "wacc": 8.82,
-      "costOfEquity": 10.639999999999999,
+      "costOfEquity": 10.56,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7131,
-      "marketCap": 155340634888
+      "beta": 0.7065,
+      "marketCap": 162736985064
     },
     "beta": {
-      "beta5y": 0.7131
+      "beta5y": 0.7065
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 94.7,
-        "high": 95.62,
-        "low": 93.79,
-        "close": 93.82,
-        "volume": 9043200
-      },
       {
         "date": "2025-12-08",
         "open": 93.64,
@@ -8266,9 +8258,25 @@
         "low": 90.34,
         "close": 91.2,
         "volume": 9010400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 91.08,
+        "high": 94.31,
+        "low": 89.01,
+        "close": 94.17,
+        "volume": 14454000
       }
     ],
     "news": [
+      {
+        "uuid": "f279374e-b88f-36fd-804a-55cef6678dcd",
+        "title": "Tariffs, Trump, and Turmoil",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/m/f279374e-b88f-36fd-804a-55cef6678dcd/tariffs%2C-trump%2C-and-turmoil.html",
+        "type": "STORY"
+      },
       {
         "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
         "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
@@ -8291,14 +8299,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "f279374e-b88f-36fd-804a-55cef6678dcd",
-        "title": "Tariffs, Trump, and Turmoil",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/m/f279374e-b88f-36fd-804a-55cef6678dcd/tariffs%2C-trump%2C-and-turmoil.html",
         "type": "STORY"
       },
       {
@@ -8342,11 +8342,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "b7e7da70-9197-39d9-9e3e-55b23b78ca26",
-        "title": "TD Bank Up 0.3% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
+        "uuid": "06d1444e-b766-3a02-a4ab-bbb55bbbc47c",
+        "title": "Update On TD Bank; Up 0.6% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/td-bank-0-3-u-102912943.html",
+        "link": "https://finance.yahoo.com/news/td-bank-0-6-u-121826487.html",
         "type": "STORY"
       }
     ],
@@ -8411,23 +8411,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.33,
-        "industryAvg": 13.43
+        "value": 16.06,
+        "industryAvg": 13.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.74,
+        "value": 6.01,
         "industryAvg": 1.87
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.02,
+        "value": 3.16,
         "industryAvg": 2.16
       },
       {
         "metric": "ROE",
         "value": 5.53,
-        "industryAvg": 15.89
+        "industryAvg": 15.9
       },
       {
         "metric": "ROA",
@@ -8440,12 +8440,12 @@
       },
       {
         "metric": "EBITDA Margin",
-        "industryAvg": 6.38
+        "industryAvg": 6.43
       },
       {
         "metric": "Net Margin",
         "value": 39.2,
-        "industryAvg": 20.31
+        "industryAvg": 20.32
       }
     ]
   }

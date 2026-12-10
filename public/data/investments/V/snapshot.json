@@ -1,10 +1,10 @@
 {
   "symbol": "V",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.0196,
-      "ttmPe": 35.86,
-      "marketCap": 825595179378,
-      "psRatio": 17.99,
-      "pbRatio": 22.86,
-      "pegRatio": 2.53
+      "ttmPe": 36.4,
+      "marketCap": 838047017478,
+      "psRatio": 18.26,
+      "pbRatio": 23.21,
+      "pegRatio": 2.57
     },
     "profitability": {
       "roe": 16.3,
@@ -5785,25 +5785,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.61,
-      "costOfEquity": 10.870000000000001,
+      "wacc": 10.56,
+      "costOfEquity": 10.82,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 18,
-      "beta": 0.7428,
-      "marketCap": 825595179378
+      "beta": 0.7395,
+      "marketCap": 838047017478
     },
     "beta": {
-      "beta5y": 0.7428
+      "beta5y": 0.7395
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 326.83,
-        "high": 334.11,
-        "low": 326.4,
-        "close": 331.24,
-        "volume": 5266600
-      },
       {
         "date": "2025-12-08",
         "open": 329.88,
@@ -7811,17 +7803,17 @@
         "low": 433.17,
         "close": 433.56,
         "volume": 4024400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 433.4,
+        "high": 437.55,
+        "low": 432.24,
+        "close": 437.47,
+        "volume": 4532300
       }
     ],
     "news": [
-      {
-        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
-        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
-        "type": "STORY"
-      },
       {
         "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
         "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
@@ -7831,11 +7823,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
-        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
+        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
+        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
         "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
         "type": "STORY"
       },
       {
@@ -7847,6 +7839,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
+        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "922da2bf-ef25-3114-b96a-fa33a938d89b",
         "title": "Is Visa Inc. (V) the Best Stock to Buy and Hold for 20 Years?",
         "publisher": "Insider Monkey",
@@ -7855,19 +7855,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "554d65d5-b261-3c95-8aa0-7089a114436d",
-        "title": "Can Global Payments Navigate Lower Americas Revenues in Q1 Earnings?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/global-payments-navigate-lower-americas-120900847.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
         "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
         "publisher": "TipRanks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "554d65d5-b261-3c95-8aa0-7089a114436d",
+        "title": "Can Global Payments Navigate Lower Americas Revenues in Q1 Earnings?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/global-payments-navigate-lower-americas-120900847.html",
         "type": "STORY"
       },
       {
@@ -7923,7 +7923,7 @@
         "totalPay": 2633779
       },
       {
-        "name": "Mr. Peter Andreski",
+        "name": "Mr. Peter M. Andreski",
         "title": "Senior VP, Global Corporate Controller & Chief Accounting Officer",
         "age": 52,
         "yearBorn": 1973
@@ -7963,18 +7963,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.86,
-        "industryAvg": 23.24
+        "value": 36.4,
+        "industryAvg": 23.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 17.99,
-        "industryAvg": 5.48
+        "value": 18.26,
+        "industryAvg": 5.54
       },
       {
         "metric": "P/B Ratio",
-        "value": 22.86,
-        "industryAvg": 6.04
+        "value": 23.21,
+        "industryAvg": 6.06
       },
       {
         "metric": "ROE",

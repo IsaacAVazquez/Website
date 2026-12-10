@@ -1,10 +1,10 @@
 {
   "symbol": "MDT",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1952,
-      "ttmPe": 18.11,
+      "ttmPe": 18.04,
       "pegRatio": 0.17,
-      "marketCap": 120401211414,
-      "psRatio": 3.21,
-      "pbRatio": 2.4
+      "marketCap": 119940394530,
+      "psRatio": 3.19,
+      "pbRatio": 2.39
     },
     "profitability": {
       "roe": 2.9499999999999997,
@@ -5946,25 +5946,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.86,
-      "costOfEquity": 9.569999999999999,
+      "wacc": 7.829999999999999,
+      "costOfEquity": 9.54,
       "costOfDebt": 0.66,
       "taxRate": 16,
-      "beta": 0.5762,
-      "marketCap": 120401211414
+      "beta": 0.5763,
+      "marketCap": 119940394530
     },
     "beta": {
-      "beta5y": 0.5762
+      "beta5y": 0.5763
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 102.11,
-        "high": 102.46,
-        "low": 101.31,
-        "close": 101.36,
-        "volume": 5158000
-      },
       {
         "date": "2025-12-08",
         "open": 101.81,
@@ -7972,23 +7964,31 @@
         "low": 93.71,
         "close": 94.12,
         "volume": 6208700
+      },
+      {
+        "date": "2026-12-08",
+        "open": 93.22,
+        "high": 95.07,
+        "low": 92.88,
+        "close": 93.7,
+        "volume": 6835400
       }
     ],
     "news": [
-      {
-        "uuid": "1ab73445-1823-36a0-89c1-819bd7177867",
-        "title": "Orchestra BioMed Says AVIM Therapy Gets US FDA Breakthrough Device Designation",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/orchestra-biomed-says-avim-therapy-143403689.html",
-        "type": "STORY"
-      },
       {
         "uuid": "6a6579ab-112a-39d2-a62e-9d440f5be43a",
         "title": "Orchestra BioMed Receives FDA Breakthrough Device Designation for AVIM Therapy",
         "publisher": "GlobeNewswire",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/orchestra-biomed-receives-fda-breakthrough-110000670.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1ab73445-1823-36a0-89c1-819bd7177867",
+        "title": "Orchestra BioMed Says AVIM Therapy Gets US FDA Breakthrough Device Designation",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/orchestra-biomed-says-avim-therapy-143403689.html",
         "type": "STORY"
       },
       {
@@ -8040,19 +8040,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "90506fc7-276f-37e8-8bab-5a0a1b6094f4",
-        "title": "Medtronic's (NYSE:MDT) Upcoming Dividend Will Be Larger Than Last Year's",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/medtronics-nyse-mdt-upcoming-dividend-132923227.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "940e6104-e3f4-3bbe-9b75-88ea96d84d70",
         "title": "Medtronic chairman and CEO Geoff Martha to speak at Bernstein's Strategic Decisions Conference",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/medtronic-chairman-ceo-geoff-martha-205900126.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "90506fc7-276f-37e8-8bab-5a0a1b6094f4",
+        "title": "Medtronic's (NYSE:MDT) Upcoming Dividend Will Be Larger Than Last Year's",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/medtronics-nyse-mdt-upcoming-dividend-132923227.html",
         "type": "STORY"
       }
     ],
@@ -8082,7 +8082,7 @@
       },
       {
         "name": "Mr. Michael Marinaro",
-        "title": "President and President of Medical Surgical Portfolio, Americas & Global Commercial Ops",
+        "title": "President",
         "age": 54,
         "yearBorn": 1971,
         "totalPay": 1915981
@@ -8117,17 +8117,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.11,
-        "industryAvg": 26.06
+        "value": 18.04,
+        "industryAvg": 26.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.21,
-        "industryAvg": 3.28
+        "value": 3.19,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.4,
+        "value": 2.39,
         "industryAvg": 3.18
       },
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "GEHC",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7333,
-      "ttmPe": 17.77,
+      "ttmPe": 17.48,
       "pegRatio": 0.45,
-      "marketCap": 38020032150,
-      "psRatio": 1.76,
-      "pbRatio": 3.27
+      "marketCap": 37409649900,
+      "psRatio": 1.73,
+      "pbRatio": 3.22
     },
     "profitability": {
       "roe": 5.45,
@@ -6441,25 +6441,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.260000000000002,
-      "costOfEquity": 10.26,
+      "wacc": 8.25,
+      "costOfEquity": 10.27,
       "costOfDebt": 1.17,
       "taxRate": 17,
-      "beta": 0.6647,
-      "marketCap": 38020032150
+      "beta": 0.669,
+      "marketCap": 37409649900
     },
     "beta": {
-      "beta5y": 0.6647
+      "beta5y": 0.669
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 82.91,
-        "high": 85.56,
-        "low": 82.54,
-        "close": 85.46,
-        "volume": 4439300
-      },
       {
         "date": "2025-12-08",
         "open": 85.4,
@@ -8467,6 +8459,14 @@
         "low": 83.27,
         "close": 84.25,
         "volume": 3707000
+      },
+      {
+        "date": "2026-12-08",
+        "open": 84.19,
+        "high": 84.57,
+        "low": 82.675,
+        "close": 82.74,
+        "volume": 2527200
       }
     ],
     "news": [
@@ -8487,14 +8487,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
-        "title": "Earnings updates: Ford, Stellantis, GE Healthcare, & more",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/video/earnings-updates-ford-stellantis-ge-202654421.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
         "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
         "publisher": "Yahoo Finance Video",
@@ -8511,12 +8503,12 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "7032561a-b88b-36a7-9ea6-1f81fe0e3ea9",
-        "title": "ESTRO 2025 Congress: GE HealthCare to expand its radiation oncology portfolio and introduce new AI-enabled solutions",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/estro-2025-congress-ge-healthcare-130000986.html",
-        "type": "STORY"
+        "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
+        "title": "Earnings updates: Ford, Stellantis, GE Healthcare, & more",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/video/earnings-updates-ford-stellantis-ge-202654421.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "e549ad41-6909-3b6c-8007-0fe3b02c2395",
@@ -8524,6 +8516,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/ge-healthcare-technologies-inc-just-104314967.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7032561a-b88b-36a7-9ea6-1f81fe0e3ea9",
+        "title": "ESTRO 2025 Congress: GE HealthCare to expand its radiation oncology portfolio and introduce new AI-enabled solutions",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/estro-2025-congress-ge-healthcare-130000986.html",
         "type": "STORY"
       },
       {
@@ -8615,17 +8615,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.77,
-        "industryAvg": 26.06
+        "value": 17.48,
+        "industryAvg": 26.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.76,
-        "industryAvg": 3.28
+        "value": 1.73,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.27,
+        "value": 3.22,
         "industryAvg": 3.18
       },
       {

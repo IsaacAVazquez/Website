@@ -1,10 +1,10 @@
 {
   "symbol": "BX",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4872,
-      "ttmPe": 27.16,
-      "marketCap": 151546237964,
-      "psRatio": 10.99,
-      "pbRatio": 17.15,
-      "pegRatio": 7.32
+      "ttmPe": 26.79,
+      "marketCap": 149494619219,
+      "psRatio": 10.84,
+      "pbRatio": 16.91,
+      "pegRatio": 7.22
     },
     "profitability": {
       "roe": 7.42,
@@ -2554,25 +2554,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.67,
-      "costOfEquity": 17.06,
+      "wacc": 15.690000000000001,
+      "costOfEquity": 17.1,
       "costOfDebt": 0.9400000000000001,
       "taxRate": 17,
-      "beta": 1.538,
-      "marketCap": 151546237964
+      "beta": 1.5381,
+      "marketCap": 149494619219
     },
     "beta": {
-      "beta5y": 1.538
+      "beta5y": 1.5381
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 150.87,
-        "high": 153.82,
-        "low": 150.35,
-        "close": 152.15,
-        "volume": 2903400
-      },
       {
         "date": "2025-12-08",
         "open": 152.35,
@@ -4580,6 +4572,14 @@
         "low": 118.96,
         "close": 119.55,
         "volume": 2453500
+      },
+      {
+        "date": "2026-12-08",
+        "open": 120.58,
+        "high": 121,
+        "low": 119.07,
+        "close": 120.23,
+        "volume": 3376000
       }
     ],
     "news": [
@@ -4648,19 +4648,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
-        "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f1e194fe-0d9c-3a7a-99fd-efdbbb87fce0",
         "title": "Princeton CorpGov Forum Featuring Alternative Investments with NYSE, Goldman Sachs, May 22",
         "publisher": "CorpGov.com",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/princeton-corpgov-forum-featuring-alternative-171528249.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
+        "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
         "type": "STORY"
       }
     ],
@@ -4726,18 +4726,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.16,
-        "industryAvg": 19.1
+        "value": 26.79,
+        "industryAvg": 18.84
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.99,
-        "industryAvg": 3.37
+        "value": 10.84,
+        "industryAvg": 3.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.15,
-        "industryAvg": 2.77
+        "value": 16.91,
+        "industryAvg": 2.73
       },
       {
         "metric": "ROE",

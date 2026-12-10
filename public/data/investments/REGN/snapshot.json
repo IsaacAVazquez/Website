@@ -1,10 +1,10 @@
 {
   "symbol": "REGN",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.2973,
-      "ttmPe": 22.49,
-      "pegRatio": 0.63,
-      "marketCap": 105348056000,
-      "psRatio": 6.24,
-      "pbRatio": 3.14
+      "ttmPe": 23.41,
+      "pegRatio": 0.66,
+      "marketCap": 109653632000,
+      "psRatio": 6.49,
+      "pbRatio": 3.27
     },
     "profitability": {
       "roe": 5.9799999999999995,
@@ -5895,25 +5895,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.609999999999999,
-      "costOfEquity": 5.75,
+      "wacc": 5.489999999999999,
+      "costOfEquity": 5.62,
       "costOfDebt": 0.38999999999999996,
       "taxRate": 15,
-      "beta": 0.0864,
-      "marketCap": 105348056000
+      "beta": 0.0776,
+      "marketCap": 109653632000
     },
     "beta": {
-      "beta5y": 0.0864
+      "beta5y": 0.0776
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 723,
-        "high": 736.15,
-        "low": 717.26,
-        "close": 718.36,
-        "volume": 798300
-      },
       {
         "date": "2025-12-08",
         "open": 723.69,
@@ -7921,23 +7913,31 @@
         "low": 1016.88,
         "close": 1035.23,
         "volume": 1170300
+      },
+      {
+        "date": "2026-12-08",
+        "open": 1029.4399,
+        "high": 1061.95,
+        "low": 1024.34,
+        "close": 1060.48,
+        "volume": 1143500
       }
     ],
     "news": [
-      {
-        "uuid": "a1261d76-bd14-306c-8ca0-f1dd4ac1adaf",
-        "title": "Sector Update: Health Care Stocks Rise in Late Afternoon Trading",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-15",
-        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-195050024.html",
-        "type": "STORY"
-      },
       {
         "uuid": "aeaafdcd-7d73-3a09-a3c2-004f2810e27a",
         "title": "Sector Update: Health Care Stocks Rise in Afternoon Trading",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-15",
         "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-175408390.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a1261d76-bd14-306c-8ca0-f1dd4ac1adaf",
+        "title": "Sector Update: Health Care Stocks Rise in Late Afternoon Trading",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-15",
+        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-195050024.html",
         "type": "STORY"
       },
       {
@@ -7973,19 +7973,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f33622c-258b-3263-82b6-5b6151f9d673",
-        "title": "Jim Cramer on Regeneron Pharmaceuticals, Inc. (REGN): ‘Arguably The Most Innovative Biopharma Company I’ve Seen In The Last Two Decades’",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/jim-cramer-regeneron-pharmaceuticals-inc-194014134.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a15e3647-b6c1-34e2-86ad-b1f5d1a28efb",
         "title": "Alnylam Q1 Earnings Beat Estimates, Product Revenues Rise Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/alnylam-q1-earnings-beat-estimates-145100032.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9f33622c-258b-3263-82b6-5b6151f9d673",
+        "title": "Jim Cramer on Regeneron Pharmaceuticals, Inc. (REGN): ‘Arguably The Most Innovative Biopharma Company I’ve Seen In The Last Two Decades’",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/jim-cramer-regeneron-pharmaceuticals-inc-194014134.html",
         "type": "STORY"
       },
       {
@@ -8068,18 +8068,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.49,
-        "industryAvg": 23.81
+        "value": 23.41,
+        "industryAvg": 24
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.24,
-        "industryAvg": 11.68
+        "value": 6.49,
+        "industryAvg": 11.4
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.14,
-        "industryAvg": 4.93
+        "value": 3.27,
+        "industryAvg": 4.85
       },
       {
         "metric": "ROE",

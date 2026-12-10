@@ -1,10 +1,10 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 40.7,
+      "ttmPe": 40.63,
       "pegRatio": 0.45,
-      "marketCap": 645805688220,
-      "psRatio": 6.5,
-      "pbRatio": 7.92
+      "marketCap": 644722485120,
+      "psRatio": 6.49,
+      "pbRatio": 7.91
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,25 +6077,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.0600000000000005,
-      "costOfEquity": 6.460000000000001,
+      "wacc": 6.01,
+      "costOfEquity": 6.41,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1773,
-      "marketCap": 645805688220
+      "beta": 0.1781,
+      "marketCap": 644722485120
     },
     "beta": {
-      "beta5y": 0.1773
+      "beta5y": 0.1781
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 202.98,
-        "high": 203.45,
-        "low": 200.81,
-        "close": 201.93,
-        "volume": 7785300
-      },
       {
         "date": "2025-12-08",
         "open": 202.66,
@@ -8103,23 +8095,31 @@
         "low": 266.86,
         "close": 267.91,
         "volume": 5757800
+      },
+      {
+        "date": "2026-12-08",
+        "open": 265.31,
+        "high": 270.77,
+        "low": 265.01,
+        "close": 267.84,
+        "volume": 5844900
       }
     ],
     "news": [
-      {
-        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
-        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
-        "type": "STORY"
-      },
       {
         "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
         "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
+        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
         "type": "STORY"
       },
       {
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.7,
-        "industryAvg": 30.58
+        "value": 40.63,
+        "industryAvg": 30.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.5,
-        "industryAvg": 5.2
+        "value": 6.49,
+        "industryAvg": 5.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.92,
-        "industryAvg": 6.41
+        "value": 7.91,
+        "industryAvg": 6.4
       },
       {
         "metric": "ROE",

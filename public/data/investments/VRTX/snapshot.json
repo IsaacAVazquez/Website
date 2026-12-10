@@ -1,10 +1,10 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 35.21,
+      "ttmPe": 34.74,
       "pegRatio": 3.82,
-      "marketCap": 138763059884,
-      "psRatio": 10.71,
-      "pbRatio": 6.64
+      "marketCap": 136902204000,
+      "psRatio": 10.57,
+      "pbRatio": 6.55
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,25 +5661,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.7299999999999995,
-      "costOfEquity": 7.02,
+      "wacc": 6.68,
+      "costOfEquity": 6.97,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2485,
-      "marketCap": 138763059884
+      "beta": 0.2488,
+      "marketCap": 136902204000
     },
     "beta": {
-      "beta5y": 0.2485
+      "beta5y": 0.2488
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 457.78,
-        "high": 462,
-        "low": 454.46,
-        "close": 455.48,
-        "volume": 911400
-      },
       {
         "date": "2025-12-08",
         "open": 455.65,
@@ -7687,6 +7679,14 @@
         "low": 539,
         "close": 546.05,
         "volume": 936000
+      },
+      {
+        "date": "2026-12-08",
+        "open": 544.66,
+        "high": 544.66,
+        "low": 533,
+        "close": 540,
+        "volume": 694500
       }
     ],
     "news": [
@@ -7707,6 +7707,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
+        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
+        "type": "VIDEO"
+      },
+      {
         "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
         "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
         "publisher": "Investor's Business Daily",
@@ -7721,14 +7729,6 @@
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
         "type": "STORY"
-      },
-      {
-        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
-        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
-        "type": "VIDEO"
       },
       {
         "uuid": "f9f53c24-fd35-3af4-8128-7145d69de473",
@@ -7755,19 +7755,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b88d9a71-83ce-358a-bdb1-e45f3812d482",
-        "title": "Q1 Therapeutics Earnings: United Therapeutics (NASDAQ:UTHR) Impresses",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/q1-therapeutics-earnings-united-therapeutics-033105869.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7be64abc-d894-3368-9968-85cc2abfad1c",
         "title": "Are Investors Making a Big Mistake Dumping Shares of CRISPR Therapeutics?",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/m/7be64abc-d894-3368-9968-85cc2abfad1c/are-investors-making-a-big.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b88d9a71-83ce-358a-bdb1-e45f3812d482",
+        "title": "Q1 Therapeutics Earnings: United Therapeutics (NASDAQ:UTHR) Impresses",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/q1-therapeutics-earnings-united-therapeutics-033105869.html",
         "type": "STORY"
       }
     ],
@@ -7786,7 +7786,7 @@
         "yearBorn": 1956
       },
       {
-        "name": "Dr. Mark Bunnage D.Phil",
+        "name": "Dr. Mark Bunnage FMEDSCI",
         "title": "Executive VP & Chief Scientific Officer",
         "age": 56,
         "yearBorn": 1969
@@ -7839,18 +7839,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.21,
-        "industryAvg": 23.81
+        "value": 34.74,
+        "industryAvg": 24
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.71,
-        "industryAvg": 11.68
+        "value": 10.57,
+        "industryAvg": 11.4
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.64,
-        "industryAvg": 4.93
+        "value": 6.55,
+        "industryAvg": 4.85
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "UNH",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,9 +43,9 @@
     },
     "fundamentals": {
       "ttmEps": 17.5216,
-      "ttmPe": 20.67,
+      "ttmPe": 20.64,
       "pegRatio": 0.27,
-      "marketCap": 327754800000,
+      "marketCap": 327229900000,
       "psRatio": 0.73,
       "pbRatio": 3.34
     },
@@ -5207,25 +5207,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.580000000000001,
-      "costOfEquity": 9.07,
+      "wacc": 7.539999999999999,
+      "costOfEquity": 9.02,
       "costOfDebt": 1.3,
       "taxRate": 22,
-      "beta": 0.5116,
-      "marketCap": 327754800000
+      "beta": 0.5103,
+      "marketCap": 327229900000
     },
     "beta": {
-      "beta5y": 0.5116
+      "beta5y": 0.5103
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 335,
-        "high": 335.71,
-        "low": 328.51,
-        "close": 330.91,
-        "volume": 5906000
-      },
       {
         "date": "2025-12-08",
         "open": 328.7,
@@ -7233,6 +7225,14 @@
         "low": 357.1,
         "close": 358.6,
         "volume": 5025600
+      },
+      {
+        "date": "2026-12-08",
+        "open": 362.5,
+        "high": 370.14,
+        "low": 358,
+        "close": 361.58,
+        "volume": 5812800
       }
     ],
     "news": [
@@ -7309,11 +7309,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2078cfe5-f146-3ea9-8b1b-514c736c53fe",
-        "title": "Morning Movers: UnitedHealth sinks following CEO exit and outlook suspension",
-        "publisher": "TipRanks",
+        "uuid": "c017eb02-e851-3ee3-98c7-3315aaa7c8de",
+        "title": "Health Insurance Providers Stocks Q1 Highlights: Molina Healthcare (NYSE:MOH)",
+        "publisher": "StockStory",
         "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/morning-movers-unitedhealth-sinks-following-131835232.html",
+        "link": "https://finance.yahoo.com/news/health-insurance-providers-stocks-q1-033235659.html",
         "type": "STORY"
       }
     ],
@@ -7383,8 +7383,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.67,
-        "industryAvg": 16.58
+        "value": 20.64,
+        "industryAvg": 16.34
       },
       {
         "metric": "P/S Ratio",
@@ -7394,7 +7394,7 @@
       {
         "metric": "P/B Ratio",
         "value": 3.34,
-        "industryAvg": 2.23
+        "industryAvg": 2.2
       },
       {
         "metric": "ROE",

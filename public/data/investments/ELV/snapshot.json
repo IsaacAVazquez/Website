@@ -1,10 +1,10 @@
 {
   "symbol": "ELV",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.4569,
-      "ttmPe": 16.58,
-      "pegRatio": 0.92,
-      "marketCap": 84059662544,
-      "psRatio": 0.42,
-      "pbRatio": 1.88
+      "ttmPe": 16.33,
+      "pegRatio": 0.91,
+      "marketCap": 82775945978,
+      "psRatio": 0.41,
+      "pbRatio": 1.85
     },
     "profitability": {
       "roe": 3.05,
@@ -5210,25 +5210,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.39,
-      "costOfEquity": 9.77,
+      "wacc": 7.35,
+      "costOfEquity": 9.76,
       "costOfDebt": 1.16,
       "taxRate": 25,
-      "beta": 0.6024,
-      "marketCap": 84059662544
+      "beta": 0.6041,
+      "marketCap": 82775945978
     },
     "beta": {
-      "beta5y": 0.6024
+      "beta5y": 0.6041
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 333.3,
-        "high": 333.94,
-        "low": 328.01,
-        "close": 330.75,
-        "volume": 1324200
-      },
       {
         "date": "2025-12-08",
         "open": 332.02,
@@ -7236,6 +7228,14 @@
         "low": 382.46,
         "close": 384.33,
         "volume": 1142800
+      },
+      {
+        "date": "2026-12-08",
+        "open": 383.34,
+        "high": 392.47,
+        "low": 376.88,
+        "close": 383.02,
+        "volume": 1190600
       }
     ],
     "news": [
@@ -7248,20 +7248,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
-        "title": "3 things we've learned from healthcare earnings",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
         "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
+        "title": "3 things we've learned from healthcare earnings",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "695e3470-e670-3ba0-83e2-e8388efd09b2",
@@ -7384,18 +7384,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.58,
-        "industryAvg": 16.58
+        "value": 16.33,
+        "industryAvg": 16.34
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.42,
+        "value": 0.41,
         "industryAvg": 0.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.88,
-        "industryAvg": 2.23
+        "value": 1.85,
+        "industryAvg": 2.2
       },
       {
         "metric": "ROE",

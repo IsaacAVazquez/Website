@@ -1,10 +1,10 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 28.15,
-      "pegRatio": 1.46,
-      "marketCap": 262574350000,
-      "psRatio": 6.75,
-      "pbRatio": 18.3
+      "ttmPe": 27.9,
+      "pegRatio": 1.44,
+      "marketCap": 260285920000,
+      "psRatio": 6.69,
+      "pbRatio": 18.14
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,25 +5506,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.890000000000001,
-      "costOfEquity": 8.1,
+      "wacc": 6.84,
+      "costOfEquity": 8.05,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.3873,
-      "marketCap": 262574350000
+      "beta": 0.3872,
+      "marketCap": 260285920000
     },
     "beta": {
-      "beta5y": 0.3873
+      "beta5y": 0.3872
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 340.36,
-        "high": 340.88,
-        "low": 328.63,
-        "close": 329.89,
-        "volume": 2897700
-      },
       {
         "date": "2025-12-08",
         "open": 329.09,
@@ -7532,6 +7524,14 @@
         "low": 476.24,
         "close": 481.26,
         "volume": 2602700
+      },
+      {
+        "date": "2026-12-08",
+        "open": 479.81,
+        "high": 484.05,
+        "low": 477.2,
+        "close": 481.12,
+        "volume": 1939700
       }
     ],
     "news": [
@@ -7568,19 +7568,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bbb82497-a426-3bce-81c3-efa6923f220d",
-        "title": "Novo Nordisk Sheds 3% After Ousting CEO As Eli Lilly Rivalry Slams Stock Price",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/m/bbb82497-a426-3bce-81c3-efa6923f220d/novo-nordisk-sheds-3%25-after.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a0707555-af10-361d-be3c-77f32d3980d7",
         "title": "Regeneron defeats Amgen in PCSK9 case; 2 cell therapy biotechs cut staff",
         "publisher": "BioPharma Dive",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/m/a0707555-af10-361d-be3c-77f32d3980d7/regeneron-defeats-amgen-in.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bbb82497-a426-3bce-81c3-efa6923f220d",
+        "title": "Novo Nordisk Sheds 3% After Ousting CEO As Eli Lilly Rivalry Slams Stock Price",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/m/bbb82497-a426-3bce-81c3-efa6923f220d/novo-nordisk-sheds-3%25-after.html",
         "type": "STORY"
       },
       {
@@ -7674,18 +7674,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.15,
-        "industryAvg": 30.58
+        "value": 27.9,
+        "industryAvg": 30.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.75,
-        "industryAvg": 5.2
+        "value": 6.69,
+        "industryAvg": 5.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.3,
-        "industryAvg": 6.41
+        "value": 18.14,
+        "industryAvg": 6.4
       },
       {
         "metric": "ROE",

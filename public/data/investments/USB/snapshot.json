@@ -1,14 +1,11 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-08"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 11.04,
-      "marketCap": 88369760000,
-      "psRatio": 2.92,
-      "pbRatio": 1.33,
-      "pegRatio": 1.05
+      "ttmPe": 10.9,
+      "marketCap": 87263580000,
+      "psRatio": 2.89,
+      "pbRatio": 1.31,
+      "pegRatio": 1.04
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5833,25 +5830,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.780000000000001,
-      "costOfEquity": 13.08,
+      "wacc": 8.76,
+      "costOfEquity": 13.100000000000001,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0271,
-      "marketCap": 88369760000
+      "beta": 1.0292,
+      "marketCap": 87263580000
     },
     "beta": {
-      "beta5y": 1.0271
+      "beta5y": 1.0292
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 51.17,
-        "high": 51.78,
-        "low": 51.12,
-        "close": 51.26,
-        "volume": 7693500
-      },
       {
         "date": "2025-12-08",
         "open": 51.38,
@@ -7859,6 +7848,14 @@
         "low": 56.07,
         "close": 56.15,
         "volume": 5976600
+      },
+      {
+        "date": "2026-12-08",
+        "open": 56.25,
+        "high": 56.59,
+        "low": 55.37,
+        "close": 56.01,
+        "volume": 8085000
       }
     ],
     "news": [
@@ -7895,19 +7892,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "cc727297-8486-3bd9-9bf8-af6740bca428",
-        "title": "Elavon and Jscrambler Partner to Strengthen PCI DSS Compliance for Merchants",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/elavon-jscrambler-partner-strengthen-pci-080000015.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d2d1ca3e-3f65-3b97-a4be-6a57660dda6f",
         "title": "Elavon Offers Innovative One-Stop Payment Solution for Small and Medium-Sized Businesses",
         "publisher": "Business Wire",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/elavon-offers-innovative-one-stop-121500667.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cc727297-8486-3bd9-9bf8-af6740bca428",
+        "title": "Elavon and Jscrambler Partner to Strengthen PCI DSS Compliance for Merchants",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/elavon-jscrambler-partner-strengthen-pci-080000015.html",
         "type": "STORY"
       },
       {
@@ -7959,12 +7956,6 @@
         "title": "Head of Investor Relations"
       },
       {
-        "name": "Mr. Dilip Venkatachari",
-        "title": "Senior EVP and Chief Information & Technology Officer",
-        "age": 65,
-        "yearBorn": 1960
-      },
-      {
         "name": "Mr. Elcio R. T. Barcelos",
         "title": "Senior EVP & Chief Human Resources Officer",
         "age": 54,
@@ -7977,6 +7968,12 @@
         "age": 46,
         "yearBorn": 1979,
         "totalPay": 2569372
+      },
+      {
+        "name": "Mr. Shankar Arumugavelu",
+        "title": "Senior Executive VP and Chief Information & Technology Officer",
+        "age": 54,
+        "yearBorn": 1971
       },
       {
         "name": "Mr. Stephen L. Philipson",
@@ -8004,18 +8001,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.32,
-        "industryAvg": 11.21
+        "value": 10.9,
+        "industryAvg": 11
       },
       {
         "metric": "P/S Ratio",
-        "value": 3,
-        "industryAvg": 2.92
+        "value": 2.89,
+        "industryAvg": 2.89
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.36,
-        "industryAvg": 1.23
+        "value": 1.31,
+        "industryAvg": 1.22
       },
       {
         "metric": "ROE",

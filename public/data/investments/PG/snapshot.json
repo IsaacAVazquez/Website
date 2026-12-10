@@ -1,10 +1,10 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.64,
-      "pegRatio": 32.1,
-      "marketCap": 410778126000,
-      "psRatio": 4.67,
-      "pbRatio": 7.46
+      "ttmPe": 26.68,
+      "pegRatio": 32.14,
+      "marketCap": 411498504000,
+      "psRatio": 4.68,
+      "pbRatio": 7.47
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,25 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.7299999999999995,
-      "costOfEquity": 7.33,
+      "wacc": 6.74,
+      "costOfEquity": 7.340000000000001,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.2951,
-      "marketCap": 410778126000
+      "beta": 0.296,
+      "marketCap": 411498504000
     },
     "beta": {
-      "beta5y": 0.2951
+      "beta5y": 0.296
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 145.16,
-        "high": 145.63,
-        "low": 143.25,
-        "close": 143.45,
-        "volume": 12791700
-      },
       {
         "date": "2025-12-08",
         "open": 142.91,
@@ -7981,6 +7973,14 @@
         "low": 176.5,
         "close": 176.77,
         "volume": 6631500
+      },
+      {
+        "date": "2026-12-08",
+        "open": 175.62,
+        "high": 177.53,
+        "low": 175.13,
+        "close": 177.08,
+        "volume": 6617300
       }
     ],
     "news": [
@@ -8057,11 +8057,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d648ba01-435f-3d01-ae5d-c4060f97a638",
-        "title": "How Trump Inspired One Law Firm to Blitz Brands With ‘Made in USA’ Challenges",
-        "publisher": "The Wall Street Journal",
+        "uuid": "648c87cc-233c-3f92-938d-b8793ce7d880",
+        "title": "Clorox (CLX) Down 3.7% Since Last Earnings Report: Can It Rebound?",
+        "publisher": "Zacks",
         "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/m/d648ba01-435f-3d01-ae5d-c4060f97a638/how-trump-inspired-one-law.html",
+        "link": "https://finance.yahoo.com/news/clorox-clx-down-3-7-153027205.html",
         "type": "STORY"
       }
     ],
@@ -8130,17 +8130,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.64,
-        "industryAvg": 26.75
+        "value": 26.68,
+        "industryAvg": 26.8
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.67,
+        "value": 4.68,
         "industryAvg": 3.44
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.46,
+        "value": 7.47,
         "industryAvg": 7.26
       },
       {

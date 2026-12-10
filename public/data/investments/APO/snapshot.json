@@ -1,10 +1,10 @@
 {
   "symbol": "APO",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -45,9 +45,9 @@
       "ttmEps": -1.8467,
       "ttmPe": 45.01,
       "pegRatio": 0.4,
-      "marketCap": 71181485037,
-      "psRatio": 2.31,
-      "pbRatio": 4.46
+      "marketCap": 69870200523,
+      "psRatio": 2.27,
+      "pbRatio": 4.38
     },
     "profitability": {
       "roe": -7.62,
@@ -5823,24 +5823,16 @@
     },
     "wacc": {
       "wacc": 13.750000000000002,
-      "costOfEquity": 16.55,
+      "costOfEquity": 16.6,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 24,
-      "beta": 1.4721,
-      "marketCap": 71181485037
+      "beta": 1.4745,
+      "marketCap": 69870200523
     },
     "beta": {
-      "beta5y": 1.4721
+      "beta5y": 1.4745
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 136.3,
-        "high": 138.64,
-        "low": 135.95,
-        "close": 138.13,
-        "volume": 1976900
-      },
       {
         "date": "2025-12-08",
         "open": 137.91,
@@ -7848,6 +7840,14 @@
         "low": 117.4,
         "close": 117.95,
         "volume": 3168600
+      },
+      {
+        "date": "2026-12-08",
+        "open": 119.5,
+        "high": 119.87,
+        "low": 117.23,
+        "close": 118.29,
+        "volume": 2146300
       }
     ],
     "news": [
@@ -7908,19 +7908,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6bc6fa76-dff5-3f25-af7e-62b726704292",
-        "title": "Private Credit Has a Problem: Too Much Money",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/6bc6fa76-dff5-3f25-af7e-62b726704292/private-credit-has-a-problem%3A.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c87faa2e-0e70-3fdc-925c-d0f8aa00bd8d",
         "title": "Apollo Global Management (NYSE:APO) Secures US$975 Million in New Debt Financing",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/apollo-global-management-nyse-apo-172307417.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6bc6fa76-dff5-3f25-af7e-62b726704292",
+        "title": "Private Credit Has a Problem: Too Much Money",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/m/6bc6fa76-dff5-3f25-af7e-62b726704292/private-credit-has-a-problem%3A.html",
         "type": "STORY"
       },
       {
@@ -7998,17 +7998,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 45.01,
-        "industryAvg": 19.1
+        "industryAvg": 18.84
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.31,
-        "industryAvg": 3.37
+        "value": 2.27,
+        "industryAvg": 3.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.46,
-        "industryAvg": 2.77
+        "value": 4.38,
+        "industryAvg": 2.73
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "KLAC",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.0009,
-      "ttmPe": 36.4,
-      "marketCap": 190362073950,
-      "psRatio": 13.12,
-      "pbRatio": 29.18,
-      "pegRatio": 0.93
+      "ttmPe": 34.92,
+      "marketCap": 182598594930,
+      "psRatio": 12.59,
+      "pbRatio": 27.99,
+      "pegRatio": 0.89
     },
     "profitability": {
       "roe": 24.060000000000002,
@@ -6461,25 +6461,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.17,
-      "costOfEquity": 16.650000000000002,
+      "wacc": 16.23,
+      "costOfEquity": 16.73,
       "costOfDebt": 1.13,
       "taxRate": 15,
-      "beta": 1.4855,
-      "marketCap": 190362073950
+      "beta": 1.4913,
+      "marketCap": 182598594930
     },
     "beta": {
-      "beta5y": 1.4855
+      "beta5y": 1.4913
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 122.4,
-        "high": 124,
-        "low": 121.232,
-        "close": 121.446,
-        "volume": 6819000
-      },
       {
         "date": "2025-12-08",
         "open": 123.257,
@@ -8487,6 +8479,14 @@
         "low": 137.76,
         "close": 140.18,
         "volume": 10608500
+      },
+      {
+        "date": "2026-12-08",
+        "open": 142.72,
+        "high": 144.5,
+        "low": 137.8,
+        "close": 139.71,
+        "volume": 7813800
       }
     ],
     "news": [
@@ -8563,11 +8563,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b284d14-6b62-3ee7-a618-c21dd56b00bc",
-        "title": "KLA Corp (KLAC) Q3 2025 Earnings Call Highlights: Surpassing Revenue Expectations and Strategic ...",
-        "publisher": "GuruFocus.com",
+        "uuid": "5eeeacf1-26d3-3d4d-a281-9c0a18bbbb13",
+        "title": "KLA Corporation (NASDAQ:KLAC) Posts Better-Than-Expected Sales In Q1, Provides Encouraging Quarterly Revenue Guidance",
+        "publisher": "StockStory",
         "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/kla-corp-klac-q3-2025-071854024.html",
+        "link": "https://finance.yahoo.com/news/kla-corporation-nasdaq-klac-posts-202749386.html",
         "type": "STORY"
       }
     ],
@@ -8637,18 +8637,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.4,
-        "industryAvg": 32.02
+        "value": 34.92,
+        "industryAvg": 31.5
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.12,
-        "industryAvg": 9.46
+        "value": 12.59,
+        "industryAvg": 9.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 29.18,
-        "industryAvg": 13.14
+        "value": 27.99,
+        "industryAvg": 13.04
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 48.28,
-      "marketCap": 583216380000,
-      "psRatio": 16.07,
-      "pbRatio": 86.36,
+      "ttmPe": 48.96,
+      "marketCap": 591396390000,
+      "psRatio": 16.3,
+      "pbRatio": 87.58,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5641,25 +5641,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.299999999999999,
-      "costOfEquity": 10.69,
+      "wacc": 10.26,
+      "costOfEquity": 10.639999999999999,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7198,
-      "marketCap": 583216380000
+      "beta": 0.7166,
+      "marketCap": 591396390000
     },
     "beta": {
-      "beta5y": 0.7198
+      "beta5y": 0.7166
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 541.71,
-        "high": 550.44,
-        "low": 541.25,
-        "close": 545.52,
-        "volume": 2126700
-      },
       {
         "date": "2025-12-08",
         "open": 546.72,
@@ -7667,6 +7659,14 @@
         "low": 673.77,
         "close": 674.55,
         "volume": 2615000
+      },
+      {
+        "date": "2026-12-08",
+        "open": 674.5,
+        "high": 678.9,
+        "low": 672,
+        "close": 677.43,
+        "volume": 1895900
       }
     ],
     "news": [
@@ -7695,19 +7695,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "484110ff-a690-397a-aa34-0318000b0bcc",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, Amazon.com, Mastercard and CBL & Associates",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-130600270.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5b9dcc4b-b056-3ada-bc95-f86c8ba1a7bd",
         "title": "Top Stock Reports for Microsoft, Amazon.com & Mastercard",
         "publisher": "Zacks",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/top-stock-reports-microsoft-amazon-204300431.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "484110ff-a690-397a-aa34-0318000b0bcc",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, Amazon.com, Mastercard and CBL & Associates",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-130600270.html",
         "type": "STORY"
       },
       {
@@ -7794,10 +7794,10 @@
         "title": "CTO, Chief Infrastructure?& Operations Mastercard??"
       },
       {
-        "name": "Mr. Richard R. Verma Ph.D.",
+        "name": "Mr. Richard R. Verma J.D., Ph.D.",
         "title": "Chief Administrative Officer",
-        "age": 52,
-        "yearBorn": 1973
+        "age": 53,
+        "yearBorn": 1972
       },
       {
         "name": "Mr. Sachin Mehra",
@@ -7817,18 +7817,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 48.28,
-        "industryAvg": 23.24
+        "value": 48.96,
+        "industryAvg": 23.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.07,
-        "industryAvg": 5.48
+        "value": 16.3,
+        "industryAvg": 5.54
       },
       {
         "metric": "P/B Ratio",
-        "value": 86.36,
-        "industryAvg": 6.04
+        "value": 87.58,
+        "industryAvg": 6.06
       },
       {
         "metric": "ROE",

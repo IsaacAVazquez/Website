@@ -1,11 +1,14 @@
 {
   "symbol": "CDNS",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
-    }
+      "price": "2026-12-08"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.0302,
-      "ttmPe": 57.68,
-      "marketCap": 79608323060,
-      "psRatio": 12.98,
-      "pbRatio": 11.58,
-      "pegRatio": 155.89
+      "ttmPe": 61.03,
+      "marketCap": 84234353000,
+      "psRatio": 13.74,
+      "pbRatio": 12.25,
+      "pegRatio": 164.95
     },
     "profitability": {
       "roe": 4.22,
@@ -6178,25 +6181,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.270000000000001,
-      "costOfEquity": 13.71,
+      "wacc": 13.22,
+      "costOfEquity": 13.639999999999999,
       "costOfDebt": 1.08,
       "taxRate": 28.999999999999996,
-      "beta": 1.1072,
-      "marketCap": 79608323060
+      "beta": 1.0976,
+      "marketCap": 84234353000
     },
     "beta": {
-      "beta5y": 1.1072
+      "beta5y": 1.0976
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 338.43,
-        "high": 341.04,
-        "low": 336.16,
-        "close": 337.53,
-        "volume": 1325600
-      },
       {
         "date": "2025-12-08",
         "open": 337.99,
@@ -8204,6 +8199,14 @@
         "low": 285.55,
         "close": 290.14,
         "volume": 2365400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 291.75,
+        "high": 307.23,
+        "low": 290.14,
+        "close": 307,
+        "volume": 2739500
       }
     ],
     "news": [
@@ -8280,11 +8283,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
-        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
-        "publisher": "Barrons.com",
+        "uuid": "72d87bff-a7c0-383a-a06c-bbf2cb3547fd",
+        "title": "Why Cadence Design Systems Plunged Late in the Day Today",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
+        "link": "https://finance.yahoo.com/m/72d87bff-a7c0-383a-a06c-bbf2cb3547fd/why-cadence-design-systems.html",
         "type": "STORY"
       }
     ],

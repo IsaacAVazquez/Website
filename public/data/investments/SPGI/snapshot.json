@@ -1,10 +1,10 @@
 {
   "symbol": "SPGI",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.812,
-      "ttmPe": 27.91,
-      "marketCap": 136009484000,
-      "psRatio": 8.55,
-      "pbRatio": 6.9,
-      "pegRatio": 2.76
+      "ttmPe": 28.47,
+      "marketCap": 138749039000,
+      "psRatio": 8.72,
+      "pbRatio": 7.04,
+      "pegRatio": 2.82
     },
     "profitability": {
       "roe": 4.84,
@@ -5935,25 +5935,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.83,
-      "costOfEquity": 12.950000000000001,
+      "wacc": 11.81,
+      "costOfEquity": 12.91,
       "costOfDebt": 0.65,
       "taxRate": 25,
-      "beta": 1.01,
-      "marketCap": 136009484000
+      "beta": 1.0046,
+      "marketCap": 138749039000
     },
     "beta": {
-      "beta5y": 1.01
+      "beta5y": 1.0046
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 467.8903,
-        "high": 474.6831,
-        "low": 467.8903,
-        "close": 471.6367,
-        "volume": 1937692
-      },
       {
         "date": "2025-12-08",
         "open": 469.9338,
@@ -7961,6 +7953,14 @@
         "low": 472.97,
         "close": 475.33,
         "volume": 1157000
+      },
+      {
+        "date": "2026-12-08",
+        "open": 475.9,
+        "high": 479.26,
+        "low": 471.55,
+        "close": 478.61,
+        "volume": 1240800
       }
     ],
     "news": [
@@ -8109,28 +8109,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.91,
-        "industryAvg": 26.65
+        "value": 28.47,
+        "industryAvg": 26.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.55,
-        "industryAvg": 8.11
+        "value": 8.72,
+        "industryAvg": 8.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.9,
-        "industryAvg": 4.56
+        "value": 7.04,
+        "industryAvg": 4.68
       },
       {
         "metric": "ROE",
         "value": 4.84,
-        "industryAvg": 19.139999999999997
+        "industryAvg": 19.12
       },
       {
         "metric": "ROA",
         "value": 2.2399999999999998,
-        "industryAvg": 4.29
+        "industryAvg": 4.279999999999999
       },
       {
         "metric": "Gross Margin",
@@ -8140,12 +8140,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 59.489999999999995,
-        "industryAvg": 51.41
+        "industryAvg": 51.38
       },
       {
         "metric": "Net Margin",
         "value": 33.71,
-        "industryAvg": 30.270000000000003
+        "industryAvg": 30.23
       }
     ]
   }

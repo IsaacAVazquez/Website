@@ -1,10 +1,10 @@
 {
   "symbol": "PEP",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.9572,
-      "ttmPe": 17.3,
-      "pegRatio": 0.99,
-      "marketCap": 187754600000,
-      "psRatio": 1.91,
-      "pbRatio": 8.42
+      "ttmPe": 17.23,
+      "pegRatio": 0.98,
+      "marketCap": 187004400000,
+      "psRatio": 1.9,
+      "pbRatio": 8.39
     },
     "profitability": {
       "roe": 13.73,
@@ -6072,21 +6072,13 @@
       "costOfEquity": 7.3,
       "costOfDebt": 0.47000000000000003,
       "taxRate": 21,
-      "beta": 0.2909,
-      "marketCap": 187754600000
+      "beta": 0.291,
+      "marketCap": 187004400000
     },
     "beta": {
-      "beta5y": 0.2909
+      "beta5y": 0.291
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 145.62,
-        "high": 145.8,
-        "low": 144.51,
-        "close": 145.02,
-        "volume": 5971300
-      },
       {
         "date": "2025-12-08",
         "open": 145.01,
@@ -8094,6 +8086,14 @@
         "low": 137.5,
         "close": 137.65,
         "volume": 9964900
+      },
+      {
+        "date": "2026-12-08",
+        "open": 136.64,
+        "high": 137.62,
+        "low": 136.23,
+        "close": 137.1,
+        "volume": 7939500
       }
     ],
     "news": [
@@ -8106,19 +8106,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
-        "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-10",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
         "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
         "publisher": "Zacks",
         "reportDate": "2025-04-10",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
+        "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-10",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.3,
-        "industryAvg": 23.96
+        "value": 17.23,
+        "industryAvg": 23.94
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.91,
-        "industryAvg": 3.27
+        "value": 1.9,
+        "industryAvg": 3.26
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.42,
-        "industryAvg": 6.23
+        "value": 8.39,
+        "industryAvg": 6.22
       },
       {
         "metric": "ROE",

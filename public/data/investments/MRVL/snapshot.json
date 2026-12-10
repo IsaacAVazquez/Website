@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 95.72,
-      "marketCap": 133376980000,
-      "psRatio": 14.11,
-      "pbRatio": 7.2,
+      "ttmPe": 92.49,
+      "marketCap": 128881620000,
+      "psRatio": 13.64,
+      "pbRatio": 6.95,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,25 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 22.259999999999998,
-      "costOfEquity": 23.09,
+      "wacc": 22.33,
+      "costOfEquity": 23.189999999999998,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.3115,
-      "marketCap": 133376980000
+      "beta": 2.3131,
+      "marketCap": 128881620000
     },
     "beta": {
-      "beta5y": 2.3115
+      "beta5y": 2.3131
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 100.4,
-        "high": 102.64,
-        "low": 97.31,
-        "close": 98.91,
-        "volume": 22219900
-      },
       {
         "date": "2025-12-08",
         "open": 90.45,
@@ -7980,7 +7972,15 @@
         "high": 149,
         "low": 138.97,
         "close": 146.71,
-        "volume": 24216000
+        "volume": 24276900
+      },
+      {
+        "date": "2026-12-08",
+        "open": 148.71,
+        "high": 149.03,
+        "low": 144.26,
+        "close": 146.79,
+        "volume": 16726700
       }
     ],
     "news": [
@@ -8025,14 +8025,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
-        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
         "title": "3 Hyped Up  Stocks with Mounting Challenges",
         "publisher": "StockStory",
@@ -8041,11 +8033,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
-        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
-        "publisher": "The Fly",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
+        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
+        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
         "type": "STORY"
       },
       {
@@ -8054,6 +8046,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
+        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
+        "publisher": "The Fly",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
         "type": "STORY"
       },
       {
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 95.72,
-        "industryAvg": 17.67
+        "value": 92.49,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.11,
-        "industryAvg": 8.66
+        "value": 13.64,
+        "industryAvg": 8.57
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.2,
-        "industryAvg": 7.88
+        "value": 6.95,
+        "industryAvg": 7.56
       },
       {
         "metric": "ROE",

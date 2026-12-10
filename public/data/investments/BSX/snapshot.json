@@ -1,10 +1,10 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-05T17:46:31.357767+00:00",
+  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-05T17:46:31.357767+00:00",
+    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-07"
+      "price": "2026-12-08"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 19.04,
+      "ttmPe": 18.66,
       "pegRatio": 1.17,
-      "marketCap": 65058355329,
-      "psRatio": 3.09,
-      "pbRatio": 2.54
+      "marketCap": 63756320199,
+      "psRatio": 3.03,
+      "pbRatio": 2.49
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,25 +6853,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.88,
-      "costOfEquity": 9.21,
+      "wacc": 7.85,
+      "costOfEquity": 9.2,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.5301,
-      "marketCap": 65058355329
+      "beta": 0.5326,
+      "marketCap": 63756320199
     },
     "beta": {
-      "beta5y": 0.5301
+      "beta5y": 0.5326
     },
     "price": [
-      {
-        "date": "2025-12-05",
-        "open": 98.05,
-        "high": 98.69,
-        "low": 97.02,
-        "close": 97.52,
-        "volume": 8145400
-      },
       {
         "date": "2025-12-08",
         "open": 96.91,
@@ -8879,6 +8871,14 @@
         "low": 43.69,
         "close": 44.2,
         "volume": 12489400
+      },
+      {
+        "date": "2026-12-08",
+        "open": 44.08,
+        "high": 44.31,
+        "low": 43.55,
+        "close": 44.07,
+        "volume": 13734500
       }
     ],
     "news": [
@@ -9029,17 +9029,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.04,
-        "industryAvg": 26.06
+        "value": 18.66,
+        "industryAvg": 26.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.09,
-        "industryAvg": 3.28
+        "value": 3.03,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.54,
+        "value": 2.49,
         "industryAvg": 3.18
       },
       {
