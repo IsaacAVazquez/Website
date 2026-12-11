@@ -1,8 +1,8 @@
 {
   "season": "2026",
   "week": 13,
-  "updatedAt": "2026-12-10",
-  "generatedAt": "2026-12-10T01:03:56.270Z",
+  "updatedAt": "2026-12-11",
+  "generatedAt": "2026-12-11T03:46:40.869Z",
   "sourceLabel": "NFLverse",
   "sourceUrls": {
     "standings": "https://github.com/nflverse/nfldata/raw/master/data/standings.csv",
@@ -628,9 +628,7 @@
         "teamId": "cin",
         "teamCode": "CIN",
         "position": "QB",
-        "total": 3542,
-        "games": 12,
-        "perGame": 295.1666666666667
+        "total": 3542
       },
       {
         "rank": 2,
@@ -638,9 +636,7 @@
         "teamId": "dal",
         "teamCode": "DAL",
         "position": "QB",
-        "total": 3533,
-        "games": 13,
-        "perGame": 271.7692307692308
+        "total": 3533
       },
       {
         "rank": 3,
@@ -648,9 +644,7 @@
         "teamId": "gb",
         "teamCode": "GB",
         "position": "QB",
-        "total": 3380,
-        "games": 12,
-        "perGame": 281.6666666666667
+        "total": 3380
       },
       {
         "rank": 4,
@@ -658,9 +652,7 @@
         "teamId": "min",
         "teamCode": "MIN",
         "position": "QB",
-        "total": 3350,
-        "games": 13,
-        "perGame": 257.6923076923077
+        "total": 3350
       },
       {
         "rank": 5,
@@ -668,9 +660,7 @@
         "teamId": "det",
         "teamCode": "DET",
         "position": "QB",
-        "total": 3287,
-        "games": 12,
-        "perGame": 273.9166666666667
+        "total": 3287
       },
       {
         "rank": 6,
@@ -678,9 +668,7 @@
         "teamId": "hou",
         "teamCode": "HOU",
         "position": "QB",
-        "total": 3240,
-        "games": 12,
-        "perGame": 270
+        "total": 3240
       },
       {
         "rank": 7,
@@ -688,9 +676,7 @@
         "teamId": "car",
         "teamCode": "CAR",
         "position": "QB",
-        "total": 3210,
-        "games": 12,
-        "perGame": 267.5
+        "total": 3210
       },
       {
         "rank": 8,
@@ -698,9 +684,7 @@
         "teamId": "kc",
         "teamCode": "KC",
         "position": "QB",
-        "total": 3198,
-        "games": 12,
-        "perGame": 266.5
+        "total": 3198
       },
       {
         "rank": 9,
@@ -708,9 +692,7 @@
         "teamId": "jax",
         "teamCode": "JAX",
         "position": "QB",
-        "total": 2992,
-        "games": 12,
-        "perGame": 249.33333333333334
+        "total": 2992
       },
       {
         "rank": 10,
@@ -718,9 +700,7 @@
         "teamId": "sf",
         "teamCode": "SF",
         "position": "QB",
-        "total": 2932,
-        "games": 11,
-        "perGame": 266.54545454545456
+        "total": 2932
       }
     ],
     "rushing": [
@@ -730,9 +710,7 @@
         "teamId": "det",
         "teamCode": "DET",
         "position": "RB",
-        "total": 1337,
-        "games": 12,
-        "perGame": 111.41666666666667
+        "total": 1337
       },
       {
         "rank": 2,
@@ -740,9 +718,7 @@
         "teamId": "buf",
         "teamCode": "BUF",
         "position": "RB",
-        "total": 1230,
-        "games": 12,
-        "perGame": 102.5
+        "total": 1230
       },
       {
         "rank": 3,
@@ -750,9 +726,7 @@
         "teamId": "tb",
         "teamCode": "TB",
         "position": "RB",
-        "total": 1122,
-        "games": 12,
-        "perGame": 93.5
+        "total": 1122
       },
       {
         "rank": 4,
@@ -760,9 +734,7 @@
         "teamId": "atl",
         "teamCode": "ATL",
         "position": "RB",
-        "total": 1120,
-        "games": 12,
-        "perGame": 93.33333333333333
+        "total": 1120
       },
       {
         "rank": 5,
@@ -770,9 +742,7 @@
         "teamId": "car",
         "teamCode": "CAR",
         "position": "RB",
-        "total": 1080,
-        "games": 12,
-        "perGame": 90
+        "total": 1080
       },
       {
         "rank": 6,
@@ -780,9 +750,7 @@
         "teamId": "kc",
         "teamCode": "KC",
         "position": "RB",
-        "total": 932,
-        "games": 9,
-        "perGame": 103.55555555555556
+        "total": 932
       },
       {
         "rank": 7,
@@ -790,9 +758,7 @@
         "teamId": "ten",
         "teamCode": "TEN",
         "position": "RB",
-        "total": 918,
-        "games": 12,
-        "perGame": 76.5
+        "total": 918
       },
       {
         "rank": 8,
@@ -800,9 +766,7 @@
         "teamId": "ind",
         "teamCode": "IND",
         "position": "RB",
-        "total": 893,
-        "games": 12,
-        "perGame": 74.41666666666667
+        "total": 893
       },
       {
         "rank": 9,
@@ -810,9 +774,7 @@
         "teamId": "dal",
         "teamCode": "DAL",
         "position": "RB",
-        "total": 892,
-        "games": 13,
-        "perGame": 68.61538461538461
+        "total": 892
       },
       {
         "rank": 10,
@@ -820,9 +782,7 @@
         "teamId": "bal",
         "teamCode": "BAL",
         "position": "RB",
-        "total": 876,
-        "games": 12,
-        "perGame": 73
+        "total": 876
       }
     ],
     "receiving": [
@@ -832,9 +792,7 @@
         "teamId": "sea",
         "teamCode": "SEA",
         "position": "WR",
-        "total": 1377,
-        "games": 12,
-        "perGame": 114.75
+        "total": 1377
       },
       {
         "rank": 2,
@@ -842,9 +800,7 @@
         "teamId": "dal",
         "teamCode": "DAL",
         "position": "WR",
-        "total": 1341,
-        "games": 13,
-        "perGame": 103.15384615384616
+        "total": 1341
       },
       {
         "rank": 3,
@@ -852,9 +808,7 @@
         "teamId": "cin",
         "teamCode": "CIN",
         "position": "WR",
-        "total": 1096,
-        "games": 12,
-        "perGame": 91.33333333333333
+        "total": 1096
       },
       {
         "rank": 4,
@@ -862,9 +816,7 @@
         "teamId": "gb",
         "teamCode": "GB",
         "position": "WR",
-        "total": 1084,
-        "games": 12,
-        "perGame": 90.33333333333333
+        "total": 1084
       },
       {
         "rank": 5,
@@ -872,9 +824,7 @@
         "teamId": "gb",
         "teamCode": "GB",
         "position": "WR",
-        "total": 1028,
-        "games": 12,
-        "perGame": 85.66666666666667
+        "total": 1028
       },
       {
         "rank": 6,
@@ -882,9 +832,7 @@
         "teamId": "no",
         "teamCode": "NO",
         "position": "WR",
-        "total": 1004,
-        "games": 12,
-        "perGame": 83.66666666666667
+        "total": 1004
       },
       {
         "rank": 7,
@@ -892,9 +840,7 @@
         "teamId": "det",
         "teamCode": "DET",
         "position": "WR",
-        "total": 999,
-        "games": 12,
-        "perGame": 83.25
+        "total": 999
       },
       {
         "rank": 8,
@@ -902,9 +848,7 @@
         "teamId": "atl",
         "teamCode": "ATL",
         "position": "WR",
-        "total": 997,
-        "games": 12,
-        "perGame": 83.08333333333333
+        "total": 997
       },
       {
         "rank": 9,
@@ -912,9 +856,7 @@
         "teamId": "car",
         "teamCode": "CAR",
         "position": "WR",
-        "total": 902,
-        "games": 12,
-        "perGame": 75.16666666666667
+        "total": 902
       },
       {
         "rank": 10,
@@ -922,9 +864,7 @@
         "teamId": "bal",
         "teamCode": "BAL",
         "position": "WR",
-        "total": 895,
-        "games": 11,
-        "perGame": 81.36363636363636
+        "total": 895
       }
     ],
     "sacks": [
@@ -934,9 +874,7 @@
         "teamId": "cin",
         "teamCode": "CIN",
         "position": "DE",
-        "total": 12.5,
-        "games": 12,
-        "perGame": 1.0416666666666667
+        "total": 12.5
       },
       {
         "rank": 2,
@@ -944,9 +882,7 @@
         "teamId": "buf",
         "teamCode": "BUF",
         "position": "LB",
-        "total": 12,
-        "games": 12,
-        "perGame": 1
+        "total": 12
       },
       {
         "rank": 3,
@@ -954,9 +890,7 @@
         "teamId": "hou",
         "teamCode": "HOU",
         "position": "DE",
-        "total": 11.5,
-        "games": 11,
-        "perGame": 1.0454545454545454
+        "total": 11.5
       },
       {
         "rank": 4,
@@ -964,9 +898,7 @@
         "teamId": "nyj",
         "teamCode": "NYJ",
         "position": "LB",
-        "total": 11.5,
-        "games": 11,
-        "perGame": 1.0454545454545454
+        "total": 11.5
       },
       {
         "rank": 5,
@@ -974,9 +906,7 @@
         "teamId": "no",
         "teamCode": "NO",
         "position": "DE",
-        "total": 10.5,
-        "games": 11,
-        "perGame": 0.9545454545454546
+        "total": 10.5
       },
       {
         "rank": 6,
@@ -984,9 +914,7 @@
         "teamId": "min",
         "teamCode": "MIN",
         "position": "OLB",
-        "total": 10,
-        "games": 11,
-        "perGame": 0.9090909090909091
+        "total": 10
       },
       {
         "rank": 7,
@@ -994,9 +922,7 @@
         "teamId": "chi",
         "teamCode": "CHI",
         "position": "DT",
-        "total": 10,
-        "games": 12,
-        "perGame": 0.8333333333333334
+        "total": 10
       },
       {
         "rank": 8,
@@ -1004,9 +930,7 @@
         "teamId": "bal",
         "teamCode": "BAL",
         "position": "LB",
-        "total": 10,
-        "games": 11,
-        "perGame": 0.9090909090909091
+        "total": 10
       },
       {
         "rank": 9,
@@ -1014,9 +938,7 @@
         "teamId": "ten",
         "teamCode": "TEN",
         "position": "DE",
-        "total": 9.5,
-        "games": 12,
-        "perGame": 0.7916666666666666
+        "total": 9.5
       },
       {
         "rank": 10,
@@ -1024,9 +946,7 @@
         "teamId": "dal",
         "teamCode": "DAL",
         "position": "DT",
-        "total": 9,
-        "games": 13,
-        "perGame": 0.6923076923076923
+        "total": 9
       }
     ]
   },
@@ -2136,7 +2056,7 @@
         "pointsFor": 117,
         "pointsAgainst": 63
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "den": {
       "team": {
@@ -2421,7 +2341,7 @@
         "pointsFor": 138,
         "pointsAgainst": 106
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "jax": {
       "team": {
@@ -2706,7 +2626,7 @@
         "pointsFor": 137,
         "pointsAgainst": 103
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "pit": {
       "team": {
@@ -2991,7 +2911,7 @@
         "pointsFor": 101,
         "pointsAgainst": 78
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "kc": {
       "team": {
@@ -3276,7 +3196,7 @@
         "pointsFor": 131,
         "pointsAgainst": 55
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "cin": {
       "team": {
@@ -3561,7 +3481,7 @@
         "pointsFor": 121,
         "pointsAgainst": 93
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "ne": {
       "team": {
@@ -3846,7 +3766,7 @@
         "pointsFor": 122,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "cle": {
       "team": {
@@ -4131,7 +4051,7 @@
         "pointsFor": 95,
         "pointsAgainst": 100
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "hou": {
       "team": {
@@ -4416,7 +4336,7 @@
         "pointsFor": 130,
         "pointsAgainst": 88
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "lv": {
       "team": {
@@ -4701,7 +4621,7 @@
         "pointsFor": 108,
         "pointsAgainst": 143
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "nyj": {
       "team": {
@@ -4986,7 +4906,7 @@
         "pointsFor": 107,
         "pointsAgainst": 140
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "bal": {
       "team": {
@@ -5271,7 +5191,7 @@
         "pointsFor": 96,
         "pointsAgainst": 153
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "ind": {
       "team": {
@@ -5556,7 +5476,7 @@
         "pointsFor": 87,
         "pointsAgainst": 151
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "ten": {
       "team": {
@@ -5841,7 +5761,7 @@
         "pointsFor": 136,
         "pointsAgainst": 191
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "lac": {
       "team": {
@@ -6126,7 +6046,7 @@
         "pointsFor": 91,
         "pointsAgainst": 146
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "mia": {
       "team": {
@@ -6411,7 +6331,7 @@
         "pointsFor": 62,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "sf": {
       "team": {
@@ -6696,7 +6616,7 @@
         "pointsFor": 172,
         "pointsAgainst": 107
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "chi": {
       "team": {
@@ -6981,7 +6901,7 @@
         "pointsFor": 148,
         "pointsAgainst": 98
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "nyg": {
       "team": {
@@ -7266,7 +7186,7 @@
         "pointsFor": 120,
         "pointsAgainst": 116
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "car": {
       "team": {
@@ -7551,7 +7471,7 @@
         "pointsFor": 131,
         "pointsAgainst": 126
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "det": {
       "team": {
@@ -7836,7 +7756,7 @@
         "pointsFor": 140,
         "pointsAgainst": 91
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "min": {
       "team": {
@@ -8121,7 +8041,7 @@
         "pointsFor": 104,
         "pointsAgainst": 99
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "gb": {
       "team": {
@@ -8406,7 +8326,7 @@
         "pointsFor": 128,
         "pointsAgainst": 122
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "sea": {
       "team": {
@@ -8691,7 +8611,7 @@
         "pointsFor": 108,
         "pointsAgainst": 80
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "la": {
       "team": {
@@ -8976,7 +8896,7 @@
         "pointsFor": 114,
         "pointsAgainst": 58
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "was": {
       "team": {
@@ -9261,7 +9181,7 @@
         "pointsFor": 106,
         "pointsAgainst": 105
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "dal": {
       "team": {
@@ -9521,7 +9441,7 @@
         "pointsFor": 166,
         "pointsAgainst": 174
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "tb": {
       "team": {
@@ -9806,7 +9726,7 @@
         "pointsFor": 101,
         "pointsAgainst": 108
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "phi": {
       "team": {
@@ -10091,7 +10011,7 @@
         "pointsFor": 117,
         "pointsAgainst": 139
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "ari": {
       "team": {
@@ -10351,7 +10271,7 @@
         "pointsFor": 72,
         "pointsAgainst": 150
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "no": {
       "team": {
@@ -10636,7 +10556,7 @@
         "pointsFor": 82,
         "pointsAgainst": 115
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     },
     "atl": {
       "team": {
@@ -10921,7 +10841,7 @@
         "pointsFor": 56,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-10T01:03:56.270Z"
+      "generatedAt": "2026-12-11T03:46:40.869Z"
     }
   }
 }
