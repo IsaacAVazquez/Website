@@ -48,7 +48,6 @@ interface BestBallClientProps {
 interface ContestCopy {
   id: BestBallContestId;
   label: string;
-  shortLabel: string;
   format: string;
   structure: string;
   brief: string;
@@ -62,7 +61,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "bbm-vii",
     label: "Best Ball Mania VII",
-    shortLabel: "Mania",
     format: "12 teams, 18 rounds, half PPR",
     structure: "Weeks 1 through 14 advance two teams from each group, followed by three playoff rounds.",
     brief:
@@ -74,7 +72,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "puppy",
     label: "The Puppy",
-    shortLabel: "Puppy",
     format: "12 teams, 18 rounds, half PPR",
     structure: "Weeks 1 through 14 advance two teams, then one team advances from each playoff group.",
     brief:
@@ -86,7 +83,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "little-dalmatian-2",
     label: "The Little Dalmatian 2",
-    shortLabel: "Dalmatian",
     format: "12 teams, 18 rounds, half PPR",
     structure: "Weeks 1 through 14 advance three of twelve teams, then one team advances out of a ten team group in Week 15 and out of a six team group in Week 16, before a 470 team final in Week 17.",
     brief:
@@ -98,7 +94,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "six-man",
     label: "6-Man Best Ball",
-    shortLabel: "6-Man",
     format: "6 teams, 18 rounds, half PPR",
     structure: "Underdog runs several tournament shapes on this style, from the two round Frenchie Sprint that scores Weeks 1 through 14 and then Weeks 15 through 17 together, up to the usual four round formats.",
     brief:
@@ -110,7 +105,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "eliminator",
     label: "The Eliminator",
-    shortLabel: "Eliminator",
     format: "12 teams, 18 rounds, half PPR",
     structure: "Six teams survive Week 1, then head to head survival runs through Week 16 before a three team final.",
     brief:
@@ -122,7 +116,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "weekly-winners",
     label: "Weekly Winners",
-    shortLabel: "Weekly",
     format: "12 teams, 18 rounds, half PPR model",
     structure: "Each weekly score competes against the full contest field as a separate result. Underdog says group size, player pool, and slate can vary, so the linked tracker applies only when the contest card matches this model.",
     brief:
@@ -134,7 +127,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "sit-and-go",
     label: "Sit and Go",
-    shortLabel: "Sit and Go",
     format: "12 teams, 18 rounds, half PPR model",
     structure: "The roster competes over the full regular season slate without a tournament playoff bracket. Underdog says group size, roster size, and scoring can vary, so the linked tracker applies only when the contest card matches this model.",
     brief:
@@ -146,7 +138,6 @@ const CONTESTS: ContestCopy[] = [
   {
     id: "superflex",
     label: "Superflex",
-    shortLabel: "Superflex",
     format: "12 teams, 20 rounds, half PPR model",
     structure: "A separate slot beside the normal flex can use a quarterback, and the room starts one fewer receiver to pay for it. The contest label determines the rest of the rules, so the linked tracker applies only when the contest card matches this model.",
     brief:
@@ -774,8 +765,13 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
     ...(snapshot
       ? [
           { label: String(snapshot.season) },
+          // A stale ADP is withheld from every row, so the head says so in the rankings board's words.
           ...(snapshot.adpSource
-            ? [{ label: `${snapshot.adpSource.provider.split(" ")[0]} ADP ${formatDate(snapshot.adpSource.asOf, false)}` }]
+            ? [
+                getSnapshotStaleness(snapshot.adpSource.asOf) === "stale"
+                  ? { label: "ADP stale", tone: "warning" as const }
+                  : { label: `${snapshot.adpSource.provider.split(" ")[0]} ADP ${formatDate(snapshot.adpSource.asOf, false)}` },
+              ]
             : []),
           // Superflex orders on its own consensus, so its head names that one's date,
           // the same date its frozen sentence gives.
@@ -830,7 +826,8 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
                 onClick={() => updateRouteState({ contest: contest.id })}
                 className="ffb-seg-btn"
               >
-                {contest.shortLabel}
+                {/* The preset's short name, so the tracker's switch names each contest the same way. */}
+                {getContestPreset(contest.id).shortName}
               </button>
             ))}
           </div>
@@ -954,7 +951,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
           </div>
 
           <div className="ffb-bb-main">
-            <h2 className="sr-only">{activeContest.shortLabel} board</h2>
+            <h2 className="sr-only">{activePreset.shortName} board</h2>
             <div
               ref={boardRef}
               className="ffb-board ffb-board-ruled ffb-board-plain ffb-board-open ffb-bb-board"

@@ -2,6 +2,7 @@
 
 import { useIsClient } from "@/hooks/useIsClient";
 import Link from "next/link";
+import { X } from "lucide-react";
 import { MyTeamPanel } from "@/components/fantasy/MyTeamPanel";
 import { useFantasyMyTeam } from "@/hooks/useFantasyMyTeam";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -56,6 +57,14 @@ import { normalizeWeeklyBoard, type WeeklyRouteState } from "./weekly-state";
 import "@/components/fantasy/fantasy-weekly.css";
 
 const WAIVER_LIST_LENGTH = 20;
+
+/**
+ * A switch button's name has to hold the word a phone shows. Where the long
+ * label already does ("Half PPR"), it is the name. Where it does not ("QB",
+ * "Std"), the spans name the button, the long label read after the short one.
+ */
+const nameHoldsShort = (label: string, shortLabel: string) =>
+  label.toLowerCase().includes(shortLabel.toLowerCase());
 
 export type WeeklyView = "rankings" | "waivers";
 
@@ -380,6 +389,7 @@ export function WeeklyBoardClient({
     count: number;
   } | null>(null);
   const countLineRef = useRef<HTMLParagraphElement>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   // A search or a filter that shortens the board while the page is scrolled deep
   // pulls the page up to the end of the shorter document, which leaves the toolbar
@@ -500,12 +510,12 @@ export function WeeklyBoardClient({
                       key={value}
                       type="button"
                       aria-pressed={board === value}
-                      aria-label={label}
+                      aria-label={nameHoldsShort(label, shortLabel) ? label : undefined}
                       onClick={() => updateRouteState({ board: value })}
                       className={`ffb-seg-btn ${tone}`}
                     >
-                      <span className="md:hidden">{shortLabel}</span>
-                      <span className="max-md:hidden">{label}</span>
+                      <span className="md:hidden">{shortLabel}</span>{" "}
+                      <span className="max-md:sr-only">{label}</span>
                     </button>
                   ))}
                 </div>
@@ -527,24 +537,30 @@ export function WeeklyBoardClient({
                   key={option}
                   type="button"
                   aria-pressed={scoring === option}
-                  aria-label={FANTASY_SCORING_LABELS[option]}
+                  aria-label={
+                    nameHoldsShort(FANTASY_SCORING_LABELS[option], FANTASY_SCORING_SHORT_LABELS[option])
+                      ? FANTASY_SCORING_LABELS[option]
+                      : undefined
+                  }
                   onClick={() => updateRouteState({ scoring: option })}
                   className="ffb-seg-btn"
                 >
-                  <span className="md:hidden">{FANTASY_SCORING_SHORT_LABELS[option]}</span>
-                  <span className="max-md:hidden">{FANTASY_SCORING_LABELS[option]}</span>
+                  <span className="md:hidden">{FANTASY_SCORING_SHORT_LABELS[option]}</span>{" "}
+                  <span className="max-md:sr-only">{FANTASY_SCORING_LABELS[option]}</span>
                 </button>
               ))}
             </div>
             {activeBoard && view === "rankings" ? (
-              <label className="ffb-search" htmlFor="weekly-board-search">
+              // A div and not a label, so the clear button inside stays out of the field's name.
+              <div className="ffb-search">
                 <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
                   <circle cx="8.5" cy="8.5" r="5.5" />
                   <path d="M12.8 12.8L17 17" />
                 </svg>
-                <span className="ffb-vh">Search</span>
+                <label htmlFor="weekly-board-search" className="ffb-vh">Search</label>
                 <input
                   id="weekly-board-search"
+                  ref={searchRef}
                   className="ffb-search-input"
                   value={searchQuery}
                   maxLength={80}
@@ -552,7 +568,21 @@ export function WeeklyBoardClient({
                   onChange={(event) => setSearchQuery(event.target.value)}
                   placeholder="Search player or team"
                 />
-              </label>
+                {searchQuery ? (
+                  <button
+                    type="button"
+                    aria-label="Clear search"
+                    onClick={() => {
+                      setSearchQuery("");
+                      // Clear removes itself once the field is empty, so focus goes back to the field.
+                      searchRef.current?.focus();
+                    }}
+                    className="ffb-search-clear"
+                  >
+                    <X size={16} aria-hidden="true" />
+                  </button>
+                ) : null}
+              </div>
             ) : null}
             {/* The last row of the toolbar on a phone: the way to My team and the
                 count. From 768px the wrapper has no box and both sit in the toolbar. */}

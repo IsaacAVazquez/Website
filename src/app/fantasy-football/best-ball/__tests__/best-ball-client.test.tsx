@@ -193,6 +193,17 @@ describe("BestBallClient", () => {
     );
   });
 
+  // "Draft with this lens" carries the reader to the tracker, whose switch reads the same names.
+  it("names the contests on its switch as the draft tracker does", () => {
+    currentSearchParams = new URLSearchParams("contest=bbm-vii");
+    render(<BestBallClient initialState={{ contest: "bbm-vii", position: "all", query: "" }} />);
+    const contests = screen.getByRole("group", { name: "Best ball contest" });
+    expect(within(contests).getAllByRole("button").map((button) => button.textContent)).toEqual([
+      "BBM VII", "Puppy", "Little Dalmatian", "6-Man", "Eliminator", "Weekly Winners", "Sit & Go", "Superflex",
+    ]);
+    expect(screen.getByRole("heading", { name: "BBM VII board", level: 2 })).toBeInTheDocument();
+  });
+
   it("leads with the room summary and opens the build guidance on request where the rail sits above the board", () => {
     render(<BestBallClient initialState={{ contest: "bbm-vii", position: "all", query: "" }} />);
     const format = screen.getByRole("region", { name: "Selected format" });
@@ -508,6 +519,25 @@ describe("BestBallClient", () => {
     expect(sourceLine).toHaveTextContent(
       "Snapshot built Aug 20, 2026 · rankings FantasyPros PPR best ball · 6 experts · ADP Underdog via Hayden Winks standard slate · Week 17 ESPN",
     );
+  });
+
+  it("says the ADP is stale in the head, in the warning ink, once the board withholds it", () => {
+    renderDatedBoard({
+      now: "2026-08-20T12:00:00.000Z",
+      generatedAt: "2026-08-20T09:00:00.000Z",
+      ranking: "2026-08-19T12:00:00.000Z",
+      adp: "2026-08-01T12:00:00.000Z",
+    });
+    const head = screen.getByText("8 contest lenses").closest("p") as HTMLElement;
+    const parts = Array.from(head.querySelectorAll(".ffb-fresh-part > span:first-child"));
+    expect(parts.map((part) => part.textContent)).toEqual([
+      "8 contest lenses",
+      "2026",
+      "ADP stale",
+      "FantasyPros consensus Aug 19",
+    ]);
+    expect(parts[2]).toHaveClass("ffb-warn");
+    expect(screen.getByText(/^Current ADP is unavailable or stale in this snapshot/)).toBeInTheDocument();
   });
 
   it("does not repeat PPR best ball after a provider that already says it, and counts one expert as one", () => {

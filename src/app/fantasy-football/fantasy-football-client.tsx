@@ -1455,19 +1455,26 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
                   </select>
 
                   <div className="ffb-seg" role="group" aria-label="Scoring format">
-                    {SCORING_OPTIONS.map((option) => (
-                      <button
-                        key={option.key}
-                        type="button"
-                        aria-pressed={routeState.scoring === option.key}
-                        aria-label={option.label}
-                        onClick={() => updateRouteState({ scoring: option.key })}
-                        className="ffb-seg-btn"
-                      >
-                        <span className="md:hidden">{FANTASY_SCORING_SHORT_LABELS[option.key]}</span>
-                        <span className="max-md:hidden">{option.label}</span>
-                      </button>
-                    ))}
+                    {SCORING_OPTIONS.map((option) => {
+                      const shortLabel = FANTASY_SCORING_SHORT_LABELS[option.key];
+                      // The name has to hold the word a phone shows. Where the long label
+                      // already does ("Half PPR"), it is the name. Where it does not ("Std"),
+                      // the spans name the button, the long label read after the short one.
+                      const nameHoldsShort = option.label.toLowerCase().includes(shortLabel.toLowerCase());
+                      return (
+                        <button
+                          key={option.key}
+                          type="button"
+                          aria-pressed={routeState.scoring === option.key}
+                          aria-label={nameHoldsShort ? option.label : undefined}
+                          onClick={() => updateRouteState({ scoring: option.key })}
+                          className="ffb-seg-btn"
+                        >
+                          <span className="md:hidden">{shortLabel}</span>{" "}
+                          <span className="max-md:sr-only">{option.label}</span>
+                        </button>
+                      );
+                    })}
                   </div>
                   </div>
 

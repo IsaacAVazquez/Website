@@ -78,6 +78,10 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
   const lineup = buildMyTeamLineup(team, board);
   const rankedStarters = lineup.filter(slot => slot.player).length;
   const stale = [board.flexSource, board.quarterbackSource].some(source => getSnapshotStaleness(source.asOf) === "stale");
+  // The comparison's first sentence, which its status line announces. Empty while there is no result to show.
+  const fitLine = comparison && add && drop && !stale
+    ? comparison.startingSlot ? `${add.name} enters the ranked lineup at ${comparison.startingSlot}.` : `${add.name} stays outside the ranked starting lineup.`
+    : "";
   const missing = team.players.filter(player => !["K", "DST"].includes(player.position) && !weekly.has(player.id));
   const byePlayers = team.players.filter(player => player.byeWeek && player.byeWeek >= snapshot.week && player.byeWeek <= snapshot.week + 2);
 
@@ -140,8 +144,11 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
           {team.players.map(player => <option key={player.id} value={player.id}>{player.name} ({player.position})</option>)}
         </select>
       </label>
-      {comparison && add && drop && !stale && <div className="ffb-wk-result" aria-live="polite">
-        <p>{comparison.startingSlot ? `${add.name} enters the ranked lineup at ${comparison.startingSlot}.` : `${add.name} stays outside the ranked starting lineup.`}</p>
+      {/* Mounted before there is a result, since a live region that mounts with its text can be
+          skipped. It reads the result's first sentence, and the result below is plain content. */}
+      <p role="status" aria-live="polite" className="sr-only">{fitLine}</p>
+      {comparison && add && drop && !stale && <div className="ffb-wk-result">
+        <p>{fitLine}</p>
         <p>{comparison.rankGain === null ? "A rank difference is unavailable across separate boards or when either player is unranked." : comparison.rankGain === 0 ? "Both players have the same weekly rank." : `${add.name} ranks ${Math.abs(comparison.rankGain)} ${Math.abs(comparison.rankGain) === 1 ? "place" : "places"} ${comparison.rankGain > 0 ? "ahead of" : "behind"} ${drop.name} on the ${add.position === "QB" ? "QB" : "flex"} board.`}</p>
         {comparison.newGaps.length > 0 && <p>This move leaves no ranked player at {comparison.newGaps.map(slot => slot.slot).join(", ")}.</p>}
         <p className="ffb-muted">This comparison covers Week {snapshot.week}. It does not estimate season-long value, points gained, or a waiver bid.</p>
@@ -227,7 +234,8 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
                   searchRef.current?.focus();
                   searchRef.current?.select();
                 }}>Roster</button>
-                <button type="button" className="ffb-btn ffb-btn-toggle" aria-pressed={team.availableIds.includes(player.id)} aria-label={`Available in my league: ${player.name}`}
+                {/* The name starts with the words on the button, so a voice user can say them. */}
+                <button type="button" className="ffb-btn ffb-btn-toggle" aria-pressed={team.availableIds.includes(player.id)} aria-label={`${team.availableIds.includes(player.id) ? "Marked available" : "Mark available"}: ${player.name}`}
                   onClick={() => update(current => ({ ...current, availableIds: current.availableIds.includes(player.id) ? current.availableIds.filter(id => id !== player.id) : [...current.availableIds, player.id] }))}>
                   {team.availableIds.includes(player.id) ? "Marked available" : "Mark available"}
                 </button>

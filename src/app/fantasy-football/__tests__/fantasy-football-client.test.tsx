@@ -1089,6 +1089,17 @@ describe("FantasyFootballClient", () => {
     );
   });
 
+  // A voice user says the word a phone shows, so each scoring name holds the short label.
+  it("names each scoring button with the short label a phone prints", () => {
+    mockSnapshot({ players: [] });
+    renderClient();
+
+    const scoring = screen.getByRole("group", { name: "Scoring format" });
+    expect(within(scoring).getByRole("button", { name: "PPR" })).toBeInTheDocument();
+    expect(within(scoring).getByRole("button", { name: "Half PPR" })).toBeInTheDocument();
+    expect(within(scoring).getByRole("button", { name: "Std Standard" })).not.toHaveAttribute("aria-label");
+  });
+
   it("preserves the published rank when search filters the board down to one player", () => {
     currentSearchParams = new URLSearchParams("position=overall&scoring=ppr");
     mockSnapshot({

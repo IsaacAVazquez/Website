@@ -42,8 +42,8 @@ function rankingsRow(shell: Locator, accessibleName: string | RegExp) {
 const BEST_BALL_PRESETS = [
   {
     id: "bbm-vii",
-    rankingControl: "Mania",
-    rankingView: "Mania board",
+    rankingControl: "BBM VII",
+    rankingView: "BBM VII board",
     rankingHeading: "Best Ball Mania VII",
     trackerControl: "BBM VII",
     teamsLine: "12 teams · 18 rounds · 18 players",
@@ -69,8 +69,8 @@ const BEST_BALL_PRESETS = [
   },
   {
     id: "weekly-winners",
-    rankingControl: "Weekly",
-    rankingView: "Weekly board",
+    rankingControl: "Weekly Winners",
+    rankingView: "Weekly Winners board",
     rankingHeading: "Weekly Winners",
     trackerControl: "Weekly Winners",
     teamsLine: "12 teams · 18 rounds · 18 players",
@@ -78,8 +78,8 @@ const BEST_BALL_PRESETS = [
   },
   {
     id: "sit-and-go",
-    rankingControl: "Sit and Go",
-    rankingView: "Sit and Go board",
+    rankingControl: "Sit & Go",
+    rankingView: "Sit & Go board",
     rankingHeading: "Sit and Go",
     trackerControl: "Sit & Go",
     teamsLine: "12 teams · 18 rounds · 18 players",
@@ -148,7 +148,7 @@ async function selectScoring(
   label: string,
   scoring: string
 ) {
-  const button = shell.getByRole("button", { name: new RegExp(`^${label}$`) });
+  const button = shell.getByRole("button", { name: new RegExp(`^(\\S+ )?${label}$`) });
   await activateControl(button);
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(new RegExp(`scoring=${scoring}`));
@@ -176,7 +176,7 @@ test.describe("Fantasy football rankings", () => {
       await page.goto(`/fantasy-football?position=overall&scoring=${scoring.key}`);
       const shell = await getReadyFantasyShell(page);
 
-      await expect(shell.getByRole("button", { name: new RegExp(`^${scoring.label}$`) })).toHaveAttribute(
+      await expect(shell.getByRole("button", { name: new RegExp(`^(\\S+ )?${scoring.label}$`) })).toHaveAttribute(
         "aria-pressed",
         "true"
       );
