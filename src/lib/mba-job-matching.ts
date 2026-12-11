@@ -198,8 +198,20 @@ function tokenizeMBAJobText(value: string): Set<string> {
   return normalized ? new Set(normalized.split(" ")) : new Set<string>();
 }
 
+// The match terms are fixed lists, so each is normalized once and not once
+// per posting, which was a third of a job scan's CPU time.
+const normalizedTerms = new Map<string, string>();
+function normalizeTerm(term: string): string {
+  let normalized = normalizedTerms.get(term);
+  if (normalized === undefined) {
+    normalized = normalizeMBAJobText(term);
+    normalizedTerms.set(term, normalized);
+  }
+  return normalized;
+}
+
 function matchesTerm(normalizedText: string, tokens: Set<string>, term: string): boolean {
-  const normalizedTerm = normalizeMBAJobText(term);
+  const normalizedTerm = normalizeTerm(term);
   if (!normalizedTerm) return false;
   if (!normalizedTerm.includes(" ")) {
     return tokens.has(normalizedTerm);
@@ -236,7 +248,7 @@ function hasHighConfidenceRoleSignal(
 ): boolean {
   return MBA_ROLE_FAMILIES.some((family) =>
     ROLE_MATCH_TERMS[family].some((term) => {
-      const normalizedTerm = normalizeMBAJobText(term);
+      const normalizedTerm = normalizeTerm(term);
       if (
         !normalizedTerm ||
         (!normalizedTerm.includes(" ") &&
@@ -275,7 +287,7 @@ export function matchMBAJobRole(input: MBAJobMatchInput): MBAJobMatch | null {
   );
   const hasSpecificProductSignal =
     ROLE_MATCH_TERMS.product
-      .filter((term) => normalizeMBAJobText(term) !== "product")
+      .filter((term) => normalizeTerm(term) !== "product")
       .some((term) => matchesTerm(fullText, fullTokens, term));
   if (
     roleFamilies.includes("product") &&

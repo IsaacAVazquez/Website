@@ -3,7 +3,7 @@ import { fileURLToPath } from "url";
 import { withRetry } from "@/lib/fetchRetry";
 import { readGeneratedSnapshot, writeFileAtomic } from "./snapshotFallback";
 import { fetchFantasyAdpBoard, type FantasyAdpEntry } from "@/lib/fantasyAdpSource";
-import { getSnapshotSeason } from "@/lib/fantasySnapshotBuilder";
+import { adpCoversTopBoard, getSnapshotSeason } from "@/lib/fantasySnapshotBuilder";
 import { ScoringFormat } from "@/types";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -49,7 +49,8 @@ function adpEntryKey(entry: FantasyAdpEntry): string {
 
 function hasHealthyRelativeAdpCoverage(
   fresh: FantasyAdpDatasetRecord,
-  previous: FantasyAdpDatasetRecord
+  previous: FantasyAdpDatasetRecord,
+  coversTopBoard: (record: FantasyAdpDatasetRecord) => boolean
 ): boolean {
   if (
     Number.isInteger(fresh.season) &&
@@ -63,7 +64,14 @@ function hasHealthyRelativeAdpCoverage(
   const freshKeys = new Set(fresh.entries.map(adpEntryKey));
   const retainedTop = previousTop.filter((entry) => freshKeys.has(adpEntryKey(entry))).length;
   const requiredTop = Math.ceil(previousTop.length * MIN_ADP_RELATIVE_COVERAGE);
-  return fresh.entries.length >= requiredEntries && retainedTop >= requiredTop;
+  return (
+    fresh.entries.length >= requiredEntries &&
+    retainedTop >= requiredTop &&
+    // The snapshot build stops below 90% of its own top 150, a stricter bar
+    // than the two above. From 2026-11-25 the thinned post-draft feed cleared
+    // those and then failed the build, which froze the whole redraft refresh.
+    (coversTopBoard(fresh) || !coversTopBoard(previous))
+  );
 }
 
 /**
@@ -71,17 +79,19 @@ function hasHealthyRelativeAdpCoverage(
  * only when it clears the entry floor; a thin board or a failed fetch (null
  * fresh) falls back to the previous fuller board so good data is never
  * overwritten by a rollover blip. With no usable previous, a thin fresh board
- * is still better than nothing.
+ * is still better than nothing. `coversTopBoard` says whether a board would
+ * clear the snapshot build's top-board gate.
  */
 export function resolveAdpFormat(
   fresh: FantasyAdpDatasetRecord | null,
   previous: FantasyAdpDatasetRecord | null,
-  floor: number = MIN_ADP_ENTRIES
+  floor: number = MIN_ADP_ENTRIES,
+  coversTopBoard: (record: FantasyAdpDatasetRecord) => boolean = () => true
 ): AdpFormatResolution {
   if (
     fresh &&
     fresh.entries.length >= floor &&
-    (!previous || hasHealthyRelativeAdpCoverage(fresh, previous))
+    (!previous || hasHealthyRelativeAdpCoverage(fresh, previous, coversTopBoard))
   ) {
     return { record: fresh, source: "fresh" };
   }
@@ -128,7 +138,9 @@ async function main() {
     }
 
     const previousRecord = previous?.[scoringFormat] ?? null;
-    const resolution = resolveAdpFormat(fresh, previousRecord);
+    const resolution = resolveAdpFormat(fresh, previousRecord, MIN_ADP_ENTRIES, (record) =>
+      adpCoversTopBoard(scoringFormat, record.entries)
+    );
     dataset[scoringFormat] = resolution.record ?? {
       entries: [],
       asOf: null,

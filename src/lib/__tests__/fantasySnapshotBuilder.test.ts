@@ -3,6 +3,7 @@
  */
 import { FANTASY_SNAPSHOT_SCHEMA_VERSION } from "@/lib/fantasy";
 import {
+  adpCoversTopBoard,
   buildFantasySnapshot,
   getNflRegularSeasonWeek,
   getSnapshotSeason,
@@ -376,6 +377,23 @@ describe("fantasySnapshotBuilder", () => {
       jest.dontMock("@/lib/fantasyAdpData");
       jest.resetModules();
     }
+  });
+
+  it("tells the ADP refresh whether a board would clear the top-board gate", () => {
+    const entries = (count: number) =>
+      [...getFantasyOverallData("PPR")]
+        .sort((left, right) => Number(left.rankEcr) - Number(right.rankEcr))
+        .slice(0, count)
+        .map((player, index) => ({
+          name: player.name,
+          team: player.team,
+          position: player.position,
+          adp: index + 1,
+        }));
+
+    expect(adpCoversTopBoard("PPR", entries(150))).toBe(true);
+    // 134 of 150 is the coverage the thinned feed reached on 2026-12-10.
+    expect(adpCoversTopBoard("PPR", entries(134))).toBe(false);
   });
 
   it("attaches matched adp readings and discloses the adp source when a dataset is present", () => {
