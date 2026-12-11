@@ -1,10 +1,10 @@
 {
   "symbol": "TJX",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5174,
-      "ttmPe": 24.88,
-      "marketCap": 151157290179,
-      "psRatio": 2.42,
-      "pbRatio": 14.19,
-      "pegRatio": 2.88
+      "ttmPe": 24.94,
+      "marketCap": 151531687197,
+      "psRatio": 2.43,
+      "pbRatio": 14.23,
+      "pegRatio": 2.89
     },
     "profitability": {
       "roe": 14.44,
@@ -5545,25 +5545,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.649999999999999,
-      "costOfEquity": 9.46,
+      "wacc": 8.62,
+      "costOfEquity": 9.42,
       "costOfDebt": 0.13,
       "taxRate": 25,
-      "beta": 0.5665,
-      "marketCap": 151157290179
+      "beta": 0.5662,
+      "marketCap": 151531687197
     },
     "beta": {
-      "beta5y": 0.5665
+      "beta5y": 0.5662
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 153.25,
-        "high": 154.44,
-        "low": 152.8,
-        "close": 153.72,
-        "volume": 5633500
-      },
       {
         "date": "2025-12-09",
         "open": 153.53,
@@ -7571,6 +7563,14 @@
         "low": 136.18,
         "close": 136.87,
         "volume": 4977600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 136.51,
+        "high": 138.09,
+        "low": 135.17,
+        "close": 137.61,
+        "volume": 6103600
       }
     ],
     "news": [
@@ -7639,19 +7639,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "a33e6f17-9cf5-3ecd-b2ea-0a29b462994a",
+        "title": "NYSE Content Advisory: Pre-Market update + Retailers report earnings",
+        "publisher": "CNW Group",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500529.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "9a965619-0d00-38cd-8688-ecf9a8d18f7f",
         "title": "Q1 Retailers Report Earnings: TGT Misses, LOW & TJX Beat",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/q1-retailers-report-earnings-tgt-142600297.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "13938a79-8fd7-324f-becb-ec38238bc7db",
-        "title": "Earnings Data Deluge",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/earnings-data-deluge-145600062.html",
         "type": "STORY"
       }
     ],
@@ -7720,18 +7720,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.88,
-        "industryAvg": 21.92
+        "value": 24.94,
+        "industryAvg": 21.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.42,
-        "industryAvg": 2.22
+        "value": 2.43,
+        "industryAvg": 2.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.19,
-        "industryAvg": 7.71
+        "value": 14.23,
+        "industryAvg": 7.73
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "UPS",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.1909,
-      "ttmPe": 22.36,
-      "marketCap": 98763963000,
-      "psRatio": 1.08,
-      "pbRatio": 6.59,
+      "ttmPe": 21.92,
+      "marketCap": 96832420000,
+      "psRatio": 1.06,
+      "pbRatio": 6.46,
       "pegRatio": 3.46
     },
     "profitability": {
@@ -5612,25 +5612,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.32,
-      "costOfEquity": 11.959999999999999,
+      "wacc": 9.3,
+      "costOfEquity": 11.99,
       "costOfDebt": 0.95,
       "taxRate": 26,
-      "beta": 0.8838,
-      "marketCap": 98763963000
+      "beta": 0.8898,
+      "marketCap": 96832420000
     },
     "beta": {
-      "beta5y": 0.8838
+      "beta5y": 0.8898
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 95.04,
-        "high": 96.43,
-        "low": 94.87,
-        "close": 95.55,
-        "volume": 5617400
-      },
       {
         "date": "2025-12-09",
         "open": 95.6,
@@ -7638,6 +7630,14 @@
         "low": 113.86,
         "close": 114.55,
         "volume": 3846600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 114,
+        "high": 114.89,
+        "low": 112.36,
+        "close": 113.8,
+        "volume": 4207600
       }
     ],
     "news": [
@@ -7706,19 +7706,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "958f31f1-005a-3f1c-8476-e0abfa3f81f3",
+        "title": "Here's Why UPS Should Cut Its Dividend",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/m/958f31f1-005a-3f1c-8476-e0abfa3f81f3/here%27s-why-ups-should-cut-its.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "0fba0a98-39a0-3601-a7ee-58e518cda02b",
         "title": "Argus Cuts Price Target on United Parcel Service to $120 From $150",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/argus-cuts-price-target-united-183911996.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "1aeb326d-bd7e-31e3-8c71-1560136cb176",
-        "title": "Freight industry layoffs surge across California, Texas",
-        "publisher": "FreightWaves",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/1aeb326d-bd7e-31e3-8c71-1560136cb176/freight-industry-layoffs.html",
         "type": "STORY"
       }
     ],
@@ -7786,18 +7786,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.36,
-        "industryAvg": 20.57
+        "value": 21.92,
+        "industryAvg": 20.38
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.08,
-        "industryAvg": 1
+        "value": 1.06,
+        "industryAvg": 0.98
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.59,
-        "industryAvg": 3.55
+        "value": 6.46,
+        "industryAvg": 3.52
       },
       {
         "metric": "ROE",

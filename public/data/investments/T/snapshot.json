@@ -1,10 +1,10 @@
 {
   "symbol": "T",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.8546,
-      "ttmPe": 12.39,
-      "marketCap": 155377886604,
-      "psRatio": 1.21,
-      "pbRatio": 1.46,
+      "ttmPe": 12.04,
+      "marketCap": 150982950734,
+      "psRatio": 1.17,
+      "pbRatio": 1.41,
       "pegRatio": 1.17
     },
     "profitability": {
@@ -6549,25 +6549,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.56,
-      "costOfEquity": 6.88,
+      "wacc": 3.5000000000000004,
+      "costOfEquity": 6.84,
       "costOfDebt": 1.11,
       "taxRate": 40,
-      "beta": 0.2373,
-      "marketCap": 155377886604
+      "beta": 0.2418,
+      "marketCap": 150982950734
     },
     "beta": {
-      "beta5y": 0.2373
+      "beta5y": 0.2418
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 25.34,
-        "high": 25.34,
-        "low": 24.69,
-        "close": 24.84,
-        "volume": 41475000
-      },
       {
         "date": "2025-12-09",
         "open": 24.84,
@@ -8574,7 +8566,15 @@
         "high": 22.92,
         "low": 21.76,
         "close": 22.89,
-        "volume": 76011800
+        "volume": 76106400
+      },
+      {
+        "date": "2026-12-09",
+        "open": 22.69,
+        "high": 22.69,
+        "low": 22.02,
+        "close": 22.33,
+        "volume": 62878300
       }
     ],
     "news": [
@@ -8643,19 +8643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "52572ff0-8db9-302d-b5b4-509603ed432f",
-        "title": "Wireless, Cable and Satellite Stocks Q1 Earnings Review: Comcast (NASDAQ:CMCSA) Shines",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/wireless-cable-satellite-stocks-q1-033338038.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
         "title": "Charter is in talks to combine with rival Cox Communications",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "52572ff0-8db9-302d-b5b4-509603ed432f",
+        "title": "Wireless, Cable and Satellite Stocks Q1 Earnings Review: Comcast (NASDAQ:CMCSA) Shines",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/wireless-cable-satellite-stocks-q1-033338038.html",
         "type": "STORY"
       }
     ],
@@ -8725,18 +8725,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.39,
-        "industryAvg": 12.7
+        "value": 12.04,
+        "industryAvg": 12.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.21,
-        "industryAvg": 1.16
+        "value": 1.17,
+        "industryAvg": 1.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.46,
-        "industryAvg": 1.56
+        "value": 1.41,
+        "industryAvg": 1.57
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "BKNG",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 9.2735,
-      "ttmPe": 16.03,
-      "marketCap": 110922740000,
-      "psRatio": 3.94,
-      "pbRatio": -10.66,
-      "pegRatio": 2.33
+      "ttmPe": 16.76,
+      "marketCap": 115943320000,
+      "psRatio": 4.12,
+      "pbRatio": -11.14,
+      "pegRatio": 2.44
     },
     "profitability": {
       "roe": -25.64,
@@ -5747,25 +5747,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.700000000000001,
-      "costOfEquity": 13.65,
+      "wacc": 11.74,
+      "costOfEquity": 13.61,
       "costOfDebt": 1.51,
       "taxRate": 21,
-      "beta": 1.099,
-      "marketCap": 110922740000
+      "beta": 1.093,
+      "marketCap": 115943320000
     },
     "beta": {
-      "beta5y": 1.099
+      "beta5y": 1.093
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 207.544,
-        "high": 208.378,
-        "low": 204.7868,
-        "close": 207.0956,
-        "volume": 7600000
-      },
       {
         "date": "2025-12-09",
         "open": 206.1596,
@@ -7773,6 +7765,14 @@
         "low": 148.85,
         "close": 151.32,
         "volume": 4425700
+      },
+      {
+        "date": "2026-12-09",
+        "open": 152.7,
+        "high": 156.05,
+        "low": 152.42,
+        "close": 155.42,
+        "volume": 5153000
       }
     ],
     "news": [
@@ -7833,19 +7833,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ff6c2457-0f15-3617-85ab-08dd2d4b0dcc",
-        "title": "MakeMyTrip Projected To Have Large Profit Increase This Year; Gets Relative Strength Rating Upgrade",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/ff6c2457-0f15-3617-85ab-08dd2d4b0dcc/makemytrip-projected-to-have.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7172e463-3278-3fa5-8bd0-83418a32168f",
         "title": "Why Booking Holdings (BKNG) is a Top Growth Stock for the Long-Term",
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/why-booking-holdings-bkng-top-134507660.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ff6c2457-0f15-3617-85ab-08dd2d4b0dcc",
+        "title": "MakeMyTrip Projected To Have Large Profit Increase This Year; Gets Relative Strength Rating Upgrade",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/m/ff6c2457-0f15-3617-85ab-08dd2d4b0dcc/makemytrip-projected-to-have.html",
         "type": "STORY"
       },
       {
@@ -7918,18 +7918,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.03,
-        "industryAvg": 17.93
+        "value": 16.76,
+        "industryAvg": 18.53
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.94,
-        "industryAvg": 3.36
+        "value": 4.12,
+        "industryAvg": 3.47
       },
       {
         "metric": "P/B Ratio",
-        "value": -10.66,
-        "industryAvg": 5.24
+        "value": -11.14,
+        "industryAvg": 5.4
       },
       {
         "metric": "ROE",

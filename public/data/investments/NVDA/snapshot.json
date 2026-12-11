@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 14.06,
-      "marketCap": 3160117890000,
-      "psRatio": 10.43,
-      "pbRatio": 13.8,
+      "ttmPe": 14.27,
+      "marketCap": 3207204540000,
+      "psRatio": 10.59,
+      "pbRatio": 14.01,
       "pegRatio": 0.13
     },
     "profitability": {
@@ -5937,25 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.52,
-      "costOfEquity": 23.799999999999997,
+      "wacc": 23.61,
+      "costOfEquity": 23.89,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.391,
-      "marketCap": 3160117890000
+      "beta": 2.3859,
+      "marketCap": 3207204540000
     },
     "beta": {
-      "beta5y": 2.391
+      "beta5y": 2.3859
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 182.64,
-        "high": 188,
-        "low": 182.4,
-        "close": 185.55,
-        "volume": 204378100
-      },
       {
         "date": "2025-12-09",
         "open": 185.56,
@@ -7962,7 +7954,15 @@
         "high": 132.93,
         "low": 128.75,
         "close": 129.86,
-        "volume": 230735700
+        "volume": 232135800
+      },
+      {
+        "date": "2026-12-09",
+        "open": 129.96,
+        "high": 134.39,
+        "low": 128.76,
+        "close": 132.82,
+        "volume": 269721500
       }
     ],
     "news": [
@@ -8015,14 +8015,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
-        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-03-24",
-        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
         "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
         "publisher": "Insider Monkey",
@@ -8031,11 +8023,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
+        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
+        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-03-24",
+        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
         "type": "STORY"
       },
       {
@@ -8044,6 +8036,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
         "type": "STORY"
       }
     ],
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.06,
-        "industryAvg": 16.79
+        "value": 14.27,
+        "industryAvg": 17.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.43,
-        "industryAvg": 8.22
+        "value": 10.59,
+        "industryAvg": 8.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.8,
-        "industryAvg": 7.49
+        "value": 14.01,
+        "industryAvg": 7.69
       },
       {
         "metric": "ROE",

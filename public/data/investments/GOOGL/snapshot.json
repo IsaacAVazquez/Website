@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 15.02,
-      "marketCap": 3537598500000,
-      "psRatio": 7.51,
-      "pbRatio": 5.22,
+      "ttmPe": 14.75,
+      "marketCap": 3473546760000,
+      "psRatio": 7.37,
+      "pbRatio": 5.13,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,25 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.889999999999999,
-      "costOfEquity": 14.430000000000001,
+      "wacc": 13.930000000000001,
+      "costOfEquity": 14.48,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.1988,
-      "marketCap": 3537598500000
+      "beta": 1.2021,
+      "marketCap": 3473546760000
     },
     "beta": {
-      "beta5y": 1.1988
+      "beta5y": 1.2021
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 320.05,
-        "high": 320.44,
-        "low": 311.22,
-        "close": 313.72,
-        "volume": 33909400
-      },
       {
         "date": "2025-12-09",
         "open": 312.37,
@@ -8123,7 +8115,15 @@
         "high": 290.39,
         "low": 283.87,
         "close": 284.55,
-        "volume": 32667400
+        "volume": 32745300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 284.43,
+        "high": 285.12,
+        "low": 278.36,
+        "close": 282.54,
+        "volume": 31213700
       }
     ],
     "news": [
@@ -8152,14 +8152,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
-        "title": "3 Cheap Tech Stocks to Buy Right Now",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
         "title": "Top Research Reports for Alphabet, IBM & RTX",
         "publisher": "Zacks",
@@ -8176,11 +8168,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
-        "title": "Sector Update: Consumer",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-18",
-        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
+        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
+        "title": "3 Cheap Tech Stocks to Buy Right Now",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-17",
+        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
         "type": "STORY"
       },
       {
@@ -8192,19 +8184,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "39f83f45-7225-377c-98bd-298bd43e5330",
-        "title": "2 Ad Tech Stocks That Could Help Make You a Fortune",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
+        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
+        "title": "Sector Update: Consumer",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-18",
+        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
         "type": "STORY"
       },
       {
-        "uuid": "4d7fe1de-6ce8-3bad-a565-20d668edb258",
-        "title": "3 Growth Stocks to Buy and Forget About",
-        "publisher": "Motley Fool",
+        "uuid": "58844064-6ec3-3b70-b13a-3eee7607b6b5",
+        "title": "Adobe vs. Apple: Which AI-Driven Tech Stock is a Better Buy Now?",
+        "publisher": "Zacks",
         "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/4d7fe1de-6ce8-3bad-a565-20d668edb258/3-growth-stocks-to-buy-and.html",
+        "link": "https://finance.yahoo.com/news/adobe-vs-apple-ai-driven-172200197.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cf2e7065-0566-377e-aff0-cd1947c51405",
+        "title": "Magnificent 7 May Need to Make Room for Broadcom",
+        "publisher": "The Daily Upside",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/m/cf2e7065-0566-377e-aff0-cd1947c51405/magnificent-7-may-need-to.html",
         "type": "STORY"
       }
     ],
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.02,
-        "industryAvg": 16.08
+        "value": 14.75,
+        "industryAvg": 15.85
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.51,
-        "industryAvg": 6.86
+        "value": 7.37,
+        "industryAvg": 6.77
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.22,
-        "industryAvg": 5
+        "value": 5.13,
+        "industryAvg": 4.93
       },
       {
         "metric": "ROE",

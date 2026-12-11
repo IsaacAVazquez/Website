@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 24.47,
-      "marketCap": 351495600000,
-      "psRatio": 2.05,
-      "pbRatio": 19.38,
-      "pegRatio": 8.77
+      "ttmPe": 24.36,
+      "marketCap": 349918760000,
+      "psRatio": 2.04,
+      "pbRatio": 19.3,
+      "pegRatio": 8.73
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,25 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.31,
-      "costOfEquity": 12.01,
+      "wacc": 10.32,
+      "costOfEquity": 12.02,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.8906,
-      "marketCap": 351495600000
+      "beta": 0.8926,
+      "marketCap": 349918760000
     },
     "beta": {
-      "beta5y": 0.8906
+      "beta5y": 0.8926
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 351.95,
-        "high": 352.09,
-        "low": 345.7,
-        "close": 349.91,
-        "volume": 7273000
-      },
       {
         "date": "2025-12-09",
         "open": 347.76,
@@ -7618,6 +7610,14 @@
         "low": 347.82,
         "close": 348.43,
         "volume": 3060500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 350.22,
+        "high": 351.91,
+        "low": 345.75,
+        "close": 350.62,
+        "volume": 4142700
       }
     ],
     "news": [
@@ -7678,20 +7678,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f2764b1-3a4c-3f9f-8251-57e17cb449eb",
+        "uuid": "bc814b46-ca9a-30c1-b402-2c6c831412ea",
         "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
-        "publisher": "PR Newswire",
+        "publisher": "CNW Group",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500728.html",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500969.html",
         "type": "STORY"
       },
       {
-        "uuid": "908df7b4-4364-3a10-95b0-0287015bc746",
-        "title": "Home Depot & Lowe's, Elon Musk, D-Wave unveils Advantage2",
-        "publisher": "Yahoo Finance Video",
+        "uuid": "3af9c020-af6f-39f0-bb96-5f4046687d0b",
+        "title": "Stock Market Today: Dow Jones Falls, S&P 500 Ends Win Streak; Coffee Kiosks Stock Sinks",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
-        "type": "VIDEO"
+        "link": "https://finance.yahoo.com/m/3af9c020-af6f-39f0-bb96-5f4046687d0b/stock-market-today%3A-dow-jones.html",
+        "type": "STORY"
       },
       {
         "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
@@ -7767,18 +7767,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.47,
-        "industryAvg": 22.97
+        "value": 24.36,
+        "industryAvg": 22.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.05,
+        "value": 2.04,
         "industryAvg": 1.82
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.38,
-        "industryAvg": 16.7
+        "value": 19.3,
+        "industryAvg": 16.63
       },
       {
         "metric": "ROE",

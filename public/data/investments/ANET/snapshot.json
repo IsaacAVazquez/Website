@@ -1,10 +1,10 @@
 {
   "symbol": "ANET",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.7236,
-      "ttmPe": 51.35,
-      "marketCap": 241141440000,
-      "psRatio": 20.28,
-      "pbRatio": 14.66,
-      "pegRatio": 0.62
+      "ttmPe": 52.37,
+      "marketCap": 245934000000,
+      "psRatio": 20.68,
+      "pbRatio": 14.95,
+      "pegRatio": 0.63
     },
     "profitability": {
       "roe": 9.99,
@@ -5491,14 +5491,6 @@
     },
     "price": [
       {
-        "date": "2025-12-08",
-        "open": 129.73,
-        "high": 133.57,
-        "low": 128.21,
-        "close": 129.11,
-        "volume": 7813800
-      },
-      {
         "date": "2025-12-09",
         "open": 128.7,
         "high": 130.8,
@@ -7505,6 +7497,14 @@
         "low": 190.2,
         "close": 193.62,
         "volume": 8072300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 192.38,
+        "high": 196.41,
+        "low": 191,
+        "close": 195,
+        "volume": 5025000
       }
     ],
     "news": [
@@ -7648,18 +7648,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 51.35,
-        "industryAvg": 13.89
+        "value": 52.37,
+        "industryAvg": 15
       },
       {
         "metric": "P/S Ratio",
-        "value": 20.28,
-        "industryAvg": 2.14
+        "value": 20.68,
+        "industryAvg": 2.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.66,
-        "industryAvg": 5.06
+        "value": 14.95,
+        "industryAvg": 5.21
       },
       {
         "metric": "ROE",

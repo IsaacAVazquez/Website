@@ -1,10 +1,10 @@
 {
   "symbol": "SHOP",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.6391,
-      "ttmPe": 89.7,
-      "marketCap": 189124013958,
-      "psRatio": 13.35,
-      "pbRatio": 14.83,
-      "pegRatio": 1.15
+      "ttmPe": 94,
+      "marketCap": 198205877232,
+      "psRatio": 13.99,
+      "pbRatio": 15.55,
+      "pegRatio": 1.21
     },
     "profitability": {
       "roe": 3.63,
@@ -6031,25 +6031,17 @@
       ]
     },
     "wacc": {
-      "wacc": 25.96,
-      "costOfEquity": 26.119999999999997,
+      "wacc": 26.1,
+      "costOfEquity": 26.26,
       "costOfDebt": 0.02,
       "taxRate": 40,
-      "beta": 2.6854,
-      "marketCap": 189124013958
+      "beta": 2.6843,
+      "marketCap": 198205877232
     },
     "beta": {
-      "beta5y": 2.6854
+      "beta5y": 2.6843
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 161.91,
-        "high": 163.77,
-        "low": 156.31,
-        "close": 158.41,
-        "volume": 4834500
-      },
       {
         "date": "2025-12-09",
         "open": 158.6,
@@ -8057,6 +8049,14 @@
         "low": 146.202,
         "close": 150.85,
         "volume": 7066600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 150.71,
+        "high": 157.27,
+        "low": 150.195,
+        "close": 154.08,
+        "volume": 8956400
       }
     ],
     "news": [
@@ -8077,14 +8077,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "127420de-f523-347a-ac88-313c41c0756c",
-        "title": "Trump announces trade deal, BoE lowers Bank Rate: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/trump-announces-trade-deal-boe-160158579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2c7705bb-7fc7-3f89-919a-6f977813128a",
         "title": "Shopify Inc to Join the Nasdaq-100 Index® Beginning May 19, 2025",
         "publisher": "GlobeNewswire",
@@ -8093,11 +8085,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "66866936-5cb5-36c2-84ed-a79cc17df6da",
-        "title": "Exploring High Growth US Tech Stocks for May 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
+        "uuid": "127420de-f523-347a-ac88-313c41c0756c",
+        "title": "Trump announces trade deal, BoE lowers Bank Rate: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-10",
+        "link": "https://finance.yahoo.com/news/trump-announces-trade-deal-boe-160158579.html",
         "type": "STORY"
       },
       {
@@ -8106,6 +8098,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "66866936-5cb5-36c2-84ed-a79cc17df6da",
+        "title": "Exploring High Growth US Tech Stocks for May 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
         "type": "STORY"
       },
       {
@@ -8201,18 +8201,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 89.7,
-        "industryAvg": 26.02
+        "value": 94,
+        "industryAvg": 26.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.35,
-        "industryAvg": 4.45
+        "value": 13.99,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.83,
-        "industryAvg": 4.74
+        "value": 15.55,
+        "industryAvg": 4.78
       },
       {
         "metric": "ROE",

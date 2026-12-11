@@ -1,10 +1,10 @@
 {
   "symbol": "MSFT",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1482,
-      "ttmPe": 23.95,
-      "marketCap": 3405799390000,
-      "psRatio": 9.83,
-      "pbRatio": 7.24,
+      "ttmPe": 23.91,
+      "marketCap": 3400749030000,
+      "psRatio": 9.82,
+      "pbRatio": 7.23,
       "pegRatio": 0.74
     },
     "profitability": {
@@ -6116,25 +6116,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.18,
-      "costOfEquity": 13.38,
+      "wacc": 13.19,
+      "costOfEquity": 13.389999999999999,
       "costOfDebt": 1.52,
       "taxRate": 20,
-      "beta": 1.0655,
-      "marketCap": 3405799390000
+      "beta": 1.0649,
+      "marketCap": 3400749030000
     },
     "beta": {
-      "beta5y": 1.0655
+      "beta5y": 1.0649
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 484.89,
-        "high": 492.3,
-        "low": 484.38,
-        "close": 491.02,
-        "volume": 21965900
-      },
       {
         "date": "2025-12-09",
         "open": 489.1,
@@ -8141,7 +8133,15 @@
         "high": 477.83,
         "low": 460.69,
         "close": 476.88,
-        "volume": 27281700
+        "volume": 27313200
+      },
+      {
+        "date": "2026-12-09",
+        "open": 465.75,
+        "high": 470.88,
+        "low": 453.55,
+        "close": 457.89,
+        "volume": 26830000
       }
     ],
     "news": [
@@ -8178,19 +8178,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
-        "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
         "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
+        "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
         "type": "STORY"
       },
       {
@@ -8290,18 +8290,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.95,
-        "industryAvg": 28.81
+        "value": 23.91,
+        "industryAvg": 29.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.83,
-        "industryAvg": 6.86
+        "value": 9.82,
+        "industryAvg": 6.93
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.24,
-        "industryAvg": 7.36
+        "value": 7.23,
+        "industryAvg": 7.47
       },
       {
         "metric": "ROE",

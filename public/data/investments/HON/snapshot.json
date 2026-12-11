@@ -1,10 +1,10 @@
 {
   "symbol": "HON",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 23.4105,
-      "ttmPe": 9.84,
-      "marketCap": 73071794625,
-      "psRatio": 2.38,
-      "pbRatio": 3.26,
+      "ttmPe": 10.07,
+      "marketCap": 74842655055,
+      "psRatio": 2.44,
+      "pbRatio": 3.34,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -6703,25 +6703,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.2,
-      "costOfEquity": 11.110000000000001,
+      "wacc": 9.21,
+      "costOfEquity": 11.07,
       "costOfDebt": 0.86,
       "taxRate": 6,
-      "beta": 0.7764,
-      "marketCap": 73071794625
+      "beta": 0.7741,
+      "marketCap": 74842655055
     },
     "beta": {
-      "beta5y": 0.7764
+      "beta5y": 0.7741
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 201.5102,
-        "high": 201.741,
-        "low": 199.8217,
-        "close": 201.3529,
-        "volume": 3089149
-      },
       {
         "date": "2025-12-09",
         "open": 200.4929,
@@ -8729,6 +8721,14 @@
         "low": 228.43,
         "close": 231.7,
         "volume": 1658400
+      },
+      {
+        "date": "2026-12-09",
+        "open": 231.5,
+        "high": 236.1,
+        "low": 231.39,
+        "close": 235.83,
+        "volume": 2584700
       }
     ],
     "news": [
@@ -8757,19 +8757,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fddfa91c-cd65-3c95-af50-ad968127c78c",
-        "title": "The Zacks Analyst Blog Highlights Meta Platforms, Honeywell International and Automatic Data Processing",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-meta-134100075.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9be5b1f5-c0a9-3093-aa30-e284c8d42a92",
         "title": "Top Stock Reports for Meta Platforms, Honeywell & Automatic Data Processing",
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/top-stock-reports-meta-platforms-203100625.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fddfa91c-cd65-3c95-af50-ad968127c78c",
+        "title": "The Zacks Analyst Blog Highlights Meta Platforms, Honeywell International and Automatic Data Processing",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-meta-134100075.html",
         "type": "STORY"
       },
       {
@@ -8781,20 +8781,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
-        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "14e5df13-7da2-3ba7-b773-34b9cdc72082",
         "title": "Honeywell, Joby, Fannie Mae & Freddie Mac: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/video/honeywell-joby-fannie-mae-freddie-142845093.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "0a8a1097-9d77-37d4-8721-dafaf273b623",
+        "title": "Honeywell Adds Elliott Executive to Its Board Ahead of Breakup",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/m/0a8a1097-9d77-37d4-8721-dafaf273b623/honeywell-adds-elliott.html",
+        "type": "STORY"
       },
       {
         "uuid": "eae5f931-de46-349a-97b9-b42260f80e74",
@@ -8805,11 +8805,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "75d38bd4-ebde-3496-88f8-9b8ccd44f07d",
-        "title": "Honeywell International (HON) Up 6.7% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
+        "uuid": "7c53ca89-6899-3d5f-a8b1-a1ed469f6f47",
+        "title": "Argus Research Adjusts Honeywell International Price Target to $250 From $240",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/honeywell-international-hon-6-7-153052103.html",
+        "link": "https://finance.yahoo.com/news/argus-research-adjusts-honeywell-international-120140450.html",
         "type": "STORY"
       }
     ],
@@ -8874,18 +8874,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.84,
-        "industryAvg": 19.66
+        "value": 10.07,
+        "industryAvg": 19.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.38,
-        "industryAvg": 1.29
+        "value": 2.44,
+        "industryAvg": 1.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.26,
-        "industryAvg": 2.63
+        "value": 3.34,
+        "industryAvg": 2.71
       },
       {
         "metric": "ROE",

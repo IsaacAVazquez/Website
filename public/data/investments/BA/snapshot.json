@@ -1,10 +1,10 @@
 {
   "symbol": "BA",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     },
     "retainedSections": [
       "profitability",
@@ -44,10 +44,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.0775,
-      "ttmPe": 18.18,
-      "marketCap": 130654970537,
-      "psRatio": 1.42,
-      "pbRatio": 19.96,
+      "ttmPe": 17.89,
+      "marketCap": 128603959120,
+      "psRatio": 1.4,
+      "pbRatio": 19.64,
       "pegRatio": 0.19
     },
     "profitability": {
@@ -6071,24 +6071,16 @@
     },
     "wacc": {
       "wacc": 11.68,
-      "costOfEquity": 15.370000000000001,
+      "costOfEquity": 15.43,
       "costOfDebt": 1.25,
       "taxRate": 6,
-      "beta": 1.3186,
-      "marketCap": 130654970537
+      "beta": 1.3218,
+      "marketCap": 128603959120
     },
     "beta": {
-      "beta5y": 1.3186
+      "beta5y": 1.3218
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 203.61,
-        "high": 206.86,
-        "low": 202.56,
-        "close": 206.27,
-        "volume": 8823900
-      },
       {
         "date": "2025-12-09",
         "open": 205.35,
@@ -8096,6 +8088,14 @@
         "low": 160.51,
         "close": 163.92,
         "volume": 5254500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 163.88,
+        "high": 164.54,
+        "low": 159.6,
+        "close": 162.4,
+        "volume": 8484700
       }
     ],
     "news": [
@@ -8140,19 +8140,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
-        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "19ccc5df-2651-3aab-9365-7eb3d83b9965",
         "title": "Trump says will ‘protect our farmers’ amid tariff negotiation with China",
         "publisher": "TipRanks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/trump-says-protect-farmers-amid-145834613.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
+        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.18,
-        "industryAvg": 33.04
+        "value": 17.89,
+        "industryAvg": 33.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.42,
-        "industryAvg": 5.39
+        "value": 1.4,
+        "industryAvg": 5.64
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.96,
-        "industryAvg": 7.19
+        "value": 19.64,
+        "industryAvg": 7.44
       },
       {
         "metric": "ROE",

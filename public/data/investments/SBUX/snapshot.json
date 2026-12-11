@@ -1,10 +1,10 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 49.45,
-      "marketCap": 124544524000,
-      "psRatio": 3.29,
-      "pbRatio": -16.24,
+      "ttmPe": 48.92,
+      "marketCap": 123222008000,
+      "psRatio": 3.25,
+      "pbRatio": -16.07,
       "pegRatio": 0.12
     },
     "profitability": {
@@ -6584,25 +6584,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.74,
-      "costOfEquity": 12.6,
+      "wacc": 10.75,
+      "costOfEquity": 12.629999999999999,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.9659,
-      "marketCap": 124544524000
+      "beta": 0.9692,
+      "marketCap": 123222008000
     },
     "beta": {
-      "beta5y": 0.9659
+      "beta5y": 0.9692
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 85.13,
-        "high": 85.5,
-        "low": 83.14,
-        "close": 83.41,
-        "volume": 10277600
-      },
       {
         "date": "2025-12-09",
         "open": 83.32,
@@ -8610,6 +8602,14 @@
         "low": 107.65,
         "close": 108.55,
         "volume": 5060900
+      },
+      {
+        "date": "2026-12-09",
+        "open": 108.48,
+        "high": 108.73,
+        "low": 106.23,
+        "close": 108.08,
+        "volume": 5722900
       }
     ],
     "news": [
@@ -8670,14 +8670,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
-        "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
         "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
         "publisher": "Zacks",
@@ -8686,11 +8678,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "37a0ba7a-0d07-31b4-b9de-0adb0e7334c8",
-        "title": "Is Realty Income’s (O) 9-Year Low a Golden Opportunity for Dividend Investors?",
-        "publisher": "TipRanks",
+        "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
+        "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b34f0011-f284-3cc7-aae0-417e841264f0",
+        "title": "3 Magnificent Dividend Stocks Down 15% to 64% to Buy and Hold for 20 Years",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-31",
-        "link": "https://finance.yahoo.com/news/realty-income-o-9-low-182100233.html",
+        "link": "https://finance.yahoo.com/m/b34f0011-f284-3cc7-aae0-417e841264f0/3-magnificent-dividend-stocks.html",
         "type": "STORY"
       }
     ],
@@ -8757,18 +8757,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 49.45,
-        "industryAvg": 23.87
+        "value": 48.92,
+        "industryAvg": 23.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.29,
-        "industryAvg": 3.1
+        "value": 3.25,
+        "industryAvg": 3.09
       },
       {
         "metric": "P/B Ratio",
-        "value": -16.24,
-        "industryAvg": 5.97
+        "value": -16.07,
+        "industryAvg": 5.98
       },
       {
         "metric": "ROE",

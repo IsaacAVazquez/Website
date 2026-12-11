@@ -1,11 +1,14 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
-    }
+      "price": "2026-12-09"
+    },
+    "retainedSections": [
+      "info"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.6605,
-      "ttmPe": 70.65,
-      "marketCap": 76622839500,
-      "psRatio": 8.14,
-      "pbRatio": 2.46,
-      "pegRatio": 0.79
+      "ttmPe": 80.79,
+      "marketCap": 87626714650,
+      "psRatio": 9.31,
+      "pbRatio": 2.81,
+      "pegRatio": 0.91
     },
     "profitability": {
       "roe": 1.77,
@@ -6282,25 +6285,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.78,
-      "costOfEquity": 14.45,
+      "wacc": 12.83,
+      "costOfEquity": 14.29,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.2012,
-      "marketCap": 76622839500
+      "beta": 1.1789,
+      "marketCap": 87626714650
     },
     "beta": {
-      "beta5y": 1.2012
+      "beta5y": 1.1789
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 467.77,
-        "high": 468.82,
-        "low": 460.14,
-        "close": 465.75,
-        "volume": 2172400
-      },
       {
         "date": "2025-12-09",
         "open": 468.44,
@@ -8307,7 +8302,15 @@
         "high": 420.88,
         "low": 399,
         "close": 419.81,
-        "volume": 2534000
+        "volume": 2545500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 451,
+        "high": 467.27,
+        "low": 437.24,
+        "close": 457.33,
+        "volume": 4457200
       }
     ],
     "news": [
@@ -8336,43 +8339,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
-        "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-011750043.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
-        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
-        "publisher": "Investing.com",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
-        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
         "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
         "publisher": "Verdict",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
-        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
         "type": "STORY"
       },
       {
@@ -8384,11 +8355,43 @@
         "type": "STORY"
       },
       {
+        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
+        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
+        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
+        "publisher": "Investing.com",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
+        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
+        "publisher": "Barrons.com",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
         "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
+        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
         "type": "STORY"
       }
     ],
@@ -8453,18 +8456,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 70.65,
-        "industryAvg": 28.81
+        "value": 80.79,
+        "industryAvg": 29.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.14,
-        "industryAvg": 6.86
+        "value": 9.31,
+        "industryAvg": 6.93
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.46,
-        "industryAvg": 7.36
+        "value": 2.81,
+        "industryAvg": 7.47
       },
       {
         "metric": "ROE",

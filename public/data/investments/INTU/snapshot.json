@@ -1,10 +1,10 @@
 {
   "symbol": "INTU",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.5043,
-      "ttmPe": 15.64,
-      "marketCap": 72426127270,
-      "psRatio": 3.3,
-      "pbRatio": 3.97,
-      "pegRatio": 0.25
+      "ttmPe": 16.25,
+      "marketCap": 75248886440,
+      "psRatio": 3.43,
+      "pbRatio": 4.13,
+      "pegRatio": 0.26
     },
     "profitability": {
       "roe": 3.73,
@@ -6818,25 +6818,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.43,
-      "costOfEquity": 12.58,
+      "wacc": 11.44,
+      "costOfEquity": 12.540000000000001,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 28.000000000000004,
-      "beta": 0.9627,
-      "marketCap": 72426127270
+      "beta": 0.9589,
+      "marketCap": 75248886440
     },
     "beta": {
-      "beta5y": 0.9627
+      "beta5y": 0.9589
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 671.04,
-        "high": 671.78,
-        "low": 653.74,
-        "close": 656.24,
-        "volume": 1878900
-      },
       {
         "date": "2025-12-09",
         "open": 653.42,
@@ -8844,6 +8836,14 @@
         "low": 274.98,
         "close": 283,
         "volume": 3058600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 285.26,
+        "high": 287.71,
+        "low": 279.42,
+        "close": 284.44,
+        "volume": 3007800
       }
     ],
     "news": [
@@ -8888,19 +8888,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
-        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "319684ea-ed04-3cd3-abf1-dde606bed5e9",
         "title": "A Nuclear Power Play And TurboTax Stock Reach New Highs",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/m/319684ea-ed04-3cd3-abf1-dde606bed5e9/a-nuclear-power-play-and.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
+        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
         "type": "STORY"
       },
       {
@@ -8912,19 +8912,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a0c5cbe2-b276-3715-afc5-cb59b6cbeb14",
-        "title": "Company News for May 27, 2025",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-27",
-        "link": "https://finance.yahoo.com/news/company-news-may-27-2025-132300202.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3024a26e-773e-3ff1-9165-4dedc0d118e5",
         "title": "US High Growth Tech Stocks to Watch in May 2025",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-27",
         "link": "https://finance.yahoo.com/news/us-high-growth-tech-stocks-113809175.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a0c5cbe2-b276-3715-afc5-cb59b6cbeb14",
+        "title": "Company News for May 27, 2025",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-27",
+        "link": "https://finance.yahoo.com/news/company-news-may-27-2025-132300202.html",
         "type": "STORY"
       }
     ],
@@ -8994,18 +8994,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.64,
-        "industryAvg": 26.02
+        "value": 16.25,
+        "industryAvg": 26.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.3,
-        "industryAvg": 4.45
+        "value": 3.43,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.97,
-        "industryAvg": 4.74
+        "value": 4.13,
+        "industryAvg": 4.78
       },
       {
         "metric": "ROE",

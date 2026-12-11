@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 19.57,
-      "marketCap": 130909350000,
-      "psRatio": 1.45,
-      "pbRatio": -17.6,
-      "pegRatio": 5.56
+      "ttmPe": 19.72,
+      "marketCap": 131919150000,
+      "psRatio": 1.46,
+      "pbRatio": -17.74,
+      "pegRatio": 5.6
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,25 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.37,
-      "costOfEquity": 10.83,
+      "wacc": 8.36,
+      "costOfEquity": 10.8,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
-      "beta": 0.7399,
-      "marketCap": 130909350000
+      "beta": 0.7394,
+      "marketCap": 131919150000
     },
     "beta": {
-      "beta5y": 0.7399
+      "beta5y": 0.7394
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 247.11,
-        "high": 248.1,
-        "low": 244.82,
-        "close": 244.82,
-        "volume": 3935000
-      },
       {
         "date": "2025-12-09",
         "open": 243.81,
@@ -7884,6 +7876,14 @@
         "low": 229.32,
         "close": 230.36,
         "volume": 2757900
+      },
+      {
+        "date": "2026-12-09",
+        "open": 231.73,
+        "high": 235.47,
+        "low": 230.4,
+        "close": 235.15,
+        "volume": 3021400
       }
     ],
     "news": [
@@ -7944,20 +7944,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
-        "title": "Homeowners are feeling especially stressed about home repairs",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
         "title": "Lowe's Just Issued a Warning About Its Coming Quarters. Should You Consider Buying the Stock Anyway?",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-25",
         "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
+        "title": "Homeowners are feeling especially stressed about home repairs",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-25",
+        "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "aff55959-70ca-319c-bee0-b6838ba8d029",
@@ -8033,18 +8033,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.57,
-        "industryAvg": 22.97
+        "value": 19.72,
+        "industryAvg": 22.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.45,
+        "value": 1.46,
         "industryAvg": 1.82
       },
       {
         "metric": "P/B Ratio",
-        "value": -17.6,
-        "industryAvg": 16.7
+        "value": -17.74,
+        "industryAvg": 16.63
       },
       {
         "metric": "ROE",

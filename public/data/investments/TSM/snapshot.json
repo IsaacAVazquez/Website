@@ -1,10 +1,10 @@
 {
   "symbol": "TSM",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 15.5375,
-      "ttmPe": 21.93,
-      "marketCap": 1767550339200,
-      "psRatio": 11.39,
-      "pbRatio": 8.05,
+      "ttmPe": 21.97,
+      "marketCap": 1770817817820,
+      "psRatio": 11.41,
+      "pbRatio": 8.06,
       "pegRatio": 0.38
     },
     "profitability": {
@@ -7175,25 +7175,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.27,
-      "costOfEquity": 16.57,
+      "wacc": 16.3,
+      "costOfEquity": 16.6,
       "costOfDebt": 0.3,
       "taxRate": 16,
-      "beta": 1.4711,
-      "marketCap": 1767550339200
+      "beta": 1.4697,
+      "marketCap": 1770817817820
     },
     "beta": {
-      "beta5y": 1.4711
+      "beta5y": 1.4697
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 301.2,
-        "high": 302.62,
-        "low": 296.72,
-        "close": 301.87,
-        "volume": 16643100
-      },
       {
         "date": "2025-12-09",
         "open": 299.99,
@@ -9200,7 +9192,15 @@
         "high": 347.65,
         "low": 337.42,
         "close": 337.64,
-        "volume": 13416500
+        "volume": 13454300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 338.88,
+        "high": 342.3,
+        "low": 332.3,
+        "close": 341.43,
+        "volume": 15707400
       }
     ],
     "news": [
@@ -9261,19 +9261,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
-        "title": "5 Brilliant Stocks to Buy in June",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-01",
-        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5104baf1-a7b2-3c68-af66-0a502166bcb2",
         "title": "TSMC Stock Maintains High-Conviction AI Play Status With $220 Price Target",
         "publisher": "TipRanks",
         "reportDate": "2025-06-01",
         "link": "https://finance.yahoo.com/news/tsmc-stock-maintains-high-conviction-183500555.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
+        "title": "5 Brilliant Stocks to Buy in June",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-01",
+        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
         "type": "STORY"
       },
       {
@@ -9332,18 +9332,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.93,
-        "industryAvg": 16.79
+        "value": 21.97,
+        "industryAvg": 17.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.39,
-        "industryAvg": 8.22
+        "value": 11.41,
+        "industryAvg": 8.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.05,
-        "industryAvg": 7.49
+        "value": 8.06,
+        "industryAvg": 7.69
       },
       {
         "metric": "ROE",

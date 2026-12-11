@@ -1,10 +1,10 @@
 {
   "symbol": "CMCSA",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.153,
-      "ttmPe": 7.98,
-      "marketCap": 89296347304,
-      "psRatio": 0.73,
-      "pbRatio": 0.97,
-      "pegRatio": 1.11
+      "ttmPe": 8.62,
+      "marketCap": 96430117498,
+      "psRatio": 0.78,
+      "pbRatio": 1.04,
+      "pegRatio": 1.2
     },
     "profitability": {
       "roe": 3.7800000000000002,
@@ -5763,25 +5763,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.59,
-      "costOfEquity": 10.25,
+      "wacc": 5.71,
+      "costOfEquity": 10.13,
       "costOfDebt": 1.0999999999999999,
       "taxRate": 24,
-      "beta": 0.6672,
-      "marketCap": 89296347304
+      "beta": 0.6554,
+      "marketCap": 96430117498
     },
     "beta": {
-      "beta5y": 0.6672
+      "beta5y": 0.6554
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 25.6139,
-        "high": 25.6232,
-        "low": 24.911,
-        "close": 24.9766,
-        "volume": 42823191
-      },
       {
         "date": "2025-12-09",
         "open": 24.9766,
@@ -7789,23 +7781,31 @@
         "low": 26.12,
         "close": 27.31,
         "volume": 54082800
+      },
+      {
+        "date": "2026-12-09",
+        "open": 27.35,
+        "high": 27.69,
+        "low": 26.83,
+        "close": 27.17,
+        "volume": 28296200
       }
     ],
     "news": [
-      {
-        "uuid": "03806763-35db-3fdf-9e5a-7b5d25c48ca0",
-        "title": "The Zacks Analyst Blog Roche Holding, Comcast, Eaton Corp and National Presto Industries",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-25",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-roche-holding-071600015.html",
-        "type": "STORY"
-      },
       {
         "uuid": "9b20d6b4-283b-3bb9-a8a2-f6cba8273f1a",
         "title": "Top Analyst Reports for Roche, Comcast & Eaton",
         "publisher": "Zacks",
         "reportDate": "2025-03-25",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-roche-comcast-202300635.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "03806763-35db-3fdf-9e5a-7b5d25c48ca0",
+        "title": "The Zacks Analyst Blog Roche Holding, Comcast, Eaton Corp and National Presto Industries",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-25",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-roche-holding-071600015.html",
         "type": "STORY"
       },
       {
@@ -7833,19 +7833,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d567be28-893c-3fff-93de-afee0d415d42",
-        "title": "Altice (ATUS) To Report Earnings Tomorrow: Here Is What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/altice-atus-report-earnings-tomorrow-070443772.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "585d7010-b707-3a2f-a43a-bdd082df3457",
         "title": "Shopify initiated, Comcast downgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d567be28-893c-3fff-93de-afee0d415d42",
+        "title": "Altice (ATUS) To Report Earnings Tomorrow: Here Is What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/altice-atus-report-earnings-tomorrow-070443772.html",
         "type": "STORY"
       },
       {
@@ -7940,18 +7940,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7.98,
-        "industryAvg": 12.7
+        "value": 8.62,
+        "industryAvg": 12.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.73,
-        "industryAvg": 1.16
+        "value": 0.78,
+        "industryAvg": 1.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 0.97,
-        "industryAvg": 1.56
+        "value": 1.04,
+        "industryAvg": 1.57
       },
       {
         "metric": "ROE",

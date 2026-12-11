@@ -1,10 +1,10 @@
 {
   "symbol": "SLB",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0536,
-      "ttmPe": 23.06,
-      "marketCap": 69888600000,
-      "psRatio": 1.89,
-      "pbRatio": 2.68,
+      "ttmPe": 23.67,
+      "marketCap": 71733600000,
+      "psRatio": 1.94,
+      "pbRatio": 2.75,
       "pegRatio": 74.83
     },
     "profitability": {
@@ -6211,24 +6211,16 @@
     },
     "wacc": {
       "wacc": 9.85,
-      "costOfEquity": 11.51,
+      "costOfEquity": 11.459999999999999,
       "costOfDebt": 1.04,
       "taxRate": 23,
-      "beta": 0.8276,
-      "marketCap": 69888600000
+      "beta": 0.8227,
+      "marketCap": 71733600000
     },
     "beta": {
-      "beta5y": 0.8276
+      "beta5y": 0.8227
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 38.33,
-        "high": 38.83,
-        "low": 37.73,
-        "close": 38.24,
-        "volume": 24484700
-      },
       {
         "date": "2025-12-09",
         "open": 38.1,
@@ -8236,6 +8228,14 @@
         "low": 47.38,
         "close": 48.12,
         "volume": 8297500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 48.33,
+        "high": 49.33,
+        "low": 47.93,
+        "close": 48.6,
+        "volume": 8016300
       }
     ],
     "news": [
@@ -8304,19 +8304,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "884696e5-33d7-3d20-8d0c-205e0348294d",
-        "title": "Is Schlumberger Limited (SLB) the Most Undervalued Energy Stock to Buy According to Hedge Funds?",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/schlumberger-limited-slb-most-undervalued-151006323.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3f5455fd-c3ed-36f7-96d4-3d92d3a83551",
         "title": "SLB OneSubsea and Subsea7 Awarded EPCI Contract for bp's Ginger Project",
         "publisher": "Business Wire",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/slb-onesubsea-subsea7-awarded-epci-122700119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "884696e5-33d7-3d20-8d0c-205e0348294d",
+        "title": "Is Schlumberger Limited (SLB) the Most Undervalued Energy Stock to Buy According to Hedge Funds?",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/schlumberger-limited-slb-most-undervalued-151006323.html",
         "type": "STORY"
       }
     ],
@@ -8386,18 +8386,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.06,
-        "industryAvg": 18.4
+        "value": 23.67,
+        "industryAvg": 18.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.89,
-        "industryAvg": 1.6
+        "value": 1.94,
+        "industryAvg": 1.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.68,
-        "industryAvg": 2.31
+        "value": 2.75,
+        "industryAvg": 2.38
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "CAT",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 18.3624,
-      "ttmPe": 30.7,
-      "marketCap": 259114144381,
-      "psRatio": 3.33,
-      "pbRatio": 12.06,
+      "ttmPe": 31.31,
+      "marketCap": 264253309763,
+      "psRatio": 3.4,
+      "pbRatio": 12.3,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -5704,25 +5704,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.15,
-      "costOfEquity": 17.75,
+      "wacc": 15.229999999999999,
+      "costOfEquity": 17.8,
       "costOfDebt": 0.29,
       "taxRate": 23,
-      "beta": 1.6214,
-      "marketCap": 259114144381
+      "beta": 1.6195,
+      "marketCap": 264253309763
     },
     "beta": {
-      "beta5y": 1.6214
+      "beta5y": 1.6195
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 604.66,
-        "high": 604.85,
-        "low": 591.93,
-        "close": 596.5,
-        "volume": 1822500
-      },
       {
         "date": "2025-12-09",
         "open": 593.05,
@@ -7730,6 +7722,14 @@
         "low": 552.52,
         "close": 563.4,
         "volume": 2550300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 561.41,
+        "high": 575.57,
+        "low": 561.41,
+        "close": 574.87,
+        "volume": 2202100
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
-        "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
         "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
         "publisher": "StockStory",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
+        "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
         "type": "STORY"
       },
       {
@@ -7876,18 +7876,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.7,
-        "industryAvg": 25.39
+        "value": 31.31,
+        "industryAvg": 25.68
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.33,
-        "industryAvg": 2.47
+        "value": 3.4,
+        "industryAvg": 2.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.06,
-        "industryAvg": 5.42
+        "value": 12.3,
+        "industryAvg": 5.49
       },
       {
         "metric": "ROE",

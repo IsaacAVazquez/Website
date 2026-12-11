@@ -1,10 +1,10 @@
 {
   "symbol": "MDLZ",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     },
     "retainedSections": [
       "profitability",
@@ -44,8 +44,8 @@
     },
     "fundamentals": {
       "ttmEps": 3.1725,
-      "ttmPe": 20.93,
-      "marketCap": 84342787280,
+      "ttmPe": 20.96,
+      "marketCap": 84469809550,
       "psRatio": 2.15,
       "pbRatio": 3.17,
       "pegRatio": 0.27
@@ -6106,25 +6106,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.03,
-      "costOfEquity": 7.489999999999999,
+      "wacc": 5.970000000000001,
+      "costOfEquity": 7.42,
       "costOfDebt": 0.66,
       "taxRate": 25,
-      "beta": 0.3151,
-      "marketCap": 84342787280
+      "beta": 0.315,
+      "marketCap": 84469809550
     },
     "beta": {
-      "beta5y": 0.3151
+      "beta5y": 0.315
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 54.62,
-        "high": 55.3,
-        "low": 54.5,
-        "close": 54.76,
-        "volume": 9884300
-      },
       {
         "date": "2025-12-09",
         "open": 54.83,
@@ -8132,6 +8124,14 @@
         "low": 65.63,
         "close": 67.01,
         "volume": 8646300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 66.93,
+        "high": 67.21,
+        "low": 65.88,
+        "close": 66.5,
+        "volume": 7463500
       }
     ],
     "news": [
@@ -8168,19 +8168,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
-        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "95ccc4a4-a3af-39b6-b1d1-1ef0134e0bf4",
         "title": "Mondelez Q1 Earnings Beat Estimates, Net Revenues Rise 0.2% Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/mondelez-q1-earnings-beat-estimates-162200745.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
+        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
         "type": "STORY"
       },
       {
@@ -8285,18 +8285,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.93,
-        "industryAvg": 27.7
+        "value": 20.96,
+        "industryAvg": 27.56
       },
       {
         "metric": "P/S Ratio",
         "value": 2.15,
-        "industryAvg": 2.39
+        "industryAvg": 2.37
       },
       {
         "metric": "P/B Ratio",
         "value": 3.17,
-        "industryAvg": 3.76
+        "industryAvg": 3.73
       },
       {
         "metric": "ROE",

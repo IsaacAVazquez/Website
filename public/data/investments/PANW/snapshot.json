@@ -1,10 +1,10 @@
 {
   "symbol": "PANW",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.6166,
-      "ttmPe": 738.14,
-      "marketCap": 372759660000,
-      "psRatio": 29.94,
-      "pbRatio": 13,
-      "pegRatio": 33.4
+      "ttmPe": 739.33,
+      "marketCap": 373357530000,
+      "psRatio": 29.99,
+      "pbRatio": 13.02,
+      "pegRatio": 33.45
     },
     "profitability": {
       "roe": 1.72,
@@ -6081,25 +6081,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.139999999999999,
-      "costOfEquity": 12.22,
+      "wacc": 12.17,
+      "costOfEquity": 12.25,
       "costOfDebt": 0,
       "taxRate": 40,
-      "beta": 0.9174,
-      "marketCap": 372759660000
+      "beta": 0.9226,
+      "marketCap": 373357530000
     },
     "beta": {
-      "beta5y": 0.9174
+      "beta5y": 0.9226
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 199.37,
-        "high": 199.9,
-        "low": 193.69,
-        "close": 195.35,
-        "volume": 4425300
-      },
       {
         "date": "2025-12-09",
         "open": 195.02,
@@ -8106,7 +8098,15 @@
         "high": 481.24,
         "low": 458,
         "close": 471.11,
-        "volume": 10120600
+        "volume": 10141600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 458.49,
+        "high": 466.98,
+        "low": 451.24,
+        "close": 455.87,
+        "volume": 8079800
       }
     ],
     "news": [
@@ -8135,20 +8135,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
-        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "903b328c-0aa3-377c-bff1-9b907a104577",
         "title": "Alphabet Traders Look to Developer Event to Shift AI Narrative",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/alphabet-traders-look-developer-event-093534219.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
+        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "f5b81787-2ebe-34d1-92b0-5caff846147b",
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 738.14,
-        "industryAvg": 28.81
+        "value": 739.33,
+        "industryAvg": 29.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 29.94,
-        "industryAvg": 6.86
+        "value": 29.99,
+        "industryAvg": 6.93
       },
       {
         "metric": "P/B Ratio",
-        "value": 13,
-        "industryAvg": 7.36
+        "value": 13.02,
+        "industryAvg": 7.47
       },
       {
         "metric": "ROE",

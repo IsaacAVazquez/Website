@@ -1,10 +1,10 @@
 {
   "symbol": "MO",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.3386,
-      "ttmPe": 23.73,
-      "marketCap": 131814807604,
-      "psRatio": 6.39,
-      "pbRatio": -59.24,
+      "ttmPe": 23.53,
+      "marketCap": 130716628192,
+      "psRatio": 6.34,
+      "pbRatio": -58.75,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -6205,25 +6205,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.340000000000001,
-      "costOfEquity": 8.53,
+      "wacc": 7.32,
+      "costOfEquity": 8.51,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 24,
-      "beta": 0.4482,
-      "marketCap": 131814807604
+      "beta": 0.4514,
+      "marketCap": 130716628192
     },
     "beta": {
-      "beta5y": 0.4482
+      "beta5y": 0.4514
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 57.95,
-        "high": 58.2,
-        "low": 57.57,
-        "close": 58.11,
-        "volume": 6814700
-      },
       {
         "date": "2025-12-09",
         "open": 58.33,
@@ -8231,6 +8223,14 @@
         "low": 78.5,
         "close": 78.95,
         "volume": 7038000
+      },
+      {
+        "date": "2026-12-09",
+        "open": 78.5,
+        "high": 78.75,
+        "low": 77.8,
+        "close": 78.56,
+        "volume": 5397000
       }
     ],
     "news": [
@@ -8267,14 +8267,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
-        "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
         "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
         "publisher": "Zacks",
@@ -8283,11 +8275,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "4ec85c10-c040-3492-9049-95fefffdf461",
-        "title": "An Intrinsic Calculation For Altria Group, Inc. (NYSE:MO) Suggests It's 50% Undervalued",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/intrinsic-calculation-altria-group-inc-140011687.html",
+        "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
+        "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
         "type": "STORY"
       },
       {
@@ -8296,6 +8288,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/needham-initiates-altria-group-hold-105119077.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4ec85c10-c040-3492-9049-95fefffdf461",
+        "title": "An Intrinsic Calculation For Altria Group, Inc. (NYSE:MO) Suggests It's 50% Undervalued",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/intrinsic-calculation-altria-group-inc-140011687.html",
         "type": "STORY"
       },
       {
@@ -8380,18 +8380,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.73,
-        "industryAvg": 22.6
+        "value": 23.53,
+        "industryAvg": 22.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.39,
-        "industryAvg": 6.11
+        "value": 6.34,
+        "industryAvg": 6.06
       },
       {
         "metric": "P/B Ratio",
-        "value": -59.24,
-        "industryAvg": 2
+        "value": -58.75,
+        "industryAvg": 1.97
       },
       {
         "metric": "ROE",

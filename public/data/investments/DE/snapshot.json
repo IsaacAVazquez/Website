@@ -1,10 +1,10 @@
 {
   "symbol": "DE",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.9531,
-      "ttmPe": 36.83,
-      "marketCap": 178281706988,
-      "psRatio": 3.8,
-      "pbRatio": 6.37,
+      "ttmPe": 36.98,
+      "marketCap": 178998910552,
+      "psRatio": 3.82,
+      "pbRatio": 6.4,
       "pegRatio": 5.17
     },
     "profitability": {
@@ -6789,24 +6789,16 @@
     },
     "wacc": {
       "wacc": 9.049999999999999,
-      "costOfEquity": 12.02,
+      "costOfEquity": 12.01,
       "costOfDebt": 1.11,
       "taxRate": 28.000000000000004,
-      "beta": 0.8914,
-      "marketCap": 178281706988
+      "beta": 0.8919,
+      "marketCap": 178998910552
     },
     "beta": {
-      "beta5y": 0.8914
+      "beta5y": 0.8919
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 479.02,
-        "high": 488.99,
-        "low": 464.92,
-        "close": 466.35,
-        "volume": 1896600
-      },
       {
         "date": "2025-12-09",
         "open": 464.89,
@@ -8814,6 +8806,14 @@
         "low": 646.71,
         "close": 652.69,
         "volume": 675600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 654.41,
+        "high": 664.91,
+        "low": 647.09,
+        "close": 663.88,
+        "volume": 932900
       }
     ],
     "news": [
@@ -8890,11 +8890,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e2172edb-fe3c-3850-92bd-2d27a0683b0d",
-        "title": "Company News for May 16, 2025",
+        "uuid": "eb1c925a-7dc4-3517-af71-a95b66837f2b",
+        "title": "Deere Q2 Earnings Top Estimates, Dip Y/Y on Lower Shipment Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/company-news-may-16-2025-132700526.html",
+        "link": "https://finance.yahoo.com/news/deere-q2-earnings-top-estimates-164200944.html",
         "type": "STORY"
       }
     ],
@@ -8958,18 +8958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.83,
-        "industryAvg": 25.39
+        "value": 36.98,
+        "industryAvg": 25.68
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.8,
-        "industryAvg": 2.47
+        "value": 3.82,
+        "industryAvg": 2.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.37,
-        "industryAvg": 5.42
+        "value": 6.4,
+        "industryAvg": 5.49
       },
       {
         "metric": "ROE",

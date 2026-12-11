@@ -1,10 +1,10 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 17.04,
-      "marketCap": 242191101582,
-      "psRatio": 4.87,
-      "pbRatio": 8.27,
+      "ttmPe": 17.32,
+      "marketCap": 246133174446,
+      "psRatio": 4.95,
+      "pbRatio": 8.4,
       "pegRatio": 0.35
     },
     "profitability": {
@@ -5084,25 +5084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.74,
-      "costOfEquity": 17.72,
+      "wacc": 16.79,
+      "costOfEquity": 17.76,
       "costOfDebt": 1.22,
       "taxRate": 15,
-      "beta": 1.6165,
-      "marketCap": 242191101582
+      "beta": 1.6147,
+      "marketCap": 246133174446
     },
     "beta": {
-      "beta5y": 1.6165
+      "beta5y": 1.6147
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 99.87,
-        "high": 99.89,
-        "low": 95.3,
-        "close": 96.79,
-        "volume": 100906300
-      },
       {
         "date": "2025-12-09",
         "open": 97.03,
@@ -7109,7 +7101,15 @@
         "high": 60.68,
         "low": 58.79,
         "close": 59.46,
-        "volume": 29266900
+        "volume": 29290900
+      },
+      {
+        "date": "2026-12-09",
+        "open": 59.86,
+        "high": 60.64,
+        "low": 59.11,
+        "close": 59.94,
+        "volume": 27365900
       }
     ],
     "news": [
@@ -7170,19 +7170,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
-        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
         "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
+        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
         "type": "STORY"
       },
       {
@@ -7256,18 +7256,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.04,
-        "industryAvg": 20.59
+        "value": 17.32,
+        "industryAvg": 20.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.87,
-        "industryAvg": 2.64
+        "value": 4.95,
+        "industryAvg": 2.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.27,
-        "industryAvg": 3.08
+        "value": 8.4,
+        "industryAvg": 3.12
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "NOW",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.3877,
-      "ttmPe": 60.16,
-      "marketCap": 86655690246.51,
-      "psRatio": 5.62,
-      "pbRatio": 6.62,
+      "ttmPe": 60.52,
+      "marketCap": 87164269576.02,
+      "psRatio": 5.65,
+      "pbRatio": 6.66,
       "pegRatio": 22.53
     },
     "profitability": {
@@ -5624,24 +5624,16 @@
     },
     "wacc": {
       "wacc": 12.02,
-      "costOfEquity": 13.120000000000001,
+      "costOfEquity": 13.11,
       "costOfDebt": 0.96,
       "taxRate": 25,
-      "beta": 1.0321,
-      "marketCap": 86655690246.51
+      "beta": 1.0298,
+      "marketCap": 87164269576.02
     },
     "beta": {
-      "beta5y": 1.0321
+      "beta5y": 1.0298
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 170.848,
-        "high": 174.396,
-        "low": 170.086,
-        "close": 170.704,
-        "volume": 7741000
-      },
       {
         "date": "2025-12-09",
         "open": 170.522,
@@ -7648,7 +7640,15 @@
         "high": 87.42,
         "low": 83.39,
         "close": 86.17,
-        "volume": 14737300
+        "volume": 14755600
+      },
+      {
+        "date": "2026-12-09",
+        "open": 85.48,
+        "high": 85.8,
+        "low": 83,
+        "close": 83.98,
+        "volume": 14909100
       }
     ],
     "news": [
@@ -7717,19 +7717,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "994a5e6b-ad52-3bb3-b8a4-56347c6d7387",
-        "title": "High Growth Tech Stocks in the US To Watch This May 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/high-growth-tech-stocks-us-113821187.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6307e6d8-6f83-3de1-9858-027b24361de9",
         "title": "1 High-Flying Stock with Exciting Potential and 2 to Keep Off Your Radar",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/1-high-flying-stock-exciting-043642353.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "994a5e6b-ad52-3bb3-b8a4-56347c6d7387",
+        "title": "High Growth Tech Stocks in the US To Watch This May 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/high-growth-tech-stocks-us-113821187.html",
         "type": "STORY"
       }
     ],
@@ -7796,18 +7796,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 60.16,
-        "industryAvg": 26.02
+        "value": 60.52,
+        "industryAvg": 26.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.62,
-        "industryAvg": 4.45
+        "value": 5.65,
+        "industryAvg": 4.49
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.62,
-        "industryAvg": 4.74
+        "value": 6.66,
+        "industryAvg": 4.78
       },
       {
         "metric": "ROE",

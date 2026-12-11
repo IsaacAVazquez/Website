@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 12.43,
-      "marketCap": 201944400000,
-      "psRatio": 1.45,
-      "pbRatio": 1.91,
-      "pegRatio": 1.82
+      "ttmPe": 12.35,
+      "marketCap": 200618000000,
+      "psRatio": 1.44,
+      "pbRatio": 1.89,
+      "pegRatio": 1.81
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,25 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.91,
-      "costOfEquity": 6.81,
+      "wacc": 3.8699999999999997,
+      "costOfEquity": 6.76,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.2289,
-      "marketCap": 201944400000
+      "beta": 0.2317,
+      "marketCap": 200618000000
     },
     "beta": {
-      "beta5y": 0.2289
+      "beta5y": 0.2317
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 41.75,
-        "high": 41.75,
-        "low": 40.92,
-        "close": 41.3,
-        "volume": 22932000
-      },
       {
         "date": "2025-12-09",
         "open": 41.23,
@@ -6473,6 +6465,14 @@
         "low": 47.75,
         "close": 49.03,
         "volume": 22921700
+      },
+      {
+        "date": "2026-12-09",
+        "open": 48.46,
+        "high": 48.59,
+        "low": 47.65,
+        "close": 48.4,
+        "volume": 23262400
       }
     ],
     "news": [
@@ -6485,19 +6485,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
-        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b4401fae-303e-3049-8618-fe2694977919",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
+        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
         "type": "STORY"
       },
       {
@@ -6525,19 +6525,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f504ceea-acf7-3c85-83cc-2630ece5b1e7",
         "title": "Assurant Inc (AIZ) Q1 2025 Earnings Call Highlights: Strong Growth in Adjusted EBITDA and ...",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/assurant-inc-aiz-q1-2025-070737027.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
         "type": "STORY"
       },
       {
@@ -6618,18 +6618,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.43,
-        "industryAvg": 12.7
+        "value": 12.35,
+        "industryAvg": 12.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.45,
-        "industryAvg": 1.16
+        "value": 1.44,
+        "industryAvg": 1.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.91,
-        "industryAvg": 1.56
+        "value": 1.89,
+        "industryAvg": 1.57
       },
       {
         "metric": "ROE",

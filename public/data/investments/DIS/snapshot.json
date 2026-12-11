@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-09"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 32.26,
-      "marketCap": 229986200000,
+      "ttmPe": 32.31,
+      "marketCap": 230384100000,
       "psRatio": 2.25,
       "pbRatio": 2.06,
       "pegRatio": 0.09
@@ -6484,25 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.98,
-      "costOfEquity": 15.459999999999999,
+      "wacc": 13.03,
+      "costOfEquity": 15.52,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.33,
-      "marketCap": 229986200000
+      "beta": 1.3334,
+      "marketCap": 230384100000
     },
     "beta": {
-      "beta5y": 1.33
+      "beta5y": 1.3334
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 105.3,
-        "high": 108.05,
-        "low": 104.83,
-        "close": 107.63,
-        "volume": 13727700
-      },
       {
         "date": "2025-12-09",
         "open": 107.59,
@@ -8510,6 +8502,14 @@
         "low": 132.5,
         "close": 133.07,
         "volume": 12898800
+      },
+      {
+        "date": "2026-12-09",
+        "open": 133.75,
+        "high": 133.89,
+        "low": 131.9,
+        "close": 133.17,
+        "volume": 10883900
       }
     ],
     "news": [
@@ -8546,22 +8546,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
-        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
-        "title": "Tariffs on films may end up hurting industry, says Barclays",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
         "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
         "publisher": "Investor's Business Daily",
@@ -8575,6 +8559,22 @@
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/movie-studio-stocks-slide-trump-142058995.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
+        "title": "Tariffs on films may end up hurting industry, says Barclays",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
+        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
         "type": "STORY"
       },
       {
@@ -8655,18 +8655,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.26,
-        "industryAvg": 20.59
+        "value": 32.31,
+        "industryAvg": 20.82
       },
       {
         "metric": "P/S Ratio",
         "value": 2.25,
-        "industryAvg": 2.64
+        "industryAvg": 2.67
       },
       {
         "metric": "P/B Ratio",
         "value": 2.06,
-        "industryAvg": 3.08
+        "industryAvg": 3.12
       },
       {
         "metric": "ROE",
