@@ -7,12 +7,12 @@ import { mlbSnapshot } from "@/data/mlbSnapshot";
 import type { MlbRouteState, MlbView } from "@/types/mlb";
 import * as core from "../mlb-state.core";
 
-const aliasMap = core.buildTeamAliasMap(mlbSnapshot.teams);
+// Each team button's name starts with the row's printed code and ends on the club.
+const teamButton = (club: string) =>
+  screen.getByRole("button", { name: new RegExp(`, show ${club} details$`) });
 const DEFAULT_MLB_STATE = core.resolveDefaultState(mlbSnapshot.standings, mlbSnapshot.teams);
 const getDefaultTeamForView = (view: MlbView) =>
   core.getDefaultTeam(mlbSnapshot.standings, view, DEFAULT_MLB_STATE.team);
-const buildMlbHref = (state: MlbRouteState, base?: URLSearchParams) =>
-  core.buildHref(state, DEFAULT_MLB_STATE, aliasMap, base);
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -84,11 +84,9 @@ describe("MlbClient", () => {
     // A plain visit selects the first club without opening its drawer.
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
+    // A view writes no team of its own, since a team in the URL is an open drawer.
     fireEvent.click(screen.getByRole("button", { name: /american league/i }));
-    expect(mockPush).toHaveBeenLastCalledWith(
-      buildMlbHref({ view: "al", team: getDefaultTeamForView("al") }, currentSearchParams),
-      { scroll: false }
-    );
+    expect(mockPush).toHaveBeenLastCalledWith("/mlb?view=al", { scroll: false });
 
     const detailTabs = screen.getByRole("tablist", { name: "Team and league details" });
     fireEvent.click(within(detailTabs).getByRole("tab", { name: "Games" }));
@@ -162,8 +160,11 @@ describe("MlbClient", () => {
     mockPush.mockImplementation((href: string) => {
       currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
     });
+    // The default team ships with the page, so no request of its own is still
+    // landing when the mock router's URL changes under the click.
+    const defaultSnapshot = await getMlbTeamSnapshot(DEFAULT_MLB_STATE.team);
     const ui = () => (
-      <MlbClient initialState={DEFAULT_MLB_STATE} summary={summary} initialTeamSnapshot={null} />
+      <MlbClient initialState={DEFAULT_MLB_STATE} summary={summary} initialTeamSnapshot={defaultSnapshot} />
     );
     const view = render(ui());
 
@@ -171,19 +172,86 @@ describe("MlbClient", () => {
     expect(screen.getAllByRole("table", { name: /^(AL|NL) (East|Central|West) standings$/ })).toHaveLength(6);
     expect(screen.getByRole("table", { name: "NL West standings" })).toBeInTheDocument();
 
-    const opener = screen.getByRole("button", { name: `Show ${team.name} details` });
+    const opener = teamButton(team.name);
     await user.click(opener);
     view.rerender(ui());
 
     const drawer = await screen.findByRole("dialog", { name: `${team.name} detail` });
     expect(within(drawer).getByText("Runs allowed")).toBeInTheDocument();
-    expect(drawer.querySelector(".dd-form")).toHaveTextContent(
-      "Oldest first, latest last:WWinWWinLLoss"
+    // The team's snapshot is fetched once the pushed URL selects it.
+    await waitFor(() =>
+      expect(drawer.querySelector(".dd-form")).toHaveTextContent("Oldest first, latest last:WWinWWinLLoss")
     );
 
+    // The page pushed the drawer's entry, so closing it goes back to the board's,
+    // and a reload or a copied link after that names no team.
+    const back = jest.spyOn(window.history, "back").mockImplementation(() => {
+      currentSearchParams = new URLSearchParams();
+    });
     await user.keyboard("{Escape}");
+    view.rerender(ui());
+    expect(back).toHaveBeenCalledTimes(1);
+    expect(currentSearchParams.get("team")).toBeNull();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
+  });
+
+  it("names every team button from the code and mark it prints, then the club", async () => {
+    const summary = await getMlbSummarySnapshot();
+    render(<MlbClient initialState={DEFAULT_MLB_STATE} summary={summary} initialTeamSnapshot={null} />);
+
+    const buttons = screen.getAllByRole("button", { name: /, show .+ details$/ });
+    expect(buttons).toHaveLength(30);
+    for (const button of buttons) {
+      // A voice user says what the row prints, so the name has to start with it.
+      const printed = [".mlb-code", ".mlb-name", ".mlb-mark"]
+        .map((selector) => button.querySelector(selector)?.textContent)
+        .filter(Boolean)
+        .join(" ");
+      expect(button).toHaveAccessibleName(expect.stringMatching(new RegExp(`^${printed} ?, show `)));
+    }
+  });
+
+  it("opens the default team on an entry of its own, so Back closes its drawer and stays on the page", async () => {
+    const user = userEvent.setup();
+    const summary = await getMlbSummarySnapshot();
+    const first = summary.standings.find((row) => row.id === DEFAULT_MLB_STATE.team)!;
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const firstSnapshot = await getMlbTeamSnapshot(first.id);
+    const ui = () => <MlbClient initialState={DEFAULT_MLB_STATE} summary={summary} initialTeamSnapshot={firstSnapshot} />;
+    const view = render(ui());
+
+    await user.click(teamButton(first.name));
+    // The default team is written out, so the push is a new entry and not the bare page again.
+    expect(mockPush).toHaveBeenLastCalledWith(`/mlb?team=${first.id}`, { scroll: false });
+    view.rerender(ui());
+    await screen.findByRole("dialog", { name: `${first.name} detail` });
+
+    currentSearchParams = new URLSearchParams();
+    view.rerender(ui());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("clears a linked team from the URL in place when its drawer closes", async () => {
+    const user = userEvent.setup();
+    const summary = await getMlbSummarySnapshot();
+    const team = summary.standings.find((row) => row.division === "NL West" && row.divisionRank === 2)!;
+    currentSearchParams = new URLSearchParams(`team=${team.id}`);
+    render(
+      <MlbClient
+        initialState={{ ...DEFAULT_MLB_STATE, team: team.id }}
+        summary={summary}
+        initialTeamSnapshot={await getMlbTeamSnapshot(team.id)}
+      />
+    );
+    expect(screen.getByRole("dialog", { name: `${team.name} detail` })).toBeInTheDocument();
+
+    // A link opened this drawer, so there is no board entry under it to go back to.
+    await user.keyboard("{Escape}");
+    expect(mockReplace).toHaveBeenCalledWith("/mlb", { scroll: false });
   });
 
   it("opens a bare wild card link on the wild card races", async () => {
@@ -300,6 +368,28 @@ describe("MlbClient", () => {
     expect(text).not.toMatch(/are on|have the|W5/);
   });
 
+  it("reads as the final table once the season is over and the slate is empty", async () => {
+    const summary = await getMlbSummarySnapshot();
+    const { container } = render(
+      <MlbClient
+        initialState={DEFAULT_MLB_STATE}
+        summary={{ ...summary, recentGames: [], upcomingGames: [] }}
+        initialTeamSnapshot={await getMlbTeamSnapshot(DEFAULT_MLB_STATE.team)}
+      />
+    );
+
+    expect(container.querySelector(".sb-state")).toHaveTextContent("Off-season");
+    expect(container.querySelector(".sb-state")).toHaveAttribute("data-state", "off");
+    expect(screen.getByRole("heading", { level: 2, name: "Final standings" })).toBeInTheDocument();
+    expect(container.querySelector(".sb-summary")?.textContent).toMatch(/finished with the best record/);
+    expect(container.querySelector(".sb-source")).toHaveTextContent(
+      `The ${summary.season} season is over, so these are its final standings.`
+    );
+    expect(container).not.toHaveTextContent(/tonight|Regular season/);
+    fireEvent.click(screen.getByRole("tab", { name: "Games" }));
+    expect(screen.getByText(/season is over, so no games are on the schedule/)).toBeVisible();
+  });
+
   it("writes the summary as a race during the regular season", async () => {
     const summary = await getMlbSummarySnapshot();
     const { container } = render(
@@ -336,7 +426,7 @@ describe("MlbClient", () => {
 
     // The button's name replaces the mark printed inside it, so the row says it again.
     const rowOf = (name: string) =>
-      within(screen.getByRole("button", { name: `Show ${name} details` }).closest("tr")!);
+      within(teamButton(name).closest("tr")!);
     expect(rowOf(leader.name).getByText("Leads the division")).toBeInTheDocument();
     expect(rowOf(holder.name).getByText("Holds a wild card slot")).toBeInTheDocument();
   });
@@ -359,9 +449,9 @@ describe("MlbClient", () => {
     const view = render(ui());
 
     // No drawer is open on a plain visit, so no team reads as pressed.
-    expect(screen.queryAllByRole("button", { name: /^Show .+ details$/, pressed: true })).toHaveLength(0);
+    expect(screen.queryAllByRole("button", { name: /, show .+ details$/, pressed: true })).toHaveLength(0);
 
-    const opener = screen.getByRole("button", { name: `Show ${team.name} details` });
+    const opener = teamButton(team.name);
     await user.click(opener);
     view.rerender(ui());
 
@@ -383,7 +473,7 @@ describe("MlbClient", () => {
     const ui = () => <MlbClient initialState={DEFAULT_MLB_STATE} summary={summary} initialTeamSnapshot={null} />;
     const view = render(ui());
 
-    await user.click(screen.getByRole("button", { name: `Show ${team.name} details` }));
+    await user.click(teamButton(team.name));
     view.rerender(ui());
     await screen.findByRole("dialog", { name: `${team.name} detail` });
 
@@ -435,7 +525,7 @@ describe("MlbClient", () => {
     const ui = () => <MlbClient initialState={initialState} summary={summary} initialTeamSnapshot={null} />;
     const view = render(ui());
 
-    await user.click(screen.getByRole("button", { name: `Show ${team.name} details` }));
+    await user.click(teamButton(team.name));
     initialState = { view: "all", team: team.id };
     view.rerender(ui());
     await screen.findByRole("dialog", { name: `${team.name} detail` });

@@ -188,6 +188,37 @@ describe("ScorePoolsClient pick sheet", () => {
     expect(submissions["fx-b"].submittedAt).not.toBe("");
   });
 
+  it("leaves games past their lock time out of a save", async () => {
+    const user = userEvent.setup();
+    const soon = fixture({ id: "fx-soon", homeTeam: "Eastport", awayTeam: "Westbrook", kickoff: isoFromNow(20 * 60 * 1000) });
+    seedStore([pool()]);
+    const { unmount } = renderClient(liveSnapshot([soon, upcomingA]));
+    await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
+    expect(Object.keys(readStore().pools[0].submissions)).toEqual(["fx-a"]);
+    expect(screen.getByRole("status")).toHaveTextContent("Saved. The tracker scores these as results come in.");
+    unmount();
+
+    resetStore();
+    seedStore([pool()]);
+    renderClient(liveSnapshot([soon]));
+    await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
+    expect(readStore().pools[0].submissions).toEqual({});
+    expect(screen.getByRole("status")).toHaveTextContent("Nothing saved. Every game here has passed its lock time.");
+  });
+
+  it("says so on the sheet when every sample game has locked", () => {
+    const sampleLeague = (fixtures: ReturnType<typeof fixture>[]) =>
+      snapshot([league({ key: "sample-cup", name: "Sample Cup", sample: true, fixtures })]);
+    const closedLine = /Every sample game has passed its lock time, so no pick can be set, but Detail still shows how each pick was worked out\./;
+    seedStore([pool({ leagueKey: "sample-cup" })]);
+    const { unmount } = renderClient(sampleLeague([fixture({ id: "s-1", kickoff: isoFromNow(20 * 60 * 1000) }), ...playedRound]));
+    expect(within(screen.getByRole("region", { name: "Pick sheet" })).getByText(closedLine)).toBeInTheDocument();
+    unmount();
+
+    renderClient(sampleLeague([fixture({ id: "s-1", kickoff: isoFromNow(20 * 60 * 1000) }), fixture({ id: "s-2", kickoff: isoFromNow(2 * DAY) })]));
+    expect(screen.queryByText(closedLine)).not.toBeInTheDocument();
+  });
+
   it("flags a game past its lock time", () => {
     const soon = fixture({ id: "fx-soon", kickoff: isoFromNow(20 * 60 * 1000) });
     seedStore([pool()]);

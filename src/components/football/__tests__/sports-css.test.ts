@@ -33,6 +33,11 @@ describe("the football sheets", () => {
     }
   );
 
+  it("sports-board.css prints the My teams heading at the board's h3 size, over the workflow sheet's", () => {
+    // project-workflows.css sizes it at one class and one type, so this needs two classes.
+    expect(board).toMatch(/\.sb-root :where\(h3\),\s*\.sb-root \.project-workflow h2 \{\s*font-size: 0\.9375rem;/);
+  });
+
   it("stack the sticky toolbars on the shared token", () => {
     expect(board).not.toMatch(/z-index:\s*\d/);
     expect(league).not.toMatch(/z-index:\s*\d/);

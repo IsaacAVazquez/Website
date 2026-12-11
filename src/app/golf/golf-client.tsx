@@ -2,8 +2,8 @@
 
 import { FollowedPlayers } from "./FollowedPlayers";
 
-import { Fragment, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { Fragment, startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { CircleAlert } from "lucide-react";
 import type {
   GolfLeaderboardEntry,
@@ -291,10 +291,14 @@ function PlayerCards({
   );
 }
 
-export function GolfClient({ initialState, summary, initialPlayerSnapshot }: GolfClientProps) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function GolfClient({ summary, initialPlayerSnapshot }: GolfClientProps) {
   const searchParams = useSearchParams();
-  const hasManagedParams = searchParams.get("view") !== null || searchParams.get("player") !== null;
-  const routeState = hasManagedParams ? normalizeGolfState(searchParams) : initialState;
+  // The URL alone is the state, and a player in it is the open drawer. The
+  // page keeps the props of the last render the server sent, so after Back
+  // `initialState` can still name the player just closed. On the first render
+  // the URL is the server's, so the snapshot it loaded seeds the cache below.
+  const routeState = normalizeGolfState(searchParams);
   const validPlayerIds = useMemo(
     () => new Set(summary.players.map((player) => player.id)),
     [summary.players]
@@ -317,12 +321,21 @@ export function GolfClient({ initialState, summary, initialPlayerSnapshot }: Gol
   const selectedRow = summary.leaderboard.find((row) => row.playerId === selectedPlayerId) ?? null;
 
   const pushHref = useRouteSync(GOLF_ROUTE, desiredHref);
-  // The player drawer starts open only for a link that names a player, and
-  // after that only `handlePlayerChange` opens it. It holds the player that
-  // was asked for and waits for the route to reach them, so it never shows
-  // the last one.
-  const [drawerPlayerId, setDrawerPlayerId] = useState<string | null>(canonicalPlayerParam);
-  const isDrawerOpen = drawerPlayerId !== null && drawerPlayerId === selectedPlayerId;
+  const router = useRouter();
+  const isDrawerOpen = canonicalPlayerParam !== null;
+  // A drawer this page pushed closes by going back, so no second copy of the
+  // board is left in the history, and one a link opened closes in place.
+  // ponytail: the ref does not survive a reload, so a pushed drawer closed after one is replaced instead.
+  const pushedDrawerRef = useRef(false);
+  // history.back() lands later, and a second close before it would leave the page.
+  const closingRef = useRef(false);
+  useEffect(() => {
+    const landed = () => {
+      closingRef.current = false;
+    };
+    window.addEventListener("popstate", landed);
+    return () => window.removeEventListener("popstate", landed);
+  }, []);
   // The board prints its first BOARD_LIMIT players. A link to a player further
   // down starts on the whole field, so their row is on the board.
   const selectedIndex = summary.leaderboard.findIndex((row) => row.playerId === selectedPlayerId);
@@ -382,8 +395,20 @@ export function GolfClient({ initialState, summary, initialPlayerSnapshot }: Gol
   }
 
   function handlePlayerChange(playerId: string) {
-    setDrawerPlayerId(playerId);
+    pushedDrawerRef.current = true;
     navigate({ view: routeState.view, player: playerId });
+  }
+
+  function closeDrawer() {
+    if (closingRef.current) return;
+    if (pushedDrawerRef.current) {
+      closingRef.current = true;
+      window.history.back();
+    } else {
+      startTransition(() =>
+        router.replace(buildGolfHref({ view: routeState.view, player: null }, searchParams), { scroll: false })
+      );
+    }
   }
 
   const onViewTabKey = useTablistKeyboard(GOLF_VIEW_OPTIONS, handleViewChange);
@@ -513,7 +538,7 @@ export function GolfClient({ initialState, summary, initialPlayerSnapshot }: Gol
         <DetailDrawer
           open={isDrawerOpen}
           title={selectedRow.playerName}
-          onClose={() => setDrawerPlayerId(null)}
+          onClose={closeDrawer}
           resetKey={selectedRow.playerId}
           testId="golf-selected-player"
         >

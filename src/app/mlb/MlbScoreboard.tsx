@@ -84,7 +84,6 @@ export function MlbScoreboard({ boards, selectedId, onSelect }: MlbScoreboardPro
                           onClick={() => onSelect(team.id)}
                           aria-pressed={isSelected}
                           aria-haspopup="dialog"
-                          aria-label={`Show ${team.fullName} details`}
                         >
                           <span className="mlb-code">{team.code}</span>
                           <span className="mlb-name">{team.name}</span>
@@ -93,8 +92,10 @@ export function MlbScoreboard({ boards, selectedId, onSelect }: MlbScoreboardPro
                               {mark}
                             </abbr>
                           ) : null}
+                          {/* The name starts with what the row prints, so a voice user can say "TB". */}
+                          <span className="sr-only">, show {team.fullName} details</span>
                         </button>
-                        {/* The button's label replaces its content, so the mark is said again outside it. */}
+                        {/* The mark is a code, so its words are said after the button. */}
                         {markTitle ? <span className="sr-only">{markTitle}</span> : null}
                       </td>
                       <td className="mlb-num">{team.record}</td>
