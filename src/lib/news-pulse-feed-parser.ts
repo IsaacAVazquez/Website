@@ -12,11 +12,23 @@ function normalizeWhitespace(value: string): string {
 }
 
 const MARKUP_TAG = /<\/?[a-z][^>]*>/i;
+/** Marks where a paragraph, list item, or line ended, until the blocks are joined. */
+const BLOCK_END = "\u2029";
 
 function textOf(markup: string): string {
-  // A space ahead of block ends keeps paragraphs from running together.
-  const spaced = markup.replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi, " $&");
-  return load(`<root>${spaced}</root>`).root().text();
+  const marked = markup.replace(/<\/(p|div|li|h[1-6])>|<br\s*\/?>/gi, `${BLOCK_END}$&`);
+  return load(`<root>${marked}</root>`).root().text();
+}
+
+/**
+ * Joins the blocks with a full stop where one ends without punctuation of its
+ * own, so list items and paragraphs don't run together into one sentence.
+ */
+function joinBlocks(text: string): string {
+  const blocks = text.split(BLOCK_END).map(normalizeWhitespace).filter(Boolean);
+  return blocks
+    .map((block, index) => (index < blocks.length - 1 && !/[.!?:;…]["”’')\]]*$/.test(block) ? `${block}.` : block))
+    .join(" ");
 }
 
 function decodeMarkup(value: string): string {
@@ -25,7 +37,7 @@ function decodeMarkup(value: string): string {
   const text = textOf(normalizedValue);
   // Some feeds (the Guardian's) entity-escape their HTML, so one pass leaves
   // literal tags behind as text. Decode once more when that happens.
-  return normalizeWhitespace(MARKUP_TAG.test(text) ? textOf(text) : text);
+  return joinBlocks(MARKUP_TAG.test(text) ? textOf(text) : text);
 }
 
 function getDirectChild(parent: Cheerio<AnyNode>, selector: string): Cheerio<AnyNode> {
@@ -63,8 +75,13 @@ function normalizeCategory(value: string): string {
 }
 
 function normalizeDescription(...values: string[]): string {
-  const description = values.find((value) => normalizeWhitespace(value).length > 0) ?? "";
-  return normalizeWhitespace(description).slice(0, DESCRIPTION_LIMIT);
+  const description = normalizeWhitespace(values.find((value) => normalizeWhitespace(value).length > 0) ?? "");
+  if (description.length <= DESCRIPTION_LIMIT) return description;
+  // Cut at the last word boundary that leaves room for the ellipsis, so a
+  // summary never stops partway through a word.
+  const space = description.lastIndexOf(" ", DESCRIPTION_LIMIT - 1);
+  const kept = space > 0 ? description.slice(0, space) : description.slice(0, DESCRIPTION_LIMIT - 1);
+  return `${kept.replace(/[\s.,;:!?-]+$/, "")}…`;
 }
 
 function buildArticle(

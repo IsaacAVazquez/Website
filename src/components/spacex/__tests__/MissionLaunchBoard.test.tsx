@@ -89,4 +89,13 @@ describe("MissionLaunchBoard", () => {
     expect(screen.getByRole("button", { name: "Starship" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getAllByTestId(/^mission-card-/)).toHaveLength(1);
   });
+
+  it("names each mission card by the words it prints", () => {
+    render(board([makeLaunch("a", "Falcon 9 Block 5", true)], "upcoming"));
+
+    const card = screen.getByTestId("mission-card-a");
+    expect(card).not.toHaveAttribute("aria-label");
+    // The name runs in the order the card prints, from status to "Preview".
+    expect(card).toHaveAccessibleName(/^Upcoming Flight #1 · Falcon 9 Block 5 Mission a Launchpad .* Preview$/);
+  });
 });

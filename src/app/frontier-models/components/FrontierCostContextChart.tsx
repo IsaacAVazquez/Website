@@ -122,12 +122,22 @@ export function FrontierCostContextChart({
       const kept = ticks.filter((value) => keep.includes(leadingDigit(value)));
       return kept.length >= 2 ? kept : ticks;
     };
+    // Rounding prints a narrow domain's neighbouring ticks with the same text
+    // ($4 at 3.6, 1.1M at 1.05M), so keep only the ticks whose label reads
+    // back as their own value.
+    const exact = (ticks: number[], format: (value: number) => string, parse: (label: string) => number) =>
+      ticks.filter((value) => Math.abs(parse(format(value)) - value) <= value * 1e-9);
+    const formatContext = (value: number) => formatTokenCount(value);
+    const parseContext = (label: string) =>
+      parseFloat(label) * (label.endsWith("M") ? 1_000_000 : label.endsWith("K") ? 1_000 : 1);
+    const formatPrice = (value: number) => `$${value.toFixed(value < 1 ? 2 : 0)}`;
+    const parsePrice = (label: string) => parseFloat(label.slice(1));
     const xAxis = axisBottom(xScale)
-      .tickValues(pick(xScale.ticks(), [1, 2, 5]))
-      .tickFormat((value) => formatTokenCount(Number(value)));
+      .tickValues(pick(exact(xScale.ticks(), formatContext, parseContext), [1, 2, 5]))
+      .tickFormat((value) => formatContext(Number(value)));
     const yAxis = axisLeft(yScale)
-      .tickValues(pick(yScale.ticks(), [1, 3]))
-      .tickFormat((value) => `$${Number(value).toFixed(Number(value) < 1 ? 2 : 0)}`);
+      .tickValues(pick(exact(yScale.ticks(), formatPrice, parsePrice), [1, 3]))
+      .tickFormat((value) => formatPrice(Number(value)));
 
     // A sub-decade log domain makes d3 ignore the tick count hint and label
     // every mantissa step, which overlaps at phone width. Thinning to every

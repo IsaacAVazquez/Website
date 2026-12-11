@@ -60,6 +60,17 @@ it("still selects a station from a pointer click on its dot", () => {
   expect(onSelect).toHaveBeenCalledWith("s2");
 });
 
+it("brings the board back into view after a pick on the map below it", () => {
+  const onSelect = jest.fn();
+  const { container } = renderSignature({ onSelect });
+  const display = container.querySelector<HTMLElement>(".c97-transit-board-inner")!;
+  display.getBoundingClientRect = () => ({ top: -662 }) as DOMRect;
+  display.scrollIntoView = jest.fn();
+  fireEvent.click(container.querySelectorAll('svg[role="img"] g')[1]);
+  expect(onSelect).toHaveBeenCalledWith("s2");
+  expect(display.scrollIntoView).toHaveBeenCalledWith({ block: "start" });
+});
+
 it("shows a late train's delay on the platform board", () => {
   renderSignature({ stationBoard: board(180) });
   expect(screen.getByText(/3 min late/i)).toBeInTheDocument();
@@ -316,11 +327,11 @@ describe("the board's rows", () => {
     expect(screen.getByText("Yellow line · Platform 2 · 8 cars")).toBeInTheDocument();
   });
 
-  it("read as one sentence to a screen reader, line and platform included", () => {
+  it("read as one sentence to a screen reader, in the order the row prints its words", () => {
     renderSignature({ stationBoard: servedBoard([5], new Date().toISOString()) });
     expect(
       screen.getByRole("button", {
-        name: "Yellow line to Antioch, in 5 min, platform 2, 8 cars. Show this line on the map.",
+        name: "Antioch, 5 min, Yellow line, Platform 2, 8 cars. Show this line on the map.",
       })
     ).toBeInTheDocument();
   });
@@ -333,7 +344,7 @@ describe("the board's rows", () => {
     expect(screen.getByText("Yellow line · Platform 2 · 1 car")).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
-        name: "Yellow line to Antioch, in 5 min, platform 2, 1 car. Show this line on the map.",
+        name: "Antioch, 5 min, Yellow line, Platform 2, 1 car. Show this line on the map.",
       })
     ).toBeInTheDocument();
   });

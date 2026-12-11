@@ -18,7 +18,9 @@ interface EarthquakeSignatureProps {
 const W = 1000;
 const TRACE_BASE = 128;
 const TRACE_AMP = 112;
-const TRACE_H = 204;
+/** Tall enough that the axis labels sit clear of the deepest downward lobe (0.4 of TRACE_AMP). */
+const TRACE_H = 218;
+const AXIS_Y = TRACE_BASE + 80;
 const PLOT_TOP = 6;
 const PLOT_H = 440;
 /** The plot crops to 75°N to 60°S, where nearly every recorded quake falls. */
@@ -109,7 +111,7 @@ export function EarthquakeSignature({ quakes, spikes, strongest: dayStrongest, s
         <text
           key={hour}
           x={(hour / 24) * W}
-          y={TRACE_BASE + 66}
+          y={AXIS_Y}
           textAnchor={hour === 0 ? "start" : hour === 24 ? "end" : "middle"}
           className="eq-axis"
           // The 6h/18h ticks sit close enough to their neighbours that the

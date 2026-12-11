@@ -98,18 +98,17 @@ function FeedBadge({
   );
 }
 
+// `initialState` is left unread on purpose, see the note on `routeState`.
 export function BayAreaTransitClient({
-  initialState,
   summary: initialSummary,
   initialStationBoard,
 }: BayAreaTransitClientProps) {
   const searchParams = useSearchParams();
   const [summary, setSummary] = useState(initialSummary);
-  const hasManagedParams =
-    searchParams.get("view") !== null || searchParams.get("station") !== null;
-  const routeState = hasManagedParams
-    ? normalizeTransitState(searchParams)
-    : initialState;
+  // The URL alone is the state. The page keeps the props of the last render the
+  // server sent, so after Back `initialState` still names the view just left,
+  // and falling back to it wrote that view straight back into the URL.
+  const routeState = normalizeTransitState(searchParams);
 
   const validStationIds = useMemo(
     () => new Set(summary.stations.map((station) => station.id)),

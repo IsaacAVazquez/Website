@@ -384,7 +384,7 @@ function QuakeDetailPanel({ quake, now }: { quake: QuakeEvent | null; now: numbe
     <>
       <div className="eq-detail-head">
         <div className="min-w-0">
-          <h3 className="eq-detail-title">{quake.place}</h3>
+          <h3 className="eq-detail-title" tabIndex={-1}>{quake.place}</h3>
           <p className="eq-muted eq-small">
             {formatTimestamp(quake.time)}
             {now !== null ? <> · {formatTimeAgo(quake.time, now)}</> : null}
@@ -430,18 +430,17 @@ function InlineQuakeDetail({ quake, now }: { quake: QuakeEvent | null; now: numb
   );
 }
 
+// `initialState` is left unread on purpose, see the note on `routeState`.
 export function EarthquakeClient({
-  initialState,
   summary: initialSummary,
 }: EarthquakeClientProps) {
   const searchParams = useSearchParams();
   const [summary, setSummary] = useState(initialSummary);
   const now = useClientNow();
-  const hasManagedParams =
-    searchParams.get("view") !== null || searchParams.get("quake") !== null;
-  const routeState = hasManagedParams
-    ? normalizeEarthquakeState(searchParams)
-    : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the view just left, and writing it would undo the Back.
+  const routeState = normalizeEarthquakeState(searchParams);
 
   const validQuakeIds = useMemo(
     () => new Set(Object.keys(summary.quakeDetails)),
@@ -461,6 +460,8 @@ export function EarthquakeClient({
   // the feed. A linked quake it does not hold stays in the URL until the live
   // read has answered and can say whether the quake exists.
   const [liveSettled, setLiveSettled] = useState(false);
+  // A failed live read leaves the served snapshot on screen, which the stamp says.
+  const [liveFailed, setLiveFailed] = useState(false);
   const urlQuake = canonicalQuakeParam ?? (liveSettled ? null : routeState.quake);
 
   const desiredHref = buildEarthquakeHref(
@@ -476,20 +477,25 @@ export function EarthquakeClient({
 
     async function refreshSummary() {
       controller?.abort();
-      controller = new AbortController();
+      // Held locally, since the next refresh replaces the shared one.
+      const own = new AbortController();
+      controller = own;
 
       try {
         const response = await fetch("/api/earthquake-pulse/summary", {
           cache: "no-store",
-          signal: controller.signal,
+          signal: own.signal,
         });
-        if (!response.ok) return;
+        if (!response.ok) throw new Error(`Summary read failed with ${response.status}`);
         const nextSummary = (await response.json()) as EarthquakeSummary;
         if (active && nextSummary.generatedAt) {
           setSummary(nextSummary);
+          setLiveFailed(false);
         }
       } catch {
-        // Keep the last good summary visible through transient network errors. An abort lands here too.
+        // Keep the last good summary visible through transient network errors.
+        // An abort lands here too, and is not a failed read.
+        if (active && !own.signal.aborted) setLiveFailed(true);
       } finally {
         if (active) setLiveSettled(true);
       }
@@ -541,6 +547,9 @@ export function EarthquakeClient({
     if (!detail) return;
     const { top } = detail.getBoundingClientRect();
     if (top < 0 || top > window.innerHeight - 160) detail.scrollIntoView?.({ block: "center" });
+    // Focus follows the pick, so the next Tab moves on from the detail rather
+    // than from the saved-places list far below it.
+    detail.querySelector<HTMLElement>(".eq-detail-title")?.focus({ preventScroll: true });
   }, [canonicalQuakeParam]);
 
   const listForView =
@@ -590,6 +599,8 @@ export function EarthquakeClient({
                   {`USGS Earthquake Hazards Program · feed updated ${formatTimestamp(feedTime)}${
                     summary.feedStatus === "stale-fallback"
                       ? " · USGS could not be reached, so this is the last saved snapshot"
+                      : liveFailed
+                      ? " · the live read failed, so this is the last saved snapshot"
                       : ""
                   }`}
                 </p>
@@ -638,6 +649,8 @@ export function EarthquakeClient({
                         id={`earthquake-tab-${view}`}
                         aria-controls={routeState.view === view ? `earthquake-tabpanel-${view}` : undefined}
                         aria-selected={routeState.view === view}
+                        // One Tab stop for the list; the arrows, Home, and End move between tabs.
+                        tabIndex={routeState.view === view ? 0 : -1}
                         onKeyDown={(event) => onViewTabKey(event, index)}
                         onClick={() => handleViewChange(view)}
                       >
@@ -707,7 +720,7 @@ export function EarthquakeClient({
           </>
         )}
 
-        <SavedPlaces summary={summary} onSelect={(id) => handleSelectQuake(id, true)} />
+        <SavedPlaces summary={summary} formatTime={formatTimestamp} onSelect={(id) => handleSelectQuake(id, true)} />
 
         <p className="eq-source">
           This page reads the public USGS Earthquake Hazards Program feeds each time it loads,

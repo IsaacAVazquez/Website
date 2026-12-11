@@ -122,6 +122,13 @@ describe("BayAreaTransitClient", () => {
     global.fetch = originalFetch;
   });
 
+  it("reads the view from the URL, not from the server's last props", () => {
+    // After Back to the bare URL the props still name the view just left.
+    renderClient({ initialState: { ...DEFAULT_TRANSIT_STATE, view: "advisories" } });
+    const written = [...mockPush.mock.calls, ...mockReplace.mock.calls].map((call) => String(call[0]));
+    expect(written.filter((href) => href.includes("view=advisories"))).toEqual([]);
+  });
+
   it("shows only the title row when there is no transit snapshot yet", () => {
     renderClient({ summary: { ...SUMMARY, system: null } });
     expect(screen.getByText("The transit snapshot is not available yet.")).toBeInTheDocument();

@@ -134,6 +134,21 @@ describe("FrontierCostContextChart", () => {
     expect(hidden.length).toBeGreaterThan(0);
   });
 
+  it("never prints the same tick label twice when one provider narrows the domain", () => {
+    // One model at 1M and $3.50 gives a sub-decade domain on both axes, where
+    // rounding used to print 1.1M three times and $3 at 3.2 and 3.4.
+    const narrow = makeModel({ id: "narrow", name: "Narrow", contextWindow: 1_000_000, inputPricePerMTokens: 1.25, outputPricePerMTokens: 4.25 });
+    render(<FrontierCostContextChart models={[narrow]} selectedModelId={null} onSelectModel={jest.fn()} />);
+
+    const axes = Array.from(document.querySelectorAll("svg > g > g:not(.grid-x)")).filter((axis) => axis.querySelector(".tick"));
+    expect(axes).toHaveLength(2);
+    for (const axis of axes) {
+      const labels = Array.from(axis.querySelectorAll(".tick text")).map((text) => text.textContent);
+      expect(labels.length).toBeGreaterThan(1);
+      expect(new Set(labels).size).toBe(labels.length);
+    }
+  });
+
   it("draws nothing into the svg before the container has a width", () => {
     observedWidth = 0;
     render(<FrontierCostContextChart models={MODELS} selectedModelId={null} onSelectModel={jest.fn()} />);

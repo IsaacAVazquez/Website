@@ -743,7 +743,7 @@ function RecommendationSection({
                     <h3 className="ea-h3">I do not have a reliable answer for this.</h3>
                     <p className="ea-body">
                       The best match stayed below the{" "}
-                      {Math.round(TROUBLESHOOTING_CONFIDENCE_THRESHOLD * 100)}% threshold. I would
+                      {Math.round(TROUBLESHOOTING_CONFIDENCE_THRESHOLD * 100)}/100 threshold. I would
                       send the question and the team context to a person instead of guessing.
                     </p>
                   </>

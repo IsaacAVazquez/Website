@@ -290,6 +290,8 @@ describe("EnablementAssistantClient", () => {
     fireEvent.submit(within(desk).getByLabelText("What is going wrong?").closest("form") as HTMLFormElement);
 
     expect(within(desk).getByRole("heading", { name: "I do not have a reliable answer for this." })).toBeInTheDocument();
+    // The threshold reads on the same /100 scale as the match score above it.
+    expect(desk).toHaveTextContent(/stayed below the \d+\/100 threshold/);
     const handoff = screen.getByRole("region", { name: "Give the central team the context up front." });
     expect(handoff.querySelector("pre")).toHaveTextContent(prompt.question);
   });

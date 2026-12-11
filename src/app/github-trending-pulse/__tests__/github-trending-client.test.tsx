@@ -91,9 +91,20 @@ describe("GitHubTrendingClient", () => {
     mockReplace.mockReset();
   });
 
+  it("shows the default segment type on Back to the bare URL while the server's state still names the one left", () => {
+    // Back keeps the props of the last server render, here the topic view.
+    render(<GitHubTrendingClient initialState={{ ...DEFAULT_GITHUB_TRENDING_STATE, kind: "topic" }} snapshot={snapshot} />);
+
+    const kinds = screen.getByRole("group", { name: "Trend segment type" });
+    expect(within(kinds).getByRole("button", { name: "Language" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(kinds).getByRole("button", { name: "Topic" })).toHaveAttribute("aria-pressed", "false");
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
   it("saves a repository, restores its comparison, and removes it", () => {
     const { unmount } = render(<GitHubTrendingClient initialState={DEFAULT_GITHUB_TRENDING_STATE} snapshot={snapshot} />);
-    fireEvent.click(screen.getByRole("button", { name: "Save openai/fixture" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save to shortlist openai/fixture" }));
+    expect(screen.getByRole("button", { name: "Saved openai/fixture" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("region", { name: "Repository comparison (scrolls sideways)" })).toHaveTextContent("MIT");
     expect(screen.getByRole("region", { name: "Repository comparison (scrolls sideways)" })).toHaveTextContent("+120 over 7 days");
     unmount();
