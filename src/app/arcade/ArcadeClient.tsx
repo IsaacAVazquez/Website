@@ -87,6 +87,8 @@ export default function ArcadeClient() {
   const spawnRoundRef = useRef<() => void>(() => {});
   // The grid disables its cells when a run ends, which drops keyboard focus, so it moves to retry.
   const retryRef = useRef<HTMLButtonElement | null>(null);
+  // Start and retry unmount with the overlay when a run begins, so focus moves to the grid.
+  const boardRef = useRef<HTMLDivElement | null>(null);
 
   const clearTimers = useCallback(() => {
     if (rafRef.current !== null) cancelAnimationFrame(rafRef.current);
@@ -124,6 +126,7 @@ export default function ArcadeClient() {
 
   useEffect(() => {
     if (status === "over") retryRef.current?.focus();
+    if (status === "playing") boardRef.current?.focus({ preventScroll: true });
   }, [status]);
 
   const endRound = useCallback(
@@ -360,7 +363,7 @@ export default function ArcadeClient() {
             </div>
           </div>
 
-          <div className={styles.board} role="group" aria-label="Reactor grid">
+          <div ref={boardRef} className={styles.board} role="group" aria-label="Reactor grid" tabIndex={-1}>
             {Array.from({ length: GRID }, (_, i) => {
               const live = i === liveCell;
               const decoy = i === decoyCell;

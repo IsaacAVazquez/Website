@@ -158,7 +158,7 @@ In the same tracker, the pick that gives your own team four players from one NFL
 
 ## The "-30-" end mark
 
-Every post under /writing but the three with commentary ends with "-30-", the old newsroom sign that a story is over, set in poster type with an overprint shadow. It is a button (`src/components/editorial/ArticleEndMark.tsx`, labelled "What the end mark means"), and pressing it opens a note under the mark that explains the sign, says how long it has been since the page loaded by the tab's own clock ("under a minute", "about 3 minutes", "about an hour"), and links to the next post in the chronology, or says the post is the newest one. Pressing again closes it. The note is a status region, so it announces when it opens.
+Every post under /writing but the three with commentary ends with "-30-", the old newsroom sign that a story is over, set in poster type with an overprint shadow. It is a button (`src/components/editorial/ArticleEndMark.tsx`, labelled "‑30‑, what the end mark means", so the name starts with the mark it shows), and pressing it opens a note under the mark that explains the sign, says how long it has been since the page loaded by the tab's own clock ("under a minute", "about 3 minutes", "about an hour"), and links to the next post in the chronology, or says the post is the newest one. Pressing again closes it. The note is a status region, so it announces when it opens.
 
 ## The 404 note
 

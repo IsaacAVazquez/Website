@@ -1957,15 +1957,18 @@ select.c97-field {
  * A Markdown table scrolls inside the column rather than widening it. It is
  * `.c97-table` without the sticky header, because an article table is short.
  */
+.c97-article-table {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
 .c97-article table {
   display: block;
   width: 100%;
-  overflow-x: auto;
   border-collapse: collapse;
   font-size: var(--c97-fs-small);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
-  scrollbar-width: thin;
 }
 
 .c97-article th,
@@ -1993,6 +1996,15 @@ select.c97-field {
   line-height: var(--c97-lh-body);
   color: var(--c97-ink);
   max-width: var(--c97-column);
+}
+
+/* The base reset drops list markers, and this list is indented for them. */
+ul.c97-list {
+  list-style: disc;
+}
+
+ol.c97-list {
+  list-style: decimal;
 }
 
 .c97-list li + li {
