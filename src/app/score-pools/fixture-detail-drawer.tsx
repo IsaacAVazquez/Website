@@ -227,6 +227,10 @@ export function FixtureDetailDrawer({
     setPickAway("");
   };
 
+  // The highest score the form takes, typed into both fields or already set.
+  const fifteenEach =
+    (pickHome.trim() === "15" && pickAway.trim() === "15") || (myPick?.home === 15 && myPick.away === 15);
+
   const rec = analysis?.recommendation ?? null;
   const topEp = rec ? Math.max(...rec.candidates.map((c) => c.expectedPoints)) : 0;
 
@@ -307,6 +311,12 @@ export function FixtureDetailDrawer({
             {pickError ? (
               <p role="alert" className="text-2xs font-semibold" style={{ marginTop: "var(--c97-sp-0)", color: "var(--c97-negative)" }}>
                 {pickError}
+              </p>
+            ) : null}
+            {/* Listed in docs/EASTER_EGGS.md. */}
+            {fifteenEach ? (
+              <p className="text-2xs text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-0)" }}>
+                Fifteen each is as high as this form goes. I wouldn&apos;t put points on it, but I&apos;d watch that match.
               </p>
             ) : null}
           </section>

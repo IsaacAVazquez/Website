@@ -1,8 +1,8 @@
 # Easter eggs
 
-This is the running list of every hidden or playful thing on the site, meaning anything a visitor can stumble into that the page doesn't announce. Two header components hold most of the site-wide ones, the back room additions mostly live in `src/components/discoveries/`, and the rest are spread across the dashboards and other pages, so without a list it's easy to break one in a redesign or forget it exists. When a change adds, alters, or removes an easter egg, it updates this file too. Last checked against the code on 2026-10-02, and the Konami code and stamp knock entries were checked again on 2026-10-12. The Konami code, humans.txt, and the two kicker note entries were checked again on 2026-10-13, after the fantasy football redesign took the poster type off the two draft trackers' setup titles, so on a fantasy page the code moves only the footer and the build-note strip, where the page has one. Seven more were added on 2026-10-21, the 404 note, the end mark, the homer note, the drill launch, the worn-in stamp, four search answers, and the future vintage. Every entry was checked against the code again on 2026-11-02.
+This is the running list of every hidden or playful thing on the site, meaning anything a visitor can stumble into that the page doesn't announce. Two header components hold most of the site-wide ones, the back room additions mostly live in `src/components/discoveries/`, and the rest are spread across the dashboards and other pages, so without a list it's easy to break one in a redesign or forget it exists. When a change adds, alters, or removes an easter egg, it updates this file too. Last checked against the code on 2026-10-02, and the Konami code and stamp knock entries were checked again on 2026-10-12. The Konami code, humans.txt, and the two kicker note entries were checked again on 2026-10-13, after the fantasy football redesign took the poster type off the two draft trackers' setup titles, so on a fantasy page the code moves only the footer and the build-note strip, where the page has one. Seven more were added on 2026-10-21, the 404 note, the end mark, the homer note, the drill launch, the worn-in stamp, four search answers, and the future vintage. Every entry was checked against the code again on 2026-11-02. Ten more ideas were built on 2026-12-10, which added the splitting tens note, the already there note, the not a recipe answers, the fifteen each note, the printer's slug, the lost feed toast, the hello header, Monet's birthday and the teapot's, and the ISAAC ticker, and put two more scanner addresses on the 404 note.
 
-Most of the site-wide ones mount from the header, which is on every route. `src/components/catalog97/Catalog97Header.tsx` renders `Catalog97Monet` (the painted hovers) and `Catalog97EasterEggs` (the Konami code, the console note, the stamp with its knock and its worn-in count, the proof marks, the safelight, and the tab title). The reduced-motion guard under the Motion heading near the end of `src/app/catalog97.css` cuts every transition and animation inside `.c97-page` to 0.01ms, so each entry below says what's left when motion is reduced.
+Most of the site-wide ones mount from the header, which is on every route. `src/components/catalog97/Catalog97Header.tsx` renders `Catalog97Monet` (the painted hovers and Monet's birthday) and `Catalog97EasterEggs` (the Konami code, the console note, the stamp with its knock and its worn-in count, the proof marks, the safelight, the tab title, the lost feed toast, and the printer's slug). The reduced-motion guard under the Motion heading near the end of `src/app/catalog97.css` cuts every transition and animation inside `.c97-page` to 0.01ms, so each entry below says what's left when motion is reduced.
 
 ## At a glance
 
@@ -42,6 +42,16 @@ Most of the site-wide ones mount from the header, which is on every route. `src/
 | The 404 note | 404 page | Visit `/coffee`, `/admin`, `/dashboard`, `/secret`, or a few others | Yes | `src/components/NotFoundNote.tsx` |
 | Future vintage | `/wine-cellar` | Type a vintage later than this year | Yes | `wine-cellar-client.tsx` |
 | Halftone split | 404 page, some `/writing` cards | Hover a halftone field | No | `catalog97.css` |
+| Splitting tens | `/blackjack-trainer` | Split a pair of tens | Yes | `blackjack-trainer/TableView.tsx` |
+| Already there | `/bay-area-transit` | Choose the same station for both ends of the commute | Yes | `bay-area-transit/CommutePanel.tsx` |
+| Not a recipe | `/recipe-finder` | Search cereal, ice cubes, boiled water, or takeout | Yes | `recipe-finder-client.tsx` |
+| Fifteen each | `/score-pools` | Type 15 into both score fields of a pick | Yes | `fixture-detail-drawer.tsx` |
+| Printer's slug | Every route but `/resume` | Print the page | Yes | `Catalog97EasterEggs.tsx` |
+| Lost the feed | Every route | Lose the connection with the page open | Yes | `Catalog97EasterEggs.tsx` |
+| Hello header | Every page response | Read the response headers | Not applicable | `src/proxy.ts` |
+| Monet's birthday | Header, every route | Visit on 14 November | Yes | `Catalog97Monet.tsx`, Monet block in `catalog97.css` |
+| Teapot's birthday | `/teapot` | Visit on 1 April | Yes | `src/app/teapot/route.ts` |
+| Ticker ISAAC | Stock search on `/investments` and `/investments/before-you-buy` | Search Isaac or Isaac Vazquez | Yes | `investments/StockSearch.tsx` |
 
 ## Portrait painters
 
@@ -162,7 +172,7 @@ Every post under /writing but the three with commentary ends with "-30-", the ol
 
 ## The 404 note
 
-The misprint reads the address it failed on, and a few addresses get a line under the lead (`src/components/NotFoundNote.tsx`, matched on the lower-cased pathname). /coffee, /cafe, /espresso, and /latte say the press can't brew coffee either and link to the teapot. Anything ending in .php, and any address that starts with /admin, /login, /signin, /xmlrpc, or /wp-, which are what scanners try, say there is no back room to log in to. /dashboard without the s points at /dashboards, /home, /index, /index.htm, and /index.html point at the root, /resume/download points at /resume, /secret, /secrets, /hidden, /eggs, and /easter-eggs (with or without the hyphen and the final s) say the eggs don't have an address and link to a search for them, and /404 admits it is a real one. The note also has the résumé line for /cv and /resume.pdf, but nobody sees it there, since the redirects in `next.config.mjs` send /cv to /resume and /resume.pdf to `/Isaac_Vazquez_Resume.pdf` before either address can miss. Everything else gets the ordinary misprint.
+The misprint reads the address it failed on, and a few addresses get a line under the lead (`src/components/NotFoundNote.tsx`, matched on the lower-cased pathname). /coffee, /cafe, /espresso, and /latte say the press can't brew coffee either and link to the teapot. Anything ending in .php, and any address that starts with /admin, /login, /signin, /xmlrpc, /wp-, /.env, or /.git, which are what scanners try, say there is no back room to log in to. The live site already sent /.env and /.git/config to this page with a 404 when I requested them on 2026-12-10, so the two dotfile addresses do reach the note. /dashboard without the s points at /dashboards, /home, /index, /index.htm, and /index.html point at the root, /resume/download points at /resume, /secret, /secrets, /hidden, /eggs, and /easter-eggs (with or without the hyphen and the final s) say the eggs don't have an address and link to a search for them, and /404 admits it is a real one. The note also has the résumé line for /cv and /resume.pdf, but nobody sees it there, since the redirects in `next.config.mjs` send /cv to /resume and /resume.pdf to `/Isaac_Vazquez_Resume.pdf` before either address can miss. Everything else gets the ordinary misprint.
 
 ## Future vintage
 
@@ -171,6 +181,46 @@ In /wine-cellar, typing a vintage later than the current year into the form prin
 ## Halftone split
 
 Hovering a halftone field splits it into blue, vermilion, and saffron dots slightly off register, like a print under a loupe. As of 2026-11-02 it shows on the 404 misprint sheet and on /writing featured cards whose cover isn't a local image. Hover only.
+
+## Splitting tens
+
+In /blackjack-trainer, splitting a pair of tens, meaning any two cards worth ten, adds a line under the verdict that reads "Splitting tens gets a look from everyone at the table, and I'd have kept the 20." The verdict above it still grades the play the way it grades any other. The line belongs to that one decision, so the next decision or the next deal clears it, and no other split gets one. The text is `SPLIT_TENS_NOTE` in `src/app/blackjack-trainer/TableView.tsx`.
+
+## Already there
+
+On /bay-area-transit with Commute view on, choosing the same station for From and To prints "Those are the same station, so you're already there. It's the shortest commute on the map, and there's nothing to reverse." under the fields. The Reverse commute button was already disabled in that state without saying why. The note is a status region, it goes away as soon as the two ends differ, and it never prints before a station is chosen. `src/app/bay-area-transit/CommutePanel.tsx`.
+
+## Not a recipe
+
+In /recipe-finder, searching cereal, ice cubes, boiled water, or takeout replaces "No recipes match these filters." with an answer, like "Cereal is a bowl, the cereal, and then the milk. I didn't write a card for it." The match is on the whole search, lower-cased with repeated spaces collapsed, and the answers live in `NOT_A_RECIPE` in `src/app/recipe-finder/recipe-finder-client.tsx`. The answer prints in the empty state, so each of the four has to miss every recipe, and `recipe-finder-client.test.tsx` fails if a new recipe matches one. Toast, ice, and water were left out for that reason, since on 2026-12-10 they found Avocado Toast, every recipe with rice in it, and the lemonade. In the pantry view with an empty shelf the pantry prompt prints instead.
+
+## Fifteen each
+
+In /score-pools, in a match's detail drawer, typing 15 into both score fields, which is the highest the form takes, prints "Fifteen each is as high as this form goes. I wouldn't put points on it, but I'd watch that match." under the pick, and it stays while 15-15 is the saved pick. It prints on a locked match too, since the fields still take typing there. It states no probability and changes nothing about the pick or the recommendation. `src/app/score-pools/fixture-detail-drawer.tsx`.
+
+## Printer's slug
+
+Printing any page but /resume puts one line of mono type in the top right corner of the first sheet, above the name, that reads "Proof 1 of 1 · isaacvazquez.com/about", ending in the address of the page being printed. It never shows on screen. It sits inside the header's top padding and out of the flow, so it can't add a sheet, and the address comes last so a long one is what the ellipsis cuts. On 2026-12-10 I printed thirteen routes to PDF from Chromium, in portrait and in landscape, with the slug and without it, and the sheet counts matched every time. The same day I printed /about and /wine-cellar from the deploy preview through Playwright's Firefox build and through the system WebKit, with the slug and without it, and those counts matched too. How much of the address fits depends on the page margins. The line first carried a second phrase, "the screen is the final print", and through WebKit with one inch side margins the ellipsis cut the path after three letters on the four routes I tried, so the phrase came out. With the shorter line and the same margins, /about, /fintech-tools/offer-comparison, and /fantasy-football/trade-calculator printed whole, and /fantasy-football/best-ball/draft-tracker, the longest route, lost its last five letters. The Safari app itself was not checked. /resume prints without the header, as a document of its own, so it has no slug. `Catalog97EasterEggs.tsx`, and `.printSlug` in its module.
+
+## Lost the feed
+
+When the browser reports that the connection dropped, a toast reads "Lost the feed" and "Your connection dropped, so the press can't pull anything new. What's already on the page stays put, and this note leaves when the connection comes back." It closes when the connection returns, with its close button or Esc, or after the same 12 seconds as the other toasts, and a different toast that is open when the connection returns stays open. It listens for the window's `offline` and `online` events in `Catalog97EasterEggs.tsx`.
+
+## Hello header
+
+Every page response carries an `X-Hello` header that reads "Thanks for reading the headers. The colophon is at /humans.txt, and /teapot is worth a request too." It is set beside the security headers in `src/proxy.ts`, so it rides on every address the proxy matches, which leaves out `/api/*`, the `/_next` build files, and the favicon. I saw it on the local dev server on 2026-12-10, and it has not been checked behind Netlify and Cloudflare.
+
+## Monet's birthday
+
+On 14 November, Monet's birthday, the header name stays painted all day without a hover, on whichever canvas the time of day picks. The day is read from the visitor's own clock when the page loads. `Catalog97Monet` sets `data-c97-monet-day` on the root element, and the hover rule in `catalog97.css` lists that attribute beside `:hover`, so the attribute stays until the next full page load. With reduced motion the drift stops the way it does on a hover. The paint is for the screen only, so a page printed that day carries the name in its plain ink. On 2026-12-10 I printed /about with the clock set to 14 November from Chromium, Playwright's Firefox build, and the system WebKit, and the name printed in ink in all three.
+
+## Teapot's birthday
+
+On 1 April /teapot adds a line that counts the years since RFC 2324 came out in 1998, so in 2027 it reads "Today is April 1, so the RFC turns 29 today." The day is read from the server's clock in UTC, so in California the line runs from the afternoon of 31 March to the afternoon of 1 April. The route is marked `force-dynamic` so the answer is never stored.
+
+## Ticker ISAAC
+
+Searching exactly Isaac or Isaac Vazquez in the stock search on /investments or /investments/before-you-buy prints "ISAAC isn't listed on any exchange, so there's no quote to pull. The closest thing I have to investor relations is the contact page." under the field, with a link to /contact, in place of the curated tickers hint. The match is `isScoutQuery` in `src/lib/siteDiscoveries.ts`, the same one the scouting report uses. It is a line of text and nothing else, so it selects no symbol, prices nothing, and never touches the holdings. `src/components/investments/StockSearch.tsx`.
 
 ## Close calls that aren't on the list
 

@@ -370,6 +370,7 @@ export function RecipeFinderClient() {
               </p>
             ) : null}
             <ResultsGrid
+              query={query}
               favorites={plan.favorites}
               onSave={toggleSaved}
               onPlan={(id) => {
@@ -518,7 +519,20 @@ function PantryShelf({
   );
 }
 
+/**
+ * Searches for things that aren't recipes. Each one misses every card in the
+ * box, so the empty state answers it. Listed in docs/EASTER_EGGS.md.
+ */
+const NOT_A_RECIPE = new Map([
+  ["cereal", "Cereal is a bowl, the cereal, and then the milk. I didn't write a card for it."],
+  ["ice cubes", "Ice cubes are water, a tray, and about four hours in the freezer. I didn't write a card for those."],
+  ["boiled water", "Boiled water is a pot of water on high heat until it bubbles. I didn't write a card for it."],
+  ["takeout", "Takeout isn't in the recipe box. It wins on prep time, and I can't argue with that."],
+]);
+
 interface ResultsGridProps {
+  /** The search as typed, for the searches that aren't recipes. */
+  query: string;
   favorites: string[];
   onSave: (id: string) => void;
   onPlan: (id: string) => void;
@@ -532,6 +546,7 @@ interface ResultsGridProps {
 }
 
 function ResultsGrid({
+  query,
   favorites,
   onSave,
   onPlan,
@@ -543,6 +558,7 @@ function ResultsGrid({
   onToggleRecipe,
 }: ResultsGridProps) {
   if (matches.length === 0) {
+    const notARecipe = NOT_A_RECIPE.get(query.trim().toLowerCase().replace(/\s+/g, " "));
     return (
       <div className="rf-empty">
         {pantryIsEmpty ? (
@@ -554,10 +570,12 @@ function ResultsGrid({
           </>
         ) : (
           <>
-            <p>No recipes match these filters.</p>
-            <p className="rf-note">
-              Try removing the meal type or adding more pantry items.
-            </p>
+            <p>{notARecipe ?? "No recipes match these filters."}</p>
+            {notARecipe ? null : (
+              <p className="rf-note">
+                Try removing the meal type or adding more pantry items.
+              </p>
+            )}
           </>
         )}
         <button type="button" onClick={onReset} className="c97-btn-ghost">

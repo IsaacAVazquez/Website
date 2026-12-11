@@ -69,4 +69,31 @@ describe("StockSearch suggestion list", () => {
     expect(screen.getByTestId("page-root")).toContainElement(list);
     expect(screen.getByTestId("tool")).not.toContainElement(list);
   });
+
+  it("answers a search for Isaac with a novelty line and never selects a symbol", async () => {
+    const onChange = jest.fn();
+    render(<StockSearch value="NVDA" onChange={onChange} />);
+    await act(async () => {
+      await Promise.resolve();
+    });
+    const field = screen.getByRole("combobox", { name: "Search stock symbol" });
+    const type = (value: string) => {
+      fireEvent.change(field, { target: { value } });
+      act(() => {
+        jest.advanceTimersByTime(250);
+      });
+    };
+
+    type(" Isaac ");
+    expect(screen.getByText(/isn't listed on any exchange/)).toBeVisible();
+    expect(screen.getByRole("link", { name: "contact page" })).toHaveAttribute("href", "/contact");
+    expect(screen.queryByText(/curated set of tickers/)).not.toBeInTheDocument();
+    fireEvent.keyDown(field, { key: "Enter" });
+    expect(onChange).not.toHaveBeenCalled();
+
+    // One letter more is an ordinary miss, with the ordinary hint.
+    type("isaacs");
+    expect(screen.queryByText(/isn't listed on any exchange/)).not.toBeInTheDocument();
+    expect(screen.getByText(/curated set of tickers/)).toBeVisible();
+  });
 });

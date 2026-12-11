@@ -141,6 +141,14 @@ export function CommutePanel({
               Reverse commute
             </button>
           </div>
+          {/* Listed in docs/EASTER_EGGS.md. */}
+          {value.from && value.from === value.to ? (
+            <p role="status">
+              Those are the same station, so you&apos;re already there. It&apos;s
+              the shortest commute on the map, and there&apos;s nothing to
+              reverse.
+            </p>
+          ) : null}
           <p>
             Direction filters BART&apos;s reported North or South trains at the
             selected station. This view does not calculate a route or guarantee

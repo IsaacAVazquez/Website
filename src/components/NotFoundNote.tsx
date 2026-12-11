@@ -26,7 +26,7 @@ const NOTES: ReadonlyArray<{ test: (path: string) => boolean; note: NotFoundNote
   },
   {
     test: (path) =>
-      /\.php$/.test(path) || /^\/(wp-|admin|administrator|login|signin|xmlrpc)/.test(path),
+      /\.php$/.test(path) || /^\/(\.env|\.git|wp-|admin|administrator|login|signin|xmlrpc)/.test(path),
     note: {
       text: "There's no back room to log in to. The site is printed ahead of time and nobody is at the desk.",
     },
