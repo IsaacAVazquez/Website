@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T21:28:28.636Z",
+  "generatedAt": "2026-12-11T02:45:52.849Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -9,9 +9,7 @@
       "upcoming": true,
       "success": null,
       "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-      "dateUtc": "2026-12-10T14:01:00Z",
-      "dateUnix": 1796911260,
-      "dateLocal": "2026-12-10T14:01:00Z",
+      "dateUtc": "2026-12-11T14:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -20,26 +18,15 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
         "article": "https://www.spacex.com/launches/nrol53",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     "nextLaunch": {
@@ -49,9 +36,7 @@
       "upcoming": true,
       "success": null,
       "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-      "dateUtc": "2026-12-10T14:01:00Z",
-      "dateUnix": 1796911260,
-      "dateLocal": "2026-12-10T14:01:00Z",
+      "dateUtc": "2026-12-11T14:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -60,26 +45,15 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
         "article": "https://www.spacex.com/launches/nrol53",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     "fallbackLaunch": {
@@ -90,8 +64,6 @@
       "success": true,
       "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
       "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -100,9 +72,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
       "payloadCount": 32,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -110,16 +80,7 @@
         "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
         "article": "https://www.spacex.com/launches/oneweblaunch21",
         "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
+        "presskit": null
       }
     },
     "heroMode": "next",
@@ -150,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-08T21:28:22.756Z"
+    "generatedAt": "2026-12-11T02:45:45.968Z"
   },
   "upcomingLaunches": [
     {
@@ -160,9 +121,7 @@
       "upcoming": true,
       "success": null,
       "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-      "dateUtc": "2026-12-10T14:01:00Z",
-      "dateUnix": 1796911260,
-      "dateLocal": "2026-12-10T14:01:00Z",
+      "dateUtc": "2026-12-11T14:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -171,26 +130,15 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
         "article": "https://www.spacex.com/launches/nrol53",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -200,9 +148,7 @@
       "upcoming": true,
       "success": null,
       "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-      "dateUtc": "2026-12-13T00:20:00Z",
-      "dateUnix": 1797121200,
-      "dateLocal": "2026-12-13T00:20:00Z",
+      "dateUtc": "2026-12-14T00:11:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -211,9 +157,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -221,16 +165,7 @@
         "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
         "article": "https://www.spacex.com/launches/ussf321",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -240,9 +175,7 @@
       "upcoming": true,
       "success": null,
       "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-16T02:35:00Z",
-      "dateUnix": 1797388500,
-      "dateLocal": "2026-12-16T02:35:00Z",
+      "dateUtc": "2026-12-17T02:21:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -251,9 +184,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -261,28 +192,44 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
+      }
+    },
+    {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": true,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T08:53:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "presskit": null
       }
     },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Starlink Group 15-21",
-      "flightNumber": 758,
+      "flightNumber": 759,
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-18T21:14:00Z",
-      "dateUnix": 1797628440,
-      "dateLocal": "2026-12-18T21:14:00Z",
+      "dateUtc": "2026-12-19T16:35:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -291,9 +238,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -301,28 +246,17 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Starlink Group 15-19",
-      "flightNumber": 759,
+      "flightNumber": 760,
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-21T20:30:00Z",
-      "dateUnix": 1797885000,
-      "dateLocal": "2026-12-21T20:30:00Z",
+      "dateUtc": "2026-12-22T20:16:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -331,9 +265,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -341,28 +273,17 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -371,9 +292,7 @@
       "launchpadLocation": "SpaceX Starbase, TX, USA",
       "patchImage": "/data/spacex/images/c044d36407569003.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 1,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -381,28 +300,17 @@
         "webcast": null,
         "article": "https://www.spacex.com/vehicles/starship/",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/c044d36407569003.png",
-        "patchLarge": "/data/spacex/images/c044d36407569003.png",
-        "flickrOriginal": [
-          "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "c5783e2b-d458-4b99-9936-4043c236190b",
       "name": "SDA Tranche 1 Transport Layer F",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer F is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
@@ -411,9 +319,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -421,28 +327,44 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
+      }
+    },
+    {
+      "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
+      "name": "SDA Tranche 1 Tracking Layer D",
+      "flightNumber": 769,
+      "upcoming": true,
+      "success": null,
+      "details": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
+      "dateUtc": "2026-12-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
+        "presskit": null
       }
     },
     {
       "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
       "name": "NROL-195",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -451,9 +373,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -461,68 +381,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
-        ]
-      }
-    },
-    {
-      "id": "a9ee8337-127d-4f17-9e3a-a07999f80099",
-      "name": "SDA Tranche 1 Tracking Layer D",
-      "flightNumber": 768,
-      "upcoming": true,
-      "success": null,
-      "details": "Tranche 1 Tracking Layer D is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-      "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
-      "datePrecision": "quarter",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
-      "payloadCount": null,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "dca8749f-1552-485a-8061-f1ad79055b8d",
       "name": "SDA Tranche 1 Tracking Layer C",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer C is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
@@ -531,9 +400,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -541,28 +408,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "e61d353c-db55-4a57-8184-0fab187231e6",
       "name": "Globalstar 2-R Mission 2 (x 9)",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -571,9 +427,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -581,68 +435,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Globalstar",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
-      }
-    },
-    {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 768,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Unknown Pad",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
-      "payloadCount": 276,
-      "capsuleCount": 0,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
       "name": "SDA Tranche 1 Transport Layer D",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
@@ -651,9 +454,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -661,28 +462,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "4c78e865-8f03-4f47-a081-b507da270d19",
       "name": "USSF-31",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Classified US Space Force carrying two payloads directly to geostationary orbit.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "year",
       "tbd": true,
       "net": true,
@@ -691,9 +481,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -701,28 +489,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "2d0472b9-463d-49c8-afb1-7925e49a3368",
       "name": "SDA Tranche 1 Tracking Layer A",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
@@ -731,9 +508,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -741,28 +516,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -771,9 +535,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -781,28 +543,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "de3d5d91-f115-4a86-b923-203a91a08735",
       "name": "Axiom Space Mission 5",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -811,9 +562,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": "/data/spacex/images/46273d1610459cce.png",
       "vehicleImage": "/data/spacex/images/77e6ae370a1968ae.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -821,28 +570,17 @@
         "webcast": null,
         "article": "https://www.axiomspace.com/missions/",
         "wikipedia": "https://en.wikipedia.org/wiki/Axiom_Space#Missions",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/46273d1610459cce.png",
-        "patchLarge": "/data/spacex/images/46273d1610459cce.png",
-        "flickrOriginal": [
-          "/data/spacex/images/77e6ae370a1968ae.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -851,9 +589,7 @@
       "launchpadLocation": "Kennedy Space Center, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -861,28 +597,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
       "name": "Amazon Leo (LF-05)",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -891,9 +616,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": 276,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -901,28 +624,17 @@
         "webcast": null,
         "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
       "name": "SDA Tranche 2 Transport Layer C",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -931,9 +643,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -941,28 +651,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
       "name": "SICRAL 3A",
-      "flightNumber": 776,
+      "flightNumber": 777,
       "upcoming": true,
       "success": null,
       "details": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements.",
       "dateUtc": "2027-02-28T00:00:00Z",
-      "dateUnix": 1803772800,
-      "dateLocal": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -971,9 +670,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -981,28 +678,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
       "name": "Transporter 19 (Dedicated SSO Rideshare)",
-      "flightNumber": 776,
+      "flightNumber": 777,
       "upcoming": true,
       "success": null,
       "details": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
       "dateUtc": "2027-02-28T00:00:00Z",
-      "dateUnix": 1803772800,
-      "dateLocal": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -1011,9 +697,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -1021,28 +705,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "3624047e-9891-420b-820f-7db4a7570383",
       "name": "SDA Tranche 2 Transport Layer G",
-      "flightNumber": 776,
+      "flightNumber": 777,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
       "dateUtc": "2027-02-28T00:00:00Z",
-      "dateUnix": 1803772800,
-      "dateLocal": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -1051,9 +724,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -1061,28 +732,17 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
       "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 784,
+      "flightNumber": 785,
       "upcoming": true,
       "success": null,
       "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
       "dateUtc": "2027-03-31T00:00:00Z",
-      "dateUnix": 1806451200,
-      "dateLocal": "2027-03-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
@@ -1091,9 +751,7 @@
       "launchpadLocation": "Kennedy Space Center, FL, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 2,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -1101,16 +759,7 @@
         "webcast": null,
         "article": "https://www.spacex.com/vehicles/starship/",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
+        "presskit": null
       }
     }
   ],
@@ -1123,8 +772,6 @@
       "success": true,
       "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
       "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1133,9 +780,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
       "payloadCount": 32,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1143,16 +788,7 @@
         "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
         "article": "https://www.spacex.com/launches/oneweblaunch21",
         "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1163,8 +799,6 @@
       "success": true,
       "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
       "dateUtc": "2026-12-05T21:00:00Z",
-      "dateUnix": 1796504400,
-      "dateLocal": "2026-12-05T21:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1173,9 +807,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
       "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1183,16 +815,7 @@
         "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
         "article": "https://www.spacex.com/launches/nrol132",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
-        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
-        "flickrOriginal": [
-          "/data/spacex/images/99efe4f506c5afef.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1203,8 +826,6 @@
       "success": true,
       "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
       "dateUtc": "2026-12-04T12:55:00Z",
-      "dateUnix": 1796388900,
-      "dateLocal": "2026-12-04T12:55:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1213,9 +834,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": 2,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1223,16 +842,7 @@
         "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
         "article": "https://www.spacex.com/launches/mdachorus",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1243,8 +853,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
       "dateUtc": "2026-11-30T04:22:05Z",
-      "dateUnix": 1796012525,
-      "dateLocal": "2026-11-30T04:22:05Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1253,9 +861,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1263,16 +869,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1283,8 +880,6 @@
       "success": true,
       "details": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA.",
       "dateUtc": "2026-11-29T15:47:23Z",
-      "dateUnix": 1795967243,
-      "dateLocal": "2026-11-29T15:47:23Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1293,9 +888,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1303,16 +896,7 @@
         "webcast": null,
         "article": "https://www.nasa.gov/mission_pages/station/main/index.html",
         "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Resupply_Services#Commercial_Resupply_Services",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1323,8 +907,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
       "dateUtc": "2026-11-24T16:08:59Z",
-      "dateUnix": 1795536539,
-      "dateLocal": "2026-11-24T16:08:59Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1333,9 +915,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1343,16 +923,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1363,8 +934,6 @@
       "success": true,
       "details": "Fifteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
       "dateUtc": "2026-11-22T12:23:56Z",
-      "dateUnix": 1795350236,
-      "dateLocal": "2026-11-22T12:23:56Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1373,9 +942,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1383,16 +950,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/d82eada65c0c22d6.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1403,8 +961,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
       "dateUtc": "2026-11-21T04:20:35Z",
-      "dateUnix": 1795234835,
-      "dateLocal": "2026-11-21T04:20:35Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1413,9 +969,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/942f9080dcd3372d.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1423,16 +977,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/942f9080dcd3372d.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1443,8 +988,6 @@
       "success": true,
       "details": "15th test flight of the two-stage Starship launch vehicle and 4th flight of Starship V3. Second Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-2) into stable Low Earth Orbit and first ever to attempt returning the Starship 2nd stage back to the launch site.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary test objective on Flight 15 will be executing a successful launch, ascent, stage separation, boostback burn, and landing by pad arms catching. This will also be the 1st Starship V3 booster to attempt returning to its launch site.\r\n\r\nStarship will deliver 26 Starlink V3 satellites to orbit for the second time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
       "dateUtc": "2026-11-13T22:47:36Z",
-      "dateUnix": 1794610056,
-      "dateLocal": "2026-11-13T22:47:36Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1453,9 +996,7 @@
       "launchpadLocation": "SpaceX Starbase, TX, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "crewCount": 0,
       "payloadCount": 3,
-      "capsuleCount": 0,
       "coreCount": 2,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1463,16 +1004,7 @@
         "webcast": null,
         "article": "https://www.spacex.com/vehicles/starship/",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1483,8 +1015,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
       "dateUtc": "2026-11-12T04:36:30Z",
-      "dateUnix": 1794458190,
-      "dateLocal": "2026-11-12T04:36:30Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1493,9 +1023,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1503,16 +1031,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1523,8 +1042,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
       "dateUtc": "2026-11-07T00:48:42Z",
-      "dateUnix": 1794012522,
-      "dateLocal": "2026-11-07T00:48:42Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1533,9 +1050,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1543,16 +1058,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1563,8 +1069,6 @@
       "success": true,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
       "dateUtc": "2026-10-31T04:04:34Z",
-      "dateUnix": 1793419474,
-      "dateLocal": "2026-10-31T04:04:34Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1573,9 +1077,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1583,16 +1085,7 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1603,8 +1096,6 @@
       "success": true,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
       "dateUtc": "2026-10-27T07:25:51Z",
-      "dateUnix": 1793085951,
-      "dateLocal": "2026-10-27T07:25:51Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1613,9 +1104,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1623,16 +1112,7 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1643,8 +1123,6 @@
       "success": true,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
       "dateUtc": "2026-10-23T22:48:44Z",
-      "dateUnix": 1792795724,
-      "dateLocal": "2026-10-23T22:48:44Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1653,9 +1131,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1663,16 +1139,7 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1683,8 +1150,6 @@
       "success": true,
       "details": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.\r\n\r\nThis launch also carries the second demonstration mission for SpaceX’s Project Starfall, which aims to mass-produce reentry capsules designed to autonomously transport valuable customer experiments and other payloads safely back from space to Earth, including for in-orbit manufacturing. \r\n\r\nStarfall is a cylindrical shaped capsule approximately 0.75 meters tall with a diameter of 3.1 meters, weighing approximately 2100 kilograms, and capable of carrying 1000 kilograms of payload. It is designed to be carried on Starship flights.",
       "dateUtc": "2026-10-20T11:04:00Z",
-      "dateUnix": 1792494240,
-      "dateLocal": "2026-10-20T11:04:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1693,9 +1158,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/6337115b056501f2.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1703,16 +1166,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/6337115b056501f2.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1723,8 +1177,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
       "dateUtc": "2026-10-16T00:01:05Z",
-      "dateUnix": 1792108865,
-      "dateLocal": "2026-10-16T00:01:05Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1733,9 +1185,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1743,16 +1193,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1763,8 +1204,6 @@
       "success": true,
       "details": "35th commercial resupply services mission to the International Space Station operated by SpaceX. The flight will be conducted under the second Commercial Resupply Services contract with NASA.\r\n\r\nCargo Dragon 2 brings supplies and payloads, including critical materials to directly support science and research investigations that occur onboard the orbiting laboratory.",
       "dateUtc": "2026-10-13T10:33:44Z",
-      "dateUnix": 1791887624,
-      "dateLocal": "2026-10-13T10:33:44Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1773,9 +1212,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/5efabdd13dfdeda1.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1783,16 +1220,7 @@
         "webcast": null,
         "article": "https://www.nasa.gov/mission_pages/station/main/index.html",
         "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Resupply_Services#Commercial_Resupply_Services",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/5efabdd13dfdeda1.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1803,8 +1231,6 @@
       "success": true,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
       "dateUtc": "2026-10-13T00:28:11Z",
-      "dateUnix": 1791851291,
-      "dateLocal": "2026-10-13T00:28:11Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1813,9 +1239,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "crewCount": 0,
       "payloadCount": 27,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1823,16 +1247,7 @@
         "webcast": null,
         "article": "https://starlink.com",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1843,8 +1258,6 @@
       "success": true,
       "details": "Tranche 1 Transport Layer A is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.\r\n\r\nThis launch carries 21 satellites manufactured by Northrop Grumman.",
       "dateUtc": "2026-10-10T07:39:44Z",
-      "dateUnix": 1791617984,
-      "dateLocal": "2026-10-10T07:39:44Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1853,9 +1266,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": 21,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1863,16 +1274,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1883,8 +1285,6 @@
       "success": true,
       "details": "Classified payload for the US National Reconnaissance Office.",
       "dateUtc": "2026-10-02T03:54:00Z",
-      "dateUnix": 1790913240,
-      "dateLocal": "2026-10-02T03:54:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1893,9 +1293,7 @@
       "launchpadLocation": "Kennedy Space Center, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1903,16 +1301,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1923,8 +1312,6 @@
       "success": true,
       "details": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
       "dateUtc": "2026-10-01T18:32:00Z",
-      "dateUnix": 1790879520,
-      "dateLocal": "2026-10-01T18:32:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1933,9 +1320,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1943,16 +1328,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -1963,8 +1339,6 @@
       "success": true,
       "details": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
       "dateUtc": "2026-10-01T15:10:06Z",
-      "dateUnix": 1790867406,
-      "dateLocal": "2026-10-01T15:10:06Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1973,9 +1347,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -1983,16 +1355,7 @@
         "webcast": null,
         "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
         "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/b210241b31da2900.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -2003,8 +1366,6 @@
       "success": true,
       "details": "14th test flight of the two-stage Starship launch vehicle. 3rd flight of Starship V3 and the first Starship flight to deploy satellites (a group of Starlink satellites known as Starlink Group 31-1) into stable Low Earth Orbit.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 6 orbits around the planet for nearly 10 hours, with splashdown targeted in the Pacific Ocean west of Chile.\r\n\r\nThe booster’s primary test objective on Flight 14 will be executing a successful launch, ascent, stage separation, boostback burn, and landing burn at an offshore landing point in the Gulf.\r\n\r\nStarship will deliver 26 Starlink V3 satellites to orbit for the first time, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation.",
       "dateUtc": "2026-09-28T12:48:59Z",
-      "dateUnix": 1790599739,
-      "dateLocal": "2026-09-28T12:48:59Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2013,9 +1374,7 @@
       "launchpadLocation": "SpaceX Starbase, TX, USA",
       "patchImage": "/data/spacex/images/1927035cad14a77c.png",
       "vehicleImage": "/data/spacex/images/7ed31c88a74f67cd.jpg",
-      "crewCount": 0,
       "payloadCount": 3,
-      "capsuleCount": 0,
       "coreCount": 2,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -2023,16 +1382,7 @@
         "webcast": null,
         "article": "https://www.spacex.com/vehicles/starship/",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/1927035cad14a77c.png",
-        "patchLarge": "/data/spacex/images/1927035cad14a77c.png",
-        "flickrOriginal": [
-          "/data/spacex/images/7ed31c88a74f67cd.jpg"
-        ]
+        "presskit": null
       }
     },
     {
@@ -2043,8 +1393,6 @@
       "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
       "dateUtc": "2026-09-26T14:00:54Z",
-      "dateUnix": 1790431254,
-      "dateLocal": "2026-09-26T14:00:54Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2053,9 +1401,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -2063,16 +1409,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       }
     }
   ],
@@ -2084,9 +1421,7 @@
       "upcoming": true,
       "success": null,
       "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-      "dateUtc": "2026-12-10T14:01:00Z",
-      "dateUnix": 1796911260,
-      "dateLocal": "2026-12-10T14:01:00Z",
+      "dateUtc": "2026-12-11T14:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2095,26 +1430,15 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2kEKJMMMkmNnPq",
+        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
         "article": "https://www.spacex.com/launches/nrol53",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "patchLarge": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 4800,
@@ -2124,13 +1448,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -2277,13 +1598,11 @@
     "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
       "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 768,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit.",
       "dateUtc": "2026-12-31T00:00:00Z",
-      "dateUnix": 1798675200,
-      "dateLocal": "2026-12-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -2292,9 +1611,7 @@
       "launchpadLocation": "SpaceX Starbase, TX, USA",
       "patchImage": "/data/spacex/images/c044d36407569003.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 1,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -2302,16 +1619,7 @@
         "webcast": null,
         "article": "https://www.spacex.com/vehicles/starship/",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/c044d36407569003.png",
-        "patchLarge": "/data/spacex/images/c044d36407569003.png",
-        "flickrOriginal": [
-          "/data/spacex/images/56003ef67adca6f6.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 0,
@@ -2321,13 +1629,10 @@
         "name": "Starship V3",
         "type": "V3",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": null,
         "successRatePct": 100,
         "firstFlight": "2026-05-22",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
         "heightMeters": 124.4,
@@ -2401,13 +1706,11 @@
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 773,
+      "flightNumber": 774,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
       "dateUtc": "2027-01-31T00:00:00Z",
-      "dateUnix": 1801353600,
-      "dateLocal": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -2416,9 +1719,7 @@
       "launchpadLocation": "Kennedy Space Center, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 3,
       "hasExactTime": false,
       "isStaleSchedule": false,
@@ -2426,16 +1727,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/c62ac3115cf4d061.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 0,
@@ -2445,13 +1737,10 @@
         "name": "Falcon Heavy",
         "type": "Heavy",
         "active": true,
-        "boosters": 2,
-        "stages": 3,
         "costPerLaunch": 90000000,
         "successRatePct": 100,
         "firstFlight": "2018-02-06",
         "company": "SpaceX",
-        "country": "USA",
         "description": "The Falcon Heavy is a variant of the Falcon 9 full thrust launch vehicle and consists of a standard Falcon 9 rocket core, with two additional boosters derived from the Falcon 9 first stage.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_Heavy",
         "heightMeters": 70,
@@ -2540,8 +1829,6 @@
       "success": true,
       "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
       "dateUtc": "2026-12-07T15:50:00Z",
-      "dateUnix": 1796658600,
-      "dateLocal": "2026-12-07T15:50:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2550,9 +1837,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "crewCount": 0,
       "payloadCount": 32,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -2560,16 +1845,7 @@
         "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
         "article": "https://www.spacex.com/launches/oneweblaunch21",
         "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 0,
@@ -2579,13 +1855,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -2757,9 +2030,7 @@
       "upcoming": true,
       "success": null,
       "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-      "dateUtc": "2026-12-13T00:20:00Z",
-      "dateUnix": 1797121200,
-      "dateLocal": "2026-12-13T00:20:00Z",
+      "dateUtc": "2026-12-14T00:11:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2768,9 +2039,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -2778,16 +2047,7 @@
         "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
         "article": "https://www.spacex.com/launches/ussf321",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 14400,
@@ -2797,13 +2057,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -2947,9 +2204,7 @@
       "upcoming": true,
       "success": null,
       "details": "Note: USSF official designation is TBD.\r\n\r\nA classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-16T02:35:00Z",
-      "dateUnix": 1797388500,
-      "dateLocal": "2026-12-16T02:35:00Z",
+      "dateUtc": "2026-12-17T02:21:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2958,9 +2213,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -2968,16 +2221,7 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 14400,
@@ -2987,13 +2231,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -3061,8 +2302,6 @@
       "success": true,
       "details": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
       "dateUtc": "2026-12-05T21:00:00Z",
-      "dateUnix": 1796504400,
-      "dateLocal": "2026-12-05T21:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -3071,9 +2310,7 @@
       "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
       "vehicleImage": "/data/spacex/images/99efe4f506c5afef.jpg",
-      "crewCount": 0,
       "payloadCount": null,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -3081,16 +2318,7 @@
         "webcast": "https://x.com/i/broadcasts/2kEmZgyAnXEyJk",
         "article": "https://www.spacex.com/launches/nrol132",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": "/data/spacex/images/4b68ceb67c83d734.png",
-        "patchLarge": "/data/spacex/images/4b68ceb67c83d734.png",
-        "flickrOriginal": [
-          "/data/spacex/images/99efe4f506c5afef.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 14400,
@@ -3100,13 +2328,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -3251,8 +2476,6 @@
       "success": true,
       "details": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery and data sources and provide a new level of near real-time insight and innovative Earth observation services. Operating in a unique mid-inclination orbit, CHORUS will be able to image day or night, regardless of weather conditions, with daily access of up to 95% of the coverage area. From an industry-leading 700km-wide imaging swath down to sub-metre high resolution, CHORUS will provide the most extensive and unrivaled Earth observation radar imaging capacity available on the market in a single mission.\r\n\r\nAlso on board this mission are 2 satellites from ICEYE and PECCY.",
       "dateUtc": "2026-12-04T12:55:00Z",
-      "dateUnix": 1796388900,
-      "dateLocal": "2026-12-04T12:55:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -3261,9 +2484,7 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "crewCount": 0,
       "payloadCount": 2,
-      "capsuleCount": 0,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
@@ -3271,16 +2492,7 @@
         "webcast": "https://x.com/i/broadcasts/2VNlrbYvYNmMgM",
         "article": "https://www.spacex.com/launches/mdachorus",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null,
-        "redditLaunch": null,
-        "redditCampaign": null,
-        "redditMedia": null,
-        "youtubeId": null,
-        "patchSmall": null,
-        "patchLarge": null,
-        "flickrOriginal": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
+        "presskit": null
       },
       "staticFireDateUtc": null,
       "window": 1740,
@@ -3290,13 +2502,10 @@
         "name": "Falcon 9 Block 5",
         "type": "Block 5",
         "active": true,
-        "boosters": 0,
-        "stages": 2,
         "costPerLaunch": 52000000,
         "successRatePct": 100,
         "firstFlight": "2018-05-11",
         "company": "SpaceX",
-        "country": "USA",
         "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
         "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
         "heightMeters": 70,
@@ -3545,6 +2754,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-08T21:28:28.297Z"
+    "generatedAt": "2026-12-11T02:45:52.367Z"
   }
 }
