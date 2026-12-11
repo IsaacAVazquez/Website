@@ -13,11 +13,9 @@ import {
   DEFAULT_INTERCHANGE_TICKET,
   DEFAULT_INTERCHANGE_VOLUME,
 } from "@/lib/interchangeIq";
-import { breakevenScale, feeStatement } from "./feeStatement";
+import { breakevenScale, feeStatement, formatFee as fmtFull } from "./feeStatement";
+import { StatementQuoteComparison } from "./StatementQuoteComparison";
 import "./interchange-iq.css";
-
-const fmtFull = (n: number) =>
-  `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 const fmtVolume = (n: number) =>
   n >= 1000 ? `$${(n / 1000).toFixed(n >= 10_000 ? 0 : 1)}k` : `$${n}`;
@@ -186,6 +184,7 @@ export function InterchangeIQClient() {
             Compare six card processors using the same online or in-person channel. Published flat rates are
             shown first, and you can include assumed custom contracts to explore how a quote would change the costs.
           </p>
+          <a href="#compare-quote" className="iq-link iq-quote-jump">Compare a processor quote</a>
         </header>
 
         <div className="iq-calc">
@@ -455,6 +454,8 @@ export function InterchangeIQClient() {
             ) : null}
           </div>
         </div>
+
+        <StatementQuoteComparison />
 
         <section className="iq-primer" aria-labelledby={`${ids}-primer`}>
           <h2 id={`${ids}-primer`}>How payment processing fees work</h2>
