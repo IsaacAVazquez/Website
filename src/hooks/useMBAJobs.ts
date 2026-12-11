@@ -320,7 +320,12 @@ export function useMBAJobs(options: UseMBAJobsOptions = {}): UseMBAJobsResult {
         setError(null);
       } catch (err) {
         if (!isMountedRef.current || requestIdRef.current !== requestId) return;
-        setError((err as Error)?.message ?? "Failed to load jobs.");
+        // A fetch that never reached the server throws a TypeError whose message is the browser's own.
+        setError(
+          err instanceof TypeError
+            ? "The job feed could not be reached. Check your connection and try again."
+            : ((err as Error)?.message ?? "Failed to load jobs."),
+        );
       } finally {
         if (isMountedRef.current && requestIdRef.current === requestId) {
           setIsLoading(false);

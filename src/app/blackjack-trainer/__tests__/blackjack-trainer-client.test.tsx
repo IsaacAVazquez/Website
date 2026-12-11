@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Card, Rank } from "@/lib/blackjack/cards";
 import { BLACKJACK_PROGRESS_STORAGE_KEY, parseBlackjackProgress } from "@/lib/blackjack/progress";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
@@ -61,6 +61,22 @@ describe("BlackjackTrainerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear the record" }));
     expect(screen.getByText(/Nothing is recorded yet/)).toBeVisible();
     expect(saved().decisions).toBe(0);
+  });
+
+  it("keeps focus on the reset row as it swaps its buttons", async () => {
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Stand/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Progress" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus());
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Reset progress" })).toHaveFocus());
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear the record" }));
+    await waitFor(() => expect(screen.getByText(/Nothing is recorded yet/)).toHaveFocus());
   });
 
   it("plays from the keyboard and keeps the keys quiet on another view", () => {

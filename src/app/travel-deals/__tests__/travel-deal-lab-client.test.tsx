@@ -148,6 +148,13 @@ describe("TravelDealLabClient number fields", () => {
     expect(document.querySelector(".td-savings")).toHaveTextContent("Save $360 for the party (+23%)");
   });
 
+  it("states a fare above typical as a positive share above, never a negative one", () => {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...SAVED_TRIP, travelers: 2, quotedFare: 2340 }));
+    render(<TravelDealLabClient />);
+    expect(document.querySelector(".td-savings")).toHaveTextContent("Over by $780 for the party (50% above typical)");
+    expect(document.querySelector(".td-savings")).not.toHaveTextContent("-");
+  });
+
   it("opens the playbook on six tactics and shows the rest on request", () => {
     render(<TravelDealLabClient />);
     const applyButtons = () => screen.getAllByRole("button", { name: "Mark applied" });

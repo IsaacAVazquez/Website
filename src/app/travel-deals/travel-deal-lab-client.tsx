@@ -295,7 +295,11 @@ export function TravelDealLabClient() {
                   <p className="td-savings">
                     {fare.savings >= 0 ? "Save " : "Over by "}
                     {formatUsd(Math.abs(fare.savings))}
-                    {state.travelers > 1 ? " for the party" : ""} ({formatSignedPercent(fare.savingsPct)})
+                    {state.travelers > 1 ? " for the party" : ""} (
+                    {fare.savings >= 0
+                      ? formatSignedPercent(fare.savingsPct)
+                      : `${Math.round(-fare.savingsPct * 100)}% above typical`}
+                    )
                   </p>
                   <p>{fare.message}</p>
                 </>
