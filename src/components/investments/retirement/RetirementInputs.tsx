@@ -1,7 +1,7 @@
 "use client";
 
 import { Plus, RefreshCw, Trash2, Wallet } from "lucide-react";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import type { UseRetirementPlanReturn } from "@/hooks/useRetirementPlan";
 import type { AccountType, RetirementResult, WithdrawalStrategy } from "@/lib/retirement";
 import { formatCompactCurrency, formatPercent } from "@/lib/retirement";
@@ -46,6 +46,17 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
   } = controller;
 
   const [confirmReset, setConfirmReset] = useState(false);
+  // The holdings table's two-step: focus moves to Cancel while asking and back
+  // to Reset after, since each step swaps the button that had it.
+  const resetRef = useRef<HTMLButtonElement>(null);
+  const cancelResetRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (confirmReset) cancelResetRef.current?.focus();
+  }, [confirmReset]);
+  function closeResetConfirm() {
+    setConfirmReset(false);
+    setTimeout(() => resetRef.current?.focus(), 0);
+  }
 
   const primary = plan.accounts[0];
   const totalBalance = plan.accounts.reduce((s, a) => s + (a.balance || 0), 0);
@@ -82,7 +93,7 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
               className="invest-retire-reset is-confirm"
               onClick={() => {
                 reset();
-                setConfirmReset(false);
+                closeResetConfirm();
               }}
             >
               <RefreshCw size={13} aria-hidden="true" /> Reset plan?
@@ -90,7 +101,8 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
             <button
               type="button"
               className="invest-retire-reset"
-              onClick={() => setConfirmReset(false)}
+              ref={cancelResetRef}
+              onClick={closeResetConfirm}
             >
               Cancel
             </button>
@@ -99,6 +111,7 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
           <button
             type="button"
             className="invest-retire-reset"
+            ref={resetRef}
             onClick={() => setConfirmReset(true)}
           >
             <RefreshCw size={13} aria-hidden="true" /> Reset

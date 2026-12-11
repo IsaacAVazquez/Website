@@ -70,12 +70,13 @@ const FALLBACK_SYMBOLS = [
   "INTC",
 ];
 
+// Sorted by symbol, since the index lists them by sector with no label to say so.
 function useIndexSymbols(): string[] {
-  const [symbols, setSymbols] = useState<string[]>(FALLBACK_SYMBOLS);
+  const [symbols, setSymbols] = useState<string[]>(() => [...FALLBACK_SYMBOLS].sort());
   useEffect(() => {
     getClientInvestmentsIndex()
       .then((data: InvestmentsIndex) => {
-        if (data.symbols?.length > 0) setSymbols(data.symbols);
+        if (data.symbols?.length > 0) setSymbols([...data.symbols].sort());
       })
       .catch(() => {});
   }, []);
@@ -327,7 +328,7 @@ export function ComparisonTab() {
 
   // ── Render ─────────────────────────────────────────────────────────────
   return (
-    <div className="flex flex-col" style={{ rowGap: "var(--c97-sp-3)" }}>
+    <div className="invest-compare flex flex-col" style={{ rowGap: "var(--c97-sp-3)" }}>
       <div className="border border-[var(--c97-rule)] bg-[var(--c97-panel)] p-[var(--c97-sp-2)] sm:p-[var(--c97-sp-2)]">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-end" style={{ gap: "var(--c97-sp-2)" }}>
           <div className="flex flex-col" style={{ gap: "var(--c97-sp-1)" }}>
@@ -391,7 +392,7 @@ export function ComparisonTab() {
             />
           </div>
 
-          <div className="c97-columns">
+          <div className="c97-columns invest-compare-tables">
             <ComparisonMetricTable
               title="Valuation"
               rows={valuationRows}

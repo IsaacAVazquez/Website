@@ -132,6 +132,21 @@ describe("PortfolioStatsGrid", () => {
     expect(cell("Top-3 concentration").value).toBe("20.0%");
   });
 
+  it("prints a dash and the reason for concentration when no holding has a price", () => {
+    const holdings = ["A", "B"].map((symbol) => holding({ symbol, priceSource: "costBasis", allocationPercent: 50 }));
+    render(<PortfolioStatsGrid summary={summary} holdings={holdings} />);
+    expect(cell("Positions").sub).toBe("— in top three · needs a quote");
+    expect(cell("Top-3 concentration").value).toBe("—");
+    expect(cell("Top-3 concentration").sub).toBe("Needs a quote");
+  });
+
+  it("gives the cost basis a compact form and keeps the full figure in its title", () => {
+    render(<PortfolioStatsGrid summary={{ ...summary, totalCost: 1238167.89 }} holdings={[holding({ symbol: "AAPL" })]} />);
+    const value = screen.getByTitle("$1,238,167.89");
+    expect(value).toHaveAttribute("data-compact", "$1.24M");
+    expect(value.textContent).toBe("$1,238,167.89");
+  });
+
   it("leaves holdings with no allocation out of the top holding", () => {
     const holdings = [
       holding({ symbol: "NULL", allocationPercent: null }),

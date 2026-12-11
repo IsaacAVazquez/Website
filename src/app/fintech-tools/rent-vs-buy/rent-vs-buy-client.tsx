@@ -161,10 +161,12 @@ function NumberField({
   // The typed text stays local until it parses, so clearing a field to retype it
   // no longer snaps to the stored minimum on the first keystroke.
   const [draft, setDraft] = useState<string | null>(null);
-  // The store clamps an out-of-range value, and the field snaps to it on blur,
-  // so say so while the typed value is still showing.
+  // While the typed value is out of range the model keeps the last value in
+  // range, so a price typed from scratch (8, 85, 850) never flips the verdict.
+  // On blur the store clamps it and the field snaps to the limit.
   const typed = draft !== null && draft.trim() !== "" ? Number(draft) : NaN;
-  const outOfRange = Number.isFinite(typed) && (typed < min || (max !== undefined && typed > max));
+  const inRange = (n: number) => n >= min && (max === undefined || n <= max);
+  const outOfRange = Number.isFinite(typed) && !inRange(typed);
   const hintId = `${id}-hint`;
   const rangeId = `${id}-range`;
   const describedBy = [hint ? hintId : null, outOfRange ? rangeId : null].filter(Boolean).join(" ") || undefined;
@@ -189,9 +191,12 @@ function NumberField({
           onChange={(event) => {
             const next = event.target.value;
             setDraft(next);
-            if (next.trim() !== "" && Number.isFinite(Number(next))) onChange(Number(next));
+            if (next.trim() !== "" && Number.isFinite(Number(next)) && inRange(Number(next))) onChange(Number(next));
           }}
-          onBlur={() => setDraft(null)}
+          onBlur={() => {
+            if (outOfRange) onChange(typed);
+            setDraft(null);
+          }}
         />
         {suffix ? <span aria-hidden="true">{suffix}</span> : null}
       </span>
@@ -217,6 +222,8 @@ export function RentVsBuyClient() {
   // Each NumberField keeps a local draft while typing, so Reset remounts the
   // fields to drop any draft still showing a value the store no longer holds.
   const [resetKey, setResetKey] = useState(0);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const resetButtonRef = useRef<HTMLButtonElement>(null);
   const ids = useId();
 
   // A printed scenario needs every input on it, so the closed groups open for
@@ -265,16 +272,36 @@ export function RentVsBuyClient() {
           <section className="rvb-inputs" aria-labelledby={`${ids}-numbers`}>
             <div className="rvb-section-head">
               <h2 id={`${ids}-numbers`}>Your numbers</h2>
-              <button
-                type="button"
-                className="rvb-reset"
-                onClick={() => {
-                  reset();
-                  setResetKey((current) => current + 1);
-                }}
-              >
-                Reset
-              </button>
+              {/* Reset asks first, as the budget planner's Reset month does. One button asks
+                  and then confirms, so focus stays on it, and Cancel hands focus back. */}
+              <span className="rvb-reset-group">
+                <button
+                  ref={resetButtonRef}
+                  type="button"
+                  className="rvb-reset"
+                  onClick={() => {
+                    if (confirmReset) {
+                      reset();
+                      setResetKey((current) => current + 1);
+                    }
+                    setConfirmReset(!confirmReset);
+                  }}
+                >
+                  {confirmReset ? "Reset all inputs?" : "Reset"}
+                </button>
+                {confirmReset ? (
+                  <button
+                    type="button"
+                    className="rvb-reset"
+                    onClick={() => {
+                      setConfirmReset(false);
+                      resetButtonRef.current?.focus();
+                    }}
+                  >
+                    Cancel
+                  </button>
+                ) : null}
+              </span>
             </div>
             {/* Keyed on the rows and not the section, so Reset keeps keyboard focus when the fields remount. */}
             <div key={resetKey}>

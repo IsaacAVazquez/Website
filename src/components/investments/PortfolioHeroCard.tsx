@@ -30,6 +30,8 @@ interface Props {
   marketStatus: string;
   hasLiveQuotes: boolean;
   allQuotesLive: boolean;
+  /** Every holding is valued at cost, so the all-time return has no price behind it. */
+  allAtCost?: boolean;
 }
 
 const RANGES = [
@@ -49,6 +51,7 @@ export function PortfolioHeroCard({
   marketStatus,
   hasLiveQuotes,
   allQuotesLive,
+  allAtCost = false,
 }: Props) {
   // null = automatic: the narrowest range with at least two saved points.
   // History only records a point on days the page is visited, so a fixed 1M
@@ -346,7 +349,7 @@ export function PortfolioHeroCard({
           )}
           <span className="muted">·</span>
           <span className="muted">
-            {formatPercent(summary.totalGainLossPercent)} all time
+            {allAtCost ? "— all time · needs a quote" : `${formatPercent(summary.totalGainLossPercent)} all time`}
           </span>
         </div>
 

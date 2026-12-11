@@ -33,6 +33,12 @@ describe("DataFreshnessIndicator", () => {
     expect(screen.getByText("Market quote 30m ago")).toBeInTheDocument();
   });
 
+  it("says no live quotes when the live mode has no timestamp", () => {
+    render(<DataFreshnessIndicator lastUpdated={null} mode="live" />);
+
+    expect(screen.getByText("No live quotes")).toBeInTheDocument();
+  });
+
   it("uses an explicit date label for historical price timestamps", () => {
     render(
       <DataFreshnessIndicator

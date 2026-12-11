@@ -123,7 +123,7 @@ describe("BudgetPlannerClient", () => {
     const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
     render(<BudgetPlannerClient />);
 
-    await user.type(screen.getByLabelText("New category name"), "Travel");
+    await user.type(screen.getByLabelText("New envelope name"), "Travel");
     await user.click(screen.getByRole("button", { name: "Add category" }));
 
     const travelNameInput = screen.getByLabelText("Category name for Travel");
@@ -183,6 +183,72 @@ describe("BudgetPlannerClient", () => {
     await user.click(screen.getByRole("button", { name: "Delete Groceries run expense" }));
 
     expect(screen.queryAllByText("Groceries run")).toHaveLength(0);
+  });
+
+  // A write that removes or disables the focused control used to drop focus
+  // to the page, so a keyboard user started over from the top each time.
+  it("keeps keyboard focus on the task after each add, save, delete, and reset step", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    render(<BudgetPlannerClient />);
+    const amount = screen.getByLabelText("Expense amount");
+    const note = screen.getByLabelText("Expense note");
+
+    await user.type(amount, "20");
+    await user.type(note, "Coffee");
+    await user.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(amount).toHaveFocus();
+    await user.type(amount, "35");
+    await user.type(note, "Lunch");
+    await user.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(amount).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Edit Coffee expense" }));
+    await user.click(screen.getByRole("button", { name: "Save expense" }));
+    expect(amount).toHaveFocus();
+
+    // A deleted row hands focus to the row left beside it, then to Amount once the ledger is empty.
+    await user.click(screen.getByRole("button", { name: "Delete Coffee expense" }));
+    expect(screen.getByRole("button", { name: "Edit Lunch expense" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Delete Lunch expense" }));
+    expect(amount).toHaveFocus();
+
+    const names = screen.getAllByLabelText(/^Category name for /);
+    await user.click(screen.getByRole("button", { name: "Delete Housing" }));
+    expect(names[1]).toHaveFocus();
+
+    // Reset month asks on the same button, and Cancel hands focus back to it.
+    await user.click(screen.getByRole("button", { name: "Reset month" }));
+    expect(screen.getByRole("button", { name: "Reset month?" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByRole("button", { name: "Reset month" })).toHaveFocus();
+  });
+
+  it("turns back a second envelope with a name already in use", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    render(<BudgetPlannerClient />);
+    const field = screen.getByLabelText("New envelope name");
+
+    await user.type(field, " housing ");
+    expect(screen.getByText("You already have a Housing envelope.")).toBeVisible();
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    await user.click(screen.getByRole("button", { name: "Add category" }));
+
+    expect(screen.getAllByLabelText(/^Category name for Housing$/i)).toHaveLength(1);
+  });
+
+  it("keeps a typed negative income on screen with a note and leaves the saved income alone", () => {
+    render(<BudgetPlannerClient />);
+    const income = screen.getByLabelText("Monthly income");
+    fireEvent.change(income, { target: { value: "5200" } });
+
+    fireEvent.change(income, { target: { value: "-100" } });
+    expect(income).toHaveValue(-100);
+    expect(screen.getByText("Income can't be negative.")).toBeVisible();
+    expect(JSON.parse(localStorage.getItem(BUDGET_PLANNER_STORAGE_KEY) || "{}")["2026-04"].income).toBe(5200);
+
+    fireEvent.blur(income);
+    expect(income).toHaveValue(5200);
+    expect(screen.queryByText("Income can't be negative.")).toBeNull();
   });
 
   it("lets a category name stay blank while retyping and commits it on blur", async () => {
