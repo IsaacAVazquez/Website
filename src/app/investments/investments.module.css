@@ -593,7 +593,9 @@
 /* The empty row spans a table wider than a phone, so its sentence would run
    past the scroller. It holds to the visible width and stays put when the
    table scrolls sideways. */
-.terminalScope :global(.invest-holdings-scroll) { container-type: inline-size; }
+/* Positioned, so the screen-reader-only header in the last column is clipped by this
+   scroller and does not widen the page on a phone. */
+.terminalScope :global(.invest-holdings-scroll) { container-type: inline-size; position: relative; }
 .terminalScope :global(.invest-holdings) tbody td:global(.invest-empty-row) > div {
   position: sticky;
   left: var(--c97-sp-2);
