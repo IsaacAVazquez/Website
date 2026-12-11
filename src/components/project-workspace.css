@@ -116,7 +116,7 @@
   background: var(--c97-ink);
   color: var(--c97-surface);
 }
-.pw-root .pw-primary:hover {
+.pw-root .pw-primary:hover:not(:disabled) {
   background: var(--c97-ink-2);
 }
 .pw-root .pw-check {

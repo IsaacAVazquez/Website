@@ -19,7 +19,7 @@ test.describe("Personal-interest tools persist state", () => {
     await filter.fill("Modern Art");
 
     const logVisit = page.getByRole("button", {
-      name: /log a visit to museum of modern art/i,
+      name: /log visit to museum of modern art/i,
     });
     await expect(logVisit).toBeVisible();
     await logVisit.click();

@@ -282,8 +282,8 @@ select {
   transition-timing-function: var(--c97-ease);
 }
 
-input:invalid:not(:focus):not(:placeholder-shown),
-textarea:invalid:not(:focus):not(:placeholder-shown) {
+input:user-invalid:not(:focus):not(:placeholder-shown),
+textarea:user-invalid:not(:focus):not(:placeholder-shown) {
   border-color: var(--c97-negative);
 }
 
