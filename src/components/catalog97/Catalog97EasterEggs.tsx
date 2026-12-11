@@ -468,7 +468,7 @@ export function Catalog97EasterEggs() {
   const printSlug =
     pageRoot && pathname !== "/resume" ? (
       <p className={styles.printSlug}>
-        Proof 1 of 1 · the screen is the final print · {window.location.host}
+        Proof 1 of 1 · {window.location.host}
         {pathname}
       </p>
     ) : null;
