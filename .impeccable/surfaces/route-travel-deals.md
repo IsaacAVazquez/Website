@@ -50,3 +50,18 @@ Checked against a production build (`next build --webpack`, served with `next st
 Changed on 2026-10-12 after these checks and not seen in a browser since. The disclosure markers and the top margin over "Where I actually search" are read from the cascade and not measured.
 
 Added later on 2026-10-12, after the browser pass, and not seen in a browser yet. `travel-deals-css.test.ts` pins the rule that keeps an off-step number field's colour and the Budget split table's two phone rules, and the client test's first-visit prompt reads "typical price". The table's fit at 320px is arithmetic from the measured 238px and the 8px and 12px spacing steps (198px at the default budget and 214px at $1,000,000, in 218px). I did not check what a screen reader says about an off-step field, which the browser still counts as invalid.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- 'Over by' line prints a negative percentage (7a-C-005)
+- Remove quote is instant, drops focus, and leaves a stale 'Saved' status (7a-C-006)
+- Phone gauge labels collide and 'Departure' reads as a fare label (7a-C-008)
+
+Still open, with the options for each in the audit document:
+
+- Quote comparison pushes the calculator down the first screen (7a-C-007, my call)
+- Phone gauge labels collide and 'Departure' reads as a fare label (7a-C-008, fixed in part)

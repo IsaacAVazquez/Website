@@ -72,3 +72,23 @@ Not checked: WebKit and Gecko prints, a screen reader, touch devices.
 ### Review fixes, 2026-10-11
 
 PR #584's review changed five things. The groups the print opens now close again on `afterprint`, a cancelled print included. Reset keeps open groups open, since the reset key moved onto the rows inside each group. The chart's top pad is 52px, so the break-even label and an end label can never collide. An engine without `:has()` keeps the input's own focus ring. And the currency formatter sets both fraction-digit bounds. The route's sitemap lastmod and `dateModified` are 2026-10-11.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 33/40 on Nielsen's heuristics before any fix, from the design assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- On a phone the scenario comparison hides its answer columns and breaks headers mid-word (G4-A-042)
+- Reset replaces all nineteen inputs with no confirm or undo (G4-A-043)
+- A partly typed price is computed at the $10,000 floor and flips the verdict (G4-A-044)
+- Saving a scenario confirms far from the button, and an empty name says nothing (G4-A-045)
+- Removing a saved scenario drops focus to the page (G4-A-046)
+- Empty Scenario name field shows the error colour before anything is typed (G4-B-025)
+- Assumptions and limits paragraph runs about 113 characters a line for 14 lines (G4-B-026)
+
+Still open, with the options for each in the audit document:
+
+- The buyer's line starts at $0, so year one shows a jump that is not there (G4-A-041, my call)
+- On a phone the scenario comparison hides its answer columns and breaks headers mid-word (G4-A-042, fixed in part)
+- The scenarios panel is drawn in a different visual language from the rest of the route (G4-A-047, my call)

@@ -40,3 +40,15 @@ First data row (the tower's first driver), page coordinates including the header
 A later pass on 2026-10-12 added the two by two switch under 400px (with a 100px `scroll-margin-top` on the board and the anchors there), the same 56px and 100px margins on every button and link inside the board so a row focused by the keyboard scrolls clear of the switch, the inset focus ring, the phone's team and gain lines, the scroll back to the board on a view switch, and the tower link's new target. I worked those out from the stylesheet and the unit tests and did not run them in a browser, so the figures above describe the page before them.
 
 A third pass on 2026-10-12 added the race strip's scroll on focus, the tower link's own scroll, the name cell's hanging indent, and the half padding under 360px. A browser pass had tried each one in Chromium against a production build as an injected listener or style, and I did not run the written code in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Standings table scroll wrapper has no role, focus, or name (5a-C-011)
+
+Still open, with the options for each in the audit document:
+
+- Off-season page never names the champion (5a-C-012, my call)

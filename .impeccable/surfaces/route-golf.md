@@ -36,3 +36,12 @@ The h1 "PGA Tour Pulse"; the tournament name as an h2; the region "Full leaderbo
 Against a production build the contrast sweep found no failures and the layout sweep 0 fail, with reviews only for wrapped header meta items that start with their separator. The first slat sits at y421 at 1440x900 (y1245 before) and y550 at 390x844 (y1178 before). The first player was the 15th keyboard stop after the two tabs and the board's scroll region, and Enter, Escape, and Space behave as on the other boards.
 
 The view tabs became one keyboard stop later on 2026-10-12, with the arrow keys, Home, and End moving between them, which by count makes the first player the 14th stop. That count, the focus rings, the wrapped names, and the print rules were not measured again in a browser after the change.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 28/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Back cannot close the player drawer and later reopens it (5a-C-008)
+- Your players: 'Not reported' for rounds not yet played, unsorted 161-name picker (5a-C-009)

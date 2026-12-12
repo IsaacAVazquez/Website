@@ -104,3 +104,41 @@ The in-page overlay is blocked by the enforcing CSP in `src/proxy.ts`. As of 202
 ### Corrected facts in this brief
 
 The commands entry above says `critique` has never been run here. It has run twice, on 2026-08-06 at 24/40 and on 2026-09-14 at 25/40 before fixes and 27/40 after. The 2026-08-05 verified state of zero contrast failures no longer held by 2026-09-14, when the soft tier measured 3.95:1 at a 45% mix, and that is fixed at 55%. The pre-fix snapshot measured the 24px h1 under a 34px h2, which does not match the 24 over 20 recorded on 2026-08-05, and this loop did not trace which h2 that was.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/40 on Nielsen's heuristics before any fix, from the design assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Research tabs collapse to 44px on a phone and their labels overlap (G4-A-001)
+- Financial statements show no figures on a phone (G4-A-002)
+- The empty holdings sentence is cut off on a phone (G4-A-003)
+- An invalid edit to a holding is thrown away with no message (G4-A-004)
+- The cost basis stat is truncated to an ellipsis on a six-figure book (G4-A-005)
+- With no quotes the stats contradict the allocation chart (G4-A-006)
+- Focus falls to the page body after a holding is added (G4-A-009)
+- Saved plans and Reset delete with one click and no way back (G4-A-010)
+- 'Change any number below' points the wrong way (G4-A-012)
+- The purchase date field clips its own placeholder and takes a future date (G4-A-013)
+- Compare lists 151 tickers in no order (G4-A-014)
+- 'No data' in the title bar does not say which data (G4-A-015)
+- A zero P/L at cost basis is painted green (G4-A-016)
+- Your position promises the last saved close and prints 'Price unavailable' (G4-A-017)
+- The unsupported-symbol error reads like a caveat (G4-A-018)
+- Export CSV button's accessible name does not contain its visible label (G4-B-004)
+- Retirement verdict figures use an invalid definition list (G4-B-005)
+- Section rail marks Performance as current while Research fills the screen (G4-B-006)
+- Disabled Save plan button loses its label under the pointer (G4-B-007)
+- Stacking and viewport-unit drift from the project route contract (G4-B-008)
+- Row actions column header is empty for axe and the filtered count reads as the portfolio count (G4-B-009)
+- Compare tables scroll sideways by 2 to 24px on a 1440 desktop (G4-B-010)
+- Safari on macOS draws the retirement selects as 18px native menus (G4-B-012)
+- Capital market assumptions source note runs about 199 characters a line (G4-B-013)
+
+Still open, with the options for each in the audit document:
+
+- A change to one retirement age silently rewrites the other two (G4-A-007, my call)
+- The retirement verdict is off screen while its inputs are edited (G4-A-008, my call)
+- A phone shows price and day before the position's value (G4-A-011, my call)
+- Saved plans can share a name and a summary (G4-A-019, needs its own change)

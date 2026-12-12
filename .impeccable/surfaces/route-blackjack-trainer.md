@@ -46,3 +46,17 @@ The shortcut keys are H, S, D, P, R for the five actions, N to deal, and ? for t
 Against a production build (`next build --webpack`, served locally) in Chrome, at 1440x900, 390x844, and 320x740 in both themes. The page has one `h1` and one `main`, no console errors, and no horizontal overflow in the empty, dealt, settled, chart, counting, and progress states. `measurePage` from `scripts/contrastSweep.mjs` found no contrast failures in any of those states in either theme. The Deal button sits at y746 at 1440x900, y936 at 390x844, and y1014 at 320x740, page coordinates with the header included. A reload kept the record. A run of 1,500 random shortcut keys with tab switches every 50 produced no errors.
 
 I did not run `scripts/layoutSweep.mjs` or the Playwright suite, and I did not check Safari's or Firefox's engines, touch devices, or a screen reader.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 32/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Focus drops to the page on every deal and settle, and a deal announces nothing (7b-C-009)
+
+Still open, with the options for each in the audit document:
+
+- Focus drops to the page on every deal and settle, and a deal announces nothing (7b-C-009, fixed in part)
+- On phone the Progress tab wraps alone onto a second row (7b-C-010, my call)
+- The running line says '1 of 1 decisions' and '+1 units' (7b-C-011, held for an open pull request)

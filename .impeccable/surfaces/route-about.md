@@ -87,3 +87,11 @@ The specimen title (`.specimenTitle`, "Specimen / Questions I get asked") was 18
 ## Harden pass, 2026-10-19
 
 **Decision.** The four footnote links (`.ref`, 8px by 44px) stay as they are. They sit inside a sentence, which is the inline exemption in WCAG 2.5.8, and the two ways to widen them both read worse: real inline padding puts a gap between the superscript and the comma that follows it, and a negative-margin extension is not clickable where the following text paints over it. Each note is also reachable through the margin itself and through the "Note n" accessible name. The 2026-10-19 critique's P3 on this is closed as an exemption rather than a fix.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 24/32 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- On a phone a footnote jump has no way back to the sentence (G1-C-011, my call)

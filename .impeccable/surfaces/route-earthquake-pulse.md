@@ -38,3 +38,19 @@ The build-note write-up in `src/constants/caseStudies.ts` called the page "snaps
 Against a production build, the contrast sweep found no failures in either theme and the layout sweep reported 0 fail (the reviews were the plot's sticky offset and the log rows' 8px inset for the selected tint). The trace sits at y337 and the first log row at y694 at 1440x900 (before y843 and y1874), and at y440 and y946 at 390x844 (before y1005 and y1527). A keyboard walk reaches the first tab at the 12th stop, and Enter on Significant pushes `?view=significant`. Under reduced motion nothing animates. A Chromium print is in the G5 scratchpad.
 
 The two scrolls, the row attributes, the unseen h2, the dated Significant rows, the held `quake` id, and the sheet's phone and print changes came after that pass. I checked them in Jest and against the cascade, and I have not seen them in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 31/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Earthquake tablist has no roving tabindex (6a-C-001)
+- Picking a quake from the saved-places list scrolls away but leaves focus behind (6a-C-002)
+- Phone trace spikes run through the axis labels (6a-C-003)
+- Saved-places panel switches the page from UTC to local time (6a-C-004)
+- A failed live read leaves an old snapshot labelled 'Past 24 hours' and 'Now' (6a-C-005)
+
+Still open, with the options for each in the audit document:
+
+- Epicentre plot is a dot field with no map or longitude cue (6a-C-006, my call)

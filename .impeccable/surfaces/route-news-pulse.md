@@ -32,3 +32,17 @@ The client test's tab cases became section cases (no tabs, an old view link keep
 ## Verified state on 2026-10-12
 
 Against a production build, the contrast sweep found no failures in either theme and the layout sweep reported 0 fail (the reviews were last-row counts in the outlet columns, which depend on the pull). The banner headline sits at y392 at 1440x900 and y466 at 390x844, and the coverage matrix at y1365 at 1440 (before, the lead outlet list sat at y1016 and the matrix at y1364 at 1440, and the headlines grid at y1479 at 390). A keyboard walk reaches the lead story's links at the 12th stop and the source filter at the 28th, and Space opens a story's disclosure. Under reduced motion nothing animates. A Chromium print is in the G5 scratchpad.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Headline summaries cut mid-word and run list items together (6a-C-011)
+
+Still open, with the options for each in the audit document:
+
+- Coverage matrix columns are single headline words, not topics (6a-C-010, needs its own change)
+- Outlet columns hold a recency slice, so two outlets show one headline each (6a-C-012, my call)
+- Lead banner can be a video promo that does not name its subject (6a-C-013, my call)

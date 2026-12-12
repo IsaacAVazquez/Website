@@ -50,3 +50,19 @@ First field and first card, page coordinates including the header. The pantry in
 Checked against a production build (`next build --webpack`, served with `next start` on 3810) in Chromium. `scripts/contrastSweep.mjs` reported no failures in either theme, and its `measurePage` run on the seeded states (a saved collection, an opened detail, a filtered view, with every disclosure opened) found none in either theme either. `scripts/layoutSweep.mjs` reported 0 fails across the five G7 routes (the sticky-offset review is the shelf's `top`, which only applies on a window at least 820px tall). The route's e2e specs passed against both the dev server and the production build. A scripted keyboard walk from the page top reached the pantry input first; typing egg and Enter added it with focus kept in the input, and Space on a card's toggle opened its ingredients and steps. Under `prefers-reduced-motion` the shared button transition collapsed to 1e-05s. A Chromium print with `page.pdf()` hid the pantry form, quick adds, search, filters, and toggles, and kept the pantry labels and the cards. I did not check Safari's and Firefox's engines, touch devices, or a screen reader.
 
 The shelf's cap, the label's wrap, the count line's wording and hidden pantry count, the chip's number, and Tab in the pantry field came after this check. I pinned them in the Jest suites and reasoned the two CSS changes from the cascade, and I did not run them in a browser. With the mug cake's oil a staple, that card reads "Missing 7 of 9 ingredients" on an empty pantry where it read 8 of 9.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Card and plan buttons' names do not contain their visible text, and Save flips its name (7b-C-001)
+- Clear pantry and Remove meal have no confirm and no undo (7b-C-003)
+
+Still open, with the options for each in the audit document:
+
+- Card and plan buttons' names do not contain their visible text, and Save flips its name (7b-C-001, fixed in part)
+- Plan meal scrolls to the plan but leaves focus on the card (7b-C-002, held for an open pull request)
+- Clear pantry and Remove meal have no confirm and no undo (7b-C-003, fixed in part)
+- On phone the first recipe card sits past one and a half screens (7b-C-004, my call)

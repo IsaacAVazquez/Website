@@ -30,3 +30,17 @@ Pinned and kept. Every heading the tests and e2e name ("See where the standard i
 Verified state on 2026-10-12, production build. At 1440x900 the first table row is at y590 (before, y3104) and the first failure-log meter at y1441 (before, y1907). At 390x844 the first table row is at y1021 (before, y3436), inside the 1266 budget. `scripts/contrastSweep.mjs` found no failures in either theme and `scripts/layoutSweep.mjs` reported 0 fails, with the scroll-margin reviews being the anchors' deliberate 12px. Route Jest and the e2e specs naming the route passed against dev and production. A keyboard walk reached the view switch seven tabs after the header, Enter opened the team view, and Enter and Space through Continue, Continue, and Build recommendation showed `#recommendation`. Reduced motion left nothing moving, and a Chromium print came out as the title bar, the summary row, and the table.
 
 Not checked. Safari's and Firefox's engines, a screen reader, and touch devices. The inset focus ring on the view switch and the disabled buttons' hover were reasoned from the cascade and had not been seen in a browser when this was written. The "Your teams" view (2026-10-22) and the "/100" score labels (2026-10-22 and 2026-11-02) came after this check.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Adding a second team after a save renames the first one (6b-C-014)
+- Troubleshooting threshold still reads as a percent beside a /100 score (6b-C-015)
+
+Still open, with the options for each in the audit document:
+
+- Phone team table hides adoption status and resolved share (6b-C-016, my call)
+- View and intake answers are not kept in the URL (6b-C-017, my call)

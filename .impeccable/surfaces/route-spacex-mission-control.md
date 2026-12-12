@@ -36,3 +36,18 @@ One client test case changed. The quick-actions case became a check that the mas
 ## Verified state on 2026-10-12
 
 Against a production build, the contrast sweep found no failures in either theme and the layout sweep reported 0 fail (the reviews were the status line's mark inset and the card grid's last row, which depends on the launch count). The masthead sits at y295 and the first mission card at y923 at 1440x900 (before y749 and y2366), and at y496 and y1236 at 390x844 (before y758 and y3149). A keyboard walk reaches Inspect mission at the 13th stop and the first card at the 25th; Enter on a card opens the drawer, and Escape closes it with focus back on the card and the launch out of the URL. Under reduced motion nothing animates. A Chromium print is in the G5 scratchpad.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Back does not close the mission drawer and reopens missions already closed (6b-C-018)
+- Mission card names leave out their visible text (6b-C-019)
+
+Still open, with the options for each in the audit document:
+
+- Card pad and location are cut off on every card (6b-C-020, my call)
+- Empty launch tracker sits between the masthead and the manifest (6b-C-021, my call)
+- Console band and print sheet paint 27 hex values outside the route palette (6b-C-022, my call)

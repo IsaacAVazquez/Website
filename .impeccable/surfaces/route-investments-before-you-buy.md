@@ -68,3 +68,21 @@ The final production build passed in `/private/tmp/before-you-buy-preview`, isol
 The design detector reported 26 advisories, covering the local type scale and rounded controls, with no other findings. Those advisories describe permitted project-route decisions. The finish review inspected the source and six final captures, including light desktop, dark desktop, mobile, expanded editor, viewport preview, and print, and found no remaining material issue. The disabled add button uses full-opacity field and secondary-text colours, and the coverage note includes categories introduced only by an alternative.
 
 Browser verification in this pass used Chromium. WebKit, Gecko, screen-reader use, and physical touch devices have not been verified.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 32/40 on Nielsen's heuristics before any fix, from the design assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Focus falls to the page body after adding or removing a holding (G4-A-021)
+- The purchase amount's accessible name drops its visible label (G4-A-022)
+- A sector's colour follows its rank, so it changes when a holding is edited (G4-A-023)
+- 'Your saved holdings' is disabled with no reason (G4-A-025)
+- Fund coverage note runs about 120 characters a line on desktop (G4-B-016)
+
+Still open, with the options for each in the audit document:
+
+- A ticker typed and tabbed away from is shown but not used (G4-A-020, held for an open pull request)
+- The two purchase columns of the worst-days table are off screen on a phone (G4-A-024, my call)
+- The setup cannot be shared or bookmarked (G4-A-026, my call)
