@@ -222,7 +222,10 @@ export function RentVsBuyClient() {
   // Each NumberField keeps a local draft while typing, so Reset remounts the
   // fields to drop any draft still showing a value the store no longer holds.
   const [resetKey, setResetKey] = useState(0);
-  const [confirmReset, setConfirmReset] = useState(false);
+  // The confirm is armed against the inputs as they stood, so an edit made after
+  // arming disarms it and one later press cannot wipe that edit.
+  const [armedFor, setArmedFor] = useState<typeof input | null>(null);
+  const confirmReset = armedFor === input;
   const resetButtonRef = useRef<HTMLButtonElement>(null);
   const ids = useId();
 
@@ -284,7 +287,7 @@ export function RentVsBuyClient() {
                       reset();
                       setResetKey((current) => current + 1);
                     }
-                    setConfirmReset(!confirmReset);
+                    setArmedFor(confirmReset ? null : input);
                   }}
                 >
                   {confirmReset ? "Reset all inputs?" : "Reset"}
@@ -294,7 +297,7 @@ export function RentVsBuyClient() {
                     type="button"
                     className="rvb-reset"
                     onClick={() => {
-                      setConfirmReset(false);
+                      setArmedFor(null);
                       resetButtonRef.current?.focus();
                     }}
                   >

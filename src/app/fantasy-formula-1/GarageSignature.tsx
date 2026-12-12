@@ -102,6 +102,8 @@ export function GarageSignature({
   const [confirmReset, setConfirmReset] = useState(false);
   const resetRef = useRef<HTMLButtonElement>(null);
   const hasLocks = summary.assets.some((asset) => lockedIds.has(asset.id));
+  // Unlocking every pick while the question is up leaves nothing to ask about.
+  if (confirmReset && !hasLocks) setConfirmReset(false);
   const { spentWidth, overWidth, budgetLineAt, isOver } = layout.budget;
   const valueText = `${formatMoney(summary.totalPrice)} used of ${formatMoney(budget)}${
     isOver ? `, ${formatMoney(summary.totalPrice - budget)} over` : ""
