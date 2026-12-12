@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-11T05:58:38.186Z",
-  "updatedAt": "2026-12-11",
+  "generatedAt": "2026-12-12T01:39:20.405Z",
+  "updatedAt": "2026-12-12",
   "sourceLabel": "ESPN",
   "sourceUrls": {
     "standings": "https://www.espn.com/nba/standings",
@@ -373,17 +373,17 @@
         "division": null,
         "conferenceSeed": 2,
         "position": 2,
-        "wins": 18,
+        "wins": 19,
         "losses": 5,
-        "winPercent": 0.7826087,
-        "gamesBack": 1,
-        "gamesPlayed": 23,
-        "pointsFor": 118.391304,
-        "pointsAgainst": 109.13043,
-        "pointDifferential": 213,
-        "streak": "W6",
+        "winPercent": 0.7916667,
+        "gamesBack": 0.5,
+        "gamesPlayed": 24,
+        "pointsFor": 118.75,
+        "pointsAgainst": 109.291664,
+        "pointDifferential": 227,
+        "streak": "W7",
         "homeRecord": "13-1",
-        "awayRecord": "5-4",
+        "awayRecord": "6-4",
         "lastTen": "8-2"
       },
       {
@@ -396,17 +396,17 @@
         "conferenceSeed": 3,
         "position": 3,
         "wins": 18,
-        "losses": 5,
-        "winPercent": 0.7826087,
-        "gamesBack": 1,
-        "gamesPlayed": 23,
-        "pointsFor": 117.347824,
-        "pointsAgainst": 111.695656,
-        "pointDifferential": 130,
-        "streak": "W2",
-        "homeRecord": "8-2",
+        "losses": 6,
+        "winPercent": 0.75,
+        "gamesBack": 1.5,
+        "gamesPlayed": 24,
+        "pointsFor": 117.416664,
+        "pointsAgainst": 112.041664,
+        "pointDifferential": 129,
+        "streak": "L1",
+        "homeRecord": "8-3",
         "awayRecord": "10-3",
-        "lastTen": "7-3"
+        "lastTen": "6-4"
       },
       {
         "id": "min",
@@ -615,17 +615,17 @@
         "division": null,
         "conferenceSeed": 13,
         "position": 13,
-        "wins": 6,
+        "wins": 7,
         "losses": 18,
-        "winPercent": 0.25,
-        "gamesBack": 13.5,
-        "gamesPlayed": 24,
-        "pointsFor": 109.458336,
-        "pointsAgainst": 114.75,
-        "pointDifferential": -127,
-        "streak": "W1",
+        "winPercent": 0.28,
+        "gamesBack": 13,
+        "gamesPlayed": 25,
+        "pointsFor": 109.88,
+        "pointsAgainst": 114.92,
+        "pointDifferential": -126,
+        "streak": "W2",
         "homeRecord": "3-10",
-        "awayRecord": "3-8",
+        "awayRecord": "4-8",
         "lastTen": "5-5"
       },
       {
@@ -638,15 +638,15 @@
         "conferenceSeed": 14,
         "position": 14,
         "wins": 5,
-        "losses": 17,
-        "winPercent": 0.22727273,
-        "gamesBack": 13.5,
-        "gamesPlayed": 22,
-        "pointsFor": 109.318184,
-        "pointsAgainst": 114.90909,
-        "pointDifferential": -123,
-        "streak": "L2",
-        "homeRecord": "4-6",
+        "losses": 18,
+        "winPercent": 0.2173913,
+        "gamesBack": 14,
+        "gamesPlayed": 23,
+        "pointsFor": 109.478264,
+        "pointsAgainst": 115.434784,
+        "pointDifferential": -137,
+        "streak": "L3",
+        "homeRecord": "4-7",
         "awayRecord": "1-11",
         "lastTen": "1-9"
       },
@@ -686,15 +686,6 @@
     },
     {
       "rank": 2,
-      "name": "Shai Gilgeous-Alexander",
-      "teamId": "okc",
-      "teamAbbreviation": "OKC",
-      "total": 695,
-      "appearances": 22,
-      "perGame": 31.59091
-    },
-    {
-      "rank": 3,
       "name": "Victor Wembanyama",
       "teamId": "sa",
       "teamAbbreviation": "SA",
@@ -703,16 +694,34 @@
       "perGame": 31.565218
     },
     {
+      "rank": 3,
+      "name": "Shai Gilgeous-Alexander",
+      "teamId": "okc",
+      "teamAbbreviation": "OKC",
+      "total": 720,
+      "appearances": 23,
+      "perGame": 31.304348
+    },
+    {
       "rank": 4,
-      "name": "Giannis Antetokounmpo",
-      "teamId": "mia",
-      "teamAbbreviation": "MIA",
-      "total": 569,
-      "appearances": 20,
-      "perGame": 28.45
+      "name": "Scottie Barnes",
+      "teamId": "tor",
+      "teamAbbreviation": "TOR",
+      "total": 493,
+      "appearances": 17,
+      "perGame": 29
     },
     {
       "rank": 5,
+      "name": "Giannis Antetokounmpo",
+      "teamId": "mia",
+      "teamAbbreviation": "MIA",
+      "total": 590,
+      "appearances": 21,
+      "perGame": 28.095238
+    },
+    {
+      "rank": 6,
       "name": "Jayson Tatum",
       "teamId": "bos",
       "teamAbbreviation": "BOS",
@@ -721,49 +730,40 @@
       "perGame": 26.318182
     },
     {
-      "rank": 6,
-      "name": "Jamal Murray",
-      "teamId": "den",
-      "teamAbbreviation": "DEN",
-      "total": 521,
-      "appearances": 20,
-      "perGame": 26.05
-    },
-    {
       "rank": 7,
       "name": "Jalen Brunson",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 594,
-      "appearances": 23,
-      "perGame": 25.826086
+      "total": 616,
+      "appearances": 24,
+      "perGame": 25.666666
     },
     {
       "rank": 8,
-      "name": "Anthony Davis",
-      "teamId": "wsh",
-      "teamAbbreviation": "WSH",
-      "total": 511,
-      "appearances": 20,
-      "perGame": 25.55
+      "name": "Jamal Murray",
+      "teamId": "den",
+      "teamAbbreviation": "DEN",
+      "total": 538,
+      "appearances": 21,
+      "perGame": 25.619047
     },
     {
       "rank": 9,
-      "name": "Donovan Mitchell",
-      "teamId": "cle",
-      "teamAbbreviation": "CLE",
-      "total": 557,
-      "appearances": 22,
-      "perGame": 25.318182
-    },
-    {
-      "rank": 10,
       "name": "Cooper Flagg",
       "teamId": "dal",
       "teamAbbreviation": "DAL",
-      "total": 530,
-      "appearances": 21,
-      "perGame": 25.238094
+      "total": 555,
+      "appearances": 22,
+      "perGame": 25.227272
+    },
+    {
+      "rank": 10,
+      "name": "Donovan Mitchell",
+      "teamId": "cle",
+      "teamAbbreviation": "CLE",
+      "total": 577,
+      "appearances": 23,
+      "perGame": 25.086956
     }
   ],
   "rebounders": [
@@ -772,27 +772,27 @@
       "name": "Karl-Anthony Towns",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 279,
-      "appearances": 21,
-      "perGame": 13.285714
+      "total": 289,
+      "appearances": 22,
+      "perGame": 13.136364
     },
     {
       "rank": 2,
       "name": "Domantas Sabonis",
       "teamId": "sac",
       "teamAbbreviation": "SAC",
-      "total": 276,
-      "appearances": 21,
-      "perGame": 13.142858
+      "total": 289,
+      "appearances": 22,
+      "perGame": 13.136364
     },
     {
       "rank": 3,
       "name": "Giannis Antetokounmpo",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 257,
-      "appearances": 20,
-      "perGame": 12.85
+      "total": 261,
+      "appearances": 21,
+      "perGame": 12.428572
     },
     {
       "rank": 4,
@@ -805,95 +805,95 @@
     },
     {
       "rank": 5,
-      "name": "Nikola Jokic",
-      "teamId": "den",
-      "teamAbbreviation": "DEN",
-      "total": 236,
-      "appearances": 21,
-      "perGame": 11.238095
+      "name": "Walker Kessler",
+      "teamId": "lal",
+      "teamAbbreviation": "LAL",
+      "total": 257,
+      "appearances": 23,
+      "perGame": 11.173913
     },
     {
       "rank": 6,
       "name": "Donovan Clingan",
       "teamId": "por",
       "teamAbbreviation": "POR",
-      "total": 258,
-      "appearances": 23,
-      "perGame": 11.217391
+      "total": 268,
+      "appearances": 24,
+      "perGame": 11.166667
     },
     {
       "rank": 7,
-      "name": "Walker Kessler",
-      "teamId": "lal",
-      "teamAbbreviation": "LAL",
-      "total": 245,
-      "appearances": 22,
-      "perGame": 11.136364
-    },
-    {
-      "rank": 8,
       "name": "Isaiah Hartenstein",
       "teamId": "okc",
       "teamAbbreviation": "OKC",
-      "total": 255,
-      "appearances": 23,
-      "perGame": 11.086957
+      "total": 267,
+      "appearances": 24,
+      "perGame": 11.125
+    },
+    {
+      "rank": 8,
+      "name": "Nikola Jokic",
+      "teamId": "den",
+      "teamAbbreviation": "DEN",
+      "total": 240,
+      "appearances": 22,
+      "perGame": 10.909091
     },
     {
       "rank": 9,
       "name": "Anthony Davis",
       "teamId": "wsh",
       "teamAbbreviation": "WSH",
-      "total": 212,
-      "appearances": 20,
-      "perGame": 10.6
+      "total": 226,
+      "appearances": 21,
+      "perGame": 10.761905
     },
     {
       "rank": 10,
       "name": "Moussa Diabate",
       "teamId": "cha",
       "teamAbbreviation": "CHA",
-      "total": 189,
-      "appearances": 18,
-      "perGame": 10.5
+      "total": 198,
+      "appearances": 19,
+      "perGame": 10.421053
     }
   ],
   "assistLeaders": [
     {
       "rank": 1,
-      "name": "Josh Giddey",
-      "teamId": "chi",
-      "teamAbbreviation": "CHI",
-      "total": 183,
-      "appearances": 20,
-      "perGame": 9.15
-    },
-    {
-      "rank": 2,
       "name": "Trae Young",
       "teamId": "wsh",
       "teamAbbreviation": "WSH",
-      "total": 206,
-      "appearances": 23,
-      "perGame": 8.956522
+      "total": 218,
+      "appearances": 24,
+      "perGame": 9.083333
+    },
+    {
+      "rank": 2,
+      "name": "Josh Giddey",
+      "teamId": "chi",
+      "teamAbbreviation": "CHI",
+      "total": 187,
+      "appearances": 21,
+      "perGame": 8.904762
     },
     {
       "rank": 3,
       "name": "Nikola Jokic",
       "teamId": "den",
       "teamAbbreviation": "DEN",
-      "total": 188,
-      "appearances": 21,
-      "perGame": 8.952381
+      "total": 195,
+      "appearances": 22,
+      "perGame": 8.863636
     },
     {
       "rank": 4,
       "name": "Davion Mitchell",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 195,
-      "appearances": 22,
-      "perGame": 8.863636
+      "total": 200,
+      "appearances": 23,
+      "perGame": 8.695652
     },
     {
       "rank": 5,
@@ -909,48 +909,74 @@
       "name": "Franz Wagner",
       "teamId": "orl",
       "teamAbbreviation": "ORL",
-      "total": 164,
-      "appearances": 21,
-      "perGame": 7.8095236
+      "total": 171,
+      "appearances": 22,
+      "perGame": 7.7727275
     },
     {
       "rank": 7,
-      "name": "Andrew Nembhard",
-      "teamId": "ind",
-      "teamAbbreviation": "IND",
-      "total": 141,
-      "appearances": 19,
-      "perGame": 7.4210525
-    },
-    {
-      "rank": 8,
       "name": "Immanuel Quickley",
       "teamId": "tor",
       "teamAbbreviation": "TOR",
-      "total": 137,
-      "appearances": 19,
-      "perGame": 7.2105265
+      "total": 148,
+      "appearances": 20,
+      "perGame": 7.4
     },
     {
-      "rank": 9,
+      "rank": 8,
       "name": "Alperen Sengun",
       "teamId": "hou",
       "teamAbbreviation": "HOU",
-      "total": 151,
-      "appearances": 21,
-      "perGame": 7.1904764
+      "total": 162,
+      "appearances": 22,
+      "perGame": 7.3636365
+    },
+    {
+      "rank": 9,
+      "name": "Andrew Nembhard",
+      "teamId": "ind",
+      "teamAbbreviation": "IND",
+      "total": 145,
+      "appearances": 20,
+      "perGame": 7.25
     },
     {
       "rank": 10,
-      "name": "Darius Acuff Jr.",
-      "teamId": "sac",
-      "teamAbbreviation": "SAC",
-      "total": 152,
+      "name": "Cooper Flagg",
+      "teamId": "dal",
+      "teamAbbreviation": "DAL",
+      "total": 155,
       "appearances": 22,
-      "perGame": 6.909091
+      "perGame": 7.0454545
     }
   ],
   "recentFixtures": [
+    {
+      "id": "401937117",
+      "utcDate": "2026-12-11T03:30Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "lac",
+        "name": "LA Clippers",
+        "shortName": "Clippers",
+        "abbreviation": "LAC",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
+      },
+      "awayTeam": {
+        "id": "hou",
+        "name": "Houston Rockets",
+        "shortName": "Rockets",
+        "abbreviation": "HOU",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 113,
+        "away": 127
+      }
+    },
     {
       "id": "401937114",
       "utcDate": "2026-12-11T03:00Z",
@@ -1184,65 +1210,13 @@
         "home": 103,
         "away": 114
       }
-    },
-    {
-      "id": "401937108",
-      "utcDate": "2026-12-11T00:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "orl",
-        "name": "Orlando Magic",
-        "shortName": "Magic",
-        "abbreviation": "ORL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
-      },
-      "awayTeam": {
-        "id": "chi",
-        "name": "Chicago Bulls",
-        "shortName": "Bulls",
-        "abbreviation": "CHI",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
-      },
-      "score": {
-        "winner": "AWAY_TEAM",
-        "home": 101,
-        "away": 106
-      }
     }
   ],
   "upcomingFixtures": [
     {
-      "id": "401937117",
-      "utcDate": "2026-12-11T03:30Z",
-      "status": "STATUS_IN_PROGRESS",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "lac",
-        "name": "LA Clippers",
-        "shortName": "Clippers",
-        "abbreviation": "LAC",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
-      },
-      "awayTeam": {
-        "id": "hou",
-        "name": "Houston Rockets",
-        "shortName": "Rockets",
-        "abbreviation": "HOU",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
-      },
-      "score": {
-        "winner": null,
-        "home": 111,
-        "away": 127
-      }
-    },
-    {
       "id": "401909456",
       "utcDate": "2026-12-12T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_END_PERIOD",
       "matchday": null,
       "stage": "NBA Cup",
       "homeTeam": {
@@ -1261,8 +1235,8 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 28,
+        "away": 21
       }
     },
     {
@@ -1466,6 +1440,32 @@
         "shortName": "Hawks",
         "abbreviation": "ATL",
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910098",
+      "utcDate": "2026-12-13T20:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "bkn",
+        "name": "Brooklyn Nets",
+        "shortName": "Nets",
+        "abbreviation": "BKN",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
+      },
+      "awayTeam": {
+        "id": "bos",
+        "name": "Boston Celtics",
+        "shortName": "Celtics",
+        "abbreviation": "BOS",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
       },
       "score": {
         "winner": null,
@@ -2067,7 +2067,7 @@
         "pointsFor": 506,
         "pointsAgainst": 548
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "mil": {
       "team": {
@@ -2359,7 +2359,7 @@
         "pointsFor": 593,
         "pointsAgainst": 605
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "chi": {
       "team": {
@@ -2651,7 +2651,7 @@
         "pointsFor": 532,
         "pointsAgainst": 559
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "cle": {
       "team": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 536,
         "pointsAgainst": 609
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "bos": {
       "team": {
@@ -3094,7 +3094,7 @@
         {
           "id": "401909456",
           "utcDate": "2026-12-12T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_END_PERIOD",
           "matchday": null,
           "stage": "NBA Cup",
           "homeTeam": {
@@ -3113,8 +3113,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 28,
+            "away": 21
           }
         },
         {
@@ -3235,7 +3235,7 @@
         "pointsFor": 563,
         "pointsAgainst": 526
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "lac": {
       "team": {
@@ -3251,6 +3251,32 @@
         "primaryColor": "12173f"
       },
       "recentFixtures": [
+        {
+          "id": "401937117",
+          "utcDate": "2026-12-11T03:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "awayTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 113,
+            "away": 127
+          }
+        },
         {
           "id": "401937100",
           "utcDate": "2026-12-07T00:00Z",
@@ -3354,61 +3380,9 @@
             "home": 105,
             "away": 103
           }
-        },
-        {
-          "id": "401909335",
-          "utcDate": "2026-11-28T02:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "awayTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 104,
-            "away": 105
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401937117",
-          "utcDate": "2026-12-11T03:30Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "awayTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910102",
           "utcDate": "2026-12-14T00:00Z",
@@ -3463,7 +3437,7 @@
         },
         {
           "id": "401910134",
-          "utcDate": "2026-12-19T00:00Z",
+          "utcDate": "2026-12-19T01:00Z",
           "status": "STATUS_SCHEDULED",
           "matchday": null,
           "stage": "Regular Season",
@@ -3512,22 +3486,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910168",
+          "utcDate": "2026-12-22T03:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "awayTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "wins": 1,
         "losses": 4,
-        "pointsFor": 537,
-        "pointsAgainst": 533
+        "pointsFor": 546,
+        "pointsAgainst": 555
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "mem": {
       "team": {
@@ -3819,7 +3819,7 @@
         "pointsFor": 474,
         "pointsAgainst": 500
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 555,
         "pointsAgainst": 549
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "mia": {
       "team": {
@@ -4339,7 +4339,7 @@
         },
         {
           "id": "401910134",
-          "utcDate": "2026-12-19T00:00Z",
+          "utcDate": "2026-12-19T01:00Z",
           "status": "STATUS_SCHEDULED",
           "matchday": null,
           "stage": "Regular Season",
@@ -4403,7 +4403,7 @@
         "pointsFor": 603,
         "pointsAgainst": 567
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "cha": {
       "team": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 544,
         "pointsAgainst": 557
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 591,
         "pointsAgainst": 561
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "sac": {
       "team": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 515,
         "pointsAgainst": 566
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "ny": {
       "team": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 554,
         "pointsAgainst": 587
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 573,
         "pointsAgainst": 561
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "orl": {
       "team": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 547,
         "pointsAgainst": 499
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 561,
         "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "bkn": {
       "team": {
@@ -6739,7 +6739,7 @@
         "pointsFor": 577,
         "pointsAgainst": 543
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 539,
         "pointsAgainst": 593
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "ind": {
       "team": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 601,
         "pointsAgainst": 550
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "no": {
       "team": {
@@ -7615,7 +7615,7 @@
         "pointsFor": 580,
         "pointsAgainst": 587
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "det": {
       "team": {
@@ -7907,7 +7907,7 @@
         "pointsFor": 523,
         "pointsAgainst": 506
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "tor": {
       "team": {
@@ -8135,7 +8135,7 @@
         },
         {
           "id": "401910139",
-          "utcDate": "2026-12-19T00:30Z",
+          "utcDate": "2026-12-19T00:00Z",
           "status": "STATUS_SCHEDULED",
           "matchday": null,
           "stage": "Regular Season",
@@ -8199,7 +8199,7 @@
         "pointsFor": 588,
         "pointsAgainst": 574
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "hou": {
       "team": {
@@ -8215,6 +8215,32 @@
         "primaryColor": "ce0e2d"
       },
       "recentFixtures": [
+        {
+          "id": "401937117",
+          "utcDate": "2026-12-11T03:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "awayTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 113,
+            "away": 127
+          }
+        },
         {
           "id": "401937096",
           "utcDate": "2026-12-06T20:30Z",
@@ -8318,61 +8344,9 @@
             "home": 131,
             "away": 93
           }
-        },
-        {
-          "id": "401909323",
-          "utcDate": "2026-11-26T01:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "awayTeam": {
-            "id": "phx",
-            "name": "Phoenix Suns",
-            "shortName": "Suns",
-            "abbreviation": "PHX",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 116,
-            "away": 104
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401937117",
-          "utcDate": "2026-12-11T03:30Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "awayTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910101",
           "utcDate": "2026-12-13T23:00Z",
@@ -8476,6 +8450,32 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910150",
+          "utcDate": "2026-12-20T20:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "tor",
+            "name": "Toronto Raptors",
+            "shortName": "Raptors",
+            "abbreviation": "TOR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+          },
+          "awayTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -8488,10 +8488,10 @@
         ],
         "wins": 5,
         "losses": 0,
-        "pointsFor": 597,
-        "pointsAgainst": 526
+        "pointsFor": 608,
+        "pointsAgainst": 535
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "sa": {
       "team": {
@@ -8642,7 +8642,7 @@
         {
           "id": "401909456",
           "utcDate": "2026-12-12T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_END_PERIOD",
           "matchday": null,
           "stage": "NBA Cup",
           "homeTeam": {
@@ -8661,8 +8661,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 28,
+            "away": 21
           }
         },
         {
@@ -8783,7 +8783,7 @@
         "pointsFor": 609,
         "pointsAgainst": 559
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "phx": {
       "team": {
@@ -9075,7 +9075,7 @@
         "pointsFor": 529,
         "pointsAgainst": 561
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 567,
         "pointsAgainst": 560
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "min": {
       "team": {
@@ -9659,7 +9659,7 @@
         "pointsFor": 564,
         "pointsAgainst": 537
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "por": {
       "team": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 517,
         "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "gs": {
       "team": {
@@ -10179,7 +10179,7 @@
         },
         {
           "id": "401910139",
-          "utcDate": "2026-12-19T00:30Z",
+          "utcDate": "2026-12-19T00:00Z",
           "status": "STATUS_SCHEDULED",
           "matchday": null,
           "stage": "Regular Season",
@@ -10243,7 +10243,7 @@
         "pointsFor": 571,
         "pointsAgainst": 569
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     },
     "wsh": {
       "team": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 536,
         "pointsAgainst": 573
       },
-      "generatedAt": "2026-12-11T05:58:38.186Z"
+      "generatedAt": "2026-12-12T01:39:20.405Z"
     }
   }
 }
