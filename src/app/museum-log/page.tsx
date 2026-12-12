@@ -5,7 +5,7 @@ import { MuseumLogClient } from "./museum-log-client";
 import { normalizeMuseumState } from "./museum-log-state";
 
 /** The day the page's own design last changed; a later snapshot refresh moves the date past it. */
-const REDESIGNED_ON = "2026-11-03";
+const COPY_UPDATED_ON = "2026-12-11";
 
 /** The later of two ISO day keys, which compare as strings. */
 function latestDate(a: string, b: string) {
@@ -17,7 +17,7 @@ export const metadata = constructMetadata({
   description:
     "A Letterboxd-style museum tracker. Browse a curated catalog, read curator reviews, save museums to your watchlist, and log visits with personal ratings.",
   canonicalUrl: "/museum-log",
-  dateModified: latestDate(museumSnapshot.generatedAt.slice(0, 10), REDESIGNED_ON),
+  dateModified: latestDate(museumSnapshot.generatedAt.slice(0, 10), COPY_UPDATED_ON),
 });
 
 interface MuseumLogPageProps {

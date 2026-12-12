@@ -19,7 +19,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "investment-analytics-platform",
     title: "Investment Analytics Platform",
     description:
-      "Full-stack investment platform reading committed snapshots of a Yahoo Finance dataset, with Finnhub quotes. Portfolio tracking, gain/loss analytics, and side-by-side stock comparison with 30+ metrics.",
+      "Full-stack investment platform reading committed snapshots of a Yahoo Finance dataset, with Finnhub quotes. Portfolio tracking, gain/loss analytics, and side-by-side comparison of two stocks across 14 metrics.",
     role: "Full-Stack Developer & Designer",
     timeline: "2025",
     tools: ["Next.js", "TypeScript", "Finnhub API", "Tailwind CSS"],
@@ -37,7 +37,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "before-you-buy",
     title: "Before You Buy",
     description:
-      "A product concept for Google Finance where you can edit your portfolio and compare two purchases using the same amount, with changes in concentration and historical market behavior shown together.",
+      "An independent product concept for Google Finance where you can edit your portfolio and compare two purchases using the same amount, with changes in concentration and historical market behavior shown together.",
     role: "Product Concept, Design & Build",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "React", "Portfolio Analytics"],
@@ -193,8 +193,8 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
       "Curated restaurant map across ten cities, from Austin to Tokyo, filterable by city, curator, and cuisine, for sending friends a single deep-linkable shortlist.",
     role: "Product Builder & Designer",
     timeline: "2026",
-    tools: ["Next.js", "TypeScript", "SVG", "Editorial UX"],
-    metrics: "12 curated stops · 4 neighborhoods · Deep-linkable filters",
+    tools: ["Next.js", "TypeScript", "Leaflet", "Editorial UX"],
+    metrics: "54 curated stops · 10 cities · Deep-linkable filters",
     link: "/food-map",
 
     overview: {
@@ -296,7 +296,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     role: "Product Designer & Developer",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "D3.js", "Tailwind CSS"],
-    metrics: "9 models · 7 providers · curated weekly",
+    metrics: "15 models · 7 providers · curated by hand",
     link: "/frontier-models",
 
     overview: {
@@ -513,7 +513,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "polling-aggregator",
     title: "Polling Aggregator",
     description:
-      "Political polling aggregator tracking presidential approval, the generic congressional ballot, and key 2026 Senate and governor race polls in a deep-linkable dashboard.",
+      "Political polling aggregator tracking presidential approval, the generic congressional ballot, and every 2026 Senate and governor race with a recent poll in a deep-linkable dashboard.",
     role: "Full-Stack Developer & Designer",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "Polling data", "Snapshot pipeline"],
@@ -522,7 +522,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
 
     overview: {
       summary:
-        "I built a polling aggregator that combines presidential approval, the generic ballot, and competitive 2026 Senate and governor races into one snapshot-driven dashboard.",
+        "I built a polling aggregator that combines presidential approval, the generic ballot, and every 2026 Senate and governor race with a recent poll into one snapshot-driven dashboard.",
     },
   },
 

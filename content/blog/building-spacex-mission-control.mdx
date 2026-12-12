@@ -2,7 +2,7 @@
 title: "Building SpaceX Mission Control to Turn Public Launch Data Into a Mission Board"
 excerpt: "I built SpaceX Mission Control because most public API demos stop at retrieval. Here's what it took to turn flat launch data into a navigable, relationship-aware mission board."
 publishedAt: "2026-04-02"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Product Design"
 tags: ["Product Design", "Dashboard Design", "SpaceX", "API Design", "Data Product", "Next.js", "User Experience"]
 featured: false
@@ -20,7 +20,7 @@ seo:
 
 If you want to try the product before reading the breakdown, open [SpaceX Mission Control](/spacex-mission-control).
 
-Public APIs make it easy to access data. They do not automatically make that data feel usable. That gap is what this project explores. I wanted to turn public SpaceX launch data into something that felt closer to an operational board than a generic API demo. The result is a mission-control-style product with a clear next-launch focus, a browsable launch board, and deep-linked detail panels that stay aware of the relationships between launches, rockets, payloads, capsules, crew, and launch pads.
+Public APIs make it easy to access data, but they do not automatically make that data feel usable, and that gap is what this project explores. I wanted to turn public SpaceX launch data into something that felt closer to an operational board than a generic API demo. The result is a mission-control-style product with a clear next-launch focus, a browsable launch board, and deep-linked detail panels that stay aware of the relationships between launches, rockets, payloads, capsules, crew, and launch pads.
 
 ## The problem with most public-data demos
 
@@ -30,7 +30,7 @@ For a subject like spaceflight, the data is inherently relational. A launch mean
 
 ## Why the experience starts with the next launch
 
-The first major decision was to center the interface on the next launch rather than treat all launches as equal. That mirrors how people naturally approach this category. Most users do not arrive asking for an abstract database browse. They want to know what is happening next, when it happens, and why it matters.
+The first major decision was to center the interface on the next launch rather than treat all launches as equal. That mirrors how people naturally approach this category. Most users arrive wanting to know what is happening next, when it happens, and why it matters, more than they want to browse a database of launches.
 
 By giving the next launch a dedicated hero treatment, the product establishes a useful hierarchy, putting immediate mission awareness first, broader board browsing next, and deep detail exploration after that. This is a product-design decision as much as a layout decision. It tells the user where to start.
 
@@ -40,7 +40,7 @@ The launch board is designed to feel like a working surface, not a passive archi
 
 One of the most important interaction decisions in the project is that mission detail is deep-linkable through route state. That means a specific launch and panel can be shared or revisited directly instead of existing only as transient UI state. It makes the experience more useful for exploration because the user can hold onto a meaningful point inside the product. Deep linking is often undervalued in dashboard-style projects. Here it matters because the detail panel is where the relationships between entities become legible.
 
-The most important technical choice underneath the product is relationship-aware normalization. The UI should not make users think in raw API fragments. It should present a mission as a connected object, showing what rocket is involved, which payloads are attached, whether crew or capsules matter, where the mission launches, and how it fits into a larger launch story. That translation layer is what turns "API integration" into product behavior.
+The most important technical choice underneath the product is relationship-aware normalization. The UI should present a mission as a connected object rather than make users think in raw API fragments, showing what rocket is involved, which payloads are attached, whether crew or capsules matter, where the mission launches, and how it fits into a larger launch story. That translation layer is what turns "API integration" into product behavior.
 
 ## Why this needed to feel like a product, not a demo
 

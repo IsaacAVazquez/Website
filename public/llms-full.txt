@@ -12,7 +12,7 @@
 
 ---
 
-## Biography & Recruiting Context
+## Biography & recruiting context
 
 Isaac Vazquez is a second-year MBA candidate at UC Berkeley Haas, Class of 2027, looking for a full-time role in product management, product marketing, or program management that starts after he graduates in May 2027, and he is interested in consumer tech broadly.
 
@@ -20,7 +20,7 @@ At Civitech, a campaign software company, his QA role grew into product work. He
 
 ---
 
-## Working Principles & Philosophy
+## Working principles & philosophy
 
 ### 1. Check what produces the number
 Before acting on a metric, understand the query or event instrumentation behind it. At Juno, correcting one click event moved the funnel's biggest drop off a step earlier, to members who had an approved rate and never clicked through to a lender.
@@ -29,14 +29,14 @@ Before acting on a metric, understand the query or event instrumentation behind 
 Alpha demos work best when customers work through their actual workflows in new builds. At Civitech, alpha demo observation revealed the messaging window was cutting off message content, leading directly to a user story, business case, and a production fix within one week.
 
 ### 3. Put the limits next to the number
-A simple comparison can easily mislead. At Juno, advising meetings superficially appeared to multiply conversion, but most occurred after the conversion they were credited with. Building a matched estimate showed the true causal lift was a fraction of the headline number.
+A simple comparison can easily mislead. At Juno, a simple comparison made one-on-one advising meetings look like they multiplied conversion several times over, but most of the meetings happened after the conversion they were credited with. A matched estimate came out at a fraction of the headline number, and placebo checks suggested most of what remained was selection.
 
 ---
 
-## Live Product Tools & Dashboards
+## Live product tools & dashboards
 
 - [Investment Research Platform](https://isaacvazquez.com/investments): Public investment research platform with portfolio tracking, quote snapshots, stock comparisons, and retirement-planning experiments.
-- [Before You Buy](https://isaacvazquez.com/investments/before-you-buy): Concept for Google Finance showing portfolio impact (sector shift, beta, historical worst-day stress tests) before buying a stock.
+- [Before You Buy](https://isaacvazquez.com/investments/before-you-buy): An independent product concept for Google Finance, not affiliated with Google, showing portfolio impact (sector shift, beta, historical worst-day stress tests) before buying a stock.
 - [Interchange IQ](https://isaacvazquez.com/fintech-tools/interchange-iq): Payment fee analyzer comparing flat-rate and interchange-plus processor economics with adjustable volume, ticket size, and card mix.
 - [Budget Planner](https://isaacvazquez.com/fintech-tools/budget-planner): Browser-persisted budgeting workspace for income, category planning, savings targets, and manual expense tracking.
 - [Rent vs. Buy Calculator](https://isaacvazquez.com/fintech-tools/rent-vs-buy): Net-worth model that credits the renter the opportunity cost of the down payment and determines crossover timing.
@@ -46,7 +46,7 @@ A simple comparison can easily mislead. At Juno, advising meetings superficially
 - [AI Dev Tools Directory](https://isaacvazquez.com/ai-dev-tools): Curated catalog of developer AI tooling, pricing, and agent integrations.
 - [Agent Build Index](https://isaacvazquez.com/agent-build-index): Daily read of public AI agent repositories ranked by seven-day GitHub star movement, with source, freshness, and baseline disclosures.
 - [Decision Lab](https://isaacvazquez.com/decision-lab): Product-bet triage framework scoring impact, confidence, effort, and reversibility.
-- [Automation Enablement Assistant](https://isaacvazquez.com/enablement-assistant): Recommends standard test stacks, builds onboarding plans, and diagnoses automation gaps.
+- [Automation Enablement Assistant](https://isaacvazquez.com/enablement-assistant): Recommends a standard test stack, builds an onboarding plan, answers setup questions, and tracks documentation gaps.
 - [News Pulse](https://isaacvazquez.com/news-pulse): RSS-backed media analytics comparing story frequency, topic coverage, and editorial tone.
 - [SpaceX Mission Control](https://isaacvazquez.com/spacex-mission-control): Launch schedules, booster tracking, and launch economics from a Launch Library snapshot that refreshes twice a day.
 - [Bay Area Transit Pulse](https://isaacvazquez.com/bay-area-transit): Live BART departures, elevator alerts, and line status for the San Francisco Bay Area.
@@ -54,7 +54,7 @@ A simple comparison can easily mislead. At Juno, advising meetings superficially
 
 ---
 
-## Representative Articles & In-Depth Writing (Full Text)
+## Representative articles & in-depth writing (full text)
 
 
 ### Agentic AI in Plain English: What It Is and Why Product Managers Should Care
@@ -86,13 +86,13 @@ PMs need to understand this because the design questions change the minute a sys
 
 I think this is where a lot of AI product thinking still feels shallow. Teams treat an agent like a stronger assistant and then act surprised when users ask for an audit trail, a confirmation step, or a cleaner handoff to a human. Of course they do. Once the system can act on their behalf, the emotional contract is different. People do not calibrate trust in agents the same way they calibrate trust in autocomplete. If the product does not make that legible, the user either overtrusts it or never trusts it enough to use the feature seriously.
 
-The PM who understands planning, tool use, memory, and interface design at a practical level has a much easier time pushing the right conversations forward. You do not need to be the person implementing orchestration logic. You do need enough depth to ask whether the workflow actually needs autonomy, whether the tool definitions are solid, whether the review points are in the right places, and whether the user can recover cleanly when the system does something dumb. Those are product questions, not just engineering questions.
+The PM who understands planning, tool use, memory, and interface design at a practical level has a much easier time pushing the right conversations forward. You need enough depth to ask whether the workflow actually needs autonomy, whether the tool definitions are solid, whether the review points are in the right places, and whether the user can recover cleanly when the system does something dumb, even if you are not the person implementing orchestration logic. Those are product questions as much as they are engineering questions.
 
 ## What I think the current products get wrong
 
 Most agentic products are still better in a narrow lane than they are across a wide one. That is not a criticism so much as a design constraint. The systems I trust most are the ones that do less, more clearly. They are explicit about their tools, explicit about their limits, and explicit about where a human should step in. The ones I trust least are the ones that advertise general autonomy while quietly depending on ideal inputs, ideal data, and ideal tool responses.
 
-So where does that leave PMs? In my mind, the practical takeaway is simple. Do not ask first whether a product has an agent. Ask what work it can finish without supervision, what systems it can touch, how it handles failure, and what the user sees while it is doing the job. If the answers to those questions are weak, the product is probably less agentic than the marketing suggests. If the answers are strong, you are looking at a really different product surface, and it deserves to be designed that way.
+So where does that leave PMs? In my mind, the practical takeaway is simple. Before asking whether a product has an agent, ask what work it can finish without supervision, what systems it can touch, how it handles failure, and what the user sees while it is doing the job. If the answers to those questions are weak, the product is probably less agentic than the marketing suggests. If the answers are strong, you are looking at a really different product surface, and it deserves to be designed that way.
 
 If you want the adjacent pieces, which I wrote a couple of days after this one, [Build vs Buy for Agentic AI: When Startups Should Roll Their Own](/writing/build-vs-buy-agentic-ai-platform) is where I think through the platform decision, and [How I'd Evaluate an Agentic AI Product (Interview-Ready Framework)](/writing/evaluate-agentic-ai-product-pm-framework) is the cleaner framing for assessing whether an agentic product is actually designed well.
 
@@ -124,7 +124,7 @@ A strong answer usually gets more specific as it goes. On metrics, for example, 
 
 I also want to hear a view on differentiation that is more durable than "the model is strong." That answer was weak a year ago and it is weaker now. What matters more is workflow context, proprietary data, tool access, integration depth, and whether the product is learning from repeated use in a way a generic agent cannot. Candidates who say that plainly usually understand that the product moat is not the same thing as the model vendor's moat.
 
-The interview-ready version of all of this is a way of showing how you think. Start by questioning task fit. Move quickly into trust and failure design. Use metrics that actually reflect agent behavior. End with what the product owns that is hard to copy. That is the shape I would aim for, because it shows I know where these products succeed and where they get exposed.
+The interview-ready version of all of this is a way of showing how you think. Start by questioning task fit, move quickly into trust and failure design, use metrics that actually reflect agent behavior, and end with what the product owns that is hard to copy. That is the shape I would aim for, because it shows I know where these products succeed and where they get exposed.
 
 ### Four-pillar agentic evaluation rubric
 
@@ -154,7 +154,7 @@ There is a conversation that keeps repeating between finance teams and product t
 
 The core issue is that an agent is a loop, while a chat completion is one model call with a bounded input and output that per-token math describes fine. An agent reads context, calls a tool, reads the result, decides, calls another tool, and iterates until done, and every iteration re-sends an expanding context window. Two things about that loop break naive cost models. The iteration count is variable and unbounded by anything except your configuration, and the context grows as the loop runs, which means cost per step rises through the task. A task that takes three steps and a task that takes thirty are the same product feature with an order of magnitude between their costs, and you mostly do not control which one a given user request turns out to be.
 
-What I found instrumenting my own workflows is that the distribution of cost across tasks is heavily skewed. The median agent run is cheap and getting cheaper, exactly as the falling token prices promise. The tail is where the money goes, in the run that hits a confusing error and retries its way through forty steps, the research task that pulls in ten large documents and then carries them through every subsequent call, and the loop that gets stuck and burns its entire step budget before failing. A small fraction of runs routinely accounts for the majority of spend, which means your average cost per task is nearly useless for forecasting and your tail behavior is everything. Budgeting agents on average cost leaves out the runs that make up most of the bill.
+What I found instrumenting my own workflows is that the distribution of cost across tasks is heavily skewed. The median agent run is cheap and getting cheaper, exactly as the falling token prices promise. The tail is where the money goes, in the run that hits a confusing error and retries its way through forty steps, the research task that pulls in ten large documents and then carries them through every subsequent call, and the loop that gets stuck and burns its entire step budget before failing. A small fraction of runs routinely accounts for the majority of spend, which means the cost of a typical task is nearly useless for forecasting and your tail behavior is everything. Budgeting agents on the cost of a typical run leaves out the runs that make up most of the bill.
 
 ## The levers that actually move the bill
 
@@ -166,7 +166,7 @@ Model routing is second. The instinct to run the whole agent on the frontier mod
 
 Context discipline is third, and it compounds with both of the above. Every tool result you let into the window gets paid for on every subsequent step, so verbose tool output keeps costing you for the rest of the task. Summarizing or truncating results before they enter the loop, and compacting history as tasks run long, attacks the quadratic-ish growth that makes long runs disproportionately expensive. This is the same context engineering work that improves output quality, so the changes that make an agent cheaper are mostly the same ones that make it better.
 
-And then there are step budgets, which I think of as a requirement for running an agent at all. Every production agent needs a hard ceiling on iterations and spend per task, because an agent without one can fail by running a stuck loop that keeps billing with no upper bound. Set the ceiling, log what hits it, and treat every budget-exhausted run as a defect to investigate, because the tail of your cost distribution is made entirely of these.
+And then there are step budgets, which I think of as a requirement for running an agent at all. Every production agent needs a hard ceiling on iterations and spend per task, because an agent without one can fail by running a stuck loop that keeps billing with no upper bound. Set the ceiling, log what hits it, and treat every budget-exhausted run as a defect to investigate, because these runs sit at the far end of your cost distribution.
 
 Where does this leave the unit economics question? In a much better place than the panicked version of the conversation suggests, honestly. Falling token prices are real, caching is real, routing is real, and an agent feature that was uneconomic eighteen months ago is frequently viable now with the same architecture and a quarter of the cost. What has not arrived, and what I would stop waiting for, is the version where costs are low enough that you can stop thinking about them. Agents convert money into iteration, and products built on them need someone who understands the loop well enough to know which iterations are worth buying. That judgment is the product job now.
 
@@ -192,9 +192,9 @@ The short version is that prompt wording matters less as models improve, and wha
 
 The shift happened because the systems changed. When the interface was a single question and a single answer, the prompt was the whole input, so obsessing over its wording made a kind of sense. Agent systems broke that model. An agent running a twenty-step task is accumulating context the entire way, from tool results, to file contents, to earlier reasoning, to error messages and retrieved documents. By step fifteen, the original instruction is a small fraction of what the model is looking at, and the quality of the output depends on the quality of everything else in the window.
 
-What I found building my own agent workflows is that almost every failure I initially blamed on the model was actually a context failure. The agent that confidently used a stale API signature had a six-month-old document in its retrieval set. The agent that lost track of the task halfway through had a context window full of verbose tool output burying the instruction. The agent that contradicted itself was carrying two conflicting versions of the same fact from different sources, with no signal about which one to trust. None of these get fixed by rewording the prompt. All of them get fixed by changing what the model sees.
+What I found building my own agent workflows is that almost every failure I initially blamed on the model was actually a context failure. The agent that confidently used a stale API signature had a six-month-old document in its retrieval set. The agent that lost track of the task halfway through had a context window full of verbose tool output burying the instruction. The agent that contradicted itself was carrying two conflicting versions of the same fact from different sources, with no signal about which one to trust. None of these get fixed by rewording the prompt, but all of them get fixed by changing what the model sees.
 
-There is a name floating around for the degradation that happens when context windows fill up with low-quality material, and I think context rot is the right one. Models do not weigh every token in the window equally, and they do not gracefully ignore irrelevant material. Irrelevant context is not neutral. It actively competes with the relevant context for the model's attention, and past a certain point, more information makes answers worse. The teams that internalize this build very different systems from the teams that assume a bigger window means you can stop curating.
+There is a name floating around for the degradation that happens when context windows fill up with low-quality material, and I think context rot is the right one. Models do not weigh every token in the window equally, and they do not gracefully ignore irrelevant material. Irrelevant context actively competes with the relevant context for the model's attention, and past a certain point, more information makes answers worse. The teams that internalize this build very different systems from the teams that assume a bigger window means you can stop curating.
 
 ## What the work actually looks like
 
@@ -220,7 +220,7 @@ What is interesting here is how little of this resembles the prompt engineering 
 
 ## Where I would push back on the hype
 
-Context engineering is now getting its own hype cycle, and the pattern from the prompt era is repeating, so it is worth being clear about limits. Better context does not fix a model that lacks the underlying capability for a task. It does not substitute for evals, and teams that tune context without a measurement loop are just generating vibes with extra steps. And there is a real ceiling on how much curation effort makes sense for low-stakes use cases. A casual chat interface does not need the context discipline of an agent that touches production systems.
+Context engineering is now getting its own hype cycle, and the pattern from the prompt era is repeating, so it is worth being clear about limits. Better context does not fix a model that lacks the underlying capability for a task. It does not substitute for evals, and teams that tune context without a measurement loop are just making changes without any way to tell whether they helped. And there is a real ceiling on how much curation effort makes sense for low-stakes use cases. A casual chat interface does not need the context discipline of an agent that touches production systems.
 
 But for anything agentic, anything long-running, anything where the model acts rather than just answers, I would put context design at the center of the build. The prompt is one input among many, and usually not the one that decides whether the thing works. What you let into the window decides most of how the product behaves, and choosing it is the actual job.
 
@@ -241,7 +241,7 @@ Most teams who say they want to ship more often are really saying they want the 
 
 That was the situation when I started this work. Manual testing across multiple tech stacks was slowing releases and letting defects reach production after long, repetitive validation cycles. What the team needed was a way to trust the pipeline they already had, more than a faster one.
 
-## The real problem was trust, not coverage
+## The problem was trust more than coverage
 
 Three pain points kept showing up. Release validation took too long and blocked deployment momentum. Coverage gaps made recurring production defects difficult to prevent. And QA work was too dependent on manual repetition instead of reusable test assets, which meant every cycle started over from scratch.
 
@@ -297,7 +297,7 @@ The principles ended up being clear. Set alert thresholds around user impact ins
 
 ## What changed
 
-Uptime reached 99.999%, and more issues were caught before users felt them. Performance reporting became part of regular product review instead of an artifact of incident response.
+Uptime held at 99.999%, and more issues were caught before users felt them. Performance reporting became part of regular product review instead of an artifact of incident response.
 
 The cultural change was the harder thing to measure. Performance tradeoffs started showing up in planning conversations. Engineers could point at a workflow and say "this is going to start hurting at scale" with evidence behind the claim. Stakeholders could see which reliability investments would pay off in customer experience. The team stopped arguing about whether to do the work and started arguing about which slice of the work was worth doing first.
 
@@ -367,7 +367,7 @@ I owned product vision for a peer-to-peer texting platform built for that enviro
 
 ## The problem was time to useful, more than features
 
-Campaign teams already understood texting. They did not need to be sold on the channel. What they needed was a platform that did not punish them for being new to it. The pain showed up in three places. Onboarding required manual configuration and repeated technical handoffs. Campaign managers had limited visibility into message performance and volunteer activity once they were live. And training new users was too slow for teams operating against fixed election timelines.
+Campaign teams already understood texting, so what they needed was a platform that did not punish them for being new to it. The pain showed up in three places. Onboarding required manual configuration and repeated technical handoffs. Campaign managers had limited visibility into message performance and volunteer activity once they were live. And training new users was too slow for teams operating against fixed election timelines.
 
 In campaign software, slow onboarding and unclear performance data cost teams the days when voter contact matters most. That framing mattered because it pushed the team to treat setup and reporting as core product, not as wraparound services.
 
@@ -421,13 +421,13 @@ What a merchant needs is a model they can manipulate.
 
 The core product decision was to make the calculator legible from first principles. Interchange IQ uses representative published interchange values and public processor pricing assumptions to show where the costs actually come from. That matters because a comparison tool is much more useful when you can see the difference between network economics, processor markup, volume sensitivity, and ticket-size sensitivity in the same view.
 
-This keeps the product grounded in real payments structure instead of turning it into a black-box recommendation engine. It does not try to predict every custom contract. It gives you a way to understand the shape of the decision and the conditions that change it.
+This keeps the product grounded in real payments structure instead of turning it into a black-box recommendation engine. It gives you a way to understand the shape of the decision and the conditions that change it, without trying to predict every custom contract.
 
 ## The product decisions that shaped it
 
 Card mix is where processor comparisons start to become real. A business with a heavy debit profile behaves very differently from one with a premium credit and Amex-heavy mix. Showing only a headline rate would flatten that difference and make the tool less honest. That is why Interchange IQ lets you adjust monthly processing volume, average transaction size, credit-card share, and Amex share within the credit mix. Those inputs turn the product from a static comparison table into a working model.
 
-I also wanted to compare flat-rate and interchange-plus on the same surface rather than implicitly arguing for one before showing the math. Interchange IQ places both options side by side so you can see when simplicity is worth paying for and when it becomes too expensive. A smaller operator may decide flat rate is still the right answer. A larger operator may realize the markup on interchange-plus becomes compelling once volume rises or average ticket size increases.
+I also wanted to compare flat-rate and interchange-plus on the same surface rather than implicitly arguing for one before showing the math. Interchange IQ shows the flat-rate processors first, and once you turn on the assumed custom contracts for online checkout it places both options side by side so you can see when simplicity is worth paying for and when it becomes too expensive. A smaller operator may decide flat rate is still the right answer. A larger operator may realize the markup on interchange-plus becomes compelling once volume rises or average ticket size increases.
 
 The cheapest option at one ticket size is not necessarily the cheapest option at another, which is why the tool includes breakeven logic. A single "best processor" label is too shallow. The better question is at what point the economic logic flips. Breakeven analysis teaches you how the market works, which is more useful than any one output from the calculator. For how I think about pricing as product work more broadly, see [Treating Pricing as Product Work, Not a Finance-Only Exercise](/writing/pricing-strategy-initiative).
 
@@ -443,7 +443,7 @@ I made a deliberate call to cover major processors and representative rate assum
 
 Payments is a strong product-design domain because so much of the value comes from making complexity legible. The most important lesson here was that comparison products work best when they help users build intuition as well as produce outputs. The breakeven model, the card-mix controls, and the flat-rate versus interchange-plus framing all push in that direction.
 
-I came away believing that users of fintech products do not always need every edge case modeled. They need enough structure to see how the economics behave and enough clarity to make a better decision than they would have made with marketing pages alone.
+I came away believing that users of fintech products need enough structure to see how the economics behave and enough clarity to make a better decision than they would have made with marketing pages alone, more than they need every edge case modeled.
 
 ## Try the live product
 
@@ -473,7 +473,7 @@ That combination creates a failure mode that is easy to miss, which is that you 
 
 ## Why the product uses curated snapshots
 
-One of the earliest product decisions was to avoid pretending this needed to be a tick-by-tick trading terminal. The platform is built around curated company snapshots, valuation panels, price history, and financial statement views. That structure matters because the highest-value research questions usually do not require every possible data point in real time. They require trustworthy context with clear fallbacks.
+One of the earliest product decisions was to avoid pretending this needed to be a tick-by-tick trading terminal. The platform is built around curated company snapshots, valuation panels, price history, and financial statement views. That structure matters because the highest-value research questions usually require trustworthy context with clear fallbacks more than they require every possible data point in real time.
 
 That is why the product leans on a curated symbol set and snapshot-backed research rather than an unlimited search surface. It narrows the scope enough to keep the experience reliable while still giving the user a strong research loop. The research experience is more stable because every symbol can be shaped into the same interface, the UI can emphasize interpretation instead of raw data dumping, and the system can degrade more gracefully when a data source is incomplete. In other words, curation is part of the product strategy here.
 
@@ -551,23 +551,23 @@ For more on building products around financial decisions specifically, [Building
 
 If you want to see the family before reading the breakdown, the [dashboards page](/dashboards) lists the full set of live dashboards.
 
-At some point I stopped building individual dashboards and started building a system that happens to render as many dashboards. The Pulse family spans sports, media, developer trends, and politics, and from the outside each surface looks bespoke to its domain. The [NFL](/nfl) page knows about weeks and conferences, the [earthquake](/earthquake-pulse) page knows about magnitude and regions, the [Bay Area transit](/bay-area-transit) page knows about lines and departure boards. Underneath, though, they are the same product. I made that choice early, and it is the reason a new dashboard now takes days instead of weeks, and the reason someone who has used one of them already knows how to use the next.
+At some point I stopped building individual dashboards and started building a system that happens to render as many dashboards. The Pulse family spans sports, media, developer trends, politics, earthquakes, and transit, and from the outside each surface looks bespoke to its domain. Each surface knows its own subject, from weeks and conferences on the [NFL](/nfl) page, to magnitude and regions on the [earthquake](/earthquake-pulse) page, to lines and departure boards on the [Bay Area transit](/bay-area-transit) page. Underneath, though, they are the same product. I made that choice early, and it is the reason a new dashboard now takes days instead of weeks, and the reason someone who has used one of them already knows how to use the next.
 
 ## One interaction model, many domains
 
-The shared spine is an interaction model, not a template. Every Pulse dashboard opens on a compact first screen that surfaces pressure and movement before anything else, so the first thing you see is what changed and what is under tension rather than a wall of tables. Every one uses the same deep-linkable URL state, so a view and a selected entity live in the address bar and a link drops someone exactly where you were. They share snapshot handling and a common card and component layer, which is why the [MLB](/mlb), [NBA](/nba), and [Premier League](/premier-league) surfaces feel like cousins even though their data could not be more different. The bet I was making is that a learnable family beats a collection of clever one-offs. Once you understand how to read movement on the [La Liga](/la-liga) page, you understand the [World Cup](/world-cup-2026) page and the [polling aggregator](/polling-aggregator) without relearning anything, and that transfer is worth more than the novelty of designing each from scratch. Designing every dashboard fresh would have produced more variety and a slower, more confusing product. The shared model keeps the family coherent while the domain framing preserves what is specific to each subject.
+The shared spine is an interaction model, not a template. Every Pulse dashboard opens on a compact first screen that surfaces pressure and movement before anything else, so the first thing you see is what changed and what is under tension rather than a wall of tables. Most of them use the same deep-linkable URL state, so a view and a selected entity live in the address bar and a link drops someone exactly where you were. They share snapshot handling and a common card and component layer, which is why the [MLB](/mlb), [NBA](/nba), and [Premier League](/premier-league) surfaces feel like cousins even though their data could not be more different. The bet I was making is that a learnable family beats a collection of clever one-offs. Once you understand how to read movement on the [La Liga](/la-liga) page, you understand the [World Cup](/world-cup-2026) page and the [polling aggregator](/polling-aggregator) without relearning anything, and that transfer is worth more than the novelty of designing each from scratch. Designing every dashboard fresh would have produced more variety and a slower, more confusing product. The shared model keeps the family coherent while the domain framing preserves what is specific to each subject.
 
 ## The architecture underneath
 
-The reason the interaction model holds across so many surfaces is that the data architecture is one repeated pattern. Each dashboard starts from a committed snapshot, which a builder script regenerates, which a scheduled GitHub Action runs on a cadence that fits the domain, which accessors read, which a thin read API exposes to the page. That pattern now backs more than fifteen dashboards, and its uniformity is the point. When the shape of the data pipeline is identical from [Formula 1](/formula-1) to [golf](/golf) to [GitHub trending](/github-trending-pulse), adding a new surface is mostly a question of writing the builder and the domain framing, because everything downstream already exists. That sameness is what lets a new builder script and its domain framing become a working surface, and it is the difference between a system and a pile of pages.
+The reason the interaction model holds across so many surfaces is that the data architecture is one repeated pattern. Most of the dashboards start from a committed snapshot, which a builder script regenerates, which a scheduled GitHub Action runs on a cadence that fits the domain, and which accessors read for the page, in some cases through a thin read API. That pattern now backs more than fifteen dashboards, and its uniformity is the point. When the shape of the data pipeline is identical from [Formula 1](/formula-1) to [golf](/golf) to [GitHub trending](/github-trending-pulse), adding a new surface is mostly a question of writing the builder and the domain framing, because everything downstream already exists. That sameness is the difference between a system and a pile of pages.
 
 ## The tradeoffs I made on purpose
 
-Two tradeoffs defined the family, and I would make both again. The first is snapshot-backed data over fully live runtime dependencies. These products are read far more than they are transacted on, so second-by-second freshness matters less than predictable performance and operational durability. A snapshot that refreshes on a sensible schedule will never melt down because an upstream API rate-limited me mid-render, and that reliability is worth more to a reader checking the [news pulse](/news-pulse) than a live feed that occasionally fails in their face. The second tradeoff is editorial framing over raw data density. It is tempting to dump every available table and call it thorough, but a good dashboard leads with pressure, movement, and the question the reader is most likely to ask first, and lets the depth sit one layer down for the people who want it. Density can look impressive and still be tiring to read. Choosing what to surface first is the actual design work, and it is what separates a dashboard you understand in seconds from one you have to excavate.
+Two tradeoffs defined the family, and I would make both again. The first is snapshot-backed data over fully live runtime dependencies. These products are read far more than they are transacted on, so second-by-second freshness matters less than predictable performance and operational durability. A snapshot that refreshes on a sensible schedule will never melt down because an upstream API rate-limited me mid-render, and that reliability is worth more to a reader checking [GitHub trending](/github-trending-pulse) than a live feed that occasionally fails in their face. The second tradeoff is editorial framing over raw data density. It is tempting to dump every available table and call it thorough, but a good dashboard leads with pressure, movement, and the question the reader is most likely to ask first, and lets the depth sit one layer down for the people who want it. Density can look impressive and still be tiring to read. Choosing what to surface first is the actual design work, and it is what separates a dashboard you understand in seconds from one you have to excavate.
 
 ## The north star and the honest gap
 
-The metric I kept returning to is time to useful context, the gap between landing on a dashboard and understanding what changed and why it matters. Every decision in the family bends toward shrinking that gap, from the compact first screen to the shared interaction grammar that means you are never learning a new product from zero. That is the thing I am proudest of, and it is also where I want to be honest about what is still missing. When I wrote this in June 2026 the family was still discovered route by route, with no shared landing hub that presented the Pulse dashboards as the single system they actually are, so someone who found the transit page had no obvious path to the rest of them. The [dashboards page](/dashboards), added in August 2026, now lists them in one place, and the Dashboards link in the site header stays marked as the current section on every one of them.
+The metric I kept returning to is time to useful context, the gap between landing on a dashboard and understanding what changed and why it matters. Every decision in the family bends toward shrinking that gap, from the compact first screen to the shared interaction grammar that means you are never learning a new product from zero. That is the thing I am proudest of, and it is also where I want to be honest about what was missing. When I wrote this in June 2026 the family was still discovered route by route, with no shared landing hub that presented the Pulse dashboards as the single system they actually are, so someone who found the transit page had no obvious path to the rest of them. The [dashboards page](/dashboards), added in August 2026, now lists them in one place, and the Dashboards link in the site header stays marked as the current section on every one of them.
 
 The fastest way to understand the family right now is to open two siblings back to back, say the [NFL](/nfl) dashboard and the [earthquake pulse](/earthquake-pulse), and notice how quickly the second one feels familiar even though the subject is completely different. That recognition is the whole product. If you want the deeper builds, [Building News Pulse to Compare How Major Outlets Cover the Same Story](/writing/building-news-pulse-dashboard) and [Building a World Cup Dashboard](/writing/building-a-world-cup-dashboard) each go one level into a single member of the family.
 
@@ -583,7 +583,7 @@ The fastest way to understand the family right now is to open two siblings back 
 
 If you want to explore the product before reading the breakdown, open [News Pulse Dashboard](/news-pulse).
 
-Reading one publication tells you what happened. Reading several publications tells you how the story is being framed. News Pulse is built to show the difference between those two things.
+Reading one publication tells you what happened, while reading several tells you how the story is being framed, and News Pulse is built to show the difference between those two things.
 
 I built this project because it is surprisingly tedious to compare coverage across outlets in a structured way. Opening a half-dozen homepages gives you raw exposure, but not much synthesis. You can feel the differences in framing, frequency, and tone, but it takes effort to turn that into something legible. The goal of News Pulse was to make that comparison easier without overengineering the stack.
 
@@ -597,7 +597,7 @@ The product starts with RSS because RSS is still one of the cleanest ways to cap
 
 ## The core decisions and tradeoffs
 
-News Pulse is organized around three higher-level views (headlines, coverage, and analysis) because the value of the product is comparative, not archival, which keeps it from becoming another article reader. The user should feel like they are seeing patterns across sources rather than just skimming a merged list of links.
+News Pulse is one page, opening on the day's biggest cross-outlet story and a coverage matrix of outlet against topic, then a headline list you can filter by source and a table of each outlet's tone, because the value of the product is in the comparison, which keeps it from becoming another article reader. The user should feel like they are seeing patterns across sources rather than just skimming a merged list of links.
 
 One of the most deliberate choices in the product was to keep the analysis layer lightweight. The dashboard extracts topics, summarizes source behavior, and performs headline-level sentiment without introducing a large external dependency chain. Headlines are short and structured enough for lightweight heuristics to be useful, the goal is directional media intelligence rather than perfect semantic classification, and keeping the stack lighter makes the product easier to maintain and reason about. This is a case where "good enough and understandable" is better than "technically impressive but hard to trust."
 
@@ -605,15 +605,15 @@ Live feeds are messy. Publishers change formats, feeds fail, and partial outages
 
 ## Why a dependency-light stack was worth protecting
 
-There is always pressure to make media-analysis products feel more "AI-native" than they need to be. This project pushed me in the opposite direction. I wanted the product to feel sharp, timely, and interpretable without becoming dependent on a chain of external services that would add cost, complexity, and brittleness. For this use case, a lighter stack offered real advantages: faster iteration, clearer system behavior, easier debugging, and a tighter connection between the visible output and the underlying logic. That tradeoff made the project more useful as a product surface and more durable as a codebase.
+There is always pressure to make media-analysis products feel more "AI-native" than they need to be. This project pushed me in the opposite direction. I wanted the product to feel sharp, timely, and interpretable without becoming dependent on a chain of external services that would add cost, complexity, and brittleness. For this use case, a lighter stack had real advantages: faster iteration, clearer system behavior, easier debugging, and a tighter connection between the visible output and the underlying logic. That tradeoff made the project more useful as a product surface and more durable as a codebase.
 
 ## What this project taught me
 
-News products become more interesting when they move one step up the abstraction ladder. A feed is useful. A comparative view of editorial patterns is often more useful. This project reinforced a product principle I keep coming back to, which is that if users are already doing synthesis manually, there is probably room to build a better intermediate layer. In this case, that layer is a clean dashboard that makes coverage differences easier to spot, well short of a full newsroom platform. It also reminded me that "lightweight" is not the same as "thin." A product can do meaningful analytical work without pretending every problem requires a giant model stack.
+News products become more interesting when they move one step up the abstraction ladder, since a feed is useful and a comparative view of editorial patterns is often more useful. This project reinforced a product principle I keep coming back to, which is that if users are already doing synthesis manually, there is probably room to build a better intermediate layer. In this case, that layer is a clean dashboard that makes coverage differences easier to spot, well short of a full newsroom platform. It also reminded me that "lightweight" is not the same as "thin." A product can do meaningful analytical work without pretending every problem requires a giant model stack.
 
 ## Try the live product
 
-You can explore the full experience at [News Pulse Dashboard](/news-pulse). The easiest way to understand the product is to start on headlines, pick a source, then switch back to the all-sources coverage and analysis views. That transition shows the core point of the project, which is turning separate feeds into a clearer picture of the news cycle.
+You can explore the full experience at [News Pulse Dashboard](/news-pulse). The easiest way to understand the product is to read the lead story on the front page, pick a single source in the headline list, then switch back to all sources and compare the coverage matrix and the tone table. That transition shows the core point of the project, which is turning separate feeds into a clearer picture of the news cycle.
 
 ---
 
@@ -627,7 +627,7 @@ You can explore the full experience at [News Pulse Dashboard](/news-pulse). The 
 
 If you want to see the product before reading the breakdown, open [GitHub Trending Pulse](/github-trending-pulse).
 
-Everyone who writes code keeps a loose mental list of what is happening in open source, and almost nobody has a good way to maintain it. GitHub itself has a trending page, but it is a single ranked list that resets every day, and a list is a strange way to understand momentum. What I actually want to know is what is moving, in which language, around which topic, and whether it is accelerating or already cooling off, since the repositories with the most stars have been the same set of giant projects for years. So I built GitHub Trending Pulse to treat trending as a shape rather than a leaderboard.
+Everyone who writes code keeps a loose mental list of what is happening in open source, and almost nobody has a good way to maintain it. GitHub itself has a trending page, but it is a single ranked list that resets every day, and a list is a strange way to understand momentum. What I actually want to know is what is moving, in which language, around which topic, and whether it is accelerating or already cooling off, since the repositories with the most stars have been the same set of giant projects for years. So I built GitHub Trending Pulse to treat trending as movement over time rather than a leaderboard.
 
 ## Discovery on GitHub is noisier than it should be
 
@@ -656,7 +656,7 @@ You can explore the full thing at [GitHub Trending Pulse](/github-trending-pulse
 ---
 
 
-### Building a BART Dashboard That Answers One Question: Is a Train Coming
+### Building a BART Dashboard That Answers One Question: Is a Train Coming?
 
 - URL: https://isaacvazquez.com/writing/building-a-bart-transit-dashboard
 - Published: 2026-06-15
@@ -671,7 +671,7 @@ When you are standing on a platform or deciding whether to leave the house, you 
 
 BART, like most transit systems, publishes plenty of data. The problem is that the data lives in pieces that were designed to be consumed separately. The line map answers "which train," the departure board answers "when," and the advisories answer "is anything wrong," but a rider in a hurry needs all three at once and gets them one tab at a time. That fragmentation is annoying on a normal day and costly on a bad one, because the moment service is disrupted is exactly the moment you most need the map, the departures, and the alert in the same glance, and that is the moment the scattered design fails you hardest.
 
-So the dashboard puts them together. It is organized around three views, a lines view that shows the system and how stations connect to the routes that serve them, a stations view that is a real departure board for any station you pick, and an advisories view that surfaces active service alerts and elevator outages in one place. The route state is deep-linkable, so the view you are on and the station you have selected live in the URL. A link to "Embarcadero departures" is just a link with the station abbreviation in it, like embr, which means you can bookmark your home station and land on its board directly. For a tool you use on a phone while walking, that kind of direct linking is the whole point.
+So the dashboard puts them together. It is organized around one screen, a street map that shows the system and how stations connect to the routes that serve them, a station search beside a real departure board for any station you pick, and an alerts strip that opens from the status bar and surfaces active service alerts and elevator outages in one place. The route state is deep-linkable, so the view you are on and the station you have selected live in the URL. A link to "Embarcadero departures" is just a link with the station abbreviation in it, like embr, which means you can bookmark your home station and land on its board directly. For a tool you use on a phone while walking, that kind of direct linking is the whole point.
 
 ## Pulling the whole system in one pass
 
@@ -679,15 +679,15 @@ BART exposes a public legacy API that does not even require you to register, bec
 
 ## The snapshot, plus a seed so it is never blank
 
-The dashboard reads from a committed snapshot rather than calling BART at request time, which is the same pattern I use across this family of tools. A scheduled job refreshes it every six hours, regenerates the file, and commits it. When I launched it the running site only read what had been committed, and since July 20, 2026 the summary and station-board APIs try a live BART call first and fall back to that snapshot. The refresh is conservative on purpose, so if a fetch fails or comes back thin, the script keeps the previous snapshot instead of replacing a good board with a broken one. Departure times are obviously the most perishable part of this data, which is the honest tradeoff of the snapshot approach, but the structure of the system, the stations, the lines, and the connections barely changes, and a steady, correct view of the network beats a live view that occasionally collapses.
+The dashboard starts from a committed snapshot, which is the same pattern I use across this family of tools. A scheduled job refreshes it every six hours, regenerates the file, and commits it. When I launched it the running site only read what had been committed, and since July 20, 2026 the summary and station-board APIs try a live BART call first and fall back to that snapshot. The refresh is conservative on purpose, so if a fetch fails or comes back thin, the script keeps the previous snapshot instead of replacing a good board with a broken one. Departure times are obviously the most perishable part of this data, which is the honest tradeoff of the snapshot approach, but the structure of the system, the stations, the lines, and the connections barely changes, and a steady, correct view of the network beats a live view that occasionally collapses.
 
 The one thing I did differently here is that the snapshot ships with a hand-authored seed flagged as such, so the page is useful from the very first deploy, before any live refresh has run. An empty seed would have meant a blank dashboard until the first scheduled job fired, and for a transit tool that felt wrong. The seed gets replaced wholesale on the first real refresh, but it means the product is never showing nothing.
 
 ## What building it reinforced
 
-Civic data is one of my favorite spaces to build in precisely because the agencies have already done the hard part of making the data public. What is so often missing is the small, opinionated layer on top that turns three feeds into one answer. Bay Area Transit Pulse does not generate any new information about BART. It just refuses to make the rider assemble the picture themselves. I think that is where a lot of the value in civic tech actually sits, in respecting the user's time enough to put the map, the departures, and the alerts where a person can read them together. The question was always simple, and the work was making the answer simple too.
+Civic data is one of my favorite spaces to build in precisely because the agencies have already done the hard part of making the data public. What is so often missing is the small, opinionated layer on top that turns three feeds into one answer. Bay Area Transit Pulse uses only the information BART already publishes, and it refuses to make the rider assemble the picture themselves. I think that is where a lot of the value in civic tech actually sits, in respecting the user's time enough to put the map, the departures, and the alerts where a person can read them together. The question was always simple, and the work was making the answer simple too.
 
-You can explore the full thing at [Bay Area Transit Pulse](/bay-area-transit). The quickest way to understand it is to open the lines view, pick a station to pull up its departure board, then check advisories to see whether anything is disrupted, all without leaving the page or losing your selection.
+You can explore the full thing at [Bay Area Transit Pulse](/bay-area-transit). The quickest way to understand it is to find your line on the map, pick a station to pull up its departure board, then open the alerts strip to see whether anything is disrupted, all without leaving the page or losing your selection.
 
 ---
 
@@ -701,7 +701,7 @@ You can explore the full thing at [Bay Area Transit Pulse](/bay-area-transit). T
 
 If you want to try the product before reading the breakdown, open [SpaceX Mission Control](/spacex-mission-control).
 
-Public APIs make it easy to access data. They do not automatically make that data feel usable. That gap is what this project explores. I wanted to turn public SpaceX launch data into something that felt closer to an operational board than a generic API demo. The result is a mission-control-style product with a clear next-launch focus, a browsable launch board, and deep-linked detail panels that stay aware of the relationships between launches, rockets, payloads, capsules, crew, and launch pads.
+Public APIs make it easy to access data, but they do not automatically make that data feel usable, and that gap is what this project explores. I wanted to turn public SpaceX launch data into something that felt closer to an operational board than a generic API demo. The result is a mission-control-style product with a clear next-launch focus, a browsable launch board, and deep-linked detail panels that stay aware of the relationships between launches, rockets, payloads, capsules, crew, and launch pads.
 
 ## The problem with most public-data demos
 
@@ -711,7 +711,7 @@ For a subject like spaceflight, the data is inherently relational. A launch mean
 
 ## Why the experience starts with the next launch
 
-The first major decision was to center the interface on the next launch rather than treat all launches as equal. That mirrors how people naturally approach this category. Most users do not arrive asking for an abstract database browse. They want to know what is happening next, when it happens, and why it matters.
+The first major decision was to center the interface on the next launch rather than treat all launches as equal. That mirrors how people naturally approach this category. Most users arrive wanting to know what is happening next, when it happens, and why it matters, more than they want to browse a database of launches.
 
 By giving the next launch a dedicated hero treatment, the product establishes a useful hierarchy, putting immediate mission awareness first, broader board browsing next, and deep detail exploration after that. This is a product-design decision as much as a layout decision. It tells the user where to start.
 
@@ -721,7 +721,7 @@ The launch board is designed to feel like a working surface, not a passive archi
 
 One of the most important interaction decisions in the project is that mission detail is deep-linkable through route state. That means a specific launch and panel can be shared or revisited directly instead of existing only as transient UI state. It makes the experience more useful for exploration because the user can hold onto a meaningful point inside the product. Deep linking is often undervalued in dashboard-style projects. Here it matters because the detail panel is where the relationships between entities become legible.
 
-The most important technical choice underneath the product is relationship-aware normalization. The UI should not make users think in raw API fragments. It should present a mission as a connected object, showing what rocket is involved, which payloads are attached, whether crew or capsules matter, where the mission launches, and how it fits into a larger launch story. That translation layer is what turns "API integration" into product behavior.
+The most important technical choice underneath the product is relationship-aware normalization. The UI should present a mission as a connected object rather than make users think in raw API fragments, showing what rocket is involved, which payloads are attached, whether crew or capsules matter, where the mission launches, and how it fits into a larger launch story. That translation layer is what turns "API integration" into product behavior.
 
 ## Why this needed to feel like a product, not a demo
 

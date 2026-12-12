@@ -71,7 +71,7 @@ async function generate() {
 
 ---
 
-## Biography & Recruiting Context
+## Biography & recruiting context
 
 Isaac Vazquez is a second-year MBA candidate at UC Berkeley Haas, Class of 2027, looking for a full-time role in product management, product marketing, or program management that starts after he graduates in May 2027, and he is interested in consumer tech broadly.
 
@@ -79,7 +79,7 @@ At Civitech, a campaign software company, his QA role grew into product work. He
 
 ---
 
-## Working Principles & Philosophy
+## Working principles & philosophy
 
 ### 1. Check what produces the number
 Before acting on a metric, understand the query or event instrumentation behind it. At Juno, correcting one click event moved the funnel's biggest drop off a step earlier, to members who had an approved rate and never clicked through to a lender.
@@ -88,14 +88,14 @@ Before acting on a metric, understand the query or event instrumentation behind 
 Alpha demos work best when customers work through their actual workflows in new builds. At Civitech, alpha demo observation revealed the messaging window was cutting off message content, leading directly to a user story, business case, and a production fix within one week.
 
 ### 3. Put the limits next to the number
-A simple comparison can easily mislead. At Juno, advising meetings superficially appeared to multiply conversion, but most occurred after the conversion they were credited with. Building a matched estimate showed the true causal lift was a fraction of the headline number.
+A simple comparison can easily mislead. At Juno, a simple comparison made one-on-one advising meetings look like they multiplied conversion several times over, but most of the meetings happened after the conversion they were credited with. A matched estimate came out at a fraction of the headline number, and placebo checks suggested most of what remained was selection.
 
 ---
 
-## Live Product Tools & Dashboards
+## Live product tools & dashboards
 
 - [Investment Research Platform](https://isaacvazquez.com/investments): Public investment research platform with portfolio tracking, quote snapshots, stock comparisons, and retirement-planning experiments.
-- [Before You Buy](https://isaacvazquez.com/investments/before-you-buy): Concept for Google Finance showing portfolio impact (sector shift, beta, historical worst-day stress tests) before buying a stock.
+- [Before You Buy](https://isaacvazquez.com/investments/before-you-buy): An independent product concept for Google Finance, not affiliated with Google, showing portfolio impact (sector shift, beta, historical worst-day stress tests) before buying a stock.
 - [Interchange IQ](https://isaacvazquez.com/fintech-tools/interchange-iq): Payment fee analyzer comparing flat-rate and interchange-plus processor economics with adjustable volume, ticket size, and card mix.
 - [Budget Planner](https://isaacvazquez.com/fintech-tools/budget-planner): Browser-persisted budgeting workspace for income, category planning, savings targets, and manual expense tracking.
 - [Rent vs. Buy Calculator](https://isaacvazquez.com/fintech-tools/rent-vs-buy): Net-worth model that credits the renter the opportunity cost of the down payment and determines crossover timing.
@@ -105,7 +105,7 @@ A simple comparison can easily mislead. At Juno, advising meetings superficially
 - [AI Dev Tools Directory](https://isaacvazquez.com/ai-dev-tools): Curated catalog of developer AI tooling, pricing, and agent integrations.
 - [Agent Build Index](https://isaacvazquez.com/agent-build-index): Daily read of public AI agent repositories ranked by seven-day GitHub star movement, with source, freshness, and baseline disclosures.
 - [Decision Lab](https://isaacvazquez.com/decision-lab): Product-bet triage framework scoring impact, confidence, effort, and reversibility.
-- [Automation Enablement Assistant](https://isaacvazquez.com/enablement-assistant): Recommends standard test stacks, builds onboarding plans, and diagnoses automation gaps.
+- [Automation Enablement Assistant](https://isaacvazquez.com/enablement-assistant): Recommends a standard test stack, builds an onboarding plan, answers setup questions, and tracks documentation gaps.
 - [News Pulse](https://isaacvazquez.com/news-pulse): RSS-backed media analytics comparing story frequency, topic coverage, and editorial tone.
 - [SpaceX Mission Control](https://isaacvazquez.com/spacex-mission-control): Launch schedules, booster tracking, and launch economics from a Launch Library snapshot that refreshes twice a day.
 - [Bay Area Transit Pulse](https://isaacvazquez.com/bay-area-transit): Live BART departures, elevator alerts, and line status for the San Francisco Bay Area.
@@ -113,7 +113,7 @@ A simple comparison can easily mislead. At Juno, advising meetings superficially
 
 ---
 
-## Representative Articles & In-Depth Writing (Full Text)
+## Representative articles & in-depth writing (full text)
 `);
 
   let loadedCount = 0;

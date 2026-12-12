@@ -2,7 +2,7 @@
 title: "Building a Fantasy Formula 1 Optimizer Without Pretending It Is Official"
 excerpt: "I built a Fantasy Formula 1 optimizer on the same OpenF1 snapshot, with transparent model prices and honest limits about what unofficial projections can and cannot do."
 publishedAt: "2026-06-08"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Sports Analytics"
 tags: ["Fantasy Formula 1", "Formula 1", "Optimization", "Sports Analytics", "OpenF1", "Next.js"]
 featured: false
@@ -35,7 +35,7 @@ So the problem this addresses is the assembly problem. Fantasy F1 decisions usua
 
 ## Why I refused to fake official pricing
 
-Here is the line I would not cross. This tool is not a clone of the official game, and it does not have access to the official game's scoring or prices, so I refused to present its numbers as if it did. The prices it uses are model-based and unofficial, derived from the data I do have, and the tool says so plainly. That honesty stance is the whole point of how the thing is framed.
+Here is the line I would not cross. This tool is not a clone of the official game, and it does not have access to the official game's scoring or prices, so I refused to present its numbers as if it did. The prices it uses are model-based and unofficial, derived from the data I do have, unless you type in the prices from your own game for a race, and the tool labels every price as a model price or an entered one. That honesty stance is the whole point of how the thing is framed.
 
 I think the worst version of a tool like this is the one that launders a homemade model into something that looks authoritative. It would be easy to render a clean price next to each driver and let people assume it matched the official game, and it would be dishonest, because the moment those numbers diverge from the real game the user has been quietly misled. So the optimizer is explicit that it is a way to compare lineup tradeoffs and understand why a lineup works before a race weekend, not a replica of the official game. That framing actually makes it more useful, because once you stop pretending the prices are official you are free to use them for what they are good at, which is relative comparison and reasoning.
 
@@ -47,6 +47,6 @@ Reusing the snapshot kept the surface area small and the two products honest wit
 
 ## What the constraint taught me
 
-The thing I took away from this build is that the honesty constraint turned out to be a feature. By refusing to dress unofficial model data up as official, I had to make the tool good at the thing it could actually be good at, which is helping you reason about a lineup under real constraints rather than handing you a score and asking you to trust it. A tool that says clearly what it does not know is more useful than one that hides the seams, because you can calibrate how much weight to give it.
+The thing I took away from this build is that the honesty constraint turned out to be a feature. By refusing to dress unofficial model data up as official, I had to make the tool good at the thing it could actually be good at, which is helping you reason about a lineup under real constraints rather than handing you a score and asking you to trust it. A tool that says clearly what it does not know is more useful than one that hides its limits, because you can calibrate how much weight to give it.
 
 You can explore the full thing at [the Fantasy F1 Optimizer](/fantasy-formula-1). The fastest way to understand it is to lock the one driver you are certain about, then watch how the budget forces tradeoffs across the rest of the lineup, because that pressure is the whole game and seeing it directly is the reason the tool exists. If you want the context behind the data it runs on, the [Formula 1 dashboard breakdown](/writing/building-a-formula-1-dashboard) covers the snapshot both products share.

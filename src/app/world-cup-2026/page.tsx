@@ -15,9 +15,9 @@ export const metadata = constructMetadata({
   canonicalUrl: "/world-cup-2026",
   image: "/world-cup-2026/opengraph-image",
   dateModified:
-    worldCupSnapshot.tournament.generatedAt.slice(0, 10) > "2026-10-12"
+    worldCupSnapshot.tournament.generatedAt.slice(0, 10) > "2026-12-11"
       ? worldCupSnapshot.tournament.generatedAt.slice(0, 10)
-      : "2026-10-12",
+      : "2026-12-11",
 });
 
 interface WorldCupPageProps {

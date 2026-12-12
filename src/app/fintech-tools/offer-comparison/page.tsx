@@ -5,9 +5,9 @@ import { OfferComparisonClient } from "./offer-comparison-client";
 export const metadata = constructMetadata({
   title: "Offer Comparison Calculator",
   description:
-    "I built an offer comparison calculator that lines up two or three job offers year by year across a four year equity vest, counting base, target bonus, signing bonus, vesting schedule, and retirement match, so the offer that wins year one and the offer that wins over four years can both show.",
+    "Lines up two or three job offers year by year across a four year vest, so the offer that wins year one and the one that wins over four years can both show.",
   canonicalUrl: "/fintech-tools/offer-comparison",
-  dateModified: "2026-11-02",
+  dateModified: "2026-12-11",
   image: "/fintech-tools/offer-comparison/opengraph-image",
 });
 
