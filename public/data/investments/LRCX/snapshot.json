@@ -1,10 +1,10 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 28.34,
-      "marketCap": 237862190900,
-      "psRatio": 9.1,
-      "pbRatio": 17.1,
-      "pegRatio": 0.37
+      "ttmPe": 26.48,
+      "marketCap": 222185421150,
+      "psRatio": 8.5,
+      "pbRatio": 15.97,
+      "pegRatio": 0.34
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,25 +5781,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.66,
-      "costOfEquity": 20.97,
+      "wacc": 20.79,
+      "costOfEquity": 21.13,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.031,
-      "marketCap": 237862190900
+      "beta": 2.0399,
+      "marketCap": 222185421150
     },
     "beta": {
-      "beta5y": 2.031
+      "beta5y": 2.0399
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 160.75,
-        "high": 166.36,
-        "low": 160.75,
-        "close": 165.81,
-        "volume": 8127000
-      },
       {
         "date": "2025-12-10",
         "open": 165.09,
@@ -7806,7 +7798,15 @@
         "high": 191.94,
         "low": 183.86,
         "close": 191.72,
-        "volume": 12461100
+        "volume": 12479800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 185.74,
+        "high": 192.75,
+        "low": 177.54,
+        "close": 177.87,
+        "volume": 14759200
       }
     ],
     "news": [
@@ -7859,14 +7859,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "3fd416d3-44c0-32de-a211-5ceed23a66c3",
-        "title": "Zacks Investment Ideas feature highlights: CyberArk, Lam Research and monday.com",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-091900222.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "af0d9419-10be-3fc3-95c2-7602b7866c4f",
         "title": "3 Reasons Growth Investors Will Love Lam Research (LRCX)",
         "publisher": "Zacks",
@@ -7875,11 +7867,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
-        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "uuid": "3fd416d3-44c0-32de-a211-5ceed23a66c3",
+        "title": "Zacks Investment Ideas feature highlights: CyberArk, Lam Research and monday.com",
         "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-091900222.html",
         "type": "STORY"
       },
       {
@@ -7888,6 +7880,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
+        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
         "type": "STORY"
       }
     ],
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.34,
-        "industryAvg": 31.51
+        "value": 26.48,
+        "industryAvg": 29.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.1,
-        "industryAvg": 9.3
+        "value": 8.5,
+        "industryAvg": 8.62
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.1,
-        "industryAvg": 13.01
+        "value": 15.97,
+        "industryAvg": 12.07
       },
       {
         "metric": "ROE",

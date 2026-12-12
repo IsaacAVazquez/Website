@@ -1,10 +1,10 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 35.38,
-      "marketCap": 63162343760,
-      "psRatio": 12.55,
-      "pbRatio": 4.36,
+      "ttmPe": 34.59,
+      "marketCap": 61757282896,
+      "psRatio": 12.27,
+      "pbRatio": 4.26,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,25 +5198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.55,
-      "costOfEquity": 11.3,
+      "wacc": 9.47,
+      "costOfEquity": 11.24,
       "costOfDebt": 0.84,
       "taxRate": 40,
-      "beta": 0.7998,
-      "marketCap": 63162343760
+      "beta": 0.7946,
+      "marketCap": 61757282896
     },
     "beta": {
-      "beta5y": 0.7998
+      "beta5y": 0.7946
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 270.25,
-        "high": 272.96,
-        "low": 264.6,
-        "close": 264.71,
-        "volume": 1240700
-      },
       {
         "date": "2025-12-10",
         "open": 264.82,
@@ -7224,6 +7216,14 @@
         "low": 332.08,
         "close": 335.93,
         "volume": 598400
+      },
+      {
+        "date": "2026-12-10",
+        "open": 334.01,
+        "high": 335.59,
+        "low": 330.35,
+        "close": 330.53,
+        "volume": 689900
       }
     ],
     "news": [
@@ -7236,14 +7236,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
-        "title": "Public Storage: Q1 Earnings Snapshot",
-        "publisher": "Associated Press Finance",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1ca8c2ff-e64d-3ebf-a9ed-1e05cf7f3ec8",
         "title": "Public Storage (PSA) Q1 FFO and Revenues Top Estimates",
         "publisher": "Zacks",
@@ -7252,11 +7244,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "baa82238-85e5-3e2b-8a78-faf5ff1814e6",
-        "title": "Public Storage Q1 FFO Beats Estimates, Occupancy Falls",
-        "publisher": "Zacks",
+        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
+        "title": "Public Storage: Q1 Earnings Snapshot",
+        "publisher": "Associated Press Finance",
         "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-q1-ffo-beats-155000901.html",
+        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
         "type": "STORY"
       },
       {
@@ -7265,6 +7257,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/public-storage-psa-q1-earnings-220010141.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "baa82238-85e5-3e2b-8a78-faf5ff1814e6",
+        "title": "Public Storage Q1 FFO Beats Estimates, Occupancy Falls",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-q1-ffo-beats-155000901.html",
         "type": "STORY"
       },
       {
@@ -7300,11 +7300,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "8e38b430-b999-3bf8-9ae2-e6f7f2ef6f80",
-        "title": "Public Storage (NYSE:PSA) Declares Quarterly Dividends of US$3.00 Per Common Share",
-        "publisher": "Simply Wall St.",
+        "uuid": "41ef7ca1-081c-31e9-915f-3a3293a4d2d5",
+        "title": "Truist Securities Adjusts Price Target on Public Storage to $320 From $310, Maintains Buy Rating",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/public-storage-nyse-psa-declares-174308342.html",
+        "link": "https://finance.yahoo.com/news/truist-securities-adjusts-price-target-133220023.html",
         "type": "STORY"
       }
     ],
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.38,
-        "industryAvg": 29.11
+        "value": 34.59,
+        "industryAvg": 28.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.55,
-        "industryAvg": 8.73
+        "value": 12.27,
+        "industryAvg": 8.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.36,
-        "industryAvg": 2.25
+        "value": 4.26,
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",

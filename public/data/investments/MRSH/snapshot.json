@@ -1,10 +1,10 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.88,
-      "marketCap": 102684043489,
-      "psRatio": 3.61,
-      "pbRatio": 7,
-      "pegRatio": 2.24
+      "ttmPe": 25.01,
+      "marketCap": 99242067125,
+      "psRatio": 3.49,
+      "pbRatio": 6.76,
+      "pegRatio": 2.17
     },
     "profitability": {
       "roe": 5.41,
@@ -3678,25 +3678,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.380000000000001,
-      "costOfEquity": 8.799999999999999,
+      "wacc": 7.35,
+      "costOfEquity": 8.81,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4826,
-      "marketCap": 102684043489
+      "beta": 0.4889,
+      "marketCap": 99242067125
     },
     "beta": {
-      "beta5y": 0.4826
+      "beta5y": 0.4889
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 181.95,
-        "high": 182.78,
-        "low": 180.92,
-        "close": 181.26,
-        "volume": 2287700
-      },
       {
         "date": "2025-12-10",
         "open": 181.45,
@@ -5704,6 +5696,14 @@
         "low": 212.22,
         "close": 213.17,
         "volume": 1634600
+      },
+      {
+        "date": "2026-12-10",
+        "open": 211.89,
+        "high": 213.34,
+        "low": 207.57,
+        "close": 208.75,
+        "volume": 2071900
       }
     ],
     "news": [
@@ -5748,11 +5748,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
-        "title": "Deep Shifts in Human Sentiment Are Redefining Economic, Health, and Workplace Norms, Oliver Wyman Forum Report Finds",
-        "publisher": "Business Wire",
+        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
+        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
+        "publisher": "Simply Wall St.",
         "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/deep-shifts-human-sentiment-redefining-174300915.html",
+        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
         "type": "STORY"
       },
       {
@@ -5764,19 +5764,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
-        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
-        "publisher": "Simply Wall St.",
+        "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
+        "title": "Deep Shifts in Human Sentiment Are Redefining Economic, Health, and Workplace Norms, Oliver Wyman Forum Report Finds",
+        "publisher": "Business Wire",
         "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9f0b7d32-adff-37f9-bfc0-193e2def2181",
-        "title": "Is Marsh & McLennan (MRSH) Offering Value After Its Recent One Year Share Price Decline?",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-22",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
+        "link": "https://finance.yahoo.com/news/deep-shifts-human-sentiment-redefining-174300915.html",
         "type": "STORY"
       },
       {
@@ -5786,11 +5778,19 @@
         "reportDate": "2026-01-22",
         "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "9f0b7d32-adff-37f9-bfc0-193e2def2181",
+        "title": "Is Marsh & McLennan (MRSH) Offering Value After Its Recent One Year Share Price Decline?",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-22",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
+        "type": "STORY"
       }
     ],
     "officers": [
       {
-        "name": "Mr. Dean M. Klisura",
+        "name": "Mr. Dean Klisura",
         "title": "Vice Chair, President & CEO of Marsh Re",
         "age": 61,
         "yearBorn": 1964,
@@ -5814,7 +5814,7 @@
         "totalPay": 7466562
       },
       {
-        "name": "Mr. Mark Christopher McGivney",
+        "name": "Mr. Mark McGivney",
         "title": "Executive VP, CFO & COO",
         "age": 57,
         "yearBorn": 1968,
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.88,
-        "industryAvg": 25.05
+        "value": 25.01,
+        "industryAvg": 24.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.61,
-        "industryAvg": 3.5
+        "value": 3.49,
+        "industryAvg": 3.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 7,
-        "industryAvg": 4.45
+        "value": 6.76,
+        "industryAvg": 4.29
       },
       {
         "metric": "ROE",

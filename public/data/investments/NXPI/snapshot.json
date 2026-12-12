@@ -1,10 +1,10 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 20.06,
-      "marketCap": 64293424160,
-      "psRatio": 4.66,
-      "pbRatio": 5.32,
-      "pegRatio": 0.5
+      "ttmPe": 19.76,
+      "marketCap": 63330585520,
+      "psRatio": 4.59,
+      "pbRatio": 5.24,
+      "pegRatio": 0.49
     },
     "profitability": {
       "roe": 7.53,
@@ -6139,25 +6139,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.72,
-      "costOfEquity": 19.439999999999998,
+      "wacc": 16.619999999999997,
+      "costOfEquity": 19.36,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8364,
-      "marketCap": 64293424160
+      "beta": 1.8176,
+      "marketCap": 63330585520
     },
     "beta": {
-      "beta5y": 1.8364
+      "beta5y": 1.8176
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 227.27,
-        "high": 230.61,
-        "low": 227.04,
-        "close": 228.05,
-        "volume": 1845500
-      },
       {
         "date": "2025-12-10",
         "open": 227.56,
@@ -8165,6 +8157,14 @@
         "low": 250.14,
         "close": 262.06,
         "volume": 3647000
+      },
+      {
+        "date": "2026-12-10",
+        "open": 257.39,
+        "high": 258.7,
+        "low": 248.02,
+        "close": 251.26,
+        "volume": 5261700
       }
     ],
     "news": [
@@ -8177,19 +8177,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
-        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
-        "publisher": "Investopedia",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "56967fcf-b27d-3760-9b88-11540dff348b",
         "title": "Closing Bell Movers: NXP Semi slips 7% after earnings",
         "publisher": "TipRanks",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/closing-bell-movers-nxp-semi-224521310.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
+        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
+        "publisher": "Investopedia",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
         "type": "STORY"
       },
       {
@@ -8209,19 +8209,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "50b590cf-d065-3ced-aa2a-2509fcd4e582",
-        "title": "NXP Semiconductors (NasdaqGS:NXPI) Unveils Powerful S32R47 Radar Processors for Autonomous Driving",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/nxp-semiconductors-nasdaqgs-nxpi-unveils-174847555.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
         "title": "3 Profitable Stocks with Mounting Challenges",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "50b590cf-d065-3ced-aa2a-2509fcd4e582",
+        "title": "NXP Semiconductors (NasdaqGS:NXPI) Unveils Powerful S32R47 Radar Processors for Autonomous Driving",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/nxp-semiconductors-nasdaqgs-nxpi-unveils-174847555.html",
         "type": "STORY"
       },
       {
@@ -8313,18 +8313,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.06,
-        "industryAvg": 17.46
+        "value": 19.76,
+        "industryAvg": 16.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.66,
-        "industryAvg": 8.57
+        "value": 4.59,
+        "industryAvg": 8.06
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.32,
-        "industryAvg": 7.56
+        "value": 5.24,
+        "industryAvg": 7.34
       },
       {
         "metric": "ROE",

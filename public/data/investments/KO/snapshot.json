@@ -4,7 +4,7 @@
   "freshness": {
     "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     },
     "retainedSections": [
       "fundamentals"
@@ -6311,14 +6311,6 @@
     },
     "price": [
       {
-        "date": "2025-12-09",
-        "open": 70.37,
-        "high": 70.63,
-        "low": 69.83,
-        "close": 70.09,
-        "volume": 13010600
-      },
-      {
         "date": "2025-12-10",
         "open": 70.39,
         "high": 70.53,
@@ -8324,7 +8316,15 @@
         "high": 97.19,
         "low": 95.3,
         "close": 96.08,
-        "volume": 17034300
+        "volume": 17045800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 95.86,
+        "high": 95.88,
+        "low": 93.96,
+        "close": 95.18,
+        "volume": 18440100
       }
     ],
     "news": [

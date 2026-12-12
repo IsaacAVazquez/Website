@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 37.2,
-      "marketCap": 72168102265,
-      "psRatio": 8.51,
-      "pbRatio": 16.29,
-      "pegRatio": 3.06
+      "ttmPe": 36.15,
+      "marketCap": 70124500040,
+      "psRatio": 8.27,
+      "pbRatio": 15.83,
+      "pegRatio": 2.98
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,25 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.450000000000001,
-      "costOfEquity": 12,
+      "wacc": 11.41,
+      "costOfEquity": 11.97,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8898,
-      "marketCap": 72168102265
+      "beta": 0.8863,
+      "marketCap": 70124500040
     },
     "beta": {
-      "beta5y": 0.8898
+      "beta5y": 0.8863
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 381.39,
-        "high": 383.22,
-        "low": 375,
-        "close": 375.35,
-        "volume": 738200
-      },
       {
         "date": "2025-12-10",
         "open": 363.5,
@@ -8262,6 +8254,14 @@
         "low": 407.8,
         "close": 413.25,
         "volume": 370500
+      },
+      {
+        "date": "2026-12-10",
+        "open": 404.74,
+        "high": 407.045,
+        "low": 399.35,
+        "close": 399.76,
+        "volume": 307900
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1bd401d7-9a6f-3b96-9a23-0b650ba3477d",
-        "title": "Are Basic Materials Stocks Lagging  CF Industries (CF) This Year?",
+        "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
+        "title": "Zacks.com featured highlights Intuit and Ferrari",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/basic-materials-stocks-lagging-cf-134003198.html",
+        "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
         "type": "STORY"
       },
       {
-        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
-        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
+        "uuid": "b310c041-b391-3fda-b664-048a835d90db",
+        "title": "Is Air Lease (AL) Stock Outpacing Its Transportation Peers This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
+        "link": "https://finance.yahoo.com/news/air-lease-al-stock-outpacing-134005698.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.2,
-        "industryAvg": 29.28
+        "value": 36.15,
+        "industryAvg": 27.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.51,
-        "industryAvg": 1.22
+        "value": 8.27,
+        "industryAvg": 1.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.29,
-        "industryAvg": 2.23
+        "value": 15.83,
+        "industryAvg": 2.13
       },
       {
         "metric": "ROE",

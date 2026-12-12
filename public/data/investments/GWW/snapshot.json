@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 32.1,
-      "marketCap": 68825280510,
-      "psRatio": 3.55,
-      "pbRatio": 15.85,
-      "pegRatio": 0.31
+      "ttmPe": 31.25,
+      "marketCap": 66984969685,
+      "psRatio": 3.46,
+      "pbRatio": 15.43,
+      "pegRatio": 0.3
     },
     "profitability": {
       "roe": 13.86,
@@ -5319,25 +5319,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.64,
-      "costOfEquity": 12.139999999999999,
+      "wacc": 11.600000000000001,
+      "costOfEquity": 12.11,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9075,
-      "marketCap": 68825280510
+      "beta": 0.9044,
+      "marketCap": 66984969685
     },
     "beta": {
-      "beta5y": 0.9075
+      "beta5y": 0.9044
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 959.85,
-        "high": 971.27,
-        "low": 958.14,
-        "close": 958.68,
-        "volume": 178100
-      },
       {
         "date": "2025-12-10",
         "open": 964.96,
@@ -7345,6 +7337,14 @@
         "low": 1446.4301,
         "close": 1462.24,
         "volume": 223300
+      },
+      {
+        "date": "2026-12-10",
+        "open": 1448.03,
+        "high": 1459.5699,
+        "low": 1423.91,
+        "close": 1428.65,
+        "volume": 287800
       }
     ],
     "news": [
@@ -7413,19 +7413,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "df7e4f5c-67ef-3c4d-ad6d-6cd45c2fd6f1",
-        "title": "SIEGY vs. GWW: Which Stock Is the Better Value Option?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/siegy-vs-gww-stock-better-154012764.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8c50dfea-f9d2-302f-b7a7-3a4fd659354a",
         "title": "W.W. Grainger, Inc. (GWW): Among Benjamin Graham Stocks for Defensive Investors",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/w-w-grainger-inc-gww-083523334.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "df7e4f5c-67ef-3c4d-ad6d-6cd45c2fd6f1",
+        "title": "SIEGY vs. GWW: Which Stock Is the Better Value Option?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/siegy-vs-gww-stock-better-154012764.html",
         "type": "STORY"
       }
     ],
@@ -7497,18 +7497,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.1,
-        "industryAvg": 27.01
+        "value": 31.25,
+        "industryAvg": 26.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.55,
-        "industryAvg": 1.73
+        "value": 3.46,
+        "industryAvg": 1.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.85,
-        "industryAvg": 4.94
+        "value": 15.43,
+        "industryAvg": 4.8
       },
       {
         "metric": "ROE",

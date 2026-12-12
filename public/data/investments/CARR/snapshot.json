@@ -1,10 +1,10 @@
 {
   "symbol": "CARR",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9451,
-      "ttmPe": 56.97,
-      "marketCap": 44419405224,
-      "psRatio": 1.95,
-      "pbRatio": 4.42,
+      "ttmPe": 54.17,
+      "marketCap": 42241336320,
+      "psRatio": 1.85,
+      "pbRatio": 4.2,
       "pegRatio": 1.14
     },
     "profitability": {
@@ -6228,25 +6228,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.16,
-      "costOfEquity": 15.25,
+      "wacc": 12.07,
+      "costOfEquity": 15.299999999999999,
       "costOfDebt": 0.98,
       "taxRate": 40,
-      "beta": 1.3024,
-      "marketCap": 44419405224
+      "beta": 1.3061,
+      "marketCap": 42241336320
     },
     "beta": {
-      "beta5y": 1.3024
+      "beta5y": 1.3061
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 52.81,
-        "high": 53.43,
-        "low": 52.02,
-        "close": 52.84,
-        "volume": 12466900
-      },
       {
         "date": "2025-12-10",
         "open": 52.95,
@@ -8254,6 +8246,14 @@
         "low": 53.36,
         "close": 54.17,
         "volume": 3898600
+      },
+      {
+        "date": "2026-12-10",
+        "open": 53.48,
+        "high": 53.72,
+        "low": 51.03,
+        "close": 51.2,
+        "volume": 5949900
       }
     ],
     "news": [
@@ -8322,19 +8322,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e1161bd2-7ca5-31b9-8518-8d1bbf011da7",
-        "title": "Stephens Adjusts Price Target on Carrier Global to $75 From $70, Maintains Equalweight Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/stephens-adjusts-price-target-carrier-103713052.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b5ace3c5-cba2-3947-b295-a968d700daff",
         "title": "JPMorgan Adjusts Price Target on Carrier Global to $79 From $66, Maintains Overweight Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-carrier-103720777.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ce4bb8f1-5b90-36fe-99e1-fe15757eab25",
+        "title": "Mizuho Adjusts Price Target on Carrier Global to $88 From $80, Keeps Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-carrier-103753974.html",
         "type": "STORY"
       }
     ],
@@ -8348,7 +8348,7 @@
       },
       {
         "name": "Mr. Edward Dryden",
-        "title": "President of Climate Solutions Transportation",
+        "title": "President of Climate Solutions Americas, Residential & Light Commercial",
         "age": 46,
         "yearBorn": 1979,
         "totalPay": 1200506
@@ -8407,18 +8407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 56.97,
-        "industryAvg": 27.07
+        "value": 54.17,
+        "industryAvg": 26.7
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.95,
-        "industryAvg": 2.14
+        "value": 1.85,
+        "industryAvg": 2.11
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.42,
-        "industryAvg": 3.74
+        "value": 4.2,
+        "industryAvg": 3.68
       },
       {
         "metric": "ROE",

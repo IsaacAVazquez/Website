@@ -1,10 +1,10 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 16.06,
-      "marketCap": 162736985064,
-      "psRatio": 6.01,
-      "pbRatio": 3.16,
-      "pegRatio": 0.56
+      "ttmPe": 15.77,
+      "marketCap": 159781901232,
+      "psRatio": 5.9,
+      "pbRatio": 3.11,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 5.53,
@@ -6240,25 +6240,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.82,
-      "costOfEquity": 10.56,
+      "wacc": 8.76,
+      "costOfEquity": 10.51,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7065,
-      "marketCap": 162736985064
+      "beta": 0.7031,
+      "marketCap": 159781901232
     },
     "beta": {
-      "beta5y": 0.7065
+      "beta5y": 0.7031
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 94.08,
-        "high": 95.77,
-        "low": 94.01,
-        "close": 94.16,
-        "volume": 6479300
-      },
       {
         "date": "2025-12-10",
         "open": 94.36,
@@ -8266,6 +8258,14 @@
         "low": 92.55,
         "close": 93.41,
         "volume": 9293100
+      },
+      {
+        "date": "2026-12-10",
+        "open": 92.79,
+        "high": 94.78,
+        "low": 92.2,
+        "close": 92.46,
+        "volume": 13133100
       }
     ],
     "news": [
@@ -8286,19 +8286,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
-        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
         "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
+        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
         "type": "STORY"
       },
       {
@@ -8310,19 +8310,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9733c73b-ff43-3220-a882-110813226f8a",
-        "title": "NYSE Content Advisory: Pre-Market update + Charles Schwab unveils National Investing Day",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500394.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d6874b40-31b1-30d0-83b4-14fbb580a284",
         "title": "NYSE Content Advisory: Pre-Market update + Charles Schwab unveils National Investing Day",
         "publisher": "CNW Group",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500495.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9733c73b-ff43-3220-a882-110813226f8a",
+        "title": "NYSE Content Advisory: Pre-Market update + Charles Schwab unveils National Investing Day",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500394.html",
         "type": "STORY"
       },
       {
@@ -8334,19 +8334,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "28deb7de-8bbe-3905-a439-9d725a84c8db",
+        "title": "TD Plans to Cut About 2% of Workforce Amid Restructuring",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/td-plans-cut-2-workforce-153043644.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
         "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "06d1444e-b766-3a02-a4ab-bbb55bbbc47c",
-        "title": "Update On TD Bank; Up 0.6% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/td-bank-0-6-u-121826487.html",
         "type": "STORY"
       }
     ],
@@ -8411,18 +8411,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.06,
-        "industryAvg": 13.42
+        "value": 15.77,
+        "industryAvg": 13.07
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.01,
-        "industryAvg": 1.87
+        "value": 5.9,
+        "industryAvg": 1.82
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.16,
-        "industryAvg": 2.16
+        "value": 3.11,
+        "industryAvg": 2.11
       },
       {
         "metric": "ROE",

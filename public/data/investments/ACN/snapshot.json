@@ -1,10 +1,10 @@
 {
   "symbol": "ACN",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 13.5663,
-      "ttmPe": 18.28,
-      "marketCap": 147662432145,
-      "psRatio": 1.99,
-      "pbRatio": 4.68,
-      "pegRatio": 0.39
+      "ttmPe": 17.69,
+      "marketCap": 142957720655,
+      "psRatio": 1.93,
+      "pbRatio": 4.53,
+      "pegRatio": 0.38
     },
     "profitability": {
       "roe": 6.279999999999999,
@@ -6020,25 +6020,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.600000000000001,
-      "costOfEquity": 12.6,
+      "wacc": 11.5,
+      "costOfEquity": 12.520000000000001,
       "costOfDebt": 0.77,
       "taxRate": 27,
-      "beta": 0.9654,
-      "marketCap": 147662432145
+      "beta": 0.9562,
+      "marketCap": 142957720655
     },
     "beta": {
-      "beta5y": 0.9654
+      "beta5y": 0.9562
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 267.93,
-        "high": 272.4,
-        "low": 267.25,
-        "close": 269.53,
-        "volume": 3515000
-      },
       {
         "date": "2025-12-10",
         "open": 268.38,
@@ -8046,6 +8038,14 @@
         "low": 241.86,
         "close": 243.7,
         "volume": 3210400
+      },
+      {
+        "date": "2026-12-10",
+        "open": 241.12,
+        "high": 244.82,
+        "low": 238.42,
+        "close": 240.05,
+        "volume": 3483400
       }
     ],
     "news": [
@@ -8136,15 +8136,14 @@
         "title": "Chief Technology Officer"
       },
       {
-        "name": "Mr. John F. Walsh",
-        "title": "CEO of the Americas & Market Unit Lead of US",
-        "age": 61,
-        "yearBorn": 1964,
-        "totalPay": 3078144
+        "name": "Mr. Joel Unruch",
+        "title": "General Counsel, Chief Risk Officer & Corporate Secretary",
+        "age": 47,
+        "yearBorn": 1978
       },
       {
         "name": "Mr. Manish Sharma",
-        "title": "Chief Strategy & Reinvention Services Officer",
+        "title": "Chief Strategy & Reinvention Services Officer and CEO - Americas",
         "age": 57,
         "yearBorn": 1968,
         "totalPay": 3208848
@@ -8194,17 +8193,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.28,
+        "value": 17.69,
         "industryAvg": 16.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.99,
-        "industryAvg": 1.61
+        "value": 1.93,
+        "industryAvg": 1.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.68,
+        "value": 4.53,
         "industryAvg": 3.74
       },
       {

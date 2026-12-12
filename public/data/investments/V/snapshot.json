@@ -1,10 +1,10 @@
 {
   "symbol": "V",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.0196,
-      "ttmPe": 36.4,
-      "marketCap": 838047017478,
-      "psRatio": 18.26,
-      "pbRatio": 23.21,
-      "pegRatio": 2.57
+      "ttmPe": 35.82,
+      "marketCap": 824713972374,
+      "psRatio": 17.97,
+      "pbRatio": 22.84,
+      "pegRatio": 2.53
     },
     "profitability": {
       "roe": 16.3,
@@ -5785,25 +5785,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.56,
-      "costOfEquity": 10.82,
+      "wacc": 10.489999999999998,
+      "costOfEquity": 10.75,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 18,
-      "beta": 0.7395,
-      "marketCap": 838047017478
+      "beta": 0.7325,
+      "marketCap": 824713972374
     },
     "beta": {
-      "beta5y": 0.7395
+      "beta5y": 0.7325
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 326.61,
-        "high": 328.23,
-        "low": 325.07,
-        "close": 326.5,
-        "volume": 4325400
-      },
       {
         "date": "2025-12-10",
         "open": 326.64,
@@ -7811,17 +7803,17 @@
         "low": 434.78,
         "close": 439.72,
         "volume": 6023200
+      },
+      {
+        "date": "2026-12-10",
+        "open": 436.29,
+        "high": 438.12,
+        "low": 428.53,
+        "close": 430.51,
+        "volume": 4682800
       }
     ],
     "news": [
-      {
-        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
-        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
-        "type": "STORY"
-      },
       {
         "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
         "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
@@ -7831,11 +7823,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
-        "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
+        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
+        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
         "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
         "type": "STORY"
       },
       {
@@ -7847,6 +7839,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
+        "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "922da2bf-ef25-3114-b96a-fa33a938d89b",
         "title": "Is Visa Inc. (V) the Best Stock to Buy and Hold for 20 Years?",
         "publisher": "Insider Monkey",
@@ -7855,19 +7855,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
-        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "554d65d5-b261-3c95-8aa0-7089a114436d",
         "title": "Can Global Payments Navigate Lower Americas Revenues in Q1 Earnings?",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/global-payments-navigate-lower-americas-120900847.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
+        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
         "type": "STORY"
       },
       {
@@ -7901,7 +7901,7 @@
         "title": "Chief Financial Officer",
         "age": 55,
         "yearBorn": 1970,
-        "totalPay": 3148478
+        "totalPay": 4034673
       },
       {
         "name": "Mr. Frank Cooper III",
@@ -7920,7 +7920,7 @@
         "title": "Chief Risk & Client Services Officer",
         "age": 59,
         "yearBorn": 1966,
-        "totalPay": 2633779
+        "totalPay": 3464278
       },
       {
         "name": "Mr. Peter M. Andreski",
@@ -7933,14 +7933,14 @@
         "title": "President of Technology",
         "age": 61,
         "yearBorn": 1964,
-        "totalPay": 4600880
+        "totalPay": 5501000
       },
       {
         "name": "Mr. Ryan M. McInerney",
         "title": "CEO & Director",
         "age": 50,
         "yearBorn": 1975,
-        "totalPay": 7129213
+        "totalPay": 7998692
       },
       {
         "name": "Ms. Jennifer Como",
@@ -7949,8 +7949,8 @@
       {
         "name": "Ms. Julie B. Rottenberg J.D.",
         "title": "General Counsel",
-        "age": 56,
-        "yearBorn": 1969
+        "age": 57,
+        "yearBorn": 1968
       },
       {
         "name": "Ms. Kelly Mahon Tullier J.D.",
@@ -7963,18 +7963,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.4,
-        "industryAvg": 23.49
+        "value": 35.82,
+        "industryAvg": 22.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 18.26,
-        "industryAvg": 5.54
+        "value": 17.97,
+        "industryAvg": 5.42
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.21,
-        "industryAvg": 6.06
+        "value": 22.84,
+        "industryAvg": 5.93
       },
       {
         "metric": "ROE",

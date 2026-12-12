@@ -1,10 +1,10 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 24.73,
-      "marketCap": 247650004644,
-      "psRatio": 8.03,
-      "pbRatio": 9.66,
-      "pegRatio": 0.57
+      "ttmPe": 23.53,
+      "marketCap": 235619068060,
+      "psRatio": 7.64,
+      "pbRatio": 9.19,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,25 +6401,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.78,
-      "costOfEquity": 18.25,
+      "wacc": 17.89,
+      "costOfEquity": 18.38,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.6845,
-      "marketCap": 247650004644
+      "beta": 1.6945,
+      "marketCap": 235619068060
     },
     "beta": {
-      "beta5y": 1.6845
+      "beta5y": 1.6945
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 266.07,
-        "high": 268.71,
-        "low": 264.73,
-        "close": 267.14,
-        "volume": 4062600
-      },
       {
         "date": "2025-12-10",
         "open": 266.77,
@@ -8426,7 +8418,15 @@
         "high": 326.23,
         "low": 310.7,
         "close": 325.98,
-        "volume": 5610000
+        "volume": 5625900
+      },
+      {
+        "date": "2026-12-10",
+        "open": 315.23,
+        "high": 323.5,
+        "low": 296.29,
+        "close": 296.9,
+        "volume": 9370100
       }
     ],
     "news": [
@@ -8463,22 +8463,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
-        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "95cba8df-03e1-3b99-afa3-2caa223b106b",
-        "title": "3 Cash-Heavy Stocks with Exciting Potential",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1240d72c-3206-3a07-af7d-a9d81c958fbc",
         "title": "Unlocking Applied Materials (AMAT) International Revenues: Trends, Surprises, and Prospects",
         "publisher": "Zacks",
@@ -8492,6 +8476,22 @@
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "95cba8df-03e1-3b99-afa3-2caa223b106b",
+        "title": "3 Cash-Heavy Stocks with Exciting Potential",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
+        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
         "type": "STORY"
       },
       {
@@ -8580,18 +8580,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.73,
-        "industryAvg": 31.51
+        "value": 23.53,
+        "industryAvg": 29.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.03,
-        "industryAvg": 9.3
+        "value": 7.64,
+        "industryAvg": 8.62
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.66,
-        "industryAvg": 13.01
+        "value": 9.19,
+        "industryAvg": 12.07
       },
       {
         "metric": "ROE",

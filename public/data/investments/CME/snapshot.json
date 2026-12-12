@@ -1,10 +1,10 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 26.45,
-      "marketCap": 115899522279,
-      "psRatio": 16.62,
-      "pbRatio": 4.36,
-      "pegRatio": 1.63
+      "ttmPe": 26.27,
+      "marketCap": 115123481583,
+      "psRatio": 16.51,
+      "pbRatio": 4.33,
+      "pegRatio": 1.62
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,25 +5611,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.2,
-      "costOfEquity": 6.35,
+      "wacc": 6.11,
+      "costOfEquity": 6.260000000000001,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1701,
-      "marketCap": 115899522279
+      "beta": 0.1679,
+      "marketCap": 115123481583
     },
     "beta": {
-      "beta5y": 0.1701
+      "beta5y": 0.1679
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 270.83,
-        "high": 273.34,
-        "low": 268.82,
-        "close": 270.12,
-        "volume": 1255700
-      },
       {
         "date": "2025-12-10",
         "open": 269.23,
@@ -7637,6 +7629,14 @@
         "low": 320.78,
         "close": 323.36,
         "volume": 1718700
+      },
+      {
+        "date": "2026-12-10",
+        "open": 321.18,
+        "high": 323.34,
+        "low": 319.57,
+        "close": 320.43,
+        "volume": 1631600
       }
     ],
     "news": [
@@ -7657,14 +7657,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
-        "title": "XRP futures bag $19M on launch day",
-        "publisher": "TheStreet",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
         "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
         "publisher": "CoinDesk",
@@ -7673,11 +7665,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c37c3b44-7721-379d-ac7f-db111170144a",
-        "title": "FX Spot+ Trades $1.4 Billion in a Single Day With Over 40 Clients Active in First Month",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/fx-spot-trades-1-4-100000839.html",
+        "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
+        "title": "XRP futures bag $19M on launch day",
+        "publisher": "TheStreet",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
         "type": "STORY"
       },
       {
@@ -7694,6 +7686,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/heres-why-think-cme-group-110053430.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c37c3b44-7721-379d-ac7f-db111170144a",
+        "title": "FX Spot+ Trades $1.4 Billion in a Single Day With Over 40 Clients Active in First Month",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/fx-spot-trades-1-4-100000839.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.45,
-        "industryAvg": 26.93
+        "value": 26.27,
+        "industryAvg": 26.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.62,
-        "industryAvg": 8.31
+        "value": 16.51,
+        "industryAvg": 8.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.36,
-        "industryAvg": 4.68
+        "value": 4.33,
+        "industryAvg": 4.55
       },
       {
         "metric": "ROE",

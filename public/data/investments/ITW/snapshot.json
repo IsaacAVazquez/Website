@@ -1,10 +1,10 @@
 {
   "symbol": "ITW",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.2185,
-      "ttmPe": 25.16,
-      "marketCap": 80401888000,
-      "psRatio": 4.83,
-      "pbRatio": 25.6,
-      "pegRatio": 3.82
+      "ttmPe": 24.6,
+      "marketCap": 78593408000,
+      "psRatio": 4.72,
+      "pbRatio": 25.02,
+      "pegRatio": 3.73
     },
     "profitability": {
       "roe": 28.33,
@@ -6330,25 +6330,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.93,
-      "costOfEquity": 12.120000000000001,
+      "wacc": 10.879999999999999,
+      "costOfEquity": 12.1,
       "costOfDebt": 0.89,
       "taxRate": 24,
-      "beta": 0.905,
-      "marketCap": 80401888000
+      "beta": 0.9036,
+      "marketCap": 78593408000
     },
     "beta": {
-      "beta5y": 0.905
+      "beta5y": 0.9036
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 248.33,
-        "high": 249.8,
-        "low": 246.37,
-        "close": 246.63,
-        "volume": 871900
-      },
       {
         "date": "2025-12-10",
         "open": 247.39,
@@ -8356,6 +8348,14 @@
         "low": 281.67,
         "close": 285.69,
         "volume": 1122600
+      },
+      {
+        "date": "2026-12-10",
+        "open": 282.58,
+        "high": 283.53,
+        "low": 275.44,
+        "close": 275.96,
+        "volume": 1237500
       }
     ],
     "news": [
@@ -8424,19 +8424,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1771a0f3-2da7-3f95-84dc-bf2313156b30",
-        "title": "BofA Downgrades Illinois Tool Works to Underperform From Neutral, Price Target is $220",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/bofa-downgrades-illinois-tool-works-113704841.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bba3ec84-f34c-38a2-a622-52d7620b5e43",
         "title": "AMD upgraded, Electronic Arts downgraded: Wall Street's top analyst calls",
         "publisher": "The Fly",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/amd-upgraded-electronic-arts-downgraded-133848313.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1771a0f3-2da7-3f95-84dc-bf2313156b30",
+        "title": "BofA Downgrades Illinois Tool Works to Underperform From Neutral, Price Target is $220",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/bofa-downgrades-illinois-tool-works-113704841.html",
         "type": "STORY"
       }
     ],
@@ -8508,18 +8508,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.16,
-        "industryAvg": 25.87
+        "value": 24.6,
+        "industryAvg": 24.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.83,
-        "industryAvg": 3.13
+        "value": 4.72,
+        "industryAvg": 3.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.6,
-        "industryAvg": 5.66
+        "value": 25.02,
+        "industryAvg": 5.46
       },
       {
         "metric": "ROE",

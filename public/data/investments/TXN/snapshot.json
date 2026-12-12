@@ -1,10 +1,10 @@
 {
   "symbol": "TXN",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.7074,
-      "ttmPe": 35.59,
-      "marketCap": 250719340000,
-      "psRatio": 12.07,
-      "pbRatio": 13.07,
-      "pegRatio": 0.47
+      "ttmPe": 35,
+      "marketCap": 246588060000,
+      "psRatio": 11.87,
+      "pbRatio": 12.85,
+      "pegRatio": 0.46
     },
     "profitability": {
       "roe": 12.97,
@@ -5771,25 +5771,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.299999999999999,
-      "costOfEquity": 16.08,
+      "wacc": 15.28,
+      "costOfEquity": 16.07,
       "costOfDebt": 1.04,
       "taxRate": 14.000000000000002,
-      "beta": 1.4078,
-      "marketCap": 250719340000
+      "beta": 1.4032,
+      "marketCap": 246588060000
     },
     "beta": {
-      "beta5y": 1.4078
+      "beta5y": 1.4032
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 179.91,
-        "high": 181.88,
-        "low": 179.4,
-        "close": 179.52,
-        "volume": 3760400
-      },
       {
         "date": "2025-12-10",
         "open": 177.83,
@@ -7797,6 +7789,14 @@
         "low": 274.56,
         "close": 284.52,
         "volume": 5626100
+      },
+      {
+        "date": "2026-12-10",
+        "open": 277.1,
+        "high": 282.26,
+        "low": 269.52,
+        "close": 269.79,
+        "volume": 6889100
       }
     ],
     "news": [
@@ -7806,14 +7806,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-04-12",
         "link": "https://finance.yahoo.com/news/top-midday-decliners-182911186.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2f3891c5-ce20-3ab3-bdbd-5bf03d080942",
-        "title": "Sensata Technologies (ST) Q1 Earnings: What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/sensata-technologies-st-q1-earnings-103422596.html",
         "type": "STORY"
       },
       {
@@ -7830,6 +7822,14 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/himax-himx-q1-earnings-report-103324368.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2f3891c5-ce20-3ab3-bdbd-5bf03d080942",
+        "title": "Sensata Technologies (ST) Q1 Earnings: What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/sensata-technologies-st-q1-earnings-103422596.html",
         "type": "STORY"
       },
       {
@@ -7944,18 +7944,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.59,
-        "industryAvg": 16.79
+        "value": 35,
+        "industryAvg": 16.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.07,
-        "industryAvg": 8.22
+        "value": 11.87,
+        "industryAvg": 8.06
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.07,
-        "industryAvg": 7.49
+        "value": 12.85,
+        "industryAvg": 7.34
       },
       {
         "metric": "ROE",

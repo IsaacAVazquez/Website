@@ -1,10 +1,10 @@
 {
   "symbol": "WFC",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.0962,
-      "ttmPe": 11.19,
-      "marketCap": 238330128660,
-      "psRatio": 2.73,
-      "pbRatio": 1.36,
-      "pegRatio": 0.87
+      "ttmPe": 10.82,
+      "marketCap": 230555883909,
+      "psRatio": 2.64,
+      "pbRatio": 1.31,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 3.2,
@@ -6678,25 +6678,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.5,
-      "costOfEquity": 12.370000000000001,
+      "wacc": 8.450000000000001,
+      "costOfEquity": 12.41,
       "costOfDebt": 5.1499999999999995,
       "taxRate": 16,
-      "beta": 0.9358,
-      "marketCap": 238330128660
+      "beta": 0.9419,
+      "marketCap": 230555883909
     },
     "beta": {
-      "beta5y": 0.9358
+      "beta5y": 0.9419
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 90.24,
-        "high": 90.25,
-        "low": 88.78,
-        "close": 88.89,
-        "volume": 17101700
-      },
       {
         "date": "2025-12-10",
         "open": 88.94,
@@ -8704,6 +8696,14 @@
         "low": 78.32,
         "close": 79.37,
         "volume": 9406500
+      },
+      {
+        "date": "2026-12-10",
+        "open": 78.49,
+        "high": 80.37,
+        "low": 76.72,
+        "close": 76.81,
+        "volume": 15017900
       }
     ],
     "news": [
@@ -8813,7 +8813,7 @@
       },
       {
         "name": "Mr. Kleber R. Santos",
-        "title": "Senior EVP, CEO of Consumer Banking & Lending",
+        "title": "Senior EVP and Co-CEO of Consumer Banking & Lending",
         "age": 51,
         "yearBorn": 1974,
         "totalPay": 8271000
@@ -8856,18 +8856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.19,
-        "industryAvg": 11.77
+        "value": 10.82,
+        "industryAvg": 11.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.73,
-        "industryAvg": 3.23
+        "value": 2.64,
+        "industryAvg": 3.13
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.36,
-        "industryAvg": 1.48
+        "value": 1.31,
+        "industryAvg": 1.44
       },
       {
         "metric": "ROE",

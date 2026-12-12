@@ -1,10 +1,10 @@
 {
   "symbol": "GS",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 69.5502,
-      "ttmPe": 11.59,
-      "marketCap": 238321588000,
-      "psRatio": 3.42,
-      "pbRatio": 1.91,
-      "pegRatio": 0.3
+      "ttmPe": 11.37,
+      "marketCap": 233713184000,
+      "psRatio": 3.35,
+      "pbRatio": 1.87,
+      "pegRatio": 0.29
     },
     "profitability": {
       "roe": 4.12,
@@ -6535,25 +6535,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.07,
+      "wacc": 7.02,
       "costOfEquity": 15.25,
       "costOfDebt": 3.9600000000000004,
       "taxRate": 24,
-      "beta": 1.3029,
-      "marketCap": 238321588000
+      "beta": 1.3002,
+      "marketCap": 233713184000
     },
     "beta": {
-      "beta5y": 1.3029
+      "beta5y": 1.3002
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 866,
-        "high": 883.72,
-        "low": 864.31,
-        "close": 876.58,
-        "volume": 2274800
-      },
       {
         "date": "2025-12-10",
         "open": 871.35,
@@ -8561,6 +8553,14 @@
         "low": 799.72,
         "close": 816.21,
         "volume": 1944400
+      },
+      {
+        "date": "2026-12-10",
+        "open": 803.5,
+        "high": 824.82,
+        "low": 790,
+        "close": 790.64,
+        "volume": 2147000
       }
     ],
     "news": [
@@ -8637,11 +8637,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "8aa45d72-cd98-3a93-9044-f2eac11837af",
-        "title": "Earnings show ‘uncertainty’ is only sure thing for investors",
+        "uuid": "82bb8bb2-b015-3d63-ad38-fef7f33a4c72",
+        "title": "Tariff Ruling Threatens a $2 Trillion Fiscal Hole in Trump Plan",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/earnings-show-uncertainty-only-sure-114412102.html",
+        "link": "https://finance.yahoo.com/news/tariff-ruling-threatens-2-trillion-113000185.html",
         "type": "STORY"
       }
     ],
@@ -8704,18 +8704,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.59,
-        "industryAvg": 13.42
+        "value": 11.37,
+        "industryAvg": 13.07
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.42,
-        "industryAvg": 1.87
+        "value": 3.35,
+        "industryAvg": 1.82
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.91,
-        "industryAvg": 2.16
+        "value": 1.87,
+        "industryAvg": 2.11
       },
       {
         "metric": "ROE",

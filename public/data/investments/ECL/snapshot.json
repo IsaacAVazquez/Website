@@ -1,10 +1,10 @@
 {
   "symbol": "ECL",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.3545,
-      "ttmPe": 42.09,
-      "marketCap": 86781324702,
-      "psRatio": 5,
-      "pbRatio": 8.33,
+      "ttmPe": 40.79,
+      "marketCap": 84098580000,
+      "psRatio": 4.84,
+      "pbRatio": 8.07,
       "pegRatio": 11.65
     },
     "profitability": {
@@ -6315,25 +6315,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.01,
-      "costOfEquity": 11.49,
+      "wacc": 9.959999999999999,
+      "costOfEquity": 11.48,
       "costOfDebt": 0.97,
       "taxRate": 20,
-      "beta": 0.8243,
-      "marketCap": 86781324702
+      "beta": 0.8251,
+      "marketCap": 84098580000
     },
     "beta": {
-      "beta5y": 0.8243
+      "beta5y": 0.8251
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 257.57,
-        "high": 258.83,
-        "low": 252.78,
-        "close": 253.29,
-        "volume": 1349200
-      },
       {
         "date": "2025-12-10",
         "open": 252.5,
@@ -8341,6 +8333,14 @@
         "low": 306.09,
         "close": 309.81,
         "volume": 929800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 305.4,
+        "high": 308.03,
+        "low": 299.45,
+        "close": 300,
+        "volume": 1326700
       }
     ],
     "news": [
@@ -8377,19 +8377,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "246309a3-9f13-31f2-8024-c99756857b08",
-        "title": "Was Jim Cramer Right About Ecolab (ECL)?",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/jim-cramer-ecolab-ecl-190549111.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f0394ffa-d549-3b83-ac6f-126c1cc09a61",
         "title": "Ecolab (NYSE:ECL) Declares US$0.65 Dividend & Amends Bylaws To Limit Officer Liability",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-10",
         "link": "https://finance.yahoo.com/news/ecolab-nyse-ecl-declares-us-172855930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "246309a3-9f13-31f2-8024-c99756857b08",
+        "title": "Was Jim Cramer Right About Ecolab (ECL)?",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-10",
+        "link": "https://finance.yahoo.com/news/jim-cramer-ecolab-ecl-190549111.html",
         "type": "STORY"
       },
       {
@@ -8491,18 +8491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 42.09,
-        "industryAvg": 30.01
+        "value": 40.79,
+        "industryAvg": 28.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 5,
-        "industryAvg": 2.45
+        "value": 4.84,
+        "industryAvg": 2.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.33,
-        "industryAvg": 3.33
+        "value": 8.07,
+        "industryAvg": 3.23
       },
       {
         "metric": "ROE",

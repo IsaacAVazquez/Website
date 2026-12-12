@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 92.49,
-      "marketCap": 128881620000,
-      "psRatio": 13.64,
-      "pbRatio": 6.95,
+      "ttmPe": 91.47,
+      "marketCap": 127459260000,
+      "psRatio": 13.49,
+      "pbRatio": 6.88,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,25 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 22.33,
-      "costOfEquity": 23.189999999999998,
+      "wacc": 22.2,
+      "costOfEquity": 23.07,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.3131,
-      "marketCap": 128881620000
+      "beta": 2.2842,
+      "marketCap": 127459260000
     },
     "beta": {
-      "beta5y": 2.3131
+      "beta5y": 2.2842
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 91.59,
-        "high": 91.69,
-        "low": 88.04,
-        "close": 88.9,
-        "volume": 23037400
-      },
       {
         "date": "2025-12-10",
         "open": 91.33,
@@ -7980,7 +7972,15 @@
         "high": 154.07,
         "low": 146.05,
         "close": 153.88,
-        "volume": 18351100
+        "volume": 18481100
+      },
+      {
+        "date": "2026-12-10",
+        "open": 151.8,
+        "high": 157.36,
+        "low": 145,
+        "close": 145.17,
+        "volume": 21545500
       }
     ],
     "news": [
@@ -8025,14 +8025,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
-        "title": "3 Hyped Up  Stocks with Mounting Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
         "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
         "publisher": "Zacks",
@@ -8041,19 +8033,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
-        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
+        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
+        "title": "3 Hyped Up  Stocks with Mounting Challenges",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
         "type": "STORY"
       },
       {
-        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
-        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
-        "publisher": "The Fly",
+        "uuid": "0ec29ba7-0bf8-37f6-973f-9f96816a4ebd",
+        "title": "Microchip Technology, Marvell Technology, onsemi, Amplitude, and Genesco Shares Are Soaring, What You Need To Know",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
+        "link": "https://finance.yahoo.com/news/microchip-technology-marvell-technology-onsemi-182802034.html",
         "type": "STORY"
       },
       {
@@ -8062,6 +8054,14 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
+        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
+        "publisher": "The Fly",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 92.49,
-        "industryAvg": 17.46
+        "value": 91.47,
+        "industryAvg": 16.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.64,
-        "industryAvg": 8.57
+        "value": 13.49,
+        "industryAvg": 8.06
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.95,
-        "industryAvg": 7.56
+        "value": 6.88,
+        "industryAvg": 7.34
       },
       {
         "metric": "ROE",

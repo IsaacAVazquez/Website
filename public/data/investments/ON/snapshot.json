@@ -1,10 +1,10 @@
 {
   "symbol": "ON",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-10"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.718,
-      "ttmPe": 36.22,
-      "marketCap": 24219663870,
-      "psRatio": 3.8,
-      "pbRatio": 3.2,
-      "pegRatio": 1.37
+      "ttmPe": 35.9,
+      "marketCap": 24005571695,
+      "psRatio": 3.77,
+      "pbRatio": 3.17,
+      "pegRatio": 1.36
     },
     "profitability": {
       "roe": 4.25,
@@ -6085,24 +6085,16 @@
     },
     "wacc": {
       "wacc": 18.42,
-      "costOfEquity": 21.790000000000003,
+      "costOfEquity": 21.82,
       "costOfDebt": 0.31,
       "taxRate": 21,
-      "beta": 2.1354,
-      "marketCap": 24219663870
+      "beta": 2.1278,
+      "marketCap": 24005571695
     },
     "beta": {
-      "beta5y": 2.1354
+      "beta5y": 2.1278
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 55.61,
-        "high": 56.25,
-        "low": 55.15,
-        "close": 55.23,
-        "volume": 5893600
-      },
       {
         "date": "2025-12-10",
         "open": 55.05,
@@ -8110,6 +8102,14 @@
         "low": 61.7,
         "close": 64.49,
         "volume": 7899800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 63.19,
+        "high": 64.4,
+        "low": 61.42,
+        "close": 61.67,
+        "volume": 10317800
       }
     ],
     "news": [
@@ -8138,6 +8138,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "a79de45e-e9c8-34bd-9beb-42c39aa07557",
+        "title": "ON Semiconductor negativity priced in says Morgan Stanley",
+        "publisher": "Investing.com",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/semiconductor-negativity-priced-says-morgan-131509481.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "a4599899-8a99-374c-aab0-f8c7baab98e7",
         "title": "Some May Be Optimistic About ON Semiconductor's (NASDAQ:ON) Earnings",
         "publisher": "Simply Wall St.",
@@ -8151,14 +8159,6 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/semiconductor-among-billionaire-glenn-russell-203717214.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "a79de45e-e9c8-34bd-9beb-42c39aa07557",
-        "title": "ON Semiconductor negativity priced in says Morgan Stanley",
-        "publisher": "Investing.com",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/semiconductor-negativity-priced-says-morgan-131509481.html",
         "type": "STORY"
       },
       {
@@ -8250,18 +8250,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.22,
-        "industryAvg": 17.46
+        "value": 35.9,
+        "industryAvg": 16.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.8,
-        "industryAvg": 8.57
+        "value": 3.77,
+        "industryAvg": 8.06
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.2,
-        "industryAvg": 7.56
+        "value": 3.17,
+        "industryAvg": 7.34
       },
       {
         "metric": "ROE",
