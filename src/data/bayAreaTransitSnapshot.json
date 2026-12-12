@@ -4,8 +4,8 @@
       "name": "Bay Area Rapid Transit",
       "abbr": "BART",
       "source": "BART public API (api.bart.gov)",
-      "feedTime": "12/11/2026 07:40:47 AM PST",
-      "generatedAt": "2026-12-11T15:41:07.736Z",
+      "feedTime": "12/12/2026 01:53:17 AM PST",
+      "generatedAt": "2026-12-12T09:53:33.870Z",
       "seed": false
     },
     "heroStats": {
@@ -807,7 +807,7 @@
     "sectionStatus": {
       "advisories": "fresh",
       "elevator": "fresh",
-      "departures": "fresh"
+      "departures": "stale-fallback"
     },
     "defaultStation": "embr"
   },
