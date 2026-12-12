@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { RECIPES } from "@/data/recipesSnapshot";
 import { useClientNow } from "@/hooks/useClientNow";
 import { toLocalDateKey } from "@/lib/date-formatters";
@@ -31,6 +31,9 @@ export function RecipeMealPlan({
   const [startDraft, setStartDraft] = useState("");
   const [mealDate, setMealDate] = useState("");
   const [message, setMessage] = useState("");
+  // The meal whose Remove is armed. A second press removes it, "Keep it" disarms.
+  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const start = startDraft || today;
   const days = weekDates(start);
   const meals = plan.meals
@@ -43,7 +46,9 @@ export function RecipeMealPlan({
       id="meal-plan"
       aria-labelledby="rf-plan-heading"
     >
-      <h2 id="rf-plan-heading">Your meal plan</h2>
+      <h2 id="rf-plan-heading" ref={headingRef} tabIndex={-1}>
+        Your meal plan
+      </h2>
       <p>
         Save recipes from the cards and plan a week of meals. Each recipe makes
         its listed number of servings.
@@ -128,26 +133,60 @@ export function RecipeMealPlan({
       <p role="status">{message}</p>
       {meals.length ? (
         <ul className="rf-plan-meals">
-          {meals.map((meal) => (
-            <li key={meal.id}>
-              <span>
-                {meal.date} · {recipeMap.get(meal.recipeId)?.title}
-              </span>
-              <button
-                type="button"
-                className="rf-plan-button"
-                aria-label={`Remove ${recipeMap.get(meal.recipeId)?.title} on ${meal.date}`}
-                onClick={() =>
-                  update((latest) => ({
-                    ...latest,
-                    meals: latest.meals.filter((entry) => entry.id !== meal.id),
-                  }))
-                }
-              >
-                Remove meal
-              </button>
-            </li>
-          ))}
+          {meals.map((meal) => {
+            const title = recipeMap.get(meal.recipeId)?.title;
+            const armed = confirmingRemove === meal.id;
+            return (
+              <li key={meal.id}>
+                <span>
+                  {meal.date} · {title}
+                </span>
+                <span className="rf-plan-meal-actions">
+                  <button
+                    type="button"
+                    className="rf-plan-button"
+                    aria-label={`${armed ? "Confirm remove" : "Remove meal"}, ${title} on ${meal.date}`}
+                    onClick={(event) => {
+                      if (!armed) {
+                        setConfirmingRemove(meal.id);
+                        return;
+                      }
+                      // Focus goes to the next meal's Remove, else the previous one's, else the plan heading.
+                      const item = event.currentTarget.closest("li");
+                      const next = (
+                        item?.nextElementSibling ?? item?.previousElementSibling
+                      )?.querySelector("button");
+                      update((latest) => ({
+                        ...latest,
+                        meals: latest.meals.filter((entry) => entry.id !== meal.id),
+                      }));
+                      setConfirmingRemove(null);
+                      setMessage(`Removed ${title} on ${meal.date}.`);
+                      requestAnimationFrame(() =>
+                        (next?.isConnected ? next : headingRef.current)?.focus(),
+                      );
+                    }}
+                  >
+                    {armed ? "Confirm remove" : "Remove meal"}
+                  </button>
+                  {armed ? (
+                    <button
+                      type="button"
+                      className="rf-plan-button"
+                      onClick={(event) => {
+                        setConfirmingRemove(null);
+                        (
+                          event.currentTarget.previousElementSibling as HTMLElement | null
+                        )?.focus();
+                      }}
+                    >
+                      Keep it
+                    </button>
+                  ) : null}
+                </span>
+              </li>
+            );
+          })}
         </ul>
       ) : (
         <p>No meals planned for this week.</p>

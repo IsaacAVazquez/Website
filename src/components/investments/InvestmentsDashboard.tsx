@@ -105,6 +105,8 @@ export function InvestmentsDashboard({
   const scrollBehavior: ScrollBehavior = reduceMotion ? "auto" : "smooth";
 
   const [searchQuery, setSearchQuery] = useState("");
+  // Read out after an add or a removal, since the table changes out of sight.
+  const [holdingsStatus, setHoldingsStatus] = useState("");
   // The index's own priceHealth was counted when the snapshots were built, so
   // it goes on calling a price recent for as long as that build is deployed.
   // This counts the same dates against the day the page is read.
@@ -254,12 +256,17 @@ export function InvestmentsDashboard({
         item.href === "#research-section" ? researchPane : document.getElementById(item.href.slice(1)),
       )
       .filter((el): el is HTMLElement => el !== null);
+    // Tracks every section inside the band, so one leaving it hands the
+    // marker back to a section still there rather than keeping it.
+    const inBand = new Set<Element>();
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          setActiveSection(entry.target === researchPane ? "research-section" : entry.target.id);
+          if (entry.isIntersecting) inBand.add(entry.target);
+          else inBand.delete(entry.target);
         }
+        const current = targets.find((el) => inBand.has(el));
+        if (current) setActiveSection(current === researchPane ? "research-section" : current.id);
       },
       { rootMargin: "-35% 0px -60% 0px" },
     );
@@ -311,7 +318,10 @@ export function InvestmentsDashboard({
             <HoldingsTable
               holdings={filteredHoldings}
               onUpdate={updateHolding}
-              onRemove={removeHolding}
+              onRemove={(symbol) => {
+                removeHolding(symbol);
+                setHoldingsStatus(`${symbol} removed from holdings.`);
+              }}
               onResearch={handleResearch}
               portfolioSymbols={portfolioSymbols}
               emptyMessage={
@@ -336,11 +346,17 @@ export function InvestmentsDashboard({
                 )
               }
             />
+            <p role="status" className="sr-only">{holdingsStatus}</p>
           </div>
 
           <aside className="invest-rail" aria-label="Portfolio side panel">
             <section ref={addHoldingRef} id="add-holding" aria-label="Add a holding" className="invest-rail-target">
-              <AddStockForm onAdd={addHolding} />
+              <AddStockForm
+                onAdd={(holding) => {
+                  addHolding(holding);
+                  setHoldingsStatus(`${holding.symbol} added to holdings.`);
+                }}
+              />
               <p className="invest-rail-note">
                 Holdings save only in this browser, with no login and no cloud sync.
               </p>

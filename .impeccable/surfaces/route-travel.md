@@ -66,3 +66,17 @@ Checked against a production build (`next build --webpack`, served with `next st
 Changed on 2026-10-12 after these checks and not seen in a browser since. The stop form's two columns from 1024px, the print-only budget and notes block, and the sample day's cursor are read from the stylesheet and not measured.
 
 Added later on 2026-10-12, after the browser pass, and not seen in a browser yet. The trip's Budget field went from a step of 50 to `step="any"`. The planner saves any amount to the cent, and at a step of 50 a budget of 1,275 painted the field's rule in the error colour. The arrows now move the budget by 1, and a negative number still reads as invalid. The client test pins that a budget of 1250.5 leaves the field valid.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Stop and journal deletes have no confirm and no undo (7a-C-001)
+- Focus falls to the page body after Save trip and after a delete (7a-C-002)
+- Stop time margin wraps 'AM' onto its own line (7a-C-003)
+
+Still open, with the options for each in the audit document:
+
+- Placeholders read as filled-in values (7a-C-004, my call)

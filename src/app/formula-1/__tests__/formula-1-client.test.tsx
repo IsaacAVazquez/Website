@@ -286,6 +286,22 @@ describe("Formula1Client", () => {
     expect(global.fetch).not.toHaveBeenCalled();
   });
 
+  it("shows the default view on Back to the bare URL while the server's state still names the view left", async () => {
+    // Back keeps the props of the last server render, here the drivers view.
+    render(
+      <Formula1Client
+        initialState={{ ...DEFAULT_FORMULA1_STATE, view: "drivers" }}
+        summary={summaryFixture}
+        initialMeeting={defaultMeetingDetail}
+      />
+    );
+
+    const views = screen.getByRole("group", { name: "Season view" });
+    expect(within(views).getByRole("button", { name: "Overview" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(views).getByRole("button", { name: "Drivers" })).toHaveAttribute("aria-pressed", "false");
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+  });
+
   it("canonicalizes invalid query params back to the default route", async () => {
     currentSearchParams = new URLSearchParams("view=bad&meeting=nope");
 
@@ -596,6 +612,17 @@ describe("Formula1Client", () => {
       .closest("tr") as HTMLElement;
     expect(within(mercedes).getByText("Level")).toBeInTheDocument();
     expect(within(mercedes).queryByText("−0")).not.toBeInTheDocument();
+  });
+
+  it("lets the keyboard reach a standings table that scrolls sideways", () => {
+    currentSearchParams = new URLSearchParams("view=drivers");
+    render(
+      <Formula1Client initialState={DEFAULT_FORMULA1_STATE} summary={summaryFixture} initialMeeting={defaultMeetingDetail} />
+    );
+
+    const scroller = screen.getByRole("region", { name: "Driver championship table" });
+    expect(scroller).toHaveAttribute("tabindex", "0");
+    expect(within(scroller).getByRole("table", { name: "Driver championship" })).toBeInTheDocument();
   });
 
   it("fetches a deep-linked meeting's detail on demand and renders its classification", async () => {

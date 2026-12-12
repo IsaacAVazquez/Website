@@ -86,3 +86,13 @@ With contracts off, the comparison is the four flat-rate processors at their pub
 Each flat-rate row's pricing detail ends in a "Rate source" link to that processor's US pricing page, which opens in a new tab. The no-breakeven sentence ends "The IC+ markup is an assumed custom contract, and the IC+ totals here leave out card network and assessment fees, so real IC+ costs run higher.", the note under the track starts "Stripe IC+ uses an assumed custom contract", and the caveats paragraph says "IC+ requires an individual quote" where it used to name a $250k volume floor. The educational note says processor fees were checked on 2026-10-22 (`PROCESSOR_RATES_AS_OF` in `src/lib/interchangeIq.ts`) on the linked US pricing pages, that Shopify includes its $29 monthly equivalent on annual billing, and that hardware, optional add-ons, international cards, and refunds are excluded, and it still says "For educational purposes only."
 
 The client test pins the new default ("Stripe wins on published rates", the "4 options" meta line, one Cheapest mark, and four statement rows), "six card processors" in the title sentence, and a breakeven caption check that turns contracts on first. PR #637's description records, for its six tools together, the full Jest run, lint, TypeScript, and the production build passing, Chromium checks at 320 and 1440 pixels in both themes, and a route layout sweep with zero failures from 320 through 2560 pixels, with Firefox and WebKit outside that pass. It does not say which of those checks opened this route, and this entry was written from the code on 2026-11-02.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 35/40 on Nielsen's heuristics before any fix, from the design assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- The volume range message prints '$1.0k' (G4-A-048, held for an open pull request)
+- The saving in the verdict is measured against the most expensive processor (G4-A-049, held for an open pull request)
+- The verdict live region re-announces a 30-word sentence on every slider step (G4-B-027, held for an open pull request)

@@ -34,7 +34,10 @@
   color: var(--sb-ink);
 }
 
-.sb-root :where(h3) {
+/* The My teams panel keeps its h2, since it comes before the board's first,
+   and prints at the board's h3 size so it does not outrank Standings. */
+.sb-root :where(h3),
+.sb-root .project-workflow h2 {
   font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: -0.01em;

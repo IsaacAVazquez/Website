@@ -79,3 +79,12 @@ The download rail's kicker "Press bed · one sheet" is "The full record" now, an
 The four section `h2`s (`.heading`, 14px poster face) sat under their own `h3` role titles, because `.role` took `--c97-fs-small`, which grows to 15px at desktop. `.role` is 13px now, the size the 2026-10-19 spec names for the title, so the order holds at every width (h1 36 or 28, h2 14, h3 13) with zero inversions. The print sheet's 14pt heading over 11.5pt role was already in order and is unchanged.
 
 **Decision, 2026-10-19 (Isaac).** The sheet's running text stays at 11px (`--c97-fs-label` on `.sheet`), which the spec set so the sheet reads the way the one-pager prints. The critique of the same day asked to lift it a step and Isaac chose to keep it, so later critiques should record it as a decision rather than a finding. The 14px section headings, the 13px role titles, and the h1 at `clamp(28px, 3vw, 36px)` are the object's own sizes for the same reason, and the detector's `design-system-font-size` advisories on lines 42, 60, and 87 of the module describe them.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 25/32 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- The sheet's email, LinkedIn, and GitHub are plain text (G1-C-012, my call)
+- Civitech mark prints as a pale square on the dark sheet (G1-C-013, needs its own change)

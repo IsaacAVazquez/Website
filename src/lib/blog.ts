@@ -149,6 +149,35 @@ function stripLeadingMarkdownH1(content: string): string {
   return content.replace(/^\s*#\s+.+(?:\r?\n)+/, "");
 }
 
+type HastNode = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+
+// A wide table scrolls sideways inside the column, so each one sits in a named
+// region the keyboard can focus, since WebKit never tabs to a bare scroller.
+// It runs after rehype-sanitize, which would strip the role and tabindex.
+function wrapTablesInScrollRegions() {
+  let count = 0;
+  const walk = (node: HastNode) => {
+    if (!node.children) return;
+    node.children = node.children.map((child) => {
+      if (child.type !== "element" || child.tagName !== "table") {
+        walk(child);
+        return child;
+      }
+      return {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["c97-article-table"], role: "region", tabIndex: 0, ariaLabel: `Table ${++count}` },
+        children: [child],
+      };
+    });
+  };
+  // Numbered per article, so two tables in one post get different names.
+  return (tree: HastNode) => {
+    count = 0;
+    walk(tree);
+  };
+}
+
 async function renderBlogPostHtml(content: string): Promise<string> {
   const [
     { remark },
@@ -173,6 +202,7 @@ async function renderBlogPostHtml(content: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSanitize)
+    .use(wrapTablesInScrollRegions)
     .use(rehypeStringify)
     .process(content);
 

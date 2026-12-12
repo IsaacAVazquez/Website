@@ -34,3 +34,12 @@ The h1 "MLB Pulse"; the board's region name "MLB standings"; the "American Leagu
 ## Verified state on 2026-10-12
 
 Against a production build, `scripts/contrastSweep.mjs` found no failures in either theme and `scripts/layoutSweep.mjs` reported 0 fail across 12 sizes, with reviews only for the status dot that sits ahead of the "Postseason" word. The first board row sits at y540 at 1440x900 (y986 before) and y697 at 390x844 (y1064 before). A keyboard walk reaches the switch at the 12th stop and the first team at the 16th; Enter opens the drawer with focus inside, Escape closes it with focus back on the team, and Space presses a switch. Under reduced motion the drawer's entrance resolves to 0.00001s.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 26/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Off-season board says 'Regular season' and talks about tonight's games (5a-C-006)
+- Team buttons' names leave out their visible code and mark (5a-C-007)

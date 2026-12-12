@@ -60,3 +60,17 @@ The sweep logged two aborted `/score-pools?_rsc=` requests at 390 light, which a
 ### Still open
 
 The scheduled refresh fails until the `THE_ODDS_API_KEY` and `API_FOOTBALL_KEY` repository secrets are set, so the snapshot data stays stale until then, and that staleness is an operations task and not a design defect. As of 2026-11-02 a missing key skips the run instead of failing it, through the configuration check `update-score-pools.yml` has carried since 2026-09-28, and the committed snapshot is still the sample built on 2026-07-20. The pick sheet's "Save these as my picks" does not skip locked games, since `savePicks` in `score-pools-client.tsx` saves every submission row with no lock check, even though the drawer's Set is now disabled. Errors in hand-entered odds and tracker scores are not announced, and the sweep found no live region on any of the three pages. As of 2026-11-02 that item is closed. Since 2026-10-02 the drawer's pick and hand-entered odds errors and the tracker's result and rival pick errors print with `role="alert"`, and since #574 (2026-10-05) the tracker and settings pages each carry a `role="status"` line. The same PR gave the settings page's add-rival error `role="alert"`, and the pick sheet's copy and save line has been a `role="status"` region since the route shipped on 2026-07-20. Below `sm` the pick sheet hides the Confidence, Higher floor, Differentiator and Why columns and the EP meter, so a phone user sees a bare score and number. Terms such as "low-score correction," "floor" and "Field on it" are still undefined in the drawer, and Remove rival has no confirm. Touch devices, a production build and a real screen reader were not checked this loop.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Every sample game is locked, so the sample cannot be used to try the flow (5b-C-013)
+- Save marks recommended picks as mine and saves locked games (5b-C-014)
+
+Still open, with the options for each in the audit document:
+
+- Every sample game is locked, so the sample cannot be used to try the flow (5b-C-013, fixed in part)
+- Clear deletes a locked pick that can then never be set again (5b-C-015, held for an open pull request)

@@ -152,17 +152,14 @@ function getReposForSegment(
   return snapshot.repositories.filter((repo) => allowed.has(repo.id));
 }
 
-export function GitHubTrendingClient({ initialState, snapshot }: GitHubTrendingClientProps) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function GitHubTrendingClient({ snapshot }: GitHubTrendingClientProps) {
   const searchParams = useSearchParams();
   const now = useClientNow();
-  const hasManagedParams =
-    searchParams.get("view") !== null ||
-    searchParams.get("segment") !== null ||
-    searchParams.get("sort") !== null ||
-    searchParams.get("repo") !== null;
-  const routeState = hasManagedParams
-    ? normalizeGitHubTrendingState(searchParams)
-    : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the view just left, and writing it would undo the Back.
+  const routeState = normalizeGitHubTrendingState(searchParams);
   const resolvedState = resolveGitHubTrendingState(routeState, snapshot);
   const desiredHref = buildGitHubTrendingHref(resolvedState, searchParams);
 
@@ -554,9 +551,10 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
               {repo.fullName}
             </button>
             <p className="gt-desc">{repo.description ?? "No repository description provided."}</p>
-            <button type="button" className="gt-save" aria-label={`Save ${repo.fullName}`} aria-pressed={saved} disabled={saveDisabled}
+            {/* Named by its visible words, with the repository unseen after them. */}
+            <button type="button" className="gt-save" aria-pressed={saved} disabled={saveDisabled}
               title={saveDisabled ? `The shortlist holds ${REPO_SHORTLIST_LIMIT} repositories` : undefined}
-              onClick={event => { event.stopPropagation(); onToggleSaved(); }}>{saved ? "Saved" : "Save to shortlist"}</button>
+              onClick={event => { event.stopPropagation(); onToggleSaved(); }}>{saved ? "Saved" : "Save to shortlist"}<span className="sr-only"> {repo.fullName}</span></button>
             <StarBar status={repo.weeklyStarsStatus} share={share} className="gt-track--inline" />
           </div>
           </div>

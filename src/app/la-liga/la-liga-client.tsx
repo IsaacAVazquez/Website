@@ -35,7 +35,6 @@ import { useRouteSync } from "@/hooks/useRouteSync";
 import { useCachedSnapshot } from "@/hooks/useCachedSnapshot";
 
 interface LaLigaClientProps {
-  initialState: LaLigaRouteState;
   summary: LaLigaSummarySnapshot;
   initialTeamSnapshot: LaLigaTeamSnapshot | null;
   /** Each club's last five results, oldest first, keyed by club id. */
@@ -62,7 +61,6 @@ const CONFIG: LeagueTableConfig = {
 const NO_FORM: Record<string, FormResult[]> = {};
 
 export function LaLigaClient({
-  initialState,
   summary,
   initialTeamSnapshot,
   formByClub = NO_FORM,
@@ -80,13 +78,10 @@ export function LaLigaClient({
       ] as const)
     )
   ), [summary.teams, aliasMap]);
-  const hasManagedParams =
-    searchParams.get("view") !== null ||
-    searchParams.get("club") !== null ||
-    searchParams.get("detail") !== null;
-  const routeState = hasManagedParams
-    ? normalizeState(searchParams, defaultState, aliasMap)
-    : initialState;
+  // The URL is the state. Back restores the page with the props of the last
+  // render, so falling back to initialState on a bare URL put the old club back.
+  const routeState = normalizeState(searchParams, defaultState, aliasMap);
+  const linkedClubId = canonicalizeClubId(searchParams.get("club"), aliasMap);
   const visibleClubs = filterClubs(summary.clubs, routeState.view);
   const selectedClubId = visibleClubs.some((club) => club.id === routeState.club)
     ? routeState.club
@@ -102,19 +97,24 @@ export function LaLigaClient({
     { id: selectedClubId, snapshot: initialTeamSnapshot },
     "Unable to load club snapshot."
   );
-  const hrefFor = (state: LaLigaRouteState) =>
+  // `keepClub` writes the club even when it is the view's own, so opening the
+  // leader is a history entry that Back undoes.
+  const hrefFor = (state: LaLigaRouteState, keepClub = false) =>
     buildHref(
       state,
       defaultState,
       aliasMap,
       searchParams,
-      getDefaultClub(summary.clubs, state.view, defaultState.club)
+      keepClub ? "" : getDefaultClub(summary.clubs, state.view, defaultState.club)
     );
-  const desiredHref = hrefFor({ view: routeState.view, club: selectedClubId, detail: routeState.detail });
+  const desiredHref = hrefFor(
+    { view: routeState.view, club: selectedClubId, detail: routeState.detail },
+    linkedClubId === selectedClubId
+  );
   const pushHref = useRouteSync(LA_LIGA_ROUTE, desiredHref);
 
-  function navigate(nextState: LaLigaRouteState) {
-    pushHref(hrefFor(nextState));
+  function navigate(nextState: LaLigaRouteState, keepClub = false) {
+    pushHref(hrefFor(nextState, keepClub));
   }
 
   function handleViewChange(view: LaLigaView) {
@@ -132,9 +132,8 @@ export function LaLigaClient({
   }
 
   function handleClubChange(clubId: string) {
-    // The drawer is its own state, since `buildHref` strips the `club` param
-    // when it matches the view's own club and the URL alone cannot say
-    // whether a club was picked.
+    // The drawer is its own state as well as the URL's club, since Escape
+    // closes it and leaves the club in the URL.
     const club = canonicalizeClubId(clubId, aliasMap) ?? defaultState.club;
     // The ladder shows every club while the table is filtered, so a club
     // outside the focused view goes back to the full table to be selectable.
@@ -142,7 +141,7 @@ export function LaLigaClient({
       ? routeState.view
       : defaultState.view;
     setDrawerClubId(club);
-    navigate({ view, club, detail: routeState.detail });
+    navigate({ view, club, detail: routeState.detail }, true);
   }
 
   // Mirrors a resolvable explicit `?club=` on first render (an unknown value
@@ -154,7 +153,10 @@ export function LaLigaClient({
     const explicitClubId = canonicalizeClubId(searchParams.get("club"), aliasMap);
     return explicitClubId !== null && clubById.has(explicitClubId) ? explicitClubId : null;
   });
-  const isDrawerOpen = drawerClubId !== null && drawerClubId === selectedClubId;
+  // Matched against the club the URL names, not the leader a bare URL falls
+  // back to, so Back from the leader's drawer closes it.
+  const isDrawerOpen =
+    drawerClubId !== null && drawerClubId === selectedClubId && drawerClubId === linkedClubId;
 
   // A snapshot short of a full table shows the title row and an empty line.
   const hasTable = clubs.length >= 18 && Boolean(selectedClub);

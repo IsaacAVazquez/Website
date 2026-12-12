@@ -82,3 +82,20 @@ The month bar is one row from 1280px, where the shell is at its full 1080px in e
 The ledger's scroll region scrolls again. It has `overflow-x: auto`, with 5px of inline padding and the matching negative margin so the focus ring of a link at either edge is not clipped, and a note wraps anywhere, so one long token no longer widens the page. The region is also `position: relative`, because the hidden "Actions" label in the last header cell is absolutely positioned, and with a static region it sat at the table's full width outside the scroller and widened the page under a long category name. The actions cell is written `.bp-register .bp-register-actions`, because the bare class lost to `.bp-register td`. Edit and Delete now sit at the right edge at 640px and wider, and the print rule that hides them applies.
 
 The route has four suites now, with `budget-planner-css.test.ts` holding the CSS rules above. They pass with `src/lib/__tests__/budgetPlanner.test.ts` and `src/hooks/__tests__/useBudgetPlanner.test.tsx` in Pacific, Eastern, UTC, and Tokyo time. None of this was run in a browser or printed, so the 1280px row, the ledger at 640px with a long note, and the printed ledger still need a look.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from the design assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Focus drops to the page after adding or deleting an expense (G4-A-027)
+- A second envelope with an existing name is accepted (G4-A-029)
+- A negative income is rewritten to 0 without a word (G4-A-030)
+- A long envelope name is cut with no way to read it (G4-A-031)
+- Six-figure Spent and Left to spend run together (G4-A-032)
+- New envelope field is announced as New category name (G4-B-018)
+
+Still open, with the options for each in the audit document:
+
+- Deleting an expense is immediate, with no confirm and no undo (G4-A-028, my call)

@@ -268,14 +268,24 @@ export function useMBAJobs(options: UseMBAJobsOptions = {}): UseMBAJobsResult {
       }
       const url = `/api/mba-jobs?${params.toString()}`;
 
+      // A fetch that never reached the server throws a TypeError whose message is the
+      // browser's own, so only the request itself is reworded and a TypeError from
+      // reading the response keeps its own message.
+      const request = () =>
+        fetch(url).catch((cause) => {
+          throw cause instanceof TypeError
+            ? new Error("The job feed could not be reached. Check your connection and try again.")
+            : cause;
+        });
+
       try {
-        let res = await fetch(url);
+        let res = await request();
         // A cold server answers 503 while its first refresh is still running,
         // and the next poll is 30 minutes away, so try once more.
         if (res.status === 503) {
           await new Promise((resolve) => setTimeout(resolve, RETRY_AFTER_503_MS));
           if (!isMountedRef.current || requestIdRef.current !== requestId) return;
-          res = await fetch(url);
+          res = await request();
         }
         if (!res.ok) {
           const outage = await parseOutageBody(res);

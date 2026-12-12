@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type CSSProperties } from "react";
+import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Lock, RefreshCcw, Trash2, Unlock } from "lucide-react";
 import type { FantasyFormula1Asset, FantasyFormula1LineupSummary } from "@/types/fantasyFormula1";
 import { normaliseTeamColor } from "@/lib/formula1TeamColor";
@@ -98,6 +98,12 @@ export function GarageSignature({
   onReset,
 }: GarageProps) {
   const layout = useMemo(() => garageSlots(summary, budget), [summary, budget]);
+  // A lock is a pick kept on purpose, so a team holding one asks once before Reset clears it.
+  const [confirmReset, setConfirmReset] = useState(false);
+  const resetRef = useRef<HTMLButtonElement>(null);
+  const hasLocks = summary.assets.some((asset) => lockedIds.has(asset.id));
+  // Unlocking every pick while the question is up leaves nothing to ask about.
+  if (confirmReset && !hasLocks) setConfirmReset(false);
   const { spentWidth, overWidth, budgetLineAt, isOver } = layout.budget;
   const valueText = `${formatMoney(summary.totalPrice)} used of ${formatMoney(budget)}${
     isOver ? `, ${formatMoney(summary.totalPrice - budget)} over` : ""
@@ -126,10 +132,34 @@ export function GarageSignature({
             <dd>points per $10m</dd>
           </div>
         </dl>
-        <button type="button" className="ff1-btn" onClick={onReset}>
+        <button
+          ref={resetRef}
+          type="button"
+          className="ff1-btn"
+          onClick={() => {
+            if (hasLocks && !confirmReset) {
+              setConfirmReset(true);
+              return;
+            }
+            setConfirmReset(false);
+            onReset();
+          }}
+        >
           <RefreshCcw size={16} aria-hidden="true" />
-          Reset
+          {confirmReset ? "Clear the team and its locks?" : "Reset"}
         </button>
+        {confirmReset ? (
+          <button
+            type="button"
+            className="ff1-btn"
+            onClick={() => {
+              setConfirmReset(false);
+              resetRef.current?.focus();
+            }}
+          >
+            Keep the team
+          </button>
+        ) : null}
       </div>
 
       <div className="ff1-slot-row">

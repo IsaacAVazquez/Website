@@ -69,7 +69,7 @@ it("unlocks a souvenir only when every ink axis is registered and resets the puz
 
 it("cycles still portraits and unlocks the gallery with a keyboard or touch control", async () => {
   render(<section data-c97-monet><div data-c97-paint="portrait" data-testid="portrait" /><PortraitControls /><Catalog97Monet /></section>);
-  const button = screen.getByRole("button", { name: "Change portrait painter" });
+  const button = screen.getByRole("button", { name: "Another painter" });
   for (const painter of ["van-gogh", "seurat", "hopper", "lichtenstein"]) {
     fireEvent.click(button);
     await waitFor(() => expect(screen.getByTestId("portrait")).toHaveAttribute("data-c97-painter", painter));

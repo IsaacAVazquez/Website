@@ -78,10 +78,10 @@ const SEARCH_KEYWORDS: Record<string, string> = {
   '/score-pools': 'score pools exact score prediction pick sheet Dixon-Coles scoreline distribution de-vig odds expected points optimizer leaderboard pool scoring predictions markets dashboard Score Pools Predictions Exact Score Dixon-Coles Expected Points Sports Data Dashboard',
   '/bay-area-transit': 'Bay Area Transit Pulse BART trains lines stations departures advisories elevator outages San Francisco Oakland civic dashboard BART Transit Bay Area Civic Data Dashboard',
   '/tech-startup-tracker': 'Tech startup tracker private companies valuations funding rounds momentum sectors stages venture capital market intelligence dashboard Startups Venture Capital Valuations Market Intelligence Dashboard',
-  '/fintech-tools/interchange-iq': 'Interchange IQ payments pricing interchange economics processor comparison fintech tool fees Payments Interchange Pricing Fintech Product',
+  '/fintech-tools/interchange-iq': 'Interchange IQ payments pricing interchange economics processor comparison fintech tools fees Payments Interchange Pricing Fintech Product',
   '/fintech-tools/budget-planner': 'Budget planner monthly personal finance savings expenses categories income browser local storage Budget Personal Finance Fintech Product',
-  '/fintech-tools/rent-vs-buy': 'Rent vs buy calculator break-even year home affordability mortgage opportunity cost down payment net worth fintech tool personal finance Rent vs Buy Personal Finance Housing Fintech Product',
-  '/fintech-tools/offer-comparison': 'Offer comparison calculator job offer total compensation base salary bonus signing bonus equity grant RSU vesting schedule retirement match four year comparison fintech tool personal finance Job Offers Compensation Fintech Product',
+  '/fintech-tools/rent-vs-buy': 'Rent vs buy calculator break-even year home affordability mortgage opportunity cost down payment net worth fintech tools personal finance Rent vs Buy Personal Finance Housing Fintech Product',
+  '/fintech-tools/offer-comparison': 'Offer comparison calculator job offer total compensation base salary bonus signing bonus equity grant RSU vesting schedule retirement match four year comparison fintech tools personal finance Job Offers Compensation Fintech Product',
   '/golf': 'PGA Tour golf dashboard leaderboard golfer drilldown cut line round movement sports data Next.js TypeScript Golf PGA Tour Sports Data Dashboard Next.js',
   '/earthquake-pulse': 'earthquake pulse USGS seismic monitor magnitude depth tsunami significant quakes regions distribution global geojson dashboard Next.js TypeScript Earthquakes USGS Data Visualization Dashboard Next.js',
   '/travel': 'Travel planner trip itinerary vacation planning trip tracker travel journal day-by-day activities browser local storage no account Next.js TypeScript Travel Itinerary Journal Personal Productivity Next.js',
@@ -339,6 +339,14 @@ function calculateRelevanceScore(content: SearchableContent, query: string): num
   // Rejoined from the words, so a stray space around or inside the query does
   // not cost a title its exact-match bonus.
   const queryLower = queryWords.join(' ');
+
+  // Every query word has to appear somewhere in the item (AND), or "Josh
+  // Allen" matched any page holding "allen" and "zz a" matched them all. The
+  // newline keeps a word from matching across two fields.
+  const haystack = [content.title, content.excerpt, content.category, ...(content.tags ?? []), content.content]
+    .join('\n')
+    .toLowerCase();
+  if (!queryWords.every(word => haystack.includes(word))) return 0;
 
   let score = 0;
 

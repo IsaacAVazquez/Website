@@ -140,6 +140,17 @@ describe("TechStartupClient", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+    // jsdom has no scrollIntoView, so a case that needs one sets it and this takes it away again.
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+  });
+
+  it("shows the default grouping on Back to the bare URL while the server's state still names the one left", async () => {
+    // Back keeps the props of the last server render, here the stage view.
+    render(<TechStartupClient initialState={{ ...DEFAULT_TECH_STARTUP_STATE, kind: "stage" }} snapshot={SNAPSHOT} />);
+
+    expect(within(group("Group startups by")).getByRole("button", { name: "Sector" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(group("Group startups by")).getByRole("button", { name: "Stage" })).toHaveAttribute("aria-pressed", "false");
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
   });
 
   it("prints the source line once and the snapshot's age once mounted", async () => {
@@ -295,6 +306,35 @@ describe("TechStartupClient", () => {
     expect(within(detail).getByText("Round led by").nextElementSibling).toHaveTextContent("Alpha, Beta");
     expect(within(detail).getByText("Round size").nextElementSibling).toHaveTextContent("Undisclosed");
     expect(within(detail).queryByText("Round source")).toBeNull();
+  });
+
+  it("brings a row opened from its treemap tile into view and moves focus to its name", () => {
+    const scrollIntoView = jest.fn();
+    // On the prototype, since the open row does not exist until the pick lands.
+    Element.prototype.scrollIntoView = scrollIntoView;
+    jest.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue({ top: 4473 } as DOMRect);
+    const { container, rerender } = renderClient();
+
+    const tile = [...container.querySelectorAll(".ts-treemap-tile")].find((g) =>
+      g.querySelector("title")?.textContent?.startsWith("Orbit")
+    ) as Element;
+    fireEvent.click(tile);
+    expect(mockPush).toHaveBeenLastCalledWith("/tech-startup-tracker?startup=orbit", { scroll: false });
+    currentSearchParams = new URLSearchParams("startup=orbit");
+    rerender(<TechStartupClient initialState={DEFAULT_TECH_STARTUP_STATE} snapshot={SNAPSHOT} />);
+
+    const name = screen.getByRole("button", { name: "Orbit" });
+    expect(scrollIntoView.mock.contexts[0]).toBe(name.closest("tr"));
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "start" });
+    expect(document.activeElement).toBe(name);
+  });
+
+  it("prints the whole description in an open row and clamps the closed ones", () => {
+    currentSearchParams = new URLSearchParams("startup=orbit");
+    renderClient();
+
+    expect(screen.getByText("Orbit builds things.")).not.toHaveClass("line-clamp-1");
+    expect(screen.getByText("Nimbus builds things.")).toHaveClass("line-clamp-1");
   });
 
   it("carries the columns a phone hides into the open row", () => {

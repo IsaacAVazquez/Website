@@ -369,7 +369,7 @@ describe("MockDraftClient", () => {
     render(<MockDraftClient />);
     startMock();
     fireEvent.click(screen.getByRole("button", { name: "New mock" }));
-    fireEvent.click(screen.getByRole("button", { name: "Standard" }));
+    fireEvent.click(screen.getByRole("button", { name: "Std Standard" }));
     expect(mockUseFantasySnapshot).toHaveBeenLastCalledWith({ scoring: "standard" });
 
     fireEvent.click(screen.getByRole("button", { name: /Back to room/ }));
@@ -382,7 +382,7 @@ describe("MockDraftClient", () => {
     // From a recap, the same steps leave Run it back starting a fresh room.
     fireEvent.click(screen.getByRole("button", { name: /Sim to end/ }));
     fireEvent.click(screen.getByRole("button", { name: "Change setup" }));
-    fireEvent.click(screen.getByRole("button", { name: "Standard" }));
+    fireEvent.click(screen.getByRole("button", { name: "Std Standard" }));
     fireEvent.click(screen.getByRole("button", { name: /Back to room/ }));
     fireEvent.click(screen.getByRole("button", { name: /Run it back/ }));
     expect(document.activeElement).toBe(screen.getByRole("region", { name: "You are on the clock" }));

@@ -103,7 +103,7 @@ function StatementTable({
       <table className="w-full text-xs min-w-[480px]" aria-label={`${section.replace("_", " ")} statement`}>
         <thead>
           <tr className="border-b border-[var(--c97-rule)]">
-            <th className="text-left text-[var(--c97-label)] font-medium w-40 sticky left-0 bg-[var(--c97-panel)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
+            <th className="text-left text-[var(--c97-label)] font-medium w-[8rem] sm:w-40 sticky left-0 bg-[var(--c97-panel)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
               Metric
             </th>
             {periodCols.map((col) => (
@@ -122,7 +122,7 @@ function StatementTable({
               key={i}
               className="border-b border-[var(--c97-rule)] last:border-0 hover:bg-[var(--c97-panel)] transition-colors"
             >
-              <td className="text-[var(--c97-ink-2)] font-medium sticky left-0 bg-[var(--c97-panel)] whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
+              <td className="text-[var(--c97-ink-2)] font-medium sticky left-0 bg-[var(--c97-panel)] sm:whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
                 {String(row[labelCol] ?? "")}
               </td>
               {periodCols.map((col) => {

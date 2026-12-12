@@ -35,6 +35,42 @@ it("saves the inputs, compares a selected scenario, and loads it unchanged", () 
     [],
   );
 });
+it("confirms a removal under the Save button and moves focus to the next scenario", () => {
+  render(<RentScenarios input={createDefaultInput()} onLoad={jest.fn()} />);
+  fireEvent.click(screen.getByText("Save and compare scenarios"));
+  for (const value of ["Oakland", "Alameda"]) {
+    fireEvent.change(screen.getByLabelText("Scenario name"), {
+      target: { value },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: "Save current scenario" }),
+    );
+  }
+  const status = screen.getByRole("status");
+  // The status follows the Save button and comes before the saved list.
+  expect(
+    screen.getByRole("button", { name: "Save current scenario" })
+      .compareDocumentPosition(status) & Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+  expect(
+    status.compareDocumentPosition(screen.getByLabelText("Compare Oakland")) &
+      Node.DOCUMENT_POSITION_FOLLOWING,
+  ).toBeTruthy();
+
+  fireEvent.click(screen.getByRole("button", { name: "Remove Oakland" }));
+  expect(status).toHaveTextContent("Removed Oakland.");
+  expect(screen.getByLabelText("Compare Alameda")).toHaveFocus();
+  fireEvent.click(screen.getByRole("button", { name: "Remove Alameda" }));
+  expect(screen.getByLabelText("Scenario name")).toHaveFocus();
+
+  fireEvent.change(screen.getByLabelText("Scenario name"), {
+    target: { value: "   " },
+  });
+  fireEvent.click(
+    screen.getByRole("button", { name: "Save current scenario" }),
+  );
+  expect(status).toHaveTextContent("Name the scenario to save it.");
+});
 it("keeps scenarios saved by another tab when adding a scenario", () => {
   render(<RentScenarios input={createDefaultInput()} onLoad={jest.fn()} />);
   fireEvent.click(screen.getByText("Save and compare scenarios"));

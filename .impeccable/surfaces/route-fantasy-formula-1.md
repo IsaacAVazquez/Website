@@ -40,3 +40,13 @@ The first slate row sits at y831 at 1440x900 (first Add at y841) and y1166 at 39
 A later pass on 2026-10-12 made the lineup card's button stay mounted as "Your team", let the slot label wrap, added the table's scroll margin, and drew the phone's focus ring inside the sort and filter buttons. I worked those out from the stylesheet and the unit tests and did not run them in a browser.
 
 A third pass on 2026-10-12 added the sort and filter row's scroll on focus. A browser pass had tried it in Chromium against a production build as an injected listener at 390px and 360px, and I did not run the written code in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Off-season builder never says what race the team is for (5a-C-013)
+- Notebook price fields drop keystrokes silently; record button disabled with no reason (5a-C-014)
+- Reset wipes a saved, locked team with one press and no undo (5a-C-015)

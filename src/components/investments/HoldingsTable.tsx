@@ -69,11 +69,15 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
   // to the top of the page when the buttons swap out.
   const removeRef = useRef<HTMLButtonElement>(null);
   const cancelRef = useRef<HTMLButtonElement>(null);
+  // Closing the editor swaps it back for the row, so focus returns to Edit.
+  const editRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (confirmDelete) cancelRef.current?.focus();
   }, [confirmDelete]);
   const [editShares, setEditShares] = useState(String(holding.shares));
   const [editCost, setEditCost] = useState(String(holding.averageCost));
+  const [editError, setEditError] = useState<{ field: "shares" | "cost"; message: string } | null>(null);
+  const editErrorId = `edit-error-${holding.symbol}`;
 
   const { data: priceData } = useStockData<PriceData>(showTrend ? holding.symbol : null, "price");
   const sparkData = React.useMemo(() => {
@@ -86,19 +90,32 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
   const allocPct = holding.allocationPercent ?? 0;
   const allocBarWidth = Math.min(100, allocPct * 4);
 
+  function closeEditor() {
+    setEditError(null);
+    setEditing(false);
+    setTimeout(() => editRef.current?.focus(), 0);
+  }
+
+  // An invalid value keeps the editor open with the add form's messages.
   function handleSave() {
     const shares = parseFloat(editShares);
     const cost = parseFloat(editCost);
-    if (!isNaN(shares) && shares > 0 && !isNaN(cost) && cost > 0) {
-      onUpdate(holding.symbol, { shares, averageCost: cost });
+    if (isNaN(shares) || shares <= 0) {
+      setEditError({ field: "shares", message: "Shares must be a positive number." });
+      return;
     }
-    setEditing(false);
+    if (isNaN(cost) || cost <= 0) {
+      setEditError({ field: "cost", message: "Average cost must be a positive number." });
+      return;
+    }
+    onUpdate(holding.symbol, { shares, averageCost: cost });
+    closeEditor();
   }
 
   function handleCancelEdit() {
     setEditShares(String(holding.shares));
     setEditCost(String(holding.averageCost));
-    setEditing(false);
+    closeEditor();
   }
 
   function handleEditKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
@@ -130,7 +147,9 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 step="0.0001"
                 min="0"
                 value={editShares}
-                onChange={(e) => setEditShares(e.target.value)}
+                onChange={(e) => { setEditShares(e.target.value); setEditError(null); }}
+                aria-invalid={editError?.field === "shares" || undefined}
+                aria-describedby={editError?.field === "shares" ? editErrorId : undefined}
                 onKeyDown={handleEditKeyDown}
                 autoFocus
                 className="c97-field c97-mono"
@@ -144,7 +163,9 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 step="0.01"
                 min="0"
                 value={editCost}
-                onChange={(e) => setEditCost(e.target.value)}
+                onChange={(e) => { setEditCost(e.target.value); setEditError(null); }}
+                aria-invalid={editError?.field === "cost" || undefined}
+                aria-describedby={editError?.field === "cost" ? editErrorId : undefined}
                 onKeyDown={handleEditKeyDown}
                 className="c97-field c97-mono"
                 style={{ width: "7rem", marginInlineStart: "var(--c97-sp-2)" }}
@@ -168,6 +189,11 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 Cancel
               </button>
             </div>
+            {editError ? (
+              <p id={editErrorId} role="alert" className="text-xs text-[var(--c97-negative)]" style={{ flexBasis: "100%", margin: 0 }}>
+                {editError.message}
+              </p>
+            ) : null}
           </div>
         </td>
       </tr>
@@ -238,15 +264,22 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
         </div>
       </td>
       <td className="num">
-        <div
-          className={plPositive ? "text-[var(--c97-positive)]" : "text-[var(--c97-negative)]"}
-          style={{ fontWeight: 600 }}
-        >
-          {formatSignedCurrency(holding.gainLoss)}
-        </div>
-        <div className="text-2xs text-[var(--c97-ink-2)]">
-          {formatPercent(holding.gainLossPercent)}
-        </div>
+        {holding.priceSource === "costBasis" ? (
+          // Valued at cost there is no return to colour, as in the Day column.
+          <span className="text-[var(--c97-ink-2)]">—</span>
+        ) : (
+          <>
+            <div
+              className={plPositive ? "text-[var(--c97-positive)]" : "text-[var(--c97-negative)]"}
+              style={{ fontWeight: 600 }}
+            >
+              {formatSignedCurrency(holding.gainLoss)}
+            </div>
+            <div className="text-2xs text-[var(--c97-ink-2)]">
+              {formatPercent(holding.gainLossPercent)}
+            </div>
+          </>
+        )}
       </td>
       <td>
         <div className="invest-row-actions">
@@ -290,6 +323,7 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
               <button
                 type="button"
                 className="invest-ghost"
+                ref={editRef}
                 onClick={() => setEditing(true)}
                 aria-label={`Edit ${holding.symbol}`}
                 title={`Edit ${holding.symbol}`}
@@ -357,6 +391,27 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
     () => false,
   );
 
+  // A removed row takes its focused button with it, so focus moves to the
+  // next row's first action, or to the table when no row follows.
+  const regionRef = useRef<HTMLDivElement>(null);
+  const focusAfterRemove = useRef<string | null>(null);
+  function handleRemove(symbol: string) {
+    const index = sorted.findIndex((h) => h.symbol === symbol);
+    focusAfterRemove.current = sorted[index + 1]?.symbol ?? sorted[index - 1]?.symbol ?? "";
+    onRemove(symbol);
+  }
+  useEffect(() => {
+    const next = focusAfterRemove.current;
+    if (next === null) return;
+    focusAfterRemove.current = null;
+    const region = regionRef.current;
+    (region?.querySelector<HTMLElement>(`button[aria-label="Research ${next}"]`) ?? region)?.focus();
+  }, [sorted]);
+
+  // portfolioSymbols is the whole book, so a filter that hides rows reads as
+  // "0 of 4 positions" and not as an empty portfolio.
+  const total = portfolioSymbols?.length ?? holdings.length;
+
   function handleExportCsv() {
     if (holdings.length === 0) return;
     downloadFile(
@@ -372,25 +427,25 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
         <div>
           <h2>Holdings</h2>
           <div className="invest-panel-head-meta">
-            {holdings.length} {holdings.length === 1 ? "position" : "positions"}
+            {holdings.length < total ? `${holdings.length} of ${total}` : holdings.length}{" "}
+            {(holdings.length < total ? total : holdings.length) === 1 ? "position" : "positions"}
             {holdings.length > 0 ? " · sorted by allocation" : null}
           </div>
         </div>
         <div className="invest-panel-tools">
           {toolbar}
-          {holdings.length > 0 ? (
+          {total > 0 ? (
             <button
               type="button"
               className="invest-ghost"
               onClick={handleExportCsv}
-              aria-label="Export holdings as a CSV file"
             >
               Export CSV
             </button>
           ) : null}
         </div>
       </div>
-      <div className="overflow-x-auto" role="region" tabIndex={0} aria-label="Holdings table">
+      <div ref={regionRef} className="overflow-x-auto invest-holdings-scroll" role="region" tabIndex={0} aria-label="Holdings table">
         <table className="invest-holdings">
           <thead>
             <tr>
@@ -401,7 +456,7 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
               <th className="num">Holdings</th>
               <th>Allocation</th>
               <th className="num">P/L</th>
-              <th aria-label="Row actions" />
+              <th><span className="sr-only">Row actions</span></th>
             </tr>
           </thead>
           <tbody>
@@ -411,7 +466,7 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
                   colSpan={8}
                   className="invest-empty-row"
                 >
-                  {emptyMessage ?? "No holdings match this filter. Clear the search box to see every position."}
+                  <div>{emptyMessage ?? "No holdings match this filter. Clear the search box to see every position."}</div>
                 </td>
               </tr>
             ) : null}
@@ -422,7 +477,7 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
                 color={holdingColor(h.symbol, portfolioSymbols ?? holdings.map((holding) => holding.symbol))}
                 showTrend={showTrend}
                 onUpdate={onUpdate}
-                onRemove={onRemove}
+                onRemove={handleRemove}
                 onResearch={onResearch}
               />
             ))}

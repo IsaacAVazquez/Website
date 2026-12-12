@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { RECIPES } from "@/data/recipesSnapshot";
 import { downloadFile } from "@/lib/downloadFile";
 import type { RecipePlan } from "@/lib/recipePlan";
@@ -59,9 +59,38 @@ describe("RecipeMealPlan", () => {
       expect.stringContaining(`buttermilk\n  1 3/4 cups buttermilk (${RECIPE.title})`),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: `Remove ${RECIPE.title} on ${TODAY}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${RECIPE.title} on ${TODAY}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove, ${RECIPE.title} on ${TODAY}` }));
     expect(screen.getByText("No meals planned for this week.")).toBeVisible();
     expect(screen.getByText("Add a meal to build your shopping list.")).toBeVisible();
+  });
+
+  it("asks before removing a meal, says which one went, and keeps focus in the plan", async () => {
+    const meals = [
+      { id: "meal-1", recipeId: RECIPE.id, date: TODAY },
+      { id: "meal-2", recipeId: RECIPE.id, date: "2026-11-11" },
+    ];
+    render(<Harness initial={{ favorites: [], meals }} />);
+    const first = `${RECIPE.title} on ${TODAY}`;
+
+    // The name starts with the visible words, and the first press only arms the removal.
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${first}` }));
+    expect(screen.getByText(`${TODAY} · ${RECIPE.title}`)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+    expect(screen.getByRole("button", { name: `Remove meal, ${first}` })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${first}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove, ${first}` }));
+    expect(screen.queryByText(`${TODAY} · ${RECIPE.title}`)).toBeNull();
+    expect(status()).toHaveTextContent(`Removed ${first}.`);
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: `Remove meal, ${RECIPE.title} on 2026-11-11` })).toHaveFocus(),
+    );
+
+    // The last meal hands focus to the plan heading.
+    fireEvent.click(screen.getByRole("button", { name: /^Remove meal/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Confirm remove/ }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Your meal plan" })).toHaveFocus());
   });
 
   it("refuses a date outside the selected week", () => {

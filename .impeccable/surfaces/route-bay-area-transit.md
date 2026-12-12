@@ -40,3 +40,20 @@ The Saved copy badge, the board's selection ink, the station row's inset ring, a
 A browser check of the production build then measured the station rows at 429.6px in a 386px list at 1440 wide and 382.7px in 334px at 390 wide, with the ring's right side and the line swatches cut on all 50 rows. The column rule above is the fix, which that check had tried as an injected style and seen draw the ring on four sides at both widths. I have not seen the committed rule in a browser.
 
 The "Your stations" band came on 2026-10-22, after every check above, and it sits above the map and the board, so the y positions above predate it.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- The map puts about 45 unnamed, inert Tab stops before the station finder (6a-C-021)
+- On a phone, tapping a station on the map changes a board that is off screen (6a-C-022)
+- Departure rows' names reorder and reword their visible text (6a-C-023)
+
+Still open, with the options for each in the audit document:
+
+- Map station labels collide with the zoom control, the edge, and the basemap's own labels (6a-C-024, needs its own change)
+- The 'Your stations' band pushes the departure board to the fold (6a-C-025, held for an open pull request)
+
+The audit's assessor also checked the three P1 findings in the critique snapshot from 2026-10-03, and none of them reproduced on the December build, so that snapshot is closed.

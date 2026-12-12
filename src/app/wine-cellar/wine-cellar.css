@@ -444,6 +444,7 @@
 
 .wc-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--c97-sp-1);
   margin-left: auto;
 }
@@ -494,6 +495,12 @@
 .wc-field {
   display: block;
   min-width: 0;
+}
+
+/* An example is a hint, set in italic muted ink so an empty field never reads as a saved value. */
+.wc-form ::placeholder {
+  color: var(--wc-ink-2);
+  font-style: italic;
 }
 
 .wc-wide {

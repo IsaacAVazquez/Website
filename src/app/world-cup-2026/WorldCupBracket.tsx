@@ -129,6 +129,17 @@ export function WorldCupBracket({ tree, onOpenTeam }: WorldCupBracketProps) {
                           onClick={onOpenTeam ? () => onOpenTeam(team.id) : undefined}
                           style={onOpenTeam ? { cursor: "pointer" } : undefined}
                         >
+                          {/* The whole half of the box takes the click, not only the
+                              painted glyphs; the row pitch leaves 2px of gap each side. */}
+                          {onOpenTeam ? (
+                            <rect
+                              x={x}
+                              y={side === "home" ? y - BOX_H / 2 - (ROW - BOX_H) / 2 : y}
+                              width={BOX_W}
+                              height={ROW / 2}
+                              fill="transparent"
+                            />
+                          ) : null}
                           <text
                             x={x + 6}
                             y={textY}

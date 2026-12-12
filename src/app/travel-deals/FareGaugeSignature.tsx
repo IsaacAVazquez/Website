@@ -137,7 +137,9 @@ export function FareGaugeSignature({ quoted, rating, region, departureDate, toda
 
       <rect x={X_LEFT} y={GAUGE_TRACK_Y} width={TRACK_W} height={GAUGE_TRACK_H} fill="var(--c97-rule)" />
       <rect x={bandX} y={GAUGE_TRACK_Y} width={bandW} height={GAUGE_TRACK_H} fill="var(--c97-ink)" opacity={0.16} />
-      <line x1={typicalX} x2={typicalX} y1={GAUGE_TICK_TOP} y2={GAUGE_TICK_BOTTOM} stroke="var(--c97-ink)" strokeWidth={2} />
+      <line x1={typicalX} x2={typicalX} y1={GAUGE_TICK_TOP} y2={GAUGE_TICK_BOTTOM} stroke="var(--c97-ink)" strokeWidth={2} className="td-fare-wide" />
+      {/* The phone's larger label reaches up past the long tick, so there it stops at the bar's bottom edge. */}
+      <line x1={typicalX} x2={typicalX} y1={GAUGE_TICK_TOP} y2={GAUGE_TRACK_Y + GAUGE_TRACK_H} stroke="var(--c97-ink)" strokeWidth={2} className="td-fare-narrow" />
 
       {quoted > 0 ? (
         <>

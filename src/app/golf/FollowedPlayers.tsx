@@ -24,6 +24,9 @@ export function FollowedPlayers({
     const row = summary.leaderboard.find((entry) => entry.playerId === id);
     return row ? [row] : [];
   });
+  // The round the field is on, counted the way the board counts its columns,
+  // so a later round reads as not played yet and not as a gap in the feed.
+  const fieldRound = summary.leaderboard.reduce((max, row) => Math.max(max, row.roundScores.length), 0);
   return (
     <ProjectWorkspace
       id="followed-golf"
@@ -32,7 +35,7 @@ export function FollowedPlayers({
     >
       <FollowPicker
         label="Follow a player"
-        options={summary.players}
+        options={[...summary.players].sort((a, b) => a.name.localeCompare(b.name))}
         ids={store.value}
         onToggle={(id) =>
           store.update((latest) => toggleFollowedId(latest, id))
@@ -80,7 +83,9 @@ export function FollowedPlayers({
                       {typeof player.roundScores[round] === "number" &&
                       player.roundScores[round] > 0
                         ? player.roundScores[round]
-                        : "Not reported"}
+                        : round >= fieldRound
+                          ? "Not played yet"
+                          : "Not reported"}
                     </td>
                   ))}
                   <td>

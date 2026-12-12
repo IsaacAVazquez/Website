@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import { toLocalDateKey } from "@/lib/date-formatters";
@@ -316,6 +316,7 @@ describe("TravelPlannerClient", () => {
     const lunchRow = within(itinerary()).getByText("Lunch").closest("li") as HTMLElement;
     fireEvent.click(within(lunchRow).getByRole("button", { name: "Edit" }));
     fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Lunch" }));
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Confirm delete Lunch" }));
     expect(within(itinerary()).queryByText("Lunch")).toBeNull();
     expect(within(itinerary()).queryByText("Overlap")).toBeNull();
     expect(within(stopForm()).getByRole("button", { name: "Add stop" })).toBeInTheDocument();
@@ -355,12 +356,71 @@ describe("TravelPlannerClient", () => {
     const tram = within(journal()).getByText("Tram 28").closest("li") as HTMLElement;
     fireEvent.click(within(tram).getByRole("button", { name: "Edit" }));
     fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Tram 28" }));
+    fireEvent.click(within(journal()).getByRole("button", { name: "Confirm delete journal entry Tram 28" }));
     expect(within(journal()).queryByText("Tram 28")).toBeNull();
     expect(within(journalForm()).getByRole("button", { name: "Add entry" })).toBeInTheDocument();
 
     fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Arrival day" }));
+    fireEvent.click(within(journal()).getByRole("button", { name: "Confirm delete journal entry Arrival day" }));
     fireEvent.click(within(journal()).getByRole("button", { name: /Delete journal entry Untitled entry/ }));
+    fireEvent.click(within(journal()).getByRole("button", { name: /Confirm delete journal entry Untitled entry/ }));
     expect(within(journal()).getByText(/Journal is empty/)).toBeInTheDocument();
+  });
+
+  it("asks before deleting a stop or a journal entry and can back out", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Lunch" }));
+    expect(within(itinerary()).getByText("Lunch")).toBeInTheDocument();
+    expect(stored()[0].activities).toHaveLength(3);
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Keep it" }));
+    expect(within(itinerary()).getByRole("button", { name: "Delete Lunch" })).toHaveFocus();
+    expect(within(itinerary()).queryByRole("button", { name: "Keep it" })).toBeNull();
+
+    // Arming an entry disarms the stop, since one delete is armed at a time.
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Lunch" }));
+    fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Arrival" }));
+    expect(within(itinerary()).queryByRole("button", { name: "Confirm delete Lunch" })).toBeNull();
+    expect(within(journal()).getByRole("button", { name: "Confirm delete journal entry Arrival" })).toHaveTextContent("Confirm delete");
+    expect(stored()[0].journal).toHaveLength(2);
+  });
+
+  it("moves focus to the new trip's destination after a save and to a nearby control after a delete", () => {
+    const frames: FrameRequestCallback[] = [];
+    jest.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    const flush = () => act(() => frames.splice(0).forEach((frame) => frame(0)));
+    render(<TravelPlannerClient />);
+
+    const form = screen.getByRole("form", { name: "Create a new trip" });
+    change(within(form).getByRole("textbox", { name: "Trip name" }), "Kyoto");
+    change(within(form).getByRole("textbox", { name: "Destination" }), "Kyoto, Japan");
+    fireEvent.click(within(form).getByRole("button", { name: "Save trip" }));
+    flush();
+    expect(screen.getByText("Kyoto, Japan", { selector: ".tp-destination" })).toHaveFocus();
+
+    cleanup();
+    resetBrowserStorageMemory();
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Museum" }));
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Confirm delete Museum" }));
+    flush();
+    expect(within(itinerary()).getByRole("button", { name: "Mark Lunch as done" })).toHaveFocus();
+
+    // The last stop of a day hands focus to that day's heading.
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Walk" }));
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Confirm delete Walk" }));
+    flush();
+    expect(within(itinerary()).getByRole("heading", { level: 3, name: formatDayHeading(dayKey(1)) })).toHaveFocus();
+
+    fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Tram 28" }));
+    fireEvent.click(within(journal()).getByRole("button", { name: "Confirm delete journal entry Tram 28" }));
+    flush();
+    expect(within(journal()).getByRole("button", { name: "Edit" })).toHaveFocus();
   });
 
   it("lists entries from the same day with the latest written first", () => {

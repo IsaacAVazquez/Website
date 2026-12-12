@@ -105,6 +105,11 @@ describe("PortfolioHeroCard summary", () => {
     expect(screen.getByText("−2.00% all time")).toBeInTheDocument();
   });
 
+  it("prints a dash and the reason for the all-time return when every holding is at cost", () => {
+    render(<PortfolioHeroCard {...baseProps} hasLiveQuotes={false} allAtCost />);
+    expect(screen.getByText("— all time · needs a quote")).toBeInTheDocument();
+  });
+
   it("says the day change is unavailable without live quotes", () => {
     const { container } = render(<PortfolioHeroCard {...baseProps} hasLiveQuotes={false} />);
     expect(screen.getByText("Day change unavailable")).toBeInTheDocument();

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, fireEvent, within } from "@testing-library/react";
+import { act, cleanup, render, screen, fireEvent, within } from "@testing-library/react";
 
 // HoldingRow pulls historical prices through useStockData to draw a sparkline.
 // We don't exercise charting here, so stub the hook to an empty state — the row
@@ -212,6 +212,62 @@ describe("HoldingsTable", () => {
     fireEvent.click(screen.getByText("Save"));
 
     expect(onUpdate).not.toHaveBeenCalled();
+  });
+
+  it("keeps the editor open with the add form's message when an edited value is invalid", () => {
+    renderTable([makeHolding({ symbol: "AAPL" })]);
+
+    fireEvent.click(screen.getByLabelText("Edit AAPL"));
+    const sharesInput = screen.getByDisplayValue("10");
+    fireEvent.change(sharesInput, { target: { value: "0" } });
+    fireEvent.click(screen.getByText("Save"));
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Shares must be a positive number.");
+    expect(sharesInput).toHaveAttribute("aria-invalid", "true");
+    expect(screen.getByText("Edit position")).toBeInTheDocument();
+  });
+
+  it("returns focus to Edit after a save and to the next row after a removal", () => {
+    jest.useFakeTimers();
+    const holdings = [
+      makeHolding({ symbol: "AAPL", allocationPercent: 60 }),
+      makeHolding({ symbol: "MSFT", allocationPercent: 40 }),
+    ];
+    const onRemove = jest.fn();
+    const props = { onUpdate: jest.fn(), onResearch: jest.fn(), portfolioSymbols: ["AAPL", "MSFT"] };
+    const { rerender } = render(<HoldingsTable holdings={holdings} onRemove={onRemove} {...props} />);
+
+    fireEvent.click(screen.getByLabelText("Edit AAPL"));
+    fireEvent.click(screen.getByText("Save"));
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByLabelText("Edit AAPL")).toHaveFocus();
+
+    fireEvent.click(screen.getByLabelText("Remove AAPL"));
+    fireEvent.click(screen.getByLabelText("Confirm remove holding"));
+    expect(onRemove).toHaveBeenCalledWith("AAPL");
+    rerender(<HoldingsTable holdings={holdings.slice(1)} onRemove={onRemove} {...props} portfolioSymbols={["MSFT"]} />);
+    expect(screen.getByLabelText("Research MSFT")).toHaveFocus();
+    jest.useRealTimers();
+  });
+
+  it("prints a muted dash for P/L on a holding valued at cost", () => {
+    renderTable([makeHolding({ symbol: "AAPL", priceSource: "costBasis", gainLoss: 0, gainLossPercent: 0 })]);
+    const cells = screen.getAllByRole("row")[1].querySelectorAll("td");
+    expect(cells[6].textContent).toBe("—");
+  });
+
+  it("counts filtered rows against the whole book and keeps Export CSV", () => {
+    render(
+      <HoldingsTable
+        holdings={[]}
+        portfolioSymbols={["AAPL", "MSFT"]}
+        onUpdate={jest.fn()}
+        onRemove={jest.fn()}
+        onResearch={jest.fn()}
+      />
+    );
+    expect(screen.getByText(/^0 of 2 positions$/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Export CSV" })).toBeInTheDocument();
   });
 
   it("requires a confirmation step before removing a holding", () => {

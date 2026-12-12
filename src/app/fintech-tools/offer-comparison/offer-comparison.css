@@ -92,7 +92,7 @@
 }
 
 .ofr-title p {
-  max-inline-size: 72ch;
+  max-inline-size: 65ch;
   color: var(--ofr-ink-2);
   font-size: 1.0625rem;
   line-height: 1.5;
@@ -135,6 +135,7 @@
 
 .ofr-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--c97-sp-3);
 }
 
@@ -225,7 +226,18 @@
   -moz-appearance: textfield;
 }
 
+/* WebKit on macOS draws a native menu 20px tall that ignores the 44px minimum,
+ * so the select drops its native look and draws the chevron in currentColor. */
 .ofr-cell select {
+  appearance: none;
+  padding-right: 1.25em;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - 0.5em) 50%,
+    100% 50%;
+  background-size: 0.5em 0.5em;
+  background-repeat: no-repeat;
   font-size: 0.875rem;
   cursor: pointer;
 }
@@ -280,10 +292,21 @@
   overflow-x: auto;
 }
 
+/* A fixed layout gives every offer column the same width, so a bar's share of
+ * its cell is a share of the same length in each column. Under the min-width,
+ * which leaves each offer room for a seven-figure total, the region scrolls. */
 .ofr-table {
+  --ofr-gap: var(--c97-sp-3);
+  --ofr-label: 8rem;
   width: 100%;
+  min-width: calc(var(--ofr-label) + var(--ofr-offers, 2) * (9ch + var(--ofr-gap)));
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.9375rem;
+}
+
+.ofr-table thead th:first-child {
+  width: var(--ofr-label);
 }
 
 .ofr-table caption {
@@ -306,7 +329,7 @@
 
 .ofr-table th:not(:first-child),
 .ofr-table td {
-  padding-inline-start: var(--c97-sp-3);
+  padding-inline-start: var(--ofr-gap);
 }
 
 .ofr-table th[scope="row"],
@@ -316,15 +339,19 @@
   white-space: normal;
 }
 
+/* A long offer name wraps inside its column rather than widening it. */
 .ofr-table thead th {
   border-bottom: 1px solid var(--ofr-ink);
   font-weight: 700;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: bottom;
 }
 
 @media (max-width: 480px) {
-  .ofr-table th:not(:first-child),
-  .ofr-table td {
-    padding-inline-start: var(--c97-sp-1);
+  .ofr-table {
+    --ofr-gap: var(--c97-sp-1);
+    --ofr-label: 5rem;
   }
 }
 
@@ -343,8 +370,9 @@
   font-weight: 700;
 }
 
-.ofr-fine {
-  max-inline-size: 72ch;
+/* Two classes, so the measure outranks the `.ofr p` reset above. */
+.ofr .ofr-fine {
+  max-inline-size: 65ch;
   color: var(--ofr-ink-2);
   font-size: 0.875rem;
   line-height: 1.5;

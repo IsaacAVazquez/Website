@@ -42,7 +42,7 @@ export function RetirementVerdict({ result, isSampleScenario = false }: Props) {
           not after it. */}
       {isSampleScenario ? (
         <p className="invest-retire-sample-note">
-          These are example figures, not yours. Change any number below and this
+          These are example figures, not yours. Change any number and this
           verdict recalculates on what you entered.
         </p>
       ) : null}
@@ -98,34 +98,40 @@ export function RetirementVerdict({ result, isSampleScenario = false }: Props) {
       <dl className="invest-retire-stats">
         <div>
           <dt>Projected at {input.retirementAge}</dt>
-          <dd>{formatCompactCurrency(projected)}</dd>
-          <span className="invest-retire-stat-meta">median, today&apos;s dollars</span>
+          <dd>
+            {formatCompactCurrency(projected)}
+            <span className="invest-retire-stat-meta">median, today&apos;s dollars</span>
+          </dd>
         </div>
         <div>
           <dt>Target nest egg</dt>
-          <dd>{formatCompactCurrency(targetNestEgg)}</dd>
-          <span className="invest-retire-stat-meta">
-            net spend ÷ {formatPercent(result.safeWithdrawalRate, 1)}
-          </span>
+          <dd>
+            {formatCompactCurrency(targetNestEgg)}
+            <span className="invest-retire-stat-meta">
+              net spend ÷ {formatPercent(result.safeWithdrawalRate, 1)}
+            </span>
+          </dd>
         </div>
         <div>
           <dt>{surplus >= 0 ? "Surplus" : "Shortfall"}</dt>
           <dd style={{ color: surplus >= 0 ? "var(--c97-positive)" : "var(--c97-negative)" }}>
             {surplus >= 0 ? "+" : "−"}
             {formatCompactCurrency(Math.abs(surplus))}
+            <span className="invest-retire-stat-meta">vs. target at retirement</span>
           </dd>
-          <span className="invest-retire-stat-meta">vs. target at retirement</span>
         </div>
         <div>
           <dt>{isFixedPercent ? "If spending dips" : "If money runs out"}</dt>
-          <dd>{depletion ? `age ${depletion}` : isFixedPercent ? "holds" : "lasts"}</dd>
-          <span className="invest-retire-stat-meta">
-            {depletion
-              ? "median of shortfall paths"
-              : isFixedPercent
-                ? `on target to ${input.horizonAge}`
-                : `funded to ${input.horizonAge}`}
-          </span>
+          <dd>
+            {depletion ? `age ${depletion}` : isFixedPercent ? "holds" : "lasts"}
+            <span className="invest-retire-stat-meta">
+              {depletion
+                ? "median of shortfall paths"
+                : isFixedPercent
+                  ? `on target to ${input.horizonAge}`
+                  : `funded to ${input.horizonAge}`}
+            </span>
+          </dd>
         </div>
       </dl>
 

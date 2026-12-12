@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
 import { formatCurrency, type RetirementPlanInput } from "@/lib/retirement";
@@ -13,6 +13,42 @@ import {
 } from "@/lib/retirement/scenarios";
 
 import { RetirementScenarioTable } from "./RetirementScenarioTable";
+
+// The holdings table's two-step remove. The first press asks, focus moves to
+// Cancel so a second press cannot delete by accident, and Cancel hands focus
+// back to Remove.
+function RemovePlanButton({ name, onRemove }: { name: string; onRemove: () => void }) {
+  const [confirming, setConfirming] = useState(false);
+  const removeRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (confirming) cancelRef.current?.focus();
+  }, [confirming]);
+  if (!confirming) {
+    return (
+      <button type="button" ref={removeRef} onClick={() => setConfirming(true)}>
+        Remove {name}
+      </button>
+    );
+  }
+  return (
+    <>
+      <button type="button" onClick={onRemove}>
+        Confirm remove {name}
+      </button>
+      <button
+        type="button"
+        ref={cancelRef}
+        onClick={() => {
+          setConfirming(false);
+          setTimeout(() => removeRef.current?.focus(), 0);
+        }}
+      >
+        Cancel
+      </button>
+    </>
+  );
+}
 
 export function RetirementScenarios({
   plan,
@@ -29,6 +65,19 @@ export function RetirementScenarios({
   const [selected, setSelected] = useState<string[]>([]);
   const [comparison, setComparison] = useState<RetirementScenario[]>([]);
   const [message, setMessage] = useState("");
+  // A removal drops the button that had focus, so focus moves to the first
+  // control of the plan now in that place, or of the one above it at the
+  // end, and to the plan name field once the list is empty.
+  const listRef = useRef<HTMLUListElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  function focusAfterRemove(index: number) {
+    setTimeout(() => {
+      const rows = listRef.current?.children;
+      const row = rows?.[Math.min(index, rows.length - 1)];
+      const target = row?.querySelector<HTMLElement>(".pw-actions :is(input:not(:disabled), button)");
+      (target ?? nameRef.current)?.focus();
+    }, 0);
+  }
   const year = Number(
     new Intl.DateTimeFormat("en-US", {
       timeZone: DISPLAY_TIME_ZONE,
@@ -83,6 +132,7 @@ export function RetirementScenarios({
         <label className="pw-field">
           Plan name
           <input
+            ref={nameRef}
             required
             maxLength={80}
             value={name}
@@ -103,8 +153,8 @@ export function RetirementScenarios({
           changing an input.
         </p>
       )}
-      <ul className="pw-list">
-        {saved.value.map((row) => (
+      <ul className="pw-list" ref={listRef}>
+        {saved.value.map((row, index) => (
           <li key={row.id}>
             <div className="pw-actions">
               <label className="pw-check">
@@ -131,18 +181,17 @@ export function RetirementScenarios({
               >
                 Load {row.name}
               </button>
-              <button
-                type="button"
-                onClick={() => {
+              <RemovePlanButton
+                name={row.name}
+                onRemove={() => {
                   saved.update((latest) =>
                     latest.filter((item) => item.id !== row.id),
                   );
                   setComparison([]);
                   setMessage(`Removed ${row.name}.`);
+                  focusAfterRemove(index);
                 }}
-              >
-                Remove {row.name}
-              </button>
+              />
             </div>
             <p className="pw-note">
               Retire at {row.plan.retirementAge}, plan through{" "}

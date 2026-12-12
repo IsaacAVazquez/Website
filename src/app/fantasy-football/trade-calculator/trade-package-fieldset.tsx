@@ -64,6 +64,15 @@ export function TradePackageFieldset({
     refocusAfterRemove.current = false;
     search.current?.focusClosed();
   }, [playerIds, search]);
+  // The add that fills the side disables its search, which had focus. Focus goes to
+  // the Remove button of the player just added, so it never falls to the page body.
+  const listRef = useRef<HTMLUListElement>(null);
+  const refocusAfterFill = useRef(false);
+  useEffect(() => {
+    if (!refocusAfterFill.current) return;
+    refocusAfterFill.current = false;
+    listRef.current?.querySelector<HTMLButtonElement>("li:last-child button")?.focus();
+  }, [playerIds]);
   const playersById = new Map(players.map((player) => [player.id, player]));
   const evaluatedById = new Map(evaluation?.players.map((player) => [player.id, player]) ?? []);
   const atLimit = playerIds.length >= FANTASY_TRADE_MAX_PLAYERS_PER_SIDE;
@@ -85,7 +94,10 @@ export function TradePackageFieldset({
           players={players}
           excludedPlayerIds={excludedPlayerIds}
           disabled={atLimit}
-          onSelect={onAdd}
+          onSelect={(playerId) => {
+            refocusAfterFill.current = playerIds.length + 1 >= FANTASY_TRADE_MAX_PLAYERS_PER_SIDE;
+            onAdd(playerId);
+          }}
         />
         <div>
           {/* The head names the number once for the whole list. Each value repeats it for a screen reader. */}
@@ -95,7 +107,7 @@ export function TradePackageFieldset({
               {evaluated ? <span className="ffb-h-num">Index</span> : null}
             </div>
           ) : null}
-          <ul aria-label={`${legend} players`}>
+          <ul ref={listRef} aria-label={`${legend} players`}>
             {playerIds.length === 0 ? (
               <li className="ffb-tr-empty">Search the overall board and add the first player.</li>
             ) : (

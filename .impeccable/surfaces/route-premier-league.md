@@ -42,3 +42,19 @@ Four assertions changed with the cut Club detail tab. The two state tests expect
 Against a production build (`next build --webpack`, served with `next start`), `scripts/contrastSweep.mjs` found no contrast failures on either route in either theme, and `scripts/layoutSweep.mjs` reported 0 fail, 0 review, and 0 report across 12 sizes from 320 to 2560. The first standings row sits at y544 (Premier League) and y568 (La Liga) at 1440x900, and at y750 and y771 at 390x844, inside the first screen in both cases. A keyboard walk reaches the lookup at the 12th stop, the view switches at the 15th, and the first row at the 19th, since the table's scroll wrapper only becomes a region and a tab stop while the table is wider than its column (it measures itself with a resize observer); Enter on a row opens the drawer with focus inside, and Escape closes it with focus back on the row. Under reduced motion no animation runs and the switch transition resolves to 0.00001s. A Chromium print (Letter, backgrounds on) prints the table across two sheets with the head repeated, the ladder whole on the third, and the fixtures after it.
 
 The drawer's backdrop is `color-mix(var(--c97-ink) 34%)`, which turns into a light wash in dark on every drawer on the site, this one included. A scrim token in `catalog97.css` would fix it everywhere, and since that file is reserved for the lead it is a proposal in the pilot's ledger. As of 2026-11-02 that is fixed. #582 added the `--c97-scrim` token to `catalog97.css`, a fixed dark wash in each theme, and `ClubDrawer` paints its backdrop with it.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Back does not close the club drawer or undo the first change (5b-C-001)
+
+Still open, with the options for each in the audit document:
+
+- Club buttons and ladder marks: visible text is not in the accessible name (5b-C-002, held for an open pull request)
+- Page overflows sideways at 320px because of the goals strip (5b-C-003, held for an open pull request)
+- Saved teams open by default and push the standings 1,300px down (5b-C-004, my call)
+- Kickoff times in two time zones on one page (5b-C-006, my call)
+- Margin and gap stack under the closed My teams disclosure (5b-C-007, held for an open pull request)

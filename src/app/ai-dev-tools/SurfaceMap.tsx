@@ -69,7 +69,7 @@ function Plate({
       aria-pressed={isSelected}
       className="adt-surface-map-plate"
     >
-      <ToolCategoryIcon category={tool.category} className="h-3.5 w-3.5" />
+      <ToolCategoryIcon category={tool.category} className="h-3.5 w-3.5 shrink-0" />
       {tool.name}
     </button>
   );

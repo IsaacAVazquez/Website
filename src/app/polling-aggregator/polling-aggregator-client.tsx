@@ -2,6 +2,7 @@
 
 import { FollowedRaces } from "./FollowedRaces";
 
+import { useEffect, useRef } from "react";
 import { useSearchParams } from "next/navigation";
 import { useClientNow } from "@/hooks/useClientNow";
 import { daysBetween, toLocalDateKey } from "@/lib/date-formatters";
@@ -201,7 +202,8 @@ function RaceRow({
           type="button"
           className="pa-race-button"
           onClick={(e) => { e.stopPropagation(); onClick(); }}
-          aria-label={`Show the ${race.state} ${race.office} race`}
+          // The name starts with the visible code and state, so speech input that says what it sees reaches it.
+          aria-label={`${race.stateAbbr} ${race.state}, show the ${race.office} race`}
           aria-pressed={isSelected}
         >
           <span className="pa-state-abbr">{race.stateAbbr}</span>
@@ -241,7 +243,7 @@ function RaceSidebar({ race }: { race: Race }) {
         {announcement}
       </span>
       <p className="pa-kicker">{race.office} race</p>
-      <h3 className="pa-race-title">{race.state}</h3>
+      <h3 className="pa-race-title" tabIndex={-1}>{race.state}</h3>
 
       <dl className="pa-race-figures">
         <div><dt>{leader.name}</dt><dd>{leader.support.toFixed(1)}%</dd></div>
@@ -465,11 +467,14 @@ function RacesBoard({
 
 // ─── Main client component ─────────────────────────────────────────────────────
 
-export function PollingAggregatorClient({ initialState, snapshot, staleSourceNote }: Props) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function PollingAggregatorClient({ snapshot, staleSourceNote }: Props) {
   const searchParams = useSearchParams();
 
-  const hasManagedParams = searchParams.get("view") !== null || searchParams.get("race") !== null;
-  const routeState = hasManagedParams ? normalizePollingState(searchParams) : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the view just left, and writing it would undo the Back.
+  const routeState = normalizePollingState(searchParams);
 
   const desiredHref = buildPollingHref(
     { view: routeState.view, race: routeState.race },
@@ -481,6 +486,28 @@ export function PollingAggregatorClient({ initialState, snapshot, staleSourceNot
   function navigate(nextState: PollingRouteState) {
     pushHref(buildPollingHref(nextState, searchParams));
   }
+
+  const boardRef = useRef<HTMLElement>(null);
+  // Set by a race pick. Under 1024px the detail sits below the whole table, and
+  // the followed list sits below the board, so a pick there opens it off screen.
+  const revealRace = useRef(false);
+  function selectRace(nextView: PollingView, race: string) {
+    revealRace.current = race !== routeState.race;
+    navigate({ view: nextView, race });
+  }
+
+  // The push lands in a transition, so the detail is brought into view once it
+  // has rendered, and focus follows it only when the page had to move.
+  useEffect(() => {
+    if (!revealRace.current) return;
+    revealRace.current = false;
+    const detail = boardRef.current?.querySelector<HTMLElement>(".pa-race-detail");
+    if (!detail) return;
+    const { top } = detail.getBoundingClientRect();
+    if (top >= 0 && top <= window.innerHeight - 160) return;
+    detail.scrollIntoView?.({ block: "start" });
+    detail.querySelector<HTMLElement>(".pa-race-title")?.focus({ preventScroll: true });
+  }, [routeState.race]);
 
   const hasRaces = (key: PollingView) =>
     key === "senate"
@@ -566,7 +593,7 @@ export function PollingAggregatorClient({ initialState, snapshot, staleSourceNot
           </p>
         </section>
 
-        <section className="pa-board" aria-labelledby="pa-board-heading">
+        <section ref={boardRef} className="pa-board" aria-labelledby="pa-board-heading">
           <h2 id="pa-board-heading" className="sr-only">Races and polls</h2>
           <div className="pa-toolbar">
             <div role="group" className="pa-tabs" aria-label="Polling view switcher">
@@ -597,12 +624,12 @@ export function PollingAggregatorClient({ initialState, snapshot, staleSourceNot
             <RacesBoard
               races={view === "senate" ? snapshot.senateRaces : snapshot.governorRaces}
               selectedRaceId={routeState.race}
-              onSelectRace={(race) => navigate({ view, race })}
+              onSelectRace={(race) => selectRace(view, race)}
               label={view === "senate" ? "Senate" : "Governor"}
             />
           )}
         </section>
-        <FollowedRaces snapshot={snapshot} onSelect={(id, office) => navigate({ view: office === "Senate" ? "senate" : "governors", race: id })} />
+        <FollowedRaces snapshot={snapshot} onSelect={(id, office) => selectRace(office === "Senate" ? "senate" : "governors", id)} />
       </div>
     </div>
   );

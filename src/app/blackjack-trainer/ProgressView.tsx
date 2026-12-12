@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { formatUnits, percent, type BlackjackProgress } from "@/lib/blackjack/progress";
 import { ACTION_LABEL, type PlayerAction } from "@/lib/blackjack/strategy";
 
@@ -23,6 +23,11 @@ function Figure({ label, value }: { label: string; value: string }) {
 
 export function ProgressView({ progress, onReset }: { progress: BlackjackProgress; onReset: () => void }) {
   const [confirming, setConfirming] = useState(false);
+  // The reset row swaps its buttons, so each press hands focus to the control that takes its place.
+  const resetRef = useRef<HTMLButtonElement>(null);
+  const keepRef = useRef<HTMLButtonElement>(null);
+  const emptyRef = useRef<HTMLParagraphElement>(null);
+  const focusNext = (target: { current: HTMLElement | null }) => requestAnimationFrame(() => target.current?.focus());
   const accuracy = percent(progress.correct, progress.decisions);
   const countAccuracy = percent(progress.countCorrect, progress.countChecks);
   const empty = progress.decisions === 0 && progress.hands === 0 && progress.countChecks === 0;
@@ -30,7 +35,7 @@ export function ProgressView({ progress, onReset }: { progress: BlackjackProgres
   if (empty) {
     return (
       <div className="bj-progress">
-        <p className="bj-note">
+        <p className="bj-note" ref={emptyRef} tabIndex={-1}>
           Nothing is recorded yet. Play a hand at the table or check a count in the counting drill, and the
           record builds here, along with the plays you miss most often.
         </p>
@@ -85,16 +90,33 @@ export function ProgressView({ progress, onReset }: { progress: BlackjackProgres
               onClick={() => {
                 onReset();
                 setConfirming(false);
+                focusNext(emptyRef);
               }}
             >
               Clear the record
             </button>
-            <button type="button" className="c97-btn-ghost bj-ghost" onClick={() => setConfirming(false)}>
+            <button
+              ref={keepRef}
+              type="button"
+              className="c97-btn-ghost bj-ghost"
+              onClick={() => {
+                setConfirming(false);
+                focusNext(resetRef);
+              }}
+            >
               Keep it
             </button>
           </>
         ) : (
-          <button type="button" className="c97-btn-ghost bj-ghost" onClick={() => setConfirming(true)}>
+          <button
+            ref={resetRef}
+            type="button"
+            className="c97-btn-ghost bj-ghost"
+            onClick={() => {
+              setConfirming(true);
+              focusNext(keepRef);
+            }}
+          >
             Reset progress
           </button>
         )}

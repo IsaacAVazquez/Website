@@ -32,3 +32,16 @@ The client test changed in five places, all with the cut readouts and Overview. 
 ## Verified state on 2026-10-12
 
 Against a production build, `scripts/contrastSweep.mjs` found no failures in either theme and `scripts/layoutSweep.mjs` reported 0 fail. Its only reviews were the race column's sticky offset (60px, under the sticky toolbar, on purpose). The trend chart sits at y314 and the first race row at y756 at 1440x900 (before y850 and y1755), and at y372 and y922 at 390x844 (before y972 and y1605). A keyboard walk reaches the VoteHub link at the 12th stop and the view switch at the 13th, and Enter on Governors pushes `?view=governors`. Under reduced motion nothing animates. A Chromium print is in the G5 scratchpad.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- On a phone, picking a race opens its detail two screens below with no visible cue (6a-C-008)
+- Race buttons' accessible names leave out the visible state code (6a-C-009)
+
+Still open, with the options for each in the audit document:
+
+- Approval chart's December endpoint is one poll, labelled as the current figure (6a-C-007, needs its own change)

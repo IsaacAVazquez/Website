@@ -112,3 +112,15 @@ Verified on a production build on 2026-10-12. The scoring toggle is at y343 at 1
 ## My team, 2026-09-15
 
 The saved team recorded in the weekly brief under "My team, 2026-09-15" is on this route too. For a saved team it puts "Compare an add and a drop" ahead of the lineup here, since that comparison works from the players marked available, which are the saved waiver targets. The `project-workflows.spec.ts` waivers test ("waivers saves a player marked available in the league") drives it through the "Find a player to roster or mark available" search box and the "Available in my league: <name>" toggle, whose pressed state has to survive a reload.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- The add and drop result mounts together with its live region (3b-C-006)
+
+Still open, with the options for each in the audit document:
+
+- A waiver target can't be marked available from the list (3b-C-005, my call)

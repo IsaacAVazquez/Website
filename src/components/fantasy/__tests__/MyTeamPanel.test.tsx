@@ -33,11 +33,12 @@ it("saves a roster, marks league availability, compares and applies a move, and 
   fireEvent.click(screen.getByRole("button", { name: "Roster Roster Runner" }));
   expect(screen.getByLabelText("Find a player to roster or mark available")).toBeVisible();
   fireEvent.change(screen.getByLabelText("Find a player to roster or mark available"), { target: { value: "Available" } });
-  fireEvent.click(screen.getByRole("button", { name: "Available in my league: Available Runner" }));
+  fireEvent.click(screen.getByRole("button", { name: "Mark available: Available Runner" }));
   fireEvent.click(screen.getByRole("button", { name: "Weekly lineup" }));
   fireEvent.change(screen.getByLabelText("Available player to add"), { target: { value: "add" } });
   fireEvent.change(screen.getByLabelText("Roster player to drop"), { target: { value: "rb" } });
-  expect(screen.getByText("Available Runner enters the ranked lineup at RB 1.")).toBeInTheDocument();
+  // Printed as the result's first line and read from the status line.
+  expect(screen.getAllByText("Available Runner enters the ranked lineup at RB 1.")).toHaveLength(2);
   fireEvent.click(screen.getByRole("button", { name: "Save this move to my roster" }));
   const stored = JSON.parse(localStorage.getItem(getMyTeamStorageKey(2026))!);
   expect(stored.players.map((p: { id: string }) => p.id)).toEqual(["add"]);
@@ -45,6 +46,30 @@ it("saves a roster, marks league availability, compares and applies a move, and 
   view.unmount();
   render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
   expect(screen.getByRole("option", { name: "Available Runner (RB)" })).toBeInTheDocument();
+});
+
+it("names the availability toggle with the words it shows, then the player", () => {
+  render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+  fireEvent.change(screen.getByLabelText("Find a player to roster or mark available"), { target: { value: "Available" } });
+  const toggle = screen.getByRole("button", { name: "Mark available: Available Runner" });
+  expect(toggle).toHaveTextContent("Mark available");
+  expect(toggle).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(toggle);
+  expect(toggle).toHaveTextContent("Marked available");
+  expect(toggle).toHaveAccessibleName("Marked available: Available Runner");
+  expect(toggle).toHaveAttribute("aria-pressed", "true");
+});
+
+it("announces the comparison from a status line that is mounted before the result", () => {
+  localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players: [rb], availableIds: [add.id] }));
+  render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+  const status = screen.getByRole("status");
+  expect(status).toHaveTextContent("");
+  fireEvent.change(screen.getByLabelText("Available player to add"), { target: { value: "add" } });
+  fireEvent.change(screen.getByLabelText("Roster player to drop"), { target: { value: "rb" } });
+  // The same node, now holding the result's first sentence.
+  expect(screen.getByRole("status")).toBe(status);
+  expect(status).toHaveTextContent("Available Runner enters the ranked lineup at RB 1.");
 });
 
 it("leads a saved team with its marked targets on waivers and with the lineup on weekly", () => {

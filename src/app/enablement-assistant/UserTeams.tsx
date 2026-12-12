@@ -126,8 +126,18 @@ export function UserTeams() {
               );
               return;
             }
-            setDraft(saved);
-            setOriginal(saved);
+            // A new team's form clears once it is saved, so the next team typed
+            // in is added beside it rather than saved over it. An edit stays loaded.
+            if (draft.id) {
+              setDraft(saved);
+              setOriginal(saved);
+            } else {
+              // A reset also clears the submit's user-invalid state, so the
+              // emptied name field does not paint as an error.
+              event.currentTarget.reset();
+              setDraft(blank());
+              setOriginal(undefined);
+            }
             setActiveId(saved.id);
             setMessage(
               `Saved ${saved.name}. Intake changes reset its onboarding checklist.`,

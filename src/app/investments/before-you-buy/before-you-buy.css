@@ -128,7 +128,7 @@
 .byb-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 4px; font-size: 0.75rem; line-height: 1.5; color: var(--byb-ink-2); }
 .byb-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .byb-legend li span { width: 9px; height: 9px; }
-.byb-coverage-note { padding-top: 4px; }
+.byb-coverage-note { padding-top: 4px; max-inline-size: 65ch; }
 .byb-data-date { padding-block: 12px; border-block: 1px solid var(--byb-rule); }
 .byb-empty-summary { max-inline-size: 45ch; line-height: 1.6; color: var(--byb-ink-2); }
 .byb-loading { display: grid; gap: 18px; padding-block: 16px; }

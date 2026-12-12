@@ -643,6 +643,7 @@ function JobCard({
             onMarkSeen();
           }}
           className="c97-btn-ghost"
+          aria-label={`${application ? "Tracked" : "Track"} ${job.title} at ${job.companyName}`}
         >
           <Save className="h-3.5 w-3.5" aria-hidden="true" />
           {application ? "Tracked" : "Track"}
@@ -654,12 +655,18 @@ function JobCard({
             onMarkSeen();
           }}
           className="c97-btn-ghost"
+          aria-label={`Mark applied, ${job.title} at ${job.companyName}`}
         >
           <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
           Mark applied
         </button>
         {application && (
-          <button type="button" onClick={onEditApplication} className="c97-btn-ghost">
+          <button
+            type="button"
+            onClick={onEditApplication}
+            className="c97-btn-ghost"
+            aria-label={`Edit ${job.title} at ${job.companyName}`}
+          >
             <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
             Edit
           </button>
@@ -1300,7 +1307,12 @@ function ApplicationCard({
             </option>
           ))}
         </select>
-        <button type="button" onClick={onEdit} className="c97-btn-ghost">
+        <button
+          type="button"
+          onClick={onEdit}
+          className="c97-btn-ghost"
+          aria-label={`Edit ${application.jobSnapshot.title}`}
+        >
           <Edit3 className="h-3.5 w-3.5" aria-hidden="true" />
           Edit
         </button>
@@ -1313,7 +1325,23 @@ function ApplicationCard({
           />
         )}
         {application.status !== "archived" && (
-          <button type="button" onClick={onArchive} className="c97-btn-ghost">
+          <button
+            type="button"
+            onClick={(event) => {
+              // The card leaves the board, so focus goes to the next card's status select in this
+              // column, else the previous card's, else the board itself.
+              const card = event.currentTarget.closest(".mba-card");
+              const neighbour = [card?.nextElementSibling, card?.previousElementSibling].find((el) =>
+                el?.matches(".mba-card")
+              );
+              const next = neighbour?.querySelector("select");
+              const board = card?.closest<HTMLElement>(".mba-board");
+              onArchive();
+              requestAnimationFrame(() => (next?.isConnected ? next : board)?.focus());
+            }}
+            className="c97-btn-ghost"
+            aria-label={`Archive ${application.jobSnapshot.title}`}
+          >
             Archive
           </button>
         )}
@@ -1322,12 +1350,20 @@ function ApplicationCard({
           onClick={() => (confirmingDelete ? onRemove() : setConfirmingDelete(true))}
           className="c97-btn-ghost"
           style={confirmingDelete ? { color: "var(--c97-negative)" } : undefined}
+          aria-label={`${confirmingDelete ? "Confirm delete" : "Delete"} ${application.jobSnapshot.title}`}
         >
           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
           {confirmingDelete ? "Confirm delete" : "Delete"}
         </button>
         {confirmingDelete && (
-          <button type="button" onClick={() => setConfirmingDelete(false)} className="c97-btn-ghost">
+          <button
+            type="button"
+            onClick={(event) => {
+              setConfirmingDelete(false);
+              (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+            }}
+            className="c97-btn-ghost"
+          >
             Keep it
           </button>
         )}
@@ -1794,11 +1830,19 @@ export function MBAJobsClient({
   const externalLeadCount = jobs.filter((job) => job.atsType === "external-api").length;
   const normalizedLocationFilter = normalizeMBAJobText(uiState.location);
   const matchingRoleCount = locationScopedEntries.length;
+  // A failed fetch keeps the last list it had (the server's first page or an
+  // earlier fetch), so the postings stay on screen under the error and every
+  // count describes them.
+  const keptJobs = Boolean(error) && jobs.length > 0;
   const refreshLabel = isLoading
     ? "Loading…"
-    : lastFetchedAt
-      ? `Updated ${formatFetchedAt(lastFetchedAt)}`
-      : "Not yet fetched";
+    : error
+      ? keptJobs && lastFetchedAt
+        ? `Could not refresh. Showing the list from ${formatFetchedAt(lastFetchedAt)}`
+        : "Could not load jobs"
+      : lastFetchedAt
+        ? `Updated ${formatFetchedAt(lastFetchedAt)}`
+        : "Not yet fetched";
   // Until the browser's fetch lands, `jobs` is the server's first page, so the
   // feed size comes from the server's own count of the full list.
   const liveRoleCount = hasFetched ? jobs.length : initialJobCount ?? jobs.length;
@@ -2254,11 +2298,9 @@ export function MBAJobsClient({
                 )}
               </div>
 
-              {isLoading ? (
-                <JobGridSkeleton />
-              ) : error ? (
+              {!isLoading && error && (
                 <div className="mba-empty" role="alert">
-                  <strong>Could not load jobs.</strong>
+                  <strong>{keptJobs ? "Could not refresh jobs." : "Could not load jobs."}</strong>
                   <span>{error}</span>
                   <div>
                     <button type="button" onClick={refresh} className="c97-btn-ghost">
@@ -2267,7 +2309,10 @@ export function MBAJobsClient({
                     </button>
                   </div>
                 </div>
-              ) : displayJobs.length === 0 ? (
+              )}
+              {isLoading ? (
+                <JobGridSkeleton />
+              ) : error && !keptJobs ? null : displayJobs.length === 0 ? (
                 <p className="mba-empty">
                   <strong>No roles found right now.</strong>
                   No tracked postings matched the current search, location, or role filters. Try
@@ -2298,7 +2343,7 @@ export function MBAJobsClient({
                 </div>
               )}
 
-              {!isLoading && !error && (
+              {!isLoading && (!error || keptJobs) && (
                 <div className="mba-more">
                   {displayJobs.length > visibleJobs.length && (
                     <button

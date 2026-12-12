@@ -2,7 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { premierLeagueSnapshot } from "@/data/premierLeagueSnapshot";
 import { PremierLeagueClient } from "../premier-league-client";
-import { DEFAULT_PREMIER_LEAGUE_STATE, filterStandingsForView } from "../premier-league-state";
+import { filterStandingsForView } from "../premier-league-state";
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -33,7 +33,6 @@ describe("PremierLeagueClient", () => {
   it("renders the default table view without opening the club drawer or rewriting the route", async () => {
     render(
       <PremierLeagueClient
-        initialState={DEFAULT_PREMIER_LEAGUE_STATE}
         summary={premierLeagueSnapshot.summary}
         initialTeamSnapshot={
           // A plain visit shows the leader, so that is the snapshot the page sends.
@@ -49,6 +48,29 @@ describe("PremierLeagueClient", () => {
     await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
   });
 
+  it("closes the leader's drawer on Back to the bare page and does not write the club back", async () => {
+    const user = userEvent.setup();
+    const leader = premierLeagueSnapshot.summary.standings[0]!;
+    const page = () => (
+      <PremierLeagueClient
+        summary={premierLeagueSnapshot.summary}
+        initialTeamSnapshot={premierLeagueSnapshot.teamSnapshots[leader.team.id] ?? null}
+      />
+    );
+    const { rerender } = render(page());
+    await user.click(screen.getByRole("button", { name: `Show ${leader.team.name} details` }));
+    expect(mockPush).toHaveBeenLastCalledWith(`/premier-league?team=${leader.team.id}`, { scroll: false });
+    currentSearchParams = new URLSearchParams(`team=${leader.team.id}`);
+    rerender(page());
+    expect(screen.getByRole("dialog", { name: `${leader.team.name} detail` })).toBeInTheDocument();
+
+    // Back lands on the bare page, whose fallback club is the same leader.
+    currentSearchParams = new URLSearchParams();
+    rerender(page());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+  });
+
   it("opens the club drawer for a deep-linked club and closes it on Escape", async () => {
     const user = userEvent.setup();
     // Read off the snapshot, which the refresh lane rewrites between test runs.
@@ -57,7 +79,6 @@ describe("PremierLeagueClient", () => {
 
     render(
       <PremierLeagueClient
-        initialState={DEFAULT_PREMIER_LEAGUE_STATE}
         summary={premierLeagueSnapshot.summary}
         initialTeamSnapshot={premierLeagueSnapshot.teamSnapshots[club.team.id] ?? null}
       />
@@ -84,7 +105,6 @@ describe("PremierLeagueClient", () => {
       });
       const ui = () => (
         <PremierLeagueClient
-          initialState={DEFAULT_PREMIER_LEAGUE_STATE}
           summary={premierLeagueSnapshot.summary}
           initialTeamSnapshot={null}
         />
@@ -179,7 +199,6 @@ describe("PremierLeagueClient", () => {
 
     render(
       <PremierLeagueClient
-        initialState={DEFAULT_PREMIER_LEAGUE_STATE}
         summary={premierLeagueSnapshot.summary}
         initialTeamSnapshot={
           premierLeagueSnapshot.teamSnapshots[premierLeagueSnapshot.summary.standings[0]!.team.id] ?? null
@@ -204,7 +223,6 @@ describe("PremierLeagueClient", () => {
 
     render(
       <PremierLeagueClient
-        initialState={DEFAULT_PREMIER_LEAGUE_STATE}
         summary={premierLeagueSnapshot.summary}
         initialTeamSnapshot={premierLeagueSnapshot.teamSnapshots[titleRaceTeamId] ?? null}
       />
@@ -226,7 +244,6 @@ describe("PremierLeagueClient", () => {
 
     render(
       <PremierLeagueClient
-        initialState={DEFAULT_PREMIER_LEAGUE_STATE}
         summary={premierLeagueSnapshot.summary}
         initialTeamSnapshot={null}
       />

@@ -361,6 +361,26 @@
   color: var(--mlog-wall);
 }
 
+/* Under 640px the four do not fit on one line, so they sit as one joined two by two block
+   rather than wrapping a single button onto a line of its own. */
+@media screen and (max-width: 639px) {
+  .mlog-sort {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    margin-inline-start: 0;
+  }
+
+  .mlog-sort-btn:nth-child(odd) {
+    border-left-style: solid;
+    border-left-width: 1px;
+  }
+
+  .mlog-sort-btn:nth-child(n + 3) {
+    border-top-width: 0;
+  }
+}
+
 .mlog-count {
   font-family: var(--c97-font-mono);
 }

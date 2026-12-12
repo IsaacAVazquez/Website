@@ -61,31 +61,34 @@ function carCount(departure: TransitDeparture): string | null {
   return `${departure.length} ${departure.length === 1 ? "car" : "cars"}`;
 }
 
-/** "Red line · Platform 2 · 8 cars", leaving out whatever BART didn't send. */
-function departureDetail(departure: TransitDeparture): string {
+/** Line, platform, and cars, leaving out whatever BART didn't send. */
+function departureParts(departure: TransitDeparture): string[] {
   return [
     `${lineName(departure.colorName)} line`,
     departure.platform ? `Platform ${departure.platform}` : null,
     carCount(departure),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter((part): part is string => Boolean(part));
 }
 
-/** The whole row as one sentence, so a screen reader hears more than "Daly City Leaving". */
+/** "Red line · Platform 2 · 8 cars". */
+function departureDetail(departure: TransitDeparture): string {
+  return departureParts(departure).join(" · ");
+}
+
+/**
+ * The whole row as one sentence, so a screen reader hears more than "Daly City
+ * Leaving". It reads the row's words in the row's order, so a rider who says
+ * what they see reaches the button.
+ */
 function departureLabel(departure: TransitDeparture): string {
-  const when =
-    departure.minutes === null
-      ? "leaving now"
-      : departure.minutes <= 0
-        ? "due now"
-        : `in ${departure.minutes} min`;
   const late =
-    departure.delaySeconds >= 60 ? `, ${Math.round(departure.delaySeconds / 60)} min late` : "";
-  const platform = departure.platform ? `, platform ${departure.platform}` : "";
-  const count = carCount(departure);
-  const cars = count ? `, ${count}` : "";
-  return `${lineName(departure.colorName)} line to ${departure.destination}, ${when}${late}${platform}${cars}. Show this line on the map.`;
+    departure.delaySeconds >= 60 ? [`${Math.round(departure.delaySeconds / 60)} min late`] : [];
+  return `${[
+    departure.destination,
+    formatMinutes(departure.minutes),
+    ...departureParts(departure),
+    ...late,
+  ].join(", ")}. Show this line on the map.`;
 }
 
 /**
@@ -437,6 +440,15 @@ export function TransitSignature({
   // and leaves the view on the station the rider is looking at.
   const [framedLine, setFramedLine] = useState<string | null>(null);
 
+  // Below 1050px the board sits above the map, so a pick on the map would
+  // change a board that is off screen. Bring the board back into view then.
+  const rootRef = useRef<HTMLDivElement>(null);
+  function pickFromMap(stationId: string) {
+    onSelect(stationId);
+    const board = rootRef.current?.querySelector(".c97-transit-board-inner");
+    if (board && board.getBoundingClientRect().top < 0) board.scrollIntoView?.({ block: "start" });
+  }
+
   const [locateNote, setLocateNote] = useState<string | null>(null);
   function handleLocate() {
     if (typeof navigator === "undefined" || !navigator.geolocation) {
@@ -461,7 +473,7 @@ export function TransitSignature({
   }
 
   return (
-    <div className="c97-transit-signature">
+    <div ref={rootRef} className="c97-transit-signature">
       <div className="c97-transit-map">
         <div className="c97-transit-map-head">
           <div className="c97-transit-line-toggles" role="group" aria-label="Show a line on the map">
@@ -561,7 +573,7 @@ export function TransitSignature({
                   <g
                     key={point.abbr}
                     style={{ cursor: "pointer" }}
-                    onClick={() => station && onSelect(station.id)}
+                    onClick={() => station && pickFromMap(station.id)}
                   >
                     <circle
                       cx={point.x}
@@ -592,7 +604,7 @@ export function TransitSignature({
             advisoryStations={advisoryStations}
             highlightedLine={highlightedLine}
             framedLine={framedLine}
-            onSelect={onSelect}
+            onSelect={pickFromMap}
           />
         </div>
       </div>

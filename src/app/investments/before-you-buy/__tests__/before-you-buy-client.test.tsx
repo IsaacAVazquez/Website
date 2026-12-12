@@ -101,7 +101,7 @@ describe("editable purchase workspace", () => {
     const comparison = screen.getByRole("region", { name: "Purchase comparison (scrollable)" });
     expect(within(comparison).getByRole("columnheader", { name: "Buy NVDA" })).toBeInTheDocument();
     expect(within(comparison).getByRole("columnheader", { name: "Buy SPY" })).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText("Amount in dollars"), { target: { value: "10000" } });
+    fireEvent.change(screen.getByRole("spinbutton", { name: "Purchase amount" }), { target: { value: "10000" } });
     expect(summary()).toHaveTextContent("16.7%");
     fireEvent.change(screen.getByLabelText("Alternative stock"), { target: { value: "KO" } });
     await settle();
@@ -134,6 +134,59 @@ describe("editable purchase workspace", () => {
     expect(summary()).toHaveTextContent("7.7%");
     fireEvent.click(screen.getByRole("button", { name: "Remove KO" }));
     expect(summary()).toHaveTextContent("9.1%");
+  });
+
+  it("keeps focus in the editor after a holding is added or removed", async () => {
+    useUniverse();
+    await renderPage();
+    fireEvent.click(screen.getByText(/View and edit/));
+    jest.useFakeTimers();
+    fireEvent.change(screen.getByLabelText("Add holding symbol"), { target: { value: "KO" } });
+    fireEvent.click(screen.getByRole("button", { name: /^Add holding$/ }));
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByLabelText("Add holding symbol")).toHaveFocus();
+
+    // Removing a row hands focus to the next row, or the previous one at the end.
+    const rows = Array.from(document.querySelectorAll(".byb-remove")).map((b) => b.getAttribute("aria-label")!.slice(7));
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${rows[0]}` }));
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByLabelText(`${rows[1]} value in dollars`)).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${rows[rows.length - 1]}` }));
+    act(() => jest.runOnlyPendingTimers());
+    expect(screen.getByLabelText(`${rows[rows.length - 2]} value in dollars`)).toHaveFocus();
+    jest.useRealTimers();
+  });
+
+  it("keeps each sector's colour when an edit reorders the sectors", async () => {
+    useUniverse();
+    const { container } = await renderPage();
+    const legend = () =>
+      Object.fromEntries(
+        Array.from(container.querySelectorAll(".byb-legend li")).map((li) => [
+          li.textContent,
+          (li.firstElementChild as HTMLElement).style.background,
+        ]),
+      );
+    const before = legend();
+    expect(Object.keys(before)[0]).toBe("Technology");
+    fireEvent.click(screen.getByText(/View and edit/));
+    fireEvent.change(screen.getByLabelText("AAPL value in dollars"), { target: { value: "1000" } });
+    fireEvent.change(screen.getByLabelText("MSFT value in dollars"), { target: { value: "1000" } });
+    await settle();
+    const after = legend();
+    expect(Object.keys(after)[0]).not.toBe("Technology");
+    for (const sector of Object.keys(after)) {
+      if (sector in before) expect(after[sector]).toBe(before[sector]);
+    }
+  });
+
+  it("says where saved holdings come from while there are none", async () => {
+    useUniverse();
+    await renderPage();
+    expect(screen.getByRole("button", { name: "Your saved holdings" })).toBeDisabled();
+    const note = screen.getByText(/to start from your own portfolio/);
+    expect(note).toHaveTextContent("Add holdings on Investments to start from your own portfolio.");
+    expect(within(note).getByRole("link", { name: "Investments" })).toHaveAttribute("href", "/investments");
   });
 });
 
@@ -191,7 +244,7 @@ describe("BeforeYouBuyClient", () => {
   it("explains invalid purchase and holding values without saving an invalid draft", async () => {
     useUniverse();
     await renderPage();
-    const amount = screen.getByLabelText("Amount in dollars");
+    const amount = screen.getByRole("spinbutton", { name: "Purchase amount" });
     fireEvent.change(amount, { target: { value: "0" } });
     expect(amount).toHaveAttribute("aria-invalid", "true");
     expect(summary()).toHaveTextContent("Enter an amount above zero");

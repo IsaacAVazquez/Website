@@ -143,6 +143,21 @@ describe("FantasyFormula1Client", () => {
     resetBrowserStorageMemory();
   });
 
+  it("shows the default sort on Back to the bare URL while the server's state still names the sort left", async () => {
+    // Back keeps the props of the last server render, here the projection sort.
+    render(
+      <FantasyFormula1Client
+        initialState={{ ...DEFAULT_FANTASY_FORMULA1_STATE, sort: "projection" }}
+        summary={createSummary()}
+      />
+    );
+
+    const sorts = screen.getByRole("group", { name: "Sort assets by" });
+    expect(within(sorts).getByRole("button", { name: "Value" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(sorts).getByRole("button", { name: "Projection" })).toHaveAttribute("aria-pressed", "false");
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+  });
+
   it("selects, removes, and persists lineup assets", async () => {
     const user = userEvent.setup();
     render(
@@ -201,13 +216,25 @@ describe("FantasyFormula1Client", () => {
     });
     expect(screen.getByLabelText("Unlock Valtteri Bottas")).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Reset" }));
+    // A locked pick makes Reset ask once, and keeping the team puts focus back on Reset.
+    const reset = screen.getByRole("button", { name: "Reset" });
+    await user.click(reset);
+    expect(reset).toHaveAccessibleName("Clear the team and its locks?");
+    expect(screen.getByTestId("fantasy-formula-1-lineup")).toHaveTextContent("Valtteri Bottas");
+    await user.click(screen.getByRole("button", { name: "Keep the team" }));
+    expect(reset).toHaveAccessibleName("Reset");
+    expect(reset).toHaveFocus();
+    expect(screen.getByTestId("fantasy-formula-1-lineup")).toHaveTextContent("Valtteri Bottas");
+
+    await user.click(reset);
+    await user.click(screen.getByRole("button", { name: "Clear the team and its locks?" }));
 
     await waitFor(() => {
       expect(screen.getByTestId("fantasy-formula-1-lineup")).not.toHaveTextContent(
         "Valtteri Bottas"
       );
     });
+    expect(reset).toHaveAccessibleName("Reset");
   });
 
   it("keeps team edits usable when durable storage is blocked", async () => {
@@ -295,6 +322,24 @@ describe("FantasyFormula1Client", () => {
 
     expect(screen.getByText(/^2026 season · /)).toHaveTextContent(
       "Next race Australian Grand Prix, Mar 7, 8:00 PM PST"
+    );
+  });
+
+  it("says the season is complete and what the projections use once no race is left", () => {
+    const base = createSummary();
+    render(
+      <FantasyFormula1Client
+        initialState={DEFAULT_FANTASY_FORMULA1_STATE}
+        summary={createSummary({
+          nextMeeting: null,
+          seasonMetrics: { ...base.seasonMetrics, completedRaces: 24, upcomingRaces: 0 },
+          lastCompletedMeeting: { ...base.nextMeeting!, name: "Abu Dhabi Grand Prix" },
+        })}
+      />
+    );
+
+    expect(screen.getByText(/^2026 season · /)).toHaveTextContent(
+      /· Season complete, so the projections use the final standings and the Abu Dhabi Grand Prix result$/
     );
   });
 

@@ -36,7 +36,7 @@ export function MissionCard({ launch, isSelected, isBusy, onSelect }: MissionCar
     <button
       type="button"
       onClick={() => onSelect(launch.id)}
-      aria-label={`${launch.name} detail`}
+      // No aria-label, so the card is named by the words it prints.
       data-testid={`mission-card-${launch.id}`}
       className={`flex flex-col overflow-hidden border bg-[var(--c97-surface)] text-left transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 ${
         isSelected

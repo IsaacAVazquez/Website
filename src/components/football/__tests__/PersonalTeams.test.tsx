@@ -129,3 +129,37 @@ it("names a soccer league in words, prints all three record numbers, and formats
   expect(screen.getByText(/Comparing Oct 20, .+ with Oct 23, /)).toBeInTheDocument();
   expect(screen.getByRole("status")).toBeEmptyDOMElement();
 });
+
+it("lists the picker by name and prints the download note only beside a download", async () => {
+  global.fetch = jest.fn().mockResolvedValue({
+    ok: true,
+    json: async () => ({
+      upcomingFixtures: [
+        {
+          id: "game",
+          utcDate: new Date(Date.now() + 7 * 86_400_000).toISOString(),
+          status: "SCHEDULED",
+          homeTeam: { shortName: "Example" },
+          awayTeam: { shortName: "Visitor" },
+        },
+      ],
+    }),
+  } as Response);
+  render(
+    <PersonalTeams
+      league="nfl"
+      season="2026"
+      sourceAt="2026-10-23T12:00:00Z"
+      teams={[{ ...team, id: "2", name: "Zebras" }, team]}
+      onOpen={jest.fn()}
+    />,
+  );
+  fireEvent.click(screen.getByText("My teams and standings changes"));
+  const options = Array.from((screen.getByLabelText("Favorite team") as HTMLSelectElement).options).map((option) => option.text);
+  expect(options).toEqual(["Choose a team", "Example", "Zebras"]);
+  expect(screen.queryByText(/Downloads contain/)).not.toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText("Favorite team"), { target: { value: "1" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save favorite team" }));
+  await screen.findByRole("button", { name: "Download Example schedule" });
+  expect(screen.getByText(/Downloads contain/)).toBeVisible();
+});

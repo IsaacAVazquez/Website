@@ -88,7 +88,9 @@ export function DataFreshnessIndicator({
             ? "No dataset"
             : mode === "price"
               ? "No price data"
-              : "No data"}
+              : mode === "live"
+                ? "No live quotes"
+                : "No data"}
         </span>
         {onRefresh && (
           <button

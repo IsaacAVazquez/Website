@@ -196,12 +196,7 @@ function VisitStrip({
       <ul className="mlog-strip" aria-label="Your last visits">
         {museums.map((museum) => (
           <li key={museum.id}>
-            <button
-              type="button"
-              onClick={() => onOpen(museum.slug)}
-              className="mlog-stub-trigger"
-              aria-label={`Open ${museum.name}`}
-            >
+            <button type="button" onClick={() => onOpen(museum.slug)} className="mlog-stub-trigger">
               <AdmissionStub museum={museum} today={today} />
             </button>
           </li>
@@ -235,22 +230,56 @@ function QuickActions({
   onClearVisit,
 }: QuickActionsProps) {
   const isVisited = Boolean(visit);
+  // A logged visit can carry a rating and a note, so clearing it takes a second press.
+  // Held as the museum's id, so a detail view that moves to another museum starts disarmed.
+  const [armedId, setArmedId] = useState<string | null>(null);
+  if (armedId && !visit) setArmedId(null);
+  const armed = armedId === museum.id;
   return (
     <div className="flex flex-wrap items-center" style={{ gap: "var(--c97-sp-1)" }} role="group" aria-label={`Actions for ${museum.name}`}>
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          if (isVisited) onClearVisit();
-          else onLogQuickVisit();
+          if (!isVisited) onLogQuickVisit();
+          else if (!armed) setArmedId(museum.id);
+          else {
+            setArmedId(null);
+            onClearVisit();
+          }
         }}
         aria-pressed={isVisited}
-        aria-label={isVisited ? `Mark ${museum.name} as not visited` : `Log a visit to ${museum.name}`}
+        aria-label={
+          armed
+            ? `Confirm remove visit to ${museum.name}`
+            : isVisited
+              ? `Mark ${museum.name} as not visited`
+              : `Log visit to ${museum.name}`
+        }
         className="mlog-action"
       >
-        {isVisited ? <Check size={16} aria-hidden="true" /> : <Plus size={16} aria-hidden="true" />}
-        {isVisited ? "Visited" : "Log visit"}
+        {armed ? (
+          <Trash2 size={16} aria-hidden="true" />
+        ) : isVisited ? (
+          <Check size={16} aria-hidden="true" />
+        ) : (
+          <Plus size={16} aria-hidden="true" />
+        )}
+        {armed ? "Confirm remove visit" : isVisited ? "Visited" : "Log visit"}
       </button>
+      {armed ? (
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            setArmedId(null);
+            (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+          }}
+          className="mlog-action"
+        >
+          Keep it
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={(e) => {
@@ -258,7 +287,7 @@ function QuickActions({
           onToggleWatchlist();
         }}
         aria-pressed={isWatchlisted}
-        aria-label={isWatchlisted ? `Remove ${museum.name} from watchlist` : `Save ${museum.name} to watchlist`}
+        aria-label={isWatchlisted ? `Saved, remove ${museum.name} from watchlist` : `Save ${museum.name} to watchlist`}
         className="mlog-action"
       >
         {isWatchlisted ? <BookmarkCheck size={16} aria-hidden="true" /> : <Bookmark size={16} aria-hidden="true" />}
@@ -309,12 +338,8 @@ function MuseumCard({
 }: MuseumCardProps) {
   return (
     <article className="mlog-card">
-      <button
-        type="button"
-        onClick={onOpen}
-        className="mlog-stub-trigger"
-        aria-label={`Open ${museum.name} detail`}
-      >
+      {/* Named by the ticket's own text, which starts with the museum's name. */}
+      <button type="button" onClick={onOpen} className="mlog-stub-trigger">
         <AdmissionStub museum={museum} today={today} />
       </button>
 
@@ -906,6 +931,9 @@ function MuseumDetailView({
 }: MuseumDetailViewProps) {
   const activityRef = useRef<HTMLHeadingElement>(null);
   const pendingActivityFocus = useRef(false);
+  // Remove visit takes a second press, held as the museum's id like the card's Visited button.
+  const [armedRemove, setArmedRemove] = useState<string | null>(null);
+  if (armedRemove && !visit) setArmedRemove(null);
   useEffect(() => {
     if (!pendingActivityFocus.current) return;
     pendingActivityFocus.current = false;
@@ -1053,13 +1081,30 @@ function MuseumDetailView({
             <button
               type="button"
               onClick={() => {
+                if (armedRemove !== museum.id) {
+                  setArmedRemove(museum.id);
+                  return;
+                }
+                setArmedRemove(null);
                 pendingActivityFocus.current = true;
                 onClearVisit();
               }}
               className="mlog-action mlog-chip-start"
             >
-              <Trash2 size={12} aria-hidden="true" /> Remove visit
+              <Trash2 size={12} aria-hidden="true" /> {armedRemove === museum.id ? "Confirm remove visit" : "Remove visit"}
             </button>
+            {armedRemove === museum.id ? (
+              <button
+                type="button"
+                onClick={(e) => {
+                  setArmedRemove(null);
+                  (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+                }}
+                className="mlog-action mlog-chip-start"
+              >
+                Keep it
+              </button>
+            ) : null}
           </>
         ) : (
           <>
@@ -1177,17 +1222,14 @@ function RateAndLogForm({
 
 // ─── Main client component ───────────────────────────────────────────────────
 
-export function MuseumLogClient({ initialState, snapshot }: Props) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function MuseumLogClient({ snapshot }: Props) {
   const searchParams = useSearchParams();
 
-  const hasManagedParams =
-    searchParams.get("view") !== null ||
-    searchParams.get("museum") !== null ||
-    searchParams.get("list") !== null ||
-    searchParams.get("sort") !== null ||
-    searchParams.get("type") !== null ||
-    searchParams.get("region") !== null;
-  const routeState = hasManagedParams ? normalizeMuseumState(searchParams) : initialState;
+  // The URL alone is the state. The page keeps the props of the last render the
+  // server sent, so after Back `initialState` still names the view just left,
+  // and falling back to it wrote that view straight back into the URL.
+  const routeState = normalizeMuseumState(searchParams);
 
   const desiredHref = buildMuseumHref(routeState, searchParams);
 

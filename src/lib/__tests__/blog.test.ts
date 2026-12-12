@@ -181,7 +181,9 @@ describe('getBlogPostBySlug', () => {
     expect(processor.use).toHaveBeenNthCalledWith(1, mockRemarkGfm);
     expect(processor.use).toHaveBeenNthCalledWith(2, mockRemarkRehype);
     expect(processor.use).toHaveBeenNthCalledWith(3, mockRehypeSanitize);
-    expect(processor.use).toHaveBeenNthCalledWith(4, mockRehypeStringify);
+    // The table wrapper runs after the sanitizer, which would strip its role and tabindex.
+    expect(processor.use).toHaveBeenNthCalledWith(4, expect.any(Function));
+    expect(processor.use).toHaveBeenNthCalledWith(5, mockRehypeStringify);
   });
 });
 
