@@ -148,7 +148,7 @@ async function selectScoring(
   label: string,
   scoring: string
 ) {
-  const button = shell.getByRole("button", { name: new RegExp(`^(\\S+ )?${label}$`) });
+  const button = shell.getByRole("button", { name: new RegExp(`^(Std )?${label}$`) });
   await activateControl(button);
   await expect(button).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(new RegExp(`scoring=${scoring}`));
@@ -176,7 +176,7 @@ test.describe("Fantasy football rankings", () => {
       await page.goto(`/fantasy-football?position=overall&scoring=${scoring.key}`);
       const shell = await getReadyFantasyShell(page);
 
-      await expect(shell.getByRole("button", { name: new RegExp(`^(\\S+ )?${scoring.label}$`) })).toHaveAttribute(
+      await expect(shell.getByRole("button", { name: new RegExp(`^(Std )?${scoring.label}$`) })).toHaveAttribute(
         "aria-pressed",
         "true"
       );
