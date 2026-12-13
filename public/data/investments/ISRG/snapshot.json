@@ -1,10 +1,10 @@
 {
   "symbol": "ISRG",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-10"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.2651,
-      "ttmPe": 51.2,
+      "ttmPe": 48.72,
       "pegRatio": 1.77,
-      "marketCap": 146670722000,
-      "psRatio": 12.67,
-      "pbRatio": 9.17
+      "marketCap": 139565422000,
+      "psRatio": 12.05,
+      "pbRatio": 8.73
     },
     "profitability": {
       "roe": 3.06,
@@ -5242,17 +5242,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.3916
+      "beta5y": 1.3945
     },
     "price": [
-      {
-        "date": "2025-12-10",
-        "open": 557.76,
-        "high": 560.05,
-        "low": 546.55,
-        "close": 555.92,
-        "volume": 1562900
-      },
       {
         "date": "2025-12-11",
         "open": 545.47,
@@ -7260,6 +7252,14 @@
         "low": 394.47,
         "close": 395.64,
         "volume": 2178500
+      },
+      {
+        "date": "2026-12-11",
+        "open": 397.46,
+        "high": 407.13,
+        "low": 396.99,
+        "close": 402.67,
+        "volume": 3021100
       }
     ],
     "news": [
@@ -7304,19 +7304,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e2a6e0e5-9c5e-3765-857d-f01059b77bae",
-        "title": "Q1 Earnings Highlights: Teleflex (NYSE:TFX) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/q1-earnings-highlights-teleflex-nyse-033148019.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0c543466-ad8e-305f-a9de-837e5ccce4d0",
         "title": "Q1 Earnings Highs And Lows: LeMaitre (NASDAQ:LMAT) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/q1-earnings-highs-lows-lemaitre-033104898.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e2a6e0e5-9c5e-3765-857d-f01059b77bae",
+        "title": "Q1 Earnings Highlights: Teleflex (NYSE:TFX) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/q1-earnings-highlights-teleflex-nyse-033148019.html",
         "type": "STORY"
       },
       {
@@ -7336,11 +7336,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "63b9f8af-133d-3653-91c4-a1722b33de46",
-        "title": "Intuitive Surgical, Inc. (ISRG) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
+        "uuid": "ff42a39e-bc52-373b-996d-47249d04e6d3",
+        "title": "Intuitive Surgical (NASDAQ:ISRG): Strongest Q1 Results from the Surgical Equipment & Consumables - Specialty Group",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/intuitive-surgical-inc-isrg-attracting-130009154.html",
+        "link": "https://finance.yahoo.com/news/intuitive-surgical-nasdaq-isrg-strongest-033505396.html",
         "type": "STORY"
       }
     ],
@@ -7407,18 +7407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 51.2,
-        "industryAvg": 40.33
+        "value": 48.72,
+        "industryAvg": 39.37
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.67,
-        "industryAvg": 3.25
+        "value": 12.05,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.17,
-        "industryAvg": 3.31
+        "value": 8.73,
+        "industryAvg": 3.23
       },
       {
         "metric": "ROE",

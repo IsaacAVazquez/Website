@@ -1,10 +1,10 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-10"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.86,
+      "ttmPe": 18.28,
       "pegRatio": 7.61,
-      "marketCap": 34780652920,
-      "psRatio": 3.66,
-      "pbRatio": 10.53
+      "marketCap": 33712135600,
+      "psRatio": 3.55,
+      "pbRatio": 10.21
     },
     "profitability": {
       "roe": 18.32,
@@ -6195,25 +6195,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.91,
-      "costOfEquity": 9.86,
+      "wacc": 7.779999999999999,
+      "costOfEquity": 9.76,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.6169,
-      "marketCap": 34780652920
+      "beta": 0.6102,
+      "marketCap": 33712135600
     },
     "beta": {
-      "beta5y": 0.6169
+      "beta5y": 0.6102
     },
     "price": [
-      {
-        "date": "2025-12-10",
-        "open": 115.96,
-        "high": 118.44,
-        "low": 115.6,
-        "close": 118.07,
-        "volume": 5915600
-      },
       {
         "date": "2025-12-11",
         "open": 118.97,
@@ -8221,6 +8213,14 @@
         "low": 80.48,
         "close": 81.82,
         "volume": 4758700
+      },
+      {
+        "date": "2026-12-11",
+        "open": 82.78,
+        "high": 83.53,
+        "low": 81.13,
+        "close": 81.4,
+        "volume": 4114700
       }
     ],
     "news": [
@@ -8249,14 +8249,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
-        "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/jim-cramer-zoetis-zts-does-181438154.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "33b88da3-053c-3f00-8490-f6db6222238d",
         "title": "Zoetis Declares Third Quarter 2025 Dividend",
         "publisher": "Business Wire",
@@ -8270,6 +8262,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
+        "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/jim-cramer-zoetis-zts-does-181438154.html",
         "type": "STORY"
       },
       {
@@ -8371,18 +8371,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.86,
-        "industryAvg": 38.24
+        "value": 18.28,
+        "industryAvg": 37.21
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.66,
-        "industryAvg": 2.46
+        "value": 3.55,
+        "industryAvg": 2.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.53,
-        "industryAvg": 2.53
+        "value": 10.21,
+        "industryAvg": 2.47
       },
       {
         "metric": "ROE",

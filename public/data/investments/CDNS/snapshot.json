@@ -1,14 +1,11 @@
 {
   "symbol": "CDNS",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-10"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-11"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.0302,
-      "ttmPe": 61.03,
-      "marketCap": 84234353000,
-      "psRatio": 13.74,
-      "pbRatio": 12.25,
-      "pegRatio": 164.95
+      "ttmPe": 59.7,
+      "marketCap": 82393269910,
+      "psRatio": 13.44,
+      "pbRatio": 11.98,
+      "pegRatio": 161.35
     },
     "profitability": {
       "roe": 4.22,
@@ -6181,25 +6178,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.22,
-      "costOfEquity": 13.639999999999999,
+      "wacc": 13.19,
+      "costOfEquity": 13.61,
       "costOfDebt": 1.08,
       "taxRate": 28.999999999999996,
-      "beta": 1.0976,
-      "marketCap": 84234353000
+      "beta": 1.0929,
+      "marketCap": 82393269910
     },
     "beta": {
-      "beta5y": 1.0976
+      "beta5y": 1.0929
     },
     "price": [
-      {
-        "date": "2025-12-10",
-        "open": 334.44,
-        "high": 341.31,
-        "low": 333.24,
-        "close": 338.06,
-        "volume": 1192200
-      },
       {
         "date": "2025-12-11",
         "open": 337.95,
@@ -8207,6 +8196,14 @@
         "low": 296.97,
         "close": 297.33,
         "volume": 1541600
+      },
+      {
+        "date": "2026-12-11",
+        "open": 297.43,
+        "high": 305.58,
+        "low": 294.03,
+        "close": 300.29,
+        "volume": 2141400
       }
     ],
     "news": [
@@ -8283,11 +8280,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "72d87bff-a7c0-383a-a06c-bbf2cb3547fd",
-        "title": "Why Cadence Design Systems Plunged Late in the Day Today",
-        "publisher": "Motley Fool",
+        "uuid": "226a0e48-9158-3ec9-a1da-aa680a336dfd",
+        "title": "Why Cadence Design Systems, Inc. (CDNS) Went Down On Wednesday",
+        "publisher": "Insider Monkey",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/72d87bff-a7c0-383a-a06c-bbf2cb3547fd/why-cadence-design-systems.html",
+        "link": "https://finance.yahoo.com/news/why-cadence-design-systems-inc-094614595.html",
         "type": "STORY"
       }
     ],
@@ -8356,18 +8353,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 57.68,
-        "industryAvg": 26.02
+        "value": 59.7,
+        "industryAvg": 25.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.98,
-        "industryAvg": 4.45
+        "value": 13.44,
+        "industryAvg": 4.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.58,
-        "industryAvg": 4.74
+        "value": 11.98,
+        "industryAvg": 4.59
       },
       {
         "metric": "ROE",

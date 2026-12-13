@@ -1,10 +1,10 @@
 {
   "symbol": "BX",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-10"
+      "price": "2026-12-11"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4872,
-      "ttmPe": 26.79,
-      "marketCap": 149494619219,
-      "psRatio": 10.84,
-      "pbRatio": 16.91,
-      "pegRatio": 7.22
+      "ttmPe": 25.24,
+      "marketCap": 140815650225,
+      "psRatio": 10.22,
+      "pbRatio": 15.93,
+      "pegRatio": 6.8
     },
     "profitability": {
       "roe": 7.42,
@@ -2554,25 +2554,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.690000000000001,
-      "costOfEquity": 17.1,
+      "wacc": 15.7,
+      "costOfEquity": 17.2,
       "costOfDebt": 0.9400000000000001,
       "taxRate": 17,
-      "beta": 1.5381,
-      "marketCap": 149494619219
+      "beta": 1.5417,
+      "marketCap": 140815650225
     },
     "beta": {
-      "beta5y": 1.5381
+      "beta5y": 1.5417
     },
     "price": [
-      {
-        "date": "2025-12-10",
-        "open": 156.04,
-        "high": 157.3,
-        "low": 150.94,
-        "close": 156.6,
-        "volume": 5168200
-      },
       {
         "date": "2025-12-11",
         "open": 155.2,
@@ -4580,6 +4572,14 @@
         "low": 112.39,
         "close": 112.44,
         "volume": 6113700
+      },
+      {
+        "date": "2026-12-11",
+        "open": 112.29,
+        "high": 115.29,
+        "low": 112.21,
+        "close": 113.25,
+        "volume": 3208900
       }
     ],
     "news": [
@@ -4608,19 +4608,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b4401fae-303e-3049-8618-fe2694977919",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
         "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b4401fae-303e-3049-8618-fe2694977919",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
         "type": "STORY"
       },
       {
@@ -4726,18 +4726,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.79,
-        "industryAvg": 18.84
+        "value": 25.24,
+        "industryAvg": 17.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.84,
-        "industryAvg": 3.31
+        "value": 10.22,
+        "industryAvg": 3.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.91,
-        "industryAvg": 2.73
+        "value": 15.93,
+        "industryAvg": 2.6
       },
       {
         "metric": "ROE",
