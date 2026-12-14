@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 ---
 
+## 2026-12-14
+
+- Job feed refresh limit, fantasy ADP gate, and league goals strip ([#715](https://github.com/IsaacAVazquez/Website/pull/715)).
+
+---
+
 ## 2026-12-10
 
 - Work through the audit's remaining fixable findings ([#705](https://github.com/IsaacAVazquez/Website/pull/705)).
