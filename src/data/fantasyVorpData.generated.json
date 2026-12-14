@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-24T03:22:15.456Z",
+  "generatedAt": "2026-12-14T07:04:44.097Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-11-24T03:22:16.420Z",
+        "accessedAt": "2026-12-14T07:04:44.832Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -514,7 +514,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 29,
             "rank": 57,
@@ -1854,8 +1854,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 206,
@@ -2017,7 +2017,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 224,
@@ -2026,7 +2026,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 225,
@@ -2377,7 +2377,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 81,
             "rank": 264,
@@ -2737,7 +2737,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 304,
@@ -2809,7 +2809,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 312,
@@ -3286,7 +3286,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 365,
@@ -3979,7 +3979,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 442,
@@ -4258,7 +4258,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 473,
@@ -4474,7 +4474,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 497,
@@ -4555,7 +4555,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 506,
@@ -4654,7 +4654,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 517,
@@ -4672,7 +4672,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 519,
@@ -4744,7 +4744,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 193,
             "rank": 527,
@@ -5356,7 +5356,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-11-24T03:22:16.931Z",
+        "accessedAt": "2026-12-14T07:04:45.753Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -5768,7 +5768,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 29,
             "rank": 45,
@@ -6433,8 +6433,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 119,
@@ -7361,7 +7361,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 222,
@@ -7478,7 +7478,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 235,
@@ -7730,7 +7730,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 263,
@@ -7757,7 +7757,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 81,
             "rank": 266,
@@ -8405,7 +8405,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 338,
@@ -8873,7 +8873,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 390,
@@ -9179,7 +9179,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 424,
@@ -9359,7 +9359,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 444,
@@ -9620,7 +9620,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 473,
@@ -9683,7 +9683,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 480,
@@ -9701,7 +9701,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 482,
@@ -9719,7 +9719,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 484,
@@ -9791,7 +9791,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 193,
             "rank": 492,
@@ -10718,7 +10718,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-11-24T03:22:17.772Z",
+        "accessedAt": "2026-12-14T07:04:46.686Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -11112,7 +11112,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 29,
             "rank": 43,
@@ -11678,8 +11678,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 106,
@@ -12435,7 +12435,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 190,
@@ -12714,7 +12714,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 221,
@@ -12759,7 +12759,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 226,
@@ -13209,7 +13209,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 81,
             "rank": 276,
@@ -14046,7 +14046,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 369,
@@ -14271,7 +14271,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 394,
@@ -14604,7 +14604,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 431,
@@ -14865,7 +14865,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 460,
@@ -15180,7 +15180,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 495,
@@ -15234,7 +15234,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 501,
@@ -15252,7 +15252,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 503,
@@ -15333,7 +15333,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 193,
             "rank": 512,
@@ -15342,7 +15342,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 513,
@@ -16080,7 +16080,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-11-24T03:22:18.797Z",
+        "accessedAt": "2026-12-14T07:04:47.610Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -16413,7 +16413,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 36,
@@ -17231,8 +17231,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 47,
             "rank": 127,
@@ -18168,7 +18168,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 231,
@@ -18312,7 +18312,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 247,
@@ -18465,7 +18465,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 264,
@@ -18636,7 +18636,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 283,
@@ -19014,7 +19014,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 325,
@@ -19761,7 +19761,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 408,
@@ -20310,7 +20310,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 469,
@@ -20580,7 +20580,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 499,
@@ -20841,7 +20841,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 528,
@@ -20895,7 +20895,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 534,
@@ -20913,7 +20913,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 536,
@@ -20949,7 +20949,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 540,
@@ -21021,7 +21021,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 548,
@@ -21444,7 +21444,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-11-24T03:22:19.696Z",
+        "accessedAt": "2026-12-14T07:04:48.080Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -21802,7 +21802,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 39,
@@ -22611,8 +22611,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 47,
             "rank": 129,
@@ -23296,7 +23296,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 205,
@@ -23611,7 +23611,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 240,
@@ -23782,7 +23782,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 259,
@@ -24025,7 +24025,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 286,
@@ -24709,7 +24709,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 362,
@@ -24799,7 +24799,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 372,
@@ -25294,7 +25294,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 427,
@@ -25456,7 +25456,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 445,
@@ -25762,7 +25762,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 479,
@@ -25852,7 +25852,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 489,
@@ -25870,7 +25870,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 491,
@@ -25906,7 +25906,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 495,
@@ -26410,7 +26410,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -26806,7 +26806,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-11-24T03:22:20.350Z",
+        "accessedAt": "2026-12-14T07:04:48.494Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -27119,7 +27119,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 34,
@@ -27658,8 +27658,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 47,
             "rank": 94,
@@ -28523,7 +28523,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 190,
@@ -28721,7 +28721,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 212,
@@ -28802,7 +28802,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 221,
@@ -29369,7 +29369,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 284,
@@ -30071,7 +30071,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 362,
@@ -30350,7 +30350,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 129,
             "rank": 393,
@@ -30683,7 +30683,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 430,
@@ -30926,7 +30926,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 457,
@@ -31259,7 +31259,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 494,
@@ -31322,7 +31322,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 501,
@@ -31340,7 +31340,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 503,
@@ -31376,7 +31376,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 507,
@@ -31664,7 +31664,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 539,
@@ -32168,7 +32168,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-11-24T03:22:21.166Z",
+        "accessedAt": "2026-12-14T07:04:49.137Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -32456,7 +32456,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 31,
@@ -33355,8 +33355,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 131,
@@ -34319,7 +34319,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 238,
@@ -34328,7 +34328,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 239,
@@ -34598,7 +34598,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 269,
@@ -34697,7 +34697,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 280,
@@ -35534,7 +35534,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 373,
@@ -35588,7 +35588,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 127,
             "rank": 379,
@@ -36299,7 +36299,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 458,
@@ -36515,7 +36515,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 482,
@@ -36821,7 +36821,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 516,
@@ -36884,7 +36884,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 523,
@@ -36929,7 +36929,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 528,
@@ -36956,7 +36956,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 531,
@@ -37136,7 +37136,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -37532,7 +37532,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-11-24T03:22:22.186Z",
+        "accessedAt": "2026-12-14T07:04:49.605Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -37818,7 +37818,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 31,
@@ -38564,8 +38564,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 114,
@@ -39582,7 +39582,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 227,
@@ -39627,7 +39627,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 232,
@@ -39978,7 +39978,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 271,
@@ -39996,7 +39996,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 273,
@@ -40932,7 +40932,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 377,
@@ -41076,7 +41076,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 127,
             "rank": 393,
@@ -41688,7 +41688,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 461,
@@ -41904,7 +41904,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 485,
@@ -42183,7 +42183,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 516,
@@ -42264,7 +42264,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 525,
@@ -42336,7 +42336,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 533,
@@ -42363,7 +42363,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 536,
@@ -42498,7 +42498,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -42894,7 +42894,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-11-24T03:22:23.092Z",
+        "accessedAt": "2026-12-14T07:04:50.074Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -43171,7 +43171,7 @@
           {
             "playerId": "fp-19245",
             "name": "J.K. Dobbins",
-            "team": "DEN",
+            "team": "JAC",
             "position": "RB",
             "positionRank": 26,
             "rank": 30,
@@ -43737,8 +43737,8 @@
           },
           {
             "playerId": "fp-19358",
-            "name": "AJ Dillon",
-            "team": "CAR",
+            "name": "A.J. Dillon",
+            "team": "PHI",
             "position": "RB",
             "positionRank": 48,
             "rank": 93,
@@ -44539,7 +44539,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "MIN",
+            "team": "FA",
             "position": "WR",
             "positionRank": 68,
             "rank": 182,
@@ -44863,7 +44863,7 @@
           {
             "playerId": "fp-18232",
             "name": "Daniel Jones",
-            "team": "FA",
+            "team": "ATL",
             "position": "QB",
             "positionRank": 22,
             "rank": 218,
@@ -44926,7 +44926,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "CLE",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 225,
@@ -45169,7 +45169,7 @@
           {
             "playerId": "fp-12122",
             "name": "Brandin Cooks",
-            "team": "FA",
+            "team": "SF",
             "position": "WR",
             "positionRank": 83,
             "rank": 252,
@@ -46375,7 +46375,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "LAC",
+            "team": "FA",
             "position": "WR",
             "positionRank": 127,
             "rank": 386,
@@ -46483,7 +46483,7 @@
           {
             "playerId": "fp-9001",
             "name": "Aaron Rodgers",
-            "team": "PIT",
+            "team": "FA",
             "position": "QB",
             "positionRank": 29,
             "rank": 398,
@@ -46753,7 +46753,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 428,
@@ -46924,7 +46924,7 @@
           {
             "playerId": "fp-19739",
             "name": "Cody White",
-            "team": "LV",
+            "team": "MIN",
             "position": "WR",
             "positionRank": 165,
             "rank": 447,
@@ -47248,7 +47248,7 @@
           {
             "playerId": "fp-27447",
             "name": "LaJohntay Wester",
-            "team": "BAL",
+            "team": "NYG",
             "position": "WR",
             "positionRank": 181,
             "rank": 483,
@@ -47347,7 +47347,7 @@
           {
             "playerId": "fp-23049",
             "name": "Kevin Austin Jr.",
-            "team": "FA",
+            "team": "NO",
             "position": "WR",
             "positionRank": 187,
             "rank": 494,
@@ -47392,7 +47392,7 @@
           {
             "playerId": "fp-19270",
             "name": "Devin Duvernay",
-            "team": "ARI",
+            "team": "BAL",
             "position": "WR",
             "positionRank": 189,
             "rank": 499,
@@ -47419,7 +47419,7 @@
           {
             "playerId": "fp-27724",
             "name": "Ke'Shawn Williams",
-            "team": "CIN",
+            "team": "ARI",
             "position": "WR",
             "positionRank": 192,
             "rank": 502,
@@ -47860,7 +47860,7 @@
           {
             "playerId": "fp-19198",
             "name": "Tua Tagovailoa",
-            "team": "ATL",
+            "team": "FA",
             "position": "QB",
             "positionRank": 31,
             "rank": 551,
@@ -48256,7 +48256,7 @@
           {
             "playerId": "fp-16477",
             "name": "Cooper Rush",
-            "team": "TB",
+            "team": "FA",
             "position": "QB",
             "positionRank": 75,
             "rank": 595,
