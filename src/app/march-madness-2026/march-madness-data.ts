@@ -246,7 +246,7 @@ export const BRACKET: Record<"east" | "west" | "south" | "midwest", RegionData> 
     ],
     r2: [
       { t1: "Arizona", t2: "Utah St.", w: 1, tags: [] },
-      { t1: "Arkansas", t2: "Wisconsin", w: 1, tags: ["Arkansas blended #15"] },
+      { t1: "Arkansas", t2: "Wisconsin", w: 1, tags: ["Arkansas KP#15"] },
       { t1: "Gonzaga", t2: "BYU", w: 1, tags: ["Gonzaga Trapezoid"] },
       { t1: "Purdue", t2: "Missouri", w: 1, tags: [] },
     ],

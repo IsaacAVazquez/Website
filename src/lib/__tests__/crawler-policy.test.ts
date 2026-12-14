@@ -176,7 +176,7 @@ describe("SEO page sitemap freshness", () => {
     );
 
     expect(entry).toMatchObject({
-      lastmod: "2026-10-26T00:00:00.000Z",
+      lastmod: "2026-12-11T00:00:00.000Z",
       changefreq: "weekly",
       priority: 0.8,
     });

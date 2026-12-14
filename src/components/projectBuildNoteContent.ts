@@ -76,7 +76,7 @@ export const PROJECT_BUILD_NOTE_CONTEXT: Record<string, ProjectBuildNoteContext>
   },
   "/formula-1": {
     purpose:
-      "I use this dashboard to move between the next Grand Prix, the driver and constructor standings, and the result of each race without losing the season context. The point is a clear answer to where the championship stands and what changed at the last meeting.",
+      "I use this dashboard to move between the next or latest Grand Prix, the driver and constructor standings, and the result of each race without losing the season context. The point is a clear answer to where the championship stands and what changed at the last meeting.",
   },
   "/frontier-models": {
     purpose:

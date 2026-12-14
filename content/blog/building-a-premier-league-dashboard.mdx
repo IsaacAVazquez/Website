@@ -2,7 +2,7 @@
 title: "Building a Premier League Dashboard on a Checked-In Snapshot"
 excerpt: "I built Premier League Pulse to put standings, fixtures, and club form on one deep-linkable screen, fed by a committed snapshot instead of a live API call at request time."
 publishedAt: "2026-06-10"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-13"
 category: "Sports Analytics"
 tags: ["Premier League", "Football", "Soccer", "Sports Analytics", "Snapshot Driven", "Next.js", "Dashboard"]
 featured: false
@@ -41,9 +41,9 @@ This is the pattern that every other dashboard I have built since then reuses, a
 
 ## Two refresh paths, because not all data changes at the same speed
 
-The piece I am most pleased with is that the data does not all refresh the same way, because it does not all move at the same speed. The standings, the fixtures, and the scorers change with every round of matches and need to stay current. The per-club fixtures and recent form that power the drilldowns are heavier to assemble and change more slowly. Treating them identically would have kept the page stale or wasted a lot of build time back when the refresh ran inside the deploy, so I split it into two paths.
+The piece I was most pleased with at launch was that the data did not all refresh the same way, because it does not all move at the same speed. The standings, the fixtures, and the scorers change with every round of matches and need to stay current. The per-club fixtures and recent form that power the drilldowns are heavier to assemble and change more slowly. Treating them identically would have kept the page stale or wasted a lot of build time back when the refresh ran inside the deploy, so I split it into two paths.
 
-When I launched it, the fast path ran in the Netlify prebuild on every deploy, refreshing the standings, fixtures, and scorers so the headline of the page was current whenever the site rebuilt. That prebuild step was removed on July 12, 2026, and as of October 2026 a scheduled GitHub Action refreshes the snapshot every four hours during the season. The fuller path used to be a local update of around eight minutes that regenerated the per-club fixtures and recent form for the drilldowns, which I ran when I wanted the club-level detail brought fully up to date. The scheduled GitHub Action now runs that full build on its own, so the standings and every club's fixtures and form refresh and commit together with zero manual steps, and no rebuild hook is needed. Matching the refresh frequency to how fast each kind of data actually changes is one of those decisions that looks like a detail and turns out to be most of the design.
+When I launched it, the fast path ran in the Netlify prebuild on every deploy, refreshing the standings, fixtures, and scorers so the headline of the page was current whenever the site rebuilt. That prebuild step was removed on July 12, 2026, and as of October 2026 a scheduled GitHub Action refreshes the snapshot every four hours during the season. The fuller path used to be a local update of around eight minutes that regenerated the per-club fixtures and recent form for the drilldowns, which I ran when I wanted the club-level detail brought fully up to date. The scheduled GitHub Action now runs that full build on its own, so the standings and every club's fixtures and form refresh and commit together with zero manual steps, and no rebuild hook is needed. Matching the refresh frequency to how fast each kind of data actually changes was one of those decisions that looked like a detail and turned out to be most of the original design.
 
 ## Deep links, shared components, and what carried forward
 

@@ -42,7 +42,7 @@ export const FANTASY_WEEKLY_MIN_WAIVER_GAP = 20;
  * a low-owned player a waiver target rather than merely an obscure one.
  *
  * Twelve teams starting roughly two backs, two receivers, a tight end and a
- * flex use about 84 flex-eligible starters a week, so 120 leaves real bench
+ * flex use about 72 flex-eligible starters a week, so 120 leaves real bench
  * and bye-week room without reaching players nobody would start. Quarterbacks
  * are one per team, so 24 is the same idea with one spare round.
  *

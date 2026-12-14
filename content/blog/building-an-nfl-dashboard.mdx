@@ -2,7 +2,7 @@
 title: "Building an NFL Dashboard That Reads the Whole Season at a Glance"
 excerpt: "I built NFL Pulse to put conference seeding, the division races, and the playoff cutoff on one screen, fed by a checked-in NFLverse snapshot instead of a live feed."
 publishedAt: "2026-05-30"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-13"
 category: "Sports Analytics"
 tags: ["NFL", "Sports Analytics", "NFLverse", "Snapshot Driven", "Next.js", "Dashboard", "Sports Data"]
 featured: false
@@ -40,7 +40,7 @@ The data comes from the public NFLverse CSV files, which are one of the most use
 
 That decision is the same one I keep making across these dashboards, and the reasoning holds up every time. The page renders instantly because the data is local. A bad upstream response cannot take the surface down in the middle of a Sunday. And the refresh is deliberately conservative, so if a fetch fails or comes back empty the script keeps the previous snapshot rather than overwriting good standings with nothing. Wiping the board because GitHub had a slow thirty seconds would be the worst failure mode for something people check during a season, so the pipeline always prefers stale-but-correct over fresh-but-broken.
 
-There is one place where NFL Pulse diverges from my other dashboards on purpose. The snapshot is small, so I never wired it into the Netlify build the way I did with the football leagues, whose standings refreshed on every deploy. Rebuilding the whole site to fold in a tiny CSV refresh would be wasteful. Instead a GitHub Action refreshes the snapshot on its own schedule, daily during the regular season and playoffs. It started as a Tuesday-only refresh, timed for when the weekend's results had settled, but that left a Thursday result sitting under upcoming fixtures for five days, so it now runs every day. The snapshot is small enough that a daily run is still cheap.
+There is one place where NFL Pulse diverges from my other dashboards on purpose. The snapshot is small, so I never wired it into the Netlify build the way I did with the soccer leagues, whose standings refreshed on every deploy. Rebuilding the whole site to fold in a tiny CSV refresh would be wasteful. Instead a GitHub Action refreshes the snapshot on its own schedule, daily during the regular season and playoffs. It started as a Tuesday-only refresh, timed for when the weekend's results had settled, but that left a Thursday result sitting under upcoming fixtures for five days, so it now runs every day. The snapshot is small enough that a daily run is still cheap.
 
 ## Reusing the football components, with one honest relabel
 

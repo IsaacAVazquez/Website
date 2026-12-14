@@ -63,9 +63,9 @@ export default async function WorldCupPage({ searchParams }: WorldCupPageProps) 
             "Fast local-first rendering without a live third-party runtime dependency",
           ],
           dateModified:
-            worldCupSnapshot.tournament.generatedAt > "2026-10-12T00:00:00.000Z"
+            worldCupSnapshot.tournament.generatedAt > "2026-12-11T00:00:00.000Z"
               ? worldCupSnapshot.tournament.generatedAt
-              : "2026-10-12T00:00:00.000Z",
+              : "2026-12-11T00:00:00.000Z",
           offers: freeApplicationOffer,
         }}
       />

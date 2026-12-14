@@ -20,7 +20,7 @@ const STATIC_ROUTE_LASTMOD = {
   "/ai-dev-tools": "2026-10-25",
   "/arcade": "2026-07-16",
   "/contact": "2026-10-19",
-  "/dashboards": "2026-10-26",
+  "/dashboards": "2026-12-11",
   "/resume": "2026-10-19",
   "/portfolio": "2026-12-11",
   // The index changes whenever a post is published or edited.
@@ -29,7 +29,7 @@ const STATIC_ROUTE_LASTMOD = {
   "/earthquake-pulse": latestIso(snapshotLastmod("src/data/earthquakeSnapshot.json"), "2026-12-11"),
   "/decision-lab": "2026-10-12",
   "/enablement-assistant": "2026-12-11",
-  "/formula-1": latestIso(snapshotLastmod("src/data/formula1Snapshot.json"), "2026-10-12"),
+  "/formula-1": latestIso(snapshotLastmod("src/data/formula1Snapshot.json"), "2026-12-11"),
   "/fantasy-formula-1": latestIso(snapshotLastmod("src/data/formula1Snapshot.json"), "2026-10-12"),
   "/frontier-models": latestIso(snapshotLastmod("src/data/frontierModelsSnapshot.json"), "2026-12-11"),
   "/mba-internship-notifications": "2026-10-12",

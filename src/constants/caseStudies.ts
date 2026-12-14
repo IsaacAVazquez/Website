@@ -224,7 +224,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "la-liga-pulse",
     title: "La Liga Pulse",
     description:
-      "Interactive La Liga dashboard for title-race context, European qualification pressure, relegation tracking, and curated scorer and assist leaderboards.",
+      "Interactive La Liga dashboard for title-race context, European qualification pressure, relegation tracking, and scorer and assist boards.",
     role: "Full-Stack Developer & Designer",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "Sports Data", "UI Design"],
@@ -360,7 +360,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "formula-1-pulse",
     title: "Formula 1 Pulse",
     description:
-      "Editorial Formula 1 dashboard with the next Grand Prix, driver and constructor standings, and race-by-race context from a checked-in OpenF1 snapshot.",
+      "Editorial Formula 1 dashboard with the next or latest Grand Prix, driver and constructor standings, and race-by-race context from a checked-in OpenF1 snapshot.",
     role: "Full-Stack Developer & Designer",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "OpenF1 API", "Snapshot pipeline"],
@@ -369,7 +369,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
 
     overview: {
       summary:
-        "I built a Formula 1 dashboard that puts the next Grand Prix, championship tables, and race-by-race context on a single snapshot-driven page.",
+        "I built a Formula 1 dashboard that puts the next or latest Grand Prix, championship tables, and race-by-race context on a single snapshot-driven page.",
     },
   },
 
@@ -428,7 +428,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "world-cup-pulse",
     title: "World Cup Pulse",
     description:
-      "Snapshot-backed 2026 FIFA World Cup dashboard covering all 12 group tables, the expanded 32-team knockout bracket, the full match schedule, and host venues across the United States, Canada, and Mexico.",
+      "Snapshot-backed 2026 FIFA World Cup dashboard covering all 12 group tables, the expanded 32-team knockout bracket, the latest results, and host venues across the United States, Canada, and Mexico.",
     role: "Full-Stack Developer & Designer",
     timeline: "2026",
     tools: ["Next.js", "TypeScript", "ESPN API", "Snapshot pipeline"],
@@ -437,7 +437,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
 
     overview: {
       summary:
-        "I built a 2026 FIFA World Cup dashboard that turns an ESPN snapshot into one deep-linkable page for group standings, the new 32-team knockout bracket, and the full three-country schedule.",
+        "I built a 2026 FIFA World Cup dashboard that turns an ESPN snapshot into one deep-linkable page for group standings, the new 32-team knockout bracket, and the latest results.",
     },
   },
 
