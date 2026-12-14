@@ -1,10 +1,10 @@
 {
   "symbol": "APO",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -45,9 +45,9 @@
       "ttmEps": -1.8467,
       "ttmPe": 45.01,
       "pegRatio": 0.4,
-      "marketCap": 69870200523,
-      "psRatio": 2.27,
-      "pbRatio": 4.38
+      "marketCap": 65475625395,
+      "psRatio": 2.12,
+      "pbRatio": 4.11
     },
     "profitability": {
       "roe": -7.62,
@@ -5822,41 +5822,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.750000000000002,
-      "costOfEquity": 16.6,
+      "wacc": 13.73,
+      "costOfEquity": 16.77,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 24,
-      "beta": 1.4745,
-      "marketCap": 69870200523
+      "beta": 1.4886,
+      "marketCap": 65475625395
     },
     "beta": {
-      "beta5y": 1.4745
+      "beta5y": 1.4886
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 137.91,
-        "high": 137.92,
-        "low": 135.24,
-        "close": 137.38,
-        "volume": 2556200
-      },
-      {
-        "date": "2025-12-09",
-        "open": 137.81,
-        "high": 145.99,
-        "low": 137.51,
-        "close": 143.89,
-        "volume": 5025800
-      },
-      {
-        "date": "2025-12-10",
-        "open": 143.12,
-        "high": 149.6,
-        "low": 143.12,
-        "close": 149.08,
-        "volume": 5073700
-      },
       {
         "date": "2025-12-11",
         "open": 149.08,
@@ -7848,6 +7824,30 @@
         "low": 117.23,
         "close": 118.29,
         "volume": 2146300
+      },
+      {
+        "date": "2026-12-09",
+        "open": 116.63,
+        "high": 121.97,
+        "low": 116.63,
+        "close": 119.11,
+        "volume": 2640700
+      },
+      {
+        "date": "2026-12-10",
+        "open": 116.81,
+        "high": 118.78,
+        "low": 112.19,
+        "close": 112.24,
+        "volume": 4637300
+      },
+      {
+        "date": "2026-12-11",
+        "open": 111.71,
+        "high": 114.24,
+        "low": 110.81,
+        "close": 110.85,
+        "volume": 5962800
       }
     ],
     "news": [
@@ -7908,19 +7908,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c87faa2e-0e70-3fdc-925c-d0f8aa00bd8d",
-        "title": "Apollo Global Management (NYSE:APO) Secures US$975 Million in New Debt Financing",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/apollo-global-management-nyse-apo-172307417.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6bc6fa76-dff5-3f25-af7e-62b726704292",
         "title": "Private Credit Has a Problem: Too Much Money",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/m/6bc6fa76-dff5-3f25-af7e-62b726704292/private-credit-has-a-problem%3A.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c87faa2e-0e70-3fdc-925c-d0f8aa00bd8d",
+        "title": "Apollo Global Management (NYSE:APO) Secures US$975 Million in New Debt Financing",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/apollo-global-management-nyse-apo-172307417.html",
         "type": "STORY"
       },
       {
@@ -7998,17 +7998,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 45.01,
-        "industryAvg": 18.84
+        "industryAvg": 17.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.27,
-        "industryAvg": 3.31
+        "value": 2.12,
+        "industryAvg": 3.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.38,
-        "industryAvg": 2.73
+        "value": 4.11,
+        "industryAvg": 2.6
       },
       {
         "metric": "ROE",

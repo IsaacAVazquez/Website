@@ -1,10 +1,10 @@
 {
   "symbol": "KO",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.3915,
-      "ttmPe": 28.62,
-      "pegRatio": 3.39,
-      "marketCap": 417509100000,
-      "psRatio": 8.18,
-      "pbRatio": 11.17
+      "ttmPe": 27.77,
+      "pegRatio": 3.29,
+      "marketCap": 405162360000,
+      "psRatio": 7.94,
+      "pbRatio": 10.84
     },
     "profitability": {
       "roe": 10.91,
@@ -6299,41 +6299,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.29,
-      "costOfEquity": 6.8500000000000005,
+      "wacc": 6.23,
+      "costOfEquity": 6.800000000000001,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 16,
-      "beta": 0.2335,
-      "marketCap": 417509100000
+      "beta": 0.2409,
+      "marketCap": 405162360000
     },
     "beta": {
-      "beta5y": 0.2335
+      "beta5y": 0.2409
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 69.84,
-        "high": 70.38,
-        "low": 69.49,
-        "close": 70.25,
-        "volume": 17775100
-      },
-      {
-        "date": "2025-12-09",
-        "open": 70.37,
-        "high": 70.63,
-        "low": 69.83,
-        "close": 70.09,
-        "volume": 13010600
-      },
-      {
-        "date": "2025-12-10",
-        "open": 70.39,
-        "high": 70.53,
-        "low": 69.78,
-        "close": 70.21,
-        "volume": 29789400
-      },
       {
         "date": "2025-12-11",
         "open": 70.55,
@@ -8325,23 +8301,47 @@
         "low": 95.66,
         "close": 97.05,
         "volume": 15499900
+      },
+      {
+        "date": "2026-12-09",
+        "open": 97.15,
+        "high": 97.19,
+        "low": 95.3,
+        "close": 96.08,
+        "volume": 17045800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 95.86,
+        "high": 95.88,
+        "low": 93.96,
+        "close": 95.18,
+        "volume": 18450900
+      },
+      {
+        "date": "2026-12-11",
+        "open": 94.93,
+        "high": 95.65,
+        "low": 94.13,
+        "close": 94.18,
+        "volume": 15074500
       }
     ],
     "news": [
-      {
-        "uuid": "1bbc894c-6864-3966-9b1b-1fbfb23a4223",
-        "title": "Top Stock Reports for Walmart, Coca-Cola & HSBC",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-09",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-walmart-coca-203100481.html",
-        "type": "STORY"
-      },
       {
         "uuid": "cc9c84eb-0edf-300d-a59e-9b3e157e3bd3",
         "title": "The Zacks Analyst Blog Highlights Walmart, Coca-Cola, HSBC and Friedman Industries",
         "publisher": "Zacks",
         "reportDate": "2025-04-09",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-walmart-105900588.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1bbc894c-6864-3966-9b1b-1fbfb23a4223",
+        "title": "Top Stock Reports for Walmart, Coca-Cola & HSBC",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-09",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-walmart-coca-203100481.html",
         "type": "STORY"
       },
       {
@@ -8385,19 +8385,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
-        "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51f1a256-8110-3900-a4ff-8424a1cdb869",
         "title": "Here Are All the Dividend Kings Beating the S&P 500 in 2025 -- and the 2 That Are the Best Stocks to Buy Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/m/51f1a256-8110-3900-a4ff-8424a1cdb869/here-are-all-the-dividend.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
+        "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
         "type": "STORY"
       },
       {
@@ -8475,18 +8475,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.62,
-        "industryAvg": 23.94
+        "value": 27.77,
+        "industryAvg": 23.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.18,
-        "industryAvg": 3.26
+        "value": 7.94,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.17,
-        "industryAvg": 6.22
+        "value": 10.84,
+        "industryAvg": 6.04
       },
       {
         "metric": "ROE",

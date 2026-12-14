@@ -1,10 +1,10 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 34.74,
+      "ttmPe": 33.54,
       "pegRatio": 3.82,
-      "marketCap": 136902204000,
-      "psRatio": 10.57,
-      "pbRatio": 6.55
+      "marketCap": 132181613188,
+      "psRatio": 10.21,
+      "pbRatio": 6.32
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,41 +5661,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.68,
-      "costOfEquity": 6.97,
+      "wacc": 6.6000000000000005,
+      "costOfEquity": 6.9,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2488,
-      "marketCap": 136902204000
+      "beta": 0.2534,
+      "marketCap": 132181613188
     },
     "beta": {
-      "beta5y": 0.2488
+      "beta5y": 0.2534
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 455.65,
-        "high": 457.17,
-        "low": 439.8,
-        "close": 442.04,
-        "volume": 1504400
-      },
-      {
-        "date": "2025-12-09",
-        "open": 442.55,
-        "high": 448.28,
-        "low": 436.49,
-        "close": 437.01,
-        "volume": 989500
-      },
-      {
-        "date": "2025-12-10",
-        "open": 438.81,
-        "high": 446.28,
-        "low": 433.81,
-        "close": 444.64,
-        "volume": 999600
-      },
       {
         "date": "2025-12-11",
         "open": 445.65,
@@ -7687,6 +7663,30 @@
         "low": 533,
         "close": 540,
         "volume": 694500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 540.71,
+        "high": 548.29,
+        "low": 536.22,
+        "close": 541.07,
+        "volume": 768900
+      },
+      {
+        "date": "2026-12-10",
+        "open": 533.5,
+        "high": 540.5,
+        "low": 522.91,
+        "close": 524.58,
+        "volume": 977500
+      },
+      {
+        "date": "2026-12-11",
+        "open": 525.73,
+        "high": 532.72,
+        "low": 521.24,
+        "close": 521.38,
+        "volume": 900000
       }
     ],
     "news": [
@@ -7707,14 +7707,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
-        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
         "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
         "publisher": "Investor's Business Daily",
@@ -7729,6 +7721,14 @@
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
+        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "f9f53c24-fd35-3af4-8128-7145d69de473",
@@ -7755,19 +7755,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7be64abc-d894-3368-9968-85cc2abfad1c",
-        "title": "Are Investors Making a Big Mistake Dumping Shares of CRISPR Therapeutics?",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/m/7be64abc-d894-3368-9968-85cc2abfad1c/are-investors-making-a-big.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b88d9a71-83ce-358a-bdb1-e45f3812d482",
         "title": "Q1 Therapeutics Earnings: United Therapeutics (NASDAQ:UTHR) Impresses",
         "publisher": "StockStory",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/q1-therapeutics-earnings-united-therapeutics-033105869.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7be64abc-d894-3368-9968-85cc2abfad1c",
+        "title": "Are Investors Making a Big Mistake Dumping Shares of CRISPR Therapeutics?",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/m/7be64abc-d894-3368-9968-85cc2abfad1c/are-investors-making-a-big.html",
         "type": "STORY"
       }
     ],
@@ -7839,18 +7839,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.74,
-        "industryAvg": 24
+        "value": 33.54,
+        "industryAvg": 23.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.57,
-        "industryAvg": 11.4
+        "value": 10.21,
+        "industryAvg": 11.15
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.55,
-        "industryAvg": 4.85
+        "value": 6.32,
+        "industryAvg": 4.74
       },
       {
         "metric": "ROE",

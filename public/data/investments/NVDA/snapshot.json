@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 14.06,
-      "marketCap": 3160117890000,
-      "psRatio": 10.43,
-      "pbRatio": 13.8,
+      "ttmPe": 13.7,
+      "marketCap": 3079466910000,
+      "psRatio": 10.16,
+      "pbRatio": 13.45,
       "pegRatio": 0.13
     },
     "profitability": {
@@ -5937,41 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.52,
-      "costOfEquity": 23.799999999999997,
+      "wacc": 23.78,
+      "costOfEquity": 24.07,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.391,
-      "marketCap": 3160117890000
+      "beta": 2.4013,
+      "marketCap": 3079466910000
     },
     "beta": {
-      "beta5y": 2.391
+      "beta5y": 2.4013
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 182.64,
-        "high": 188,
-        "low": 182.4,
-        "close": 185.55,
-        "volume": 204378100
-      },
-      {
-        "date": "2025-12-09",
-        "open": 185.56,
-        "high": 185.72,
-        "low": 183.32,
-        "close": 184.97,
-        "volume": 144719700
-      },
-      {
-        "date": "2025-12-10",
-        "open": 184.97,
-        "high": 185.48,
-        "low": 182.04,
-        "close": 183.78,
-        "volume": 162785400
-      },
       {
         "date": "2025-12-11",
         "open": 180.28,
@@ -7962,7 +7938,31 @@
         "high": 132.93,
         "low": 128.75,
         "close": 129.86,
-        "volume": 230735700
+        "volume": 232135800
+      },
+      {
+        "date": "2026-12-09",
+        "open": 129.96,
+        "high": 134.39,
+        "low": 128.76,
+        "close": 132.82,
+        "volume": 274179900
+      },
+      {
+        "date": "2026-12-10",
+        "open": 130.74,
+        "high": 132.89,
+        "low": 125.08,
+        "close": 125.57,
+        "volume": 269026700
+      },
+      {
+        "date": "2026-12-11",
+        "open": 125.35,
+        "high": 128.92,
+        "low": 123.88,
+        "close": 127.53,
+        "volume": 272607300
       }
     ],
     "news": [
@@ -8015,19 +8015,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
-        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-03-24",
-        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
         "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
         "publisher": "Insider Monkey",
         "reportDate": "2025-03-24",
         "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
+        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-03-24",
+        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
         "type": "STORY"
       },
       {
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.06,
-        "industryAvg": 16.79
+        "value": 13.7,
+        "industryAvg": 17.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.43,
-        "industryAvg": 8.22
+        "value": 10.16,
+        "industryAvg": 8.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.8,
-        "industryAvg": 7.49
+        "value": 13.45,
+        "industryAvg": 7.6
       },
       {
         "metric": "ROE",

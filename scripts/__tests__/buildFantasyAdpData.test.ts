@@ -53,6 +53,25 @@ describe("resolveAdpFormat", () => {
     expect(result.record).toBe(previous);
   });
 
+  it("keeps the previous board when the fresh one would fail the snapshot build's top-board gate", () => {
+    // The 2026-11-25 failure: the feed thinned after draft season, the fresh
+    // board cleared the 80% checks above, and the snapshot build then rejected
+    // it at 90% of the top 150, which failed the whole refresh every day.
+    const thinner = record(125, "2026-09-15", 733);
+    const result = resolveAdpFormat(thinner, previous, MIN_ADP_ENTRIES, (board) => board === previous);
+
+    expect(result.source).toBe("degraded-fresh");
+    expect(result.record).toBe(previous);
+  });
+
+  it("uses the fresh board when the previous one fails the top-board gate too", () => {
+    const thinner = record(125, "2026-09-15", 733);
+    const result = resolveAdpFormat(thinner, previous, MIN_ADP_ENTRIES, () => false);
+
+    expect(result.source).toBe("fresh");
+    expect(result.record).toBe(thinner);
+  });
+
   it("allows a new NFL season to replace the prior board without using timestamp years", () => {
     const priorSeason = record(150, "2027-02-15", 800, 2026);
     const newSeason = record(80, "2027-03-05", 394, 2027);

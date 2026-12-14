@@ -1,10 +1,10 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 40.63,
+      "ttmPe": 39.21,
       "pegRatio": 0.45,
-      "marketCap": 644722485120,
-      "psRatio": 6.49,
-      "pbRatio": 7.91
+      "marketCap": 622191860640,
+      "psRatio": 6.26,
+      "pbRatio": 7.63
     },
     "profitability": {
       "roe": 0.25,
@@ -6078,40 +6078,16 @@
     },
     "wacc": {
       "wacc": 6.01,
-      "costOfEquity": 6.41,
+      "costOfEquity": 6.419999999999999,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1781,
-      "marketCap": 644722485120
+      "beta": 0.1929,
+      "marketCap": 622191860640
     },
     "beta": {
-      "beta5y": 0.1781
+      "beta5y": 0.1929
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 202.66,
-        "high": 203.26,
-        "low": 200.99,
-        "close": 201.62,
-        "volume": 7785700
-      },
-      {
-        "date": "2025-12-09",
-        "open": 202.92,
-        "high": 205.54,
-        "low": 199.91,
-        "close": 199.96,
-        "volume": 7509400
-      },
-      {
-        "date": "2025-12-10",
-        "open": 200.59,
-        "high": 206.8,
-        "low": 200.18,
-        "close": 206.54,
-        "volume": 11599800
-      },
       {
         "date": "2025-12-11",
         "open": 207.9,
@@ -8103,23 +8079,47 @@
         "low": 265.01,
         "close": 267.84,
         "volume": 5844900
+      },
+      {
+        "date": "2026-12-09",
+        "open": 267.27,
+        "high": 268.1,
+        "low": 263.12,
+        "close": 266.58,
+        "volume": 8249600
+      },
+      {
+        "date": "2026-12-10",
+        "open": 264.31,
+        "high": 265.4,
+        "low": 256.7,
+        "close": 257.19,
+        "volume": 8021700
+      },
+      {
+        "date": "2026-12-11",
+        "open": 257.58,
+        "high": 261.89,
+        "low": 257.04,
+        "close": 258.48,
+        "volume": 7926800
       }
     ],
     "news": [
-      {
-        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
-        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
-        "type": "STORY"
-      },
       {
         "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
         "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
+        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
         "type": "STORY"
       },
       {
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.63,
-        "industryAvg": 30.55
+        "value": 39.21,
+        "industryAvg": 29.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.49,
-        "industryAvg": 5.19
+        "value": 6.26,
+        "industryAvg": 5.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.91,
-        "industryAvg": 6.4
+        "value": 7.63,
+        "industryAvg": 6.24
       },
       {
         "metric": "ROE",

@@ -361,6 +361,84 @@ describe("getMBAJobsData", () => {
     expect(opening.startsWith(snippet.slice(0, -1))).toBe(true);
   });
 
+  it("reads the same snippet from a long description as from its opening", async () => {
+    const opening =
+      "We are a small team that meets every week to plan the year ahead, share what we have learned, and decide together where the next few months of our time and attention should go.";
+    const filler = "&lt;p&gt;More about the role and the team.&lt;/p&gt;".repeat(600);
+    // Markup with almost no text, long enough that the text starts past the
+    // part of the description that is decoded first.
+    const wrappers = "&lt;div class=&quot;content-intro&quot;&gt;&lt;/div&gt;".repeat(40);
+    const posting = (id: number, content: string) => ({
+      ...greenhouseJob(id, "MBA Strategy Intern"),
+      content,
+    });
+    installBoards({
+      [`${GREENHOUSE}/stripe/`]: () =>
+        json({
+          jobs: [
+            posting(1, `&lt;p&gt;${opening} ${opening}&lt;/p&gt;`),
+            posting(2, `&lt;p&gt;${opening} ${opening}&lt;/p&gt;${filler}`),
+            posting(3, `${wrappers}&lt;p&gt;${opening} ${opening}&lt;/p&gt;${filler}`),
+            // The cut lands inside this link's address, after too little text.
+            posting(4, `&lt;p&gt;Apply&lt;/p&gt;&lt;a href=&quot;https://example.com/${"x".repeat(6000)}&quot;&gt;here&lt;/a&gt; ${opening} ${opening}`),
+          ],
+          meta: { total: 4 },
+        }),
+    });
+
+    const result = await getMBAJobsData(["stripe"]);
+    const snippets = Object.fromEntries(
+      result.body.jobs.map((job) => [job.id, job.snippet])
+    );
+
+    expect(snippets["stripe-1"]?.startsWith("We are a small team")).toBe(true);
+    expect(snippets["stripe-2"]).toBe(snippets["stripe-1"]);
+    expect(snippets["stripe-3"]).toBe(snippets["stripe-1"]);
+    expect(snippets["stripe-4"]?.startsWith("Apply here We are a small team")).toBe(true);
+  });
+
+  it("settles a scan at its time budget and saves the boards that answered", async () => {
+    jest.useFakeTimers();
+    installBoards({
+      [`${GREENHOUSE}/stripe/`]: () =>
+        json({ jobs: [greenhouseJob(7001, "MBA Product Intern")], meta: { total: 1 } }),
+    });
+    // Every Canva request lands just inside its own 8 second fetch timeout,
+    // and each matching posting needs a detail request of its own, so the
+    // board alone would hold the scan for minutes.
+    const answer = mockFetch.getMockImplementation()!;
+    mockFetch.mockImplementation(async (input, init) => {
+      const url = String(input);
+      if (!url.startsWith(CANVA_POSTINGS)) return answer(input, init);
+      await new Promise((resolve) => setTimeout(resolve, 7_000));
+      const offset = Number(new URL(url).searchParams.get("offset") ?? 0);
+      return json({
+        offset,
+        limit: 100,
+        totalFound: 5000,
+        content: Array.from({ length: 100 }, (_, index) =>
+          smartRecruitersPosting(`${offset + index}`, "Sales Strategy & Operations Lead", "Sales")
+        ),
+      });
+    });
+
+    const pending = getMBAJobsData();
+    await jest.advanceTimersByTimeAsync(5_000);
+    expect((await pending).isError).toBe(true);
+    expect(jobBoardWrites()).toEqual([]);
+
+    await jest.advanceTimersByTimeAsync(16_000);
+    expect(jobBoardWrites().sort()).toEqual(["mba-jobs-served/default", "mba-jobs/sources"]);
+    const settled = await getMBAJobsData();
+    expect(settled.isError).toBe(false);
+    expect(settled.isStale).toBeFalsy();
+    expect(settled.isDegraded).toBe(true);
+    expect(settled.body.jobs.map((job) => job.id)).toEqual(["stripe-7001"]);
+    expect(settled.body.errors.map((error) => error.companyId)).toEqual(["canva"]);
+
+    await jest.advanceTimersByTimeAsync(30_000);
+  });
+
   it("keeps a board whose posting carries a numeric entity past the last code point", async () => {
     installBoards({
       [`${GREENHOUSE}/stripe/`]: () =>

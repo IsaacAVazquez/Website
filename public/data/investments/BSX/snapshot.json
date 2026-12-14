@@ -1,10 +1,10 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 18.66,
+      "ttmPe": 18.62,
       "pegRatio": 1.17,
-      "marketCap": 63756320199,
-      "psRatio": 3.03,
-      "pbRatio": 2.49
+      "marketCap": 63597182572,
+      "psRatio": 3.02,
+      "pbRatio": 2.48
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,41 +6853,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.85,
-      "costOfEquity": 9.2,
+      "wacc": 7.779999999999999,
+      "costOfEquity": 9.120000000000001,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.5326,
-      "marketCap": 63756320199
+      "beta": 0.5302,
+      "marketCap": 63597182572
     },
     "beta": {
-      "beta5y": 0.5326
+      "beta5y": 0.5302
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 96.91,
-        "high": 97.07,
-        "low": 92.73,
-        "close": 93.84,
-        "volume": 14721300
-      },
-      {
-        "date": "2025-12-09",
-        "open": 94.45,
-        "high": 94.84,
-        "low": 92.26,
-        "close": 92.53,
-        "volume": 12670400
-      },
-      {
-        "date": "2025-12-10",
-        "open": 92.35,
-        "high": 93.55,
-        "low": 91.86,
-        "close": 92.7,
-        "volume": 11593600
-      },
       {
         "date": "2025-12-11",
         "open": 92.96,
@@ -8879,6 +8855,30 @@
         "low": 43.55,
         "close": 44.07,
         "volume": 13734500
+      },
+      {
+        "date": "2026-12-09",
+        "open": 44.34,
+        "high": 44.56,
+        "low": 42.97,
+        "close": 43.87,
+        "volume": 14998800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 43.06,
+        "high": 43.4,
+        "low": 42.56,
+        "close": 42.72,
+        "volume": 13010700
+      },
+      {
+        "date": "2026-12-11",
+        "open": 43.09,
+        "high": 44.88,
+        "low": 43.03,
+        "close": 43.96,
+        "volume": 12902900
       }
     ],
     "news": [
@@ -8899,19 +8899,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a042a14e-e4f0-3fab-bde6-907c05b8f8ff",
-        "title": "Intelligent Bio Solutions Stock Drops Despite Key U.S. Patent Win",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/intelligent-bio-solutions-stock-drops-144800234.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
         "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
         "publisher": "Zacks",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a042a14e-e4f0-3fab-bde6-907c05b8f8ff",
+        "title": "Intelligent Bio Solutions Stock Drops Despite Key U.S. Patent Win",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/intelligent-bio-solutions-stock-drops-144800234.html",
         "type": "STORY"
       },
       {
@@ -9029,18 +9029,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.66,
-        "industryAvg": 26.12
+        "value": 18.62,
+        "industryAvg": 25.35
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.03,
-        "industryAvg": 3.29
+        "value": 3.02,
+        "industryAvg": 3.18
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.49,
-        "industryAvg": 3.18
+        "value": 2.48,
+        "industryAvg": 3.09
       },
       {
         "metric": "ROE",

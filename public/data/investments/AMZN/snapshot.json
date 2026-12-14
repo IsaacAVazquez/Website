@@ -1,10 +1,10 @@
 {
   "symbol": "AMZN",
-  "lastUpdated": "2026-12-08T21:05:52.411310+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-08T21:05:52.411310+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-08"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "profitability",
@@ -44,10 +44,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.3716,
-      "ttmPe": 20.63,
-      "marketCap": 2759615860000,
-      "psRatio": 3.72,
-      "pbRatio": 4.5,
+      "ttmPe": 20.4,
+      "marketCap": 2728588290000,
+      "psRatio": 3.67,
+      "pbRatio": 4.45,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -5103,41 +5103,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.190000000000001,
-      "costOfEquity": 16.64,
+      "wacc": 15.17,
+      "costOfEquity": 16.63,
       "costOfDebt": 0.62,
       "taxRate": 23,
-      "beta": 1.4798,
-      "marketCap": 2759615860000
+      "beta": 1.4701,
+      "marketCap": 2728588290000
     },
     "beta": {
-      "beta5y": 1.4798
+      "beta5y": 1.4701
     },
     "price": [
-      {
-        "date": "2025-12-08",
-        "open": 229.59,
-        "high": 230.83,
-        "low": 226.27,
-        "close": 226.89,
-        "volume": 35019200
-      },
-      {
-        "date": "2025-12-09",
-        "open": 226.84,
-        "high": 228.57,
-        "low": 225.11,
-        "close": 227.92,
-        "volume": 25841700
-      },
-      {
-        "date": "2025-12-10",
-        "open": 228.81,
-        "high": 232.42,
-        "low": 228.46,
-        "close": 231.78,
-        "volume": 38790700
-      },
       {
         "date": "2025-12-11",
         "open": 230.71,
@@ -7128,7 +7104,31 @@
         "high": 261.56,
         "low": 255.66,
         "close": 259.43,
-        "volume": 30928700
+        "volume": 30973200
+      },
+      {
+        "date": "2026-12-09",
+        "open": 259.67,
+        "high": 260.8,
+        "low": 254.09,
+        "close": 257.55,
+        "volume": 28756900
+      },
+      {
+        "date": "2026-12-10",
+        "open": 254.77,
+        "high": 258.53,
+        "low": 249.19,
+        "close": 249.89,
+        "volume": 35438600
+      },
+      {
+        "date": "2026-12-11",
+        "open": 251.09,
+        "high": 255.9,
+        "low": 250.6,
+        "close": 252.39,
+        "volume": 36189700
       }
     ],
     "news": [
@@ -7141,20 +7141,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "ed50c2b8-db3e-337c-9a32-5264eaa77397",
-        "title": "iRobot stock dives on its 'substantial doubt' of surviving in 2025",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-03-13",
-        "link": "https://finance.yahoo.com/video/irobot-stock-dives-substantial-doubt-192908228.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "0ed5f0fd-d31a-398c-a525-af185fbf4ff7",
         "title": "Nuclear Energy Stock Talen Soars Amid Bullish Initiation",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-03-13",
         "link": "https://finance.yahoo.com/m/0ed5f0fd-d31a-398c-a525-af185fbf4ff7/nuclear-energy-stock-talen.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "ed50c2b8-db3e-337c-9a32-5264eaa77397",
+        "title": "iRobot stock dives on its 'substantial doubt' of surviving in 2025",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-03-13",
+        "link": "https://finance.yahoo.com/video/irobot-stock-dives-substantial-doubt-192908228.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "94ecea1b-28cf-3159-aeeb-c2ed83b84ea4",
@@ -7279,17 +7279,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.63,
-        "industryAvg": 23.66
+        "value": 20.4,
+        "industryAvg": 23.54
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.72,
-        "industryAvg": 2.15
+        "value": 3.67,
+        "industryAvg": 2.14
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.5,
+        "value": 4.45,
         "industryAvg": 3.16
       },
       {
