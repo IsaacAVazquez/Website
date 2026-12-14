@@ -135,7 +135,6 @@ export function LeagueTableBoard<V extends string>({
   const tableOverflows = useOverflowX(tableScrollRef);
   const viewSwitchRef = useRef<HTMLDivElement>(null);
   useKeepPressedInView(viewSwitchRef, activeView);
-  const lastMatchday = goalsPerMatchday.at(-1)?.matchday;
   const statusLine = [
     matchday ? `Matchday ${matchday} of 38` : null,
     `updated ${updatedLabel}`,
@@ -196,7 +195,6 @@ export function LeagueTableBoard<V extends string>({
               />
               <GoalsPulseStrip
                 data={goalsPerMatchday}
-                capLabel={lastMatchday ? `MD 1 to ${lastMatchday}` : undefined}
                 className="lt-strip-pulse"
               />
             </div>
