@@ -1,10 +1,10 @@
 {
   "symbol": "HCA",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 30.1817,
-      "ttmPe": 15.47,
-      "pegRatio": 3.44,
-      "marketCap": 101749627706,
-      "psRatio": 1.29,
-      "pbRatio": -12.6
+      "ttmPe": 15.95,
+      "pegRatio": 3.54,
+      "marketCap": 104905736290,
+      "psRatio": 1.33,
+      "pbRatio": -12.99
     },
     "profitability": {
       "roe": -21.46,
@@ -5109,33 +5109,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.049999999999999,
-      "costOfEquity": 13.25,
+      "wacc": 9.08,
+      "costOfEquity": 13.16,
       "costOfDebt": 1.16,
       "taxRate": 22,
-      "beta": 1.0481,
-      "marketCap": 101749627706
+      "beta": 1.0359,
+      "marketCap": 104905736290
     },
     "beta": {
-      "beta5y": 1.0481
+      "beta5y": 1.0359
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 485.97,
-        "high": 491.24,
-        "low": 482.33,
-        "close": 488.5,
-        "volume": 994200
-      },
-      {
-        "date": "2025-12-10",
-        "open": 487.19,
-        "high": 488.03,
-        "low": 466.22,
-        "close": 468.73,
-        "volume": 2229200
-      },
       {
         "date": "2025-12-11",
         "open": 470.95,
@@ -7135,6 +7119,22 @@
         "low": 458.33,
         "close": 476.05,
         "volume": 1816300
+      },
+      {
+        "date": "2026-12-10",
+        "open": 471.46,
+        "high": 478.39,
+        "low": 470,
+        "close": 477.13,
+        "volume": 1263300
+      },
+      {
+        "date": "2026-12-11",
+        "open": 479.86,
+        "high": 485.27,
+        "low": 478,
+        "close": 481.3,
+        "volume": 1309700
       }
     ],
     "news": [
@@ -7195,19 +7195,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c8ca2118-b547-3e6f-b568-3d5b3ca77a34",
-        "title": "Encompass Health to Expand Florida Presence With New 50-bed Facility",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/encompass-health-expand-florida-presence-122800690.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f094d677-ad3e-3647-b0c9-8ed468075ca2",
         "title": "2 Safe-and-Steady Stocks for Long-Term Investors and 1 to Avoid",
         "publisher": "StockStory",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/2-safe-steady-stocks-long-043946111.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c8ca2118-b547-3e6f-b568-3d5b3ca77a34",
+        "title": "Encompass Health to Expand Florida Presence With New 50-bed Facility",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/encompass-health-expand-florida-presence-122800690.html",
         "type": "STORY"
       },
       {
@@ -7284,18 +7284,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.47,
-        "industryAvg": 14.95
+        "value": 15.95,
+        "industryAvg": 15
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.29,
-        "industryAvg": 1
+        "value": 1.33,
+        "industryAvg": 1.01
       },
       {
         "metric": "P/B Ratio",
-        "value": -12.6,
-        "industryAvg": 1.88
+        "value": -12.99,
+        "industryAvg": 1.85
       },
       {
         "metric": "ROE",

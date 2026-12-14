@@ -1,10 +1,10 @@
 {
   "symbol": "CI",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.198,
-      "ttmPe": 15.56,
+      "ttmPe": 15.06,
       "pegRatio": 1.13,
-      "marketCap": 70566120000,
-      "psRatio": 0.25,
-      "pbRatio": 1.63
+      "marketCap": 68285115000,
+      "psRatio": 0.24,
+      "pbRatio": 1.57
     },
     "profitability": {
       "roe": 3.35,
@@ -6089,33 +6089,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.9399999999999995,
-      "costOfEquity": 6.74,
+      "wacc": 4.91,
+      "costOfEquity": 6.75,
       "costOfDebt": 1.0699999999999998,
       "taxRate": 19,
-      "beta": 0.2206,
-      "marketCap": 70566120000
+      "beta": 0.2335,
+      "marketCap": 68285115000
     },
     "beta": {
-      "beta5y": 0.2206
+      "beta5y": 0.2335
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 265.17,
-        "high": 266.5,
-        "low": 262.44,
-        "close": 262.71,
-        "volume": 1160200
-      },
-      {
-        "date": "2025-12-10",
-        "open": 262.16,
-        "high": 264.15,
-        "low": 261.25,
-        "close": 262.6,
-        "volume": 1373700
-      },
       {
         "date": "2025-12-11",
         "open": 264.91,
@@ -8115,6 +8099,22 @@
         "low": 265,
         "close": 268.19,
         "volume": 1865800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 266.27,
+        "high": 268.44,
+        "low": 263.66,
+        "close": 265.29,
+        "volume": 2266900
+      },
+      {
+        "date": "2026-12-11",
+        "open": 264.67,
+        "high": 265.61,
+        "low": 258.8,
+        "close": 258.95,
+        "volume": 2156100
       }
     ],
     "news": [
@@ -8167,19 +8167,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b2b4bc27-e6fb-338f-8491-a2ea6ede6d69",
-        "title": "Top Research Reports for Costco, Chubb & Cigna",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/top-research-reports-costco-chubb-210000731.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6d519243-cdb3-3011-b8a2-fbc3145f3e38",
         "title": "CI's Unit Unveils Offering to Expand Access to GLP-1 Medications",
         "publisher": "Zacks",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/cis-unit-unveils-offering-expand-191100569.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b2b4bc27-e6fb-338f-8491-a2ea6ede6d69",
+        "title": "Top Research Reports for Costco, Chubb & Cigna",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/top-research-reports-costco-chubb-210000731.html",
         "type": "STORY"
       },
       {
@@ -8261,18 +8261,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.56,
-        "industryAvg": 16.34
+        "value": 15.06,
+        "industryAvg": 15.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.25,
-        "industryAvg": 0.39
+        "value": 0.24,
+        "industryAvg": 0.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.63,
-        "industryAvg": 2.2
+        "value": 1.57,
+        "industryAvg": 2.11
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "COST",
-  "lastUpdated": "2026-12-10T00:00:37.514136+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-10T00:00:37.514136+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "fundamentals"
@@ -42,12 +42,12 @@
       "longName": "Costco Wholesale Corporation"
     },
     "fundamentals": {
-      "ttmEps": 20.7594,
-      "ttmPe": 52.31,
-      "pegRatio": 3.5,
-      "marketCap": 481324818760,
-      "psRatio": 1.59,
-      "pbRatio": 13.44
+      "ttmEps": 16.2579,
+      "ttmPe": 64.52,
+      "pegRatio": 3.54,
+      "marketCap": 465493992880,
+      "psRatio": 1.54,
+      "pbRatio": 13
     },
     "profitability": {
       "roe": 8.649999999999999,
@@ -84,7 +84,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 14.95
+        "yoyGrowth": -100
       }
     ],
     "income_statement": {
@@ -5286,33 +5286,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.219999999999999,
+      "wacc": 11.21,
       "costOfEquity": 11.41,
       "costOfDebt": 0.52,
       "taxRate": 25,
-      "beta": 0.8144,
-      "marketCap": 481324818760
+      "beta": 0.8174,
+      "marketCap": 465493992880
     },
     "beta": {
-      "beta5y": 0.8144
+      "beta5y": 0.8174
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 886.85,
-        "high": 889.02,
-        "low": 881.51,
-        "close": 888.44,
-        "volume": 1899500
-      },
-      {
-        "date": "2025-12-10",
-        "open": 887.82,
-        "high": 889.58,
-        "low": 871.09,
-        "close": 874.41,
-        "volume": 3318300
-      },
       {
         "date": "2025-12-11",
         "open": 875.86,
@@ -7312,6 +7296,22 @@
         "low": 1075.37,
         "close": 1081.25,
         "volume": 1868600
+      },
+      {
+        "date": "2026-12-10",
+        "open": 1072.28,
+        "high": 1082.97,
+        "low": 1061.97,
+        "close": 1066.3199,
+        "volume": 2674100
+      },
+      {
+        "date": "2026-12-11",
+        "open": 1069.4399,
+        "high": 1072.98,
+        "low": 1048.02,
+        "close": 1048.88,
+        "volume": 2457900
       }
     ],
     "news": [
@@ -7398,22 +7398,25 @@
     ],
     "officers": [
       {
-        "name": "Brenda Weber",
-        "title": "Senior Vice President of Human Resources"
+        "name": "Mr. Caton Frates",
+        "title": "Senior Executive Vice President of Warehouse Operations - U.S. & Mexico",
+        "age": 57,
+        "yearBorn": 1968,
+        "totalPay": 1105609
       },
       {
         "name": "Mr. Gary Millerchip",
         "title": "Executive VP & CFO",
         "age": 53,
         "yearBorn": 1972,
-        "totalPay": 1316800
+        "totalPay": 1302757
       },
       {
         "name": "Mr. Javier Polit",
         "title": "Executive VP and CI&DO of Information Systems",
         "age": 60,
         "yearBorn": 1965,
-        "totalPay": 3837307
+        "totalPay": 3128235
       },
       {
         "name": "Mr. John Sullivan",
@@ -7426,14 +7429,14 @@
         "title": "Executive VP & COO of International Division",
         "age": 62,
         "yearBorn": 1963,
-        "totalPay": 1162886
+        "totalPay": 1301592
       },
       {
         "name": "Mr. Ron M. Vachris",
         "title": "President, CEO & Director",
         "age": 60,
         "yearBorn": 1965,
-        "totalPay": 1841901
+        "totalPay": 2236968
       },
       {
         "name": "Ms. Claudine E. Adamo",
@@ -7459,18 +7462,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 52.31,
-        "industryAvg": 41.13
+        "value": 64.52,
+        "industryAvg": 40.24
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.59,
-        "industryAvg": 1.35
+        "value": 1.54,
+        "industryAvg": 1.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.44,
-        "industryAvg": 9.8
+        "value": 13,
+        "industryAvg": 9.6
       },
       {
         "metric": "ROE",

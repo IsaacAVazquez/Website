@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 39.25,
-      "marketCap": 5119278877930,
-      "psRatio": 10.69,
-      "pbRatio": 45.67,
-      "pegRatio": 2.89
+      "ttmPe": 37.73,
+      "marketCap": 4921349510350,
+      "psRatio": 10.28,
+      "pbRatio": 43.9,
+      "pegRatio": 2.78
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,33 +5486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.05,
-      "costOfEquity": 13.320000000000002,
+      "wacc": 13.07,
+      "costOfEquity": 13.350000000000001,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0561,
-      "marketCap": 5119278877930
+      "beta": 1.0596,
+      "marketCap": 4921349510350
     },
     "beta": {
-      "beta5y": 1.0561
+      "beta5y": 1.0596
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 278.16,
-        "high": 280.03,
-        "low": 276.92,
-        "close": 277.18,
-        "volume": 32193300
-      },
-      {
-        "date": "2025-12-10",
-        "open": 277.75,
-        "high": 279.75,
-        "low": 276.44,
-        "close": 278.78,
-        "volume": 33038300
-      },
       {
         "date": "2025-12-11",
         "open": 279.1,
@@ -7511,7 +7495,23 @@
         "high": 353.85,
         "low": 348.14,
         "close": 352.27,
-        "volume": 31622700
+        "volume": 31704400
+      },
+      {
+        "date": "2026-12-10",
+        "open": 348.2,
+        "high": 351.78,
+        "low": 340.87,
+        "close": 341.43,
+        "volume": 40286200
+      },
+      {
+        "date": "2026-12-11",
+        "open": 341.42,
+        "high": 342.35,
+        "low": 338.15,
+        "close": 338.65,
+        "volume": 41301200
       }
     ],
     "news": [
@@ -7524,19 +7524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
-        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
         "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
         "publisher": "Zacks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
+        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
         "type": "STORY"
       },
       {
@@ -7588,11 +7588,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "6e50f65f-5aca-390e-8e7f-f69216aa062f",
-        "title": "Apple upgraded, Wayfair downgraded: Wall Street's top analyst calls",
-        "publisher": "The Fly",
+        "uuid": "14994a53-0cf2-37e2-adcc-a14ff49a9edd",
+        "title": "Top Premarket Gainers",
+        "publisher": "MT Newswires",
         "reportDate": "2025-04-14",
-        "link": "https://finance.yahoo.com/news/apple-upgraded-wayfair-downgraded-wall-134329732.html",
+        "link": "https://finance.yahoo.com/news/top-premarket-gainers-124855383.html",
         "type": "STORY"
       }
     ],
@@ -7662,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.25,
-        "industryAvg": 38.72
+        "value": 37.73,
+        "industryAvg": 37.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.69,
-        "industryAvg": 8.16
+        "value": 10.28,
+        "industryAvg": 7.85
       },
       {
         "metric": "P/B Ratio",
-        "value": 45.67,
-        "industryAvg": 23.45
+        "value": 43.9,
+        "industryAvg": 22.58
       },
       {
         "metric": "ROE",

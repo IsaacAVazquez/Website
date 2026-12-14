@@ -1,10 +1,10 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     },
     "retainedSections": [
       "info"
@@ -42,12 +42,12 @@
       "longName": "Synopsys, Inc."
     },
     "fundamentals": {
-      "ttmEps": 5.6605,
-      "ttmPe": 80.79,
-      "marketCap": 87626714650,
-      "psRatio": 9.31,
-      "pbRatio": 2.81,
-      "pegRatio": 0.91
+      "ttmEps": 4.1108,
+      "ttmPe": 105.82,
+      "marketCap": 82878375000,
+      "psRatio": 8.8,
+      "pbRatio": 2.66,
+      "pegRatio": 0.93
     },
     "profitability": {
       "roe": 1.77,
@@ -84,7 +84,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 89.21
+        "yoyGrowth": -64.75999999999999
       }
     ],
     "income_statement": {
@@ -6285,33 +6285,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.83,
-      "costOfEquity": 14.29,
+      "wacc": 12.68,
+      "costOfEquity": 14.21,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1789,
-      "marketCap": 87626714650
+      "beta": 1.1683,
+      "marketCap": 82878375000
     },
     "beta": {
-      "beta5y": 1.1789
+      "beta5y": 1.1683
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 468.44,
-        "high": 471.63,
-        "low": 460.61,
-        "close": 465.85,
-        "volume": 1961600
-      },
-      {
-        "date": "2025-12-10",
-        "open": 463.65,
-        "high": 478.65,
-        "low": 461.88,
-        "close": 475.83,
-        "volume": 3278400
-      },
       {
         "date": "2025-12-11",
         "open": 476.62,
@@ -8311,6 +8295,22 @@
         "low": 437.24,
         "close": 457.33,
         "volume": 4457200
+      },
+      {
+        "date": "2026-12-10",
+        "open": 454,
+        "high": 461,
+        "low": 441.03,
+        "close": 442.37,
+        "volume": 2571800
+      },
+      {
+        "date": "2026-12-11",
+        "open": 439.71,
+        "high": 446.3,
+        "low": 430.15,
+        "close": 435,
+        "volume": 2622400
       }
     ],
     "news": [
@@ -8339,27 +8339,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
-        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
-        "publisher": "Verdict",
+        "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
+        "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
+        "publisher": "Insider Monkey",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
+        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-011750043.html",
         "type": "STORY"
       },
       {
-        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
-        "title": "US Tightens China Chip Curbs by Targeting Design Software",
-        "publisher": "Bloomberg",
+        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
+        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
-        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
+        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
         "type": "STORY"
       },
       {
@@ -8387,11 +8379,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
-        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
-        "publisher": "Investor's Business Daily",
+        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
+        "title": "US Tightens China Chip Curbs by Targeting Design Software",
+        "publisher": "Bloomberg",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
+        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
+        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
+        "publisher": "Verdict",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
         "type": "STORY"
       }
     ],
@@ -8456,18 +8456,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 80.79,
-        "industryAvg": 29.12
+        "value": 105.82,
+        "industryAvg": 27.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.31,
-        "industryAvg": 6.93
+        "value": 8.8,
+        "industryAvg": 6.64
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.81,
-        "industryAvg": 7.47
+        "value": 2.66,
+        "industryAvg": 7.16
       },
       {
         "metric": "ROE",

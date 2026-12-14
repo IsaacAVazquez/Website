@@ -1,10 +1,10 @@
 {
   "symbol": "META",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 29.3266,
-      "ttmPe": 22.2,
-      "marketCap": 1664547647321,
-      "psRatio": 6.89,
-      "pbRatio": 6.11,
-      "pegRatio": 0.08
+      "ttmPe": 23.44,
+      "marketCap": 1757006895142,
+      "psRatio": 7.27,
+      "pbRatio": 6.45,
+      "pegRatio": 0.09
     },
     "profitability": {
       "roe": 3.6999999999999997,
@@ -5806,33 +5806,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.850000000000001,
-      "costOfEquity": 14.760000000000002,
+      "wacc": 13.59,
+      "costOfEquity": 14.44,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 24,
-      "beta": 1.2377,
-      "marketCap": 1664547647321
+      "beta": 1.1969,
+      "marketCap": 1757006895142
     },
     "beta": {
-      "beta5y": 1.2377
+      "beta5y": 1.1969
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 663.77,
-        "high": 664.48,
-        "low": 653.34,
-        "close": 656.96,
-        "volume": 12997100
-      },
-      {
-        "date": "2025-12-10",
-        "open": 649.95,
-        "high": 654.51,
-        "low": 643.4,
-        "close": 650.13,
-        "volume": 16910900
-      },
       {
         "date": "2025-12-11",
         "open": 643.29,
@@ -7831,7 +7815,23 @@
         "high": 662.75,
         "low": 639.75,
         "close": 651.17,
-        "volume": 12412500
+        "volume": 12454800
+      },
+      {
+        "date": "2026-12-10",
+        "open": 656.61,
+        "high": 673.42,
+        "low": 642.8,
+        "close": 649.34,
+        "volume": 14893100
+      },
+      {
+        "date": "2026-12-11",
+        "open": 668.05,
+        "high": 688,
+        "low": 660.53,
+        "close": 687.34,
+        "volume": 22256400
       }
     ],
     "news": [
@@ -7868,19 +7868,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b443ff0-85a6-3c59-b7be-44fe4724309f",
-        "title": "Closing Bell Movers: GameStop gains 7% on earnings, bitcoin announcement",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/closing-bell-movers-gamestop-gains-000022309.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
         "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
         "publisher": "Yahoo Finance",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b443ff0-85a6-3c59-b7be-44fe4724309f",
+        "title": "Closing Bell Movers: GameStop gains 7% on earnings, bitcoin announcement",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/closing-bell-movers-gamestop-gains-000022309.html",
         "type": "STORY"
       },
       {
@@ -7985,18 +7985,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.2,
-        "industryAvg": 15.85
+        "value": 23.44,
+        "industryAvg": 15.4
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.89,
-        "industryAvg": 6.77
+        "value": 7.27,
+        "industryAvg": 6.57
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.11,
-        "industryAvg": 4.93
+        "value": 6.45,
+        "industryAvg": 4.79
       },
       {
         "metric": "ROE",

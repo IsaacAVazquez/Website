@@ -1,10 +1,10 @@
 {
   "symbol": "MSFT",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
     "sections": {
-      "price": "2026-12-09"
+      "price": "2026-12-11"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 19.1482,
-      "ttmPe": 23.91,
-      "marketCap": 3400749030000,
-      "psRatio": 9.82,
-      "pbRatio": 7.23,
-      "pegRatio": 0.74
+      "ttmPe": 22.97,
+      "marketCap": 3267211570000,
+      "psRatio": 9.43,
+      "pbRatio": 6.94,
+      "pegRatio": 0.71
     },
     "profitability": {
       "roe": 8.02,
@@ -6116,33 +6116,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.19,
-      "costOfEquity": 13.389999999999999,
+      "wacc": 13.29,
+      "costOfEquity": 13.5,
       "costOfDebt": 1.52,
       "taxRate": 20,
-      "beta": 1.0649,
-      "marketCap": 3400749030000
+      "beta": 1.0786,
+      "marketCap": 3267211570000
     },
     "beta": {
-      "beta5y": 1.0649
+      "beta5y": 1.0786
     },
     "price": [
-      {
-        "date": "2025-12-09",
-        "open": 489.1,
-        "high": 492.12,
-        "low": 488.5,
-        "close": 492.02,
-        "volume": 14696100
-      },
-      {
-        "date": "2025-12-10",
-        "open": 484.03,
-        "high": 484.25,
-        "low": 475.08,
-        "close": 478.56,
-        "volume": 35756200
-      },
       {
         "date": "2025-12-11",
         "open": 476.63,
@@ -8141,7 +8125,23 @@
         "high": 470.88,
         "low": 453.55,
         "close": 457.89,
-        "volume": 26830000
+        "volume": 26886400
+      },
+      {
+        "date": "2026-12-10",
+        "open": 452.72,
+        "high": 463.36,
+        "low": 440.65,
+        "close": 441.6,
+        "volume": 25867600
+      },
+      {
+        "date": "2026-12-11",
+        "open": 436.99,
+        "high": 443.25,
+        "low": 435.7,
+        "close": 439.91,
+        "volume": 26923300
       }
     ],
     "news": [
@@ -8178,19 +8178,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
         "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
         "type": "STORY"
       },
       {
@@ -8233,7 +8233,7 @@
       },
       {
         "name": "Mr. Bradford L. Smith LCA",
-        "title": "President & Vice Chairman",
+        "title": "President",
         "age": 66,
         "yearBorn": 1959,
         "totalPay": 4603755
@@ -8290,18 +8290,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.91,
-        "industryAvg": 29.12
+        "value": 22.97,
+        "industryAvg": 27.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.82,
-        "industryAvg": 6.93
+        "value": 9.43,
+        "industryAvg": 6.64
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.23,
-        "industryAvg": 7.47
+        "value": 6.94,
+        "industryAvg": 7.16
       },
       {
         "metric": "ROE",
