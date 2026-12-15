@@ -7,6 +7,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 ## 2026-12-15
 
 - Add ten easter eggs across the tools, header, and responses ([#714](https://github.com/IsaacAVazquez/Website/pull/714)).
+- Compare a processor quote against a fee statement in Interchange IQ ([#711](https://github.com/IsaacAVazquez/Website/pull/711)).
 
 ---
 
