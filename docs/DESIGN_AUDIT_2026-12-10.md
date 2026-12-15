@@ -127,7 +127,7 @@ Twelve findings sat in files that an open pull request or branch was already cha
 
 ## What the checks said
 
-On the branch as committed, the type check and the full lint both exit clean, the full Jest suite passes at 562 suites and 5,395 tests, and the production build succeeds.
+On the branch as committed, the type check and the full lint both exit clean, the full Jest suite passes at 562 suites and 5,395 tests, and the production build succeeds. After the December 15 merge with main all four passed again, with the Jest suite at 566 suites and 5,428 tests.
 
 The layout sweep on the new build reported 8 fails against 4 before the fixes. Four are the league strip overflow at 320 pixels, which was held at the time and is gone since #715. One was new and mine, where a screen-reader-only header the fix added to the holdings table sat outside its scroller and made /investments 38 pixels too wide on a phone. I fixed that, and a rerun of the whole sweep on the final build on December 13 reported 7 fails, which are the four held ones and the three on Home described next. The other three are the Home page's primary action, "See the work", which now ends below the first screen at 1280 by 800 and 1440 by 900. This branch does not touch Home, and the first measurements, taken before pull request #713 merged, had no such failure. That pull request put my name in the Home h1, which I think is what made the hero taller, though I did not measure main on its own to prove it. Whether the hero gets shorter is a look call that I list below.
 
