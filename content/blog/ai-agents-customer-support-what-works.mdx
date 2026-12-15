@@ -2,7 +2,7 @@
 title: "AI Agents for Customer Support: What Actually Works in 2026"
 excerpt: "I think support is the cleanest first production use case for AI agents, but only if the scope is much narrower than most teams want it to be."
 publishedAt: "2026-04-08"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI", "Product Management", "Agentic AI", "Customer Support", "Product Design"]
 featured: false
@@ -45,9 +45,9 @@ I also care a lot about override and recovery behavior, because if support reps 
 
 ## What the PM actually owns here
 
-I do not think the hardest PM decisions in AI support are model decisions. They are scope decisions about which requests are in, which are out, which ones should always require confirmation, and which ones should always go to a human after one failed attempt. That is product work. If those boundaries are fuzzy, the system will feel fuzzy to users no matter how strong the underlying model is.
+I think the hardest PM decisions in AI support are scope decisions more than model decisions, meaning which requests are in, which are out, which ones should always require confirmation, and which ones should always go to a human after one failed attempt. That is product work. If those boundaries are fuzzy, the system will feel fuzzy to users no matter how strong the underlying model is.
 
-The second big job is designing the handoff as a product surface, not as a technical fallback. A good handoff preserves what the customer said, what the agent checked, what actions have already been taken, and why the system decided to escalate. A bad handoff drops the user into a new queue with no continuity. The first one makes the automation feel like part of the support operation. The second one makes it feel like a detour.
+The second big job is designing the handoff as a product surface, not as a technical fallback. A good handoff preserves what the customer said, what the agent checked, what actions have already been taken, and why the system decided to escalate. A bad handoff drops the user into a new queue with no continuity. The first one makes the automation feel like part of the support operation, and the second one makes it feel like a detour.
 
 The last piece is feedback. If the support team is fixing the same categories of agent mistakes every day and none of that is making its way back into scope, prompts, tools, or escalation rules, the system will plateau quickly. In my experience, that is where serious teams separate from demo teams. The serious ones treat support transcripts as product feedback on the agent itself, while the demo teams treat launch as proof of success, and that is usually when the trouble starts.
 

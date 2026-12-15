@@ -2,7 +2,7 @@ export const FANTASY_FOOTBALL_FAQ = [
   {
     question: "How often are the fantasy rankings updated?",
     answer:
-      "The rankings show when FantasyPros last updated its consensus rankings and when this site last published the snapshot.",
+      "The snapshot rebuilds daily from July into early January and weekly in the offseason, and once games begin the draft boards stay frozen as a preseason reference. The rankings show when FantasyPros last updated its consensus rankings and when this site last published the snapshot.",
   },
   {
     question: "Can I view overall and position-only rankings?",

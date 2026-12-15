@@ -277,7 +277,7 @@ const MISPRINT_ANSWER = answer(
 const NOW_ANSWER = answer(
   'now',
   "What I'm doing now",
-  "What I'm focused on this month, what I'm building, and where I am, on one page that I refresh when it goes stale.",
+  "What I'm focused on, what I'm building, and where I am, on one page that carries the month I last updated it.",
   '/now',
 );
 

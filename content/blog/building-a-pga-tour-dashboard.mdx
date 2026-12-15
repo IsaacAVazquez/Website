@@ -2,7 +2,7 @@
 title: "Building a PGA Tour Dashboard That Follows Whatever Event Is Live"
 excerpt: "I built PGA Tour Pulse to make weekend leaderboard scanning, round-by-round movement, and cut-line pressure legible on one screen. Here is why it auto-tracks the featured event."
 publishedAt: "2026-06-07"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Sports Analytics"
 tags: ["Golf", "PGA Tour", "Sports Analytics", "ESPN API", "Snapshot Driven", "Next.js", "Dashboard"]
 featured: false
@@ -40,7 +40,7 @@ So the product point is simple. Round-by-round movement, cut-line pressure, and 
 
 The decision I am happiest with is that the dashboard does not need to be pointed at a tournament. Every week the PGA Tour plays a different event in a different place, and the last thing I wanted was a tool that required me to remember to update which tournament it was showing. So the update script asks ESPN's public golf leaderboard endpoint what event it is featuring, prefers an in-progress event when one exists, and otherwise falls back to the most recent one. The dashboard always points at the live or latest tournament without any manual pinning.
 
-That auto-tracking is what makes it a tool rather than a one-off page. It means the surface is correct on a random Tuesday between events, where it shows the last completed tournament, and correct on a Sunday afternoon when something is actively being decided, all from the same logic. If I ever do want to pin a specific event for some reason, I can run the script by hand or edit the snapshot, but the normal state is that it follows the tour on its own and I never think about it.
+That auto-tracking is what makes it a tool rather than a one-off page. It means the surface is correct on a random Tuesday between events, where it shows the last completed tournament, and correct on a Sunday afternoon when something is actively being decided, all from the same logic. A hand run of the script picks the same featured event the schedule would, and a hand edit to the snapshot only lasts until the next refresh, so the normal state is that it follows the tour on its own and I never think about it.
 
 ## The snapshot underneath it
 

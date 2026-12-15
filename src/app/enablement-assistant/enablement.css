@@ -742,12 +742,6 @@
   max-inline-size: 60ch;
 }
 
-.ea-empty strong {
-  display: block;
-  color: var(--ea-ink);
-  font-weight: 600;
-}
-
 .ea-form {
   display: flex;
   flex-direction: column;

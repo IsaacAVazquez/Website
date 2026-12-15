@@ -122,7 +122,8 @@ These come from the triage of every P3 finding the audit's fix passes skipped or
 
 ### Content and search titles
 
-- [ ] Approve the six voice fixes in published posts, one of them a title with a contrast pivot, each with an `updatedAt` bump? The posts are on supply chain risk, the SpaceX IPO, waiver wire gems, Premier League relegation, AI productivity, and the tech job market. The code is at `content/blog/`, audit finding content-blog#5.
+- [ ] Three of the six voice fixes from content-blog#5 went in on 2026-12-11. The SpaceX IPO one waits with that post, which I've held back since October, and the AI productivity and tech job market ones look like "leverage" used as a noun, which the vocabulary table in `WRITING_VOICE.md` allows. Close those two, or replace the word?
+- [ ] Answer the decisions the December 2026 voice audit left open, on a few post dates, links to later posts and tools, eight titles, British spelling, and some wording. They're listed with their proposed fixes in `private/voice-audit-2026-12-10/report/VOICE_AUDIT_2026-12-10.md`, which stays out of git.
 - [ ] About 120 archive posts have search descriptions that get cut off. Rewrite them by hand? The code is at `src/lib/seo.ts`, audit finding content-blog#2.
 - [ ] 132 post titles get cut off in search results. Write a search title for each archive post, or change how every page shortens its title? The code is at `src/lib/seo.ts:51`, audit finding writing#8.
 - [ ] The sitemap still lists priority and change frequency. Drop them, since Google ignores both, or keep them for Bing's change frequency hint? The code is at `src/lib/sitemap.js:78`, audit finding writing#27.

@@ -7,7 +7,7 @@ interface ProjectBuildNoteProps {
 }
 
 const PLACEHOLDER =
-  "The project write-up covers the product decision, the technical tradeoffs, and what I would change after shipping it.";
+  "The project write-up covers the product decision and the technical tradeoffs.";
 
 // The purpose prose lives in projectBuildNoteContent and is looked up here
 // (not passed from Catalog97ToolShell) so the whole aside, component and

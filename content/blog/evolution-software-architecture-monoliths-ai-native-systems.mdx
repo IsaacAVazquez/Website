@@ -2,7 +2,7 @@
 title: "The Evolution of Software Architecture: From Monoliths to AI-Native Systems"
 excerpt: "How software architecture has actually evolved, from monoliths to microservices to AI-native systems, and what those shifts mean for the decisions engineers and teams face today."
 publishedAt: "2025-01-24"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Software Architecture"
 tags: ["Software Architecture", "System Design", "Microservices", "AI Architecture", "Distributed Systems", "Cloud Computing", "Monolithic Architecture", "Austin Tech", "Silicon Valley", "Enterprise Architecture", "Technology Evolution", "MBA Insights"]
 featured: true
@@ -40,7 +40,7 @@ That said, SOA did establish some ideas that survived into microservices. Servic
 
 The microservices movement that emerged from Netflix, Twitter, and Uber in the early 2010s addressed real scale problems. When you need to deploy a single feature independently, when teams need real autonomy over their part of the system, when one component should be able to fail without taking down everything else, microservices are an answer to those specific pressures.
 
-Netflix is the case study everyone cites, and it is worth understanding why it actually worked. They did not decompose their monolith into services because microservices were fashionable. They did it because their system needed to survive arbitrary failures at global scale, and they needed autonomous teams to ship features without coordinating with each other constantly. The architectural change matched an organizational need.
+Netflix is the case study everyone cites, and it is worth understanding why it actually worked. They decomposed their monolith into services because their system needed to survive arbitrary failures at global scale, and they needed autonomous teams to ship features without coordinating with each other constantly. The architectural change matched an organizational need.
 
 I think the most important thing to understand about microservices is that you do not get the benefits without paying the costs. Distributed systems are harder to reason about. Partial failures create a category of bugs that does not exist in a monolith. Integration testing is more complex. Deployment coordination across services takes real engineering investment. The teams that have failed at microservices often did it because they decomposed their system before they had the organizational structure, tooling, and operational maturity to support it. You cannot adopt Netflix's architecture without also adopting something closer to Netflix's engineering investment.
 
@@ -66,7 +66,7 @@ The organizations building AI-native systems that work well are the ones that tr
 
 ## What I would tell someone making architectural decisions today
 
-The biggest mistake I see in architectural decision-making is treating past choices as failures rather than context-appropriate solutions to their era's constraints. A team that built a monolith in 2010 and is now dealing with scale issues did not make a mistake. They made a reasonable decision that needs to evolve. The question is always what the system needs to do now, not what the most sophisticated approach is in the abstract.
+The biggest mistake I see in architectural decision-making is treating past choices as failures rather than context-appropriate solutions to their era's constraints. A team that built a monolith in 2010 and is now dealing with scale issues made a reasonable decision that now needs to evolve. The question is always what the system needs to do now, not what the most sophisticated approach is in the abstract.
 
 The practical guidance I would offer is to start simpler than you think you need to, because complexity has carrying costs that compound over time. Decompose systems when there is a real organizational or technical forcing function, not because decomposition is the standard approach. Invest in observability early regardless of what architectural pattern you choose, because the systems that are hardest to operate are almost always the ones where nobody invested in making them understandable. And when you are evaluating AI integration, be honest about whether you are actually prepared to operate models in production, because the failure modes are different from traditional software and the operational investment is real.
 

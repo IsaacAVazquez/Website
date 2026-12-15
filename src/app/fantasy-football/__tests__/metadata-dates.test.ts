@@ -27,9 +27,10 @@ jest.mock("../trade-calculator/trade-calculator-client", () => ({
 }));
 jest.mock("../weekly/weekly-client", () => ({ WeeklyBoardClient: () => null }));
 
-// The weekly tiers and the in-season trade calculator moved two pages on 2026-10-15.
+// The weekly tiers and the in-season trade calculator moved two pages on 2026-10-15,
+// and the rankings page's own copy changed on 2026-12-11.
 const PAGES: Array<[string, Metadata, string]> = [
-  ["/fantasy-football", rankings, "2026-10-13"],
+  ["/fantasy-football", rankings, "2026-12-11"],
   ["/fantasy-football/best-ball", bestBall, "2026-10-13"],
   ["/fantasy-football/best-ball/draft-tracker", bestBallDraft, "2026-10-13"],
   ["/fantasy-football/draft-tracker", draftTracker, "2026-10-13"],
@@ -40,7 +41,7 @@ const PAGES: Array<[string, Metadata, string]> = [
 ];
 
 describe("fantasy football page dates", () => {
-  it.each(PAGES)("%s keeps the redesign date while the board is older", (_route, metadata, date) => {
+  it.each(PAGES)("%s keeps its last page change while the board is older", (_route, metadata, date) => {
     expect(metadata.other?.["og:updated_time"]).toBe(date);
   });
 });

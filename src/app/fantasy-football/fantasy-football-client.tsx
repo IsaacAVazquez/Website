@@ -1068,7 +1068,7 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
   // snapshot is rebuilt and when this one was. In season the cadence is left
   // off, since the board above it says it is frozen.
   const footLine = [
-    frozenInSeason ? null : "Refreshes daily July through December, weekly in the offseason",
+    frozenInSeason ? null : "Refreshes daily from July into early January, weekly in the offseason",
     snapshotStamp ? `Snapshot ${snapshotStamp}` : null,
   ]
     .filter(Boolean)

@@ -3,7 +3,7 @@ title: "A Reality Check on AI Agents in Production, From Someone Watching Them S
 excerpt: "The agent conversation this fall is stuck between two bad positions, that agents will replace everyone and that agents are useless demos. What I see from teams actually deploying them is narrower and more useful. They work in a specific shape and break in a predictable one, and most failed deployments are a mismatch between the two."
 publishedAt: "2025-09-21"
 postedAt: "2026-07-20"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["Agentic AI", "AI Agents", "Production", "Product Management", "AI Reliability"]
 featured: false
@@ -31,7 +31,7 @@ The mirror image is the shape that breaks, and it is worth naming precisely beca
 
 ## The eval and observability gap is the thing most teams skipped
 
-The reason so many teams cannot tell which of these shapes they are in is that they deployed agents without the instrumentation to know how they are doing, and I think this is the most common and most fixable mistake. A traditional software feature either works or throws an error you can see, but an agent produces plausible output that is sometimes wrong in ways no exception will flag, which means you need evaluation and observability built in from the start, not bolted on after something embarrassing happens. Teams that invested in measuring their agents, in checking outputs against a bar, logging the tool calls, and watching the failure patterns, know exactly where their agents are reliable and where they are not, and they can expand the scope with confidence. I later made the longer version of this argument in [Evals Are the New Test Suite](/writing/evals-are-the-new-test-suite). Teams that skipped it are flying blind and mistaking the absence of visible errors for correctness, which is a different and worse thing.
+The reason so many teams cannot tell which of these shapes they are in is that they deployed agents without the instrumentation to know how they are doing, and I think this is the most common and most fixable mistake. A traditional software feature either works or throws an error you can see, but an agent produces plausible output that is sometimes wrong in ways no exception will flag, which means you need evaluation and observability built in from the start, not bolted on after something embarrassing happens. Teams that invested in measuring their agents, in checking outputs against a bar, logging the tool calls, and watching the failure patterns, know exactly where their agents are reliable and where they are not, and they can expand the scope with confidence. Teams that skipped it are flying blind and mistaking the absence of visible errors for correctness, which is a different and worse thing. I later made the longer version of this argument in [Evals Are the New Test Suite](/writing/evals-are-the-new-test-suite).
 
 ## Managing an agent is closer to managing a person than running a program
 

@@ -2,7 +2,7 @@
 title: "MCP Has Already Won the Integration War. Most People Haven't Noticed Yet."
 excerpt: "The Model Context Protocol moved from interesting standard to default integration layer faster than most people tracking enterprise software realized. Here is why that happened, what it displaces, and what builders should be doing about it now."
 publishedAt: "2026-04-21"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI", "MCP", "Model Context Protocol", "Integration", "Enterprise Software", "Agentic AI", "API", "Platform Strategy"]
 featured: false
@@ -46,12 +46,12 @@ The box-checking version is what I see most teams shipping right now. They take 
 
 The version that works looks different. Tool definitions are higher-level and task-oriented rather than CRUD-oriented, descriptions include the kind of context an agent needs to choose correctly, and the surface area is deliberately smaller than your full API. It looks more like designing a good command-line interface than wrapping an HTTP API. That design work is what separates the MCP servers agents can actually use from the ones that only expose endpoints. Most vendors haven't learned this yet. The ones that figure it out first will have a noticeable edge in how well their products work inside agent workflows.
 
-The second thing builders should be doing is thinking carefully about the trust boundary. Every MCP server you expose is a potential pivot point for a compromised agent context. Least privilege, audit logging, and human-in-the-loop checkpoints for destructive actions are not optional. I wrote about the agentic attack surface in [my cybersecurity analysis](/writing/cybersecurity-in-age-of-ai-software-engineer-perspective), and nothing I've seen since then has made me less worried about it.
+The second thing builders should be doing is thinking carefully about the trust boundary. Every MCP server you expose is a potential pivot point for a compromised agent context. Least privilege, audit logging, and human-in-the-loop checkpoints for destructive actions are not optional. I wrote about how AI changes the attack surface in [my cybersecurity analysis](/writing/cybersecurity-in-age-of-ai-software-engineer-perspective), and nothing I've seen since then has made me less worried about it.
 
 ## Where I think the integration layer sits in three years
 
 My best guess is that the integration layer of the enterprise software stack looks meaningfully different in 2029 than it does today. MCP or its direct descendants become the assumed protocol for how AI-mediated work moves across systems. The iPaaS category consolidates, with the survivors having moved up the stack into orchestration, governance, and agent lifecycle management. The CRM, ERP, and HRIS vendors invest heavily in making their MCP surfaces the best in the industry because they recognize that's where competitive differentiation lives now. And a new category of companies emerges around observability, security, and reliability for agent-mediated workflows, which will be where much of the interesting infrastructure investment goes.
 
-What does not happen is that MCP ends. Standards like this, once adopted at this scale, tend to persist longer than anyone expects. TCP/IP is still how the internet runs, and SQL is still how most databases get queried. MCP doesn't need to be perfect to be durable. It just needs to be the thing everyone agreed on, and it already is.
+What does not happen is that MCP ends. Standards like this, once adopted at this scale, tend to persist longer than anyone expects. TCP/IP is still how the internet runs, and SQL is still how most databases get queried. MCP can be imperfect and still be durable, since it only needs to be the thing everyone agreed on, and it already is.
 
 For the broader context, I wrote about [the build-versus-buy decision for agentic AI platforms](/writing/build-vs-buy-agentic-ai-platform). The earlier piece on [MCP as the integration layer](/writing/mcp-integration-layer-what-it-means) has the original framing of the protocol and why I thought it mattered.

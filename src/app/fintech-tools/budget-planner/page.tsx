@@ -5,9 +5,9 @@ import { BudgetPlannerClient } from "./budget-planner-client";
 export const metadata = constructMetadata({
   title: "Budget Planner",
   description:
-    "I built a monthly budgeting tool for planning income, category budgets, savings targets, and manual expense tracking, all kept in a browser-persisted ledger.",
+    "A monthly budgeting tool for planning income, category budgets, savings targets, and manual expense tracking, all kept in a browser-persisted ledger.",
   canonicalUrl: "/fintech-tools/budget-planner",
-  dateModified: "2026-11-03",
+  dateModified: "2026-12-11",
   image: "/fintech-tools/budget-planner/opengraph-image",
 });
 

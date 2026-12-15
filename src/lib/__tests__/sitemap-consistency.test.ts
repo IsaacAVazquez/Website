@@ -134,7 +134,7 @@ describe("public sitemap", () => {
           getPublicSitemapEntries: typeof getPublicSitemapEntries;
         };
         const entries = readEntries();
-        const draftDate = entries.find((entry) => entry.loc === "/fantasy-football")?.lastmod;
+        const draftDate = entries.find((entry) => entry.loc === "/fantasy-football/draft-tracker")?.lastmod;
         for (const route of ["/fantasy-football/weekly", "/fantasy-football/waivers"]) {
           expect(entries.find((entry) => entry.loc === route)?.lastmod).toBe(draftDate);
         }
@@ -212,7 +212,7 @@ describe("public sitemap", () => {
 
   it("publishes the trade calculator as a weekly fantasy leaf", () => {
     const entries = getPublicSitemapEntries();
-    const fantasyHub = entries.find(({ loc }) => loc === "/fantasy-football");
+    const draftTracker = entries.find(({ loc }) => loc === "/fantasy-football/draft-tracker");
     const tradeCalculator = entries.find(
       ({ loc }) => loc === "/fantasy-football/trade-calculator"
     );
@@ -220,7 +220,7 @@ describe("public sitemap", () => {
     expect(tradeCalculator).toMatchObject({
       changefreq: "weekly",
       priority: 0.6,
-      lastmod: fantasyHub?.lastmod,
+      lastmod: draftTracker?.lastmod,
     });
   });
 });

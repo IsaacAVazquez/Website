@@ -2,7 +2,7 @@
 title: "Vibe Coding Works Until It Doesn't, and I Can Tell You Where the Line Is"
 excerpt: "I vibe code parts of this site and I am glad I do. But after a year of watching AI-generated code succeed and fail in different settings, the boundary between where vibe coding is the right call and where it quietly builds a liability is clearer than the discourse suggests."
 publishedAt: "2026-03-20"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Software Development"
 tags: ["Vibe Coding", "AI Coding", "Software Engineering", "Code Quality", "AI Coding Tools", "Technical Debt", "Engineering Judgment"]
 featured: false
@@ -18,7 +18,7 @@ seo:
 
 I want to start with a confession that makes this article more credible, not less. Large parts of this website were vibe coded. I described what I wanted, an AI wrote most of the code, I looked at the result rather than the diff, and I shipped it. That includes the [Formula 1 dashboard](/formula-1), the [transit board](/bay-area-transit), and several of the data pipelines behind the sports pages. If I had built all of that the traditional way, most of it would not exist, because the cost in evenings and weekends would have exceeded what a portfolio side project is worth.
 
-So I am not here to tell you vibe coding is irresponsible. I am here to tell you where it stops working, because after a year of building this way on my own projects while spending my career around production systems and QA discipline, I think the line is much more specific than either the boosters or the skeptics make it sound.
+So I am not here to tell you vibe coding is irresponsible, but I am here to tell you where it stops working, because after a year of building this way on my own projects while spending my career around production systems and QA discipline, I think the line is much more specific than either the boosters or the skeptics make it sound.
 
 ## The variable that actually matters is the cost of being wrong
 
@@ -26,7 +26,7 @@ The discourse keeps trying to draw the line by project type. Prototypes yes, pro
 
 When my F1 dashboard renders a standings table slightly wrong, the cost is that I notice it and fix it. Nobody is harmed, nothing is lost, and the feedback loop is me looking at a page. That is the perfect environment for vibe coding, and verifying the output by inspection is enough. The code can be mediocre under the hood and it does not matter, because the blast radius of a defect is one person's mild annoyance.
 
-Now move the same approach to code that handles money, authentication, user data, or anything with a write path to a system other people depend on. The cost of an undetected mistake is no longer mild annoyance. It is a security incident, a corrupted dataset, a compliance problem. And here is the thing the boosters skip past. Vibe coding's entire premise is that you do not deeply review the code. The moment a defect can be expensive and invisible at the same time, the premise collapses. You cannot inspect your way to confidence about a subtle authorization bug by clicking around the UI, because the UI looks identical whether the bug exists or not.
+Now move the same approach to code that handles money, authentication, user data, or anything with a write path to a system other people depend on. The cost of an undetected mistake moves from mild annoyance to a security incident, a corrupted dataset, or a compliance problem. And here is the thing the boosters skip past. Vibe coding's entire premise is that you do not deeply review the code. The moment a defect can be expensive and invisible at the same time, the premise collapses. You cannot inspect your way to confidence about a subtle authorization bug by clicking around the UI, because the UI looks identical whether the bug exists or not.
 
 My actual line is visible failures versus invisible ones, and prototype versus production has little to do with it. Vibe coding is appropriate exactly where failures announce themselves and are cheap enough that they do not need to be caught immediately. It is inappropriate wherever a failure can be silent and costly, no matter how unimportant the project otherwise seems.
 

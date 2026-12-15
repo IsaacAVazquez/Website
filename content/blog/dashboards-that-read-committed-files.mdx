@@ -1,8 +1,8 @@
 ---
 title: "Every Dashboard on This Site Reads a File Committed to Git, On Purpose"
-excerpt: "Fifteen-plus dashboards here share one architecture. A script fetches data on a schedule, commits a snapshot to the repository, and the pages read that file with no external calls at request time. The pattern looks primitive and removes most of the failure modes I have spent a career watching."
+excerpt: "Fifteen-plus dashboards here share one architecture. A script fetches data on a schedule, commits a snapshot to the repository, and the pages read that file, with live calls at request time limited to three routes that fall back to it. The pattern looks primitive and removes most of the failure modes I have spent a career watching."
 publishedAt: "2026-08-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Software Architecture"
 tags: ["Software Architecture", "Next.js", "Data Engineering", "Reliability", "Snapshot Driven", "Dashboards", "GitHub Actions"]
 featured: false
@@ -13,7 +13,7 @@ coverImage: "/images/writing/covers/dashboards-that-read-committed-files.jpg"
 cta:
   eyebrow: "See the pattern live"
   title: "Browse the dashboards"
-  description: "Every data surface on the site, from sports to space to markets, runs on the committed-snapshot pattern this article describes."
+  description: "Nearly every data surface on the site, from sports to space to markets, runs on the committed-snapshot pattern this article describes."
   href: "/dashboards"
   actionLabel: "Open the index"
 seo:
@@ -24,7 +24,7 @@ seo:
 
 # Every Dashboard on This Site Reads a File Committed to Git, On Purpose
 
-This site has somewhere north of fifteen data dashboards, covering Formula 1, four football codes, earthquakes, launches, polling, and markets, and every one of them works the same way. A script runs on a schedule, fetches from whatever upstream source the dashboard needs, validates what came back, and commits the result to the repository as a snapshot file. The pages and nearly every API route read that committed file and nothing else, and the three exceptions are the earthquake summary and the two Bay Area transit routes, which try a live fetch first and fall back to the snapshot. At the moment you load the [Premier League dashboard](/writing/building-a-premier-league-dashboard) or any of [the Pulse family](/writing/building-the-pulse-dashboard-family), the site makes zero external calls on your behalf.
+This site has somewhere north of fifteen data dashboards, covering Formula 1, four football competitions, earthquakes, launches, polling, and markets, and every one of them works the same way. A script runs on a schedule, fetches from whatever upstream source the dashboard needs, validates what came back, and commits the result to the repository as a snapshot file. The pages and nearly every API route read that committed file and nothing else, and the three exceptions are the earthquake summary and the two Bay Area transit routes, which try a live fetch first and fall back to the snapshot. At the moment you load the [Premier League dashboard](/writing/building-a-premier-league-dashboard) or any of [the Pulse family](/writing/building-the-pulse-dashboard-family), the site makes zero external calls on your behalf.
 
 When I describe this to engineers, the first reaction is usually that it sounds primitive, and I want to take that reaction seriously because it is half right. The fashionable architecture for a page like this is a live fetch with a caching layer, and I built things that way for years. The snapshot pattern is what I landed on after watching where dashboards actually fail, which is almost never in the rendering and almost always at the integration boundary, at three in the morning, when an upstream API changes a field name, starts rate limiting, has an outage, or invalidates a key. A live-fetching page inherits every one of those failures at request time, in front of a user, and a caching layer makes those failures less frequent without changing the fact that a visitor is the one who sees them. Moving the fetch to a scheduled builder moves the failure to the only place it can be handled calmly, which is a build log I read with coffee rather than a page a visitor is looking at.
 

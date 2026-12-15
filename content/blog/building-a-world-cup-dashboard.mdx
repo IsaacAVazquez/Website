@@ -2,7 +2,7 @@
 title: "Building a World Cup Dashboard for the First 48-Team Tournament"
 excerpt: "I built a 2026 World Cup hub because the expanded format scatters 104 matches across three countries. Here is what I chose to show, what I left out, and why it runs on a checked-in snapshot instead of a live feed."
 publishedAt: "2026-05-29"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Sports Analytics"
 tags: ["World Cup", "FIFA World Cup 2026", "Sports Analytics", "Next.js", "Sports Data", "Product Design", "Dashboard"]
 featured: false
@@ -12,12 +12,12 @@ coverImage: "/writing/building-a-world-cup-dashboard/opengraph-image"
 cta:
   eyebrow: "Related tool"
   title: "Open World Cup Pulse"
-  description: "The live dashboard is the fastest way to see the group tables, the new 32-team bracket, and the full schedule in one place."
+  description: "The dashboard is the fastest way to see the group tables, the new 32-team bracket, and the latest results in one place."
   href: "/world-cup-2026"
   actionLabel: "Open the dashboard"
 seo:
   title: "Building a 2026 World Cup Dashboard for the 48-Team Format"
-  description: "How I built World Cup Pulse, a snapshot-driven 2026 FIFA World Cup dashboard with group tables, the new 32-team knockout bracket, and the full three-country schedule."
+  description: "How I built World Cup Pulse, a snapshot-driven 2026 FIFA World Cup dashboard with group tables, the new 32-team knockout bracket, and the latest results."
   keywords: ["2026 World Cup dashboard", "World Cup tracker", "48 team World Cup format", "FIFA World Cup 2026 schedule", "World Cup group standings", "snapshot driven dashboard"]
 ---
 
@@ -31,11 +31,11 @@ The 2026 World Cup is the biggest one ever held, and that is exactly what makes 
 
 When a competition grows by half, the interface around it usually does not. Most trackers still present the World Cup the way they presented the 32-team version, which means group tables on one page, a fixture list on another, and a bracket that only materializes once the knockouts begin. That was tolerable when there were eight groups. With twelve groups and a brand new Round of 32, the cost of jumping between pages adds up fast, and the part that matters most, the qualifying math, is the part that gets buried.
 
-What I find really new about 2026 is the third-place calculation. The top two from every group advance, which is familiar, but so do the eight best third-placed teams out of twelve. That means a team can finish its group stage and still not know whether it has qualified, because its fate depends on results in groups it is not even playing in. Any dashboard worth building has to make that ambiguity visible instead of pretending the table is final the moment the last group game ends.
+What I find most different about 2026 is the third-place calculation. The top two from every group advance, which is familiar, but so do the eight best third-placed teams out of twelve. That means a team can finish its group stage and still not know whether it has qualified, because its fate depends on results in groups it is not even playing in. Any dashboard worth building has to make that ambiguity visible instead of pretending the table is final the moment the last group game ends.
 
 ## Why it runs on a checked-in snapshot
 
-The most important architectural decision was to not build this as a live feed. The dashboard reads from a snapshot that lives in the repository as a plain TypeScript file. A scheduled job pulls fresh data from ESPN's public World Cup endpoints, regenerates that file, and commits it. The running site never makes a third-party call at request time.
+The most important architectural decision was to not build this as a live feed. The dashboard reads from a snapshot that lives in the repository as a plain JSON file. During the tournament a scheduled job pulled fresh data from ESPN's public World Cup endpoints, regenerated that file, and committed it, and since the final that job only runs when I start it by hand. The running site never makes a third-party call at request time.
 
 That sounds like a limitation, but for this kind of product it is a feature. The page renders instantly because the data is already there. It cannot get rate limited in the middle of a match, and a flaky upstream response cannot take the whole surface down. I already use this pattern for the other sports dashboards I have built, and it has held up well precisely because it decouples "the data is being refreshed" from "the page is being viewed." The refresh can fail quietly and retry later while the last good snapshot keeps serving.
 
@@ -53,7 +53,7 @@ The temptation with a tournament this large is to show everything, and I think t
 
 I left out individual player dashboards, expected-goals overlays, and the deep statistical tables that some sites lead with. That data is interesting, but it competes for attention with the thing the tournament is actually about, which is who survives and who goes home. A World Cup is a knockout story, and the group stage is the stretch that decides who gets into it. The interface should keep pointing at that story rather than drowning it in metrics.
 
-The other restraint worth mentioning is that everything stays deep-linkable. The view you are on and the team you have selected live in the URL, so a link to "Group F with Brazil pinned" is just a link. That is a small thing, but it is the kind of small thing that decides whether a tool gets shared during a tournament or forgotten after one visit.
+The other restraint worth mentioning is that everything stays deep-linkable. The view you are on and the team you have selected live in the URL, so a link to the group stage with Brazil pinned is just a link. That is a small thing, but it is the kind of small thing that decides whether a tool gets shared during a tournament or forgotten after one visit.
 
 ## What I would build again
 

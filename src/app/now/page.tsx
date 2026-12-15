@@ -46,7 +46,7 @@ const building = [
   {
     label: "Investments research",
     href: "/investments",
-    detail: "Portfolio tracker with a researcher sidebar and a retirement planner.",
+    detail: "Portfolio tracker with a research view and a retirement planner.",
   },
   {
     label: "Bay Area Transit Pulse",

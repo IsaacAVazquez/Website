@@ -1,8 +1,8 @@
 ---
 title: "The Week AI Stopped Being a Product and Started Being an Org Chart Problem"
-excerpt: "What caught my attention this week. Self-improving AI systems moving from research to roadmap, OpenAI's enterprise land-grab, GPU scarcity as a real constraint, and what it means when 'agentic' stops being a marketing word."
+excerpt: "What caught my attention this week was self-improving AI systems moving from research to roadmap, OpenAI's enterprise land-grab, GPU scarcity as a real constraint, and what it means when 'agentic' stops being a marketing word."
 publishedAt: "2026-03-28"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Technology"
 tags: ["Technology", "AI", "Strategy", "Product Management", "Semiconductors"]
 featured: false
@@ -24,11 +24,11 @@ The thing that struck me most this week, more than any single product announceme
 
 Here's what I found worth paying attention to.
 
-## Self-improving systems are on the roadmap now, not just in papers
+## Self-improving systems have moved from papers onto the roadmap
 
 Coverage around GTC and the adjacent research circuit put a lot of focus on systems like the Darwin Gödel Machine and its follow-on work around what's being called DGM-Hyperagents. The core idea is recursive self-improvement, meaning systems that can rewrite and benchmark their own code to optimize for arbitrary computable tasks. That's been a theoretical aspiration in AI research for a long time. What's changing is that it's showing up in near-term product roadmaps and infrastructure discussions rather than purely in academic framing.
 
-I think the implications here are significant and underappreciated. The standard mental model for AI-powered software is a static model plus a wrapper. You call the API, you get an output, you ship something. Agentic systems with self-modification capabilities are a different category of product problem. Evaluation becomes harder when the system you evaluated last week is no longer the system running today. Safety baselines need to be continuous rather than point-in-time. And in the engineering roles most exposed to displacement, the work that remains is going to be supervising agents more than writing them.
+I think the implications here are significant and underappreciated. The standard mental model for AI-powered software is a static model plus a wrapper, where you call the API, get an output, and ship something. Agentic systems with self-modification capabilities are a different category of product problem. Evaluation becomes harder when the system you evaluated last week is no longer the system running today. Safety baselines need to be continuous rather than point-in-time. And in the engineering roles most exposed to displacement, the work that remains is going to be supervising agents more than writing them.
 
 Paired with this, frontier models are increasingly being tuned for what you might call deliberative inference rather than just scale. GPT-5.4 is optimized for step-by-step reasoning and coding workflows. Google is running a similar playbook with Gemini variants, separating a fast high-throughput track from a slower high-IQ agent workflow track. The product architecture is converging around a common pattern, with cheap models for volume tasks and expensive reasoning models for anything that needs to actually think. That bifurcation has real pricing and margin implications for anyone building on top of these systems.
 
@@ -64,6 +64,6 @@ I think the conclusion most enterprise leaders are reluctantly reaching is that 
 
 ## The organizational question nobody has answered yet
 
-What I keep coming back to after a week like this is that the hardest problems here are not technical. The technical challenges are real, but they're tractable. The harder question is what organizations look like when AI agents own entire workflows with limited human review. I mean the practical version of that question more than the philosophical one. Who is accountable when an agent tunes production infrastructure and something breaks? How do you evaluate a system that is continuously modifying itself? What does a team of ten people supervising a fleet of agents actually do day to day?
+What I keep coming back to after a week like this is that the hardest problems here are organizational more than technical. The technical challenges are real, but they're tractable. The harder question is what organizations look like when AI agents own entire workflows with limited human review. I mean the practical version of that question more than the philosophical one. Who is accountable when an agent tunes production infrastructure and something breaks? How do you evaluate a system that is continuously modifying itself? What does a team of ten people supervising a fleet of agents actually do day to day?
 
 Those questions don't have consensus answers yet. The companies that work them out clearly, and build the tooling and processes to support them, are going to have a real operational advantage over the ones that are still treating AI as a features-and-API problem. That transition is happening faster than most planning cycles assume.

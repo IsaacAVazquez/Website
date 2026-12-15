@@ -821,7 +821,7 @@ export const museumSnapshot: MuseumSnapshot = {
       rating: 3,
       headline: "The Kusama room earns the queue. The rest is fine.",
       body:
-        "The collection is real. The hang is fine. But the building reads as a stage set for the Infinity Room photo, and most of the rest of the galleries feel like consolation prizes. Reserve the Kusama slot or skip.",
+        "The collection is real and the hang is fine, but the building reads as a stage set for the Infinity Room photo, and most of the rest of the galleries feel like consolation prizes. Reserve the Kusama slot or skip.",
       dateVisited: "2026-01-30",
       tags: ["contemporary", "los angeles"],
     },
@@ -831,7 +831,7 @@ export const museumSnapshot: MuseumSnapshot = {
       rating: 4.5,
       headline: "The Impressionist room still stops you in your tracks",
       body:
-        "There are bigger Impressionist rooms in the world but not many denser. Caillebotte's Paris Street; Rainy Day is the actual headline; everything else is the supporting cast. Modern Wing is a separate visit.",
+        "There are bigger Impressionist rooms in the world but not many denser. Caillebotte's Paris Street; Rainy Day is the actual headline, and everything else is the supporting cast. Modern Wing is a separate visit.",
       dateVisited: "2025-12-12",
       tags: ["impressionism", "chicago", "favorite"],
       liked: true,

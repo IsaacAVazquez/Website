@@ -906,9 +906,7 @@ function TeamOnboarding() {
           <RecommendationSection intake={intake} />
         ) : (
           <p className="ea-empty">
-            <strong>The recommendation fills in here.</strong>
-            Answer the three steps to see the scored stack with its runner-up, the onboarding
-            plan, and a troubleshooting desk for the setup questions that follow.
+            The recommendation fills in here. Answer the three steps to see the scored stack with its runner-up, the onboarding plan, and a troubleshooting desk for the setup questions that follow.
           </p>
         )}
       </div>

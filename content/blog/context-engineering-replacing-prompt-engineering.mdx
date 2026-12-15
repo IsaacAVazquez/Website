@@ -2,7 +2,7 @@
 title: "Context Engineering Is What Prompt Engineering Wanted to Be"
 excerpt: "Context engineering is deciding what information a model sees when it answers, from retrieved documents to tool results and task history. I think selection, compression, freshness, and source authority matter more than most prompt wording changes."
 publishedAt: "2026-03-12"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI", "Context Engineering", "Prompt Engineering", "Agentic AI", "LLM", "AI Products", "Context Windows", "RAG"]
 featured: false
@@ -26,9 +26,9 @@ The short version is that prompt wording matters less as models improve, and wha
 
 The shift happened because the systems changed. When the interface was a single question and a single answer, the prompt was the whole input, so obsessing over its wording made a kind of sense. Agent systems broke that model. An agent running a twenty-step task is accumulating context the entire way, from tool results, to file contents, to earlier reasoning, to error messages and retrieved documents. By step fifteen, the original instruction is a small fraction of what the model is looking at, and the quality of the output depends on the quality of everything else in the window.
 
-What I found building my own agent workflows is that almost every failure I initially blamed on the model was actually a context failure. The agent that confidently used a stale API signature had a six-month-old document in its retrieval set. The agent that lost track of the task halfway through had a context window full of verbose tool output burying the instruction. The agent that contradicted itself was carrying two conflicting versions of the same fact from different sources, with no signal about which one to trust. None of these get fixed by rewording the prompt. All of them get fixed by changing what the model sees.
+What I found building my own agent workflows is that almost every failure I initially blamed on the model was actually a context failure. The agent that confidently used a stale API signature had a six-month-old document in its retrieval set. The agent that lost track of the task halfway through had a context window full of verbose tool output burying the instruction. The agent that contradicted itself was carrying two conflicting versions of the same fact from different sources, with no signal about which one to trust. None of these get fixed by rewording the prompt, but all of them get fixed by changing what the model sees.
 
-There is a name floating around for the degradation that happens when context windows fill up with low-quality material, and I think context rot is the right one. Models do not weigh every token in the window equally, and they do not gracefully ignore irrelevant material. Irrelevant context is not neutral. It actively competes with the relevant context for the model's attention, and past a certain point, more information makes answers worse. The teams that internalize this build very different systems from the teams that assume a bigger window means you can stop curating.
+There is a name floating around for the degradation that happens when context windows fill up with low-quality material, and I think context rot is the right one. Models do not weigh every token in the window equally, and they do not gracefully ignore irrelevant material. Irrelevant context actively competes with the relevant context for the model's attention, and past a certain point, more information makes answers worse. The teams that internalize this build very different systems from the teams that assume a bigger window means you can stop curating.
 
 ## What the work actually looks like
 
@@ -54,7 +54,7 @@ What is interesting here is how little of this resembles the prompt engineering 
 
 ## Where I would push back on the hype
 
-Context engineering is now getting its own hype cycle, and the pattern from the prompt era is repeating, so it is worth being clear about limits. Better context does not fix a model that lacks the underlying capability for a task. It does not substitute for evals, and teams that tune context without a measurement loop are just generating vibes with extra steps. And there is a real ceiling on how much curation effort makes sense for low-stakes use cases. A casual chat interface does not need the context discipline of an agent that touches production systems.
+Context engineering is now getting its own hype cycle, and the pattern from the prompt era is repeating, so it is worth being clear about limits. Better context does not fix a model that lacks the underlying capability for a task. It does not substitute for evals, and teams that tune context without a measurement loop are just making changes without any way to tell whether they helped. And there is a real ceiling on how much curation effort makes sense for low-stakes use cases. A casual chat interface does not need the context discipline of an agent that touches production systems.
 
 But for anything agentic, anything long-running, anything where the model acts rather than just answers, I would put context design at the center of the build. The prompt is one input among many, and usually not the one that decides whether the thing works. What you let into the window decides most of how the product behaves, and choosing it is the actual job.
 

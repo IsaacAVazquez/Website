@@ -1,9 +1,9 @@
 ---
-title: "The Agent Threat Model Is Not Just Prompt Injection, It's Everything the Agent Depends On"
+title: "The Agent Threat Model Reaches Past Prompt Injection to Everything the Agent Depends On"
 excerpt: "The security conversation about agents fixates on someone injecting the model, and that risk is real. The one I think is underweighted is the supply chain, because every tool, integration, and dependency an agent can call is a trust boundary you may not control, and each one can hand your agent adversarial input or change behavior under you."
 publishedAt: "2026-04-19"
 postedAt: "2026-07-20"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Software Engineering"
 tags: ["Software Engineering", "AI Security", "Supply Chain", "Agentic AI", "MCP"]
 featured: false
@@ -15,7 +15,7 @@ seo:
   keywords: ["AI agent security", "agent supply chain", "prompt injection", "MCP security", "tool call security", "AI dependencies"]
 ---
 
-# The Agent Threat Model Is Not Just Prompt Injection, It's Everything the Agent Depends On
+# The Agent Threat Model Reaches Past Prompt Injection to Everything the Agent Depends On
 
 Most of the security writing about agents in April 2026 is about prompt injection, the scenario where an attacker slips instructions into the model's input and gets it to do something it should not. That is a real risk and worth taking seriously, and I also think the fixation on it is crowding out a threat that is larger and less discussed, which is the supply chain the agent sits on top of. An agent is a model wired to a set of tools, integrations, and services it can call, and every one of those is a dependency with its own provenance, its own trustworthiness, and its own ability to return data the agent will act on. The injection conversation treats the prompt as the attack surface, and I think the more honest picture is that everything the agent depends on is part of the attack surface, and most of it is code and services you did not write and may not have vetted.
 

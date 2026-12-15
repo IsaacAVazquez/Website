@@ -2,7 +2,7 @@
 title: "Building an NBA Dashboard for the Part of the Season That Actually Matters"
 excerpt: "I built NBA Pulse to make conference seeding, the play-in race, and league leaders legible on one screen. Here is the product thinking and why it reads from an ESPN snapshot."
 publishedAt: "2026-05-31"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Sports Analytics"
 tags: ["NBA", "Basketball", "Sports Analytics", "ESPN API", "Snapshot Driven", "Next.js", "Dashboard"]
 featured: false
@@ -36,9 +36,9 @@ So the central design problem of NBA Pulse was making play-in pressure legible r
 
 ## Why it reads from an ESPN snapshot
 
-The data comes from ESPN's public NBA endpoints, which cover standings, the scoreboard, the league leaders, and per-team schedules with no token required. I fetch those, derive the conference views and the play-in band, and commit the result as a TypeScript snapshot at `src/data/nbaSnapshot.ts`. The running site reads that file. It does not call ESPN when you load the page.
+The data comes from ESPN's public NBA endpoints, which cover standings, the scoreboard, the league leaders, and per-team schedules with no token required. I fetch those, derive the conference views and the play-in band, and commit the result as a JSON snapshot at `src/data/nbaSnapshot.json`. The running site reads that file. It does not call ESPN when you load the page.
 
-The reasoning is the same one behind my other sports dashboards, and I am comfortable repeating it because it earns its keep. Reading a local snapshot means the page renders instantly, an upstream hiccup cannot take the surface down during a busy slate, and the data is something I own at build time rather than something I borrow at request time. The refresh is conservative on purpose, so a fetch that fails or comes back empty keeps the previous snapshot rather than wiping a good standings board with nothing. One worthwhile detail specific to this build is the seed. The NBA snapshot ships empty in the repository and is filled in by the update script on first run, so the source of truth is always the live ESPN data shaped by the builder, never a hand-authored guess that could quietly drift out of date.
+The reasoning is the same one behind my other sports dashboards, and I am comfortable repeating it because it earns its keep. Reading a local snapshot means the page renders instantly, an upstream hiccup cannot take the surface down during a busy slate, and the data is something I own at build time rather than something I borrow at request time. The refresh is conservative on purpose, so a fetch that fails or comes back empty keeps the previous snapshot rather than wiping a good standings board with nothing. One worthwhile detail specific to this build is the seed. The NBA snapshot started out empty in the repository and was filled in by the update script on its first run, so the source of truth is always the live ESPN data shaped by the builder, never a hand-authored guess that could quietly drift out of date.
 
 The cadence matches the sport. A GitHub Action refreshes the snapshot every four hours from the middle of October through June, which is exactly the window where NBA standings change every night and then go quiet for the summer. Refreshing a few times a day is right for a league that plays almost every day, and there is no reason to poll harder than the standings actually move.
 
@@ -46,7 +46,7 @@ The cadence matches the sport. A GitHub Action refreshes the snapshot every four
 
 Two pieces make NBA Pulse feel like a tool rather than a static page. The first is deep-linkable route state. The view you are on lives in the URL, with values for the East, the West, the playoff picture, and the play-in race, and selecting a team pins it through a `team` parameter. That means "the West standings with the play-in band in focus" is a link you can send, not a description you have to type out. When a specific view travels in a link, people share it during the stretch run instead of forgetting it after one visit.
 
-The second is a thin API layer behind the page. There is a `/api/nba/summary` route that returns the conference standings, the leaders, and the day's scoreboard slate, and a `/api/nba/teams/[teamId]` route keyed by the lowercased ESPN abbreviation that returns a single team's schedule and recent form. Those routes read the same committed snapshot the page does, so they inherit the same reliability. Nothing in the request path reaches out to a third party. The API exists to make the data addressable and to power the team drilldown, not to introduce a live dependency I spent the whole snapshot design trying to avoid.
+The second is a thin API layer behind the page. There is a `/api/nba/teams/[teamId]` route keyed by the lowercased ESPN abbreviation that returns a single team's schedule and recent form, while the conference standings, the leaders, and the day's slate reach the page straight from the snapshot. That route reads the same committed snapshot the page does, so it inherits the same reliability. Nothing in the request path reaches out to a third party. The API exists to make the data addressable and to power the team drilldown, not to introduce a live dependency I spent the whole snapshot design trying to avoid.
 
 ## What the build clarified
 

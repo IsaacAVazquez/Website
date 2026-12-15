@@ -2,7 +2,7 @@
 title: "Building a Frontier Model Tracker for a Market That Will Not Hold Still"
 excerpt: "I built a frontier model tracker to make the spec details product teams actually argue about, context window, blended price, modality, and reasoning support, readable in seconds."
 publishedAt: "2026-06-12"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "AI Tools"
 tags: ["LLMs", "Frontier Models", "AI Tools", "Model Economics", "Data Visualization", "Next.js"]
 featured: false
@@ -33,7 +33,7 @@ Provider documentation is written to make one model look like the obvious choice
 
 ## Why I curated the data instead of wiring an API
 
-There is no clean live API that returns context window, honest blended pricing, and modality coverage for every frontier model in one shape, so I did not pretend there was. The dataset is editorially curated. The hand-maintained source lives in a source file, a build script regenerates the snapshot that ships with the site, and refreshing it means editing the source and re-running the build. There is no GitHub Action because there is nothing live to poll. I want to be plain about the consequence of that choice rather than dress it up. Because the data is curated, the page carries an as-of date and discloses that it is not a live benchmark. That disclosure is the honest version of the product. A comparison table that implies real-time precision it does not have is worse than one that tells you exactly how fresh it is and lets you judge accordingly. When the numbers are compiled by hand from public reporting, the right move is to say so on the page, not to imply false precision with a confident-looking dashboard.
+There is no clean live API that returns context window, honest blended pricing, and modality coverage for every frontier model in one shape, so I did not pretend there was. The dataset is editorially curated. The hand-maintained source lives in a source file and decides which models are listed and what each editorial note says, a build script regenerates the snapshot that ships with the site, and adding a model still means editing the source and re-running the build. There is no GitHub Action, but a daily scheduled function checks each listed model's prices, context window, output limit, and knowledge cutoff against the models.dev and OpenRouter catalogs and applies the exact matches it finds. I want to be plain about the consequence of that choice rather than dress it up. Because the data is curated, the page carries an as-of date and discloses that it is not a live benchmark. That disclosure is the honest version of the product. A comparison table that implies real-time precision it does not have is worse than one that tells you exactly how fresh it is and lets you judge accordingly. When the numbers are compiled by hand from public reporting, the right move is to say so on the page, not to imply false precision with a confident-looking dashboard.
 
 ## Tier collapse is the reason this is worth building
 

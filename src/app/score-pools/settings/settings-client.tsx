@@ -691,8 +691,8 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
               <p className="text-2xs text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-1)" }}>
                 The fixtures and odds come from a snapshot I set up to refresh every six hours once
                 the live data feeds are connected, and until then it stays as it was built, so the
-                Refreshed column above is where to check how current each league is. Every price
-                change per game is kept, which is what lets the match detail show how the line
+                Refreshed column above is where to check how current each league is. The newest 48 price
+                changes per game are kept, which is what lets the match detail show how the line
                 moved.
               </p>
             </section>
