@@ -96,6 +96,11 @@ function withSecurityHeaders(response: NextResponse, request: NextRequest) {
     "camera=(), microphone=(), geolocation=(self)",
   );
   response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  // For anyone who reads the headers. Listed in docs/EASTER_EGGS.md.
+  response.headers.set(
+    "X-Hello",
+    "Thanks for reading the headers. The colophon is at /humans.txt, and /teapot is worth a request too.",
+  );
 
   // This header reaches the browser and does not decide what Netlify's cache
   // stores. Netlify runs the proxy in front of its cache, so a page is stored
