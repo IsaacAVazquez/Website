@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:26:22.419Z",
+  "generatedAt": "2026-12-14T23:34:12.105Z",
   "sourceAsOf": "2026-12-01",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -10,8 +10,8 @@
   "approvalTrend": [
     {
       "date": "2025-12-15",
-      "approve": 43.5,
-      "disapprove": 53.4
+      "approve": 44,
+      "disapprove": 52.8
     },
     {
       "date": "2026-01-15",
@@ -2840,15 +2840,15 @@
       "candidates": [
         {
           "name": "Cindy Hyde-Smith",
-          "support": 49.5
+          "support": 52
         },
         {
           "name": "Scott Colom",
-          "support": 44.5
+          "support": 48
         }
       ],
-      "margin": 5,
-      "pollCount": 2,
+      "margin": 4,
+      "pollCount": 1,
       "lastPolled": "2026-10-14",
       "polls": [
         {
@@ -2868,27 +2868,6 @@
             {
               "name": "Scott Colom",
               "support": 48
-            }
-          ]
-        },
-        {
-          "id": "us-202dat084dfba9",
-          "pollster": "Data for Progress",
-          "sponsor": "Way to Lead PAC",
-          "startDate": "2026-08-05",
-          "endDate": "2026-08-15",
-          "sampleSize": 1018,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Cindy Hyde-Smith",
-              "support": 47
-            },
-            {
-              "name": "Scott Colom",
-              "support": 41
             }
           ]
         }
