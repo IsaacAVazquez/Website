@@ -223,4 +223,28 @@ describe("RecipeFinderClient", () => {
     expect(document.activeElement?.closest(".rf-suggest-list")).not.toBeNull();
     expect(window.localStorage.getItem(PANTRY_KEY)).toBeNull();
   });
+
+  // Each of these has to miss every card in the box, or its answer can never
+  // print, so a new recipe that matches one fails here.
+  it.each([
+    ["cereal", /Cereal is a bowl/],
+    ["  Ice  Cubes ", /Ice cubes are water, a tray/],
+    ["boiled water", /Boiled water is a pot of water/],
+    ["TAKEOUT", /Takeout isn't in the recipe box/],
+  ])("answers a search for %s, which isn't a recipe", (query, answer) => {
+    render(<RecipeFinderClient />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search recipes" }), { target: { value: query } });
+
+    expect(screen.getByText(answer)).toBeVisible();
+    expect(screen.queryByText(/Try removing the meal type/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset filters" })).toBeVisible();
+  });
+
+  it("keeps the ordinary empty state for a search that just misses", () => {
+    render(<RecipeFinderClient />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search recipes" }), { target: { value: "zzzz" } });
+
+    expect(screen.getByText("No recipes match these filters.")).toBeVisible();
+    expect(screen.getByText(/Try removing the meal type/)).toBeVisible();
+  });
 });

@@ -513,4 +513,44 @@ describe("Catalog97EasterEggs", () => {
     expect(footer.querySelectorAll(".imprint")).toHaveLength(0);
     expect(document.documentElement).not.toHaveClass("stampable");
   });
+
+  it("says the feed is lost when the connection drops, and takes the note back when it returns", () => {
+    renderOnPage();
+    expect(screen.queryByText("Lost the feed")).toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new Event("offline"));
+    });
+    expect(screen.getByText("Lost the feed")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Go to the arcade" })).toBeNull();
+
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    expect(screen.queryByText("Lost the feed")).toBeNull();
+  });
+
+  it("leaves another toast open when the connection returns", () => {
+    renderOnPage();
+    pressKonami();
+
+    act(() => {
+      window.dispatchEvent(new Event("online"));
+    });
+    expect(screen.getByText("Out of register")).toBeInTheDocument();
+  });
+
+  it("sets a printer's slug naming the page on every route but the résumé", () => {
+    const navigation = jest.requireMock("next/navigation");
+    const { page } = renderOnPage();
+    expect(page.querySelector(".printSlug")).toHaveTextContent("Proof 1 of 1 · localhost/");
+    cleanup();
+
+    const usePathname = jest.spyOn(navigation, "usePathname").mockReturnValue("/resume");
+    try {
+      expect(renderOnPage().page.querySelector(".printSlug")).toBeNull();
+    } finally {
+      usePathname.mockRestore();
+    }
+  });
 });

@@ -27,7 +27,12 @@ import { PlayingCard } from "./PlayingCard";
 interface Verdict {
   correct: boolean;
   text: string;
+  /** An extra line for a play worth a remark. Listed in docs/EASTER_EGGS.md. */
+  note?: string;
 }
+
+const SPLIT_TENS_NOTE =
+  "Splitting tens gets a look from everyone at the table, and I'd have kept the 20.";
 
 interface SessionTally {
   decisions: number;
@@ -135,7 +140,12 @@ export function TableView({
       correct: tally.correct + (action === best ? 1 : 0),
       units: tally.units + roundUnits(next),
     }));
-    setVerdict(verdictFor(decision.situation, action, best));
+    const splitTens =
+      action === "split" && current.hands[current.active].cards.every((card) => cardValue(card) === 10);
+    setVerdict({
+      ...verdictFor(decision.situation, action, best),
+      ...(splitTens ? { note: SPLIT_TENS_NOTE } : null),
+    });
     setRound(next);
     setHintShown(false);
   }
@@ -235,6 +245,7 @@ export function TableView({
             {verdict.text}
           </p>
         ) : null}
+        {verdict?.note ? <p className="bj-hint">{verdict.note}</p> : null}
         {current && current.results ? (
           <p className="bj-result">
             {current.hands
