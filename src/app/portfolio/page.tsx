@@ -15,7 +15,7 @@ export const metadata = constructMetadata({
   description:
     "The four projects I'd show first and the two jobs the product work came from, with the decisions behind them.",
   canonicalUrl: "/portfolio",
-  dateModified: "2026-10-19",
+  dateModified: "2026-12-11",
 });
 
 export default function PortfolioPage() {

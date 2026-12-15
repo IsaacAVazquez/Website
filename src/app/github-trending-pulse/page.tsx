@@ -65,7 +65,7 @@ export default async function GitHubTrendingPulsePage({
         data={{
           name: "GitHub Trending Repositories and Star Velocity Dataset",
           description:
-            "Daily snapshot of trending open-source software repositories across programming languages and topics, tracking star gain, growth velocity, and community engagement.",
+            "Daily snapshot of trending public software repositories across programming languages and topics, tracking star gain, growth velocity, and community engagement.",
           url: "https://isaacvazquez.com/github-trending-pulse",
           keywords: [
             "GitHub trending",

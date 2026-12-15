@@ -10,7 +10,7 @@ export const metadata = constructMetadata({
   description:
     "Compare frontier models by pricing, context window, and listed capabilities. Estimate monthly text-token costs for your workload and save model comparisons in your browser.",
   canonicalUrl: "/frontier-models",
-  dateModified: laterDate(frontierModelsSnapshot.generatedAt.slice(0, 10), "2026-10-24"),
+  dateModified: laterDate(frontierModelsSnapshot.generatedAt.slice(0, 10), "2026-12-11"),
 });
 
 interface FrontierModelsPageProps {
@@ -65,7 +65,7 @@ export default async function FrontierModelsPage({
         data={{
           name: "Frontier AI Models Comparison and Pricing Dataset",
           description:
-            "Curated, editorially maintained benchmark dataset tracking frontier large language models across pricing tiers, context window capacity, modality coverage, and reasoning support.",
+            "Curated, editorially maintained dataset tracking frontier large language models across pricing tiers, context window capacity, modality coverage, and reasoning support.",
           url: "https://isaacvazquez.com/frontier-models",
           keywords: [
             "foundation models",

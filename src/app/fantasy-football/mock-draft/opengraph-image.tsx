@@ -12,7 +12,7 @@ export default function Image() {
     eyebrow: "Draft Tools",
     title: "Mock Draft Room",
     description:
-      "Practice a full snake draft against the consensus board before the real room starts.",
+      "Practice the early rounds of a draft against the consensus board before the real room starts.",
     accent: "amber",
     footer: "isaacvazquez.com/fantasy-football/mock-draft",
   });

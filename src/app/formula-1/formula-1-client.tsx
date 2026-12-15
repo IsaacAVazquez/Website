@@ -732,8 +732,8 @@ export function Formula1Client({ initialState, summary, initialMeeting, raceResu
     <header className={styles.titleRow}>
       <h1 className={styles.title}>Formula 1 Pulse</h1>
       <p className={styles.standfirst}>
-        The {summary.season} championship as a timing tower, with the next Grand Prix beside it and
-        every race weekend a click away.
+        The {summary.season} championship as a timing tower, with the next or latest Grand Prix beside
+        it and every race weekend a click away.
       </p>
       {hasData ? <p className={styles.status}>{statusLine}</p> : null}
     </header>

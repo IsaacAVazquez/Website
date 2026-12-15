@@ -211,7 +211,7 @@ function buildReason(
     );
   } else if (matchesField) {
     parts.push(
-      `The math lands where the room will land. ${formatScore(recommended)} for ${favorite} is the modal score and the best expected points, so there's nothing to gain by diverging.`,
+      `The best pick here is also the score the pool is most likely to pick. ${formatScore(recommended)} for ${favorite} is the modal score and the best expected points, so there's nothing to gain by diverging.`,
     );
   } else if (risk.derivedPosture === "chase" && recommended.fieldShare <= 0.05) {
     parts.push(

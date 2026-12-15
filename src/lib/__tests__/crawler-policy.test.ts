@@ -130,12 +130,13 @@ describe("SEO page sitemap freshness", () => {
   // the résumé were each set as one object (the proof, the reply card, and
   // the sheet on the press bed) with new copy on all three. Home's copy last
   // changed on 2026-10-21, the date of the last commit to Catalog97Home.tsx.
+  // The portfolio's case study copy last changed on 2026-12-11.
   it.each([
     ["/", "2026-10-21T00:00:00.000Z"],
     ["/about", "2026-10-19T00:00:00.000Z"],
     ["/contact", "2026-10-19T00:00:00.000Z"],
     ["/resume", "2026-10-19T00:00:00.000Z"],
-    ["/portfolio", "2026-10-09T00:00:00.000Z"],
+    ["/portfolio", "2026-12-11T00:00:00.000Z"],
   ])("records the latest copy change for %s", (pathname, lastmod) => {
     const entry = getPublicSitemapEntries().find(
       ({ loc }: { loc: string }) => loc === pathname
@@ -175,7 +176,7 @@ describe("SEO page sitemap freshness", () => {
     );
 
     expect(entry).toMatchObject({
-      lastmod: "2026-10-26T00:00:00.000Z",
+      lastmod: "2026-12-11T00:00:00.000Z",
       changefreq: "weekly",
       priority: 0.8,
     });

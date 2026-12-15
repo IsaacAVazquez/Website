@@ -229,7 +229,7 @@ export function WorldCupClient({
     : null;
 
   const standfirst =
-    "I wanted the last World Cup laid out the way a bracket poster reads after the final whistle, from every knockout round to the trophy and back down to the group tables.";
+    "I wanted the 2026 World Cup laid out the way a bracket poster reads after the final whistle, from every knockout round to the trophy and back down to the group tables.";
   const hostNations = venuesByCountry.map(([country]) => country);
   const hostLine =
     hostNations.length > 1

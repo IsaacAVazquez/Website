@@ -279,7 +279,7 @@ export const DEAL_TACTICS: DealTactic[] = [
     id: "ground-fx",
     category: "ground",
     title: "Stop losing money on foreign exchange",
-    body: "Foreign transaction fees and bad airport exchange rates quietly tax a whole trip. A no-foreign-fee card for purchases and a low-cost transfer service or fee-free debit card for cash will save a few percent on everything you spend abroad. It is not glamorous, but on a long trip it adds up to a real number.",
+    body: "Foreign transaction fees and bad airport exchange rates add a few percent to almost everything you buy on a trip. A no-foreign-fee card for purchases and a low-cost transfer service or fee-free debit card for cash will save a few percent on everything you spend abroad. It is not glamorous, but on a long trip it adds up to a real number.",
     impact: "low",
   },
 ];

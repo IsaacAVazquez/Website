@@ -4,9 +4,9 @@
 
 Isaac Vazquez is a second-year MBA candidate at UC Berkeley Haas, Class of 2027, looking for a full-time role in product management, product marketing, or program management that starts after he graduates in May 2027, and he is interested in consumer tech broadly. At Civitech, a campaign software company, his QA role grew into product work, and he owned the product vision for the TextOut texting platform, led a pricing initiative that generated $4M in additional revenue in 2024, and helped launch RunningMate. In summer 2026 he was the MBA growth intern at Juno, a fintech company that negotiates group rates on student loans. He is a Consortium Fellow and MLT Professional Development Fellow, and he builds and maintains the tools on this site.
 
-Last reviewed: 2026-11-24
+Last reviewed: 2026-12-11
 
-Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their canonical routes. The on-site `/search` page is a lightweight navigation layer over a limited, mostly hand-maintained index. Most dashboards read a committed snapshot that a scheduled job refreshes, so each one shows where its numbers came from and when.
+Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their canonical routes. The on-site `/search` page matches words across the published articles, the project case studies, and a hand-kept list of the other pages, and it does not search dashboard data. Most dashboards read a committed snapshot that a scheduled job refreshes, so each one shows where its numbers came from and when.
 
 ## Profile
 
@@ -60,7 +60,7 @@ Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their cano
 - [News Pulse](https://isaacvazquez.com/news-pulse): RSS-backed media analytics for coverage patterns, topic frequency, and lightweight sentiment across major outlets.
 - [Full-Time Job Search Tracker](https://isaacvazquez.com/mba-internship-notifications): Dashboard polling public tech company job boards for full-time business roles across product, PMM, strategy, operations, growth, finance, chief of staff, and MBA leadership programs, with an application pipeline and fit scoring.
 - [Score Pools](https://isaacvazquez.com/score-pools): Exact-score prediction engine for soccer fixtures, using odds de-vig and a market-calibrated Dixon-Coles scoreline model with an expected-points optimizer.
-- [Score Pools Tracker](https://isaacvazquez.com/score-pools/tracker): Live match tracker and score-pool entry management with points progression and leaderboard context.
+- [Score Pools Tracker](https://isaacvazquez.com/score-pools/tracker): Running score tracker for exact-score pools, with submitted picks scored against results, cumulative totals, and rival comparisons.
 
 ## Sports and event dashboards
 
@@ -88,7 +88,7 @@ Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their cano
 - [Wine Cellar](https://isaacvazquez.com/wine-cellar)
 - [Blackjack Trainer](https://isaacvazquez.com/blackjack-trainer)
 - [Museum Log](https://isaacvazquez.com/museum-log)
-- [Arcade](https://isaacvazquez.com/arcade): Retro web games built with React and HTML5 Canvas.
+- [Arcade](https://isaacvazquez.com/arcade): Reactor, a synthwave reflex game built into the site as a style experiment.
 
 ## Writing topics
 
@@ -116,7 +116,7 @@ Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their cano
 - [Building the Pulse Dashboards as One Product System, Not a Pile of Pages](https://isaacvazquez.com/writing/building-the-pulse-dashboard-family)
 - [Building News Pulse to Compare How Major Outlets Cover the Same Story](https://isaacvazquez.com/writing/building-news-pulse-dashboard)
 - [Building a GitHub Trending Dashboard That Is Not Just a Leaderboard](https://isaacvazquez.com/writing/building-a-github-trending-dashboard)
-- [Building a BART Dashboard That Answers One Question: Is a Train Coming](https://isaacvazquez.com/writing/building-a-bart-transit-dashboard)
+- [Building a BART Dashboard That Answers One Question: Is a Train Coming?](https://isaacvazquez.com/writing/building-a-bart-transit-dashboard)
 - [Building SpaceX Mission Control to Turn Public Launch Data Into a Mission Board](https://isaacvazquez.com/writing/building-spacex-mission-control)
 
 ## Expertise

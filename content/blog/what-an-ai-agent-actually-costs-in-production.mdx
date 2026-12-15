@@ -2,7 +2,7 @@
 title: "What an AI Agent Actually Costs in Production, From Someone Who Pays the Bills"
 excerpt: "An AI agent makes repeated model calls as it works through a task, so its cost depends on the number of steps, the context carried into each call, and retries. I look at those costs per completed task, along with caching and limits on how long a run can continue."
 publishedAt: "2026-05-14"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI Agents", "AI Costs", "Model Economics", "Agentic AI", "Unit Economics", "Inference Costs", "AI Products", "Token Pricing"]
 featured: false
@@ -20,7 +20,7 @@ There is a conversation that keeps repeating between finance teams and product t
 
 The core issue is that an agent is a loop, while a chat completion is one model call with a bounded input and output that per-token math describes fine. An agent reads context, calls a tool, reads the result, decides, calls another tool, and iterates until done, and every iteration re-sends an expanding context window. Two things about that loop break naive cost models. The iteration count is variable and unbounded by anything except your configuration, and the context grows as the loop runs, which means cost per step rises through the task. A task that takes three steps and a task that takes thirty are the same product feature with an order of magnitude between their costs, and you mostly do not control which one a given user request turns out to be.
 
-What I found instrumenting my own workflows is that the distribution of cost across tasks is heavily skewed. The median agent run is cheap and getting cheaper, exactly as the falling token prices promise. The tail is where the money goes, in the run that hits a confusing error and retries its way through forty steps, the research task that pulls in ten large documents and then carries them through every subsequent call, and the loop that gets stuck and burns its entire step budget before failing. A small fraction of runs routinely accounts for the majority of spend, which means your average cost per task is nearly useless for forecasting and your tail behavior is everything. Budgeting agents on average cost leaves out the runs that make up most of the bill.
+What I found instrumenting my own workflows is that the distribution of cost across tasks is heavily skewed. The median agent run is cheap and getting cheaper, exactly as the falling token prices promise. The tail is where the money goes, in the run that hits a confusing error and retries its way through forty steps, the research task that pulls in ten large documents and then carries them through every subsequent call, and the loop that gets stuck and burns its entire step budget before failing. A small fraction of runs routinely accounts for the majority of spend, which means the cost of a typical task is nearly useless for forecasting and your tail behavior is everything. Budgeting agents on the cost of a typical run leaves out the runs that make up most of the bill.
 
 ## The levers that actually move the bill
 
@@ -32,7 +32,7 @@ Model routing is second. The instinct to run the whole agent on the frontier mod
 
 Context discipline is third, and it compounds with both of the above. Every tool result you let into the window gets paid for on every subsequent step, so verbose tool output keeps costing you for the rest of the task. Summarizing or truncating results before they enter the loop, and compacting history as tasks run long, attacks the quadratic-ish growth that makes long runs disproportionately expensive. This is the same context engineering work that improves output quality, so the changes that make an agent cheaper are mostly the same ones that make it better.
 
-And then there are step budgets, which I think of as a requirement for running an agent at all. Every production agent needs a hard ceiling on iterations and spend per task, because an agent without one can fail by running a stuck loop that keeps billing with no upper bound. Set the ceiling, log what hits it, and treat every budget-exhausted run as a defect to investigate, because the tail of your cost distribution is made entirely of these.
+And then there are step budgets, which I think of as a requirement for running an agent at all. Every production agent needs a hard ceiling on iterations and spend per task, because an agent without one can fail by running a stuck loop that keeps billing with no upper bound. Set the ceiling, log what hits it, and treat every budget-exhausted run as a defect to investigate, because these runs sit at the far end of your cost distribution.
 
 Where does this leave the unit economics question? In a much better place than the panicked version of the conversation suggests, honestly. Falling token prices are real, caching is real, routing is real, and an agent feature that was uneconomic eighteen months ago is frequently viable now with the same architecture and a quarter of the cost. What has not arrived, and what I would stop waiting for, is the version where costs are low enough that you can stop thinking about them. Agents convert money into iteration, and products built on them need someone who understands the loop well enough to know which iterations are worth buying. That judgment is the product job now.
 

@@ -2,7 +2,7 @@
 title: "Building Decision Lab to Force a Plain Ship, Test, or Hold Call"
 excerpt: "I built Decision Lab to keep impact, confidence, effort, and reversibility separate, then collapse them into one explicit recommendation instead of a vague conviction."
 publishedAt: "2026-06-05"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Product Management"
 tags: ["Product Management", "Decision Making", "Prioritization", "Product Strategy", "Next.js", "Decision Support"]
 featured: false
@@ -37,7 +37,7 @@ Decision Lab refuses to let you compress. It asks you to score impact, confidenc
 
 If I had to name the single most underweighted variable in product decisions, it is reversibility, and that is why I gave it equal billing. We spend enormous energy arguing about impact and almost none asking whether a bet is a one-way door or a revolving one. That asymmetry is backwards. A cheap, reversible bet with decent upside should usually just ship, because the cost of being wrong is small and the cost of deliberating is real. An expensive, irreversible bet with the same headline impact deserves a much harder look, because being wrong is permanent and slow to recover from.
 
-Once reversibility sits next to impact as its own number, the conversation changes shape. People stop asking only "how big is this" and start asking "and what happens if we are wrong." That second question is where most of the actual risk lives, and surfacing it explicitly is half of what the tool is for. Two bets with identical impact scores can earn opposite verdicts, and the reason is right there in the reversibility column instead of buried in someone's gut.
+Once reversibility sits next to impact as its own number, the conversation changes shape. People stop asking only "how big is this" and start asking "and what happens if we are wrong." That second question is where most of the actual risk lives, and surfacing it explicitly is half of what the tool is for. Two bets with identical impact scores can still earn different verdicts, one step apart, and the reason can sit right there in the reversibility column where everyone can see it.
 
 ## A deterministic model, not a black box
 
@@ -47,6 +47,6 @@ To make the tool useful out of the box, it ships with six presets that stand in 
 
 ## What it is really for
 
-Decision Lab does not make decisions for you, and I would be suspicious of any tool that claimed to. What it does is force the plain call at the end, ship or test or hold, after making you look honestly at the parts that the usual conversation blurs together. The verdict is the easy part. The discipline of keeping impact, confidence, effort, and reversibility separate long enough to actually weigh them is the hard part, and it is the part most teams skip.
+Decision Lab leaves the decision with you, and I would be suspicious of any tool that claimed to take it, but it does force the plain call at the end, ship or test or hold, after making you look honestly at the parts that the usual conversation blurs together. The verdict is the easy part. The discipline of keeping impact, confidence, effort, and reversibility separate long enough to actually weigh them is the hard part, and it is the part most teams skip.
 
-This is the same instinct behind the other tools I build, which is that good tools reduce decision fatigue before they add decision power. Decision Lab is trying to keep you from arguing yourself into a one-way door because the upside sounded exciting, and it makes no claim to be smarter than you. You can open it at [Decision Lab](/decision-lab), and the fastest way to understand it is to load a preset, then drag the reversibility input and watch how the recommendation shifts even when the impact stays the same. If you want an adjacent read, [Building an Investment Research Platform That Prefers Clarity Over Spreadsheet Sprawl](/writing/building-an-investment-research-platform) is the same argument about making a decision workspace legible, applied to investing instead of product bets.
+This is the same instinct behind the other tools I build, which is that good tools reduce decision fatigue before they add decision power. Decision Lab is trying to keep you from arguing yourself into a one-way door because the upside sounded exciting, and it makes no claim to be smarter than you. You can open it at [Decision Lab](/decision-lab), and the fastest way to understand it is to load the onboarding refresh or pipeline hardening preset, then drag the reversibility input and watch the recommendation move between ship and test even when the impact stays the same. If you want an adjacent read, [Building an Investment Research Platform That Prefers Clarity Over Spreadsheet Sprawl](/writing/building-an-investment-research-platform) is the same argument about making a decision workspace legible, applied to investing instead of product bets.

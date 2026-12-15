@@ -5,9 +5,9 @@ import { RecipeFinderClient } from "./recipe-finder-client";
 export const metadata = constructMetadata({
   title: "Recipe Finder",
   description:
-    "Ingredient-based search over a set of recipes I added by hand. Add the ingredients you have on hand and surface recipes you can actually cook tonight, ranked by pantry match.",
+    "Ingredient-based search over recipes Isaac added by hand. Add what you have on hand and see what you can cook tonight, ranked by pantry match.",
   canonicalUrl: "/recipe-finder",
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-11",
 });
 
 export default function RecipeFinderPage() {

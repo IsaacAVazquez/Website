@@ -2,7 +2,7 @@
 title: "Building an Investment Research Platform That Prefers Clarity Over Spreadsheet Sprawl"
 excerpt: "I built an investment research workspace because my own research workflow was scattered across too many tabs. Here's what I decided to include, what I left out, and why."
 publishedAt: "2026-04-02"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Fintech Product"
 tags: ["Investment Research", "Fintech Product", "Portfolio Tracking", "Equity Analysis", "Financial Data", "Next.js", "Product Design"]
 featured: false
@@ -35,7 +35,7 @@ That combination creates a failure mode that is easy to miss, which is that you 
 
 ## Why the product uses curated snapshots
 
-One of the earliest product decisions was to avoid pretending this needed to be a tick-by-tick trading terminal. The platform is built around curated company snapshots, valuation panels, price history, and financial statement views. That structure matters because the highest-value research questions usually do not require every possible data point in real time. They require trustworthy context with clear fallbacks.
+One of the earliest product decisions was to avoid pretending this needed to be a tick-by-tick trading terminal. The platform is built around curated company snapshots, valuation panels, price history, and financial statement views. That structure matters because the highest-value research questions usually require trustworthy context with clear fallbacks more than they require every possible data point in real time.
 
 That is why the product leans on a curated symbol set and snapshot-backed research rather than an unlimited search surface. It narrows the scope enough to keep the experience reliable while still giving the user a strong research loop. The research experience is more stable because every symbol can be shaped into the same interface, the UI can emphasize interpretation instead of raw data dumping, and the system can degrade more gracefully when a data source is incomplete. In other words, curation is part of the product strategy here.
 

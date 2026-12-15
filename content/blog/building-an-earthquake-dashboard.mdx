@@ -2,7 +2,7 @@
 title: "Building an Earthquake Dashboard That Turns a Firehose Into a Calm Read"
 excerpt: "I built Earthquake Pulse to make the planet's last day of seismic activity legible without juggling raw USGS feeds. Here is what I chose to show and why it stays calm."
 publishedAt: "2026-06-15"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Data Product"
 tags: ["Earthquakes", "USGS", "Data Visualization", "Snapshot Driven", "Next.js", "Dashboard", "Geoscience"]
 featured: false
@@ -32,7 +32,7 @@ The ground is more active than most people realize. On an ordinary day the plane
 
 ## The firehose problem
 
-The USGS feeds cover everything, from a magnitude 1.2 tremor that nobody felt to a major event that made the news, and they update constantly. That completeness is exactly what makes the raw feed a poor place to start if you are a person rather than a pipeline. A list of three hundred events sorted by time tells you very little, because the magnitude 2 that just happened sits above the magnitude 6 from an hour ago, and the eye has no easy way to separate signal from noise. Most people do not want every event. They want a fast read on three questions, which are what is recent, what is significant, and where activity is concentrated, and the raw feed answers none of those three on its own.
+The USGS feeds cover everything, from a magnitude 1.2 tremor that nobody felt to a major event that made the news, and they update constantly. That completeness is exactly what makes the raw feed a poor place to start if you are a person rather than a pipeline. A list of three hundred events sorted by time tells you very little, because the magnitude 2 that just happened sits above the magnitude 6 from an hour ago, and the eye has no easy way to separate signal from noise. Rather than every event, most people want a fast read on three questions, which are what is recent, what is significant, and where activity is concentrated, and the raw feed answers none of those three on its own.
 
 So the product is organized around exactly those three reads. Earthquake Pulse pulls from the public USGS GeoJSON feeds, specifically the all_day stream for recent activity, the 2.5_week stream for context, and the significant_month stream for the events that stand out most, and it reshapes that into a recent view, a significant view, and a regions view. The regions view is the one I am most attached to, because concentration is the part of seismic activity that a flat list hides completely. A cluster of small quakes in one place can be the more interesting story than a single larger event somewhere remote, and you only see that if the interface groups by where the ground is busy.
 
@@ -52,6 +52,6 @@ One detail I am happy with is that opening a single quake requires no extra fetc
 
 ## What it taught me
 
-The lesson I keep relearning across these projects is that the hard part of a data product is rarely access. The USGS gives the data away freely and reliably. The hard part is editorial, which is deciding what to surface, what to suppress, and what tone to set so the output is legible rather than overwhelming. A firehose becomes a product once it has a point of view. With Earthquake Pulse the point of view is that most people want a calm, fast read on recent, significant, and concentrated activity, and once I committed to that, every other decision got easier. The data was always there, and the work was making it quiet enough to actually read.
+The lesson I keep relearning across these projects is that the hard part of a data product is usually editorial rather than access, since the USGS gives the data away freely and reliably, and the editorial part is deciding what to surface, what to suppress, and what tone to set so the output is legible rather than overwhelming. A firehose becomes a product once it has a point of view. With Earthquake Pulse the point of view is that most people want a calm, fast read on recent, significant, and concentrated activity, and once I committed to that, every other decision got easier. The data was always there, and the work was making it quiet enough to actually read.
 
 You can explore the full thing at [Earthquake Pulse](/earthquake-pulse). The quickest way to understand the design is to start on the recent view, switch to significant to see what stands out, then open regions to see where the ground is busiest, and watch how the same calm frame holds across all three. If you want to see how the snapshot pattern looks for a live sporting event instead, the [World Cup dashboard breakdown](/writing/building-a-world-cup-dashboard) walks through the same reliability tradeoffs.

@@ -2,7 +2,7 @@
 title: "Interchange IQ: Building a Payment Fee Analyzer Around Real Processor Economics"
 excerpt: "I built Interchange IQ to make payment processor comparisons actually legible. It models flat-rate vs. interchange-plus pricing using published interchange data, card mix, and breakeven logic."
 publishedAt: "2026-04-02"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Payments"
 tags: ["Payments", "Interchange", "Fintech Product", "Pricing", "Processor Economics", "Product Strategy", "Next.js"]
 featured: false
@@ -41,13 +41,13 @@ What a merchant needs is a model they can manipulate.
 
 The core product decision was to make the calculator legible from first principles. Interchange IQ uses representative published interchange values and public processor pricing assumptions to show where the costs actually come from. That matters because a comparison tool is much more useful when you can see the difference between network economics, processor markup, volume sensitivity, and ticket-size sensitivity in the same view.
 
-This keeps the product grounded in real payments structure instead of turning it into a black-box recommendation engine. It does not try to predict every custom contract. It gives you a way to understand the shape of the decision and the conditions that change it.
+This keeps the product grounded in real payments structure instead of turning it into a black-box recommendation engine. It gives you a way to understand the shape of the decision and the conditions that change it, without trying to predict every custom contract.
 
 ## The product decisions that shaped it
 
 Card mix is where processor comparisons start to become real. A business with a heavy debit profile behaves very differently from one with a premium credit and Amex-heavy mix. Showing only a headline rate would flatten that difference and make the tool less honest. That is why Interchange IQ lets you adjust monthly processing volume, average transaction size, credit-card share, and Amex share within the credit mix. Those inputs turn the product from a static comparison table into a working model.
 
-I also wanted to compare flat-rate and interchange-plus on the same surface rather than implicitly arguing for one before showing the math. Interchange IQ places both options side by side so you can see when simplicity is worth paying for and when it becomes too expensive. A smaller operator may decide flat rate is still the right answer. A larger operator may realize the markup on interchange-plus becomes compelling once volume rises or average ticket size increases.
+I also wanted to compare flat-rate and interchange-plus on the same surface rather than implicitly arguing for one before showing the math. Interchange IQ shows the flat-rate processors first, and once you turn on the assumed custom contracts for online checkout it places both options side by side so you can see when simplicity is worth paying for and when it becomes too expensive. A smaller operator may decide flat rate is still the right answer. A larger operator may realize the markup on interchange-plus becomes compelling once volume rises or average ticket size increases.
 
 The cheapest option at one ticket size is not necessarily the cheapest option at another, which is why the tool includes breakeven logic. A single "best processor" label is too shallow. The better question is at what point the economic logic flips. Breakeven analysis teaches you how the market works, which is more useful than any one output from the calculator. For how I think about pricing as product work more broadly, see [Treating Pricing as Product Work, Not a Finance-Only Exercise](/writing/pricing-strategy-initiative).
 
@@ -63,7 +63,7 @@ I made a deliberate call to cover major processors and representative rate assum
 
 Payments is a strong product-design domain because so much of the value comes from making complexity legible. The most important lesson here was that comparison products work best when they help users build intuition as well as produce outputs. The breakeven model, the card-mix controls, and the flat-rate versus interchange-plus framing all push in that direction.
 
-I came away believing that users of fintech products do not always need every edge case modeled. They need enough structure to see how the economics behave and enough clarity to make a better decision than they would have made with marketing pages alone.
+I came away believing that users of fintech products need enough structure to see how the economics behave and enough clarity to make a better decision than they would have made with marketing pages alone, more than they need every edge case modeled.
 
 ## Try the live product
 

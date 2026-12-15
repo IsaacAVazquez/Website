@@ -570,8 +570,7 @@ export function EarthquakeClient({
         <header className="eq-head">
           <h1 className="eq-title">Earthquake Pulse</h1>
           <p className="eq-standfirst">
-            The planet&apos;s last day of shaking, from what just moved, to what was big enough to
-            matter, to where the ground is busiest.
+            Earthquakes around the world, from what moved in the past 24 hours, to the significant quakes of the past 30 days, to the regions that were busiest over the past seven days.
           </p>
         </header>
         <a className="pw-jump" href="#saved-places">Check earthquakes near a saved place</a>

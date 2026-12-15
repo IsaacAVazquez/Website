@@ -2,7 +2,7 @@
 title: "Reasoning Model Economics: When Opus Is Worth It and When Sonnet Does the Job"
 excerpt: "The more expensive model is usually better, so the question is whether the task actually needs what it adds, and that is a less obvious call than most people realize."
 publishedAt: "2026-04-07"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Technology"
 tags: ["AI", "Product Management", "Software Architecture", "AI Infrastructure", "Developer Tools"]
 featured: false
@@ -69,7 +69,7 @@ If the answer is the former, I lean toward a frontier model. If it is the latter
 
 For production systems, the right pattern is usually to use a fast, cheap model as the default and escalate to a frontier model only when a confidence threshold or quality signal suggests the task needs more capability. This requires building a routing layer, which has its own costs, but those costs amortize well at any meaningful usage volume.
 
-For interactive tools and assistants, I generally default to a mid-tier model and let users escalate to a frontier model explicitly when they need it. The latency and cost of running everything through a frontier model does not produce proportionally better outcomes for the distribution of tasks people actually send.
+For interactive tools and assistants, I generally default to a mid-tier model and let users escalate to a frontier model explicitly when they need it. The latency and cost of running everything through a frontier model do not produce proportionally better outcomes for the distribution of tasks people actually send.
 
 ## What I think people get wrong about this
 

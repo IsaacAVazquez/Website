@@ -1,8 +1,8 @@
 ---
 title: "Prompt Injection Is a Product Problem, Not Just a Security Problem"
-excerpt: "Every team shipping agents treats prompt injection as something the security review will catch. I think that framing guarantees it ships. The realistic defenses are product decisions about what an agent is allowed to do, and those decisions belong to the people designing the product."
+excerpt: "Most of the teams I watch shipping agents treat prompt injection as something the security review will catch. I think that framing guarantees it ships. The realistic defenses are product decisions about what an agent is allowed to do, and those decisions belong to the people designing the product."
 publishedAt: "2026-05-06"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI Security", "Prompt Injection", "AI Agents", "Agentic AI", "Product Management", "AI Risk", "LLM Security"]
 featured: false
@@ -34,4 +34,4 @@ The objection is obvious. Human-in-the-loop friction is exactly what agents were
 
 So where does that leave the division of labor? Security teams should absolutely keep doing what they do, red-teaming the agents, monitoring for anomalous tool use, tracking the research. But if you are a PM shipping an agent, the highest-leverage security work available to anyone in the building is sitting in your spec. Which sources does it read, which systems can it touch, which actions are autonomous, what is the blast radius when, not if, something gets through. Those questions cannot be retrofitted by a security review in week eleven, because by then the answers are load-bearing features. Ask them in week one, while they are still cheap. The teams treating injection as someone else's patch to wait for are going to keep shipping the lethal triangle and calling it a productivity feature. I would rather ship the agent whose worst day is survivable.
 
-That autonomy boundary is also the core of [Where AI Agent Delegation Actually Breaks Down](/writing/ai-agent-delegation-failure-modes). For the broader product review, [How I Evaluate an Agentic AI Product](/writing/evaluate-agentic-ai-product-pm-framework) turns the same questions into an operating checklist before a team commits to production.
+That autonomy boundary is also the core of [Where AI Agent Delegation Actually Breaks Down](/writing/ai-agent-delegation-failure-modes). For the broader product review, [How I'd Evaluate an Agentic AI Product](/writing/evaluate-agentic-ai-product-pm-framework) turns the same questions into an operating checklist before a team commits to production.

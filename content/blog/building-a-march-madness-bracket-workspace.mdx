@@ -2,7 +2,7 @@
 title: "Building a March Madness Workspace That Keeps the Original Picks"
 excerpt: "How I organized bracket picks, rankings, seed comparisons, injuries, and travel assumptions into a dated workspace that can be reviewed after the tournament."
 publishedAt: "2026-09-29"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Sports Analytics"
 tags: ["College Basketball", "Product Design", "Sports Analytics"]
 featured: false
@@ -33,6 +33,6 @@ The data is stored with the project as a fixed analysis. The page records March 
 
 The travel model needs particular care in that review. The page assigns percentage penalties to time zone changes and uses those assumptions in its matchup explanations. I would read those percentages as inputs to my bracket argument. They are not calibrated win probabilities, and displaying them beside published rankings does not give them the same evidentiary basis. A precise number can make a judgment look more established than it is, so I want to keep that distinction explicit here.
 
-The seed comparison has a different purpose. It puts the assigned seed beside an expected seed and a written explanation of the difference. That makes it easier to see when my argument depends on a team being stronger or weaker than its tournament placement suggests. Rankings, injuries, and travel can then be read as separate reasons supporting a pick, with room to disagree about their importance.
+The seed comparison has a different purpose. It puts the assigned seed beside the team's expected and actual places on the S-curve, with the gap between the two. That makes it easier to see when my argument depends on a team being stronger or weaker than its tournament placement suggests. Rankings, injuries, and travel can then be read as separate reasons supporting a pick, with room to disagree about their importance.
 
 The [original bracket article](/writing/2026-march-madness-bracket-analysis) contains the tournament argument, and the [postmortem](/writing/2026-march-madness-postmortem) revisits it. This build is about keeping that reasoning accessible across both moments. I think a prediction workspace earns more trust when someone can return to the original claim and compare it with the later explanation.

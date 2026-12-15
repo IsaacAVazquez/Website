@@ -8,7 +8,7 @@ export const MARCH_MADNESS_UPDATED_AT = "2026-03-17";
 // The page's last change. The tournament results were added below on
 // 2026-09-28, the page took its own design on 2026-10-12, and Avg and Rk
 // were derived from the eight system columns on 2026-10-26.
-export const MARCH_MADNESS_MODIFIED_AT = "2026-11-23";
+export const MARCH_MADNESS_MODIFIED_AT = "2026-12-11";
 export const MARCH_MADNESS_UPDATED_LABEL = "Picks made March 17, 2026";
 export const MARCH_MADNESS_THESIS =
   "The edge in this bracket comes from time zones and seed errors on top of the chalk.";
@@ -246,7 +246,7 @@ export const BRACKET: Record<"east" | "west" | "south" | "midwest", RegionData> 
     ],
     r2: [
       { t1: "Arizona", t2: "Utah St.", w: 1, tags: [] },
-      { t1: "Arkansas", t2: "Wisconsin", w: 1, tags: ["Arkansas KP#14"] },
+      { t1: "Arkansas", t2: "Wisconsin", w: 1, tags: ["Arkansas KP#15"] },
       { t1: "Gonzaga", t2: "BYU", w: 1, tags: ["Gonzaga Trapezoid"] },
       { t1: "Purdue", t2: "Missouri", w: 1, tags: [] },
     ],
@@ -306,7 +306,7 @@ export const BRACKET: Record<"east" | "west" | "south" | "midwest", RegionData> 
       { t1: "Michigan", t2: "Alabama", w: 1, tags: ["Michigan −2% still better. Alabama 356th defense"] },
       { t1: "Iowa St.", t2: "Virginia", w: 1, tags: ["Virginia −2% ET→CT final"] },
     ],
-    e8: { t1: "Michigan", t2: "Iowa St.", w: 1, note: "Michigan to Final Four. KP#3 vs KP#8. Michigan defense (#2 nationally, 91.0 adj eff.) is decisive." },
+    e8: { t1: "Michigan", t2: "Iowa St.", w: 1, note: "Michigan to Final Four. KP#3 vs KP#6. Michigan defense (#2 nationally, 91.0 adj eff.) is decisive." },
   },
 };
 
@@ -353,7 +353,7 @@ export const PICKS: PickEntry[] = [
     round: "R1",
     region: "West",
     pick: "Missouri over Miami FL",
-    reason: "Miami FL ET→CT −2% final broadcast slot · St. Louis is Miami's home turf on paper, not really",
+    reason: "Miami FL ET→CT −2% final broadcast slot · St. Louis is a home-state site for Missouri",
     body: "Miami FL (Coral Gables, Eastern) travels to St. Louis (Central) in the final broadcast slot, triggering the 2% westward penalty. Missouri (Columbia, MO) is Central, zero penalty at a home-state site. This is the smallest flip in the bracket at just 2%, but Miami FL's blended analytics rank (#31) vs Missouri's (#46) was already close enough for the penalty to decide it.",
   },
   {
@@ -372,7 +372,7 @@ export const PICKS: PickEntry[] = [
     region: "Midwest",
     pick: "Kentucky over Santa Clara",
     reason: "Santa Clara PT→CT −6% · two zones east · Kentucky ET travels to CT (west, not final slot, 0%)",
-    body: "Santa Clara (Silicon Valley, Pacific) travels two zones east to St. Louis (Central), eating a 6% output penalty with no mitigating factors. Kentucky (Lexington, Eastern) is actually traveling west to St. Louis, but since it's not the final broadcast slot, the westward rule doesn't trigger. Net: Santa Clara at −6%, Kentucky at 0%. The bracket has Kentucky winning this comfortably.",
+    body: "Santa Clara (Silicon Valley, Pacific) travels two zones east to St. Louis (Central), eating a 6% output penalty with no mitigating factors. Kentucky (Lexington, Eastern) is actually traveling west to St. Louis, but since it's not the final broadcast slot, the westward rule doesn't trigger. The net is Santa Clara at −6% and Kentucky at 0%. The bracket has Kentucky winning this comfortably.",
   },
   {
     group: "tz",
@@ -390,7 +390,7 @@ export const PICKS: PickEntry[] = [
     region: "South",
     pick: "Houston over Florida",
     reason: "Florida ET→CT −2% final slot · Houston home regional (0%) · KP#5 vs KP#4 · Florida fringe-trap",
-    body: "This is the biggest upset in the bracket and the most analytically loaded pick. Houston's regional site is literally their home city. They play Round 1/2 in Oklahoma City (CT, same zone), then the Elite Eight in Houston, TX (CT, still home). Zero accumulated TZ penalty through four rounds. Florida (Gainesville, Eastern) travels one zone west to Houston in what will be the final evening game, triggering the 2% westward penalty. The KenPom gap is razor thin: Florida is #4, Houston is #5 in the blended rankings. Florida is flagged as 'Fringe Trap, too fast' in the Trapezoid model. Houston's defense is elite (#5 adj. def. eff.). The TZ advantage plus defensive profile plus Trapezoid flag tips this to Houston.",
+    body: "This is the biggest upset in the bracket and the most analytically loaded pick. Houston's regional site is literally their home city. They play Round 1/2 in Oklahoma City (CT, same zone), then the Elite Eight in Houston, TX (CT, still home). Zero accumulated TZ penalty through four rounds. Florida (Gainesville, Eastern) travels one zone west to Houston in what will be the final evening game, triggering the 2% westward penalty. The gap is razor thin, with Florida at #4 and Houston at #5 in both KenPom and the blended rankings. Florida is flagged as 'Fringe Trap, too fast' in the Trapezoid model. Houston's defense is elite (#5 adj. def. eff.). The TZ advantage plus defensive profile plus Trapezoid flag tips this to Houston.",
   },
   {
     group: "analytics",
@@ -398,7 +398,7 @@ export const PICKS: PickEntry[] = [
     round: "R1",
     region: "East",
     pick: "St. John's over N. Iowa",
-    reason: "St. John's underseeded +3 · KP#15 as a 5-seed · N. Iowa is 68th in adjusted offensive efficiency",
+    reason: "St. John's underseeded +3 · blended #15 as a 5-seed · N. Iowa is 68th in adjusted offensive efficiency",
     body: "St. John's (Big East) is the 15th-best team in the blended multi-system rankings playing as a 5-seed, underseeded by 3 positions on the S-curve. Northern Iowa ranks 68th in adjusted offensive efficiency among the 68 tournament teams (worst in the field). This is a comfortable first-round win.",
   },
   {
@@ -407,7 +407,7 @@ export const PICKS: PickEntry[] = [
     round: "R2",
     region: "East",
     pick: "St. John's over Kansas",
-    reason: "St. John's underseeded +3 (KP#15) · Kansas overseeded −5 (KP#21 as 4-seed) · biggest seed error in the field",
+    reason: "St. John's underseeded +3 (blended #15) · Kansas overseeded −5 (KP#21 as 4-seed) · biggest overseeding among the top-4 seeds",
     body: "Kansas is overseeded by 5 positions on the S-curve, the largest overseeding error for a top-4 seed. The committee placed them 15th on the S-curve; analytics say 20th. St. John's, meanwhile, is underseeded by 3 (expected 15th, placed 18th). In reality these two teams are much closer to equals than the 4-vs-5 matchup implies, and St. John's has the better blended profile. Kansas exits in Round 2.",
   },
   {
@@ -416,8 +416,8 @@ export const PICKS: PickEntry[] = [
     round: "R2",
     region: "South",
     pick: "Vanderbilt to Sweet 16",
-    reason: "Most underseeded team in the field (+5 S-diff) · KP#12 playing as a 5-seed · beats Nebraska in R2",
-    body: "S-curve analysis from the Eisenberg Guide confirms Vanderbilt is the single most underseeded team in the entire 68-team field. Their expected S-curve position is 12th; the committee placed them 17th, nearly a full seed line of error. The blended multi-system rank is #13 overall (BPI 14, EM 14, KPI 9, NET 13, KenPom 12). They're a 5-seed with a 2-seed's analytics profile. Nebraska (their Round 2 opponent) is overseeded by 3 on the S-curve and has a worse blended rank. Vanderbilt reaches the Sweet 16 with high conviction.",
+    reason: "Tied for the most underseeded team outside the First Four (+5 S-diff) · KP#12 playing as a 5-seed · beats Nebraska in R2",
+    body: "S-curve analysis from the Eisenberg Guide has Vanderbilt tied with VCU as the most underseeded team outside the First Four. Their expected S-curve position is 12th; the committee placed them 17th, two seed lines lower. The blended multi-system rank is #13 overall (BPI 14, EM 14, KPI 9, NET 13, KenPom 12). They're a 5-seed with a 3-seed's S-curve position. Nebraska (their Round 2 opponent) is overseeded by 3 on the S-curve and has a worse blended rank. Vanderbilt reaches the Sweet 16 with high conviction.",
   },
   {
     group: "analytics",
@@ -435,7 +435,7 @@ export const PICKS: PickEntry[] = [
     region: "Midwest",
     pick: "Michigan over Alabama",
     reason: "Alabama 356th defense nationally · overseeded −3 · CT→ET −3% · Michigan #2 adj. def. eff.",
-    body: "Alabama allows 83.5 PPG, dead last (356th nationally) among all 68 tournament teams. For context, that's historically bad defense for a 4-seed in any era. They're also overseeded by 3 on the S-curve and absorb a −3% TZ penalty going to Tampa. Their offense is real (fastest pace, #3 adj. off. eff., Aden Holloway and Louis Philon are legitimate scorers) but Michigan's #2 adjusted defensive efficiency (91.0) is purpose-built to neutralize exactly that style. Alabama's run ends in the Sweet 16.",
+    body: "Alabama allows 83.5 PPG, dead last (356th nationally) among all 68 tournament teams. They're also overseeded by 3 on the S-curve and absorb a −3% TZ penalty going to Tampa. Their offense is real (fastest pace, #3 adj. off. eff., Aden Holloway and Louis Philon are legitimate scorers) but Michigan's #2 adjusted defensive efficiency (91.0) is purpose-built to neutralize exactly that style. Alabama's run ends in the Sweet 16.",
   },
   {
     group: "analytics",
@@ -452,8 +452,8 @@ export const PICKS: PickEntry[] = [
     round: "R2",
     region: "Midwest",
     pick: "Virginia over Tennessee",
-    reason: "Virginia #11 blended · underseeded +3 on S-curve · should be a 2-seed",
-    body: "Virginia is 11th in the blended multi-system rankings, and the S-curve analysis has them underseeded by 3 positions (expected 9th, placed 12th). Their defensive efficiency is elite. Tennessee (22-11 record, KP#16 blended) is the weaker team here despite equivalent seeding. Virginia advances to the Sweet 16 where Iowa St. edges them.",
+    reason: "Virginia #11 blended · underseeded +3 on S-curve · should be the top 3-seed",
+    body: "Virginia is 11th in the blended multi-system rankings, and the S-curve analysis has them underseeded by 3 positions (expected 9th, placed 12th). Their defensive efficiency is elite. Tennessee (22-11 record, KP#16 blended) is the weaker team here. Virginia advances to the Sweet 16 where Iowa St. edges them.",
   },
   {
     group: "confirm",
@@ -462,7 +462,7 @@ export const PICKS: PickEntry[] = [
     region: "East",
     pick: "Duke wins the championship",
     reason: "#1 in 6 of 8 systems · 0% TZ penalty every round · best defense in country (90.8)",
-    body: "Duke is ranked #1 in six of the 8 metric systems used in the Eisenberg Guide and first on the blended average: BPI (1), Evan Miya (1), KPI (1), NCAA NET (1), KenPom (1), SOR (3), T-Rank (1), WAB (2). They hold the best adjusted defensive efficiency in the nation at 90.8. Cameron Boozer scores at 22.5 PPG with 29.6% usage. Critically, Duke plays every single game in Eastern time: Greenville (ET), Washington D.C. (ET), Indianapolis (ET). Zero accumulated travel penalty from first round through the national championship. Their Final Four opponent Arizona absorbs a brutal −9% hit stepping off the plane in Indianapolis. The case is airtight.",
+    body: "Duke is ranked #1 in six of the 8 metric systems used in the Eisenberg Guide and first on the blended average: BPI (1), Evan Miya (1), KPI (1), NCAA NET (1), KenPom (1), SOR (3), T-Rank (1), WAB (2). They hold the best adjusted defensive efficiency in the nation at 90.8. Cameron Boozer scores at 22.5 PPG with 29.6% usage. Critically, Duke plays every single game in Eastern time: Greenville (ET), Washington D.C. (ET), Indianapolis (ET). Zero accumulated travel penalty from first round through the national championship. Their Final Four opponent Arizona absorbs a −9% hit stepping off the plane in Indianapolis.",
   },
   {
     group: "confirm",
@@ -480,7 +480,7 @@ export const PICKS: PickEntry[] = [
     region: "West",
     pick: "Arizona to the Final Four (then −9% in Indy)",
     reason: "Perfect PT path all the way, then the cliff: PT→ET −9% vs Duke at 0%",
-    body: "Arizona's path through the West is perfectly aligned: Tucson (Pacific), San Diego (Pacific), San Jose (Pacific). Zero accumulated travel penalty through four rounds. They're #3 in the blended rankings, #1 in SOR. Then they board a plane to Indianapolis (Eastern) and absorb a 9% output penalty for the national semifinal against Duke, who has been at 100% output since day one. The analytics gap between Duke and Arizona is not large enough to survive a 9-point swing. Arizona is eliminated in the semis.",
+    body: "Arizona's path through the West is perfectly aligned: Tucson (Pacific), San Diego (Pacific), San Jose (Pacific). Zero accumulated travel penalty through four rounds. They're #3 in the blended rankings, #1 in SOR. Then they board a plane to Indianapolis (Eastern) and absorb a 9% output penalty for the national semifinal against Duke, who has been at 100% output since day one. The analytics gap between Duke and Arizona is not large enough to survive a 9% drop in output. Arizona is eliminated in the semis.",
   },
   {
     group: "confirm",
@@ -489,7 +489,7 @@ export const PICKS: PickEntry[] = [
     region: "South",
     pick: "Houston to the Final Four",
     reason: "Home regional (0% accumulated) · KP#5 · elite defense · only −3% at Final Four",
-    body: "Houston's structural TZ advantage is the most underappreciated factor in the bracket. Oklahoma City (Round 1/2) is Central time, same zone as Houston. Their regional site is literally Houston, TX. Zero accumulated TZ penalty through four rounds. They pick up just −3% heading to Indianapolis for the Final Four, the smallest penalty among the four Final Four teams. For a KP#5 team with the 5th-best adjusted defensive efficiency in the field, that's a significant structural edge. They beat Florida (who pays −2% at the Houston regional) in the Elite Eight and face Michigan in Indianapolis.",
+    body: "Houston's structural TZ advantage is the most underappreciated factor in the bracket. Oklahoma City (Round 1/2) is Central time, same zone as Houston. Their regional site is literally Houston, TX. Zero accumulated TZ penalty through four rounds. They pick up just −3% heading to Indianapolis for the Final Four. For a KP#5 team with the 5th-best adjusted defensive efficiency in the field, that's a significant structural edge. They beat Florida (who pays −2% at the Houston regional) in the Elite Eight and face Michigan in Indianapolis.",
   },
 ];
 
@@ -590,6 +590,6 @@ export const MARCH_MADNESS_FAQ: FAQEntry[] = [
   {
     question: "Why does this bracket differ from chalk picks?",
     answer:
-      "It does not treat seed lines as the full story. The model combines consensus analytics, S-curve seed errors, injuries, and travel penalties, which is why teams like St. John's, Vanderbilt, Gonzaga, and Houston get stronger paths than a basic chalk bracket would show.",
+      "The model leans on consensus analytics, S-curve seed errors, injuries, and travel penalties more than on the seed lines, which is why teams like St. John's, Vanderbilt, Gonzaga, and Houston get stronger paths than a basic chalk bracket would show.",
   },
 ];

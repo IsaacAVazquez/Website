@@ -5,9 +5,9 @@ import { RentVsBuyClient } from "./rent-vs-buy-client";
 export const metadata = constructMetadata({
   title: "Rent vs. Buy Calculator",
   description:
-    "I built a rent-vs-buy calculator that runs a month-by-month net-worth model, credits the renter the opportunity cost of a buyer's down payment, and finds about how many years and months it takes buying to pull ahead.",
+    "A month-by-month rent-vs-buy net-worth model that credits the renter the opportunity cost of a buyer's down payment and finds about when buying pulls ahead.",
   canonicalUrl: "/fintech-tools/rent-vs-buy",
-  dateModified: "2026-10-25",
+  dateModified: "2026-12-11",
   image: "/fintech-tools/rent-vs-buy/opengraph-image",
 });
 

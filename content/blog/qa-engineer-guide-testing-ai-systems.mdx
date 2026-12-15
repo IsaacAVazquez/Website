@@ -2,7 +2,7 @@
 title: "The QA Engineer's Guide to Testing AI Systems: Quality Assurance for Machine Learning"
 excerpt: "Testing AI systems requires different instincts than testing deterministic software. This is what I've learned about data validation, model performance testing, bias detection, and production monitoring for ML applications."
 publishedAt: "2025-01-24"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "QA Engineering"
 tags: ["AI Testing", "Machine Learning", "QA Engineering", "Model Testing", "Bias Testing", "AI Quality Assurance", "ML Testing", "AI Validation", "Software Testing", "Quality Engineering"]
 featured: true
@@ -341,7 +341,7 @@ The testing lifecycle for AI systems doesn't end at deployment. Model drift, dat
 
 What to monitor: model accuracy on a labeled sample of production data (if you can get ground truth), prediction distribution over time (to catch input drift), confidence score distribution (overconfident predictions on edge cases are a warning sign), and business outcome metrics that the model is supposed to be optimizing.
 
-The testing lifecycle looks like development-phase validation (data quality, model performance, bias testing before deployment), pre-production integration testing, and ongoing production monitoring with automated alerting when metrics cross thresholds. All three phases matter. Teams that test heavily at development time but treat production as a one-way door tend to have model quality surprises.
+The testing lifecycle looks like development-phase validation (data quality, model performance, bias testing before deployment), pre-production integration testing, and ongoing production monitoring with automated alerting when metrics cross thresholds. All three phases matter. Teams that test heavily at development time but stop checking the model once it ships tend to have model quality surprises.
 
 ## What this changes for QA practice
 

@@ -103,7 +103,7 @@ function ChangelogRow({
 
 export async function generateMetadata(): Promise<Metadata> {
   const latest = getLatestChangelogEntryDate();
-  const interfaceUpdatedAt = "2026-07-23";
+  const interfaceUpdatedAt = "2026-12-11";
   return constructMetadata({
     title: "Changelog",
     description:
@@ -117,7 +117,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ChangelogPage() {
   const entries = await getAllChangelogEntries();
   const latest = getLatestChangelogEntryDate();
-  const interfaceUpdatedAt = "2026-07-23";
+  const interfaceUpdatedAt = "2026-12-11";
   const dateModified =
     latest && latest > interfaceUpdatedAt ? latest : interfaceUpdatedAt;
 

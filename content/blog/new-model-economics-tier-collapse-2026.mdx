@@ -2,7 +2,7 @@
 title: "Which Model to Use Is Now an Architecture Question, Not a Budget Question"
 excerpt: "Model pricing has collapsed fast enough that the old decision framework for choosing an AI model is obsolete. What replaces it is closer to system design than cost optimization, and builders who still treat this as a budget exercise are leaving a lot of value on the table."
 publishedAt: "2026-04-21"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Agentic AI"
 tags: ["AI", "Model Economics", "Reasoning Models", "Product Strategy", "AI Architecture", "Claude", "GPT", "Gemini", "Agentic AI"]
 featured: false
@@ -18,7 +18,7 @@ seo:
 
 Eighteen months ago I was in a lot of conversations with product teams where the question of which AI model to use was, functionally, a cost question. The shape of the conversation was always the same. Here's what the ideal model would do for this workflow. Here's what it would cost at our projected volume. Now let's figure out which worse-and-cheaper model we can degrade to so we hit a viable unit economics target. That was the dominant decision framework for most builders, and it was a sensible one given where pricing sat.
 
-It's also completely the wrong framework now. Model costs have collapsed so quickly in the past year that in most categories of use, the decision is no longer driven by unit economics. It's driven by what architectural pattern produces the best product, and that's a much more interesting question than the one teams were asking before.
+It's also completely the wrong framework now. Model costs have collapsed so quickly in the past year that in most categories of use, the decision is no longer driven by unit economics but by what architectural pattern produces the best product, and that's a much more interesting question than the one teams were asking before.
 
 I still see teams optimizing for the old problem. I'd argue that's now where the clearer wins are being left on the table.
 
@@ -32,19 +32,19 @@ The ratio between frontier and mid-tier pricing matters less once inference stop
 
 The old model-choice decision was mostly scalar. You were picking a point on a quality-cost curve. The new decision is structural because you're designing a system with multiple models handling different roles.
 
-Every interesting AI product I've looked at in early 2026 has stopped being a single-model system. It's a pipeline. Light models handle input parsing, classification, and routing. A frontier model gets called for the specific sub-tasks where its reasoning earns the extra latency and cost. A separate model might handle tool selection. Another might validate the output. The architecture of the product is about how these models are composed, what hands off to what, and where the quality bottlenecks live.
+Every interesting AI product I've looked at in early 2026 has stopped being a single-model system and become a pipeline. Light models handle input parsing, classification, and routing. A frontier model gets called for the specific sub-tasks where its reasoning earns the extra latency and cost. A separate model might handle tool selection. Another might validate the output. The architecture of the product is about how these models are composed, what hands off to what, and where the quality bottlenecks live.
 
-This shift has a few consequences worth thinking about. The first is that evaluating models head-to-head on benchmarks is less informative than it used to be, because the relevant question is rarely "which model is best overall." It's "for this specific role in my pipeline, which model has the right combination of capability, latency, and cost." A model that's mediocre at everything but excellent at one specific thing can be the right call for a sub-step that a frontier model would over-serve.
+This shift has a few consequences worth thinking about. The first is that evaluating models head-to-head on benchmarks is less informative than it used to be, because the relevant question is usually "for this specific role in my pipeline, which model has the right combination of capability, latency, and cost," and only rarely "which model is best overall." A model that's mediocre at everything but excellent at one specific thing can be the right call for a sub-step that a frontier model would over-serve.
 
 The second is that the pattern of a product being built on a single model provider is looking less defensible. Multi-provider architectures are becoming the norm because the best model for each role in the pipeline tends not to all come from the same lab. Teams that are still committed to a single-provider story are usually making a procurement decision that doesn't match where the quality gains are.
 
 ## Where reasoning models actually earn their premium
 
-The cost collapse hasn't eliminated the premium on reasoning models, it's just changed where that premium is worth paying. A reasoning model earns its cost when the task is one where carefully thinking through intermediate steps produces materially better output than pattern matching. That's a narrower category than the current discourse suggests.
+The cost collapse hasn't eliminated the premium on reasoning models, but it has changed where that premium is worth paying. A reasoning model earns its cost when the task is one where carefully thinking through intermediate steps produces materially better output than pattern matching. That's a narrower category than the current discourse suggests.
 
 Where I've consistently seen the premium justified is in tasks where the cost of a wrong answer is asymmetrically high. Contract analysis is an obvious example. The value of a reasoning model getting a clause interpretation right, when a faster model would have missed a detail that blows up later, is several orders of magnitude larger than the inference cost difference. Similar for medical decision support, structured financial analysis, and complex code review of systems where bugs are expensive. In these, paying the reasoning premium is the only economically correct choice.
 
-Where the reasoning premium is rarely worth it is on tasks with low asymmetry of error costs and high volume. Routine customer support responses, content moderation at scale, straightforward summarization, classification tasks where "mostly right" is the requirement. A fast mid-tier model can get close enough at a fraction of the cost, and the remaining quality gap may not be worth paying for because the downside of the marginal wrong answer is small. Teams that route these workloads through reasoning models anyway, because they are building against "always use the best," are burning budget without product benefit.
+Where the reasoning premium is rarely worth it is on tasks with low asymmetry of error costs and high volume, like routine customer support responses, content moderation at scale, straightforward summarization, and classification tasks where "mostly right" is the requirement. A fast mid-tier model can get close enough at a fraction of the cost, and the remaining quality gap may not be worth paying for because the downside of the marginal wrong answer is small. Teams that route these workloads through reasoning models anyway, because they are building against "always use the best," are burning budget without product benefit.
 
 The practical framework I use when designing these systems comes down to three questions. What does it cost me if this model gets this wrong? How often does it get it wrong? What is the alternative model's quality for this specific task? Almost every workload sorts itself into reasoning-worthwhile or not-reasoning-worthwhile once you answer those three questions honestly.
 

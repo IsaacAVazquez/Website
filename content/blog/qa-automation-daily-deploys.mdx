@@ -2,7 +2,7 @@
 title: "Moving to Biweekly Releases by Treating QA as a Reusable System"
 excerpt: "I designed an automation framework and release workflow that turned manual validation work into reusable infrastructure. The lesson was that stable narrow coverage beats broad flaky coverage almost every time."
 publishedAt: "2026-04-29"
-updatedAt: "2026-10-23"
+updatedAt: "2026-12-11"
 category: "Quality Engineering"
 tags: ["QA", "Automation", "CI/CD", "Test Strategy", "Release Management", "Cypress"]
 featured: false
@@ -21,7 +21,7 @@ Most teams who say they want to ship more often are really saying they want the 
 
 That was the situation when I started this work. Manual testing across multiple tech stacks was slowing releases and letting defects reach production after long, repetitive validation cycles. What the team needed was a way to trust the pipeline they already had, more than a faster one.
 
-## The real problem was trust, not coverage
+## The problem was trust more than coverage
 
 Three pain points kept showing up. Release validation took too long and blocked deployment momentum. Coverage gaps made recurring production defects difficult to prevent. And QA work was too dependent on manual repetition instead of reusable test assets, which meant every cycle started over from scratch.
 
