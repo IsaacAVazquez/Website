@@ -131,4 +131,31 @@ describe("InterchangeIQClient", () => {
     expect(follows(container.querySelector(".iq-verdict"))).toBe(true);
     expect(follows(container.querySelector(".iq-statement"))).toBe(true);
   });
+
+  it("compares one actual statement with a quote and clears the result after an edit", () => {
+    render(<InterchangeIQClient />);
+    expect(screen.getByRole("link", { name: "Compare a processor quote" })).toHaveAttribute("href", "#compare-quote");
+    const comparison = within(screen.getByRole("region", { name: "Compare a processor quote" }));
+    const fields = {
+      "Card sales ($)": "50000",
+      Transactions: "600",
+      "Transaction fees paid ($)": "1545",
+      "Monthly and other fees paid ($)": "30",
+      "Rate on sales (%)": "2.5",
+      "Fee per transaction ($)": "0.25",
+      "Monthly and other quoted fees ($)": "10",
+    };
+
+    for (const [label, value] of Object.entries(fields)) {
+      fireEvent.change(comparison.getByLabelText(label, { exact: true }), { target: { value } });
+    }
+    fireEvent.click(comparison.getByRole("button", { name: "Compare fees" }));
+
+    expect(comparison.getByRole("heading", { name: "The quote would cost $165.00 less that month" })).toHaveFocus();
+    expect(comparison.getByRole("row", { name: /transaction fees \$1,545.00 \$1,400.00 \$145.00 less/i })).toBeVisible();
+    expect(comparison.getByRole("row", { name: /monthly and other fees \$30.00 \$10.00 \$20.00 less/i })).toBeVisible();
+
+    fireEvent.change(comparison.getByLabelText("Rate on sales (%)"), { target: { value: "3.5" } });
+    expect(comparison.queryByRole("table")).toBeNull();
+  });
 });
