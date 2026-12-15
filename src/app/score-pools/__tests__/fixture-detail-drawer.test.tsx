@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { FixtureAnalysis } from "@/lib/scorePools";
 import { analyzePoolFixtures } from "@/lib/scorePools/poolAnalysis";
@@ -403,5 +403,24 @@ describe("FixtureDetailDrawer", () => {
     for (const item of analysis.recheck) {
       expect(within(recheck).getByText(item)).toBeInTheDocument();
     }
+  });
+
+  it("has a word for fifteen each once both fields read 15", async () => {
+    const user = userEvent.setup();
+    renderDrawer();
+    await user.type(screen.getByLabelText("Home goals"), "15");
+    expect(screen.queryByText(/Fifteen each/)).not.toBeInTheDocument();
+
+    await user.type(screen.getByLabelText("Away goals"), "15");
+    expect(screen.getByText(/Fifteen each is as high as this form goes/)).toBeInTheDocument();
+  });
+
+  it("keeps the word while fifteen each is the saved pick, and for no other pick", () => {
+    renderDrawer({ myPick: { home: 15, away: 15 } });
+    expect(screen.getByText(/Fifteen each/)).toBeInTheDocument();
+    cleanup();
+
+    renderDrawer({ myPick: { home: 15, away: 1 } });
+    expect(screen.queryByText(/Fifteen each/)).not.toBeInTheDocument();
   });
 });

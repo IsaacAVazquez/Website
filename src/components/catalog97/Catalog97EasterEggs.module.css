@@ -339,6 +339,32 @@
   }
 }
 
+/* ---- Printer's slug: one line that only exists on paper ---- */
+
+.printSlug {
+  display: none;
+}
+
+@media print {
+  .printSlug {
+    display: block;
+    position: absolute;
+    /* One line inside the header's top padding, clear of the name below it. */
+    top: 0;
+    right: var(--c97-gutter);
+    max-width: calc(100% - 2 * var(--c97-gutter));
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--c97-font-mono);
+    font-size: var(--c97-fs-label);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: var(--c97-ink);
+  }
+}
+
 /* ---- Print: the misprint and the stamp stay on screen, off the paper ---- */
 
 @media print {

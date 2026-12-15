@@ -106,4 +106,25 @@ describe("BlackjackTrainerClient", () => {
     expect(screen.getByText("1 of 2 checks correct this deck.")).toBeVisible();
     expect(saved()).toMatchObject({ countChecks: 2, countCorrect: 1 });
   });
+
+  it("has a word for splitting tens, and none for any other split", () => {
+    // player king and queen against a dealer 6
+    const tens = render(<BlackjackTrainerClient shuffleShoe={shoeOf("K", "6", "Q", "10")} />);
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Split/ }));
+    expect(screen.getByText("Pair of 10s against 6 is a stand, and you split.")).toBeVisible();
+    expect(screen.getByText(/Splitting tens gets a look/)).toBeVisible();
+
+    // The remark belongs to that one decision, so the next one clears it.
+    fireEvent.click(screen.getByRole("button", { name: /Hit/ }));
+    expect(screen.queryByText(/Splitting tens/)).not.toBeInTheDocument();
+    tens.unmount();
+
+    // player eights against a dealer 6, where the chart splits
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("8", "6", "8", "10")} />);
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Split/ }));
+    expect(screen.getByText("Correct. Pair of 8s against 6 is a split.")).toBeVisible();
+    expect(screen.queryByText(/Splitting tens/)).not.toBeInTheDocument();
+  });
 });

@@ -117,4 +117,12 @@ describe("proxy security headers", () => {
       "upgrade-insecure-requests",
     );
   });
+
+  it("says hello to anyone reading the headers, in characters a header can carry", () => {
+    const hello = proxy(new NextRequest("https://example.com/about")).headers.get("X-Hello");
+
+    expect(hello).toContain("/humans.txt");
+    expect(hello).toContain("/teapot");
+    expect(hello).toMatch(/^[\x20-\x7e]+$/);
+  });
 });
