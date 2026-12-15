@@ -53,8 +53,7 @@ Fixed on that branch:
 
 Still open, with the options for each in the audit document:
 
-- Club buttons and ladder marks: visible text is not in the accessible name (5b-C-002, held for an open pull request)
-- Page overflows sideways at 320px because of the goals strip (5b-C-003, held for an open pull request)
 - Saved teams open by default and push the standings 1,300px down (5b-C-004, my call)
 - Kickoff times in two time zones on one page (5b-C-006, my call)
-- Margin and gap stack under the closed My teams disclosure (5b-C-007, held for an open pull request)
+
+Fixed on December 15 after #715 merged, on this page and /la-liga. The 320px overflow is gone (5b-C-003), a club button is named `Show <short name> details` and a ladder mark `<code> <points> points, show details` so each name holds its visible text (5b-C-002), and My teams drops its own block margin inside the column's gap (5b-C-007).

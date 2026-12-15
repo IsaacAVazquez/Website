@@ -58,7 +58,7 @@ describe("PremierLeagueClient", () => {
       />
     );
     const { rerender } = render(page());
-    await user.click(screen.getByRole("button", { name: `Show ${leader.team.name} details` }));
+    await user.click(screen.getByRole("button", { name: `Show ${leader.team.shortName} details` }));
     expect(mockPush).toHaveBeenLastCalledWith(`/premier-league?team=${leader.team.id}`, { scroll: false });
     currentSearchParams = new URLSearchParams(`team=${leader.team.id}`);
     rerender(page());
@@ -151,7 +151,7 @@ describe("PremierLeagueClient", () => {
       const { settle } = renderFollowingPushes();
       const club = premierLeagueSnapshot.summary.standings[6]!;
 
-      await user.click(screen.getByRole("button", { name: `Show ${club.team.name} details` }));
+      await user.click(screen.getByRole("button", { name: `Show ${club.team.shortName} details` }));
       settle();
 
       expect(screen.getByRole("dialog", { name: `${club.team.name} detail` })).toBeInTheDocument();
@@ -177,7 +177,7 @@ describe("PremierLeagueClient", () => {
       const club = premierLeagueSnapshot.summary.standings[3]!;
       // The ladder draws a wide and a narrow chart, and CSS shows one of them.
       const marker = screen.getAllByRole("button", {
-        name: `Show ${club.team.tla || club.team.shortName} details`,
+        name: `${club.team.tla || club.team.shortName} ${club.points} points, show details`,
       })[0]!;
 
       // The marker is an SVG group, which is the opener the modal hook used to drop.

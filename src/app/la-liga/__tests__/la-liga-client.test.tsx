@@ -156,7 +156,7 @@ describe("LaLigaClient", () => {
       const club = byPosition[6]!;
       const view = render(ui());
 
-      await user.click(screen.getByRole("button", { name: `Show ${club.name} details` }));
+      await user.click(screen.getByRole("button", { name: `Show ${club.shortName} details` }));
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
       currentSearchParams = new URLSearchParams(pushed.split("?")[1] ?? "");
@@ -170,7 +170,7 @@ describe("LaLigaClient", () => {
       const leader = byPosition[0]!;
       const view = render(ui());
 
-      await user.click(screen.getByRole("button", { name: `Show ${leader.name} details` }));
+      await user.click(screen.getByRole("button", { name: `Show ${leader.shortName} details` }));
       // The leader is the bare page's own club, and it is written out anyway.
       expect(mockPush).toHaveBeenLastCalledWith(`/la-liga?club=${leader.id}`, { scroll: false });
       view.rerender(ui());
@@ -238,7 +238,7 @@ describe("LaLigaClient", () => {
     const defaultRelegationClub = getDefaultClubForView("relegation");
     const defaultRelegationName = laLigaSnapshot.clubs.find(
       (club) => club.id === defaultRelegationClub
-    )?.name;
+    )?.shortName;
     expect(defaultRelegationName).toBeDefined();
     currentSearchParams = new URLSearchParams("view=relegation&club=barcelona");
 
