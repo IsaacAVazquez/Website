@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Catalog97Shell } from "./Catalog97Shell";
@@ -119,6 +119,7 @@ export function Catalog97Dashboards({
   const toolCount = groups.reduce((sum, group) => sum + group.tools.length, 0);
   const [active, setActive] = useState<string>(ALL);
   const [query, setQuery] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const tabs = useMemo(
     () => [
@@ -189,7 +190,7 @@ export function Catalog97Dashboards({
             </h1>
           </div>
           {latestPull ? (
-            <div style={{ textAlign: "right" }}>
+            <div className="text-left md:text-right">
               <p className="c97-kicker">Latest pull</p>
               <p
                 className="c97-serif c97-h3 c97-tabular"
@@ -219,10 +220,11 @@ export function Catalog97Dashboards({
         >
           <span className="c97-kicker">Find an instrument by name</span>
           <input
+            ref={searchInputRef}
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Transit, Rent vs Buy, Premier League"
+            placeholder="Transit, Premier League"
             className="c97-field"
             style={{ maxWidth: "var(--c97-measure-body)" }}
           />
@@ -355,6 +357,7 @@ export function Catalog97Dashboards({
                 onClick={() => {
                   setQuery("");
                   setActive(ALL);
+                  searchInputRef.current?.focus();
                 }}
               >
                 Clear search

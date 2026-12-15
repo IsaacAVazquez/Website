@@ -269,7 +269,9 @@ export function WineCellarClient() {
   const [openingError, setOpeningError] = useState("");
   const [formDraft, setFormDraft] = useState<WineFormDraft>(() => createEmptyFormDraft(""));
   const [nameMissing, setNameMissing] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const logHeadingRef = useRef<HTMLHeadingElement>(null);
 
   // Fill "today" in after mount: the server's UTC calendar day and the
   // visitor's local one can disagree, so the initial render leaves the field
@@ -322,9 +324,19 @@ export function WineCellarClient() {
       ?.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
-  function handleDelete(id: string) {
+  // A first press arms Delete and a second one deletes, since a tasting note cannot be rebuilt.
+  function handleDelete(id: string, button: HTMLElement) {
+    if (confirmingDelete !== id) {
+      setConfirmingDelete(id);
+      return;
+    }
+    // Focus goes to the next line's first button, else the previous line's, else the log heading.
+    const line = button.closest("li");
+    const next = (line?.nextElementSibling ?? line?.previousElementSibling)?.querySelector("button");
     removeEntry(id);
+    setConfirmingDelete(null);
     if (editingId === id) resetForm();
+    requestAnimationFrame(() => (next?.isConnected ? next : logHeadingRef.current)?.focus());
   }
 
   function beginOpening(bottle: InventoryBottle) {
@@ -381,7 +393,9 @@ export function WineCellarClient() {
         <div className="wc-book">
           <div className="wc-list-col">
             <div className="wc-list-head">
-              <h2>Tasting log</h2>
+              <h2 ref={logHeadingRef} tabIndex={-1}>
+                Tasting log
+              </h2>
               {hasEntries && filtersAreActive ? (
                 <p className="wc-count">
                   {visibleEntries.length} of {entries.length} shown
@@ -514,12 +528,24 @@ export function WineCellarClient() {
                             </button>
                             <button
                               type="button"
-                              aria-label={`Delete ${entry.name}`}
-                              onClick={() => handleDelete(entry.id)}
+                              aria-label={`${confirmingDelete === entry.id ? "Confirm delete" : "Delete"} ${entry.name}`}
+                              onClick={(event) => handleDelete(entry.id, event.currentTarget)}
                               className="c97-btn-ghost"
                             >
-                              Delete
+                              {confirmingDelete === entry.id ? "Confirm delete" : "Delete"}
                             </button>
+                            {confirmingDelete === entry.id ? (
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  setConfirmingDelete(null);
+                                  (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+                                }}
+                                className="c97-btn-ghost"
+                              >
+                                Keep it
+                              </button>
+                            ) : null}
                           </p>
                         }
                       />
@@ -559,7 +585,7 @@ export function WineCellarClient() {
                     }}
                     aria-invalid={nameMissing || undefined}
                     aria-describedby={nameMissing ? "wine-name-error" : undefined}
-                    placeholder="Brunello di Montalcino"
+                    placeholder="e.g. Brunello di Montalcino"
                     className="c97-field"
                   />
                 </label>
@@ -574,7 +600,7 @@ export function WineCellarClient() {
                     type="text"
                     value={formDraft.producer}
                     onChange={(event) => setFormDraft((current) => ({ ...current, producer: event.target.value }))}
-                    placeholder="Biondi-Santi"
+                    placeholder="e.g. Biondi-Santi"
                     className="c97-field"
                   />
                 </label>
@@ -587,7 +613,7 @@ export function WineCellarClient() {
                     step="1"
                     value={formDraft.vintage}
                     onChange={(event) => setFormDraft((current) => ({ ...current, vintage: event.target.value }))}
-                    placeholder="2018"
+                    placeholder="e.g. 2018"
                     className="c97-field"
                   />
                 </label>
@@ -603,7 +629,7 @@ export function WineCellarClient() {
                     type="text"
                     value={formDraft.region}
                     onChange={(event) => setFormDraft((current) => ({ ...current, region: event.target.value }))}
-                    placeholder="Tuscany"
+                    placeholder="e.g. Tuscany"
                     className="c97-field"
                   />
                 </label>
@@ -613,7 +639,7 @@ export function WineCellarClient() {
                     type="text"
                     value={formDraft.varietal}
                     onChange={(event) => setFormDraft((current) => ({ ...current, varietal: event.target.value }))}
-                    placeholder="Sangiovese"
+                    placeholder="e.g. Sangiovese"
                     className="c97-field"
                   />
                 </label>
@@ -651,7 +677,7 @@ export function WineCellarClient() {
                     step="0.01"
                     value={formDraft.price}
                     onChange={(event) => setFormDraft((current) => ({ ...current, price: event.target.value }))}
-                    placeholder="120"
+                    placeholder="e.g. 120"
                     className="c97-field"
                   />
                 </label>
@@ -681,7 +707,7 @@ export function WineCellarClient() {
                     maxLength={1000}
                     value={formDraft.notes}
                     onChange={(event) => setFormDraft((current) => ({ ...current, notes: event.target.value }))}
-                    placeholder="Cherry, leather, dried herbs."
+                    placeholder="e.g. cherry, leather, dried herbs"
                     className="c97-field"
                   />
                 </label>

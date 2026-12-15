@@ -34,3 +34,14 @@ The h1; the record's dt labels with the champion, the final score line, the venu
 ## Verified state on 2026-10-12
 
 Against a production build the contrast sweep found no failures and the layout sweep 0 fail; its reviews are the lookup's scroll margin and sticky offset, which are deliberate, and the venues' two-and-one row at two tablet sizes. The bracket starts at y495 at 1440x900 (y939 before) and y556 at 390x844 (y1017 before). The bracket's region is the 12th keyboard stop, the tabs follow, and the first team button was the 17th; Enter pins the team card. With the tabs as one stop the first team button is the 15th by count, which has not been measured again in a browser, and neither has the pinned column's scroll at 1366x768.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Clear selected team drops keyboard focus to the page body (5b-C-008)
+- Bracket picks only register on the three-letter name glyphs (5b-C-009)
+- Team buttons show the three-letter code but are named with the full country (5b-C-010)
+- Back does not unpin a team or undo the first tab change (5b-C-011)

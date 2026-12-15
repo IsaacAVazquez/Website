@@ -33,8 +33,8 @@ interface FoodMapLeafletProps {
   reduceMotion?: boolean;
 }
 
-// Leaflet makes each pin a focusable button, so its box is the site's 44px
-// touch target, with the visible dot centred in it (food-map.css).
+// Each pin's box is the site's 44px touch target, with the visible dot
+// centred in it (food-map.css).
 const PIN_HIT = 44;
 
 // A plain circular ink dot rather than the old teardrop shape. The print
@@ -84,7 +84,10 @@ export function FoodMapLeaflet({
       .then((L) => {
         if (cancelled || !containerRef.current) return;
         leafletRef.current = L;
-        const map = L.map(containerRef.current, { scrollWheelZoom: false }).setView(
+        // On a touch screen one finger scrolls the page rather than the map;
+        // two fingers still pan and pinch it, as on the transit map.
+        const touch = window.matchMedia("(pointer: coarse)").matches;
+        const map = L.map(containerRef.current, { scrollWheelZoom: false, dragging: !touch }).setView(
           center,
           zoom
         );
@@ -127,9 +130,12 @@ export function FoodMapLeaflet({
     spots.forEach((spot) => {
       const color = getPlaceAccent(spot);
       const isActive = spot.id === activeSpotId;
+      // Pins stay out of the Tab order, since the list of stops holds every
+      // place on the map and is the keyboard path to each one.
       const marker = L.marker(spot.coords, {
         icon: pinIcon(L, color, isActive),
         title: spot.name,
+        keyboard: false,
       }).addTo(group);
       marker.bindPopup(
         `<span class="fm-popup-title">${escapeHtml(spot.name)}</span><br/><span class="fm-popup-sub">${escapeHtml(

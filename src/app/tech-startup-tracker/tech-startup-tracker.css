@@ -226,8 +226,11 @@
   font-weight: 700;
 }
 
+/* Where the sort buttons cannot share a line with the label, the label sits
+ * on its own line above them instead of floating between their rows. */
 .ts-sort {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--c97-sp-1);
 }

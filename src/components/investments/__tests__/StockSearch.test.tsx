@@ -70,6 +70,30 @@ describe("StockSearch suggestion list", () => {
     expect(screen.getByTestId("tool")).not.toContainElement(list);
   });
 
+  it("takes a covered ticker on leaving the field and puts the last one back for anything else", async () => {
+    const onChange = jest.fn();
+    render(<StockSearch value="NVDA" onChange={onChange} />);
+    const field = screen.getByRole("combobox", { name: "Search stock symbol" });
+
+    await suggest("xom");
+    fireEvent.blur(field);
+    expect(onChange).toHaveBeenCalledWith("XOM");
+    expect(field).toHaveValue("XOM");
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+
+    onChange.mockClear();
+    fireEvent.change(field, { target: { value: "zzzz" } });
+    fireEvent.blur(field);
+    expect(onChange).not.toHaveBeenCalled();
+    expect(field).toHaveValue("NVDA");
+  });
+
+  it("keeps the suggestions out of the Tab order", async () => {
+    render(<StockSearch value="NVDA" onChange={() => {}} />);
+    await suggest("xo");
+    expect(screen.getByRole("option", { name: /XOM/ })).toHaveAttribute("tabindex", "-1");
+  });
+
   it("answers a search for Isaac with a novelty line and never selects a symbol", async () => {
     const onChange = jest.fn();
     render(<StockSearch value="NVDA" onChange={onChange} />);
@@ -90,6 +114,12 @@ describe("StockSearch suggestion list", () => {
     expect(screen.queryByText(/curated set of tickers/)).not.toBeInTheDocument();
     fireEvent.keyDown(field, { key: "Enter" });
     expect(onChange).not.toHaveBeenCalled();
+    // Tabbing on to the link keeps the line it sits in.
+    fireEvent.blur(field);
+    act(() => {
+      jest.advanceTimersByTime(250);
+    });
+    expect(screen.getByRole("link", { name: "contact page" })).toBeVisible();
 
     // One letter more is an ordinary miss, with the ordinary hint.
     type("isaacs");

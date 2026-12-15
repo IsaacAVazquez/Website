@@ -549,7 +549,7 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
           <svg ref={volumeRef} className="w-full" style={{ marginTop: "var(--c97-sp-1)" }} />
           <div
             ref={tooltipRef}
-            className="absolute pointer-events-none hidden z-10 bg-[var(--c97-panel)] border border-[var(--c97-rule)] text-xs text-[var(--c97-ink)] whitespace-nowrap" style={{ paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-0)" }}
+            className="absolute pointer-events-none hidden bg-[var(--c97-panel)] border border-[var(--c97-rule)] text-xs text-[var(--c97-ink)] whitespace-nowrap" style={{ zIndex: "calc(var(--c97-z-sheet) + 1)", paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-0)" }}
           />
         </div>
       )}

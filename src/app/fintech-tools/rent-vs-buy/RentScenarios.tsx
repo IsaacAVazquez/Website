@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { prefixedId } from "@/lib/utils";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import {
@@ -14,6 +14,16 @@ import type { RentVsBuyInput } from "@/lib/rentVsBuy/types";
 import { formatCurrency } from "@/lib/retirement/format";
 import "@/components/project-workflows.css";
 
+/**
+ * A removed row takes its focused button with it, so focus moves to the next
+ * item's first control, the previous item's at the end, or the fallback once
+ * the list is empty.
+ */
+function focusNeighbour(item: Element | null, fallback: HTMLElement | null) {
+  const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
+  (sibling?.querySelector<HTMLElement>("input:not(:disabled), button:not(:disabled)") ?? fallback)?.focus();
+}
+
 export function RentScenarios({
   input,
   onLoad,
@@ -25,11 +35,17 @@ export function RentScenarios({
   const [name, setName] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const [message, setMessage] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
   const compared = store.value
     .filter((item) => selected.includes(item.id))
     .map((item) => ({ ...item, result: calculateRentVsBuy(item.input) }));
   function save() {
-    if (!name.trim()) return;
+    // An empty field is stopped by the browser's own required message, and a
+    // name of only spaces gets this one.
+    if (!name.trim()) {
+      setMessage("Name the scenario to save it.");
+      return;
+    }
     let saved = false;
     store.update((latest) => {
       if (latest.length >= 20) return latest;
@@ -68,6 +84,7 @@ export function RentScenarios({
         <label>
           Scenario name
           <input
+            ref={nameRef}
             className="c97-field"
             required
             maxLength={80}
@@ -83,6 +100,8 @@ export function RentScenarios({
           Save current scenario
         </button>
       </form>
+      {/* Under the Save button, so a save, load, or remove is confirmed where it happened. */}
+      <p role="status">{message}</p>
       {!store.value.length && <p>No saved scenarios yet.</p>}
       <ul className="project-workflow-list">
         {store.value.map((item) => (
@@ -116,13 +135,18 @@ export function RentScenarios({
               <button
                 className="c97-btn-ghost"
                 type="button"
-                onClick={() => {
+                onClick={(event) => {
+                  focusNeighbour(
+                    event.currentTarget.closest("li"),
+                    nameRef.current,
+                  );
                   store.update((latest) =>
                     latest.filter((row) => row.id !== item.id),
                   );
                   setSelected((current) =>
                     current.filter((id) => id !== item.id),
                   );
+                  setMessage(`Removed ${item.name}.`);
                 }}
               >
                 Remove {item.name}
@@ -222,7 +246,6 @@ export function RentScenarios({
           </tbody>
         </table>
       </div>
-      <p role="status">{message}</p>
       {store.status === "memory-only" && (
         <p role="status">
           Browser storage is unavailable. These scenarios last only while this

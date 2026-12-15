@@ -45,6 +45,7 @@ export function PortfolioSummary({ summary, holdings, isLoading, snapshots, quot
         marketStatus={marketStatus}
         hasLiveQuotes={hasLiveQuotes}
         allQuotesLive={allQuotesLive}
+        allAtCost={total > 0 && liveCount + savedCount === 0}
       />
       {/* The balance's second line. Six dashes summarize nothing, so the row
           waits for the first position. */}

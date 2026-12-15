@@ -70,7 +70,6 @@ export default async function WorldCupPage({ searchParams }: WorldCupPageProps) 
         }}
       />
       <WorldCupClient
-        initialState={initialState}
         summary={summary}
         initialTeamSnapshot={initialTeamSnapshot}
       />

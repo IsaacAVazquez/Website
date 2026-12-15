@@ -123,6 +123,20 @@ export function BeforeYouBuyClient() {
   }) : "";
   const results = useComparison(comparisonKey, loaded);
 
+  // Adding clears the symbol, which disables Add, and removing drops the row's
+  // button, so either would leave focus on the page. It moves to the field
+  // named here instead, once the editor has re-rendered.
+  const editorRef = useRef<HTMLDetailsElement>(null);
+  function focusInEditor(label: string) {
+    setTimeout(() => editorRef.current?.querySelector<HTMLElement>(`[aria-label="${label}"]`)?.focus(), 0);
+  }
+
+  function removeHolding(index: number) {
+    const next = rows[index + 1] ?? rows[index - 1];
+    saveDraft(draftRows(rows.filter((_, i) => i !== index)));
+    focusInEditor(next ? `${next.symbol} value in dollars` : "Add holding symbol");
+  }
+
   function saveDraft(next: EditorRow[]) {
     const decoded = decodeBuyPositions(next.map((row) => ({ symbol: row.symbol, value: Number(row.amount) })));
     const persistence = decoded ? writeBrowserStorageJson(BUY_PORTFOLIO_KEY, decoded) : portfolio.persistence;
@@ -135,6 +149,7 @@ export function BeforeYouBuyClient() {
     saveDraft(draftRows(exists ? rows.map((row) => row.symbol === newSymbol ? { ...row, amount: String((Number(row.amount) || 0) + Number(newValue)) } : row)
       : [...rows, { symbol: newSymbol, amount: newValue }]));
     setNewSymbol("");
+    focusInEditor("Add holding symbol");
   }
 
   function retryData() {
@@ -162,7 +177,7 @@ export function BeforeYouBuyClient() {
           <h2 id={`${id}-buy`}>Plan a purchase</h2>
           <div className="byb-buy-fields">
             <div><span className="byb-label">Stock to buy</span><StockSearch value={symbol} onChange={(next) => setSymbol(next.toUpperCase())} /></div>
-            <label htmlFor={`${id}-amount`}><span className="byb-label">Purchase amount</span><span className="byb-money"><span aria-hidden="true">$</span><input id={`${id}-amount`} type="number" inputMode="decimal" min="0" step="500" aria-label="Amount in dollars" aria-invalid={!amountValid || undefined} aria-describedby={!amountValid ? `${id}-amount-error` : `${id}-funding`} value={amountText} onChange={(event) => setAmountText(event.target.value)} /></span></label>
+            <label htmlFor={`${id}-amount`}><span className="byb-label">Purchase amount</span><span className="byb-money"><span aria-hidden="true">$</span><input id={`${id}-amount`} type="number" inputMode="decimal" min="0" step="500" aria-invalid={!amountValid || undefined} aria-describedby={!amountValid ? `${id}-amount-error` : `${id}-funding`} value={amountText} onChange={(event) => setAmountText(event.target.value)} /></span></label>
           </div>
           {!amountValid ? <p id={`${id}-amount-error`} className="byb-warning">Enter an amount above zero.</p> : null}
           <p id={`${id}-funding`} className="byb-note">This adds new money. Existing holdings stay invested.</p>
@@ -179,15 +194,16 @@ export function BeforeYouBuyClient() {
               <button type="button" aria-pressed={source === "saved"} disabled={!portfolio.saved.length} onClick={() => setPortfolio((current) => ({ ...current, source: "saved" }))}>Your saved holdings</button>
               {portfolio.draft ? <button type="button" aria-pressed={source === "custom"} onClick={() => setPortfolio((current) => ({ ...current, source: "custom" }))}>Your draft</button> : null}
             </div>
+            {!portfolio.saved.length ? <p className="byb-note">Add holdings on <Link href="/investments">Investments</Link> to start from your own portfolio.</p> : null}
             <p className="byb-note">{source === "sample" ? "A $50,000 sample across seven holdings. Edit it below to try your own mix." : source === "saved" ? "Your holdings from Investments, valued at each stock's latest close. Edits here create a separate draft." : "Your working portfolio. Values are dollar amounts you can change below."}</p>
           </div>
-          <details className="byb-portfolio byb-detail">
+          <details ref={editorRef} className="byb-portfolio byb-detail">
             <summary>View and edit {rows.length} {rows.length === 1 ? "holding" : "holdings"}{portfolioValid ? ` · ${formatMoney(total)}` : ""}</summary>
             <p className="byb-note">{portfolio.persistence === "memory-only" ? "Changes stay in this tab because browser storage is unavailable." : "Valid edits are saved in this browser as a separate draft."}</p>
             {rows.length ? <TableScroll label="Portfolio holdings"><table className="byb-table byb-editor">
               <caption className="sr-only">Starting holdings in dollars</caption>
               <thead><tr><th scope="col">Holding</th><th scope="col">Value ($)</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
-              <tbody>{rows.map((row, i) => <tr key={row.symbol}><th scope="row">{row.symbol}</th><td><input type="number" inputMode="decimal" min="0" step="100" aria-label={`${row.symbol} value in dollars`} aria-invalid={(!locked && !positive(row.amount)) || undefined} disabled={locked} value={row.amount} onChange={(event) => saveDraft(draftRows(rows.map((current, index) => index === i ? { ...current, amount: event.target.value } : current)))} /></td><td><button type="button" className="byb-remove" disabled={locked} aria-label={`Remove ${row.symbol}`} onClick={() => saveDraft(draftRows(rows.filter((_, index) => index !== i)))}><Trash2 size={16} aria-hidden="true" /></button></td></tr>)}</tbody>
+              <tbody>{rows.map((row, i) => <tr key={row.symbol}><th scope="row">{row.symbol}</th><td><input type="number" inputMode="decimal" min="0" step="100" aria-label={`${row.symbol} value in dollars`} aria-invalid={(!locked && !positive(row.amount)) || undefined} disabled={locked} value={row.amount} onChange={(event) => saveDraft(draftRows(rows.map((current, index) => index === i ? { ...current, amount: event.target.value } : current)))} /></td><td><button type="button" className="byb-remove" disabled={locked} aria-label={`Remove ${row.symbol}`} onClick={() => removeHolding(i)}><Trash2 size={16} aria-hidden="true" /></button></td></tr>)}</tbody>
             </table></TableScroll> : <p className="byb-note">No holdings yet. Add a holding below, or see what a first purchase would look like.</p>}
             {!portfolioValid && ready ? <p className="byb-warning">Enter a value above zero for each holding, or remove it. Invalid edits are not saved.</p> : null}
             <div className="byb-add-holding">

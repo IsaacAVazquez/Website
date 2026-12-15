@@ -32,7 +32,6 @@ import { useRouteSync } from "@/hooks/useRouteSync";
 import { useCachedSnapshot } from "@/hooks/useCachedSnapshot";
 
 interface PremierLeagueClientProps {
-  initialState: PremierLeagueRouteState;
   summary: PremierLeagueSummary;
   initialTeamSnapshot: PremierLeagueTeamSnapshot | null;
   /** Each club's last five results, oldest first, keyed by team id. */
@@ -52,17 +51,14 @@ const CONFIG: LeagueTableConfig = {
 const NO_FORM: Record<string, FormResult[]> = {};
 
 export function PremierLeagueClient({
-  initialState,
   summary,
   initialTeamSnapshot,
   formByTeam = NO_FORM,
 }: PremierLeagueClientProps) {
   const searchParams = useSearchParams();
-  const hasManagedParams =
-    searchParams.get("view") !== null ||
-    searchParams.get("team") !== null ||
-    searchParams.get("detail") !== null;
-  const routeState = hasManagedParams ? normalizePremierLeagueState(searchParams) : initialState;
+  // The URL is the state. Back restores the page with the props of the last
+  // render, so falling back to initialState on a bare URL put the old club back.
+  const routeState = normalizePremierLeagueState(searchParams);
 
   const validTeamIds = useMemo(() => new Set(summary.teams.map((t) => t.id)), [summary.teams]);
   const canonicalTeamId = validTeamIds.has(routeState.team ?? "") ? routeState.team : null;
@@ -111,7 +107,9 @@ export function PremierLeagueClient({
   // it. It holds the club that was asked for and waits for the route to
   // reach that club, so it never shows the last one.
   const [drawerTeamId, setDrawerTeamId] = useState<string | null>(canonicalTeamId);
-  const isDrawerOpen = drawerTeamId !== null && drawerTeamId === selectedTeamId;
+  // Matched against the club the URL names, not the leader a bare URL falls
+  // back to, so Back from the leader's drawer closes it.
+  const isDrawerOpen = drawerTeamId !== null && drawerTeamId === canonicalTeamId;
   const drawerClub: ClubDrawerClub | null = isDrawerOpen && selectedRow
     ? {
       id: selectedRow.team.id,

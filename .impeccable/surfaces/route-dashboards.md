@@ -97,3 +97,13 @@ The critique's P1 for this route was that the first screen was controls and no w
 The content bands are named landmarks now. A `section` with no accessible name is not exposed as a region at all, so the bands whose heading always renders carry `aria-labelledby` pointing at that heading's `id`, and the two bands with no heading of their own on Writing carry a literal `aria-label` ("Featured writing", "Browse by topic"), as does the lead band on Work ("Projects"). Hero bands, the filter band, the vermilion bridge on Writing, and the closing CTAs stay unnamed on purpose, since they are not destinations a landmark list should offer. Zero dangling `aria-labelledby` references measured on every route. As of 2026-11-02 the "Browse by topic" band on Writing does carry its own `h2`, "Follow one thread through the archive.", which it has had since 2026-08-09, and it still takes its name from the `aria-label`.
 
 **False positive worth not re-deriving.** The critique counted `aria-live` attributes and found none, and read that as the filter changing the count silently. The count lives in a `p.sr-only` with `role="status"`, which is an implicit polite live region, so a filter press does announce. The same holds for `/writing`. Do not add an `aria-live` attribute on top of `role="status"`.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/36 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Search placeholder is cut off at every desktop and tablet width (G1-C-008)
+- "Clear search" drops focus to the page body, unlike the same control on Writing (G1-C-009)
+- On a phone the "Latest pull" stamp stays right-aligned inside a left-placed box (G1-C-010)

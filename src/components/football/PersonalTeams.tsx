@@ -129,6 +129,12 @@ function FavoriteSchedule({
           Download {team.name} schedule
         </button>
       )}
+      {hasDownload && (
+        <small>
+          Downloads contain the upcoming games published in the snapshot with
+          confirmed times. Reimport a new download after schedule changes.
+        </small>
+      )}
     </li>
   );
 }
@@ -191,6 +197,7 @@ export function PersonalTeams({
               <option value="">Choose a team</option>
               {teams
                 .filter((team) => !favorites.value.includes(team.id))
+                .sort((a, b) => a.name.localeCompare(b.name))
                 .map((team) => (
                   <option key={team.id} value={team.id}>
                     {team.name}
@@ -243,10 +250,6 @@ export function PersonalTeams({
             standings.
           </p>
         )}
-        <small>
-          Downloads contain the upcoming games published in the snapshot with
-          confirmed times. Reimport a new download after schedule changes.
-        </small>
         {favorites.value.filter((id) => !teams.some((team) => team.id === id)).map((id) => <p key={id}>{id} (unavailable in this snapshot) <button className="c97-btn-ghost" type="button" onClick={() => favorites.update((latest) => latest.filter((item) => item !== id))}>Remove favorite {id}</button></p>)}
         <h2>Standings changes between your visits</h2>
         {prior ? (

@@ -55,7 +55,7 @@ test.describe("Before You Buy", () => {
     await page.getByLabel("New holding value in dollars").fill("10000");
     await page.getByRole("button", { name: "Add holding", exact: true }).click();
     await expect(status(page)).toContainText("7.7%");
-    await page.getByLabel("Amount in dollars").fill("0");
+    await page.getByRole("spinbutton", { name: "Purchase amount" }).fill("0");
     await expect(status(page)).toContainText("Enter an amount above zero");
     await expect(page.getByText("Not investment advice.", { exact: true })).toBeVisible();
   });

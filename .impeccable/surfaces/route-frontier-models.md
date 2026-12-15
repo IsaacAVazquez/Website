@@ -40,3 +40,20 @@ A saved-comparison list follows the estimate and its assumptions. Loading keeps 
 Against a production build in Chromium, the contrast sweep found no failures in either theme on the default view and a filtered view with an open row, and the layout sweep reported 0 fail, 0 review, and 0 report once the sheet's scroll margin came off. The chart starts at y447 at 1440x900 and y608 at 390x844 (y931 and y962 before), the first filter at y875 and y1092 (y1737 before at 1440), and the first spec row at y1169 and y1612 (y2032 and y2159 before). Enter on the Anthropic filter writes `provider=anthropic`, and Enter on More filters opens it. Under reduced motion the switch transition resolves to 1e-05s, and a Chromium print prints the chart, the active filters, the warning, and the sheet across three sheets. I did not check Safari's and Firefox's engines, a screen reader, or touch devices.
 
 The `frm-` rename, the chart's token styles, the held-open filter block, and a print rule that prints the pressed filter as ink text in its outline (its fill does not print with backgrounds off) came after that check, and so did the screen-only dark palette. The Jest suites cover the first three and the palette's scope. A browser pass on a production build measured the dark theme's print before the palette was scoped, and I have not seen the scoped palette in a browser or on paper.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Chart axis repeats tick labels under a provider filter (6b-C-001)
+- Clicking or tapping a chart dot gives no visible result (6b-C-002)
+
+Still open, with the options for each in the audit document:
+
+- Clicking or tapping a chart dot gives no visible result (6b-C-002, fixed in part)
+- Two pairs of provider colours are hard to tell apart (6b-C-003, my call)
+- Column sort is not kept in the URL (6b-C-004, my call)
+- Disclosure sentence gets uneven line spacing on phone (6b-C-005, my call)
+- Workload table loses the model name when scrolled on phone (6b-C-006, my call)

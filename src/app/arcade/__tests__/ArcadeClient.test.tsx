@@ -136,4 +136,15 @@ describe("ArcadeClient", () => {
     "123456789".split("").forEach((key) => fireEvent.keyDown(window, { key }));
     expect(score()).toHaveTextContent("00010");
   });
+
+  it("moves focus to the grid when start or retry unmounts with the overlay", () => {
+    boot();
+    start();
+    expect(screen.getByRole("group", { name: "Reactor grid" })).toHaveFocus();
+
+    runOutTheClock();
+    expect(screen.getByRole("button", { name: /RETRY/ })).toHaveFocus();
+    start();
+    expect(screen.getByRole("group", { name: "Reactor grid" })).toHaveFocus();
+  });
 });

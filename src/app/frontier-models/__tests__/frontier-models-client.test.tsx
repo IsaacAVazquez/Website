@@ -19,14 +19,21 @@ jest.mock("next/navigation", () => ({
 jest.mock("../components/FrontierModelsTable", () => ({
   FrontierModelsTable: ({
     models,
+    selectedModelId,
     onSelectModel,
   }: {
     models: FrontierModel[];
+    selectedModelId: string | null;
     onSelectModel: (id: string | null) => void;
   }) => (
     <div data-testid="frontier-table">
       {models.map((model) => (
-        <button key={model.id} type="button" onClick={() => onSelectModel(model.id)}>
+        <button
+          key={model.id}
+          type="button"
+          aria-controls={selectedModelId === model.id ? `frontier-row-detail-${model.id}` : undefined}
+          onClick={() => onSelectModel(model.id)}
+        >
           {model.name}
         </button>
       ))}
@@ -77,6 +84,20 @@ describe("FrontierModelsClient", () => {
     expect(mockPush).toHaveBeenLastCalledWith("/frontier-models?provider=openai", {
       scroll: false,
     });
+  });
+
+  it("shows every provider on Back to the bare URL while the server's state still names the provider left", () => {
+    // Back keeps the props of the last server render, here the Anthropic filter.
+    render(
+      <FrontierModelsClient
+        initialState={{ ...DEFAULT_FRONTIER_MODELS_STATE, provider: "anthropic" }}
+        snapshot={frontierModelsSnapshot}
+      />
+    );
+
+    expect(screen.getByRole("button", { name: "All providers" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: /Anthropic/ })).toHaveAttribute("aria-pressed", "false");
+    expect(mockReplace).not.toHaveBeenCalled();
   });
 
   it("keeps modality and price tier one action away until one of them is set", () => {
@@ -189,5 +210,30 @@ describe("FrontierModelsClient", () => {
       `/frontier-models?model=${model.id}`,
       { scroll: false }
     );
+  });
+
+  it("brings the row a chart dot opens into view and onto focus", () => {
+    const [model, other] = frontierModelsSnapshot.models;
+    const client = () => <FrontierModelsClient initialState={DEFAULT_FRONTIER_MODELS_STATE} snapshot={frontierModelsSnapshot} />;
+    const { rerender } = render(client());
+    const row = screen.getByRole("button", { name: model.name });
+    jest.spyOn(row, "getBoundingClientRect").mockReturnValue({ top: 2400 } as DOMRect);
+    const scrollIntoView = jest.fn();
+    row.scrollIntoView = scrollIntoView;
+
+    fireEvent.click(screen.getByRole("button", { name: `Chart ${model.name}` }));
+    expect(mockPush).toHaveBeenLastCalledWith(`/frontier-models?model=${model.id}`, { scroll: false });
+    currentSearchParams = new URLSearchParams(`model=${model.id}`);
+    rerender(client());
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "start" });
+    expect(row).toHaveFocus();
+
+    // A pick from the table itself leaves focus and scroll alone.
+    fireEvent.click(screen.getByRole("button", { name: other.name }));
+    currentSearchParams = new URLSearchParams(`model=${other.id}`);
+    rerender(client());
+    expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: other.name })).not.toHaveFocus();
   });
 });

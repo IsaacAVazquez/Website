@@ -123,7 +123,7 @@ export const FANTASY_SCORING_LABELS: Record<FantasyRouteScoring, string> = {
   standard: "Standard",
 };
 
-/** What a phone prints on a scoring switch; the full label stays the accessible name. */
+/** What a phone prints on a scoring switch. The switch's accessible name contains it. */
 export const FANTASY_SCORING_SHORT_LABELS: Record<FantasyRouteScoring, string> = {
   ppr: "PPR",
   half_ppr: "Half",

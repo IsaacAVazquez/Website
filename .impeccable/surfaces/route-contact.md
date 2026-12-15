@@ -70,3 +70,11 @@ The sentence under the card now says "the Work page has the longer one" instead 
 ## Harden pass, 2026-10-19
 
 The three address links overlapped each other vertically, by 9px at 1440 and 15px at 390, because `touchTarget` padded every link by a fixed 16px above and below a 25px to 29px line, which made each box 58px to 61px tall in rows about 32px apart. The padding is now solved from the line height (`calc((44px - 1lh) / 2)`, with the matching negative margin) so every link box is exactly 44px, and `.lines` moved from `--c97-sp-2` to `--c97-sp-3`. Measured live: three boxes of 44px with zero overlap at both widths, and the card's rules and stamp unchanged. The two inline links under the card stay 17px tall as inline links in a sentence, which WCAG 2.5.8 exempts. On 2026-10-21 `touchTarget` also took `minBlockSize: "44px"` (ae410d730, PR #634), because Firefox rounded the solved padding down to a 43.98px box.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 26/32 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- LinkedIn and GitHub on the card only show as links on hover (G1-C-014, my call)

@@ -1,5 +1,6 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { WINE_CELLAR_STORAGE_KEY } from "@/lib/wineCellar";
+import { WINE_INVENTORY_KEY } from "@/lib/wineInventory";
 import { WineCellarClient } from "../wine-cellar-client";
 
 const tastingForm = () => within(document.getElementById("add-tasting") as HTMLElement);
@@ -130,7 +131,61 @@ describe("WineCellarClient", () => {
     fireEvent.click(
       within(tastingLog).getByRole("button", { name: "Delete Updated Barolo" })
     );
+    fireEvent.click(
+      within(tastingLog).getByRole("button", { name: "Confirm delete Updated Barolo" })
+    );
     expect(screen.queryByText("Updated Barolo")).not.toBeInTheDocument();
+  });
+
+  it("asks before deleting a tasting or removing a shelf bottle, and keeps focus nearby", async () => {
+    const tasting = (id: string, name: string, tastedOn: string) => ({
+      id,
+      name,
+      producer: "",
+      vintage: 2020,
+      region: "",
+      varietal: "",
+      type: "red",
+      price: null,
+      rating: 4,
+      notes: "",
+      tastedOn,
+      createdAt: "2026-06-01T12:00:00.000Z",
+    });
+    // Newest first, so Barolo is the first line and Chablis the next.
+    window.localStorage.setItem(
+      WINE_CELLAR_STORAGE_KEY,
+      JSON.stringify([tasting("wine-1", "Barolo", "2026-06-07"), tasting("wine-2", "Chablis", "2026-06-01")])
+    );
+    window.localStorage.setItem(
+      WINE_INVENTORY_KEY,
+      JSON.stringify([
+        { id: "stock-1", name: "Rioja", producer: "", region: "", varietal: "", type: "red", vintage: null, price: null, wishlist: false, quantity: 1 },
+      ])
+    );
+    render(<WineCellarClient />);
+    const tastingLog = screen.getByRole("region", { name: "Tasting log" });
+
+    // The first press only arms the delete, and Keep it backs out with focus on Delete again.
+    fireEvent.click(within(tastingLog).getByRole("button", { name: "Delete Barolo" }));
+    expect(within(tastingLog).getByText("Barolo")).toBeVisible();
+    fireEvent.click(within(tastingLog).getByRole("button", { name: "Keep it" }));
+    expect(within(tastingLog).getByRole("button", { name: "Delete Barolo" })).toHaveFocus();
+
+    // The second press deletes, and focus lands on the next line rather than the page.
+    fireEvent.click(within(tastingLog).getByRole("button", { name: "Delete Barolo" }));
+    fireEvent.click(within(tastingLog).getByRole("button", { name: "Confirm delete Barolo" }));
+    expect(within(tastingLog).queryByText("Barolo")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(tastingLog).getByRole("button", { name: "Edit Chablis" })).toHaveFocus());
+
+    // The shelf asks the same way, and the last bottle hands focus to the shelf heading.
+    fireEvent.click(screen.getByRole("button", { name: "Remove Rioja from inventory" }));
+    expect(screen.getByLabelText("Quantity of Rioja")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm remove Rioja from inventory" }));
+    expect(screen.queryByLabelText("Quantity of Rioja")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { name: "On the shelf and on the list" })).toHaveFocus()
+    );
   });
   it("names a region in the summary only when the data supports it", () => {
     const bottle = (id: string, region: string) => ({

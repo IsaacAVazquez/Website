@@ -74,7 +74,7 @@ describe("MuseumLogClient", () => {
     );
 
     fireEvent.click(
-      screen.getByRole("button", { name: /open museum of modern art detail/i })
+      screen.getAllByRole("button", { name: /^museum of modern art new york/i })[0]
     );
 
     expect(mockPush).toHaveBeenLastCalledWith("/museum-log?museum=moma", {
@@ -87,7 +87,17 @@ describe("MuseumLogClient", () => {
     expect(screen.getAllByRole("heading", { level: 2 }).length).toBeGreaterThan(0);
   });
 
+  it("reads the view from the URL, not from the server's last props", () => {
+    // After Back to the bare URL the props still name the view just left.
+    render(
+      <MuseumLogClient initialState={{ ...DEFAULT_MUSEUM_STATE, view: "journal" }} snapshot={museumSnapshot} />
+    );
+    expect(document.querySelectorAll("time[datetime]").length).toBe(0);
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
   it("prints each journal visit date where a screen reader reaches it", () => {
+    currentSearchParams = new URLSearchParams("view=journal");
     render(
       <MuseumLogClient initialState={{ ...DEFAULT_MUSEUM_STATE, view: "journal" }} snapshot={museumSnapshot} />
     );

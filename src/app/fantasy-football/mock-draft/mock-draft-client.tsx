@@ -216,8 +216,8 @@ function deltaAtPick(
 
 /**
  * The kit's segmented switch: aria-pressed buttons in one frame, as wide as
- * the field it sits in. An option with a `shortLabel` prints it on a phone and
- * keeps the long form as its accessible name.
+ * the field it sits in. An option with a `shortLabel` prints it on a phone,
+ * and its accessible name holds both the short and the long form.
  */
 function SegmentedButtons<Value extends string>({
   options,
@@ -233,25 +233,32 @@ function SegmentedButtons<Value extends string>({
 }) {
   return (
     <div role="group" aria-labelledby={labelledBy} className="ffb-seg ffb-seg-fill">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={option.value === value}
-          aria-label={option.shortLabel ? option.label : undefined}
-          onClick={() => onSelect(option.value)}
-          className="ffb-seg-btn"
-        >
-          {option.shortLabel ? (
-            <>
-              <span className="ffb-only-phone">{option.shortLabel}</span>
-              <span className="ffb-not-phone">{option.label}</span>
-            </>
-          ) : (
-            option.label
-          )}
-        </button>
-      ))}
+      {options.map((option) => {
+        // The name has to hold the word a phone shows. Where the long label
+        // already does ("Half PPR"), it is the name. Where it does not ("Std"),
+        // the spans name the button, the long label read after the short one.
+        const nameHoldsShort =
+          !option.shortLabel || option.label.toLowerCase().includes(option.shortLabel.toLowerCase());
+        return (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={option.value === value}
+            aria-label={option.shortLabel && nameHoldsShort ? option.label : undefined}
+            onClick={() => onSelect(option.value)}
+            className="ffb-seg-btn"
+          >
+            {option.shortLabel ? (
+              <>
+                <span className="ffb-only-phone">{option.shortLabel}</span>{" "}
+                <span className="max-md:sr-only">{option.label}</span>
+              </>
+            ) : (
+              option.label
+            )}
+          </button>
+        );
+      })}
     </div>
   );
 }

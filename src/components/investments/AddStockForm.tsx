@@ -1,8 +1,9 @@
 "use client";
 
 import { Plus, X } from "lucide-react";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ModernButton } from "@/components/ui/ModernButton";
+import { toLocalDateKey } from "@/lib/date-formatters";
 import { isValidSymbol } from "@/lib/investmentSymbol";
 import { getClientInvestmentsIndex } from "@/lib/investmentsClientData";
 import type { InvestmentIndexEntry, PortfolioHolding } from "@/types/investment";
@@ -39,6 +40,8 @@ export function AddStockForm({ onAdd }: Props) {
   const [errorField, setErrorField] = useState<"symbol" | "shares" | "cost" | null>(null);
   const [indexEntries, setIndexEntries] = useState<InvestmentIndexEntry[]>([]);
   const [indexError, setIndexError] = useState(false);
+  // Closing the form unmounts it, so focus goes back to the toggle.
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   const supportedSymbols = useMemo(
     () => new Set(indexEntries.map((entry) => entry.symbol)),
@@ -70,6 +73,12 @@ export function AddStockForm({ onAdd }: Props) {
     setErrorField(null);
   }
 
+  function close() {
+    clearError();
+    setOpen(false);
+    setTimeout(() => toggleRef.current?.focus(), 0);
+  }
+
   function validate(): { field: "symbol" | "shares" | "cost"; message: string } | null {
     const sym = symbol.trim().toUpperCase();
     if (!sym) return { field: "symbol", message: "Symbol is required." };
@@ -89,7 +98,7 @@ export function AddStockForm({ onAdd }: Props) {
     if (!supportedSymbols.has(sym)) {
       return {
         field: "symbol",
-        message: `${sym} is not in the curated research set, so market quotes are unavailable for that holding.`,
+        message: `${sym} wasn't added, since it isn't one of the ${supportedSymbols.size} tickers this tracker covers. The Symbol box suggests them as you type.`,
       };
     }
     const sh = parseFloat(shares);
@@ -115,13 +124,12 @@ export function AddStockForm({ onAdd }: Props) {
     setShares("");
     setCost("");
     setDate("");
-    clearError();
-    setOpen(false);
+    close();
   }
 
   if (!open) {
     return (
-      <ModernButton variant="accent" size="sm" className="w-full" onClick={() => setOpen(true)} ariaLabel="Add holding">
+      <ModernButton ref={toggleRef} variant="accent" size="sm" className="w-full" onClick={() => setOpen(true)} ariaLabel="Add holding">
         <Plus size={16} /> Add holding
       </ModernButton>
     );
@@ -132,7 +140,7 @@ export function AddStockForm({ onAdd }: Props) {
       <div className="flex items-center justify-between" style={{ marginBottom: "var(--c97-sp-1)" }}>
         <h3 className="invest-rail-heading">New position</h3>
         <button
-          onClick={() => { setOpen(false); clearError(); }}
+          onClick={close}
           className="text-[var(--c97-label)] hover:text-[var(--c97-ink)] transition min-h-[44px] min-w-[44px] flex items-center justify-center"
           aria-label="Close add stock form"
         >
@@ -187,13 +195,17 @@ export function AddStockForm({ onAdd }: Props) {
             aria-invalid={errorField === "cost" ? true : undefined}
             aria-describedby={errorField === "cost" ? "add-form-error" : undefined}
           />
-          <Field
-            label="Purchase date (optional)"
-            id="add-date"
-            type="date"
-            value={date}
-            onChange={(e) => setDate(e.target.value)}
-          />
+          {/* Both columns, so the browser's date hint is not cut off in the rail. */}
+          <div className="sm:col-span-2">
+            <Field
+              label="Purchase date (optional)"
+              id="add-date"
+              type="date"
+              max={toLocalDateKey(new Date())}
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+          </div>
         </div>
 
         {error && (
@@ -210,7 +222,7 @@ export function AddStockForm({ onAdd }: Props) {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={() => { setOpen(false); clearError(); }}
+            onClick={close}
             ariaLabel="Cancel"
           >
             Cancel

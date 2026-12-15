@@ -40,3 +40,15 @@ Cut, and not to be restored. The hero sheet and torn seam, the three readouts (t
 Against a production build in Chromium, the contrast sweep found no failures in either theme on the list and an open drawer, and `measurePage` found none on the Map view at 1440 and 390 in both themes. The layout sweep reported 0 fail, 0 review, and 0 report after the inputs, selects, and view switch were brought to a full 44px. The search field sits at y334 at 1440x900 and y395 at 390x844 (y2051 and y1078 before), and the first row at y564 and y822 (y2219 and y1451 before). The keyboard walk from the page top reaches search at the 12th stop, right after the header, Enter on the Cursor row opens the drawer with focus on the dialog, Escape returns focus to the row, and Space on Map shows the grid. Under reduced motion the row transition and the drawer's entrance resolve to 1e-05s. I did not check Safari's and Firefox's engines, a screen reader, or touch devices.
 
 The URL-only state, the drawer's close through Back, the single focus ring, and the star bar's track on a filled row came after that check. The route's Jest suites cover the first two, and none of the four has been seen in a browser yet. The guard against a second close came later still, after a browser pass on a production build measured a double click on Close ending on the page before this one. The suite covers the guard, and I have not seen it in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 31/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Map plate icons shrink when the tool name wraps (6b-C-007)
+
+Still open, with the options for each in the audit document:
+
+- Shortlist table drops the tool name when scrolled on phone (6b-C-008, my call)

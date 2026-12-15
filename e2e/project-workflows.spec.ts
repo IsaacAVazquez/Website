@@ -21,7 +21,7 @@ for (const sport of ["mlb", "nba", "nfl", "world-cup-2026"]) {
   test(`${sport} loads selected team data and switches detail views`, async ({ page }) => {
     await open(page, `/${sport}`);
     // The first club is already selected and ships with server-rendered detail.
-    const select = page.getByRole("button", { name: /^Show .+ details$/ }).nth(1);
+    const select = page.getByRole("button", { name: /show .+ details$/i }).nth(1);
     const api = sport === "world-cup-2026" ? "world-cup" : sport;
     const detail = page.waitForResponse((response) => response.url().includes(`/api/${api}/teams/`));
     await select.click();
@@ -81,6 +81,7 @@ test("rent versus buy updates its result and preserves the saved inputs", async 
   await expect(price).toHaveValue("900000");
   await expect(page.locator("main")).not.toContainText(/NaN|Infinity/);
   await page.getByRole("button", { name: "Reset", exact: true }).click();
+  await page.getByRole("button", { name: "Reset all inputs?", exact: true }).click();
   await expect(price).toHaveValue(original);
 });
 
@@ -138,14 +139,15 @@ test("waivers saves a player marked available in the league", async ({ page }) =
   const search = page.getByRole("searchbox", { name: "Find a player to roster or mark available", exact: true });
   await search.click();
   await search.pressSequentially("Smith");
-  const available = page.getByRole("button", { name: /^Available in my league:/ }).first();
-  const name = await available.getAttribute("aria-label");
+  const available = page.getByRole("button", { name: /^Mark available:/ }).first();
+  const player = (await available.getAttribute("aria-label"))!.replace(/^Mark available: /, "");
+  const marked = page.getByRole("button", { name: `Marked available: ${player}`, exact: true });
   await available.click();
-  await expect(available).toHaveAttribute("aria-pressed", "true");
+  await expect(marked).toHaveAttribute("aria-pressed", "true");
   await reloadTool(page);
   await search.click();
   await search.pressSequentially("Smith");
-  await expect(page.getByRole("button", { name: name!, exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(marked).toHaveAttribute("aria-pressed", "true");
 });
 
 test("enablement assistant completes intake and builds a recommendation", async ({ page }) => {

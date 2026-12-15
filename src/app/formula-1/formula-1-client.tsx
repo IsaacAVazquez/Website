@@ -343,7 +343,9 @@ function StandingsTable({
   const showTeam = rows.some((row) => row.team);
 
   return (
-    <div className={styles.tableScroll}>
+    // A longer name or one more column would make this scroll, and the table holds nothing
+    // focusable. The section around it already takes the caption's name as its own.
+    <div className={styles.tableScroll} role="region" tabIndex={0} aria-label={`${caption} table`}>
       <table className={styles.table}>
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -630,10 +632,13 @@ function getRaceStripMeetings(summary: Formula1Summary, selectedMeeting: Formula
   return raceStrip.slice(0, 6);
 }
 
-export function Formula1Client({ initialState, summary, initialMeeting, raceResults = [] }: Formula1ClientProps) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function Formula1Client({ summary, initialMeeting, raceResults = [] }: Formula1ClientProps) {
   const searchParams = useSearchParams();
-  const hasManagedParams = searchParams.get("view") !== null || searchParams.get("meeting") !== null;
-  const routeState = hasManagedParams ? normalizeFormula1State(searchParams) : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the view just left, and writing it would undo the Back.
+  const routeState = normalizeFormula1State(searchParams);
   const resolvedState = resolveFormula1State(routeState, summary);
   const desiredHref = buildFormula1Href(resolvedState, searchParams, summary.defaultMeetingKey);
 

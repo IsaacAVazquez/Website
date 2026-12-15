@@ -13,6 +13,7 @@ import {
   DEFAULT_INTERCHANGE_TICKET,
   DEFAULT_INTERCHANGE_VOLUME,
 } from "@/lib/interchangeIq";
+import { useDebounce } from "@/hooks/useDebounce";
 import { breakevenScale, feeStatement, formatFee as fmtFull } from "./feeStatement";
 import { StatementQuoteComparison } from "./StatementQuoteComparison";
 import "./interchange-iq.css";
@@ -35,11 +36,13 @@ interface SliderProps {
   decimals?: number;
   onChange: (v: number) => void;
   format: (v: number) => string;
+  /** How the range message prints its ends, where the readout's format is too short to type. */
+  formatBound?: (v: number) => string;
   hint: string;
 }
 
 /** A range for quick comparison, paired with a number field for an exact value. Both drive the same state. */
-function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChange, format, hint }: SliderProps) {
+function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChange, format, formatBound = format, hint }: SliderProps) {
   const inputId = useId();
   const hintId = `${inputId}-hint`;
   // The typed text stays local until it lands inside the range, so a value
@@ -90,7 +93,7 @@ function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChan
         />
       </div>
       <p id={hintId} className="iq-hint" data-invalid={outOfRange || undefined}>
-        {outOfRange ? `Enter a value between ${format(min)} and ${format(max)}.` : hint}
+        {outOfRange ? `Enter a value between ${formatBound(min)} and ${formatBound(max)}.` : hint}
       </p>
     </div>
   );
@@ -127,7 +130,12 @@ export function InterchangeIQClient() {
   const statementRows = useMemo(() => feeStatement(results), [results]);
   const cheapestRows = statementRows.filter((row) => row.isCheapest);
   const cheapestNames = cheapestRows.map((row) => row.name).join(" and ");
-  const cheapestVerdict = cheapestRows.length > 1 ? `${cheapestNames} tie` : `${cheapestNames} wins`;
+  const cheapestVerdict = `${cheapestNames} ${cheapestRows.length > 1 ? "tie" : "wins"} ${
+    contractsShown ? "under these assumptions" : "on published rates"
+  }`;
+  const cheapestFee = `${fmtFull(cheapest.monthlyFee)} a month${cheapestRows.length > 1 ? " each" : ""}`;
+  // The visible verdict follows every slider step, and the spoken one waits for the slider to rest.
+  const spokenVerdict = useDebounce(`${cheapestVerdict}, ${cheapestFee}.`, 600);
   const resultById = new Map(results.map((result) => [result.id, result]));
 
   const breakevenTicket = calcStripeBreakevenTicket(cardMix);
@@ -236,6 +244,7 @@ export function InterchangeIQClient() {
               step={1_000}
               onChange={setMonthlyVolume}
               format={fmtVolume}
+              formatBound={(v) => `$${v.toLocaleString("en-US")}`}
               hint="Total card revenue per month"
             />
 
@@ -313,17 +322,15 @@ export function InterchangeIQClient() {
 
           {/* On a phone this wrapper becomes display: contents, so the verdict prints above the inputs and the statement after them. */}
           <div className="iq-aside">
-            <p role="status" aria-live="polite" className="iq-verdict">
-              <span>
-                {cheapestVerdict}
-                {contractsShown
-                  ? " under these assumptions"
-                  : " on published rates"}
-              </span>
+            <p className="iq-verdict">
+              <span>{cheapestVerdict}</span>
               <span className="iq-verdict-detail">
-                {fmtFull(cheapest.monthlyFee)} a month{cheapestRows.length > 1 ? " each" : ""}, which is{" "}
-                {fmtFull(savingsVsWorst)} a month and {fmtFull(annualSavings)} a year less than {worst.name}.
+                {cheapestFee}. The most expensive option here, {worst.name}, costs {fmtFull(savingsVsWorst)} more a
+                month, or {fmtFull(annualSavings)} a year.
               </span>
+            </p>
+            <p role="status" className="sr-only">
+              {spokenVerdict}
             </p>
 
             <section className="iq-statement-section" aria-labelledby={`${ids}-statement`}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { trackToolAction } from "@/lib/analytics";
 import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
 import { useLocalStoragePersistenceStatus, useLocalStorageString } from "@/hooks/useLocalStorageString";
@@ -51,10 +51,17 @@ function useOffers() {
 }
 
 function formatVerdict(result: OfferComparisonResult) {
+  if (result.offers.every((offer) => offer.sums.total <= 0)) {
+    return "Enter a base salary for at least one offer to compare them.";
+  }
   const name = (index: number) => result.offers[index].name;
-  const overall = result.close
-    ? `Over ${OFFER_YEARS} years these offers land within ${CLOSE_SHARE * 100}% of each other, and ${name(result.leader)} is ahead by ${formatCurrency(result.lead)}`
-    : `${name(result.leader)} pays the most over ${OFFER_YEARS} years, ${formatCurrency(result.lead)} more than the next offer`;
+  // A lead that rounds to $0 is a tie, so no offer is named as ahead.
+  const overall =
+    Math.round(result.lead) === 0
+      ? `These offers pay the same over ${OFFER_YEARS} years`
+      : result.close
+        ? `Over ${OFFER_YEARS} years these offers land within ${CLOSE_SHARE * 100}% of each other, and ${name(result.leader)} is ahead by ${formatCurrency(result.lead)}`
+        : `${name(result.leader)} pays the most over ${OFFER_YEARS} years, ${formatCurrency(result.lead)} more than the next offer`;
   if (result.firstYearLeader === result.leader) return `${overall}.`;
   return `${overall}, but ${name(result.firstYearLeader)} pays more in year 1, by ${formatCurrency(result.firstYearLead)}.`;
 }
@@ -82,8 +89,11 @@ function NumberField({ label, value, min, max, step, prefix, suffix, onChange }:
   const id = useId();
   // The typed text stays local until it parses, so clearing a field to retype it does not snap to zero.
   const [draft, setDraft] = useState<string | null>(null);
+  // While the typed value is out of range the result keeps the last value in
+  // range, and on blur the store clamps it and the field snaps to the limit.
   const typed = draft !== null && draft.trim() !== "" ? Number(draft) : NaN;
-  const outOfRange = Number.isFinite(typed) && (typed < min || typed > max);
+  const inRange = (n: number) => n >= min && n <= max;
+  const outOfRange = Number.isFinite(typed) && !inRange(typed);
   return (
     <div className="ofr-row">
       <label htmlFor={id}>{label}</label>
@@ -102,9 +112,12 @@ function NumberField({ label, value, min, max, step, prefix, suffix, onChange }:
           onChange={(event) => {
             const next = event.target.value;
             setDraft(next);
-            if (next.trim() !== "" && Number.isFinite(Number(next))) onChange(Number(next));
+            if (next.trim() !== "" && Number.isFinite(Number(next)) && inRange(Number(next))) onChange(Number(next));
           }}
-          onBlur={() => setDraft(null)}
+          onBlur={() => {
+            if (outOfRange) onChange(typed);
+            setDraft(null);
+          }}
         />
         {suffix ? <span aria-hidden="true">{suffix}</span> : null}
       </span>
@@ -120,12 +133,15 @@ function NumberField({ label, value, min, max, step, prefix, suffix, onChange }:
 function OfferInputs({
   offer,
   index,
+  label,
   canRemove,
   onChange,
   onRemove,
 }: {
   offer: Offer;
   index: number;
+  /** The name the result prints, with "Offer A" standing in for a blank one. */
+  label: string;
   canRemove: boolean;
   onChange: (next: Partial<Offer>) => void;
   onRemove: () => void;
@@ -150,10 +166,11 @@ function OfferInputs({
           type="text"
           maxLength={OFFER_NAME_MAX}
           value={offer.name}
+          title={offer.name}
           onChange={(event) => onChange({ name: event.target.value })}
         />
         {canRemove ? (
-          <button type="button" className="ofr-text-btn" onClick={onRemove}>
+          <button type="button" className="ofr-text-btn" aria-label={`Remove ${label}`} onClick={onRemove}>
             Remove
           </button>
         ) : null}
@@ -191,6 +208,18 @@ export function OfferComparisonClient() {
   // Fields keep a local draft while typing, so Reset and Remove remount them to drop a stale draft.
   const [resetKey, setResetKey] = useState(0);
   const ids = useId();
+  // Add an offer leaves the page at the third offer and Remove remounts every
+  // offer, so focus moves to an offer's name once the list has re-rendered: the
+  // new offer after an add, the next one (or the last) after a remove.
+  const offersRef = useRef<HTMLDivElement>(null);
+  const focusOffer = useRef<number | null>(null);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const resetButtonRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (focusOffer.current === null) return;
+    offersRef.current?.querySelectorAll<HTMLInputElement>("input.ofr-name")[focusOffer.current]?.focus();
+    focusOffer.current = null;
+  }, [offers.length, resetKey]);
   const maxYear = Math.max(...result.offers.flatMap((offer) => offer.years.map((year) => year.total)), 1);
 
   return (
@@ -215,34 +244,57 @@ export function OfferComparisonClient() {
                 <button
                   type="button"
                   className="ofr-text-btn"
-                  onClick={() => update("add_offer", (current) => [...current, createBlankOffer(current.length)])}
+                  onClick={() => {
+                    focusOffer.current = offers.length;
+                    update("add_offer", (current) => [...current, createBlankOffer(current.length)]);
+                  }}
                 >
                   Add an offer
                 </button>
               ) : null}
+              {/* Reset asks first, as the budget planner's Reset month does. One button asks
+                  and then confirms, so focus stays on it, and Cancel hands focus back. */}
               <button
+                ref={resetButtonRef}
                 type="button"
                 className="ofr-text-btn"
                 onClick={() => {
-                  update("reset", () => createDefaultOffers());
-                  setResetKey((key) => key + 1);
+                  if (confirmReset) {
+                    update("reset", () => createDefaultOffers());
+                    setResetKey((key) => key + 1);
+                  }
+                  setConfirmReset(!confirmReset);
                 }}
               >
-                Reset
+                {confirmReset ? "Reset to the example offers?" : "Reset"}
               </button>
+              {confirmReset ? (
+                <button
+                  type="button"
+                  className="ofr-text-btn"
+                  onClick={() => {
+                    setConfirmReset(false);
+                    resetButtonRef.current?.focus();
+                  }}
+                >
+                  Cancel
+                </button>
+              ) : null}
             </div>
           </div>
-          <div className="ofr-offers" key={resetKey}>
+          <div className="ofr-offers" key={resetKey} ref={offersRef}>
             {offers.map((offer, index) => (
               <OfferInputs
                 key={index}
                 offer={offer}
                 index={index}
+                label={result.offers[index].name}
                 canRemove={offers.length > MIN_OFFERS}
                 onChange={(next) =>
                   update("input_edit", (current) => current.map((o, i) => (i === index ? { ...o, ...next } : o)))
                 }
                 onRemove={() => {
+                  focusOffer.current = Math.min(index, offers.length - 2);
                   update("remove_offer", (current) => current.filter((_, i) => i !== index));
                   setResetKey((key) => key + 1);
                 }}
@@ -257,8 +309,8 @@ export function OfferComparisonClient() {
             {formatVerdict(result)}
           </p>
 
-          <div className="ofr-table-wrap">
-            <table className="ofr-table">
+          <div className="ofr-table-wrap" role="region" tabIndex={0} aria-label="Total pay by year">
+            <table className="ofr-table" style={{ ["--ofr-offers" as string]: result.offers.length }}>
               <caption className="sr-only">Total pay by year, before tax</caption>
               <thead>
                 <tr>
@@ -299,8 +351,13 @@ export function OfferComparisonClient() {
             </table>
           </div>
 
-          <div className="ofr-table-wrap">
-            <table className="ofr-table">
+          <div
+            className="ofr-table-wrap"
+            role="region"
+            tabIndex={0}
+            aria-label={`Where the ${OFFER_YEARS} years come from`}
+          >
+            <table className="ofr-table" style={{ ["--ofr-offers" as string]: result.offers.length }}>
               <caption>Where the {OFFER_YEARS} years come from</caption>
               <thead>
                 <tr>

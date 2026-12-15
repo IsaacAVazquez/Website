@@ -352,6 +352,13 @@
     grid-template-columns: 6.5rem minmax(0, 1fr) 4.5rem;
     gap: var(--c97-sp-1);
   }
+
+  /* A table cell is no running text, so its link keeps the 44px target. */
+  .abi-archive-table th a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 @media print {

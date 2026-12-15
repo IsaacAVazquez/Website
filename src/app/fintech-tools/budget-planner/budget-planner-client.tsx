@@ -53,6 +53,16 @@ function formatExpenseDate(iso: string): string {
   return Number.isNaN(date.getTime()) ? iso : EXPENSE_DATE_FORMATTER.format(date);
 }
 
+/**
+ * A removed row takes its focused button with it, so focus moves to the next
+ * item's first control, the previous item's at the end, or the fallback once
+ * the list is empty.
+ */
+function focusNeighbour(item: Element | null, fallback: HTMLElement | null) {
+  const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
+  (sibling?.querySelector<HTMLElement>("input:not(:disabled), button:not(:disabled)") ?? fallback)?.focus();
+}
+
 function createEmptyExpenseDraft(categoryId = ""): ExpenseDraft {
   return {
     categoryId,
@@ -83,6 +93,8 @@ function CategoryNameField({
       aria-label={`Category name for ${name}`}
       type="text"
       value={draft}
+      // The field is narrower than a long name, so hovering shows all of it.
+      title={draft}
       onChange={(event) => setDraft(event.target.value)}
       onBlur={() => {
         const trimmed = draft.trim();
@@ -161,7 +173,11 @@ function Envelope({
           aria-label={`Delete ${displayName}`}
           aria-describedby={cannotDelete ? metaId : undefined}
           disabled={cannotDelete}
-          onClick={() => onDelete(category.id)}
+          onClick={(event) => {
+            // The last envelope is followed by the New envelope form, so focus always has a field to land on.
+            focusNeighbour(event.currentTarget.closest("li"), null);
+            onDelete(category.id);
+          }}
           className="bp-link"
         >
           Delete
@@ -201,11 +217,15 @@ export function BudgetPlannerClient() {
   const persistenceStatus = useLocalStoragePersistenceStatus(BUDGET_PLANNER_STORAGE_KEY);
   const ids = useId();
   const amountInputRef = useRef<HTMLInputElement | null>(null);
+  const resetButtonRef = useRef<HTMLButtonElement | null>(null);
   const [newCategoryName, setNewCategoryName] = useState("");
   const [confirmReset, setConfirmReset] = useState(false);
   // Firefox and desktop Safari draw type="month" as a text field, so a month
   // that is still being typed is held here until it is a whole YYYY-MM key.
   const [monthDraft, setMonthDraft] = useState<string | null>(null);
+  // A typed negative income stays in the field with a note until the field is
+  // left, rather than turning into 0 under the cursor.
+  const [incomeDraft, setIncomeDraft] = useState<string | null>(null);
   const [editingExpenseId, setEditingExpenseId] = useState<string | null>(null);
   const [expenseDraft, setExpenseDraft] = useState<ExpenseDraft>(() =>
     createEmptyExpenseDraft(activeMonth.categories[0]?.id ?? "")
@@ -222,6 +242,11 @@ export function BudgetPlannerClient() {
   const amountInvalid = expenseDraft.amount.trim() !== "" && !(Number(expenseDraft.amount) > 0);
   // An expense is filed under the month on screen, so a date in another month is turned back at the field.
   const dateOutsideMonth = expenseDate !== "" && !isDateInBudgetMonth(expenseDate, activeMonthKey);
+  // Two envelopes with one name would list twice in the Category select with nothing to tell them apart.
+  const typedCategoryName = newCategoryName.trim().toLowerCase();
+  const duplicateCategory = typedCategoryName
+    ? activeMonth.categories.find((category) => category.name.trim().toLowerCase() === typedCategoryName)
+    : undefined;
 
   // Empty until the month is known, which the Categories line prints as "this month".
   const monthLabel = formatBudgetMonthLabel(activeMonthKey);
@@ -273,7 +298,7 @@ export function BudgetPlannerClient() {
   function handleAddCategory(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmedName = newCategoryName.trim();
-    if (!trimmedName) return;
+    if (!trimmedName || duplicateCategory) return;
 
     addCategory(trimmedName);
     setNewCategoryName("");
@@ -302,6 +327,9 @@ export function BudgetPlannerClient() {
     }
 
     resetExpenseDraft();
+    // Clearing the amount disables the submit button, which drops its focus, so
+    // the next expense starts back at Amount with the category and date kept.
+    amountInputRef.current?.focus();
   }
 
   function handleEditExpense(expenseId: string) {
@@ -382,13 +410,25 @@ export function BudgetPlannerClient() {
               <span aria-hidden="true">$</span>
               <input
                 aria-label="Monthly income"
+                aria-invalid={incomeDraft !== null || undefined}
+                aria-describedby={incomeDraft !== null ? "budget-income-error" : undefined}
                 type="number"
                 min="0"
                 step="50"
-                value={String(activeMonth.income)}
-                onChange={(event) => updateIncome(Number(event.target.value))}
+                value={incomeDraft ?? String(activeMonth.income)}
+                onChange={(event) => {
+                  const next = Number(event.target.value);
+                  setIncomeDraft(next < 0 ? event.target.value : null);
+                  if (next >= 0) updateIncome(next);
+                }}
+                onBlur={() => setIncomeDraft(null)}
               />
             </span>
+            {incomeDraft !== null ? (
+              <span id="budget-income-error" className="bp-note">
+                Income can&apos;t be negative.
+              </span>
+            ) : null}
           </label>
           <label className="bp-money">
             <span className="bp-label">Savings target</span>
@@ -431,22 +471,30 @@ export function BudgetPlannerClient() {
               <Download size={16} aria-hidden="true" />
               Export CSV
             </button>
+            {/* One button asks and then confirms, so focus stays on it through both
+                steps, and Cancel hands focus back to it. */}
+            <button
+              ref={resetButtonRef}
+              type="button"
+              onClick={confirmReset ? handleResetMonth : () => setConfirmReset(true)}
+              className="bp-link"
+              data-danger={confirmReset || undefined}
+            >
+              <RotateCcw size={16} aria-hidden="true" />
+              {confirmReset ? "Reset month?" : "Reset month"}
+            </button>
             {confirmReset ? (
-              <>
-                <button type="button" onClick={handleResetMonth} className="bp-link" data-danger="true">
-                  <RotateCcw size={16} aria-hidden="true" />
-                  Reset month?
-                </button>
-                <button type="button" onClick={() => setConfirmReset(false)} className="bp-link">
-                  Cancel
-                </button>
-              </>
-            ) : (
-              <button type="button" onClick={() => setConfirmReset(true)} className="bp-link">
-                <RotateCcw size={16} aria-hidden="true" />
-                Reset month
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmReset(false);
+                  resetButtonRef.current?.focus();
+                }}
+                className="bp-link"
+              >
+                Cancel
               </button>
-            )}
+            ) : null}
           </div>
         </section>
 
@@ -482,13 +530,20 @@ export function BudgetPlannerClient() {
                 <label>
                   <span className="bp-label">New envelope</span>
                   <input
-                    aria-label="New category name"
+                    aria-label="New envelope name"
+                    aria-invalid={Boolean(duplicateCategory) || undefined}
+                    aria-describedby={duplicateCategory ? "budget-envelope-name-error" : undefined}
                     type="text"
                     value={newCategoryName}
                     onChange={(event) => setNewCategoryName(event.target.value)}
                     placeholder="Travel, gifts, pets"
                     className="bp-field"
                   />
+                  {duplicateCategory ? (
+                    <span id="budget-envelope-name-error" className="bp-note">
+                      You already have a {duplicateCategory.name} envelope.
+                    </span>
+                  ) : null}
                 </label>
                 <button type="submit" className="bp-btn">
                   <Plus size={16} aria-hidden="true" />
@@ -649,7 +704,8 @@ export function BudgetPlannerClient() {
                           <button
                             type="button"
                             aria-label={`Delete ${displayNote} expense`}
-                            onClick={() => {
+                            onClick={(event) => {
+                              focusNeighbour(event.currentTarget.closest("tr"), amountInputRef.current);
                               removeExpense(row.id);
                               if (editingExpenseId === row.id) {
                                 resetExpenseDraft();

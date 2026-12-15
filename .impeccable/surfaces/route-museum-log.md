@@ -54,3 +54,18 @@ Checked against a production build (`next build --webpack`, served with `next st
 Changed on 2026-10-12 after these measurements and not measured in a browser since. The strip's basis went from 40rem to 36rem, so at 1440 it should sit beside the title, and the y925 first ticket for two logged visits no longer describes the page. Print also hides every Log visit, Watchlist, and Like button and the rating form, where it used to hide them only on the catalog's cards.
 
 The browser pass on 2026-10-12 measured that state against a production build. At 1440 the strip sat beside the title and the first ticket moved from y719 to y746 with two or three visits logged. The rating form still printed, because an inline `display: flex` outranked the print rule. What changed after that pass is not measured in a browser yet. Under 1173px the strip moved to the end of the main column, so the first ticket should sit where it does on a first visit (y962 at 390x844) with any number of visits logged, and the y1265 above no longer describes the page. The visited sentence became one box sized to its widest reading. The rating form's layout moved to the `.mlog-rate-form` class so the print rule takes it off paper, and print also hides the two how-to sentences under Your activity (`.mlog-activity-help`), which leaves "No visit logged yet." or "You have not rated this visit." on the page.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- One tap on 'Visited' erases a logged visit, its rating, and its note (7a-C-016)
+- Log visit and the ticket buttons fail label in name (7a-C-017)
+- Sort control wraps on phones and leaves 'A → Z' alone (7a-C-019)
+- No loading.tsx, so a slow navigation shows the old page with no feedback (7a-C-020)
+
+Still open, with the options for each in the audit document:
+
+- Trip finder sits above the catalog and pushes the first ticket to the fold (7a-C-018, my call)

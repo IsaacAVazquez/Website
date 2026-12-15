@@ -684,13 +684,19 @@
   }
 }
 
+/* One row until there is more to say, so the departure board stays on the first screen. */
 .bt-commute {
   min-width: 0;
-  grid-template-columns: minmax(0, 1fr);
-  display: grid;
-  gap: var(--c97-sp-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--c97-sp-1) var(--c97-sp-2);
   padding-block: var(--c97-sp-2);
   border-block: 1px solid var(--bt-rule);
+}
+.bt-commute > :where(p, ul, h3, .bt-commute-fields) {
+  flex: 1 0 100%;
+  min-width: 0;
 }
 .bt-commute-actions,
 .bt-commute-fields {

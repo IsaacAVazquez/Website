@@ -150,7 +150,7 @@ export function ResearchWorkspace({
                 onKeyDown={(e) => handleVisibleTabKeyDown(e, index)}
                 onClick={() => onTabChange(key)}
                 style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)" }}
-                className={`min-h-touch whitespace-nowrap text-sm font-semibold transition ${
+                className={`min-h-touch shrink-0 whitespace-nowrap text-sm font-semibold transition ${
                   resolvedActiveTab === key
                     ? "bg-[var(--c97-ink)] text-[var(--c97-surface)]"
                     : "text-[var(--c97-ink-2)] hover:bg-[var(--c97-panel)] hover:text-[var(--c97-ink)]"

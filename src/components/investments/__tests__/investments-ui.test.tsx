@@ -318,8 +318,23 @@ describe("investments UI", () => {
 
     expect(onAdd).not.toHaveBeenCalled();
     expect(container.textContent).toContain(
-      "SHOP is not in the curated research set, so market quotes are unavailable for that holding."
+      "SHOP wasn't added, since it isn't one of the 3 tickers this tracker covers. The Symbol box suggests them as you type."
     );
+  });
+
+  it("returns focus to the Add holding toggle when the form closes", async () => {
+    jest.useFakeTimers();
+    mockFetch.mockResolvedValue({ ok: true, json: async () => curatedIndex });
+    await act(async () => {
+      root.render(<AddStockForm onAdd={jest.fn()} />);
+    });
+    const toggle = () => container.querySelector('button[aria-label="Add holding"]') as HTMLButtonElement | null;
+
+    await act(async () => toggle()?.click());
+    await act(async () => (container.querySelector('button[aria-label="Cancel"]') as HTMLButtonElement | null)?.click());
+    act(() => jest.runOnlyPendingTimers());
+
+    expect(document.activeElement).toBe(toggle());
   });
 
   function mockVisaQuote(asOf: string) {

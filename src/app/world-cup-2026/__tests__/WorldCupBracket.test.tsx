@@ -122,4 +122,17 @@ describe("WorldCupBracket", () => {
     rerender(<WorldCupBracket tree={bracketTree([FINAL, SEMIS])} />);
     expect(container.querySelector("g.c97-bracket-team")).toBeNull();
   });
+
+  it("takes a click anywhere on a team's half of the box", () => {
+    const onOpenTeam = jest.fn();
+    const { container } = render(<WorldCupBracket tree={bracketTree([FINAL, SEMIS])} onOpenTeam={onOpenTeam} />);
+    const [homeHit, awayHit] = Array.from(container.querySelectorAll("g.c97-bracket-team > rect"));
+    // Each half spans the box's width and half the row, and sits above or below the box's middle rule.
+    expect(homeHit).toHaveAttribute("width", "128");
+    expect(homeHit).toHaveAttribute("height", "17");
+    expect(Number(awayHit.getAttribute("y"))).toBe(Number(homeHit.getAttribute("y")) + 17);
+    fireEvent.click(homeHit);
+    fireEvent.click(awayHit);
+    expect(onOpenTeam.mock.calls).toEqual([["spain"], ["france"]]);
+  });
 });

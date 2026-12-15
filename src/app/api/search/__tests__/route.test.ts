@@ -133,6 +133,22 @@ describe("GET /api/search", () => {
     expect(await score(" quantum  search internals")).toBe(exact);
   });
 
+  it("needs every word of the query to match, so a name or a short word does not pull in unrelated posts", async () => {
+    mockGetBlogPostSearchEntries.mockReturnValue([
+      { ...SAMPLE_PREVIEW, slug: "fallen-angels", title: "Fallen Angels", excerpt: "A season that fell apart.", tags: [], searchText: "Nobody is named here." },
+      { ...SAMPLE_PREVIEW, slug: "qb-tiers", title: "Quarterback Tiers", excerpt: "Weekly tiers for the slate.", tags: [], searchText: "Josh Allen tops the board." },
+    ]);
+    const ids = async (query: string) => {
+      const response = await GET(makeRequest(`?q=${encodeURIComponent(query)}&type=post`));
+      return (await response.json()).results.map((r: { id: string }) => r.id);
+    };
+    // "allen" sits inside "fallen", and "a" inside nearly every word.
+    expect(await ids("Josh Allen")).toEqual(["post-qb-tiers"]);
+    expect(await ids("zz a")).toEqual([]);
+    expect(await ids("tiers")).toEqual(["post-qb-tiers"]);
+    expect(await ids("weekly tiers")).toEqual(["post-qb-tiers"]);
+  });
+
   it("returns the full corpus sorted (not a 400) when the query is missing", async () => {
     const response = await GET(makeRequest(""));
     const body = await response.json();

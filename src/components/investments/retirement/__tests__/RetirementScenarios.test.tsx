@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { RetirementScenarios } from "../RetirementScenarios";
 import { createDefaultPlan } from "@/lib/retirement";
 import {
@@ -47,6 +47,12 @@ it("saves, compares, restores, and removes named plans", () => {
     expect.objectContaining({ desiredAnnualSpend: 20000 }),
   );
   fireEvent.click(screen.getByRole("button", { name: "Remove Starting plan" }));
+  // The first press asks and moves focus to Cancel, as a holding's Remove does.
+  expect(screen.getByRole("button", { name: "Load Starting plan" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+  fireEvent.click(
+    screen.getByRole("button", { name: "Confirm remove Starting plan" }),
+  );
   expect(
     screen.queryByRole("button", { name: "Load Starting plan" }),
   ).not.toBeInTheDocument();
@@ -86,4 +92,23 @@ it("keeps failed writes in memory and reports their persistence limit", () => {
   expect(
     screen.getByRole("button", { name: "Load Temporary plan" }),
   ).toBeVisible();
+});
+
+it("moves focus to the next plan after a removal, and to the name field once the list is empty", () => {
+  jest.useFakeTimers();
+  render(<RetirementScenarios plan={createDefaultPlan()} onLoad={jest.fn()} />);
+  for (const name of ["First plan", "Second plan"]) {
+    fireEvent.change(screen.getByLabelText("Plan name"), { target: { value: name } });
+    fireEvent.click(screen.getByRole("button", { name: "Save current retirement plan" }));
+  }
+  const remove = (name: string) => {
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove ${name}` }));
+    act(() => jest.runOnlyPendingTimers());
+  };
+  remove("First plan");
+  expect(screen.getByRole("checkbox", { name: "Second plan" })).toHaveFocus();
+  remove("Second plan");
+  expect(screen.getByLabelText("Plan name")).toHaveFocus();
+  jest.useRealTimers();
 });

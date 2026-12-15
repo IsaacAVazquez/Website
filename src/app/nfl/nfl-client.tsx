@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState, type ReactNode } from "react";
-import { useSearchParams } from "next/navigation";
+import { startTransition, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { buildHref as buildRouteHref } from "@/lib/searchParams";
 import { ExternalLink } from "lucide-react";
 import { DATE_ONLY_TIME_ZONE } from "@/lib/date-formatters";
 import { CrestAvatar } from "@/components/football/CrestAvatar";
@@ -31,7 +32,6 @@ import type {
   NFLView,
 } from "@/types/nfl";
 import {
-  buildHref,
   buildTeamAliasMap,
   canonicalizeTeamId,
   filterTeams,
@@ -243,43 +243,47 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
     { id: initialState.team, snapshot: initialTeamSnapshot },
     "Unable to load team snapshot."
   );
-  // The team drawer is its own state, because every view writes its first
-  // team into ?team= and the URL alone cannot say a team was opened. It starts
-  // open only for a link to a team other than the view's first, and after
-  // that only `handleTeamChange` opens it. It holds the team that was asked
-  // for and waits for the route to reach it, so it never shows the last one.
-  const [drawerTeamId, setDrawerTeamId] = useState<string | null>(() =>
-    searchParams.get("team") !== null &&
-    selectedTeamId !== getDefaultTeam(summary.teams, routeState.view, defaultState.team)
-      ? selectedTeamId
-      : null
-  );
-  const isDrawerOpen = drawerTeamId !== null && drawerTeamId === selectedTeamId;
-  const desiredHref = buildHref(
-    { view: routeState.view, team: selectedTeamId },
-    defaultState,
-    aliasMap,
-    searchParams
-  );
+  // A team in the URL is the open drawer, and a view writes no team of its
+  // own, so opening any team, the view's first included, is one history entry
+  // that Back closes. Until 2026-12-10 the drawer was its own state, because
+  // every view wrote its first team into ?team=.
+  const openTeamId = canonicalizeTeamId(searchParams.get("team"), aliasMap);
+  const isDrawerOpen = openTeamId !== null && openTeamId === selectedTeamId;
+  const hrefFor = (view: NFLView, team: string | null) =>
+    buildRouteHref(NFL_ROUTE, { view, team }, { view: defaultState.view }, searchParams);
+  const desiredHref = hrefFor(routeState.view, isDrawerOpen ? selectedTeamId : null);
 
   const pushHref = useRouteSync(NFL_ROUTE, desiredHref);
+  const router = useRouter();
   const switchRef = useRef<HTMLDivElement>(null);
   useKeepPressedInView(switchRef, routeState.view);
 
-  function navigate(nextState: NFLRouteState) {
-    const href = buildHref(nextState, defaultState, aliasMap, searchParams);
-    pushHref(href);
+  // A drawer this page pushed closes by going back, so no second copy of the
+  // board is left in the history, and one a link opened closes in place.
+  // ponytail: the ref does not survive a reload, so a pushed drawer closed after one is replaced instead.
+  const pushedDrawerRef = useRef(false);
+  // history.back() lands later, and a second close before it would leave the page.
+  const closingRef = useRef(false);
+  useEffect(() => {
+    const landed = () => {
+      closingRef.current = false;
+    };
+    window.addEventListener("popstate", landed);
+    return () => window.removeEventListener("popstate", landed);
+  }, []);
+
+  function closeDrawer() {
+    if (closingRef.current) return;
+    if (pushedDrawerRef.current) {
+      closingRef.current = true;
+      window.history.back();
+    } else {
+      startTransition(() => router.replace(hrefFor(routeState.view, null), { scroll: false }));
+    }
   }
 
   function handleViewChange(view: NFLView) {
-    // Back shuts the drawer without its own close, so the team it held is
-    // dropped here, or a view that selects that team would open it again.
-    setDrawerTeamId(null);
-    const nextTeams = filterTeams(summary.teams, view);
-    const nextTeam = nextTeams.some((team) => team.id === selectedTeamId)
-      ? selectedTeamId
-      : nextTeams[0]?.id ?? defaultState.team;
-    navigate({ view, team: nextTeam });
+    pushHref(hrefFor(view, null));
   }
 
   function handleTeamChange(teamId: string) {
@@ -289,8 +293,8 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
     const view = visibleTeams.some((visible) => visible.id === team)
       ? routeState.view
       : defaultState.view;
-    setDrawerTeamId(team);
-    navigate({ view, team });
+    pushedDrawerRef.current = true;
+    pushHref(hrefFor(view, team));
   }
 
   const conferenceContext = useMemo(() => buildConferenceContext(teams, seeds), [teams, seeds]);
@@ -492,7 +496,7 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
         open={isDrawerOpen}
         title={selectedTeam.name}
         lead={<CrestAvatar crest={logoByTeamId.get(selectedTeam.id) ?? null} name={selectedTeam.name} size="md" />}
-        onClose={() => setDrawerTeamId(null)}
+        onClose={closeDrawer}
         resetKey={selectedTeam.id}
         testId="nfl-selected-team"
       >

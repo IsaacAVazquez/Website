@@ -381,6 +381,19 @@ describe("TradeCalculatorClient", () => {
     ).toBeInTheDocument();
   });
 
+  it("sends focus to the new player's Remove button when the add fills the side", async () => {
+    useSnapshot(buildSnapshot());
+    render(<TradeCalculatorClient />);
+
+    for (const name of ["Elite Runner", "Depth Runner", "Test Runner 13", "Test Runner 15", "Test Runner 17", "Test Runner 19"]) {
+      await addPlayerWithKeyboard("you give", name);
+    }
+
+    // The sixth player disables the side's search, so focus cannot go back there.
+    expect(screen.getByRole("combobox", { name: "Add a player to you give" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Remove Test Runner 19 from players you give" })).toHaveFocus();
+  });
+
   it("keeps the settings mounted, with focus, while another scoring's board loads", () => {
     useSnapshot(buildSnapshot());
     const { rerender } = render(<TradeCalculatorClient />);

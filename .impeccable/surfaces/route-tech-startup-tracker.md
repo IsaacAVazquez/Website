@@ -38,3 +38,18 @@ Cut, and not to be restored. The poster hero and torn seam, the three readouts (
 Against a production build in Chromium, the contrast sweep found no failures in either theme on the default view and an open row, and the layout sweep reported 0 fail, 0 review, and 0 report once the edge label and the notice's scroll margin were fixed. The treemap starts at y523 at 1440x900 and y639 at 390x844 (y575 and y699 before), and the first table row sits at y1166 and y1007 (y1895 and y1847 before). Enter on Stage writes `view=stage`, and Space on the first name opens its row. Reduced motion resolves the switch transition to 1e-05s, and a Chromium print prints the active switches, the treemap, the table, and the notice. I did not check Safari's and Firefox's engines, a screen reader, or touch devices.
 
 The wrapping segment switch came after that check, so the phone figures above are out of date. By my estimate from the type and padding, the six sectors and "All sectors" take three rows in the 334px strip at 390x844, which puts the treemap near y735 and the first table row near y1103, inside the one and a half screens the checklist allows. I have not measured either, and the open row's chips and the printed Sort group have not been seen in a browser or on paper yet. The screen-only dark palette also came after that check. A browser pass on a production build measured the dark theme's print before the palette was scoped, and I have not seen the scoped palette in a browser or on paper.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Clicking a treemap tile opens a row far off screen with no visible response (6a-C-016)
+- A company's description is never shown in full, even in its open row (6a-C-017)
+- Phone sort label floats between the wrapped sort buttons (6a-C-019)
+
+Still open, with the options for each in the audit document:
+
+- Treemap tiles are mostly unlabelled colour (6a-C-018, my call)
+- The default sort, Momentum, is defined only at the foot of the page (6a-C-020, my call)

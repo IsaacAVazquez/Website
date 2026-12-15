@@ -2,7 +2,6 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { worldCupSnapshot } from "@/data/worldCupSnapshot";
 import type { WorldCupSummarySnapshot, WorldCupTeamSnapshot } from "@/types/worldCup";
 import { WorldCupClient } from "../world-cup-client";
-import { DEFAULT_WORLD_CUP_STATE } from "../world-cup-state";
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -34,7 +33,6 @@ function renderClient(
 ) {
   return render(
     <WorldCupClient
-      initialState={DEFAULT_WORLD_CUP_STATE}
       summary={SUMMARY}
       initialTeamSnapshot={null}
       {...props}
@@ -134,7 +132,7 @@ describe("WorldCupClient", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Group stage" }));
     expect(mockPush).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Show Mexico details" }));
+    fireEvent.click(screen.getByRole("button", { name: "Show MEX (Mexico) details" }));
     expect(mockPush).toHaveBeenLastCalledWith("/world-cup-2026?team=mexico", { scroll: false });
   });
 
@@ -244,11 +242,11 @@ describe("WorldCupClient", () => {
     expect(within(readout("Final")).getByText("—")).toBeInTheDocument();
 
     currentSearchParams = new URLSearchParams("view=knockout");
-    rerender(<WorldCupClient initialState={DEFAULT_WORLD_CUP_STATE} summary={EMPTY_SUMMARY} initialTeamSnapshot={null} />);
+    rerender(<WorldCupClient summary={EMPTY_SUMMARY} initialTeamSnapshot={null} />);
     expect(screen.getByText("The bracket builds after the group stage")).toBeInTheDocument();
 
     currentSearchParams = new URLSearchParams("view=schedule");
-    rerender(<WorldCupClient initialState={DEFAULT_WORLD_CUP_STATE} summary={EMPTY_SUMMARY} initialTeamSnapshot={null} />);
+    rerender(<WorldCupClient summary={EMPTY_SUMMARY} initialTeamSnapshot={null} />);
     expect(screen.getByText("The full schedule lands here")).toBeInTheDocument();
   });
 
@@ -329,10 +327,31 @@ describe("WorldCupClient", () => {
     expect(within(card).getByText("Form (last 5)")).toBeInTheDocument();
     expect(within(card).getByText("Recent results")).toBeInTheDocument();
     expect(within(card).queryByText("Upcoming")).toBeNull();
-    expect(screen.getByRole("button", { name: "Show Mexico details" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Show MEX (Mexico) details" })).toHaveAttribute("aria-pressed", "true");
 
     fireEvent.click(within(card).getByRole("button", { name: "Clear selected team" }));
     expect(mockPush).toHaveBeenLastCalledWith("/world-cup-2026", { scroll: false });
+  });
+
+  it("unpins the team when Back returns to the bare URL, without writing the pick back", async () => {
+    currentSearchParams = new URLSearchParams("team=mexico");
+    const { rerender } = renderClient({ initialTeamSnapshot: MEXICO });
+    expect(screen.getByTestId("world-cup-selected-team")).toBeInTheDocument();
+
+    // Back restores the page with the last render's props while the URL is bare.
+    currentSearchParams = new URLSearchParams();
+    rerender(<WorldCupClient summary={SUMMARY} initialTeamSnapshot={MEXICO} />);
+    expect(screen.queryByTestId("world-cup-selected-team")).toBeNull();
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+  });
+
+  it("moves focus to the lookup when the pinned team is cleared", () => {
+    currentSearchParams = new URLSearchParams("team=mexico");
+    renderClient({ initialTeamSnapshot: MEXICO });
+    const clear = within(screen.getByTestId("world-cup-selected-team")).getByRole("button", { name: "Clear selected team" });
+    clear.focus();
+    fireEvent.click(clear);
+    expect(screen.getByRole("combobox", { name: "Find a team" })).toHaveFocus();
   });
 
   it("pins and clears a team from the lookup above the views", () => {
@@ -387,14 +406,14 @@ describe("WorldCupClient", () => {
       .mockReturnValue({ top: -900 } as DOMRect);
     try {
       renderClient();
-      fireEvent.click(screen.getByRole("button", { name: "Show Mexico details" }));
+      fireEvent.click(screen.getByRole("button", { name: "Show MEX (Mexico) details" }));
       expect(scrollIntoView).toHaveBeenCalledWith({ block: "start" });
 
       // In view, as the lookup and a desktop's pinned column are, nothing moves.
       scrollIntoView.mockClear();
       rect.mockReturnValue({ top: 24 } as DOMRect);
       fireEvent.click(
-        screen.getByRole("button", { name: `Show ${SUMMARY.groups[0].standings[1].name} details` })
+        screen.getByRole("button", { name: `Show ${SUMMARY.groups[0].standings[1].code} (${SUMMARY.groups[0].standings[1].name}) details` })
       );
       expect(scrollIntoView).not.toHaveBeenCalled();
     } finally {
@@ -411,7 +430,7 @@ describe("WorldCupClient", () => {
     column.scrollTop = 240;
     expect(column.scrollTop).toBe(240);
 
-    fireEvent.click(screen.getByRole("button", { name: `Show ${SUMMARY.groups[0].standings[1].name} details` }));
+    fireEvent.click(screen.getByRole("button", { name: `Show ${SUMMARY.groups[0].standings[1].code} (${SUMMARY.groups[0].standings[1].name}) details` }));
     expect(column.scrollTop).toBe(0);
   });
 

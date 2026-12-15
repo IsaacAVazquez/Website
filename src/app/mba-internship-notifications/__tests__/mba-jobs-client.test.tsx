@@ -748,10 +748,10 @@ describe("MBAJobsClient", () => {
 
     render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Track" }));
+    fireEvent.click(screen.getByRole("button", { name: "Track MBA Product Intern at Stripe" }));
     expect(trackJob).toHaveBeenCalledWith(expect.objectContaining({ id: "stripe-1" }), "saved");
 
-    fireEvent.click(screen.getByRole("button", { name: "Mark applied" }));
+    fireEvent.click(screen.getByRole("button", { name: "Mark applied, MBA Product Intern at Stripe" }));
     expect(trackJob).toHaveBeenCalledWith(expect.objectContaining({ id: "stripe-1" }), "applied");
   });
 
@@ -766,8 +766,8 @@ describe("MBAJobsClient", () => {
     render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
 
     expect(screen.getByText("Applied")).toBeVisible();
-    expect(screen.getByRole("button", { name: "Tracked" })).toBeVisible();
-    expect(screen.getByRole("button", { name: "Edit" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Tracked MBA Product Intern at Stripe" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Edit MBA Product Intern at Stripe" })).toBeVisible();
   });
 
   it("passes external lead mode to the hook and labels external roles", () => {
@@ -1004,14 +1004,88 @@ describe("MBAJobsClient", () => {
 
     render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
 
-    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete MBA Product Intern" }));
     expect(removeApplication).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
-    expect(screen.getByRole("button", { name: "Delete" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Delete MBA Product Intern" })).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: "Delete" }));
-    fireEvent.click(screen.getByRole("button", { name: "Confirm delete" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete MBA Product Intern" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm delete MBA Product Intern" }));
     expect(removeApplication).toHaveBeenCalledWith("app-1");
+  });
+
+  it("keeps focus on the board after Keep it and after an archive", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const first = buildApplication({ id: "app-1", jobId: "j1", status: "saved" });
+    const second = buildApplication({
+      id: "app-2",
+      jobId: "j2",
+      status: "saved",
+      jobSnapshot: { ...first.jobSnapshot, id: "j2", title: "Strategy Associate" },
+    });
+    const third = buildApplication({
+      id: "app-3",
+      jobId: "j3",
+      status: "applied",
+      jobSnapshot: { ...first.jobSnapshot, id: "j3", title: "Growth Lead" },
+    });
+    let applications = [first, second, third];
+    const archiveApplication = jest.fn((id: string) => {
+      applications = applications.filter((application) => application.id !== id);
+    });
+    const hookValue = () =>
+      buildApplicationsHookValue({ applications, activeApplications: applications, archiveApplication });
+    mockUseMBAApplications.mockImplementation(hookValue);
+
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    // Backing out of a delete hands focus back to Delete instead of the page.
+    fireEvent.click(screen.getByRole("button", { name: "Delete MBA Product Intern" }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+    expect(screen.getByRole("button", { name: "Delete MBA Product Intern" })).toHaveFocus();
+
+    // An archived card leaves the column, and focus moves to the next card in it.
+    fireEvent.click(screen.getByRole("button", { name: "Archive MBA Product Intern" }));
+    expect(archiveApplication).toHaveBeenCalledWith("app-1");
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    await waitFor(() =>
+      expect(screen.getByLabelText("Application status for Strategy Associate")).toHaveFocus()
+    );
+
+    // The last card in a column hands focus to the board itself.
+    fireEvent.click(screen.getByRole("button", { name: "Archive Strategy Associate" }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    await waitFor(() => expect(screen.getByRole("region", { name: "Pipeline columns" })).toHaveFocus());
+  });
+
+  it("keeps the last list on screen when a refresh fails and says so above it", () => {
+    const fetchedAt = new Date("2026-09-20T18:30:00.000Z");
+    mockUseMBAJobs.mockReturnValue(
+      buildHookValue({ error: "Failed to fetch", hasFetched: false, lastFetchedAt: fetchedAt })
+    );
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    const shown = new Intl.DateTimeFormat("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: DISPLAY_TIME_ZONE,
+      timeZoneName: "short",
+    }).format(fetchedAt);
+    expect(screen.getByText(`Could not refresh. Showing the list from ${shown}`)).toBeVisible();
+    expect(screen.queryByText(/^Updated /)).not.toBeInTheDocument();
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not refresh jobs.");
+    expect(screen.getByTestId("live-jobs-grid")).toHaveTextContent("MBA Product Intern");
+
+    // With no list to fall back on, the page says the load failed and shows no grid.
+    mockUseMBAJobs.mockReturnValue(
+      buildHookValue({ error: "Failed to fetch", jobs: [], hasFetched: false, lastFetchedAt: null })
+    );
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(screen.getByText("Could not load jobs")).toBeVisible();
+    expect(screen.getByRole("alert")).toHaveTextContent("Could not load jobs.");
+    expect(screen.queryByTestId("live-jobs-grid")).not.toBeInTheDocument();
   });
 
   it("summarizes the pipeline funnel and conversion rates in the applications view", () => {

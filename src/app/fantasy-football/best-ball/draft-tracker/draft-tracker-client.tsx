@@ -333,18 +333,15 @@ export function BestBallDraftTrackerClient({
             {sourceIssue ? (
               <div role="alert" className="ffb-notice ffb-notice-warn">
                 <p>
+                  {/* The exact player cards say they are paused in their own box in the room, so this says it of Draft Outlook alone. */}
                   {boardFrozen ? (
                     <>
-                      Draft Outlook is paused because {sourceIssue}.
-                      {preset.recommendationMode === "exact"
-                        ? " Exact player cards are paused too, because both need a current consensus."
-                        : " It needs a current consensus."}
+                      Draft Outlook is paused because {sourceIssue}. It needs a current consensus.
                       {" "}The board stays as a frozen reference for next summer, and the roster targets and manual pick log remain available.
                     </>
                   ) : (
                     <>
                       Draft Outlook is paused because {sourceIssue}.
-                      {preset.recommendationMode === "exact" ? " Exact player cards are paused too." : ""}
                       {" "}The dated board, roster targets, and manual pick log remain available.
                     </>
                   )}

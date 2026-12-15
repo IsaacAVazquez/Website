@@ -228,16 +228,20 @@ describe("WeeklyBoardClient rankings view", () => {
     expect(region).not.toHaveClass("c97-panel");
   });
 
-  it("keeps the full name on each switch button while a phone prints a short one", () => {
+  // A voice user says the word a phone shows, so each name holds the short label as well as the long one.
+  it("names each switch button with the short label a phone prints as well as the full one", () => {
     renderClient("rankings");
     const flex = screen.getByRole("button", { name: "Flex (RB, WR, TE)" });
     expect(flex).toHaveAttribute("aria-pressed", "true");
     expect(within(flex).getByText("Flex")).toBeInTheDocument();
-    expect(within(screen.getByRole("button", { name: "Quarterback" })).getByText("QB")).toBeInTheDocument();
+    // "Quarterback" does not hold "QB", so the spans name the button, short label first.
+    const quarterback = screen.getByRole("button", { name: "QB Quarterback" });
+    expect(quarterback).not.toHaveAttribute("aria-label");
+    expect(within(quarterback).getByText("QB")).toBeInTheDocument();
     const scoring = screen.getByRole("group", { name: "Scoring" });
     expect(within(scoring).getByRole("button", { name: "PPR" })).toHaveAttribute("aria-pressed", "true");
     expect(within(within(scoring).getByRole("button", { name: "Half PPR" })).getByText("Half")).toBeInTheDocument();
-    expect(within(within(scoring).getByRole("button", { name: "Standard" })).getByText("Std")).toBeInTheDocument();
+    expect(within(within(scoring).getByRole("button", { name: "Std Standard" })).getByText("Std")).toBeInTheDocument();
   });
 
   it("uses the quarterback depth on the quarterback board", () => {
@@ -260,6 +264,23 @@ describe("WeeklyBoardClient rankings view", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       `1 of ${FLEX_COUNT} players match`,
     );
+  });
+
+  it("offers Clear search while the field has text, and puts focus back in the field", () => {
+    renderClient("rankings");
+    const input = screen.getByLabelText("Search");
+    expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "Flex Player 12" } });
+    const clear = screen.getByRole("button", { name: "Clear search" });
+    // The button sits in the field's frame but not in its name.
+    expect(screen.getByRole("textbox", { name: "Search" })).toBe(input);
+    act(() => clear.focus());
+    fireEvent.click(clear);
+
+    expect(input).toHaveValue("");
+    expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(input);
   });
 
   describe("a search typed while the page is scrolled deep", () => {
@@ -406,7 +427,7 @@ describe("WeeklyBoardClient with a server seed", () => {
     expect(retry).toHaveBeenCalledTimes(1);
     // Scoring stays up, so the reader can go back to the format the seed carries.
     const scoring = screen.getByRole("group", { name: "Scoring" });
-    expect(within(scoring).getByRole("button", { name: "Standard" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(scoring).getByRole("button", { name: "Std Standard" })).toHaveAttribute("aria-pressed", "true");
     expect(within(scoring).getByRole("button", { name: "PPR" })).toBeInTheDocument();
     expect(screen.queryByRole("table")).not.toBeInTheDocument();
     expect(screen.queryByText("Loading the weekly board.")).not.toBeInTheDocument();

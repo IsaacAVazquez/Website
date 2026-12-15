@@ -95,6 +95,13 @@ describe("ComparisonTab", () => {
     expect(Array.from(a.options).map((o) => o.value)).toEqual(["AAPL", "MSFT", "V"]);
   });
 
+  it("lists the index's symbols alphabetically rather than in its sector order", async () => {
+    mockGetIndex.mockResolvedValue({ symbols: ["MSFT", "V", "AAPL"], failed: [], entries: [], lastUpdated: "" });
+    await renderTab();
+    const a = screen.getByRole("combobox", { name: "Select first stock to compare" }) as HTMLSelectElement;
+    expect(Array.from(a.options).map((o) => o.value)).toEqual(["AAPL", "MSFT", "V"]);
+  });
+
   it("keeps the fallback list when the index fails to load", async () => {
     mockGetIndex.mockRejectedValue(new Error("offline"));
     await renderTab();

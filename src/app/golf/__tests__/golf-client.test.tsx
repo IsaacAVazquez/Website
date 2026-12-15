@@ -293,9 +293,53 @@ describe("GolfClient", () => {
       expect(within(drawer).getByText(/Next round tee time 12:20 PM ET/i)).toBeInTheDocument()
     );
 
+    // The page pushed the drawer's entry, so closing it goes back to the board's.
+    const back = jest.spyOn(window.history, "back").mockImplementation(() => {
+      currentSearchParams = new URLSearchParams();
+    });
     await user.keyboard("{Escape}");
+    view.rerender(ui());
+    expect(back).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
+    back.mockRestore();
+  });
+
+  it("closes the drawer on Back while the server's state still names the player, and never writes them back", async () => {
+    mockFetch.mockResolvedValue(makeOkResponse(getPlayerSnapshot("justin-thomas")));
+    // The pushed link rendered the server page again, and Back keeps those props.
+    const pushedState = { ...DEFAULT_GOLF_STATE, player: "justin-thomas" };
+    const ui = () => (
+      <GolfClient initialState={pushedState} summary={testSummary} initialPlayerSnapshot={null} />
+    );
+    currentSearchParams = new URLSearchParams("player=justin-thomas");
+    const view = render(ui());
+    expect(screen.getByRole("dialog", { name: "Justin Thomas detail" })).toBeInTheDocument();
+
+    currentSearchParams = new URLSearchParams();
+    view.rerender(ui());
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(mockReplace).not.toHaveBeenCalled();
+    await waitFor(() =>
+      expect(mockFetch).toHaveBeenCalledWith("/api/golf/players/justin-thomas", expect.any(Object))
+    );
+  });
+
+  it("clears a linked player from the URL in place when the drawer closes", async () => {
+    const user = userEvent.setup();
+    currentSearchParams = new URLSearchParams("player=justin-thomas");
+    render(
+      <GolfClient
+        initialState={{ ...DEFAULT_GOLF_STATE, player: "justin-thomas" }}
+        summary={testSummary}
+        initialPlayerSnapshot={getPlayerSnapshot("justin-thomas")}
+      />
+    );
+
+    // A link opened this drawer, so there is no board entry under it to go back to.
+    await user.click(screen.getByRole("button", { name: "Close" }));
+    expect(mockReplace).toHaveBeenCalledWith("/golf", { scroll: false });
   });
 
   it("prints the first 20 players and the whole field on request", async () => {

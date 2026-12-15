@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { Card, Rank } from "@/lib/blackjack/cards";
 import { BLACKJACK_PROGRESS_STORAGE_KEY, parseBlackjackProgress } from "@/lib/blackjack/progress";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
@@ -37,7 +37,7 @@ describe("BlackjackTrainerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: /Stand/ }));
     expect(screen.getByText("Correct. Hard 19 against 6 is a stand.")).toBeVisible();
     expect(screen.getByText("Win, the dealer busted with 26. Net +1 unit.")).toBeVisible();
-    expect(screen.getByText(/1 of 1 decisions correct this visit, net \+1 units\./)).toBeVisible();
+    expect(screen.getByText(/1 of 1 decision correct this visit, net \+1 unit\./)).toBeVisible();
     expect(screen.getByRole("button", { name: /Deal next hand/ })).toBeVisible();
     expect(saved()).toMatchObject({ decisions: 1, correct: 1, hands: 1, wins: 1, netUnits: 1, mistakes: [] });
   });
@@ -61,6 +61,22 @@ describe("BlackjackTrainerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Clear the record" }));
     expect(screen.getByText(/Nothing is recorded yet/)).toBeVisible();
     expect(saved().decisions).toBe(0);
+  });
+
+  it("keeps focus on the reset row as it swaps its buttons", async () => {
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Stand/ }));
+    fireEvent.click(screen.getByRole("tab", { name: "Progress" }));
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus());
+    fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
+    await waitFor(() => expect(screen.getByRole("button", { name: "Reset progress" })).toHaveFocus());
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    fireEvent.click(screen.getByRole("button", { name: "Clear the record" }));
+    await waitFor(() => expect(screen.getByText(/Nothing is recorded yet/)).toHaveFocus());
   });
 
   it("plays from the keyboard and keeps the keys quiet on another view", () => {
@@ -126,5 +142,29 @@ describe("BlackjackTrainerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: /Split/ }));
     expect(screen.getByText("Correct. Pair of 8s against 6 is a split.")).toBeVisible();
     expect(screen.queryByText(/Splitting tens/)).not.toBeInTheDocument();
+  });
+
+  it("keeps focus in the action row and speaks each deal", () => {
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
+    const deal = screen.getByRole("button", { name: /Deal a hand/ });
+    deal.focus();
+    fireEvent.click(deal);
+    expect(screen.getByRole("button", { name: /Hit/ })).toHaveFocus();
+    expect(screen.getByText("You have 19, the dealer shows 6.").closest("[role='status']")).not.toBeNull();
+
+    const stand = screen.getByRole("button", { name: /Stand/ });
+    stand.focus();
+    fireEvent.click(stand);
+    expect(screen.getByRole("button", { name: /Deal next hand/ })).toHaveFocus();
+    expect(screen.queryByText(/the dealer shows/)).not.toBeInTheDocument();
+  });
+
+  it("leaves focus alone when a hand is dealt from the keyboard shortcut elsewhere", () => {
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
+    const tab = screen.getByRole("tab", { name: "Table" });
+    tab.focus();
+    fireEvent.keyDown(tab, { key: "n" });
+    expect(screen.getByRole("button", { name: /Hit/ })).toBeVisible();
+    expect(tab).toHaveFocus();
   });
 });

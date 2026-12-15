@@ -84,3 +84,13 @@ The result count under the filters is a `role="status"` region (implicit polite 
 ## Layout pass, 2026-10-19
 
 The h1 moved from `c97-poster` (106.56px, four lines) to the `c97-poster-sm` step (56px, two lines at 1440; 30px, three lines at 390), the same step `/portfolio` and `/dashboards` took the same day, so the three index pages share one heading size and the site's section headings. Isaac asked for it after the critique loop ("lets fix writing if you think that's right"). Measured: h1 bottom at y 291 (was about 580), the featured band starts at y 431 at 1440 and y 492 at 390, page 9,852px at 1440 (was 10,141) and 11,756px at 390 (was 11,876), no overflow. The 22 tests in `e2e/writing.spec.ts` and `e2e/portfolio-shell.spec.ts` pass against the worktree server. The hero copy is unchanged.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 27/36 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- Archive header says 256 pieces while the filter and status line say 258 (G1-C-005, my call)
+- "Clear search" also resets the category and length (G1-C-006, my call)
+- Archive rows print no date (G1-C-007, my call)

@@ -173,7 +173,7 @@ export function PointsLadder({ clubs, selectedId, onSelect, title }: PointsLadde
                 className="c97-ladder-mark"
                 role="button"
                 tabIndex={0}
-                aria-label={`Show ${club.label} details`}
+                aria-label={`${club.label} ${mark.points} ${mark.points === 1 ? "point" : "points"}, show details`}
                 onClick={() => onSelect(mark.id)}
                 onKeyDown={(event) => handleMarkKeyDown(event, mark.id)}
                 style={{ cursor: "pointer" }}

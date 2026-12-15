@@ -96,13 +96,12 @@ export function SpaceXMissionControlClient({
   const [renderedAtMs] = useState(() => renderedAtMsProp ?? Date.now());
   const router = useRouter();
   const searchParams = useSearchParams();
-  const hasManagedParams =
-    searchParams.get("status") !== null ||
-    searchParams.get("launch") !== null ||
-    searchParams.get("panel") !== null;
+  // The URL is the only state. The page renders again for every pushed URL,
+  // so its initialState names the latest launch, and reading it for an entry
+  // with no parameters let Back reopen that launch over the plain board.
   const routeState = useMemo<MissionControlSearchState>(
-    () => (hasManagedParams ? normalizeMissionControlState(searchParams) : initialState),
-    [hasManagedParams, initialState, searchParams]
+    () => normalizeMissionControlState(searchParams),
+    [searchParams]
   );
 
   const hasInitialData = Boolean(initialData);
@@ -164,6 +163,8 @@ export function SpaceXMissionControlClient({
   const isMounted = useRef(true);
   const lastLiveRefreshAt = useRef(0);
   const selectedLaunchIdRef = useRef<string | null>(initialState.launch);
+  // Whether the open drawer has a history entry this page pushed for it.
+  const drawerEntry = useRef(false);
 
   useEffect(() => {
     isMounted.current = true;
@@ -437,6 +438,7 @@ export function SpaceXMissionControlClient({
       searchParams
     );
 
+    if (!options?.replace && nextState.launch) drawerEntry.current = true;
     startTransition(() => {
       if (options?.replace) {
         router.replace(href, { scroll: false });
@@ -545,7 +547,15 @@ export function SpaceXMissionControlClient({
     setDetailLoading(false);
     setDetailError(null);
     setDetail(null);
-    updateRouteState({ launch: null, panel: DEFAULT_MISSION_CONTROL_STATE.panel });
+    // Opening pushed one history entry, so closing goes back over it and Back
+    // never reopens a closed mission. A drawer the page loaded with has no
+    // entry of its own, so closing takes the launch off the address instead.
+    if (drawerEntry.current) {
+      drawerEntry.current = false;
+      router.back();
+      return;
+    }
+    updateRouteState({ launch: null, panel: DEFAULT_MISSION_CONTROL_STATE.panel }, { replace: true });
   }
 
   const onSectionTabKey = useTablistKeyboard(sectionOptions, (option) => setSection(option.key));
@@ -685,7 +695,7 @@ export function SpaceXMissionControlClient({
         activePanel={routeState.panel}
         isLoading={routeState.launch ? detailLoading || drawerPending : false}
         error={routeState.launch ? detailError : null}
-        onPanelChange={(panel) => updateRouteState({ panel })}
+        onPanelChange={(panel) => updateRouteState({ panel }, { replace: true })}
         onClose={handleCloseDrawer}
       />
     </div>

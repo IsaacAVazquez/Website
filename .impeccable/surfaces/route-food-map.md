@@ -52,3 +52,21 @@ Checked against a production build (`next build --webpack`, served with `next st
 The rail's `top: 4.5rem` named above is now `5rem`, and `8.5rem` from 1200px. That change, the scroll margins, the padding moved onto the scroller, the print wrap, the checked tab centring, and the place of "Go to the list of stops" came after this check. I reasoned them from the cascade and pinned them in the two Jest suites, and I did not run them in a browser.
 
 The stamp's 132px ring and the print fill came later still. A check against a production build measured the faults they answer, and tried each remedy in the page, where the 132px ring held the line 8px inside and the chosen city printed 90% dark with backgrounds off. I did not run the committed CSS in a browser, and I did not measure whether the wider stamp moves the board coordinates above. The pressed cuisine pill's print fill was not measured at all.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- The map traps one-finger page scrolling on phones (7a-C-009)
+- 17 Tab stops inside the map before the list, with no skip on desktop (7a-C-010)
+- Popup close button is 24x24 on phones and repeats the detail (7a-C-013)
+- No loading.tsx, so a slow navigation shows the old page with no feedback (7a-C-015)
+
+Still open, with the options for each in the audit document:
+
+- Restaurant collection select pushes the map below the first screen (7a-C-011, my call)
+- Saved and visited marks show nowhere on the board (7a-C-012, my call)
+- Popup close button is 24x24 on phones and repeats the detail (7a-C-013, fixed in part)
+- Thin seams across the map tiles at 2x on phones (7a-C-014, needs its own change)

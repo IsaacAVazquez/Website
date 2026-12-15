@@ -74,6 +74,18 @@ describe("PollingAggregatorClient", () => {
     mockReplace.mockReset();
   });
 
+  it("shows the default view on Back to the bare URL while the server's state still names the view left", () => {
+    // Back keeps the props of the last server render, here the governors view.
+    render(
+      <PollingAggregatorClient initialState={{ ...DEFAULT_POLLING_STATE, view: "governors" }} snapshot={pollingSnapshot} />
+    );
+
+    const views = screen.getByRole("group", { name: "Polling view switcher" });
+    expect(within(views).getByRole("button", { name: "Senate" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(views).getByRole("button", { name: "Governors" })).toHaveAttribute("aria-pressed", "false");
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
   it("states the newest poll date for each series in place of an updated stamp", () => {
     render(
       <PollingAggregatorClient
@@ -220,7 +232,7 @@ describe("PollingAggregatorClient", () => {
     expect(rows[0]).toHaveTextContent("Maine Leader");
     expect(rows[0]).toHaveTextContent("+0.5");
     expect(rows[1]).toHaveTextContent("Ohio");
-    expect(within(rows[0]).getByRole("button", { name: "Show the Maine Senate race" })).toHaveAttribute(
+    expect(within(rows[0]).getByRole("button", { name: "ME Maine, show the Senate race" })).toHaveAttribute(
       "aria-pressed",
       "true"
     );
@@ -233,7 +245,7 @@ describe("PollingAggregatorClient", () => {
     expect(screen.getByText("for A Sponsor")).toBeVisible();
     expect(screen.getAllByText("Someone Else 2%")).toHaveLength(4);
 
-    fireEvent.click(within(rows[1]).getByRole("button", { name: "Show the Ohio Senate race" }));
+    fireEvent.click(within(rows[1]).getByRole("button", { name: "OH Ohio, show the Senate race" }));
     // Senate is the default view, so the URL carries only the race.
     expect(mockPush).toHaveBeenLastCalledWith("/polling-aggregator?race=senate-oh", {
       scroll: false,
@@ -247,6 +259,24 @@ describe("PollingAggregatorClient", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "Ohio Senate race selected. Ohio Leader 55.3 percent, Ohio Runner-up 48.0 percent, margin +7.3 over 3 polls."
     );
+  });
+
+  it("brings a picked race's detail into view and moves focus to it when it opens off screen", () => {
+    const { container, rerender } = render(
+      <PollingAggregatorClient initialState={DEFAULT_POLLING_STATE} snapshot={senateOnly} />
+    );
+    const scrollIntoView = jest.fn();
+    const detail = container.querySelector<HTMLElement>(".pa-race-detail")!;
+    detail.scrollIntoView = scrollIntoView;
+    // Under the table, as it sits on a phone.
+    detail.getBoundingClientRect = () => ({ top: 1900 }) as DOMRect;
+
+    fireEvent.click(screen.getByRole("button", { name: /Ohio/ }));
+    currentSearchParams = new URLSearchParams("race=senate-oh");
+    rerender(<PollingAggregatorClient initialState={DEFAULT_POLLING_STATE} snapshot={senateOnly} />);
+
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "start" });
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 3, name: "Ohio" }));
   });
 
   it("falls back to the first view with polls when the requested one has none", () => {

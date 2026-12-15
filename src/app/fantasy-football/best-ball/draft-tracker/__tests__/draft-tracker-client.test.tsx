@@ -200,7 +200,7 @@ describe("BestBallDraftTrackerClient", () => {
 
       const pause = await screen.findByText(/Draft Outlook is paused because/);
       expect(pause).toHaveTextContent(
-        /the PPR best ball consensus published Sep 9, 2026 disagrees with its own expert ranges on \d+ of its top 150 players, so its ranks are withheld\. Exact player cards are paused too\./
+        /the PPR best ball consensus published Sep 9, 2026 disagrees with its own expert ranges on \d+ of its top 150 players, so its ranks are withheld\. The dated board, roster targets, and manual pick log remain available\./
       );
 
       fireEvent.click(screen.getByRole("button", { name: "Open draft room from slot 1" }));
@@ -378,7 +378,7 @@ describe("BestBallDraftTrackerClient", () => {
     render(<BestBallDraftTrackerClient initialContest="bbm-vii" />);
 
     expect(
-      await screen.findByText(/Draft Outlook is paused.*Exact player cards are paused too/i)
+      await screen.findByText(/Draft Outlook is paused because the required ranking source is stale\. The dated board/i)
     ).toBeVisible();
     fireEvent.click(
       await screen.findByRole("button", { name: "Open draft room from slot 1" })
@@ -403,7 +403,7 @@ describe("BestBallDraftTrackerClient", () => {
 
     expect(
       await screen.findByText(
-        "Draft Outlook is paused because the best ball consensus is frozen at its Sep 1, 2026 board and the market closed at kickoff. Exact player cards are paused too, because both need a current consensus. The board stays as a frozen reference for next summer, and the roster targets and manual pick log remain available."
+        "Draft Outlook is paused because the best ball consensus is frozen at its Sep 1, 2026 board and the market closed at kickoff. It needs a current consensus. The board stays as a frozen reference for next summer, and the roster targets and manual pick log remain available."
       )
     ).toBeVisible();
     fireEvent.click(

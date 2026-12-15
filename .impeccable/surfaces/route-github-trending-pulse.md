@@ -46,3 +46,15 @@ Against a production build (`next build --webpack`, served on 3800) in Chromium,
 The later changes of 2026-10-12 (the strip outline, the height condition and scroll padding on the sticky bar, the scroller's ring room, the pressed segment scrolling into view, and the print rules) were reasoned from the cascade and covered by the two test files above. None of them was run in a browser, so the sweep, keyboard, and print results in the paragraph above describe the page before them.
 
 The sort hold was measured on the production build on 2026-10-12 by adding the rule to the page in Chromium, Firefox's engine, and Safari's engine, where the window stayed at 1200 in all three, before the rule went into the stylesheet. The focus reveal was measured there with `scrollIntoView`, and the handler that shipped moves the row's scroll directly and was covered by the client test only.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 30/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Save buttons' names do not contain their visible text (6a-C-015)
+
+Still open, with the options for each in the audit document:
+
+- Saving a repository pushes the list down under the pointer (6a-C-014, my call)

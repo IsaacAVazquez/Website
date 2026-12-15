@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RetirementInputs } from "../RetirementInputs";
 import { NumberField } from "../RetirementFields";
@@ -86,10 +86,14 @@ describe("RetirementInputs", () => {
     const controller = controllerFor();
     render(<RetirementInputs controller={controller} result={null} />);
 
+    jest.useFakeTimers();
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    act(() => jest.runOnlyPendingTimers());
+    jest.useRealTimers();
     expect(controller.reset).not.toHaveBeenCalled();
-    expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
 
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
     fireEvent.click(screen.getByRole("button", { name: "Reset plan?" }));

@@ -283,7 +283,8 @@ export function LeagueTableBoard<V extends string>({
                                   className="lt-club"
                                   onClick={() => onSelect(row.id)}
                                   aria-pressed={isSelected}
-                                  aria-label={`Show ${row.name} details`}
+                                  // The visible short name, so a spoken "Man City" or "Barça" finds the button.
+                                  aria-label={`Show ${row.shortName} details`}
                                 >
                                   {row.crest ? (
                                     <img src={row.crest} alt="" loading="lazy" decoding="async" className="lt-crest" />

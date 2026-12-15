@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type {
   FantasyFormula1Asset,
   FantasyFormula1LineupSummary,
@@ -36,11 +36,20 @@ export function RaceNotebook({
   const [raceName, setRaceName] = useState(race);
   const [raceDate, setRaceDate] = useState(date);
   const [message, setMessage] = useState("");
+  // A typed price outside 0.1 to 100 stays in its field with an error and is not applied.
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const ids = useId();
+  const lineupFirst = "Build a complete lineup within the $100m planning budget first.";
+  // A disabled button cannot say why on its own, so the reason prints beside it.
+  const blocked =
+    !lineup.isComplete || lineup.isOverBudget
+      ? lineupFirst
+      : store.value.length >= 30
+        ? "Remove an old record before adding another. The limit is 30."
+        : null;
   function save() {
     if (!lineup.isComplete || lineup.isOverBudget) {
-      setMessage(
-        "Build a complete lineup within the $100m planning budget first.",
-      );
+      setMessage(lineupFirst);
       return;
     }
     const record = parseF1Results(
@@ -92,36 +101,52 @@ export function RaceNotebook({
           Edit driver and constructor prices
         </summary>
         <div className="project-workflow-fields">
-          {assets.map((asset) => (
-            <label key={asset.id}>
-              {asset.name}, $m
-              <input
-                className="c97-field"
-                type="number"
-                min="0.1"
-                max={100}
-                step="0.1"
-                value={prices[asset.id] ?? ""}
-                placeholder={`Model ${asset.price.toFixed(1)}`}
-                onChange={(event) => {
-                  const value =
-                    event.target.value === ""
-                      ? null
-                      : Number(event.target.value);
-                  if (
-                    value === null ||
-                    (Number.isFinite(value) && value >= 0.1 && value <= 100)
-                  )
-                    onPrice(asset.id, value);
-                }}
-              />
-              <small>
-                {Object.hasOwn(prices, asset.id)
-                  ? "Entered game price"
-                  : "Model price"}
-              </small>
-            </label>
-          ))}
+          {assets.map((asset) => {
+            const draft = drafts[asset.id];
+            const errorId = `${ids}-${asset.id}-error`;
+            return (
+              <label key={asset.id}>
+                {asset.name}, $m
+                <input
+                  className="c97-field"
+                  type="number"
+                  min="0.1"
+                  max={100}
+                  step="0.1"
+                  value={draft ?? prices[asset.id] ?? ""}
+                  placeholder={`Model ${asset.price.toFixed(1)}`}
+                  aria-invalid={draft !== undefined || undefined}
+                  aria-describedby={draft !== undefined ? errorId : undefined}
+                  onChange={(event) => {
+                    const typed = event.target.value;
+                    const value = typed === "" ? null : Number(typed);
+                    const fits =
+                      value === null ||
+                      (Number.isFinite(value) && value >= 0.1 && value <= 100);
+                    setDrafts(({ [asset.id]: _, ...rest }) =>
+                      fits ? rest : { ...rest, [asset.id]: typed },
+                    );
+                    if (fits) onPrice(asset.id, value);
+                  }}
+                />
+                {draft !== undefined ? (
+                  <small id={errorId}>
+                    Enter a price from 0.1 to 100. Until then the builder keeps{" "}
+                    {Object.hasOwn(prices, asset.id)
+                      ? `your last price, ${prices[asset.id]}`
+                      : "the model price"}
+                    .
+                  </small>
+                ) : (
+                  <small>
+                    {Object.hasOwn(prices, asset.id)
+                      ? "Entered game price"
+                      : "Model price"}
+                  </small>
+                )}
+              </label>
+            );
+          })}
         </div>
       </details>
       <form
@@ -155,14 +180,12 @@ export function RaceNotebook({
         <button
           type="submit"
           className="c97-btn"
-          disabled={
-            !lineup.isComplete ||
-            lineup.isOverBudget ||
-            store.value.length >= 30
-          }
+          disabled={blocked !== null}
+          aria-describedby={blocked ? `${ids}-blocked` : undefined}
         >
           Record current lineup
         </button>
+        {blocked ? <p id={`${ids}-blocked`}>{blocked}</p> : null}
       </form>
       <p>
         Records keep the seven picks, prices, estimates, and source date as they

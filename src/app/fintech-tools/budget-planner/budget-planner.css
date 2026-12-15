@@ -135,6 +135,21 @@
   font-size: 1rem;
 }
 
+/* WebKit on macOS draws a native menu about 22px tall that ignores the 44px
+ * minimum, so a select drops its native look and draws the chevron in
+ * currentColor, which follows the theme. */
+select.bp-field {
+  appearance: none;
+  padding-right: calc(var(--c97-sp-1) + 1.25em);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - var(--c97-sp-1) - 0.5em) 50%,
+    calc(100% - var(--c97-sp-1)) 50%;
+  background-size: 0.5em 0.5em;
+  background-repeat: no-repeat;
+}
+
 .bp-field::placeholder {
   color: var(--bp-ink-2);
   opacity: 1;
@@ -277,11 +292,18 @@
   font-weight: 700;
 }
 
+/* Two equal cells side by side while both figures fit, and one under the
+ * other once they do not, so two six-figure sums never run together. A flex
+ * item never shrinks below its one-line figure, which is what makes it wrap. */
 .bp-sum {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--c97-sp-2);
+}
+
+.bp-sum > div {
+  flex: 1 1 0;
 }
 
 .bp-sum dt {

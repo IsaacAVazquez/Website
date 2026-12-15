@@ -54,3 +54,17 @@ Against a production build (`next build --webpack`, served on 3720) in Chromium.
 First field and first row, page coordinates including the header. At 1440x900 the first field sits at y414 empty and y448 filled, and the first row at y582. At 390x844 the first field sits at y447 empty, and the first row at y838 filled, against a 1266 budget. Before the redesign those were y996, y1130, and y1314 at 1440, and y957 and y1573 at 390.
 
 The keyboard order from the page top runs through the header, the toolbar (search, type, minimum rating, sort, direction), each row's Edit and Delete, the form fields in reading order, Add tasting, the build note, and the footer. Edit by Enter moved focus to Wine name, Enter in the field saved, and Space on Delete removed the row. A reload kept the bottles. Two tabs adding a bottle each and one editing a third ended with all five changes in storage and on both pages. Under `prefers-reduced-motion` the submit button's transition collapsed to 1e-05s and Edit jumped to the form. I did not check Safari's and Firefox's engines, touch devices, and a screen reader. As of 2026-11-02 the cork button added on 2026-10-21 sits between the header and the toolbar in the tab order, so this walk predates it.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 26/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Example placeholders read as the bottle's own data (7b-C-005)
+- Delete removes a tasting at once, with no undo, and drops focus to the page (7b-C-006)
+
+Still open, with the options for each in the audit document:
+
+- The shelf section pushes the cellar book below the fold (7b-C-007, my call)
+- The cork button's name does not include its visible text (7b-C-008, my call)

@@ -33,7 +33,7 @@ export function ArticleEndMark({ next }: ArticleEndMarkProps) {
       <button
         type="button"
         className="c97-article-mark"
-        aria-label={open ? "Close the note on the end mark" : "What the end mark means"}
+        aria-label={open ? "‑30‑, close the note on the end mark" : "‑30‑, what the end mark means"}
         aria-expanded={open}
         onClick={() => setElapsed(open ? null : performance.now())}
       >

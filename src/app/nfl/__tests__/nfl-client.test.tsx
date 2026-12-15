@@ -98,11 +98,9 @@ describe("NflClient", () => {
     // A plain visit selects the first team without opening its drawer.
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
+    // A view writes no team of its own, since a team in the URL is an open drawer.
     fireEvent.click(screen.getByRole("button", { name: /^afc/i }));
-    expect(mockPush).toHaveBeenLastCalledWith(
-      buildNflHref({ view: "afc", team: getDefaultTeamForView("afc") }, currentSearchParams),
-      { scroll: false }
-    );
+    expect(mockPush).toHaveBeenLastCalledWith("/nfl?view=afc", { scroll: false });
 
     // Schedule is the tab the page opens on, so the switch is to the other one.
     const detailTabs = screen.getByRole("tablist", { name: "Team and league details" });
@@ -206,14 +204,17 @@ describe("NflClient", () => {
     const summary = await getNflSummarySnapshot();
     const team = summary.teams.find((entry) => entry.id === DEFAULT_NFL_STATE.team)!;
     const initialTeamSnapshot = await getNflTeamSnapshot(team.id);
-
-    render(
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const ui = () => (
       <NflClient
         initialState={DEFAULT_NFL_STATE}
         summary={summary}
         initialTeamSnapshot={initialTeamSnapshot}
       />
     );
+    const view = render(ui());
 
     const opener = screen.getByRole("button", { name: `Show ${team.name} details` });
     expect(opener).toHaveAttribute("aria-pressed", "false");
@@ -222,6 +223,7 @@ describe("NflClient", () => {
     ).not.toBeInTheDocument();
 
     await user.click(opener);
+    view.rerender(ui());
     expect(await screen.findByRole("dialog", { name: `${team.name} detail` })).toBeVisible();
     expect(opener).toHaveAttribute("aria-pressed", "true");
   });
@@ -240,7 +242,10 @@ describe("NflClient", () => {
       score: { winner: null, home: null, away: null },
     });
 
-    render(
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const ui = () => (
       <NflClient
         initialState={DEFAULT_NFL_STATE}
         summary={summary}
@@ -251,8 +256,10 @@ describe("NflClient", () => {
         }}
       />
     );
+    const view = render(ui());
 
     await user.click(screen.getByRole("button", { name: `Show ${team.name} details` }));
+    view.rerender(ui());
     const drawer = await screen.findByRole("dialog", { name: `${team.name} detail` });
     expect(within(drawer).getByText("Oct 18")).toBeVisible();
     expect(within(drawer).getByText("Nov 1")).toBeVisible();
@@ -288,9 +295,62 @@ describe("NflClient", () => {
     // The columns a phone drops from the table are in the drawer.
     expect(within(drawer).getByText("Points against")).toBeInTheDocument();
 
+    // The page pushed the drawer's entry, so closing it goes back to the board's,
+    // and a reload or a copied link after that names no team.
+    const back = jest.spyOn(window.history, "back").mockImplementation(() => {
+      currentSearchParams = new URLSearchParams();
+    });
     await user.keyboard("{Escape}");
+    view.rerender(ui());
+    expect(back).toHaveBeenCalledTimes(1);
+    expect(currentSearchParams.get("team")).toBeNull();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(opener).toHaveFocus();
+  });
+
+  it("opens the first team on an entry of its own, so Back closes its drawer and stays on the page", async () => {
+    const user = userEvent.setup();
+    const summary = await getNflSummarySnapshot();
+    const first = summary.teams.find((entry) => entry.id === DEFAULT_NFL_STATE.team)!;
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const firstSnapshot = await getNflTeamSnapshot(first.id);
+    const ui = () => (
+      <NflClient initialState={DEFAULT_NFL_STATE} summary={summary} initialTeamSnapshot={firstSnapshot} />
+    );
+    const view = render(ui());
+
+    await user.click(screen.getByRole("button", { name: `Show ${first.name} details` }));
+    // The default team is written out, so the push is a new entry and not the bare page again.
+    expect(mockPush).toHaveBeenLastCalledWith(`/nfl?team=${first.id}`, { scroll: false });
+    view.rerender(ui());
+    await screen.findByRole("dialog", { name: `${first.name} detail` });
+
+    // Back to the bare page closes the drawer, where it used to leave the page.
+    currentSearchParams = new URLSearchParams();
+    view.rerender(ui());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("clears a linked team from the URL in place when its drawer closes", async () => {
+    const user = userEvent.setup();
+    const summary = await getNflSummarySnapshot();
+    const team = summary.teams[3]!;
+    currentSearchParams = new URLSearchParams(`team=${team.id}`);
+    render(
+      <NflClient
+        initialState={{ ...DEFAULT_NFL_STATE, team: team.id }}
+        summary={summary}
+        initialTeamSnapshot={await getNflTeamSnapshot(team.id)}
+      />
+    );
+    expect(screen.getByRole("dialog", { name: `${team.name} detail` })).toBeInTheDocument();
+
+    // A link opened this drawer, so there is no board entry under it to go back to.
+    await user.keyboard("{Escape}");
+    expect(mockReplace).toHaveBeenCalledWith("/nfl", { scroll: false });
   });
 
   it("shuts the drawer on Back to the plain page while the server's state still names the team", async () => {
@@ -348,14 +408,15 @@ describe("NflClient", () => {
     view.rerender(ui());
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
-    // That team leads its conference, so the conference view selects it again.
+    // That team leads its conference, so the conference view selects it again,
+    // and the view names no team, which would read as an open drawer.
     await user.click(screen.getByRole("button", { name: new RegExp(`^${otherView} `, "i") }));
     view.rerender(ui());
-    expect(currentSearchParams.get("team")).toBe(team.id);
+    expect(currentSearchParams.get("team")).toBeNull();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("keeps the drawer shut on Back inside a view whose URL names its first team", async () => {
+  it("keeps the drawer shut on Back to a view's own link", async () => {
     const user = userEvent.setup();
     const summary = await getNflSummarySnapshot();
     const startState: NFLRouteState = { view: otherView, team: getDefaultTeamForView(otherView) };
@@ -367,19 +428,20 @@ describe("NflClient", () => {
     mockPush.mockImplementation((href: string) => {
       currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
     });
-    const startHref = buildNflHref(startState);
+    // A view's own link names no team, since a team in the URL is an open drawer.
+    const startHref = `/nfl?view=${otherView}`;
     currentSearchParams = new URLSearchParams(startHref.split("?")[1] ?? "");
     const ui = () => <NflClient initialState={startState} summary={summary} initialTeamSnapshot={null} />;
     const view = render(ui());
-    expect(currentSearchParams.get("team")).toBe(startState.team);
+    expect(mockReplace).not.toHaveBeenCalled();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: `Show ${second.name} details` }));
     view.rerender(ui());
     await screen.findByRole("dialog", { name: `${second.name} detail` });
 
-    // Back returns to the view's own link, which still names its first team,
-    // and the browser's history event must not read that team as opened.
+    // Back returns to the view's own link, and the browser's history event
+    // must not read the view's first team as opened.
     currentSearchParams = new URLSearchParams(startHref.split("?")[1] ?? "");
     window.history.replaceState(null, "", startHref);
     fireEvent.popState(window);

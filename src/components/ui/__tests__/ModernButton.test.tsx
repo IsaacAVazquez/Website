@@ -53,24 +53,24 @@ describe('ModernButton', () => {
   it('applies default size (md)', () => {
     render(<ModernButton>Button</ModernButton>)
     const button = screen.getByText('Button')
-    expect(button).toHaveClass('px-6')
-    expect(button).toHaveClass('py-2.5')
+    expect(button).toHaveClass('px-[var(--c97-sp-3)]')
+    expect(button).toHaveClass('py-[var(--c97-sp-1)]')
     expect(button).toHaveClass('min-h-[48px]')
   })
 
   it('applies small size correctly', () => {
     render(<ModernButton size="sm">Button</ModernButton>)
     const button = screen.getByText('Button')
-    expect(button).toHaveClass('px-4')
-    expect(button).toHaveClass('py-2')
+    expect(button).toHaveClass('px-[calc(2*var(--c97-sp-1))]')
+    expect(button).toHaveClass('py-[var(--c97-sp-1)]')
     expect(button).toHaveClass('min-h-[44px]')
   })
 
   it('applies large size correctly', () => {
     render(<ModernButton size="lg">Button</ModernButton>)
     const button = screen.getByText('Button')
-    expect(button).toHaveClass('px-8')
-    expect(button).toHaveClass('py-3.5')
+    expect(button).toHaveClass('px-[var(--c97-sp-3)]')
+    expect(button).toHaveClass('py-[var(--c97-sp-1)]')
     expect(button).toHaveClass('min-h-[54px]')
   })
 

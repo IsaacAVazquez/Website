@@ -85,7 +85,6 @@ export default async function LaLigaPage({ searchParams }: LaLigaPageProps) {
         }}
       />
       <LaLigaClient
-        initialState={initialState}
         summary={summary}
         initialTeamSnapshot={initialTeamSnapshot}
         formByClub={formByClub}

@@ -2,6 +2,7 @@
 
 import { CompanyResearch } from "./StartupResearchWorkspace";
 
+import { useEffect, useRef } from "react";
 import { ExternalLink } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useClientNow } from "@/hooks/useClientNow";
@@ -92,16 +93,13 @@ function getStartupsForSegment(
   return snapshot.startups.filter((startup) => allowed.has(startup.id));
 }
 
-export function TechStartupClient({ initialState, snapshot }: TechStartupClientProps) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function TechStartupClient({ snapshot }: TechStartupClientProps) {
   const searchParams = useSearchParams();
-  const hasManagedParams =
-    searchParams.get("view") !== null ||
-    searchParams.get("segment") !== null ||
-    searchParams.get("sort") !== null ||
-    searchParams.get("startup") !== null;
-  const routeState = hasManagedParams
-    ? normalizeTechStartupState(searchParams)
-    : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the view just left, and writing it would undo the Back.
+  const routeState = normalizeTechStartupState(searchParams);
   const resolvedState = resolveTechStartupState(routeState, snapshot);
   const desiredHref = buildTechStartupHref(resolvedState, searchParams);
 
@@ -151,6 +149,28 @@ export function TechStartupClient({ initialState, snapshot }: TechStartupClientP
       selectedStartupId: resolvedState.selectedStartupId === startupId ? null : startupId,
     });
   }
+
+  // A tile pick opens a row that can sit screens below the treemap, so the row
+  // is brought into view and its name takes focus once the push has rendered.
+  const listRef = useRef<HTMLElement>(null);
+  const revealRow = useRef(false);
+  function pickTile(startupId: string) {
+    revealRow.current = startupId !== resolvedState.selectedStartupId;
+    toggleStartup(startupId);
+  }
+  const openStartupId = selectedStartup?.id ?? null;
+  useEffect(() => {
+    if (!revealRow.current) return;
+    revealRow.current = false;
+    const name = listRef.current?.querySelector<HTMLElement>(
+      `[aria-controls="tech-startup-row-${openStartupId}"]`
+    );
+    const row = name?.closest("tr");
+    if (!name || !row) return;
+    const { top } = row.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight - 160) row.scrollIntoView?.({ block: "start" });
+    name.focus({ preventScroll: true });
+  }, [openStartupId]);
 
   const sourceLine = `${snapshot.sourceLabel} · figures as of ${formatAsOf(snapshot.asOf)} · updated ${relativeUpdated}`;
   const segmentLabels = Object.fromEntries(
@@ -236,12 +256,12 @@ export function TechStartupClient({ initialState, snapshot }: TechStartupClientP
           <ValuationTreemap
             startups={filteredStartups}
             selectedId={selectedStartup?.id ?? null}
-            onSelect={toggleStartup}
+            onSelect={pickTile}
             sectorLabels={segmentLabels}
           />
         </section>
 
-        <section className="ts-list" aria-labelledby="ts-list-heading">
+        <section ref={listRef} className="ts-list" aria-labelledby="ts-list-heading">
           <div className="ts-list-head">
             <h2 id="ts-list-heading" className="ts-h2">
               {filteredStartups.length} {filteredStartups.length === 1 ? "company" : "companies"}
@@ -407,7 +427,8 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
                   {startup.name}
                 </button>
               </p>
-              <p className="line-clamp-1 lg:line-clamp-2" style={{ color: "var(--c97-ink-2)", maxWidth: "44rem", marginBottom: "0" }}>
+              {/* Clamped in the list, and whole once the row is open. */}
+              <p className={isExpanded ? undefined : "line-clamp-1 lg:line-clamp-2"} style={{ color: "var(--c97-ink-2)", maxWidth: "44rem", marginBottom: "0" }}>
                 {startup.description}
               </p>
               <div className="hidden flex-wrap lg:flex" style={{ marginTop: "var(--c97-sp-1)", gap: "var(--c97-sp-0)" }}>

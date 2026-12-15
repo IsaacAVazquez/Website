@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import {
   loadWineInventory,
@@ -29,6 +29,9 @@ export function WineInventory({
   const [vintage, setVintage] = useState("");
   const [type, setType] = useState<WineType>("red");
   const [quantity, setQuantity] = useState("1");
+  // The bottle whose Remove is armed. A second press removes it, "Keep it" disarms.
+  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
   function update(id: string, fields: Partial<InventoryBottle>) {
     saveWineInventory(
       loadWineInventory().map((bottle) =>
@@ -66,7 +69,9 @@ export function WineInventory({
     .reduce((sum, bottle) => sum + bottle.quantity, 0);
   return (
     <section className="wc-inventory" aria-label="Bottle inventory">
-      <h2>On the shelf and on the list</h2>
+      <h2 ref={headingRef} tabIndex={-1}>
+        On the shelf and on the list
+      </h2>
       <p className="wc-note">
         {total} {total === 1 ? "bottle" : "bottles"} on hand. Choose Open bottle
         to fill in a tasting, then save it to take one off the shelf.
@@ -161,17 +166,44 @@ export function WineInventory({
                 <button
                   className="c97-btn-ghost"
                   type="button"
-                  aria-label={`Remove ${bottle.name} from inventory`}
-                  onClick={() =>
+                  aria-label={`${confirmingRemove === bottle.id ? "Confirm remove" : "Remove"} ${bottle.name} from inventory`}
+                  onClick={(event) => {
+                    if (confirmingRemove !== bottle.id) {
+                      setConfirmingRemove(bottle.id);
+                      return;
+                    }
+                    // Focus goes to the next bottle's first button, else the previous one's, else the heading.
+                    const item = event.currentTarget.closest("li");
+                    const next = (
+                      item?.nextElementSibling ?? item?.previousElementSibling
+                    )?.querySelector<HTMLElement>("button:not(:disabled)");
                     saveWineInventory(
                       loadWineInventory().filter(
-                        (item) => item.id !== bottle.id,
+                        (entry) => entry.id !== bottle.id,
                       ),
-                    )
-                  }
+                    );
+                    setConfirmingRemove(null);
+                    requestAnimationFrame(() =>
+                      (next?.isConnected ? next : headingRef.current)?.focus(),
+                    );
+                  }}
                 >
-                  Remove
+                  {confirmingRemove === bottle.id ? "Confirm remove" : "Remove"}
                 </button>
+                {confirmingRemove === bottle.id ? (
+                  <button
+                    className="c97-btn-ghost"
+                    type="button"
+                    onClick={(event) => {
+                      setConfirmingRemove(null);
+                      (
+                        event.currentTarget.previousElementSibling as HTMLElement | null
+                      )?.focus();
+                    }}
+                  >
+                    Keep it
+                  </button>
+                ) : null}
               </div>
             </li>
           ))}

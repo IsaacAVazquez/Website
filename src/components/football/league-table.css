@@ -100,6 +100,11 @@
   padding-block: var(--c97-sp-4) var(--c97-sp-6);
 }
 
+/* The column's gap already spaces My teams, so its own margin would double it. */
+.lt-column > .project-workflow {
+  margin-block: 0;
+}
+
 /* Title row */
 
 .lt-titlebar {

@@ -13,6 +13,7 @@ import { capturePickReview } from "@/lib/scorePools/pickReview";
 import { analyzePoolFixtures, type PoolFixtureAnalysis } from "@/lib/scorePools/poolAnalysis";
 import type { Scoreline } from "@/lib/scorePools";
 import { DEFAULT_SCORING_RULES } from "@/lib/scorePools/defaults";
+import { lockTimeFor } from "@/lib/scorePools/engine";
 import type { ScorePoolsSnapshot, SnapshotFixture } from "@/types/scorePools";
 import { FixtureDetailDrawer } from "./fixture-detail-drawer";
 import {
@@ -80,7 +81,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
   const [selectedRound, setSelectedRound] = useState<string | null>(null);
   const [openFixtureId, setOpenFixtureId] = useState<string | null>(initialFixtureId);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
-  const [saveStatus, setSaveStatus] = useState<"idle" | "saved">("idle");
+  const [saveStatus, setSaveStatus] = useState<"idle" | "saved" | "locked">("idle");
   // Default to the first league that has fixtures; the first entry can be empty.
   const [newPoolLeague, setNewPoolLeague] = useState(
     snapshot.leagues.find((entry) => entry.fixtures.length > 0)?.key ?? "",
@@ -158,8 +159,18 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
       label: `${item.fixture.homeTeam} vs ${item.fixture.awayTeam}`,
       score: pick.score,
       overridden: pick.overridden,
+      locked: now >= item.analysis.locksAt,
     };
   });
+
+  // Fixed sample kickoffs go stale, so the sheet says when none of them can take a pick.
+  const sampleClosed =
+    league?.sample === true &&
+    activePool !== null &&
+    league.fixtures.every(
+      (fixture) =>
+        fixture.status !== "scheduled" || now >= lockTimeFor(fixture.kickoff, activePool.lockOffsetMinutes),
+    );
 
   const copySubmission = async () => {
     const text = submissionRows
@@ -175,10 +186,16 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
 
   const savePicks = () => {
     if (!activePool) return;
+    // A locked game keeps whatever was picked before it locked.
+    const open = submissionRows.filter((row) => !row.locked);
+    if (open.length === 0) {
+      setSaveStatus("locked");
+      return;
+    }
     const savedAt = new Date().toISOString();
     setSubmissions(
       activePool.id,
-      submissionRows.map((row) => {
+      open.map((row) => {
         const item = analysisResult.analyzed.find((entry) => entry.fixture.id === row.fixtureId);
         return { fixtureId: row.fixtureId, score: row.score, review: item ? capturePickReview(item, activePool, league?.generatedAt ?? snapshot.generatedAt, savedAt) : undefined };
       }),
@@ -338,6 +355,12 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
             {analysisResult.analyzed.length > 0 ? (
               <section aria-label="Pick sheet">
                 <h2 className="sp-h2">Pick sheet</h2>
+                {sampleClosed ? (
+                  <p className="sp-muted" style={{ marginTop: "var(--c97-sp-0)" }}>
+                    Every sample game has passed its lock time, so no pick can be set, but Detail
+                    still shows how each pick was worked out.
+                  </p>
+                ) : null}
                 <div
                   className="scroll-shadow-x overflow-x-auto" style={{ marginTop: "var(--c97-sp-1)" }}
                   role="region"
@@ -503,7 +526,9 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                         ? "Clipboard blocked; select the table and copy it directly."
                         : saveStatus === "saved"
                           ? "Saved. The tracker scores these as results come in."
-                          : ""}
+                          : saveStatus === "locked"
+                            ? "Nothing saved. Every game here has passed its lock time."
+                            : ""}
                   </span>
                 </div>
               </section>

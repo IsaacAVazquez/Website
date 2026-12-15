@@ -46,7 +46,6 @@ describe("LaLigaClient", () => {
 
     render(
       <LaLigaClient
-        initialState={DEFAULT_LA_LIGA_STATE}
         summary={{
           season: laLigaSnapshot.season,
           matchday: laLigaSnapshot.matchday,
@@ -93,7 +92,6 @@ describe("LaLigaClient", () => {
 
     render(
       <LaLigaClient
-        initialState={DEFAULT_LA_LIGA_STATE}
         summary={{
           season: laLigaSnapshot.season,
           matchday: laLigaSnapshot.matchday,
@@ -135,7 +133,7 @@ describe("LaLigaClient", () => {
       teams: laLigaSnapshot.teams,
     };
     const ui = () => (
-      <LaLigaClient initialState={DEFAULT_LA_LIGA_STATE} summary={summary} initialTeamSnapshot={null} />
+      <LaLigaClient summary={summary} initialTeamSnapshot={null} />
     );
     const byPosition = [...laLigaSnapshot.clubs].sort((a, b) => a.position - b.position);
 
@@ -158,12 +156,32 @@ describe("LaLigaClient", () => {
       const club = byPosition[6]!;
       const view = render(ui());
 
-      await user.click(screen.getByRole("button", { name: `Show ${club.name} details` }));
+      await user.click(screen.getByRole("button", { name: `Show ${club.shortName} details` }));
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
       currentSearchParams = new URLSearchParams(pushed.split("?")[1] ?? "");
       view.rerender(ui());
       expect(screen.getByRole("dialog", { name: `${club.name} detail` })).toBeInTheDocument();
+    });
+
+    it("opens the leader on an entry of its own, so Back closes its drawer and leaves the URL bare", async () => {
+      const user = userEvent.setup();
+      followPushes();
+      const leader = byPosition[0]!;
+      const view = render(ui());
+
+      await user.click(screen.getByRole("button", { name: `Show ${leader.shortName} details` }));
+      // The leader is the bare page's own club, and it is written out anyway.
+      expect(mockPush).toHaveBeenLastCalledWith(`/la-liga?club=${leader.id}`, { scroll: false });
+      view.rerender(ui());
+      expect(screen.getByRole("dialog", { name: `${leader.name} detail` })).toBeInTheDocument();
+      await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+
+      // Back to the bare page closes the drawer and writes nothing back.
+      currentSearchParams = new URLSearchParams();
+      view.rerender(ui());
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
     });
 
     it("opens a club from the lookup in the title row", async () => {
@@ -220,13 +238,12 @@ describe("LaLigaClient", () => {
     const defaultRelegationClub = getDefaultClubForView("relegation");
     const defaultRelegationName = laLigaSnapshot.clubs.find(
       (club) => club.id === defaultRelegationClub
-    )?.name;
+    )?.shortName;
     expect(defaultRelegationName).toBeDefined();
     currentSearchParams = new URLSearchParams("view=relegation&club=barcelona");
 
     render(
       <LaLigaClient
-        initialState={DEFAULT_LA_LIGA_STATE}
         summary={{
           season: laLigaSnapshot.season,
           matchday: laLigaSnapshot.matchday,
@@ -261,7 +278,6 @@ describe("LaLigaClient", () => {
 
     render(
       <LaLigaClient
-        initialState={DEFAULT_LA_LIGA_STATE}
         summary={{
           season: laLigaSnapshot.season,
           matchday: laLigaSnapshot.matchday,

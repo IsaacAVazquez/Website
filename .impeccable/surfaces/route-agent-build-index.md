@@ -64,3 +64,16 @@ A topic total sums every repository in the group, so a row whose group holds rep
 Cut, and not to be restored. The four-stat panel (movement, repos, total stars, measured), the kicker labels, the bone and ink-blue sheets with their deckle and torn seams, the Generated, Source, and Activity window definition list (now the source line), and the paper plate with its offset under the form. `NewsletterSignup` was not touched, so the form keeps its labels, its error alert, and the honest 503 message the subscribe route returns while `RESEND_CONTACTS_API_KEY` is unset (`docs/TODO.md`).
 
 Verified on 2026-10-12 against a production build in Chromium. The contrast sweep found no failures in either theme and the layout sweep reported 0 fail, 0 review, and 0 report. The first ranked row sits at y571 at 1440x900 and y834 at 390x844 (y1049 and y1223 before), and the email field at y2311 and y3195 (y3602 and y4092 before). The keyboard walk from the page top runs through the header, the two links, the ten repository links, and then the email field and the Join the list button, and an invalid email stops at the browser's own validation. `e2e/all-projects.spec.ts -g "/agent-build-index"` passed against the dev server and the production build. `src/app/agent-build-index/__tests__/page.test.tsx` holds the partial mark on the topic rows, the note under them with the agent sentence followed by the sentence that explains the mark, "Baseline" beside "New baseline" on a ranked row with no history, and the one-decimal figure, and the route is in `e2e/project-routes.spec.ts`. The partial mark, its sentence, and the 4.5rem column were not run in a browser. I did not check Safari's and Firefox's engines, a screen reader, or touch devices.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 34/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Archive table repository links are 17px tall on phone and scroll out of view (6b-C-009)
+
+Still open, with the options for each in the audit document:
+
+- Archive table repository links are 17px tall on phone and scroll out of view (6b-C-009, fixed in part)
+- Archive prints the same snapshot in another zone and format, with unexplained gaps (6b-C-010, my call)

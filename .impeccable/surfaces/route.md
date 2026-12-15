@@ -84,3 +84,16 @@ The link under "Selected work" reads "All the work" instead of "All projects", s
 ## Harden pass, 2026-10-19
 
 The content bands are named landmarks now. A `section` with no accessible name is not exposed as a region at all, so the bands whose heading always renders carry `aria-labelledby` pointing at that heading's `id`, and the two bands with no heading of their own on Writing carry a literal `aria-label` ("Featured writing", "Browse by topic"), as does the lead band on Work ("Projects"). Hero bands, the filter band, the vermilion bridge on Writing, and the closing CTAs stay unnamed on purpose, since they are not destinations a landmark list should offer. Zero dangling `aria-labelledby` references measured on every route. As of 2026-11-02 the "Browse by topic" band on Writing does carry its own `h2`, "Follow one thread through the archive.", which it has had since 2026-08-09, and it still takes its name from the `aria-label`.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 24/32 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Portrait painter button's accessible name does not contain its visible text (G1-C-001)
+- Current painter name is underlined like a link but does nothing (G1-C-002)
+
+Still open, with the options for each in the audit document:
+
+- Before You Buy card opens on a disclaimer about Google that the card never explains (G1-C-003, my call)

@@ -42,7 +42,6 @@ import { useTablistKeyboard } from "@/hooks/useTablistKeyboard";
 import { groupBy } from "@/lib/utils";
 
 interface WorldCupClientProps {
-  initialState: WorldCupRouteState;
   summary: WorldCupSummarySnapshot;
   initialTeamSnapshot: WorldCupTeamSnapshot | null;
 }
@@ -98,7 +97,6 @@ function formatTournamentWindow(start: string, end: string): string {
 }
 
 export function WorldCupClient({
-  initialState,
   summary,
   initialTeamSnapshot,
 }: WorldCupClientProps) {
@@ -125,12 +123,11 @@ export function WorldCupClient({
     [teamOptions]
   );
   const teamPanelRef = useRef<HTMLDivElement>(null);
+  const teamSelectRef = useRef<HTMLSelectElement>(null);
 
-  const hasManagedParams =
-    searchParams.get("view") !== null || searchParams.get("team") !== null;
-  const routeState = hasManagedParams
-    ? normalizeWorldCupState(searchParams)
-    : initialState;
+  // The URL is the state. Back restores the page with the props of the last
+  // render, so falling back to initialState on a bare URL put the old pick back.
+  const routeState = normalizeWorldCupState(searchParams);
 
   const requestedTeam = normalizeTeamParam(routeState.team);
   const selectedTeamId =
@@ -186,6 +183,8 @@ export function WorldCupClient({
 
   function clearTeam() {
     navigate({ view: routeState.view, team: null });
+    // The card and its clear button unmount, so focus goes to the lookup above them.
+    teamSelectRef.current?.focus();
   }
 
   const snapshotDateLabel = useMemo(
@@ -321,6 +320,7 @@ export function WorldCupClient({
                 <label className="wcup-field">
                   <span className="wcup-label">Find a team</span>
                   <select
+                    ref={teamSelectRef}
                     className="wcup-select"
                     value={selectedTeamId ?? ""}
                     onChange={(event) =>
@@ -585,7 +585,7 @@ function GroupTable({
                     type="button"
                     onClick={() => onOpenTeam(row.teamId)}
                     aria-pressed={isSelected}
-                    aria-label={`Show ${row.name} details`}
+                    aria-label={row.code ? `Show ${row.code} (${row.name}) details` : `Show ${row.name} details`}
                     className="wcup-team"
                   >
                     {row.crest ? <img src={row.crest} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}
@@ -675,7 +675,7 @@ function ThirdPlaceRace({
                         type="button"
                         onClick={() => onOpenTeam(row.teamId)}
                         aria-pressed={isSelected}
-                        aria-label={`Show ${row.name} details`}
+                        aria-label={row.code ? `Show ${row.code} (${row.name}) details` : `Show ${row.name} details`}
                         className="wcup-team"
                       >
                         {row.crest ? <img src={row.crest} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}

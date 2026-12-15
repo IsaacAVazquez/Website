@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { InterchangeIQClient } from "../interchange-iq-client";
 
 describe("InterchangeIQClient", () => {
@@ -81,7 +81,7 @@ describe("InterchangeIQClient", () => {
     fireEvent.change(exact, { target: { value: "5" } });
     expect(slider).toHaveAttribute("aria-valuenow", "52318");
     expect(exact).toHaveAttribute("aria-invalid", "true");
-    expect(screen.getByText("Enter a value between $1.0k and $500k.")).toBeVisible();
+    expect(screen.getByText("Enter a value between $1,000 and $500,000.")).toBeVisible();
 
     fireEvent.blur(exact);
     expect(exact).toHaveValue(52318);
@@ -157,5 +157,26 @@ describe("InterchangeIQClient", () => {
 
     fireEvent.change(comparison.getByLabelText("Rate on sales (%)"), { target: { value: "3.5" } });
     expect(comparison.queryByRole("table")).toBeNull();
+  });
+
+  it("speaks the verdict once the slider rests, not on every step", () => {
+    jest.useFakeTimers();
+    const { container } = render(<InterchangeIQClient />);
+    const spoken = container.querySelector(".iq-aside [role='status']")!;
+    const before = spoken.textContent;
+
+    for (const value of ["60000", "70000", "80000"]) {
+      fireEvent.change(screen.getByLabelText("Monthly volume"), { target: { value } });
+      act(() => {
+        jest.advanceTimersByTime(120);
+      });
+      expect(spoken).toHaveTextContent(before!);
+    }
+    act(() => {
+      jest.advanceTimersByTime(600);
+    });
+    expect(spoken.textContent).not.toBe(before);
+    expect(spoken).toHaveTextContent(/^Stripe wins on published rates, \$[\d,.]+ a month\.$/);
+    jest.useRealTimers();
   });
 });

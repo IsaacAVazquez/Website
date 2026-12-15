@@ -90,6 +90,7 @@ Dated audits and research dossiers. Each one is a point-in-time snapshot rather 
 
 - `DESIGN_AUDIT_2026-06.md` (the audit `../DESIGN_CHECKLIST.md` is derived from)
 - `DESIGN_REVIEW_2026-07.md`
+- `DESIGN_AUDIT_2026-12-10.md` (every route in a browser, 239 findings with 14 rated P1, 136 fixed on the audit's branch, and the 103 items left open)
 - `codebase-audit-2026-10-02.md` (code correctness, security, persistence, and publication audit with verified repairs)
 - `PROJECT_AUDIT_2026-10-12.md` (37 project surfaces checked after #595, with ten verified issues, nine of them fixed in #596 and the tenth, the Interchange IQ payment channel comparison, on 2026-10-22)
 - `REPOSITORY_AUDIT_2026-11-03.md` (the whole repository at f591b5fff plus the project tools branch, 720 verified findings with 9 rated P1)

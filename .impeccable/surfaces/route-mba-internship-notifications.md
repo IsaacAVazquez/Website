@@ -40,3 +40,19 @@ The to-do panel prints "Loading follow-ups…" in the server HTML and until the 
 Underneath the page, Mark all seen keeps every seen id that is still in the feed and trims only the ids that have left it, to the newest 500, so the new count clears on a feed of any length. The watched companies start on the default set on the server and on the first client render, and the saved set is restored after mount inside the one initial fetch. Mark applied on a feed card leaves an application that already reached an interview or an offer where it is. An imported date that is not on the calendar, February 30 for one, is dropped. In dev, a candidate that is removed or re-triaged while sourcing rewrites the file has the edit replayed on the server's copy, so a removed candidate stays removed.
 
 None of the corrections on this list were seen in a browser when they were written. The Jest suites for the route, the two hooks, and the applications library passed, and the stylesheet rules were reasoned from the cascade.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 28/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- A failed feed keeps printing its old totals over an error that sits at the fold (7b-C-012)
+- Focus drops to the page when a card's control unmounts (7b-C-014)
+- Card buttons repeat the same bare names on every card (7b-C-015)
+
+Still open, with the options for each in the audit document:
+
+- A failed feed keeps printing its old totals over an error that sits at the fold (7b-C-012, fixed in part)
+- The desktop board shows two and a half of its five columns (7b-C-013, my call)
+- On a first visit every role is new (7b-C-016, my call)

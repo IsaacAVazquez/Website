@@ -4,15 +4,17 @@ import { useState } from "react";
 import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { prefixedId } from "@/lib/utils";
-import { formatUpdatedAt } from "@/lib/date-formatters";
 import type { EarthquakeSummary } from "@/types/earthquake";
 import { nearbyQuakes, parsePlaces, SAVED_PLACES_KEY } from "./savedPlaces";
 
 export function SavedPlaces({
   summary,
+  formatTime,
   onSelect,
 }: {
   summary: EarthquakeSummary;
+  /** The page's own UTC formatter, so a match prints the same clock as its log row. */
+  formatTime: (iso: string) => string;
   onSelect: (id: string) => void;
 }) {
   const store = useBrowserRecord(SAVED_PLACES_KEY, parsePlaces);
@@ -163,7 +165,7 @@ export function SavedPlaces({
           <p className="pw-note">
             {active.name} · {active.latitude}, {active.longitude} · within{" "}
             {active.radiusKm} km · M{active.minMagnitude} and up. Feed{" "}
-            {formatUpdatedAt(summary.feedUpdated ?? summary.generatedAt)}
+            {formatTime(summary.feedUpdated ?? summary.generatedAt)}
             {summary.feedStatus === "stale-fallback" ? " · saved fallback" : ""}
             .
           </p>
@@ -179,7 +181,7 @@ export function SavedPlaces({
                   M{quake.magnitude.toFixed(1)} · {quake.place} ·{" "}
                   {distance.toFixed(1)} km
                 </button>
-                <span className="pw-note">{formatUpdatedAt(quake.time)}</span>
+                <span className="pw-note">{formatTime(quake.time)}</span>
               </li>
             ))}
           </ul>

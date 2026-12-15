@@ -5,7 +5,7 @@ type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "accent";
 type ButtonSize = "sm" | "md" | "lg";
 
 interface ModernButtonProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "className"> {
+  extends Omit<React.ComponentProps<"button">, "className"> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   children: React.ReactNode;
@@ -41,10 +41,13 @@ const variants: Record<ButtonVariant, string> = {
   ),
 };
 
+// Spacing on the --c97-sp ladder. The min-height sets each size's height, and
+// the block padding only has to stay under it. Small keeps its 16px sides,
+// two of step 1 below 1024px and step 2 from there, each within 3px of 16.
 const sizes: Record<ButtonSize, string> = {
-  sm: "px-4 py-2 text-sm min-h-[44px] gap-1.5",
-  md: "px-6 py-2.5 text-base min-h-[48px] gap-2",
-  lg: "px-8 py-3.5 text-lg min-h-[54px] gap-2.5",
+  sm: "px-[calc(2*var(--c97-sp-1))] lg:px-[var(--c97-sp-2)] py-[var(--c97-sp-1)] text-sm min-h-[44px] gap-[var(--c97-sp-0)]",
+  md: "px-[var(--c97-sp-3)] py-[var(--c97-sp-1)] text-base min-h-[48px] gap-[var(--c97-sp-1)]",
+  lg: "px-[var(--c97-sp-3)] py-[var(--c97-sp-1)] text-lg min-h-[54px] gap-[var(--c97-sp-1)]",
 };
 
 export function ModernButton({

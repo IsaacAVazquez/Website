@@ -654,6 +654,12 @@
   gap: var(--c97-sp-1);
   border-bottom: 1px solid var(--rf-rule);
 }
+/* Remove meal, and Keep it beside it while a removal is armed. */
+.rf-plan-meal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--c97-sp-1);
+}
 .rf-shopping > li {
   padding-block: var(--c97-sp-1);
   border-bottom: 1px solid var(--rf-rule);

@@ -318,6 +318,15 @@
   color: var(--c97-label);
 }
 
+/* Leaflet's popup close is 24px; centred on the same glyph, its box is the site's 44. */
+.fm .fm-map a.leaflet-popup-close-button {
+  top: -10px;
+  right: -10px;
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
 /* The 44px hit box Leaflet sizes from the icon, with the dot centred in it.
    Scoped under .fm so it outranks the `display: block` Leaflet's runtime
    stylesheet puts on every marker icon. */

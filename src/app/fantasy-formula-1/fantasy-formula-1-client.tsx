@@ -401,15 +401,14 @@ function parsePersistedLineup(value: string | null): FantasyFormula1Lineup | nul
   }
 }
 
-export function FantasyFormula1Client({ initialState, summary: seasonSummary }: FantasyFormula1ClientProps) {
+// `initialState` is left unread on purpose, see the note on `routeState`.
+export function FantasyFormula1Client({ summary: seasonSummary }: FantasyFormula1ClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const hasManagedParams =
-    searchParams.get("sort") !== null || searchParams.get("focus") !== null;
-  const routeState = useMemo(
-    () => (hasManagedParams ? normalizeFantasyFormula1State(searchParams) : initialState),
-    [hasManagedParams, initialState, searchParams]
-  );
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the sort just left, and writing it would undo the Back.
+  const routeState = useMemo(() => normalizeFantasyFormula1State(searchParams), [searchParams]);
   const modelAssets = useMemo(() => buildFantasyFormula1Assets(seasonSummary), [seasonSummary]);
   const prices = useBrowserRecord(f1PricesKey(seasonSummary.season, seasonSummary.nextMeeting?.key ?? "season"), parseF1Prices);
   const assets = useMemo(() => applyF1Prices(modelAssets, prices.value), [modelAssets, prices.value]);
@@ -525,11 +524,18 @@ export function FantasyFormula1Client({ initialState, summary: seasonSummary }: 
 
   const nextMeeting = seasonSummary.nextMeeting;
   const nextRaceStart = nextMeeting?.raceStartsAt ?? nextMeeting?.startAt ?? null;
+  // Read from the snapshot and not the clock, so the server and the browser print the same line.
+  const { completedRaces, upcomingRaces } = seasonSummary.seasonMetrics;
+  const lastRace = seasonSummary.lastCompletedMeeting;
+  const isSeasonComplete = !nextMeeting && upcomingRaces === 0 && completedRaces > 0;
   const statusLine = [
     `${seasonSummary.season} season`,
     `OpenF1 snapshot built ${formatUpdatedAt(seasonSummary.generatedAt)}`,
     // The start prints with its time and zone, since a bare Pacific date reads a day early for some rounds.
     nextMeeting ? `Next race ${nextMeeting.name}${nextRaceStart ? `, ${formatDateTime(nextRaceStart)}` : ""}` : null,
+    isSeasonComplete
+      ? `Season complete, so the projections use the final standings${lastRace ? ` and the ${lastRace.name} result` : ""}`
+      : null,
   ]
     .filter(Boolean)
     .join(" · ");

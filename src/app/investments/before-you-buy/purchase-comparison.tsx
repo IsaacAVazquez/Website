@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { HOLDING_PALETTE } from "@/components/investments/holdingPalette";
+import { HOLDING_PALETTE, holdingColor } from "@/components/investments/holdingPalette";
 import {
   describeBuy, formatDay, formatMoney, formatRatio, formatReturn, weightIn,
   FUND_SECTOR, MIN_COMPARISON_DAYS, type BeforeYouBuyResult, type Mix,
@@ -25,7 +25,8 @@ function SectorBars({ results }: { results: BeforeYouBuyResult[] }) {
   const sectors = [...totals].sort((a, b) => b[1] - a[1]).map(([sector]) => sector);
   const shown = sectors.length <= 5 ? sectors : sectors.slice(0, 4);
   const parts = (mix: Mix) => {
-    const entries = shown.map((sector, i) => ({ sector, weight: weightIn(mix.sectors, sector), color: HOLDING_PALETTE[i] }));
+    // Keyed to the sector's name among those shown, not its rank, so an edit that reorders two sectors keeps their colours.
+    const entries = shown.map((sector) => ({ sector, weight: weightIn(mix.sectors, sector), color: holdingColor(sector, shown) }));
     const other = Math.max(0, 1 - entries.reduce((sum, entry) => sum + entry.weight, 0));
     return other > 0.00001 ? [...entries, { sector: "Other", weight: other, color: HOLDING_PALETTE[4] }] : entries;
   };

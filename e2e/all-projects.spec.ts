@@ -66,6 +66,7 @@ test("wine cellar adds, edits, reloads, and deletes a tasting", async ({ page })
   await page.getByLabel("Wine name", { exact: true }).fill("Updated test wine");
   await page.getByRole("button", { name: "Save tasting", exact: true }).click();
   await page.getByRole("button", { name: "Delete Updated test wine", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm delete Updated test wine", exact: true }).click();
   await expect(page.getByRole("button", { name: "Edit Updated test wine", exact: true })).toHaveCount(0);
   await reloadTool(page);
   await expect(page.getByRole("button", { name: "Edit Updated test wine", exact: true })).toHaveCount(0);
@@ -92,6 +93,7 @@ test("travel saves a trip, a completed stop, and a journal entry", async ({ page
   await expect(page.getByRole("button", { name: "Mark Test walk as not done", exact: true })).toBeVisible();
   await expect(journal.getByText("A walk along the river.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Delete Test walk", exact: true }).click();
+  await page.getByRole("button", { name: "Confirm delete Test walk", exact: true }).click();
   await expect(page.getByRole("button", { name: "Mark Test walk as not done", exact: true })).toHaveCount(0);
 });
 

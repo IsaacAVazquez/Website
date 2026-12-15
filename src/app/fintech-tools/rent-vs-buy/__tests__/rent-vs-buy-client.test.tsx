@@ -47,14 +47,39 @@ describe("RentVsBuyClient", () => {
     expect(screen.getByLabelText("Home price")).toHaveValue(600000);
   });
 
-  it("resets inputs back to the defaults", async () => {
+  it("asks before resetting the inputs back to the defaults", async () => {
     render(<RentVsBuyClient />);
 
     fireEvent.change(screen.getByLabelText("Home price"), { target: { value: "999000" } });
     await waitFor(() => expect(screen.getByLabelText("Home price")).toHaveValue(999000));
 
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByLabelText("Home price")).toHaveValue(999000);
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByLabelText("Home price")).toHaveValue(999000);
+
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    fireEvent.click(screen.getByRole("button", { name: "Reset all inputs?" }));
     await waitFor(() => expect(screen.getByLabelText("Home price")).toHaveValue(450000));
+    expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
+  });
+
+  // Typing a price from scratch passes through 8, 85, 850, and 8500, all
+  // under the $10,000 floor, which used to flip the verdict on every keystroke.
+  it("keeps the verdict on the last price in range while a new price is typed, and clamps on blur", () => {
+    render(<RentVsBuyClient />);
+    const price = screen.getByLabelText("Home price");
+    const verdict = () => document.querySelector('.rvb-verdict[role="status"]')!.textContent;
+    const before = verdict();
+
+    for (const typed of ["8", "85", "850", "8500"]) {
+      fireEvent.change(price, { target: { value: typed } });
+      expect(verdict()).toBe(before);
+    }
+    expect(JSON.parse(localStorage.getItem(RENT_VS_BUY_STORAGE_KEY) ?? "{}").homePrice ?? 450000).toBe(450000);
+
+    fireEvent.blur(price);
+    expect(price).toHaveValue(10000);
   });
 
   it("puts the five main inputs ahead of the result and keeps the full disclosure one link away", () => {

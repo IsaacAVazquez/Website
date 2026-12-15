@@ -23,14 +23,14 @@ export function PortraitControls() {
     return () => observer.disconnect();
   }, []);
   return <div ref={root} className={styles.portraitControls}>
-    <button type="button" aria-label="Change portrait painter" onClick={() => {
+    <button type="button" onClick={() => {
       const portrait = root.current?.closest("[data-c97-monet]")?.querySelector<HTMLElement>('[data-c97-paint="portrait"]');
       if (portrait) {
         portrait.dataset.c97StillPainting = "true";
         portrait.click();
       }
     }}>Another painter</button>
-    <span aria-live="polite" className={styles.back}>{painter.replaceAll("-", " ")}</span>
+    <span aria-live="polite" className={styles.painterName}>{painter.replaceAll("-", " ")}</span>
     {seen.length === PAINTERS.length && <Link href="/back-room/gallery" prefetch={false}>The gallery is open</Link>}
   </div>;
 }

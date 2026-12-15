@@ -51,3 +51,12 @@ This route moved off the bridge. It is composed from Catalog 97 bands inside `Ca
 ## Status, 2026-11-02
 
 Since 2026-09-22 (46d8bd40d) each post is one ledger row (`c97-row c97-row-stack-sm`) whose only link is its title, so the cards, the "Read article" link, and the two tab stops per post are gone, and the `harden` item for doubled card links has nothing left to fix. The same change moved the disclosure onto `details.c97-disclosure`, which hides the native marker on purpose and swaps the summary between "Show the other N articles" and "Hide the other N articles" through `data-when` spans. The `home-inline-link` class, the ArrowRight icon and `group-open` are gone, so the 2026-09-14 rule about keeping the arrow no longer applies. The page reads `c97-*` classes, so the Tailwind reason given for the empty detector result is out of date. Sports & Fantasy held 92 posts and PM Workflows 18 on 2026-11-02, counted from the `archiveBucket` and `cluster` frontmatter in `content/blog/`. The other six topics print as a `ul.c97-segmented` of `.c97-microlink`s on a bone deckle band headed "Other writing topics", with the row gap set to `--c97-sp-5` inline, because the class's own `--c97-sp-3` lets wrapped 50px links overlap on a phone. `e2e/project-routes.spec.ts` holds `/writing/topics/sports-fantasy` to the header's edges at 390, 1440 and 1920.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 19/28 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- The control that reveals 70 of 100 posts reads as row metadata (G2-C-005, my call)
+- Rows are 225px tall at 1440 because the excerpt is held to a narrow column (G2-C-006, my call)

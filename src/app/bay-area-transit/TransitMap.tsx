@@ -43,7 +43,7 @@ function stopRadius(zoom: number, isSelected: boolean, isTransfer: boolean): num
 /**
  * The street map. Lines are drawn through BART's own station order with an
  * ink casing under each colour, so red and blue hold up on the washed tiles in
- * either theme. Vector paths can't take keyboard focus, so the chips above and
+ * either theme. The stops are kept out of the Tab order, so the chips above and
  * the station search on the board are the keyboard path to the same selection. Renders
  * nothing when Leaflet can't load, which leaves the drawn map underneath.
  */
@@ -229,6 +229,12 @@ export function TransitMap({
         className: `c97-transit-tip${isSelected ? " c97-transit-tip-selected" : ""}`,
       });
     }
+    // A tooltip puts focus listeners on its stop, which gives every SVG stop a
+    // Tab stop in Chromium with no name and no Enter action. The chips and the
+    // station finder are the keyboard path, so the stops stay pointer only.
+    containerRef.current
+      ?.querySelectorAll(".c97-transit-stop")
+      .forEach((stop) => stop.setAttribute("tabindex", "-1"));
   }, [status, stations, selectedStationId, advisoryStations, zoom, terminals]);
 
   // Follow a new selection, but leave the opening frame on the whole network.

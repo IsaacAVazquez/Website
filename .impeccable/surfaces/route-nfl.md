@@ -30,3 +30,16 @@ The h1; the region "NFL standings" and the region "Divisions"; the AFC and NFC s
 ## Verified state on 2026-10-12
 
 Against a production build the contrast sweep found no failures and the layout sweep 0 fail. The first ladder row sits at y578 at 1440x900 (y966 before) and y713 at 390x844 (y1068 before). The first team is the 16th keyboard stop, and the drawer opens, closes, and returns focus by keyboard.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 28/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Back after opening the first team's drawer leaves the page (5a-C-003)
+- Closing a team drawer leaves the team in the URL, so reload reopens it (5a-C-010)
+
+Still open, with the options for each in the audit document:
+
+- 'Playoff line, tied at the line' reads as a stutter (5a-C-005, my call)

@@ -61,6 +61,13 @@
 .terminalScope :global(#retirement-comparisons) {
   --c97-field: var(--c97-surface);
 }
+/* Light espresso declares a paper-pale field under its paper-pale ink, so the
+   edit row's c97-field inputs printed at 1.16:1. They take the panel this
+   route's other fields paint, which dark espresso already sets equal to its
+   field. */
+.terminalScope :global(.invest-holdings) {
+  --c97-field: var(--c97-panel);
+}
 
 /* ---- Title bar ------------------------------------------------------------ */
 /* The app's own chrome: name, workspace switch, data date and quote status,
@@ -209,6 +216,17 @@
 /* Drop sparkline column on narrower main columns to keep P/L + actions visible */
 @media print, screen and (max-width: 1500px) {
   .terminalScope :global(.invest-holdings .col-trend) { display: none; }
+}
+
+/* The three Compare tables need about 264px of content each, so they print
+   three across on the c97-columns rule's tighter gap only when the pane has
+   room for that, and stack below it rather than scroll sideways. */
+.terminalScope :global(.invest-compare) { container-type: inline-size; }
+.terminalScope :global(.invest-compare-tables) { --c97-columns-gap: var(--c97-sp-2); }
+@container (max-width: 1019px) {
+  .terminalScope :global(.invest-compare) :global(.invest-compare-tables.c97-columns) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* ---- Main column ---------------------------------------------------------- */
@@ -478,6 +496,25 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* A cost basis too wide for its tile prints its compact form instead of an
+   ellipsis. The value face is monospace, so the full figure is exactly
+   --invest-chars ch wide. When that is wider than the tile, the full line
+   slides up out of the one-line clip and the compact line under it shows.
+   The full figure stays in the text and in the title. */
+.statFit {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  height: 1lh;
+  text-overflow: clip;
+}
+.statFit > span {
+  margin-top: calc(-1 * clamp(0px, (var(--invest-chars) * 1ch - 100cqi) * 1000, 1lh));
+}
+.statFit::after {
+  content: attr(data-compact);
+  content: attr(data-compact) / "";
+}
 .statSub {
   margin-top: var(--c97-sp-0);
   font-size: var(--invest-fs-label);
@@ -552,6 +589,17 @@
   font-size: var(--invest-fs-body);
   line-height: 1.5;
   color: var(--c97-ink-2);
+}
+/* The empty row spans a table wider than a phone, so its sentence would run
+   past the scroller. It holds to the visible width and stays put when the
+   table scrolls sideways. */
+/* Positioned, so the screen-reader-only header in the last column is clipped by this
+   scroller and does not widen the page on a phone. */
+.terminalScope :global(.invest-holdings-scroll) { container-type: inline-size; position: relative; }
+.terminalScope :global(.invest-holdings) tbody td:global(.invest-empty-row) > div {
+  position: sticky;
+  left: var(--c97-sp-2);
+  max-inline-size: calc(100cqi - 2 * var(--c97-sp-2));
 }
 .terminalScope :global(.invest-holdings) td.num {
   text-align: right;
@@ -1029,6 +1077,20 @@
   padding: var(--c97-sp-1) var(--c97-sp-1);
   min-height: 44px;
 }
+/* WebKit draws a native select at its own 18px and ignores min-height, so the
+   select drops its native look and takes the select.c97-field chevron, drawn
+   in currentColor so it follows the theme. */
+.terminalScope :global(.invest-retire-input-wrap) select {
+  appearance: none;
+  padding-right: calc(var(--c97-sp-1) + 1.25em);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position:
+    calc(100% - var(--c97-sp-1) - 0.5em) 50%,
+    calc(100% - var(--c97-sp-1)) 50%;
+  background-size: 0.5em 0.5em;
+  background-repeat: no-repeat;
+}
 .terminalScope :global(.invest-retire-input-wrap) input:focus,
 .terminalScope :global(.invest-retire-input-wrap) select:focus {
   outline: none;
@@ -1318,8 +1380,12 @@
   color: var(--c97-ink);
   font-variant-numeric: tabular-nums;
 }
+/* Inside the dd since a dl group takes only dt and dd, so it resets the dd's
+   mono face and tracking to the page's body text it had beside the dd. */
 .terminalScope :global(.invest-retire-stat-meta) {
   display: block;
+  font-family: var(--c97-font-body);
+  letter-spacing: -0.005em;
   margin-top: var(--c97-sp-0);
   font-size: var(--invest-fs-micro);
   color: var(--c97-ink-2);
@@ -1586,6 +1652,7 @@
 }
 .terminalScope :global(.invest-retire-cma-source) {
   margin: var(--c97-sp-1) 0 0;
+  max-inline-size: var(--c97-column);
   font-size: var(--invest-fs-micro);
   line-height: 1.5;
   color: var(--c97-ink-2);
@@ -1603,6 +1670,7 @@
 }
 .terminalScope :global(.invest-retire-disclaimer) p {
   margin: 0;
+  max-inline-size: var(--c97-column);
   font-size: var(--invest-fs-label);
   line-height: 1.55;
 }
@@ -1684,7 +1752,7 @@
   position: sticky;
   top: 0;
   align-self: start;
-  max-height: 100vh;
+  max-height: 100dvh;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1721,7 +1789,7 @@
 
 @media screen and (max-width: 900px) {
   .sectionRail {
-    z-index: 4;
+    z-index: var(--c97-z-sticky);
     max-height: none;
     flex-direction: row;
     overflow-x: auto;

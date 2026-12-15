@@ -30,10 +30,22 @@ it("keeps the checklist when a layer is unchecked and checked again before savin
   fireEvent.click(screen.getByRole("button", { name: "Save team" }));
   fireEvent.click(screen.getByRole("checkbox", { name: /Complete Name the first workflows/ }));
   expect(screen.getByText("1 of 5 steps complete.")).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Edit Payments" }));
   // Checking a layer again moves it to the end of the list the form holds.
   fireEvent.click(screen.getByRole("checkbox", { name: "Unit" }));
   fireEvent.click(screen.getByRole("checkbox", { name: "Unit" }));
   fireEvent.click(screen.getByRole("button", { name: "Save team changes" }));
   expect(screen.getByText("1 of 5 steps complete.")).toBeVisible();
   expect(screen.getByRole("checkbox", { name: /Complete Name the first workflows/ })).toBeChecked();
+});
+it("adds the next team beside a saved one instead of renaming it", () => {
+  render(<UserTeams />);
+  for (const name of ["Search Platform", "Payments Core"]) {
+    fireEvent.change(screen.getByLabelText("Team name"), { target: { value: name } });
+    fireEvent.click(screen.getByRole("button", { name: "Save team" }));
+    expect(screen.getByLabelText("Team name")).toHaveValue("");
+  }
+  expect(screen.getByRole("button", { name: "Edit Search Platform" })).toBeVisible();
+  expect(screen.getByRole("button", { name: "Edit Payments Core" })).toBeVisible();
+  expect(screen.getByRole("heading", { name: "Onboarding for Payments Core" })).toBeVisible();
 });

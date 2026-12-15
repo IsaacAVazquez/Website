@@ -123,6 +123,50 @@ describe("investments date labels", () => {
     expect(container.textContent).not.toContain("3 recent price histories");
   });
 
+  it("hands the rail's current marker back when a section leaves the band", async () => {
+    let notify: (entries: { target: Element; isIntersecting: boolean }[]) => void = () => {};
+    const observed: Element[] = [];
+    const original = (globalThis as Record<string, unknown>).IntersectionObserver;
+    (globalThis as Record<string, unknown>).IntersectionObserver = class {
+      constructor(callback: typeof notify) {
+        notify = callback;
+      }
+      observe(el: Element) {
+        observed.push(el);
+      }
+      disconnect() {}
+    };
+    try {
+      await act(async () => {
+        root.render(
+          <InvestmentsDashboard
+            researchSymbol="AAPL"
+            researchTab="overview"
+            onResearchSymbolChange={() => {}}
+            onResearchTabChange={() => {}}
+            datasetLastUpdated="2026-09-15T01:03:45.681080+00:00"
+          />
+        );
+      });
+      const [first, second] = observed.slice(-2);
+      const current = () =>
+        container.querySelector('nav[aria-label="Section navigation"] a[aria-current]')?.getAttribute("href");
+      const hrefOf = (el: Element) => `#${el.id || "research-section"}`;
+
+      // The second section's top dips into the band while the first still
+      // fills it, then leaves again, and the first never re-enters.
+      act(() => notify([{ target: first, isIntersecting: true }]));
+      act(() => notify([{ target: second, isIntersecting: true }]));
+      act(() => notify([{ target: second, isIntersecting: false }]));
+      expect(current()).toBe(hrefOf(first));
+      act(() => notify([{ target: second, isIntersecting: true }]));
+      act(() => notify([{ target: first, isIntersecting: false }]));
+      expect(current()).toBe(hrefOf(second));
+    } finally {
+      (globalThis as Record<string, unknown>).IntersectionObserver = original;
+    }
+  });
+
   it("prints a news date on the day the provider reported", async () => {
     await act(async () => {
       root.render(<ResearchOverview symbol="AAPL" />);

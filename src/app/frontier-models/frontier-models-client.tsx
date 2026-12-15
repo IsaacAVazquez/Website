@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useClientNow } from "@/hooks/useClientNow";
 import {
@@ -54,21 +54,16 @@ const TIER_FILTERS: FrontierTierFilter[] = [
   "premium",
 ];
 
+// `initialState` is left unread on purpose, see the note on `routeState`.
 export function FrontierModelsClient({
-  initialState,
   snapshot,
 }: FrontierModelsClientProps) {
   const searchParams = useSearchParams();
 
-  const hasManagedParams =
-    searchParams.get("provider") !== null ||
-    searchParams.get("modality") !== null ||
-    searchParams.get("tier") !== null ||
-    searchParams.get("model") !== null;
-
-  const routeState = hasManagedParams
-    ? normalizeFrontierModelsState(searchParams)
-    : initialState;
+  // The URL alone is the state, and a bare URL is the default. The page keeps
+  // the props of the last render the server sent, so after Back `initialState`
+  // can still name the provider just left, and writing it would undo the Back.
+  const routeState = normalizeFrontierModelsState(searchParams);
   const resolvedState = resolveFrontierModelsState(routeState, snapshot);
 
   const desiredHref = buildFrontierModelsHref(resolvedState, searchParams);
@@ -110,6 +105,26 @@ export function FrontierModelsClient({
     navigate({ ...resolvedState, selectedModelId: id });
   }
 
+  // A dot is pointer-only and the row it opens sits below the chart, often
+  // off screen, so a pick from the chart brings that row into view and onto
+  // focus. A pick from the table leaves the page where it is.
+  const chartPick = useRef<string | null>(null);
+  function handleChartSelect(id: string | null) {
+    chartPick.current = id;
+    handleSelectModel(id);
+  }
+  useEffect(() => {
+    const id = chartPick.current;
+    if (!id || resolvedState.selectedModelId !== id) return;
+    chartPick.current = null;
+    const toggle = document.querySelector<HTMLElement>(`[aria-controls="frontier-row-detail-${id}"]`);
+    if (!toggle) return;
+    const row = toggle.closest("tr") ?? toggle;
+    const { top } = row.getBoundingClientRect();
+    if (top < 0 || top > window.innerHeight - 160) row.scrollIntoView?.({ block: "start" });
+    toggle.focus({ preventScroll: true });
+  }, [resolvedState.selectedModelId]);
+
   // Provider is the filter most visits use, so it stays in view. Modality and
   // price tier sit one action away, and open on their own whenever either is
   // set, so an active filter is never hidden.
@@ -148,7 +163,7 @@ export function FrontierModelsClient({
           <FrontierCostContextChart
             models={filteredModels}
             selectedModelId={resolvedState.selectedModelId}
-            onSelectModel={handleSelectModel}
+            onSelectModel={handleChartSelect}
           />
         </section>
 

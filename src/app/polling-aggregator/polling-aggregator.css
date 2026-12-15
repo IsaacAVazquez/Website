@@ -261,6 +261,11 @@
   .pa-race-button {
     scroll-margin-top: 56px;
   }
+
+  /* A race pick scrolls the detail to the top edge, which is the same place. */
+  .pa-race-detail {
+    scroll-margin-top: 56px;
+  }
 }
 
 .pa-tabs {

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { FoodMapClient } from "../food-map-client";
 
 let currentSearchParams = new URLSearchParams();
@@ -16,6 +16,42 @@ jest.mock("next/navigation", () => ({
 jest.mock("../food-map-leaflet", () => ({
   FoodMapLeaflet: () => <div data-testid="food-map-leaflet" />,
 }));
+
+// The real map component, run against a stand-in Leaflet that records the options it is given.
+const mapOptions: Record<string, unknown>[] = [];
+const markerOptions: Record<string, unknown>[] = [];
+jest.mock("@/lib/leaflet", () => {
+  const chain = () => {
+    const node: Record<string, jest.Mock> = {};
+    for (const name of ["addTo", "setView", "fitBounds", "flyTo", "bindPopup", "on", "openPopup", "clearLayers", "remove"]) {
+      node[name] = jest.fn(() => node);
+    }
+    return node;
+  };
+  return {
+    BASEMAP_TILES: { url: "", attribution: "" },
+    loadLeaflet: () =>
+      Promise.resolve({
+        map: (_el: HTMLElement, options: Record<string, unknown>) => (mapOptions.push(options), chain()),
+        tileLayer: chain,
+        layerGroup: chain,
+        divIcon: () => ({}),
+        marker: (_at: unknown, options: Record<string, unknown>) => (markerOptions.push(options), chain()),
+      }),
+  };
+});
+
+describe("FoodMapLeaflet", () => {
+  it("keeps pins out of the Tab order and leaves one-finger swipes to the page on touch", async () => {
+    const { FoodMapLeaflet } = jest.requireActual("../food-map-leaflet");
+    (window.matchMedia as jest.Mock).mockImplementationOnce((query: string) => ({ matches: query === "(pointer: coarse)" }));
+    const spot = { id: "a", name: "A", coords: [30, -97], cuisine: "bbq", curators: [] };
+    render(<FoodMapLeaflet spots={[spot]} activeSpotId={null} onSelectSpot={() => {}} center={[30, -97]} zoom={12} />);
+    await waitFor(() => expect(markerOptions).toHaveLength(1));
+    expect(mapOptions[0]).toEqual(expect.objectContaining({ scrollWheelZoom: false, dragging: false }));
+    expect(markerOptions[0]).toEqual(expect.objectContaining({ keyboard: false, title: "A" }));
+  });
+});
 
 describe("FoodMapClient", () => {
   beforeAll(() => {

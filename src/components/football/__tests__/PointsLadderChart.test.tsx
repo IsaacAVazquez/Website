@@ -60,7 +60,7 @@ describe("PointsLadder click targets", () => {
 
   it.each(["Enter", " "])("selects a focused club with %s", (key) => {
     const { onSelect } = renderWide();
-    const mark = screen.getAllByRole("button", { name: "Show C12 details" })[0]!;
+    const mark = screen.getAllByRole("button", { name: /^C12 \d+ points?, show details$/ })[0]!;
 
     mark.focus();
     fireEvent.keyDown(mark, { key });

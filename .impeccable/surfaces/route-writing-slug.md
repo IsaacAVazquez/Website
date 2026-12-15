@@ -55,3 +55,17 @@ This route moved off the bridge. It is composed from Catalog 97 bands inside `Ca
 ## Status, 2026-11-02
 
 The body is `.c97-article` at `--c97-fs-body` (15px to 16px) in `--c97-ink`, inside the 720px `--c97-column`, so the "16px in muted ink" decision and the P2 about the body token describe the earlier page. The bio line "I write to work through ideas, not to summarize them." was replaced in the bio rewrite of 2026-09-28 (dff79715a), and the related heading "If this piece was useful, these should stack on top of it." is still on the page. A failed clipboard write has shown "Copy failed" and announced "Could not copy the code. Select it and copy it by hand." since 2026-10-02 (198e49312). The one headshot left is the `AuthorBio` portrait, a 64px square on a stone field, and the global 404 prints inside the tool shell as a Catalog 97 misprint sheet. Since 2026-10-21 the article ends on the "-30-" end mark (`ArticleEndMark`), or on an `ArticlePostscript` for the slugs in `ARTICLE_POSTSCRIPTS`, both listed in `docs/EASTER_EGGS.md`. Several tests pin parts of the page. `src/app/writing/[slug]/__tests__/page-content.test.tsx` holds the h1 and the body inside one `<article>` with the related rows outside it, and the topic linked twice, in the breadcrumb and in the kicker above the h1. `e2e/footer-cta.spec.ts` holds `/writing/2026-march-madness-bracket-analysis` to the Catalog 97 footer with its "Pages" nav and without the old "interested in learning more about product management or working together?" line, `e2e/print.spec.ts` prints that article in Firefox's engine with nothing under a filter or blend mode, and `e2e/project-routes.spec.ts` holds `/writing/complete-guide-qa-engineering` to the header's edges at 390, 1440 and 1920.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 26/36 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Wide article tables cannot be scrolled by a Safari keyboard user and give a phone reader no scroll cue (G2-C-001)
+- The -30- end mark's name does not contain its visible text (G2-C-004)
+
+Still open, with the options for each in the audit document:
+
+- Desktop line length runs to about 100 characters (G2-C-002, my call)
+- Desktop code blocks reserve a 57px empty band above the first line (G2-C-003, my call)

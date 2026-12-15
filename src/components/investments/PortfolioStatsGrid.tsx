@@ -12,6 +12,14 @@ import {
 import { MetricTooltip } from "./MetricTooltip";
 import styles from "@/app/investments/investments.module.css";
 
+// The cost basis tile's short form, for a book too large for the tile.
+const compactCurrency = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  maximumSignificantDigits: 3,
+});
+
 interface Props {
   summary: PortfolioSummaryType;
   holdings: EnhancedHolding[];
@@ -23,6 +31,8 @@ interface ComputedStats {
   biggestDayMove: { symbol: string; dayChangePercent: number } | null;
   positions: number;
   concentration: number;
+  /** True when at least one holding has a market price, so the shares mean something. */
+  hasPrices: boolean;
 }
 
 function computeStats(holdings: EnhancedHolding[]): ComputedStats {
@@ -34,6 +44,7 @@ function computeStats(holdings: EnhancedHolding[]): ComputedStats {
       biggestDayMove: null,
       positions: 0,
       concentration: 0,
+      hasPrices: false,
     };
   }
 
@@ -73,6 +84,7 @@ function computeStats(holdings: EnhancedHolding[]): ComputedStats {
       : null,
     positions,
     concentration,
+    hasPrices: priced.length > 0,
   };
 }
 
@@ -83,11 +95,14 @@ interface StatCellProps {
   sub?: React.ReactNode;
   tone?: "default" | "pos" | "neg";
   subTone?: "default" | "pos" | "neg";
+  /** Printed in place of the value when the full figure does not fit the tile. */
+  compactValue?: string;
 }
 
-function StatCell({ label, hint, value, sub, tone = "default", subTone = "default" }: StatCellProps) {
+function StatCell({ label, hint, value, sub, tone = "default", subTone = "default", compactValue }: StatCellProps) {
   const valueClass = tone === "pos" ? styles.statPos : tone === "neg" ? styles.statNeg : "";
   const subClass = subTone === "pos" ? styles.statPos : subTone === "neg" ? styles.statNeg : "";
+  const full = String(value);
   return (
     <div className={styles.statCell}>
       <span className={styles.statLabel}>
@@ -95,11 +110,22 @@ function StatCell({ label, hint, value, sub, tone = "default", subTone = "defaul
           {label}
         </MetricTooltip>
       </span>
-      <span
-        className={styles.statValue + " " + valueClass}
-      >
-        {value}
-      </span>
+      {compactValue ? (
+        <span
+          className={styles.statValue + " " + styles.statFit + " " + valueClass}
+          title={full}
+          data-compact={compactValue}
+          style={{ "--invest-chars": full.length } as React.CSSProperties}
+        >
+          <span>{value}</span>
+        </span>
+      ) : (
+        <span
+          className={styles.statValue + " " + valueClass}
+        >
+          {value}
+        </span>
+      )}
       <span
         className={styles.statSub + " " + subClass}
       >
@@ -127,6 +153,7 @@ export function PortfolioStatsGrid({ summary, holdings }: Props) {
           label="Cost basis"
           hint="What you paid for the holdings you're still tracking."
           value={formatCurrency(summary.totalCost)}
+          compactValue={compactCurrency.format(summary.totalCost)}
           sub={
             stats.positions === 0
               ? undefined
@@ -140,7 +167,9 @@ export function PortfolioStatsGrid({ summary, holdings }: Props) {
           sub={
             stats.positions === 0
               ? undefined
-              : `${stats.concentration.toFixed(1)}% in top three`
+              : stats.hasPrices
+                ? `${stats.concentration.toFixed(1)}% in top three`
+                : "— in top three · needs a quote"
           }
         />
         <StatCell
@@ -190,11 +219,13 @@ export function PortfolioStatsGrid({ summary, holdings }: Props) {
         <StatCell
           label="Top-3 concentration"
           hint="Combined allocation of your three largest positions, a quick read on portfolio shape."
-          value={stats.positions === 0 ? "—" : `${stats.concentration.toFixed(1)}%`}
+          value={stats.positions === 0 || !stats.hasPrices ? "—" : `${stats.concentration.toFixed(1)}%`}
           sub={
             stats.positions === 0
               ? undefined
-              : stats.positions <= 3
+              : !stats.hasPrices
+                ? "Needs a quote"
+                : stats.positions <= 3
                 ? "Whole book"
                 : `${stats.positions - 3} more ${stats.positions === 4 ? "position" : "positions"}`
           }

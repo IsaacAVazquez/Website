@@ -82,6 +82,16 @@ describe("EarthquakeClient", () => {
     delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
   });
 
+  it("shows the default view on Back to the bare URL while the server's state still names the view left", async () => {
+    // Back keeps the props of the last server render, here the significant view.
+    render(<EarthquakeClient initialState={{ ...DEFAULT_EARTHQUAKE_STATE, view: "significant" }} summary={summary} />);
+
+    const tabs = screen.getByRole("tablist", { name: "Earthquake view switcher" });
+    expect(within(tabs).getByRole("tab", { name: "Recent" })).toHaveAttribute("aria-selected", "true");
+    expect(within(tabs).getByRole("tab", { name: "Significant" })).toHaveAttribute("aria-selected", "false");
+    await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+  });
+
   it("prints feed and quake times in UTC and says so", () => {
     renderClient();
 
@@ -113,6 +123,15 @@ describe("EarthquakeClient", () => {
     ).toBeInTheDocument();
   });
 
+  it("says the page is showing the last saved snapshot when its own live read fails", async () => {
+    respondWith(null);
+    renderClient();
+
+    expect(
+      await screen.findByText(/feed updated Sep 27, 12:05\sPM UTC · the live read failed, so this is the last saved snapshot/)
+    ).toBeInTheDocument();
+  });
+
   it("does not mention a fallback while USGS is answering", async () => {
     respondWith({ ...summary, feedUpdated: "2026-09-27T12:10:13.000Z" });
     renderClient();
@@ -121,6 +140,7 @@ describe("EarthquakeClient", () => {
       await screen.findByText(/feed updated Sep 27, 12:10\sPM UTC/)
     ).toBeInTheDocument();
     expect(screen.queryByText(/could not be reached/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/live read failed/)).not.toBeInTheDocument();
   });
 
   it("describes the page as a live read with a daily snapshot behind it", () => {
@@ -186,6 +206,13 @@ describe("EarthquakeClient", () => {
 
     fireEvent.click(within(tablist).getByRole("tab", { name: "Significant" }));
     expect(mockPush).toHaveBeenLastCalledWith("/earthquake-pulse?view=significant", { scroll: false });
+  });
+
+  it("gives the tablist one Tab stop, on the selected tab", () => {
+    renderClient();
+
+    const tabs = within(screen.getByRole("tablist", { name: "Earthquake view switcher" })).getAllByRole("tab");
+    expect(tabs.map((tab) => tab.getAttribute("tabindex"))).toEqual(["0", "-1", "-1"]);
   });
 
   it("leaves the epicentre plot and its caption out when no quake falls in the trace's window", () => {
@@ -339,5 +366,24 @@ describe("EarthquakeClient", () => {
     rerender(client(drawn));
     expect(screen.getByTestId("quake-inline-detail")).toBeInTheDocument();
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  it("moves focus to a quake's detail when it is picked from the saved places", async () => {
+    window.localStorage.setItem(
+      "earthquake-saved-places-v1",
+      JSON.stringify([{ id: "place-hilo", name: "Hilo", latitude: 19.72, longitude: -155.08, radiusKm: 100, minMagnitude: 2.5 }])
+    );
+    const { rerender } = renderClient();
+    const places = within(document.getElementById("saved-places") as HTMLElement);
+    const match = await places.findByRole("button", { name: /Fern Forest/ });
+    match.focus();
+    fireEvent.click(match);
+    currentSearchParams = new URLSearchParams("quake=hv75044217");
+    rerender(client());
+    expect(document.activeElement).toBe(screen.getByRole("heading", { level: 3, name: /Fern Forest/ }));
+    // The places panel prints the page's UTC time, the same one as the detail and the feed stamp.
+    expect(places.getByText("Sep 27, 1:30 PM UTC")).toBeInTheDocument();
+    expect(places.getByText(/Feed Sep 27, 12:05 PM UTC/)).toBeInTheDocument();
+    window.localStorage.clear();
   });
 });

@@ -24,6 +24,22 @@ describe("parseNewsFeed", () => {
     expect(article.description).toBe("Plain text here");
   });
 
+  it("ends a list item or paragraph with a stop when it has none of its own", () => {
+    const [article] = parseNewsFeed(
+      rss("&lt;ul&gt;&lt;li&gt;&lt;a href=&quot;https://x.test&quot;&gt;Explainer: All your questions, answered&lt;/a&gt;&lt;/li&gt;&lt;li&gt;Gallery: the battle unfolds&lt;/li&gt;&lt;/ul&gt;&lt;p&gt;He said “yes.”&lt;/p&gt;&lt;p&gt;Sindarov has castled&lt;/p&gt;"),
+      feed,
+    );
+    expect(article.description).toBe(
+      "Explainer: All your questions, answered. Gallery: the battle unfolds. He said “yes.” Sindarov has castled"
+    );
+  });
+
+  it("cuts a long summary at a word boundary and marks the cut", () => {
+    const [article] = parseNewsFeed(rss(`${"word ".repeat(58)}walks through the morning`), feed);
+    expect(article.description).toBe(`${"word ".repeat(58)}walks…`);
+    expect(article.description.length).toBeLessThanOrEqual(300);
+  });
+
   it("keeps a description that only mentions angle brackets as text", () => {
     const [article] = parseNewsFeed(rss("Scores went 3 &lt; 5 overnight"), feed);
     expect(article.description).toBe("Scores went 3 < 5 overnight");

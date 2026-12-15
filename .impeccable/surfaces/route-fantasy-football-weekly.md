@@ -181,3 +181,17 @@ The rankings view renders no table at any width. Each tier is a section of kit r
 ## My team, 2026-09-15
 
 `MyTeamPanel` (`src/components/fantasy/MyTeamPanel.tsx`) landed on 2026-09-15 (77b572bbd), and this route and the waiver route both render it. It is a saved team with three views on one switch, "Weekly lineup", "Roster", and "League settings", and it opens on the lineup once a player is saved and on the roster before that. The roster view imports the redraft draft tracker's picks from the same browser, searches the weekly board, marks a player available in the visitor's league, and adds by hand a player the weekly board does not rank. The lineup fills the league's starting slots from the weekly consensus, with QB and flex ranks read off their own boards, and the add and drop comparison works only from players marked available. This route puts the lineup first and the waiver route puts the comparison first, through the panel's `lead` prop. The team saves in browser storage under `fantasy-my-team-v1-<season>`. When either weekly source is stale, the lineup gives way to a warning that recommendations are paused and the comparison prints no result. The copy says the comparison covers one week and estimates no season-long value, points gained, or waiver bid, and that the lineup has no live injury feed. Below 1200px the toolbar has a "My team, N players" link to it. `src/components/fantasy/__tests__/MyTeamPanel.test.tsx` pins the views, the order on each route, the stale pause, the draft import, and where focus goes after an action removes its own button. I checked this against the code and the unit tests and did not run it in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Board switch shows QB on phones but is named Quarterback (3b-C-002)
+- My team's Mark available toggle is named without its visible words (3b-C-003)
+- Weekly board search has no clear button, unlike the other fantasy board searches (3b-C-004)
+
+Still open, with the options for each in the audit document:
+
+- Tier cliffs and breaks are computed from out-of-order source averages, so tier heads print drops that do not exist (3b-C-001, needs its own change)

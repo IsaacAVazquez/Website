@@ -159,10 +159,11 @@ export function TravelPlannerClient() {
   const draftStart = tripDraft.startDate ?? today;
   const draftEnd = tripDraft.endDate ?? today;
   const [showTripForm, setShowTripForm] = useState(false);
-  // Which delete button is armed, as "active:<id>" or "row:<id>". A second
+  // Which delete button is armed, as "active:<id>", "row:<id>", "stop:<id>", or "entry:<id>". A second
   // click deletes, "Keep it" disarms, and focus returns to a control that stays.
   const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const newTripButtonRef = useRef<HTMLButtonElement>(null);
+  const destinationRef = useRef<HTMLParagraphElement>(null);
   const confirmDeleteTrip = (id: string) => {
     removeTrip(id);
     setConfirmingDelete(null);
@@ -278,6 +279,8 @@ export function TravelPlannerClient() {
     });
     setTripDraft(EMPTY_TRIP_DRAFT);
     setShowTripForm(false);
+    // The form that held focus unmounts, so focus goes to the new trip's destination in the header.
+    requestAnimationFrame(() => destinationRef.current?.focus());
   }
 
   const endTimeInvalid = Boolean(
@@ -608,7 +611,9 @@ export function TravelPlannerClient() {
                 ) : activeTrip.destination ? (
                   <p className="c97-kicker">{activeTrip.name}</p>
                 ) : null}
-                <p className="tp-destination">{passData.destination}</p>
+                <p ref={destinationRef} tabIndex={-1} className="tp-destination">
+                  {passData.destination}
+                </p>
                 <p className="tp-dates">{passData.dateRange}</p>
               </div>
               <dl className="tp-figures">
@@ -788,7 +793,7 @@ export function TravelPlannerClient() {
         {activeTrip && summary ? (
           <>
             <section id="section-itinerary" className="tp-section" aria-label="Day-by-day itinerary">
-              <h2>Itinerary</h2>
+              <h2 tabIndex={-1}>Itinerary</h2>
               {summary.itineraryTruncated ? (
                 <p className="tp-note">
                   This trip spans {summary.daysTotal.toLocaleString("en-US")} days, so the itinerary shows the first{" "}
@@ -815,8 +820,11 @@ export function TravelPlannerClient() {
                       onEdit={handleEditActivity}
                       onRemove={(id) => {
                         removeActivity(activeTrip.id, id);
+                        setConfirmingDelete(null);
                         if (editingActivityId === id) resetActivityDraft();
                       }}
+                      armedKey={confirmingDelete}
+                      onArm={setConfirmingDelete}
                       onAddStop={() => openStopFormOn(bucket.date)}
                       form={bucket.date === anchorDay ? stopForm : null}
                     />
@@ -830,7 +838,7 @@ export function TravelPlannerClient() {
 
             <section id="section-journal" className="tp-section" aria-label="Trip journal">
               <div className="tp-section-head">
-                <h2>Journal</h2>
+                <h2 tabIndex={-1}>Journal</h2>
                 <p className="tp-count">
                   {activeTrip.journal.length} {activeTrip.journal.length === 1 ? "entry" : "entries"}
                 </p>
@@ -852,8 +860,11 @@ export function TravelPlannerClient() {
                             onEdit={handleEditJournal}
                             onRemove={(id) => {
                               removeJournal(activeTrip.id, id);
+                              setConfirmingDelete(null);
                               if (editingJournalId === id) resetJournalDraft();
                             }}
+                            armedKey={confirmingDelete}
+                            onArm={setConfirmingDelete}
                           />
                         ))}
                     </ul>
@@ -1030,6 +1041,8 @@ function DayList({
   onToggle,
   onEdit,
   onRemove,
+  armedKey,
+  onArm,
   onAddStop,
   form,
 }: {
@@ -1039,6 +1052,8 @@ function DayList({
   onToggle: (id: string) => void;
   onEdit: (activity: TripActivity) => void;
   onRemove: (id: string) => void;
+  armedKey: string | null;
+  onArm: (key: string | null) => void;
   onAddStop: () => void;
   form: ReactNode;
 }) {
@@ -1051,7 +1066,7 @@ function DayList({
         <p className="tp-day-number" aria-hidden="true">
           {dayNumber === null ? null : `Day ${dayNumber}`}
         </p>
-        <h3 className="tp-day-heading">
+        <h3 className="tp-day-heading" tabIndex={-1}>
           {heading}
           {isToday ? " · Today" : ""}
         </h3>
@@ -1102,14 +1117,12 @@ function DayList({
                   <button type="button" onClick={() => onEdit(activity)} className="c97-btn-ghost">
                     Edit
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onRemove(activity.id)}
-                    aria-label={`Delete ${activity.title}`}
-                    className="c97-btn-ghost tp-icon-btn"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
+                  <ConfirmDeleteButton
+                    name={activity.title}
+                    armed={armedKey === `stop:${activity.id}`}
+                    onArmChange={(armed) => onArm(armed ? `stop:${activity.id}` : null)}
+                    onConfirm={() => onRemove(activity.id)}
+                  />
                 </span>
               </li>
             );
@@ -1126,14 +1139,73 @@ function DayList({
   );
 }
 
+/**
+ * The trip delete's two step, for a stop or a journal entry. The first press arms it, the second deletes,
+ * and "Keep it" disarms. After a delete, focus goes to the next item's first control, else the previous
+ * one's, else the nearest heading, so it never falls to the page.
+ */
+function ConfirmDeleteButton({
+  name,
+  armed,
+  onArmChange,
+  onConfirm,
+}: {
+  name: string;
+  armed: boolean;
+  onArmChange: (armed: boolean) => void;
+  onConfirm: () => void;
+}) {
+  return (
+    <>
+      <button
+        type="button"
+        onClick={(event) => {
+          if (!armed) return onArmChange(true);
+          const item = event.currentTarget.closest("li");
+          const targets = [
+            item?.nextElementSibling?.querySelector("button"),
+            item?.previousElementSibling?.querySelector("button"),
+            item?.closest(".tp-day")?.querySelector("h3"),
+            item?.closest("section")?.querySelector("h2"),
+          ];
+          onConfirm();
+          requestAnimationFrame(() => targets.find((target) => target?.isConnected)?.focus());
+        }}
+        aria-label={armed ? `Confirm delete ${name}` : `Delete ${name}`}
+        className="c97-btn-ghost tp-icon-btn"
+        data-armed={armed || undefined}
+      >
+        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+        {armed ? "Confirm delete" : null}
+      </button>
+      {armed ? (
+        <button
+          type="button"
+          onClick={(event) => {
+            onArmChange(false);
+            (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
+          }}
+          className="c97-btn-ghost"
+        >
+          Keep it
+        </button>
+      ) : null}
+    </>
+  );
+}
+
 function JournalPostcard({
   entry,
   onEdit,
   onRemove,
+  armedKey,
+  onArm,
 }: {
   entry: JournalEntry;
   onEdit: (entry: JournalEntry) => void;
   onRemove: (id: string) => void;
+  armedKey: string | null;
+  onArm: (key: string | null) => void;
 }) {
   const MoodIcon = MOOD_ICON[entry.mood];
   const tone = MOOD_CHIP_TONE[entry.mood];
@@ -1146,14 +1218,12 @@ function JournalPostcard({
           <button type="button" onClick={() => onEdit(entry)} className="c97-btn-ghost">
             Edit
           </button>
-          <button
-            type="button"
-            onClick={() => onRemove(entry.id)}
-            aria-label={`Delete journal entry ${entry.title}`}
-            className="c97-btn-ghost tp-icon-btn"
-          >
-            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          <ConfirmDeleteButton
+            name={`journal entry ${entry.title}`}
+            armed={armedKey === `entry:${entry.id}`}
+            onArmChange={(armed) => onArm(armed ? `entry:${entry.id}` : null)}
+            onConfirm={() => onRemove(entry.id)}
+          />
         </div>
       </div>
       <div className="tp-postcard-stamp">

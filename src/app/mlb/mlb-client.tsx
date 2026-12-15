@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { buildHref as buildRouteHref } from "@/lib/searchParams";
 import { ExternalLink } from "lucide-react";
 import { DATE_ONLY_TIME_ZONE } from "@/lib/date-formatters";
 import { CrestAvatar } from "@/components/football/CrestAvatar";
@@ -25,7 +26,6 @@ import type {
   MlbView,
 } from "@/types/mlb";
 import {
-  buildHref,
   buildTeamAliasMap,
   canonicalizeTeamId,
   filterStandings,
@@ -202,44 +202,48 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
     "Unable to load team snapshot."
   );
   const [activeDetailTab, setActiveDetailTab] = useState<DetailTab>("games");
-  // The team drawer is its own state, because every view writes its first
-  // team into ?team= and the URL alone cannot say a team was opened. It starts
-  // open only for a link to a team other than the view's first, and after
-  // that only `handleTeamChange` opens it. It holds the team that was asked
-  // for and waits for the route to reach it, so it never shows the last one.
-  const [drawerTeamId, setDrawerTeamId] = useState<string | null>(() =>
-    searchParams.get("team") !== null &&
-    selectedTeamId !== getDefaultTeam(standings, routeState.view, defaultState.team)
-      ? selectedTeamId
-      : null
-  );
-  const isDrawerOpen = drawerTeamId !== null && drawerTeamId === selectedTeamId;
+  // A team in the URL is the open drawer, and a view writes no team of its
+  // own, so opening any team, the view's first included, is one history entry
+  // that Back closes. Until 2026-12-10 the drawer was its own state, because
+  // every view wrote its first team into ?team=.
+  const openTeamId = canonicalizeTeamId(searchParams.get("team"), aliasMap);
+  const isDrawerOpen = openTeamId !== null && openTeamId === selectedTeamId;
   const switchRef = useRef<HTMLDivElement>(null);
   useKeepPressedInView(switchRef, routeState.view);
 
-  const desiredHref = buildHref(
-    { view: routeState.view, team: selectedTeamId },
-    defaultState,
-    aliasMap,
-    searchParams
-  );
+  const hrefFor = (view: MlbView, team: string | null) =>
+    buildRouteHref(MLB_ROUTE, { view, team }, { view: defaultState.view }, searchParams);
+  const desiredHref = hrefFor(routeState.view, isDrawerOpen ? selectedTeamId : null);
 
   const pushHref = useRouteSync(MLB_ROUTE, desiredHref);
+  const router = useRouter();
 
-  function navigate(nextState: MlbRouteState) {
-    const href = buildHref(nextState, defaultState, aliasMap, searchParams);
-    pushHref(href);
+  // A drawer this page pushed closes by going back, so no second copy of the
+  // board is left in the history, and one a link opened closes in place.
+  // ponytail: the ref does not survive a reload, so a pushed drawer closed after one is replaced instead.
+  const pushedDrawerRef = useRef(false);
+  // history.back() lands later, and a second close before it would leave the page.
+  const closingRef = useRef(false);
+  useEffect(() => {
+    const landed = () => {
+      closingRef.current = false;
+    };
+    window.addEventListener("popstate", landed);
+    return () => window.removeEventListener("popstate", landed);
+  }, []);
+
+  function closeDrawer() {
+    if (closingRef.current) return;
+    if (pushedDrawerRef.current) {
+      closingRef.current = true;
+      window.history.back();
+    } else {
+      startTransition(() => router.replace(hrefFor(routeState.view, null), { scroll: false }));
+    }
   }
 
   function handleViewChange(view: MlbView) {
-    // A drawer that Back closed still holds its team, and the next view's
-    // first team can be that one, so a view switch never reopens it.
-    setDrawerTeamId(null);
-    const next = filterStandings(standings, view);
-    const nextTeam = next.some((row) => row.id === selectedTeamId)
-      ? selectedTeamId
-      : next[0]?.id ?? defaultState.team;
-    navigate({ view, team: nextTeam });
+    pushHref(hrefFor(view, null));
   }
 
   // A bracket placeholder such as "NL Champion" is no club, so the games
@@ -254,8 +258,8 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
     const view = visibleStandings.some((row) => row.id === team)
       ? routeState.view
       : defaultState.view;
-    setDrawerTeamId(team);
-    navigate({ view, team });
+    pushedDrawerRef.current = true;
+    pushHref(hrefFor(view, team));
   }
 
   const leagueLeader = useMemo(
@@ -281,6 +285,10 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
   const isPostseason = [...summary.recentGames, ...summary.upcomingGames].some((game) =>
     Object.hasOwn(postseasonRoundLabels, game.stage ?? "")
   );
+  // In season the snapshot always holds ten days of games either side of its
+  // build, so a played table with an empty slate is a season that is over.
+  const isOffSeason = hasStandings && summary.recentGames.length === 0 && summary.upcomingGames.length === 0;
+  const isFinal = isPostseason || isOffSeason;
 
   const divisions = useMemo(() => divisionBoard(standings), [standings]);
   const wildCards = useMemo(() => wildCardBoard(standings), [standings]);
@@ -293,17 +301,17 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
 
   const streakGames = hottest ? Number.parseInt(hottest.streak.slice(1), 10) : 0;
   // The three readouts the old hero printed, folded into the board's header
-  // line. The streak is the regular season's, so in the postseason every
-  // clause reads as a finish.
+  // line. The streak is the regular season's, so in the postseason and the
+  // off-season every clause reads as a finish.
   const summaryParts = [
     leagueLeader
-      ? `the ${leagueLeader.shortName} ${isPostseason ? "finished with" : "have"} the best record at ${formatRecord(leagueLeader)}`
+      ? `the ${leagueLeader.shortName} ${isFinal ? "finished with" : "have"} the best record at ${formatRecord(leagueLeader)}`
       : null,
     tightestDivision
-      ? `the ${tightestDivision.division} ${isPostseason ? "finished closest" : "is the closest race"} with the ${tightestDivision.shortName} ${tightestDivision.gamesBack.toFixed(1)} games back`
+      ? `the ${tightestDivision.division} ${isFinal ? "finished closest" : "is the closest race"} with the ${tightestDivision.shortName} ${tightestDivision.gamesBack.toFixed(1)} games back`
       : null,
     hottest
-      ? `the ${hottest.shortName} ${isPostseason ? "ended the regular season on" : "are on"} the longest win streak at ${streakGames} game${streakGames === 1 ? "" : "s"}`
+      ? `the ${hottest.shortName} ${isFinal ? "ended the regular season on" : "are on"} the longest win streak at ${streakGames} game${streakGames === 1 ? "" : "s"}`
       : null,
   ].filter((part): part is string => part !== null);
   const boardSummary =
@@ -328,8 +336,8 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
             them, team by team, so the games back and each club&apos;s last ten are easy to scan.
           </p>
           <p className="sb-status">
-            <span className="sb-state" data-state={isPostseason ? "post" : "live"}>
-              {isPostseason ? "Postseason" : "Regular season"}
+            <span className="sb-state" data-state={isOffSeason ? "off" : isPostseason ? "post" : "live"}>
+              {isOffSeason ? "Off-season" : isPostseason ? "Postseason" : "Regular season"}
             </span>
             <span>
               {summary.sourceLabel} · Season {summary.season}
@@ -342,7 +350,7 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
 
         <section id="mlb-standings" className="sb-board" aria-label="MLB standings">
           <div className="sb-toolbar">
-            <h2 className="sb-h2">{isPostseason ? "Final standings" : "Standings"}</h2>
+            <h2 className="sb-h2">{isFinal ? "Final standings" : "Standings"}</h2>
             <div ref={switchRef} className="sb-switch" role="group" aria-label="Standings view">
               {viewOptions.map((option) => (
                 <button
@@ -366,7 +374,7 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
           ) : null}
 
           {/* A row reads as pressed only while its drawer is open, since nothing else on the page shows a selected team. */}
-          <MlbScoreboard boards={boards} selectedId={isDrawerOpen ? drawerTeamId : null} onSelect={handleTeamChange} />
+          <MlbScoreboard boards={boards} selectedId={isDrawerOpen ? selectedTeamId : null} onSelect={handleTeamChange} />
 
           <ul className="sb-legend">
             {routeState.view === "wildcard" ? (
@@ -412,7 +420,12 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
 
           <div id="mlb-detail-panel" role="tabpanel" aria-labelledby={`mlb-detail-tab-${activeDetailTab}`}>
             {activeDetailTab === "games" ? (
-              summary.recentGames.length === 0 && summary.upcomingGames.length === 0 ? (
+              isOffSeason ? (
+                <p className="sb-muted">
+                  The {summary.season} season is over, so no games are on the schedule. Games show up here again
+                  once spring training starts.
+                </p>
+              ) : summary.recentGames.length === 0 && summary.upcomingGames.length === 0 ? (
                 <p className="sb-muted">
                   No games are on the schedule right now. Recent results and upcoming games will appear here once
                   the next snapshot is published.
@@ -450,7 +463,10 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
 
         <p className="sb-source">
           Standings, the schedule, and the league leaders come from the {summary.sourceLabel} endpoints, checked in
-          as a snapshot that refreshes on a schedule, so tonight&apos;s games show up after the next refresh.
+          as a snapshot that refreshes on a schedule
+          {isOffSeason
+            ? `. The ${summary.season} season is over, so these are its final standings.`
+            : ", so tonight's games show up after the next refresh."}
         </p>
       </div>
 
@@ -459,7 +475,7 @@ export function MlbClient({ initialState, summary, initialTeamSnapshot }: MlbCli
           open={isDrawerOpen}
           title={selectedRow.name}
           lead={<CrestAvatar crest={logoByTeamId.get(selectedRow.id) ?? null} name={selectedRow.name} size="md" />}
-          onClose={() => setDrawerTeamId(null)}
+          onClose={closeDrawer}
           resetKey={selectedRow.id}
           testId="mlb-selected-team"
         >

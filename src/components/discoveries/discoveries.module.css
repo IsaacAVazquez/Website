@@ -50,6 +50,7 @@
 .controls input { display: block; min-height: 44px; width: 100%; accent-color: var(--c97-action); }
 .status { border-top: 2px solid var(--c97-rule); padding-top: var(--c97-sp-2); margin-top: var(--c97-sp-2); }
 .portraitControls { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--c97-sp-1); margin-top: var(--c97-sp-1); font-family: var(--c97-font-mono); font-size: 0.75rem; }
+.painterName { display: inline-flex; align-items: center; min-height: 44px; }
 .portraitControls button, .portraitControls a { min-height: 44px; display: inline-flex; align-items: center; padding-inline: var(--c97-sp-1); text-decoration: underline; text-underline-offset: 4px; }
 .postscript { max-width: var(--c97-column); margin-top: var(--c97-sp-4); }
 .postscript summary { cursor: pointer; width: fit-content; margin-inline: auto; min-height: 44px; min-width: 70px; text-align: center; list-style: none; font-family: var(--c97-font-poster); font-size: var(--c97-fs-h3); color: var(--c97-ink-2); text-shadow: 0.05em 0.04em 0 var(--c97-overprint); }

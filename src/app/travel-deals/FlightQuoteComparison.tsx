@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import {
   FLIGHT_QUOTES_KEY,
@@ -36,6 +36,9 @@ export function FlightQuoteComparison() {
   const [draft, setDraft] = useState(EMPTY);
   const [valuation, setValuation] = useState(1.4);
   const [message, setMessage] = useState("");
+  // The quote whose Remove is armed. A second press removes it, "Keep it" disarms.
+  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
+  const emptyRef = useRef<HTMLParagraphElement>(null);
   const patch = (key: keyof typeof EMPTY, value: string | number) =>
     setDraft((current) => ({ ...current, [key]: value }));
   function save() {
@@ -244,7 +247,9 @@ export function FlightQuoteComparison() {
         party sizes.
       </p>
       {!store.value.length ? (
-        <p>No saved flight quotes yet.</p>
+        <p ref={emptyRef} tabIndex={-1}>
+          No saved flight quotes yet.
+        </p>
       ) : (
         <div
           className="project-workflow-scroll"
@@ -310,14 +315,44 @@ export function FlightQuoteComparison() {
                       <button
                         className="c97-btn-ghost"
                         type="button"
-                        onClick={() =>
+                        onClick={(event) => {
+                          if (confirmingRemove !== quote.id) {
+                            setConfirmingRemove(quote.id);
+                            return;
+                          }
+                          // Focus goes to the next row's first button, else the previous row's, else the empty note.
+                          const row = event.currentTarget.closest("tr");
+                          const next = (
+                            row?.nextElementSibling ?? row?.previousElementSibling
+                          )?.querySelector("button");
                           store.update((latest) =>
                             latest.filter((item) => item.id !== quote.id),
-                          )
-                        }
+                          );
+                          setConfirmingRemove(null);
+                          setMessage(`Removed ${quote.label}.`);
+                          requestAnimationFrame(() =>
+                            (next?.isConnected ? next : emptyRef.current)?.focus(),
+                          );
+                        }}
                       >
-                        Remove {quote.label}
+                        {confirmingRemove === quote.id ? "Confirm remove" : "Remove"}{" "}
+                        {quote.label}
                       </button>
+                      {confirmingRemove === quote.id ? (
+                        <button
+                          className="c97-btn-ghost"
+                          type="button"
+                          onClick={(event) => {
+                            setConfirmingRemove(null);
+                            (
+                              event.currentTarget
+                                .previousElementSibling as HTMLElement | null
+                            )?.focus();
+                          }}
+                        >
+                          Keep it
+                        </button>
+                      ) : null}
                     </td>
                   </tr>
                 );

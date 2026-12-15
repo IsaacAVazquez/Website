@@ -50,3 +50,16 @@ The custom note, the two-place ledger, the rationale floors, the stamp's outer t
 Since 2026-10-15 (15baed07c) the client reads the scenario from `useSearchParams` alone and takes no state prop from the page, which still awaits `searchParams` so it renders per request. Back from another page had been able to bring a cleared deep link's scenario back over a plain URL, which a816c82d6 fixed on 2026-10-14, and the client test holds the default scenario once a deep link's last parameter is cleared.
 
 Since 2026-10-22 (67b1bfdc5) "Compare your bets" (`SavedBetWorkspace.tsx`, an h2 under a rule) follows the worksheet. A "Bet name" field, "Save as new bet", and "Update <name>" for a loaded bet keep up to 20 bets in this browser under `decision-lab-bets-v1` through `useBrowserRecord`. The bets print in a "Saved bet comparison" region that scrolls sideways, a table of the four inputs, the score, and the verdict, ranked by score, with Load and Remove on each row. An h3, "What would change this verdict?", lists for each axis the nearest value that flips the call with the other three held (`verdictChanges`). `saved-workspace.test.tsx` and `savedBets.test.ts` hold the save, load, cross-tab merge, and removal, the storage failure notice, the record checks, and the nearest flips. The verified states above predate both changes.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 34/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Bet name field shows the error border before anyone types (6b-C-011)
+
+Still open, with the options for each in the audit document:
+
+- Saved bets table hides score, verdict, and actions off screen on phone (6b-C-012, my call)
+- Matrix shows five unlabelled circles and no scale (6b-C-013, my call)

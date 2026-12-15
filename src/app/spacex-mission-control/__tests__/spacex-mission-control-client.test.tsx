@@ -13,6 +13,7 @@ import type {
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
+const mockBack = jest.fn();
 let currentSearchParams = new URLSearchParams();
 let documentVisibility: DocumentVisibilityState = "visible";
 
@@ -20,6 +21,7 @@ jest.mock("next/navigation", () => ({
   useRouter: () => ({
     push: mockPush,
     replace: mockReplace,
+    back: mockBack,
   }),
   useSearchParams: () => currentSearchParams,
 }));
@@ -256,6 +258,7 @@ describe("SpaceXMissionControlClient", () => {
     mockFetch.mockReset();
     mockPush.mockReset();
     mockReplace.mockReset();
+    mockBack.mockReset();
   });
 
   afterEach(() => {
@@ -414,6 +417,46 @@ describe("SpaceXMissionControlClient", () => {
 
     expect(mockReplace).not.toHaveBeenCalled();
     expect(container.querySelector('[data-testid="mission-detail-panel"]')).not.toBeNull();
+  });
+
+  it("closes the drawer on Back and goes back over the entry it pushed when closed", async () => {
+    mockFetch.mockImplementation(() => new Promise(() => undefined));
+    const launchUrl = `/spacex-mission-control?launch=${upcomingLaunch.id}`;
+    // The server page renders again for every pushed URL, so after the first
+    // push its initialState names the open launch.
+    const renderAt = async (search: string, launch: string | null) => {
+      currentSearchParams = new URLSearchParams(search);
+      await act(async () => {
+        root.render(
+          <SpaceXMissionControlClient
+            initialState={{ ...DEFAULT_MISSION_CONTROL_STATE, launch }}
+            initialData={createInitialData()}
+          />
+        );
+      });
+      await flushPromises();
+    };
+    const card = () => container.querySelector(`[data-testid="mission-card-${upcomingLaunch.id}"]`) as HTMLButtonElement;
+    const drawer = () => document.querySelector('[role="dialog"]');
+
+    await renderAt("", null);
+    await act(async () => card().click());
+    expect(mockPush).toHaveBeenLastCalledWith(launchUrl, { scroll: false });
+    await renderAt(`launch=${upcomingLaunch.id}`, upcomingLaunch.id);
+    expect(drawer()).not.toBeNull();
+
+    // Back lands on the plain board, which stays plain.
+    await renderAt("", upcomingLaunch.id);
+    expect(drawer()).toBeNull();
+    expect(mockReplace).not.toHaveBeenCalledWith(launchUrl, expect.anything());
+
+    // Closing removes the entry opening pushed instead of pushing another.
+    await act(async () => card().click());
+    await renderAt(`launch=${upcomingLaunch.id}`, upcomingLaunch.id);
+    const close = document.querySelector('[aria-label="Close mission detail"]') as HTMLButtonElement;
+    await act(async () => close.click());
+    expect(mockBack).toHaveBeenCalledTimes(1);
+    expect(mockPush).toHaveBeenCalledTimes(2);
   });
 
   it("falls back to mission patch art in the hero when no vehicle photo is available", async () => {
@@ -756,10 +799,12 @@ describe("SpaceXMissionControlClient", () => {
       button?.click();
     });
 
-    expect(mockPush).toHaveBeenCalledWith(
+    // A tab replaces the drawer's entry, so Back still closes the drawer.
+    expect(mockReplace).toHaveBeenCalledWith(
       "/spacex-mission-control?launch=5eb87d46ffd86e000604b388&panel=links",
       { scroll: false }
     );
+    expect(mockPush).not.toHaveBeenCalled();
 
     currentSearchParams = new URLSearchParams(
       "launch=5eb87d46ffd86e000604b388&panel=links"

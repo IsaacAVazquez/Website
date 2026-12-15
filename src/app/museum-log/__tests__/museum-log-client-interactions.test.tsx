@@ -149,10 +149,9 @@ const lastVisits = () => screen.queryByRole("list", { name: "Your last visits" }
 
 const sidePanel = () => screen.getByRole("complementary", { name: "Museum Log side panel" });
 
+/** Each catalog card's ticket, which takes its name from its own text, the museum's name first. */
 function cardNames() {
-  return screen
-    .getAllByRole("button", { name: /^Open .* detail$/ })
-    .map((button) => button.getAttribute("aria-label")?.replace(/^Open | detail$/g, ""));
+  return Array.from(document.querySelectorAll(".mlog-card .mlog-stub-name"), (name) => name.textContent);
 }
 
 describe("MuseumLogClient interactions", () => {
@@ -239,19 +238,26 @@ describe("MuseumLogClient interactions", () => {
     const actions = () => screen.getByRole("group", { name: "Actions for Atlas Art Museum" });
 
     fireEvent.click(within(actions()).getByRole("button", { name: "Save Atlas Art Museum to watchlist" }));
-    expect(within(actions()).getByRole("button", { name: "Remove Atlas Art Museum from watchlist" })).toHaveAttribute("aria-pressed", "true");
+    expect(within(actions()).getByRole("button", { name: "Saved, remove Atlas Art Museum from watchlist" })).toHaveAttribute("aria-pressed", "true");
     expect(stored().watchlist).toEqual(["atlas"]);
 
-    fireEvent.click(within(actions()).getByRole("button", { name: "Log a visit to Atlas Art Museum" }));
+    fireEvent.click(within(actions()).getByRole("button", { name: "Log visit to Atlas Art Museum" }));
     // A quick visit never borrows the curator's 4.5.
     expect(stored().visited).toEqual([{ museumId: "atlas", date: toLocalDateKey() }]);
     expect(stored().watchlist).toEqual([]);
     expect(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" })).toHaveTextContent("Visited");
     expect(screen.getByText(/^Your visit .* · not rated$/)).toBeInTheDocument();
     expect(visited()).toHaveTextContent("You’ve visited 1 of the 3.");
-    expect(within(lastVisits() as HTMLElement).getByRole("button", { name: "Open Atlas Art Museum" })).toBeInTheDocument();
+    expect(within(lastVisits() as HTMLElement).getByRole("button", { name: /^Atlas Art Museum/ })).toBeInTheDocument();
 
+    // Clearing a visit asks first, since the visit can carry a rating and a note.
     fireEvent.click(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" }));
+    expect(stored().visited).toHaveLength(1);
+    fireEvent.click(within(actions()).getByRole("button", { name: "Keep it" }));
+    expect(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" })).toHaveFocus();
+    expect(stored().visited).toHaveLength(1);
+    fireEvent.click(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" }));
+    fireEvent.click(within(actions()).getByRole("button", { name: "Confirm remove visit to Atlas Art Museum" }));
     expect(stored().visited).toEqual([]);
     expect(visited()).toHaveTextContent("You’ve visited 0 of the 3.");
     expect(lastVisits()).toBeNull();
@@ -285,8 +291,8 @@ describe("MuseumLogClient interactions", () => {
 
     expect(visited()).toHaveTextContent("You’ve visited 1 of the 3.");
     expect(screen.getByRole("button", { name: "Mark Beacon Science Center as not visited" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Log a visit to Atlas Art Museum" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Remove Corvid History House from watchlist" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Log visit to Atlas Art Museum" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Saved, remove Corvid History House from watchlist" })).toBeInTheDocument();
   });
 
   it("puts the latest of several visits logged on one day first in the strip", () => {
@@ -301,11 +307,13 @@ describe("MuseumLogClient interactions", () => {
     renderClient();
 
     const strip = within(lastVisits() as HTMLElement).getAllByRole("button");
-    expect(strip.map((button) => button.getAttribute("aria-label"))).toEqual([
-      "Open Corvid History House",
-      "Open Beacon Science Center",
-      "Open Atlas Art Museum",
+    expect(strip.map((button) => button.querySelector(".mlog-stub-name")?.textContent)).toEqual([
+      "Corvid History House",
+      "Beacon Science Center",
+      "Atlas Art Museum",
     ]);
+    // The ticket's name starts with what it prints, so a voice command naming the museum reaches it.
+    expect(strip[0]).toHaveAccessibleName(/^Corvid History House/);
   });
 
   it("prints the strip beside the title where the two fit one row, and after the catalog where they do not", () => {
@@ -356,7 +364,7 @@ describe("MuseumLogClient interactions", () => {
     });
     renderClient();
 
-    fireEvent.click(screen.getByRole("button", { name: "Log a visit to Beacon Science Center" }));
+    fireEvent.click(screen.getByRole("button", { name: "Log visit to Beacon Science Center" }));
     expect(screen.getByRole("status")).toHaveTextContent(/browser storage is unavailable/);
     expect(visited()).toHaveTextContent("You’ve visited 1 of the 3.");
   });
@@ -395,7 +403,7 @@ describe("MuseumLogClient interactions", () => {
     expect(screen.getByText("02")).toBeInTheDocument();
     expect(screen.getByText(/^New York · Est\. 1900 · \$25 · On view now$/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Log a visit to Beacon Science Center" }));
+    fireEvent.click(screen.getByRole("button", { name: "Log visit to Beacon Science Center" }));
     expect(stored().visited.map((visit) => visit.museumId)).toEqual(["beacon"]);
 
     fireEvent.click(screen.getByRole("button", { name: "Atlas Art Museum" }));
@@ -488,6 +496,9 @@ describe("MuseumLogClient interactions", () => {
     expect(within(detail).getByText("Your activity")).toHaveFocus();
 
     fireEvent.click(within(detail).getByRole("button", { name: "Remove visit" }));
+    expect(stored().visited).toHaveLength(1);
+    expect(within(detail).getByText("“Kids loved it”")).toBeInTheDocument();
+    fireEvent.click(within(detail).getByRole("button", { name: "Confirm remove visit" }));
     expect(stored().visited).toEqual([]);
     expect(within(detail).getByRole("form", { name: "Rate and log this museum visit" })).toBeInTheDocument();
     expect(within(detail).getByText("Your activity")).toHaveFocus();
@@ -504,7 +515,7 @@ describe("MuseumLogClient interactions", () => {
     currentSearchParams = new URLSearchParams("museum=corvid-history");
     renderClient();
     const detail = screen.getByRole("region", { name: "Corvid History House detail" });
-    fireEvent.click(within(detail).getByRole("button", { name: "Log a visit to Corvid History House" }));
+    fireEvent.click(within(detail).getByRole("button", { name: "Log visit to Corvid History House" }));
     expect(stored().visited).toEqual([{ museumId: "corvid", date: toLocalDateKey() }]);
     expect(within(detail).queryByText("· you")).toBeNull();
     expect(within(detail).getByText(/You have not rated this visit/)).toBeInTheDocument();
@@ -561,7 +572,7 @@ describe("MuseumLogClient interactions", () => {
   it("moves focus to the detail heading on open and back to the catalog heading on return", () => {
     const { settle } = renderFollowingPushes();
 
-    fireEvent.click(screen.getByRole("button", { name: "Open Atlas Art Museum detail" }));
+    fireEvent.click(within(screen.getByText("Atlas Art Museum blurb.").closest("article") as HTMLElement).getByRole("button", { name: /^Atlas Art Museum/ }));
     settle();
     expect(screen.getByRole("heading", { level: 2, name: "Atlas Art Museum" })).toHaveFocus();
     expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "smooth", block: "start" });

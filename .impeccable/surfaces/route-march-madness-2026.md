@@ -24,3 +24,11 @@ Pinned and kept. Everything `e2e/march-madness.spec.ts` names, which is the h1, 
 Verified state on 2026-10-12, production build. At 1440x900 the bracket is at y547 (before, y1033) and the workspace tabs at y1802 (before, y5216). At 390x844 the bracket is at y786 (before, y1148), inside the 1266 budget. `scripts/contrastSweep.mjs` found no failures on the bracket, picks, analytics, and time-zone views in either theme, and `scripts/layoutSweep.mjs` reported 0 fails and 0 reports once the trailing links in the meta lines got a full 44px target. Route Jest, `e2e/march-madness.spec.ts`, and the project route specs passed against dev and production. A keyboard walk reached the first region tab ten tabs from the top, ArrowRight moved to West with focus kept and the URL updated, and Enter opened a pick. Reduced motion left nothing moving, and a Chromium print fits the whole bracket on the page.
 
 Not checked. Safari's and Firefox's engines, a screen reader, and touch devices. The e2e test for Back onto an open pick was written from Next's restore path and had not been run in a browser when this was written. The address-first pick write, the read through `useSearchParams`, the held-response e2e test, and the time zone rows under 360px were written on 2026-10-12 from the code and Next's router source, and only the route's Jest suites had been run against them when this was written.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 32/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Still open, with the options for each in the audit document:
+
+- First screen shows the picks as if they were the result (5b-C-012, my call)

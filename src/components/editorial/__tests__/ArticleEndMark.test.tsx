@@ -18,7 +18,7 @@ describe("ArticleEndMark", () => {
     jest.spyOn(performance, "now").mockReturnValue(3 * 60_000);
     render(<ArticleEndMark next={{ href: "/writing/next-one", title: "The next one" }} />);
 
-    const mark = screen.getByRole("button", { name: "What the end mark means" });
+    const mark = screen.getByRole("button", { name: "‑30‑, what the end mark means" });
     expect(mark).toHaveTextContent("‑30‑");
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
 
@@ -26,7 +26,7 @@ describe("ArticleEndMark", () => {
     expect(screen.getByRole("status")).toHaveTextContent("about 3 minutes after the page loaded");
     expect(screen.getByRole("link", { name: "The next one" })).toHaveAttribute("href", "/writing/next-one");
 
-    fireEvent.click(screen.getByRole("button", { name: "Close the note on the end mark" }));
+    fireEvent.click(screen.getByRole("button", { name: "‑30‑, close the note on the end mark" }));
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
   });
 

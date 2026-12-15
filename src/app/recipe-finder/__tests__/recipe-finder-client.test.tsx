@@ -61,6 +61,7 @@ describe("RecipeFinderClient", () => {
     fireEvent.click(screen.getByRole("button", { name: /^\+ rice$/i }));
     expect(screen.getByLabelText("Pantry ingredients")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /clear/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm clear" }));
     expect(screen.queryByLabelText("Pantry ingredients")).not.toBeInTheDocument();
   });
 
@@ -79,7 +80,13 @@ describe("RecipeFinderClient", () => {
     expect(input).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Remove tomato" }));
     expect(input).toHaveFocus();
+    // One press asks, and only the second clears.
     await user.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.getByLabelText("Pantry ingredients")).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Keep them" }));
+    expect(screen.getByRole("button", { name: "Clear" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Clear" }));
+    await user.click(screen.getByRole("button", { name: "Confirm clear" }));
     expect(input).toHaveFocus();
     expect(screen.queryByLabelText("Pantry ingredients")).not.toBeInTheDocument();
   });
@@ -246,5 +253,28 @@ describe("RecipeFinderClient", () => {
 
     expect(screen.getByText("No recipes match these filters.")).toBeVisible();
     expect(screen.getByText(/Try removing the meal type/)).toBeVisible();
+  });
+
+  it("moves focus to the plan form, already on the recipe, when a card is planned", () => {
+    Element.prototype.scrollIntoView = jest.fn();
+    render(<RecipeFinderClient />);
+    const card = screen.getAllByRole("button", { name: /^Plan meal: / })[2]!;
+    const title = card.getAttribute("aria-label")!.replace("Plan meal: ", "");
+
+    fireEvent.click(card);
+    const select = screen.getByRole("combobox", { name: "Recipe to plan" });
+    expect(select).toHaveFocus();
+    expect(select).toHaveDisplayValue(title);
+  });
+
+  it("names the card buttons by the words they show", async () => {
+    const user = userEvent.setup();
+    render(<RecipeFinderClient />);
+    const save = screen.getAllByRole("button", { name: /^Save recipe: / })[0]!;
+    expect(save).toHaveTextContent("Save recipe");
+    await user.click(save);
+    const saved = screen.getAllByRole("button", { name: /^Saved: / })[0]!;
+    expect(saved).toHaveTextContent("Saved");
+    expect(saved).toHaveAttribute("aria-pressed", "true");
   });
 });

@@ -412,6 +412,8 @@
   font-family: var(--c97-font-mono);
   font-size: var(--c97-fs-small);
   color: var(--tp-ink-2);
+  /* A range that wraps breaks after its dash, so no AM or PM sits alone on a line. */
+  text-wrap: balance;
 }
 
 .tp-toggle {
@@ -483,7 +485,16 @@ button.tp-toggle:hover {
 
 .tp-stop-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
+}
+
+/* An armed delete adds Confirm delete and Keep it, so the actions take a row
+   of their own under the stop and the title keeps its width. */
+.tp-stop-actions:has([data-armed]) {
+  grid-column: 3 / -1;
+  grid-row: 2;
 }
 
 .tp-add-stop {
@@ -545,6 +556,11 @@ button.tp-toggle:hover {
   .tp-stop-actions {
     grid-column: 3;
     grid-row: 2;
+  }
+
+  .tp-stop-actions:has([data-armed]) {
+    grid-column: 2 / -1;
+    grid-row: 3;
   }
 }
 

@@ -195,3 +195,18 @@ As of 2026-11-02 that spec drives the page through `data-testid="fantasy-trade-c
 PR #610 and its follow-up #611, both merged on 2026-10-16, gave the calculator a second basis. From Week 1, when `public/data/fantasy/weekly.json` carries FantasyPros' rest-of-season board for the season and scoring format, the two legs are that board and this season's points per game above replacement, weighted by games played, as model `in-season-redraft-v1`. Before Week 1, or in any week the weekly file has no rest-of-season board, the page stays on the preseason basis described above. `docs/FANTASY_DRAFT_MODEL.md` has the model under "The in-season basis".
 
 The basis changes the page in several places. The lead names rest-of-season expert consensus and this season's scoring, the muted line prints the rest-of-season board's stamp and expert count and a part such as "2026 scoring through Week 5" ahead of the source state, the tag reads "In-season redraft · Model v1", and the supported-format line reads "In-season managed redraft with one starting QB". The second evidence row is "Season scoring", a package row prints points per game where it printed ADP, and the disclaimer reads "This is an in-season one-QB redraft estimate." The season note gains a third branch that explains the basis, prints how many experts the rest-of-season board averages, and says a player with fewer than four games is priced on the experts alone at limited coverage. That case lowers coverage where the preseason basis would withhold the verdict, and on this basis a clear edge can appear again, which `trade-calculator-client.test.tsx` pins. I checked this against the code and the unit tests and did not run the in-season state in a browser.
+
+## Design audit, 2026-12-10
+
+The December 10, 2026 audit scored this page 29/40 on Nielsen's heuristics before any fix, from one assessor's reading. The full record is `docs/DESIGN_AUDIT_2026-12-10.md`, and the fixes are on the branch `design/site-audit-2026-12-10`.
+
+Fixed on that branch:
+
+- Focus falls to the page body when the sixth player is added (3b-C-010)
+
+Still open, with the options for each in the audit document:
+
+- A player the experts barely ranked is priced at 0.0 with a zero-width range (3b-C-007, needs its own change)
+- Changing scoring hides the built trade without saying so (3b-C-008, my call)
+- The two lean verdicts are not mirrors (3b-C-009, my call)
+- On a phone the first search box sits more than a screen down (3b-C-011, my call)

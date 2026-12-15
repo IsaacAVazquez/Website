@@ -76,7 +76,6 @@ export default async function PremierLeaguePage({ searchParams }: PremierLeagueP
         }}
       />
       <PremierLeagueClient
-        initialState={initialState}
         summary={summary}
         initialTeamSnapshot={initialTeamSnapshot}
         formByTeam={formByTeam}

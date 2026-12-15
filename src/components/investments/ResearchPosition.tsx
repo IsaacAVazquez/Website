@@ -78,7 +78,7 @@ export function ResearchPosition({ position }: Props) {
         <div>
           <p className="invest-rail-section-label">Your position</p>
           <p className="text-xs text-[var(--c97-label)]" style={{ marginTop: "var(--c97-sp-0)" }}>
-            From your local portfolio. Latest market quote when available, else last saved close.
+            From your local portfolio. Latest market quote when available, else the last quote this browser received, and no price without either.
           </p>
         </div>
         <span className="research-badge-pill held">

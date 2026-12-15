@@ -205,6 +205,11 @@
   cursor: pointer;
 }
 
+.rvb-reset-group {
+  display: flex;
+  gap: var(--c97-sp-3);
+}
+
 .rvb-more h2 {
   display: flex;
   align-items: center;
@@ -523,7 +528,9 @@
   border-top-color: var(--rvb-renter);
 }
 
-.rvb-fine {
+/* Two classes, so the measure outranks the `.rvb p` reset above. */
+.rvb .rvb-fine {
+  max-inline-size: 65ch;
   scroll-margin-top: var(--c97-sp-3);
   color: var(--rvb-ink-2);
   font-size: 0.8125rem;
@@ -537,4 +544,11 @@
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* The shared workflow tables let any cell break anywhere, which split the
+ * scenario tables' column heads mid-word on a phone ("appreciati / on"). Here
+ * a head breaks between words, and the region scrolls a little further. */
+.rvb .project-workflow thead th {
+  overflow-wrap: normal;
 }
