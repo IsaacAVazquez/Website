@@ -57,6 +57,6 @@ Fixed on that branch:
 
 Still open, with the options for each in the audit document:
 
-- Focus drops to the page on every deal and settle, and a deal announces nothing (7b-C-009, fixed in part)
 - On phone the Progress tab wraps alone onto a second row (7b-C-010, my call)
-- The running line says '1 of 1 decisions' and '+1 units' (7b-C-011, held for an open pull request)
+
+Fixed on December 15, after the pull requests it waited on merged. The running line says "1 decision" and "1 unit" (7b-C-011). Focus stays in the table's action row across a deal and a settle, and the status region speaks the player's total and the dealer's card while a hand is in play (7b-C-009).

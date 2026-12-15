@@ -273,7 +273,7 @@ export function FixtureDetailDrawer({
                 {myPick ? formatScoreline(myPick) : "not set"}
               </span>
               {myPick ? (
-                <button type="button" className="c97-btn" onClick={() => onClearPick(fixture.id)}>
+                <button type="button" className="c97-btn disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onClearPick(fixture.id)} disabled={locked}>
                   Clear
                 </button>
               ) : null}

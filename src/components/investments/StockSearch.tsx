@@ -206,6 +206,23 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
     onChange(candidate);
   }
 
+  // Leaving the field settles it, so it never shows a symbol the page isn't
+  // using. A covered ticker is taken and anything else goes back to the last one.
+  function handleBlur(e: React.FocusEvent<HTMLInputElement>) {
+    if (document.getElementById(listboxId)?.contains(e.relatedTarget)) return;
+    setShowDropdown(false);
+    // The scout line holds a link, which has to outlive the field's focus.
+    if (!index || isScoutQuery(input)) return;
+
+    const candidate = input.trim().toUpperCase();
+    if (candidate !== value && entries.some((entry) => entry.symbol === candidate)) {
+      setInput(candidate);
+      onChange(candidate);
+    } else {
+      setInput(value);
+    }
+  }
+
   function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown") {
       if (suggestions.length === 0) return;
@@ -258,9 +275,7 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
             setShowDropdown(true);
           }}
           onFocus={() => setShowDropdown(true)}
-          onBlur={() => {
-            setTimeout(() => setShowDropdown(false), 100);
-          }}
+          onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           placeholder="Search symbol or company…"
           autoComplete="off"
@@ -300,6 +315,8 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
                 <button
                   id={`${searchId}-option-${entry.symbol}`}
                   role="option"
+                  // The combobox is the one Tab stop, and the arrow keys move through the list.
+                  tabIndex={-1}
                   aria-selected={indexPosition === activeIndex}
                   // Keeps focus in the input so its blur can't close the list before the click lands.
                   onMouseDown={(event) => event.preventDefault()}

@@ -93,9 +93,6 @@ The December 10, 2026 audit scored this page 35/40 on Nielsen's heuristics befor
 
 Still open, with the options for each in the audit document:
 
-- The volume range message prints '$1.0k' (G4-A-048, held for an open pull request)
-- The saving in the verdict is measured against the most expensive processor (G4-A-049, held for an open pull request)
-- The verdict live region re-announces a 30-word sentence on every slider step (G4-B-027, held for an open pull request)
 
 ### Statement and quote comparison, 2026-12-10
 
@@ -110,3 +107,5 @@ Pinned by the client test are the link's name and `#compare-quote`, the section'
 Verified on 2026-12-10 in Chromium, on a production build of the branch with its own `npm ci`. The route's five suites, `route-stylesheets.test.ts`, and `sitemap-consistency.test.ts` pass, and `tsc --noEmit` and eslint are clean. `contrastSweep.mjs` reports no failures in either theme, and with a result on the page the section's lowest text contrast measured 6.1:1 in light and 8.27:1 in dark. `layoutSweep.mjs` reports 0 fail across its twelve sizes. Its reviews on the new section are the scroll margin on the h2, which holds because the header does not stick, and an orphan row on the form, which is the button on a row of its own under the two fieldsets. The first input is at y512 at 1440 by 900, and at 360 by 800 the verdict is at y560 and the first input at y844, with no horizontal overflow and every control in the section at least 44px. A flat rate comparison and an Interchange plus comparison printed the totals worked out by hand, the limit message on the carried fees showed, Tab put a 2px focus ring on the link and the button, Enter in a field submitted the form, and a print with a comparison kept the section in one column.
 
 WebKit and Gecko, a print on paper, a screen reader, and touch devices were not checked.
+
+Fixed on December 15, after the pull requests it waited on merged. The volume range message prints "$1,000 and $500,000" (G4-A-048). The verdict's second sentence names the priciest processor as "the most expensive option here" and no longer calls the difference a saving (G4-A-049, the least-change option, open to Isaac). The visible verdict is a plain paragraph, and a screen-reader-only status repeats the winner and its fee 600ms after the last change (G4-B-027).

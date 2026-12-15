@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cardValue, createShoe, handTotal, isNatural, type Card } from "@/lib/blackjack/cards";
 import {
   formatUnits,
@@ -111,8 +111,25 @@ export function TableView({
   const allowed = current ? allowedActions(current) : [];
   const best = current ? bestAction(current) : null;
 
+  // Dealing and settling swap or disable the buttons in the action row, so when
+  // focus was in the row it moves to the first one that can be pressed.
+  const actionsRef = useRef<HTMLDivElement>(null);
+  const focusWasInRow = useRef(false);
+  const noteFocus = () => {
+    focusWasInRow.current = actionsRef.current?.contains(document.activeElement) ?? false;
+  };
+  useEffect(() => {
+    const row = actionsRef.current;
+    if (!focusWasInRow.current || !row) return;
+    focusWasInRow.current = false;
+    if (!row.contains(document.activeElement) || document.activeElement?.matches(":disabled")) {
+      row.querySelector<HTMLElement>("button:not(:disabled)")?.focus();
+    }
+  }, [round]);
+
   function deal() {
     if (playing) return;
+    noteFocus();
     const carried = current?.shoe ?? [];
     const shoe = needsShuffle(carried, rules) ? shuffleShoe(rules.decks) : carried;
     const next = dealRound(shoe, rules);
@@ -128,6 +145,7 @@ export function TableView({
 
   function act(action: PlayerAction) {
     if (!current || !best || !allowed.includes(action)) return;
+    noteFocus();
     const decision = { situation: describeSituation(current), chose: action, best };
     const next = applyAction(current, action);
     const results = next.results;
@@ -246,6 +264,13 @@ export function TableView({
           </p>
         ) : null}
         {verdict?.note ? <p className="bj-hint">{verdict.note}</p> : null}
+        {playing ? (
+          // The cards are read off the seats on screen, so this line is only spoken.
+          <p className="sr-only">
+            {current.hands.length > 1 ? `Hand ${current.active + 1}. ` : ""}You have{" "}
+            {totalLabel(current.hands[current.active].cards).toLowerCase()}, the dealer shows {dealerReadout}.
+          </p>
+        ) : null}
         {current && current.results ? (
           <p className="bj-result">
             {current.hands
@@ -262,7 +287,7 @@ export function TableView({
         ) : null}
       </div>
 
-      <div className="bj-actions">
+      <div className="bj-actions" ref={actionsRef}>
         {playing ? (
           <>
             {ACTION_KEYS.map(({ action, key }) => (
@@ -302,7 +327,7 @@ export function TableView({
       <p className="bj-session">
         {session.decisions === 0
           ? "No decisions graded yet this visit."
-          : `${session.correct} of ${session.decisions} decisions correct this visit, net ${formatUnits(session.units)} units.`}
+          : `${session.correct} of ${session.decisions} ${session.decisions === 1 ? "decision" : "decisions"} correct this visit, net ${formatUnits(session.units)} ${Math.abs(session.units) === 1 ? "unit" : "units"}.`}
         {current ? ` ${current.shoe.length} cards left in the shoe.` : ""}
       </p>
     </div>

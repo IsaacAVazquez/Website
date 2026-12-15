@@ -73,4 +73,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Every sample game is locked, so the sample cannot be used to try the flow (5b-C-013, fixed in part)
-- Clear deletes a locked pick that can then never be set again (5b-C-015, held for an open pull request)
+
+Fixed on December 15, after the pull requests it waited on merged. Clear is disabled once a game locks (5b-C-015).

@@ -54,6 +54,7 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Map station labels collide with the zoom control, the edge, and the basemap's own labels (6a-C-024, needs its own change)
-- The 'Your stations' band pushes the departure board to the fold (6a-C-025, held for an open pull request)
 
 The audit's assessor also checked the three P1 findings in the critique snapshot from 2026-10-03, and none of them reproduced on the December build, so that snapshot is closed.
+
+Fixed on December 15, after the pull requests it waited on merged. The "Your stations" band is one wrapping row, its hint prints only once a station is saved, and the first departure moved from y827 to y680 at 1440 by 900 (6a-C-025, the collapse option, open to Isaac).

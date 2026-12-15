@@ -62,7 +62,6 @@ Fixed on that branch:
 
 Still open, with the options for each in the audit document:
 
-- Card and plan buttons' names do not contain their visible text, and Save flips its name (7b-C-001, fixed in part)
-- Plan meal scrolls to the plan but leaves focus on the card (7b-C-002, held for an open pull request)
-- Clear pantry and Remove meal have no confirm and no undo (7b-C-003, fixed in part)
 - On phone the first recipe card sits past one and a half screens (7b-C-004, my call)
+
+Fixed on December 15, after the pull requests it waited on merged. Plan meal scrolls to the plan and moves focus to "Recipe to plan", already on that recipe (7b-C-002). The card buttons are named "Save recipe: <title>", "Saved: <title>", and "Plan meal: <title>" (7b-C-001), and Clear pantry asks with "Confirm clear" and "Keep them" (7b-C-003).

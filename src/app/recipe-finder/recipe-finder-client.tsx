@@ -9,6 +9,7 @@ import {
   type RefObject,
   type ReactNode,
 } from "react";
+import { flushSync } from "react-dom";
 import { ChefHat, Plus, Search, Sparkles, Trash2, X } from "lucide-react";
 import { RECIPES } from "@/data/recipesSnapshot";
 import { useIsClient } from "@/hooks/useIsClient";
@@ -374,10 +375,11 @@ export function RecipeFinderClient() {
               favorites={plan.favorites}
               onSave={toggleSaved}
               onPlan={(id) => {
-                setPlannedRecipeId(id);
-                document
-                  .getElementById("meal-plan")
-                  ?.scrollIntoView({ behavior: "instant" });
+                // Rendered first, so the select already names this recipe when focus reaches it.
+                flushSync(() => setPlannedRecipeId(id));
+                const planSection = document.getElementById("meal-plan");
+                planSection?.scrollIntoView({ behavior: "instant" });
+                planSection?.querySelector("select")?.focus();
               }}
               matches={displayedMatches}
               pantry={pantry}
@@ -432,6 +434,11 @@ function PantryShelf({
   onSubmit,
   onKeyDown,
 }: PantryShelfProps) {
+  // Clear is armed for the list it was pressed on, so changing the pantry disarms it.
+  const pantryKey = pantry.join("|");
+  const [armedFor, setArmedFor] = useState<string | null>(null);
+  const confirmingClear = armedFor === pantryKey;
+  const clearRef = useRef<HTMLButtonElement>(null);
   return (
     <div className="rf-shelf-body">
       <form onSubmit={onSubmit} className="rf-pantry-form">
@@ -498,13 +505,29 @@ function PantryShelf({
             ))}
           </ul>
           <button
+            ref={clearRef}
             type="button"
-            onClick={onClear}
+            onClick={() => {
+              setArmedFor(confirmingClear ? null : pantryKey);
+              if (confirmingClear) onClear();
+            }}
             className="rf-quickadd rf-clear"
           >
             <Trash2 size={14} aria-hidden="true" />
-            Clear
+            {confirmingClear ? "Confirm clear" : "Clear"}
           </button>
+          {confirmingClear ? (
+            <button
+              type="button"
+              onClick={() => {
+                setArmedFor(null);
+                clearRef.current?.focus();
+              }}
+              className="rf-quickadd rf-clear"
+            >
+              Keep them
+            </button>
+          ) : null}
         </>
       )}
 
@@ -599,7 +622,7 @@ function ResultsGrid({
                   type="button"
                   className="rf-plan-button"
                   aria-pressed={favorites.includes(match.recipe.id)}
-                  aria-label={`${favorites.includes(match.recipe.id) ? "Unsave" : "Save"} ${match.recipe.title}`}
+                  aria-label={`${favorites.includes(match.recipe.id) ? "Saved" : "Save recipe"}: ${match.recipe.title}`}
                   onClick={() => onSave(match.recipe.id)}
                 >
                   {favorites.includes(match.recipe.id) ? "Saved" : "Save recipe"}
@@ -608,7 +631,7 @@ function ResultsGrid({
                   type="button"
                   className="rf-plan-button"
                   onClick={() => onPlan(match.recipe.id)}
-                  aria-label={`Plan ${match.recipe.title}`}
+                  aria-label={`Plan meal: ${match.recipe.title}`}
                 >
                   Plan meal
                 </button>

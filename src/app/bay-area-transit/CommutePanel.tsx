@@ -56,11 +56,9 @@ export function CommutePanel({
           </button>
         ))}
       </div>
-      <p>
-        {value.saved.length
-          ? "Saved in this browser. Choose a station to open its board."
-          : "Save a station to return to its departures quickly."}
-      </p>
+      {value.saved.length ? (
+        <p>Saved in this browser. Choose a station to open its board.</p>
+      ) : null}
       {memoryOnly ? (
         <p role="status">
           Browser storage is unavailable. These preferences only last in this

@@ -197,6 +197,15 @@ describe("FixtureDetailDrawer", () => {
     expect(props.onClearPick).toHaveBeenCalledWith("fx-1");
   });
 
+  it("keeps a pick once its game locks, since it could not be set again", async () => {
+    const user = userEvent.setup();
+    const props = renderDrawer({ myPick: { home: 1, away: 1 }, now: "2099-01-01T00:00:00Z" });
+    const clear = screen.getByRole("button", { name: "Clear" });
+    expect(clear).toBeDisabled();
+    await user.click(clear);
+    expect(props.onClearPick).not.toHaveBeenCalled();
+  });
+
   it("disables Set and shows Locked once the lock time passes", () => {
     // Kickoff in 30 minutes with the default 60-minute lock offset.
     renderDrawer({ fixture: fixture({ kickoff: isoFromNow(30 * 60 * 1000) }) });

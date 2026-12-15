@@ -83,6 +83,7 @@ Fixed on that branch:
 
 Still open, with the options for each in the audit document:
 
-- A ticker typed and tabbed away from is shown but not used (G4-A-020, held for an open pull request)
 - The two purchase columns of the worst-days table are off screen on a phone (G4-A-024, my call)
 - The setup cannot be shared or bookmarked (G4-A-026, my call)
+
+Fixed on December 15, after the pull requests it waited on merged. Leaving a stock search commits a covered ticker and restores the last symbol for anything else (G4-A-020), and its suggestions are not Tab stops (G4-B-028). The same component backs the research search on /investments.
