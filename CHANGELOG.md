@@ -9,6 +9,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Add ten easter eggs across the tools, header, and responses ([#714](https://github.com/IsaacAVazquez/Website/pull/714)).
 - Compare a processor quote against a fee statement in Interchange IQ ([#711](https://github.com/IsaacAVazquez/Website/pull/711)).
 - Apply the December voice audit to articles and site copy ([#717](https://github.com/IsaacAVazquez/Website/pull/717)).
+- Design audit sweep across every route, December 10 ([#716](https://github.com/IsaacAVazquez/Website/pull/716)).
 
 ---
 
