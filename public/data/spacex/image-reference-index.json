@@ -652,47 +652,6 @@
       "crew": []
     }
   },
-  "7d1afb26-6f9c-429b-9ccf-29012fd1e519": {
-    "launchId": "7d1afb26-6f9c-429b-9ccf-29012fd1e519",
-    "launchName": "Starship | Starlink Group 31-1 (Starship Flight 14)",
-    "window": "previous",
-    "images": {
-      "launch": [
-        {
-          "label": "Starship | Starlink Group 31-1 (Starship Flight 14)",
-          "localPath": "/data/spacex/images/7ed31c88a74f67cd.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_liftof_image_20260929153327.jpg"
-        },
-        {
-          "label": "Starship | Starlink Group 31-1 (Starship Flight 14)",
-          "localPath": "/data/spacex/images/4bf502ff63e8fce9.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/starship_on_the_image_20260724044615.jpg"
-        }
-      ],
-      "patch": [
-        {
-          "label": "Space X Starlink Mission Patch",
-          "localPath": "/data/spacex/images/1927035cad14a77c.png",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/space2520x252_mission_patch_20221011205756.png"
-        },
-        {
-          "label": "Starship IFT patch",
-          "localPath": "/data/spacex/images/c044d36407569003.png",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/starship2520if_mission_patch_20230414221655.png"
-        }
-      ],
-      "rocket": [],
-      "spacecraft": [],
-      "pad": [
-        {
-          "label": "Orbital Launch Pad 2",
-          "localPath": "/data/spacex/images/71650fb231037f47.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_orbital_launch_mount_b_20241126031254.jpg"
-        }
-      ],
-      "crew": []
-    }
-  },
   "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
     "launchId": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
     "launchName": "Starship | Starlink Group 31-3 (Starship Flight 16)",
@@ -942,6 +901,37 @@
           "localPath": "/data/spacex/images/9b1f5cf5035d37b9.jpg",
           "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_80_20200803143323.jpg"
         },
+        {
+          "label": "Unknown Pad",
+          "localPath": "/data/spacex/images/5b975bfd1358b82e.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_72_20200803143403.jpg"
+        }
+      ],
+      "crew": []
+    }
+  },
+  "9bfa0324-db74-444f-8dc3-1c7d373ca659": {
+    "launchId": "9bfa0324-db74-444f-8dc3-1c7d373ca659",
+    "launchName": "Falcon 9 Block 5 | 5x Astranis MicroGEO",
+    "window": "upcoming",
+    "images": {
+      "launch": [
+        {
+          "label": "Falcon 9 Block 5 | 5x Astranis MicroGEO",
+          "localPath": "/data/spacex/images/9018f2346ed5c77f.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241221043403.jpg"
+        }
+      ],
+      "patch": [],
+      "rocket": [
+        {
+          "label": "Falcon 9 Block 5",
+          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
+        }
+      ],
+      "spacecraft": [],
+      "pad": [
         {
           "label": "Unknown Pad",
           "localPath": "/data/spacex/images/5b975bfd1358b82e.jpg",
