@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T08:06:17.150Z",
+  "generatedAt": "2026-12-16T23:28:20.605Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-16T08:06:17.631Z",
+        "accessedAt": "2026-12-16T23:28:21.275Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -3979,7 +3979,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 150,
             "rank": 442,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-16T08:06:18.651Z",
+        "accessedAt": "2026-12-16T23:28:22.023Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -9179,7 +9179,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 150,
             "rank": 424,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-16T08:06:19.069Z",
+        "accessedAt": "2026-12-16T23:28:22.569Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -14604,7 +14604,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 150,
             "rank": 431,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-16T08:06:19.693Z",
+        "accessedAt": "2026-12-16T23:28:23.149Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -20310,7 +20310,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 469,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-16T08:06:20.562Z",
+        "accessedAt": "2026-12-16T23:28:23.767Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -25294,7 +25294,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 427,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-16T08:06:21.186Z",
+        "accessedAt": "2026-12-16T23:28:24.209Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -30683,7 +30683,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 430,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-16T08:06:22.144Z",
+        "accessedAt": "2026-12-16T23:28:24.908Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -36299,7 +36299,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 458,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-16T08:06:22.786Z",
+        "accessedAt": "2026-12-16T23:28:25.315Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -41688,7 +41688,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 461,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-16T08:06:23.299Z",
+        "accessedAt": "2026-12-16T23:28:26.302Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -46753,7 +46753,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 151,
             "rank": 428,
