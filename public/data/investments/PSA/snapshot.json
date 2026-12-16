@@ -1,8 +1,8 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 34.59,
-      "marketCap": 61757282896,
-      "psRatio": 12.27,
-      "pbRatio": 4.26,
+      "ttmPe": 33.98,
+      "marketCap": 60660513312,
+      "psRatio": 12.05,
+      "pbRatio": 4.18,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,15 +5198,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.47,
-      "costOfEquity": 11.24,
+      "wacc": 9.45,
+      "costOfEquity": 11.25,
       "costOfDebt": 0.84,
       "taxRate": 40,
-      "beta": 0.7946,
-      "marketCap": 61757282896
+      "beta": 0.7976,
+      "marketCap": 60660513312
     },
     "beta": {
-      "beta5y": 0.7946
+      "beta5y": 0.7976
     },
     "price": [
       {
@@ -7244,19 +7244,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
-        "title": "Public Storage: Q1 Earnings Snapshot",
-        "publisher": "Associated Press Finance",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f952f447-6617-385c-befb-c9e098554a3f",
         "title": "Public Storage (PSA) Q1 Earnings: How Key Metrics Compare to Wall Street Estimates",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/public-storage-psa-q1-earnings-220010141.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1e77d3ab-1347-3e08-9310-e686294a8488",
+        "title": "Public Storage: Q1 Earnings Snapshot",
+        "publisher": "Associated Press Finance",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/public-storage-q1-earnings-snapshot-201519091.html",
         "type": "STORY"
       },
       {
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.59,
-        "industryAvg": 28.41
+        "value": 33.98,
+        "industryAvg": 4.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.27,
-        "industryAvg": 8.51
+        "value": 12.05,
+        "industryAvg": 2.69
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.26,
-        "industryAvg": 2.19
+        "value": 4.18,
+        "industryAvg": 0.3
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "FTNT",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0755,
-      "ttmPe": 55.73,
-      "marketCap": 125731704000,
-      "psRatio": 15.95,
-      "pbRatio": 55.96,
-      "pegRatio": 1.46
+      "ttmPe": 54.75,
+      "marketCap": 123516232000,
+      "psRatio": 15.67,
+      "pbRatio": 54.97,
+      "pegRatio": 1.44
     },
     "profitability": {
       "roe": 33.47,
@@ -5905,15 +5905,15 @@
       ]
     },
     "wacc": {
-      "wacc": 12.030000000000001,
-      "costOfEquity": 12.08,
+      "wacc": 11.959999999999999,
+      "costOfEquity": 12.01,
       "costOfDebt": 0.6,
       "taxRate": 16,
-      "beta": 0.9,
-      "marketCap": 125731704000
+      "beta": 0.8922,
+      "marketCap": 123516232000
     },
     "beta": {
-      "beta5y": 0.9
+      "beta5y": 0.8922
     },
     "price": [
       {
@@ -7951,19 +7951,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4a311f79-4b04-3e67-9e21-fe4c2e7072d4",
-        "title": "Fortinet Q1 Non-GAAP Earnings, Revenue Rise; Full-Year Non-GAAP Earnings Outlook Lifted",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/fortinet-q1-non-gaap-earnings-202117731.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "eed47d1e-34f8-3033-86b2-82909f127cad",
         "title": "Dow Jones Futures Rise As Trump To Unveil 'Major Trade Deal' With U.K.; MercadoLibre, AppLovin Soar",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/m/eed47d1e-34f8-3033-86b2-82909f127cad/dow-jones-futures-rise-as.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4a311f79-4b04-3e67-9e21-fe4c2e7072d4",
+        "title": "Fortinet Q1 Non-GAAP Earnings, Revenue Rise; Full-Year Non-GAAP Earnings Outlook Lifted",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/fortinet-q1-non-gaap-earnings-202117731.html",
         "type": "STORY"
       },
       {
@@ -8072,18 +8072,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 55.73,
-        "industryAvg": 28.21
+        "value": 54.75,
+        "industryAvg": 27.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.95,
-        "industryAvg": 6.52
+        "value": 15.67,
+        "industryAvg": 16.7
       },
       {
         "metric": "P/B Ratio",
-        "value": 55.96,
-        "industryAvg": 7.04
+        "value": 54.97,
+        "industryAvg": 4
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 14.84,
-      "marketCap": 172855710000,
-      "psRatio": 6,
-      "pbRatio": 2.81,
-      "pegRatio": 0.16
+      "ttmPe": 14.45,
+      "marketCap": 168347160000,
+      "psRatio": 5.84,
+      "pbRatio": 2.74,
+      "pegRatio": 0.15
     },
     "profitability": {
       "roe": 8.05,
@@ -6068,15 +6068,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.89,
-      "costOfEquity": 9.47,
+      "wacc": 5.86,
+      "costOfEquity": 9.520000000000001,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5719,
-      "marketCap": 172855710000
+      "beta": 0.5815,
+      "marketCap": 168347160000
     },
     "beta": {
-      "beta5y": 0.5719
+      "beta5y": 0.5815
     },
     "price": [
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.84,
-        "industryAvg": 15.69
+        "value": 14.45,
+        "industryAvg": 4.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 6,
-        "industryAvg": 2.13
+        "value": 5.84,
+        "industryAvg": 0.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.81,
-        "industryAvg": 1.72
+        "value": 2.74,
+        "industryAvg": 0.48
       },
       {
         "metric": "ROE",

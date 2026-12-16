@@ -1,8 +1,8 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 59.22,
+      "ttmPe": 58.72,
       "pegRatio": 1.54,
-      "marketCap": 1294018232000,
-      "psRatio": 14.97,
-      "pbRatio": 32.13
+      "marketCap": 1283185020000,
+      "psRatio": 14.84,
+      "pbRatio": 31.86
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,15 +6202,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.720000000000001,
-      "costOfEquity": 7.960000000000001,
+      "wacc": 7.739999999999999,
+      "costOfEquity": 7.99,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.386,
-      "marketCap": 1294018232000
+      "beta": 0.3903,
+      "marketCap": 1283185020000
     },
     "beta": {
-      "beta5y": 0.386
+      "beta5y": 0.3903
     },
     "price": [
       {
@@ -8304,11 +8304,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "25da5773-f641-3465-b822-ea6b73672626",
-        "title": "How to Play the Biotech Meltdown in the Age of RFK Jr. and Tariffs",
-        "publisher": "The Wall Street Journal",
+        "uuid": "4ac38fff-46ac-34a8-b27b-f8adbf604532",
+        "title": "The Zacks Analyst Blog Highlights Eli Lilly, American Express, Thermo Fisher, Steel Partners and Oil-Dri",
+        "publisher": "Zacks",
         "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/m/25da5773-f641-3465-b822-ea6b73672626/how-to-play-the-biotech.html",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-eli-105300304.html",
         "type": "STORY"
       }
     ],
@@ -8379,18 +8379,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 59.22,
-        "industryAvg": 29.87
+        "value": 58.72,
+        "industryAvg": 10.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.97,
-        "industryAvg": 5.1
+        "value": 14.84,
+        "industryAvg": 3.48
       },
       {
         "metric": "P/B Ratio",
-        "value": 32.13,
-        "industryAvg": 6.24
+        "value": 31.86,
+        "industryAvg": 5.34
       },
       {
         "metric": "ROE",

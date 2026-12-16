@@ -1,8 +1,8 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 88.59,
-      "marketCap": 664958400000,
-      "psRatio": 14.64,
-      "pbRatio": 9.72,
+      "ttmPe": 88.82,
+      "marketCap": 666672000000,
+      "psRatio": 14.67,
+      "pbRatio": 9.75,
       "pegRatio": 0.96
     },
     "profitability": {
@@ -6213,11 +6213,11 @@
       "costOfEquity": 25.580000000000002,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.6002,
-      "marketCap": 664958400000
+      "beta": 2.5864,
+      "marketCap": 666672000000
     },
     "beta": {
-      "beta5y": 2.6002
+      "beta5y": 2.5864
     },
     "price": [
       {
@@ -8234,7 +8234,7 @@
         "high": 438.98,
         "low": 407.78,
         "close": 408.5,
-        "volume": 22492400
+        "volume": 22595600
       }
     ],
     "news": [
@@ -8303,19 +8303,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
-        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "d7508ced-74ae-3726-bec2-6d547fe0b90b",
         "title": "AMD earnings preview, Datadog, Ferrari profits: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/amd-earnings-preview-datadog-ferrari-145641441.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
+        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
         "type": "VIDEO"
       }
     ],
@@ -8383,18 +8383,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 88.59,
-        "industryAvg": 16.47
+        "value": 88.82,
+        "industryAvg": 6.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.64,
-        "industryAvg": 8.06
+        "value": 14.67,
+        "industryAvg": 2.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.72,
-        "industryAvg": 7.34
+        "value": 9.75,
+        "industryAvg": 2.83
       },
       {
         "metric": "ROE",

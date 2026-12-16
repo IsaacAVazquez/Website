@@ -1,8 +1,8 @@
 {
   "symbol": "ADI",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 10.2297,
-      "ttmPe": 32.05,
-      "marketCap": 158264764796,
-      "psRatio": 11.4,
-      "pbRatio": 4.72,
+      "ttmPe": 31.95,
+      "marketCap": 157753127812,
+      "psRatio": 11.36,
+      "pbRatio": 4.7,
       "pegRatio": 0.28
     },
     "profitability": {
@@ -6102,15 +6102,15 @@
       ]
     },
     "wacc": {
-      "wacc": 14.64,
+      "wacc": 14.63,
       "costOfEquity": 15.43,
       "costOfDebt": 0.97,
       "taxRate": 13,
-      "beta": 1.322,
-      "marketCap": 158264764796
+      "beta": 1.3195,
+      "marketCap": 157753127812
     },
     "beta": {
-      "beta5y": 1.322
+      "beta5y": 1.3195
     },
     "price": [
       {
@@ -8180,14 +8180,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "e475f2ac-cd94-38a1-812b-ee573876a8ee",
-        "title": "JPMorgan Reaffirms $300 Price Target for Analog Devices After Strong Q2",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/jpmorgan-reaffirms-300-price-target-082801242.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "65e9ae31-50a3-3afc-be78-09c46be08d27",
         "title": "Analog Devices to Participate in Bernstein Strategic Decisions Conference",
         "publisher": "PR Newswire",
@@ -8196,11 +8188,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "085bc294-f540-37b5-964f-89e6999abb75",
-        "title": "Susquehanna Reiterates Buy Rating on Analog Devices (ADI) After Q2 Report",
+        "uuid": "e475f2ac-cd94-38a1-812b-ee573876a8ee",
+        "title": "JPMorgan Reaffirms $300 Price Target for Analog Devices After Strong Q2",
         "publisher": "Insider Monkey",
-        "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/news/susquehanna-reiterates-buy-rating-analog-130044155.html",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/jpmorgan-reaffirms-300-price-target-082801242.html",
         "type": "STORY"
       },
       {
@@ -8209,6 +8201,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-25",
         "link": "https://finance.yahoo.com/news/ubs-lowers-analog-devices-adi-194048708.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "085bc294-f540-37b5-964f-89e6999abb75",
+        "title": "Susquehanna Reiterates Buy Rating on Analog Devices (ADI) After Q2 Report",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-25",
+        "link": "https://finance.yahoo.com/news/susquehanna-reiterates-buy-rating-analog-130044155.html",
         "type": "STORY"
       }
     ],
@@ -8281,18 +8281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.05,
-        "industryAvg": 16.47
+        "value": 31.95,
+        "industryAvg": 6.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.4,
-        "industryAvg": 8.06
+        "value": 11.36,
+        "industryAvg": 2.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.72,
-        "industryAvg": 7.34
+        "value": 4.7,
+        "industryAvg": 2.83
       },
       {
         "metric": "ROE",

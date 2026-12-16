@@ -1,8 +1,8 @@
 {
   "symbol": "V",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.0196,
-      "ttmPe": 35.82,
-      "marketCap": 824713972374,
-      "psRatio": 17.97,
-      "pbRatio": 22.84,
-      "pegRatio": 2.53
+      "ttmPe": 35.67,
+      "marketCap": 821227457706,
+      "psRatio": 17.89,
+      "pbRatio": 22.74,
+      "pegRatio": 2.52
     },
     "profitability": {
       "roe": 16.3,
@@ -5785,15 +5785,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.489999999999998,
-      "costOfEquity": 10.75,
+      "wacc": 10.45,
+      "costOfEquity": 10.71,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 18,
-      "beta": 0.7325,
-      "marketCap": 824713972374
+      "beta": 0.73,
+      "marketCap": 821227457706
     },
     "beta": {
-      "beta5y": 0.7325
+      "beta5y": 0.73
     },
     "price": [
       {
@@ -7831,19 +7831,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
-        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
         "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
         "publisher": "Zacks",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
+        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
         "type": "STORY"
       },
       {
@@ -7887,11 +7887,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "cf658ae7-f28a-323b-b442-3e9242d8c9c9",
-        "title": "The Zacks Analyst Blog Highlights Alphabet, Berkshire Hathaway, Visa and bioAffinity Technologies",
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
         "publisher": "Zacks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-alphabet-130500593.html",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       }
     ],
@@ -7957,24 +7957,24 @@
         "title": "Vice Chair, Chief People & Corporate Affairs Officer and Corporate Secretary",
         "age": 59,
         "yearBorn": 1966,
-        "totalPay": 3162473
+        "totalPay": 3664873
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.82,
-        "industryAvg": 22.98
+        "value": 35.67,
+        "industryAvg": 22.85
       },
       {
         "metric": "P/S Ratio",
-        "value": 17.97,
-        "industryAvg": 5.42
+        "value": 17.89,
+        "industryAvg": 5.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 22.84,
-        "industryAvg": 5.93
+        "value": 22.74,
+        "industryAvg": 5.9
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "MMM",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7093,
-      "ttmPe": 27.49,
-      "marketCap": 95315942016,
-      "psRatio": 3.78,
-      "pbRatio": 23.1,
-      "pegRatio": 0.4
+      "ttmPe": 27.05,
+      "marketCap": 93791589696,
+      "psRatio": 3.71,
+      "pbRatio": 22.73,
+      "pegRatio": 0.39
     },
     "profitability": {
       "roe": 38.79,
@@ -6486,15 +6486,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.83,
-      "costOfEquity": 12.34,
+      "wacc": 10.82,
+      "costOfEquity": 12.36,
       "costOfDebt": 1.4500000000000002,
       "taxRate": 16,
-      "beta": 0.933,
-      "marketCap": 95315942016
+      "beta": 0.936,
+      "marketCap": 93791589696
     },
     "beta": {
-      "beta5y": 0.933
+      "beta5y": 0.936
     },
     "price": [
       {
@@ -8524,19 +8524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0d0d4523-46ca-314f-bd26-a36814c66eee",
-        "title": "Rogers, Enviri, 3M, Gates Industrial Corporation, and Helios Stocks Trade Up, What You Need To Know",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/rogers-enviri-3m-gates-industrial-180105331.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6d9a7253-8ac5-33a7-9b81-df1ab5bd86af",
         "title": "3M Co: A company with a sound balance sheet, and mixed shareholder distributions.",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/3m-co-company-sound-balance-114624844.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0d0d4523-46ca-314f-bd26-a36814c66eee",
+        "title": "Rogers, Enviri, 3M, Gates Industrial Corporation, and Helios Stocks Trade Up, What You Need To Know",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/rogers-enviri-3m-gates-industrial-180105331.html",
         "type": "STORY"
       },
       {
@@ -8564,19 +8564,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "86e201ff-eb84-310e-bea6-450a153f97ef",
-        "title": "Mizuho Adjusts Price Target on 3M to $155 From $141, Maintains Neutral Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-3m-112603613.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "67019b29-0da3-3a14-a7ab-72814c697cd4",
         "title": "JPMorgan Adjusts Price Target on 3M to $167 From $140, Maintains Overweight Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-3m-112605430.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "86e201ff-eb84-310e-bea6-450a153f97ef",
+        "title": "Mizuho Adjusts Price Target on 3M to $155 From $141, Maintains Neutral Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-3m-112603613.html",
         "type": "STORY"
       },
       {
@@ -8658,18 +8658,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.49,
-        "industryAvg": 18.95
+        "value": 27.05,
+        "industryAvg": 24.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.78,
-        "industryAvg": 1.28
+        "value": 3.71,
+        "industryAvg": 1.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.1,
-        "industryAvg": 2.6
+        "value": 22.73,
+        "industryAvg": 2.85
       },
       {
         "metric": "ROE",

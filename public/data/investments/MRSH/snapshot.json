@@ -1,8 +1,8 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.01,
-      "marketCap": 99242067125,
-      "psRatio": 3.49,
-      "pbRatio": 6.76,
-      "pegRatio": 2.17
+      "ttmPe": 24.93,
+      "marketCap": 98923541688,
+      "psRatio": 3.48,
+      "pbRatio": 6.74,
+      "pegRatio": 2.16
     },
     "profitability": {
       "roe": 5.41,
@@ -3678,15 +3678,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.35,
-      "costOfEquity": 8.81,
+      "wacc": 7.32,
+      "costOfEquity": 8.780000000000001,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4889,
-      "marketCap": 99242067125
+      "beta": 0.4892,
+      "marketCap": 98923541688
     },
     "beta": {
-      "beta5y": 0.4889
+      "beta5y": 0.4892
     },
     "price": [
       {
@@ -5724,12 +5724,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
-        "title": "Marsh & McLennan Companies, Inc. (MMC): A Bull Case Theory",
-        "publisher": "Insider Monkey",
+        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
+        "title": "Davos CEO Brief for Monday, January 19, 2026",
+        "publisher": "WSJ",
         "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-inc-mmc-221719641.html",
-        "type": "STORY"
+        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "ef250809-3645-32b5-9e89-0b369b45f9f7",
@@ -5740,19 +5740,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
-        "title": "Davos CEO Brief for Monday, January 19, 2026",
-        "publisher": "WSJ",
+        "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
+        "title": "Marsh & McLennan Companies, Inc. (MMC): A Bull Case Theory",
+        "publisher": "Insider Monkey",
         "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
-        "type": "VIDEO"
-      },
-      {
-        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
-        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-inc-mmc-221719641.html",
         "type": "STORY"
       },
       {
@@ -5764,6 +5756,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "c53ddbb5-6bde-398e-ba74-f89c5872e72f",
+        "title": "How Changing Price Targets Are Reshaping The Story For Marsh & McLennan (MRSH)",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-21",
+        "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
         "title": "Deep Shifts in Human Sentiment Are Redefining Economic, Health, and Workplace Norms, Oliver Wyman Forum Report Finds",
         "publisher": "Business Wire",
@@ -5772,19 +5772,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "04061779-be28-3eeb-b473-e9f9e6a93ba0",
-        "title": "Marsh (MRSH) Reports Next Week: Wall Street Expects Earnings Growth",
-        "publisher": "Zacks",
-        "reportDate": "2026-01-22",
-        "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9f0b7d32-adff-37f9-bfc0-193e2def2181",
         "title": "Is Marsh & McLennan (MRSH) Offering Value After Its Recent One Year Share Price Decline?",
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-22",
         "link": "https://finance.yahoo.com/news/marsh-mclennan-mrsh-offering-value-221523006.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "04061779-be28-3eeb-b473-e9f9e6a93ba0",
+        "title": "Marsh (MRSH) Reports Next Week: Wall Street Expects Earnings Growth",
+        "publisher": "Zacks",
+        "reportDate": "2026-01-22",
+        "link": "https://finance.yahoo.com/news/marsh-mrsh-reports-next-week-150018511.html",
         "type": "STORY"
       }
     ],
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.01,
-        "industryAvg": 24.13
+        "value": 24.93,
+        "industryAvg": 23.83
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.49,
-        "industryAvg": 3.37
+        "value": 3.48,
+        "industryAvg": 3.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.76,
-        "industryAvg": 4.29
+        "value": 6.74,
+        "industryAvg": 4.24
       },
       {
         "metric": "ROE",

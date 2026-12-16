@@ -1,14 +1,11 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 10.21,
-      "marketCap": 81779420000,
-      "psRatio": 2.71,
-      "pbRatio": 1.23,
-      "pegRatio": 0.97
+      "ttmPe": 10,
+      "marketCap": 80065620000,
+      "psRatio": 2.65,
+      "pbRatio": 1.21,
+      "pegRatio": 0.95
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5833,15 +5830,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.690000000000001,
-      "costOfEquity": 13.25,
+      "wacc": 8.67,
+      "costOfEquity": 13.320000000000002,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0477,
-      "marketCap": 81779420000
+      "beta": 1.0565,
+      "marketCap": 80065620000
     },
     "beta": {
-      "beta5y": 1.0477
+      "beta5y": 1.0565
     },
     "price": [
       {
@@ -7879,14 +7876,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
-        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d119e81-aafb-368f-9975-7bef99a50a08",
         "title": "Bank Honored for Financial Literacy, Support to High School for Teen Moms",
         "publisher": "ACCESS Newswire",
@@ -7895,11 +7884,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d2d1ca3e-3f65-3b97-a4be-6a57660dda6f",
-        "title": "Elavon Offers Innovative One-Stop Payment Solution for Small and Medium-Sized Businesses",
+        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
+        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
         "publisher": "Business Wire",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/elavon-offers-innovative-one-stop-121500667.html",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
         "type": "STORY"
       },
       {
@@ -7908,6 +7897,14 @@
         "publisher": "PR Newswire",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/elavon-jscrambler-partner-strengthen-pci-080000015.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d2d1ca3e-3f65-3b97-a4be-6a57660dda6f",
+        "title": "Elavon Offers Innovative One-Stop Payment Solution for Small and Medium-Sized Businesses",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/elavon-offers-innovative-one-stop-121500667.html",
         "type": "STORY"
       },
       {
@@ -8004,18 +8001,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.9,
-        "industryAvg": 11
+        "value": 10,
+        "industryAvg": 10.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.89,
+        "value": 2.65,
         "industryAvg": 2.89
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.31,
-        "industryAvg": 1.22
+        "value": 1.21,
+        "industryAvg": 1.27
       },
       {
         "metric": "ROE",

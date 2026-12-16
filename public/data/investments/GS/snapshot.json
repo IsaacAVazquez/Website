@@ -1,8 +1,8 @@
 {
   "symbol": "GS",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 69.5502,
-      "ttmPe": 11.37,
-      "marketCap": 233713184000,
-      "psRatio": 3.35,
-      "pbRatio": 1.87,
+      "ttmPe": 11.19,
+      "marketCap": 230071392000,
+      "psRatio": 3.3,
+      "pbRatio": 1.84,
       "pegRatio": 0.29
     },
     "profitability": {
@@ -6535,15 +6535,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.02,
-      "costOfEquity": 15.25,
+      "wacc": 6.99,
+      "costOfEquity": 15.290000000000001,
       "costOfDebt": 3.9600000000000004,
       "taxRate": 24,
-      "beta": 1.3002,
-      "marketCap": 233713184000
+      "beta": 1.3022,
+      "marketCap": 230071392000
     },
     "beta": {
-      "beta5y": 1.3002
+      "beta5y": 1.3022
     },
     "price": [
       {
@@ -8637,11 +8637,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "82bb8bb2-b015-3d63-ad38-fef7f33a4c72",
-        "title": "Tariff Ruling Threatens a $2 Trillion Fiscal Hole in Trump Plan",
+        "uuid": "8aa45d72-cd98-3a93-9044-f2eac11837af",
+        "title": "Earnings show ‘uncertainty’ is only sure thing for investors",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/tariff-ruling-threatens-2-trillion-113000185.html",
+        "link": "https://finance.yahoo.com/news/earnings-show-uncertainty-only-sure-114412102.html",
         "type": "STORY"
       }
     ],
@@ -8704,23 +8704,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.37,
-        "industryAvg": 13.07
+        "value": 11.19,
+        "industryAvg": 11.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.35,
-        "industryAvg": 1.82
+        "value": 3.3,
+        "industryAvg": 2.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.87,
-        "industryAvg": 2.11
+        "value": 1.84,
+        "industryAvg": 1.06
       },
       {
         "metric": "ROE",
         "value": 4.12,
-        "industryAvg": 15.9
+        "industryAvg": 15.89
       },
       {
         "metric": "ROA",
@@ -8738,7 +8738,7 @@
       {
         "metric": "Net Margin",
         "value": 27.33,
-        "industryAvg": 20.32
+        "industryAvg": 20.31
       }
     ]
   }

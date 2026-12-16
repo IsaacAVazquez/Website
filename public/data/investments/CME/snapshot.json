@@ -1,8 +1,8 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 26.27,
-      "marketCap": 115123481583,
-      "psRatio": 16.51,
-      "pbRatio": 4.33,
-      "pegRatio": 1.62
+      "ttmPe": 25.83,
+      "marketCap": 113176194281,
+      "psRatio": 16.23,
+      "pbRatio": 4.26,
+      "pegRatio": 1.59
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,15 +5611,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.11,
+      "wacc": 6.1,
       "costOfEquity": 6.260000000000001,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1679,
-      "marketCap": 115123481583
+      "beta": 0.1743,
+      "marketCap": 113176194281
     },
     "beta": {
-      "beta5y": 0.1679
+      "beta5y": 0.1743
     },
     "price": [
       {
@@ -7697,19 +7697,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "31cac532-4fb9-34d3-a594-e266bef346bf",
-        "title": "CME (CME) Up 7.1% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
         "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "31cac532-4fb9-34d3-a594-e266bef346bf",
+        "title": "CME (CME) Up 7.1% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.27,
-        "industryAvg": 26.49
+        "value": 25.83,
+        "industryAvg": 25.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.51,
-        "industryAvg": 8.1
+        "value": 16.23,
+        "industryAvg": 0.66
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.33,
-        "industryAvg": 4.55
+        "value": 4.26,
+        "industryAvg": 2.64
       },
       {
         "metric": "ROE",

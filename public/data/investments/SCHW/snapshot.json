@@ -1,8 +1,8 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 15.77,
-      "marketCap": 159781901232,
-      "psRatio": 5.9,
-      "pbRatio": 3.11,
-      "pegRatio": 0.55
+      "ttmPe": 15.53,
+      "marketCap": 157327971968,
+      "psRatio": 5.81,
+      "pbRatio": 3.06,
+      "pegRatio": 0.54
     },
     "profitability": {
       "roe": 5.53,
@@ -6240,15 +6240,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.76,
-      "costOfEquity": 10.51,
+      "wacc": 8.75,
+      "costOfEquity": 10.52,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7031,
-      "marketCap": 159781901232
+      "beta": 0.7065,
+      "marketCap": 157327971968
     },
     "beta": {
-      "beta5y": 0.7031
+      "beta5y": 0.7065
     },
     "price": [
       {
@@ -8278,11 +8278,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
-        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
+        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
+        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
+        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
         "type": "STORY"
       },
       {
@@ -8294,11 +8294,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2e71adf6-2659-3496-ae55-cea7be85c88a",
-        "title": "Subdued AUM Performance on Weak Markets to Hurt Invesco's Q1 Earnings",
+        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
+        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/subdued-aum-performance-weak-markets-111500357.html",
+        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
         "type": "STORY"
       },
       {
@@ -8342,11 +8342,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
-        "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
-        "publisher": "The Wall Street Journal",
+        "uuid": "b7e7da70-9197-39d9-9e3e-55b23b78ca26",
+        "title": "TD Bank Up 0.3% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
+        "link": "https://finance.yahoo.com/news/td-bank-0-3-u-102912943.html",
         "type": "STORY"
       }
     ],
@@ -8411,23 +8411,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.77,
-        "industryAvg": 13.07
+        "value": 15.53,
+        "industryAvg": 11.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.9,
-        "industryAvg": 1.82
+        "value": 5.81,
+        "industryAvg": 2.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.11,
-        "industryAvg": 2.11
+        "value": 3.06,
+        "industryAvg": 1.06
       },
       {
         "metric": "ROE",
         "value": 5.53,
-        "industryAvg": 15.9
+        "industryAvg": 15.89
       },
       {
         "metric": "ROA",
@@ -8445,7 +8445,7 @@
       {
         "metric": "Net Margin",
         "value": 39.2,
-        "industryAvg": 20.32
+        "industryAvg": 20.31
       }
     ]
   }

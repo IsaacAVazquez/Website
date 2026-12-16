@@ -1,8 +1,8 @@
 {
   "symbol": "CVX",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 13.672,
-      "ttmPe": 15.37,
-      "marketCap": 415070034704,
-      "psRatio": 1.84,
-      "pbRatio": 2.14,
-      "pegRatio": 0.09
+      "ttmPe": 14.4,
+      "marketCap": 388989853544,
+      "psRatio": 1.72,
+      "pbRatio": 2,
+      "pegRatio": 0.08
     },
     "profitability": {
       "roe": 5.17,
@@ -5622,15 +5622,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.219999999999999,
-      "costOfEquity": 8.83,
+      "wacc": 8.35,
+      "costOfEquity": 9.01,
       "costOfDebt": 0.91,
       "taxRate": 26,
-      "beta": 0.491,
-      "marketCap": 415070034704
+      "beta": 0.5175,
+      "marketCap": 388989853544
     },
     "beta": {
-      "beta5y": 0.491
+      "beta5y": 0.5175
     },
     "price": [
       {
@@ -7668,19 +7668,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
-        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bbf455ff-77a4-32a7-81aa-06dd1d624504",
         "title": "The Zacks Analyst Blog Highlights Apple, Meta Platforms, Chevron, Taylor Devices and GSI Technology",
         "publisher": "Zacks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-apple-085500208.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
+        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
         "type": "STORY"
       },
       {
@@ -7802,18 +7802,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.37,
-        "industryAvg": 9.21
+        "value": 14.4,
+        "industryAvg": 7.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.84,
-        "industryAvg": 0.91
+        "value": 1.72,
+        "industryAvg": 0.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.14,
-        "industryAvg": 1.52
+        "value": 2,
+        "industryAvg": 1.04
       },
       {
         "metric": "ROE",

@@ -1,14 +1,11 @@
 {
   "symbol": "PNC",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 18.803,
-      "ttmPe": 10.68,
-      "marketCap": 79746451950,
-      "psRatio": 3.16,
-      "pbRatio": 1.28,
-      "pegRatio": 0.75
+      "ttmPe": 10.29,
+      "marketCap": 76866443100,
+      "psRatio": 3.05,
+      "pbRatio": 1.23,
+      "pegRatio": 0.72
     },
     "profitability": {
       "roe": 3.16,
@@ -5769,15 +5766,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.539999999999999,
-      "costOfEquity": 12.280000000000001,
+      "wacc": 7.51,
+      "costOfEquity": 12.389999999999999,
       "costOfDebt": 3.51,
       "taxRate": 20,
-      "beta": 0.9251,
-      "marketCap": 79746451950
+      "beta": 0.9398,
+      "marketCap": 76866443100
     },
     "beta": {
-      "beta5y": 0.9251
+      "beta5y": 0.9398
     },
     "price": [
       {
@@ -7815,19 +7812,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
-        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "458f776f-5b18-3e37-9a8a-2eaf853cf0ed",
         "title": "Company News for Apr 16, 2025",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/company-news-apr-16-2025-131000143.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
+        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
         "type": "STORY"
       },
       {
@@ -7945,18 +7942,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.15,
-        "industryAvg": 11
+        "value": 10.29,
+        "industryAvg": 10.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.3,
+        "value": 3.05,
         "industryAvg": 2.89
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.34,
-        "industryAvg": 1.22
+        "value": 1.23,
+        "industryAvg": 1.27
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 47.94,
-      "marketCap": 579095820000,
-      "psRatio": 15.96,
-      "pbRatio": 85.75,
+      "ttmPe": 47.45,
+      "marketCap": 573255450000,
+      "psRatio": 15.8,
+      "pbRatio": 84.89,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5641,15 +5641,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.190000000000001,
-      "costOfEquity": 10.58,
+      "wacc": 10.17,
+      "costOfEquity": 10.56,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7117,
-      "marketCap": 579095820000
+      "beta": 0.7122,
+      "marketCap": 573255450000
     },
     "beta": {
-      "beta5y": 0.7117
+      "beta5y": 0.7122
     },
     "price": [
       {
@@ -7735,19 +7735,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
-        "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
         "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
         "publisher": "Zacks",
         "reportDate": "2025-06-04",
         "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
+        "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-04",
+        "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
         "type": "STORY"
       }
     ],
@@ -7817,18 +7817,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.94,
-        "industryAvg": 22.98
+        "value": 47.45,
+        "industryAvg": 22.85
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.96,
-        "industryAvg": 5.42
+        "value": 15.8,
+        "industryAvg": 5.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 85.75,
-        "industryAvg": 5.93
+        "value": 84.89,
+        "industryAvg": 5.9
       },
       {
         "metric": "ROE",

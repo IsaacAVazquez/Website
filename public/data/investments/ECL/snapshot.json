@@ -1,8 +1,8 @@
 {
   "symbol": "ECL",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.3545,
-      "ttmPe": 40.79,
-      "marketCap": 84098580000,
-      "psRatio": 4.84,
-      "pbRatio": 8.07,
+      "ttmPe": 41.05,
+      "marketCap": 84634007626,
+      "psRatio": 4.87,
+      "pbRatio": 8.12,
       "pegRatio": 11.65
     },
     "profitability": {
@@ -6315,15 +6315,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.959999999999999,
-      "costOfEquity": 11.48,
+      "wacc": 9.91,
+      "costOfEquity": 11.42,
       "costOfDebt": 0.97,
       "taxRate": 20,
-      "beta": 0.8251,
-      "marketCap": 84098580000
+      "beta": 0.8191,
+      "marketCap": 84634007626
     },
     "beta": {
-      "beta5y": 0.8251
+      "beta5y": 0.8191
     },
     "price": [
       {
@@ -8393,19 +8393,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "59e04692-25fd-3847-a5dc-dba994059c63",
-        "title": "Ecolab First Quarter 2025 Earnings: EPS Misses Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/ecolab-first-quarter-2025-earnings-120100154.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d0bb90ea-ae2f-3fec-ae79-0157aaab119d",
         "title": "Ecolab Delivers Once Again on Its Growth and Impact Performance, New Report Shows",
         "publisher": "Business Wire",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/ecolab-delivers-once-again-growth-110000004.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "59e04692-25fd-3847-a5dc-dba994059c63",
+        "title": "Ecolab First Quarter 2025 Earnings: EPS Misses Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/ecolab-first-quarter-2025-earnings-120100154.html",
         "type": "STORY"
       },
       {
@@ -8491,18 +8491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.79,
-        "industryAvg": 28.72
+        "value": 41.05,
+        "industryAvg": 16.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.84,
-        "industryAvg": 2.35
+        "value": 4.87,
+        "industryAvg": 1.09
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.07,
-        "industryAvg": 3.23
+        "value": 8.12,
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",

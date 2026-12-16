@@ -1,8 +1,8 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 36.15,
-      "marketCap": 70124500040,
-      "psRatio": 8.27,
-      "pbRatio": 15.83,
-      "pegRatio": 2.98
+      "ttmPe": 35.46,
+      "marketCap": 68786072145,
+      "psRatio": 8.11,
+      "pbRatio": 15.53,
+      "pegRatio": 2.92
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6237,14 +6237,14 @@
     },
     "wacc": {
       "wacc": 11.41,
-      "costOfEquity": 11.97,
+      "costOfEquity": 11.99,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8863,
-      "marketCap": 70124500040
+      "beta": 0.8899,
+      "marketCap": 68786072145
     },
     "beta": {
-      "beta5y": 0.8863
+      "beta5y": 0.8899
     },
     "price": [
       {
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
+        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-24",
+        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
         "title": "Zacks.com featured highlights Intuit and Ferrari",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
         "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "b310c041-b391-3fda-b664-048a835d90db",
-        "title": "Is Air Lease (AL) Stock Outpacing Its Transportation Peers This Year?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/air-lease-al-stock-outpacing-134005698.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.15,
-        "industryAvg": 27.88
+        "value": 35.46,
+        "industryAvg": 9.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.27,
-        "industryAvg": 1.16
+        "value": 8.11,
+        "industryAvg": 0.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.83,
-        "industryAvg": 2.13
+        "value": 15.53,
+        "industryAvg": 0.96
       },
       {
         "metric": "ROE",

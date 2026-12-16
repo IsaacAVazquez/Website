@@ -1,8 +1,8 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 91.47,
-      "marketCap": 127459260000,
-      "psRatio": 13.49,
-      "pbRatio": 6.88,
+      "ttmPe": 92.94,
+      "marketCap": 129513780000,
+      "psRatio": 13.7,
+      "pbRatio": 6.99,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,15 +5955,15 @@
       ]
     },
     "wacc": {
-      "wacc": 22.2,
-      "costOfEquity": 23.07,
+      "wacc": 22.13,
+      "costOfEquity": 22.98,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.2842,
-      "marketCap": 127459260000
+      "beta": 2.2625,
+      "marketCap": 129513780000
     },
     "beta": {
-      "beta5y": 2.2842
+      "beta5y": 2.2625
     },
     "price": [
       {
@@ -7980,7 +7980,7 @@
         "high": 160,
         "low": 147.36,
         "close": 147.51,
-        "volume": 21431000
+        "volume": 21493100
       }
     ],
     "news": [
@@ -8049,19 +8049,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
+        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "6ed708cc-4393-3b86-93c6-18b8e7eb5389",
         "title": "What To Expect From Marvell Technology’s (MRVL) Q1 Earnings",
         "publisher": "StockStory",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
-        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
-        "publisher": "The Fly",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 91.47,
-        "industryAvg": 16.47
+        "value": 92.94,
+        "industryAvg": 6.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.49,
-        "industryAvg": 8.06
+        "value": 13.7,
+        "industryAvg": 2.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.88,
-        "industryAvg": 7.34
+        "value": 6.99,
+        "industryAvg": 2.83
       },
       {
         "metric": "ROE",

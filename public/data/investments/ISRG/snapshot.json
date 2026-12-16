@@ -1,8 +1,8 @@
 {
   "symbol": "ISRG",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.2651,
-      "ttmPe": 48.72,
+      "ttmPe": 49.65,
       "pegRatio": 1.77,
-      "marketCap": 139565422000,
-      "psRatio": 12.05,
-      "pbRatio": 8.73
+      "marketCap": 142227310000,
+      "psRatio": 12.28,
+      "pbRatio": 8.9
     },
     "profitability": {
       "roe": 3.06,
@@ -5242,7 +5242,7 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.3945
+      "beta5y": 1.3799
     },
     "price": [
       {
@@ -7336,11 +7336,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ff42a39e-bc52-373b-996d-47249d04e6d3",
-        "title": "Intuitive Surgical (NASDAQ:ISRG): Strongest Q1 Results from the Surgical Equipment & Consumables - Specialty Group",
-        "publisher": "StockStory",
+        "uuid": "63b9f8af-133d-3653-91c4-a1722b33de46",
+        "title": "Intuitive Surgical, Inc. (ISRG) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/intuitive-surgical-nasdaq-isrg-strongest-033505396.html",
+        "link": "https://finance.yahoo.com/news/intuitive-surgical-inc-isrg-attracting-130009154.html",
         "type": "STORY"
       }
     ],
@@ -7407,28 +7407,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 48.72,
-        "industryAvg": 39.37
+        "value": 49.65,
+        "industryAvg": 36.7
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.05,
-        "industryAvg": 3.17
+        "value": 12.28,
+        "industryAvg": 3.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.73,
-        "industryAvg": 3.23
+        "value": 8.9,
+        "industryAvg": 1.37
       },
       {
         "metric": "ROE",
         "value": 3.06,
-        "industryAvg": 7.24
+        "industryAvg": 7.28
       },
       {
         "metric": "ROA",
         "value": 2.6,
-        "industryAvg": 3.7199999999999998
+        "industryAvg": 3.75
       },
       {
         "metric": "Gross Margin",

@@ -1,8 +1,8 @@
 {
   "symbol": "WELL",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     },
@@ -45,9 +45,9 @@
     "fundamentals": {
       "ttmEps": -0.5799,
       "ttmPe": 141.68,
-      "marketCap": 183555166504,
-      "psRatio": 15.85,
-      "pbRatio": 3.78,
+      "marketCap": 185802392382,
+      "psRatio": 16.04,
+      "pbRatio": 3.82,
       "pegRatio": 3.5
     },
     "profitability": {
@@ -5559,15 +5559,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.8,
-      "costOfEquity": 10.83,
+      "wacc": 9.719999999999999,
+      "costOfEquity": 10.73,
       "costOfDebt": 0.91,
       "taxRate": 2,
-      "beta": 0.7436,
-      "marketCap": 183555166504
+      "beta": 0.7326,
+      "marketCap": 185802392382
     },
     "beta": {
-      "beta5y": 0.7436
+      "beta5y": 0.7326
     },
     "price": [
       {
@@ -7621,14 +7621,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
-        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bc41e0cd-3b1b-3c8d-a2da-6519281550c3",
         "title": "Terreno Realty Expands Portfolio With Property Buyout in Redmond",
         "publisher": "Zacks",
@@ -7637,11 +7629,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
-        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
+        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
+        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
         "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
         "type": "STORY"
       },
       {
@@ -7650,6 +7642,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/welltower-well-q1-ffo-revenues-211506976.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
+        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
         "type": "STORY"
       },
       {
@@ -7732,17 +7732,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 141.68,
-        "industryAvg": 60.94
+        "industryAvg": 61.83
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.85,
-        "industryAvg": 8.96
+        "value": 16.04,
+        "industryAvg": 9.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.78,
-        "industryAvg": 2.55
+        "value": 3.82,
+        "industryAvg": 2.59
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "QCOM",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6978,
-      "ttmPe": 11.97,
-      "marketCap": 162901120000,
-      "psRatio": 3.78,
-      "pbRatio": 5.36,
-      "pegRatio": 0.09
+      "ttmPe": 11.68,
+      "marketCap": 159031200000,
+      "psRatio": 3.69,
+      "pbRatio": 5.23,
+      "pegRatio": 0.08
     },
     "profitability": {
       "roe": 4.31,
@@ -6188,15 +6188,15 @@
       ]
     },
     "wacc": {
-      "wacc": 17.23,
-      "costOfEquity": 18.77,
+      "wacc": 17.28,
+      "costOfEquity": 18.86,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 40,
-      "beta": 1.7431,
-      "marketCap": 162901120000
+      "beta": 1.7483,
+      "marketCap": 159031200000
     },
     "beta": {
-      "beta5y": 1.7431
+      "beta5y": 1.7483
     },
     "price": [
       {
@@ -8213,7 +8213,7 @@
         "high": 155.71,
         "low": 148.28,
         "close": 148.35,
-        "volume": 8965100
+        "volume": 8976900
       }
     ],
     "news": [
@@ -8365,18 +8365,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.97,
-        "industryAvg": 16.47
+        "value": 11.68,
+        "industryAvg": 6.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.78,
-        "industryAvg": 8.06
+        "value": 3.69,
+        "industryAvg": 2.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.36,
-        "industryAvg": 7.34
+        "value": 5.23,
+        "industryAvg": 2.83
       },
       {
         "metric": "ROE",

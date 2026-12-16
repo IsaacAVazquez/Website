@@ -1,8 +1,8 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 23.53,
-      "marketCap": 235619068060,
-      "psRatio": 7.64,
-      "pbRatio": 9.19,
+      "ttmPe": 23.56,
+      "marketCap": 235912699098,
+      "psRatio": 7.65,
+      "pbRatio": 9.21,
       "pegRatio": 0.55
     },
     "profitability": {
@@ -6401,15 +6401,15 @@
       ]
     },
     "wacc": {
-      "wacc": 17.89,
-      "costOfEquity": 18.38,
+      "wacc": 17.9,
+      "costOfEquity": 18.4,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.6945,
-      "marketCap": 235619068060
+      "beta": 1.6906,
+      "marketCap": 235912699098
     },
     "beta": {
-      "beta5y": 1.6945
+      "beta5y": 1.6906
     },
     "price": [
       {
@@ -8471,14 +8471,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
-        "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "95cba8df-03e1-3b99-afa3-2caa223b106b",
         "title": "3 Cash-Heavy Stocks with Exciting Potential",
         "publisher": "StockStory",
@@ -8492,6 +8484,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
+        "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
         "type": "STORY"
       },
       {
@@ -8580,18 +8580,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.53,
-        "industryAvg": 29.47
+        "value": 23.56,
+        "industryAvg": 31.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.64,
-        "industryAvg": 8.62
+        "value": 7.65,
+        "industryAvg": 10.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.19,
-        "industryAvg": 12.07
+        "value": 9.21,
+        "industryAvg": 16.59
       },
       {
         "metric": "ROE",

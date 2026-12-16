@@ -1,13 +1,14 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     },
     "retainedSections": [
-      "fundamentals"
+      "fundamentals",
+      "industry"
     ]
   },
   "source": "prefetched",
@@ -43,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 33.54,
+      "ttmPe": 34.06,
       "pegRatio": 3.82,
-      "marketCap": 132181613188,
-      "psRatio": 10.21,
-      "pbRatio": 6.32
+      "marketCap": 134240216700,
+      "psRatio": 10.36,
+      "pbRatio": 6.42
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,15 +5662,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.6000000000000005,
-      "costOfEquity": 6.9,
+      "wacc": 6.529999999999999,
+      "costOfEquity": 6.819999999999999,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2534,
-      "marketCap": 132181613188
+      "beta": 0.2448,
+      "marketCap": 134240216700
     },
     "beta": {
-      "beta5y": 0.2534
+      "beta5y": 0.2448
     },
     "price": [
       {
@@ -7707,19 +7708,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
-        "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/m/2a52960f-5f7d-319d-8850-8de18c4df34b/stock-market-today%3A-dow.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bb8a4622-9ea5-346d-9b42-b1d653307b4a",
         "title": "Stocks to Watch Recap: Palantir, Ford, Mattel, DoorDash",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
+        "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/m/2a52960f-5f7d-319d-8850-8de18c4df34b/stock-market-today%3A-dow.html",
         "type": "STORY"
       },
       {
@@ -7755,19 +7756,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b88d9a71-83ce-358a-bdb1-e45f3812d482",
-        "title": "Q1 Therapeutics Earnings: United Therapeutics (NASDAQ:UTHR) Impresses",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/q1-therapeutics-earnings-united-therapeutics-033105869.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7be64abc-d894-3368-9968-85cc2abfad1c",
         "title": "Are Investors Making a Big Mistake Dumping Shares of CRISPR Therapeutics?",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/m/7be64abc-d894-3368-9968-85cc2abfad1c/are-investors-making-a-big.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b88d9a71-83ce-358a-bdb1-e45f3812d482",
+        "title": "Q1 Therapeutics Earnings: United Therapeutics (NASDAQ:UTHR) Impresses",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/q1-therapeutics-earnings-united-therapeutics-033105869.html",
         "type": "STORY"
       }
     ],

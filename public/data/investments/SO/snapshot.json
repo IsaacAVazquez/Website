@@ -1,8 +1,8 @@
 {
   "symbol": "SO",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.6029,
-      "ttmPe": 36.09,
-      "marketCap": 108053596590,
-      "psRatio": 3.46,
-      "pbRatio": 2.57,
+      "ttmPe": 35.5,
+      "marketCap": 106293541200,
+      "psRatio": 3.41,
+      "pbRatio": 2.53,
       "pegRatio": 0.68
     },
     "profitability": {
@@ -6527,15 +6527,15 @@
       ]
     },
     "wacc": {
-      "wacc": 4.44,
+      "wacc": 4.42,
       "costOfEquity": 6.909999999999999,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 19,
-      "beta": 0.2492,
-      "marketCap": 108053596590
+      "beta": 0.2557,
+      "marketCap": 106293541200
     },
     "beta": {
-      "beta5y": 0.2492
+      "beta5y": 0.2557
     },
     "price": [
       {
@@ -8557,19 +8557,19 @@
     ],
     "news": [
       {
-        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
-        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b4401fae-303e-3049-8618-fe2694977919",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
+        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
         "type": "STORY"
       },
       {
@@ -8589,22 +8589,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
-        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "788a09d6-6bac-3c74-8faa-426127ea0cd2",
-        "title": "SO Reaches a Settlement for Extension of Rate Plan Through 2028",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/reaches-settlement-extension-rate-plan-102000939.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8216137b-01d4-33b2-beb1-54973601d4be",
         "title": "Southern Company, PowerSecure collaborate with PGA TOUR to power state-of-the-art PGA TOUR Studios",
         "publisher": "PR Newswire",
@@ -8618,6 +8602,22 @@
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/southern-company-announces-offering-1-103000778.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "788a09d6-6bac-3c74-8faa-426127ea0cd2",
+        "title": "SO Reaches a Settlement for Extension of Rate Plan Through 2028",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/reaches-settlement-extension-rate-plan-102000939.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "35455fb8-a76a-32a4-a787-e00dbff0c5b1",
+        "title": "Southern Company to Offer $1.25 Billion in Convertible Notes",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/southern-company-offer-1-25-110101017.html",
         "type": "STORY"
       },
       {
@@ -8704,18 +8704,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.09,
-        "industryAvg": 15.69
+        "value": 35.5,
+        "industryAvg": 4.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.46,
-        "industryAvg": 2.13
+        "value": 3.41,
+        "industryAvg": 0.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.57,
-        "industryAvg": 1.72
+        "value": 2.53,
+        "industryAvg": 0.48
       },
       {
         "metric": "ROE",

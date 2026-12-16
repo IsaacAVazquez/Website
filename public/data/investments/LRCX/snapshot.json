@@ -1,8 +1,8 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
     "sections": {
       "price": "2026-12-14"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 26.48,
-      "marketCap": 222185421150,
-      "psRatio": 8.5,
-      "pbRatio": 15.97,
+      "ttmPe": 25.97,
+      "marketCap": 217963311050,
+      "psRatio": 8.34,
+      "pbRatio": 15.67,
       "pegRatio": 0.34
     },
     "profitability": {
@@ -5781,15 +5781,15 @@
       ]
     },
     "wacc": {
-      "wacc": 20.79,
-      "costOfEquity": 21.13,
+      "wacc": 20.880000000000003,
+      "costOfEquity": 21.22,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.0399,
-      "marketCap": 222185421150
+      "beta": 2.042,
+      "marketCap": 217963311050
     },
     "beta": {
-      "beta5y": 2.0399
+      "beta5y": 2.042
     },
     "price": [
       {
@@ -7806,7 +7806,7 @@
         "high": 184.78,
         "low": 174.38,
         "close": 174.49,
-        "volume": 11422400
+        "volume": 11436800
       }
     ],
     "news": [
@@ -7827,19 +7827,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
-        "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
         "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
+        "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
         "type": "STORY"
       },
       {
@@ -7875,19 +7875,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
-        "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
         "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
         "publisher": "Zacks",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
+        "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
         "type": "STORY"
       }
     ],
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.48,
-        "industryAvg": 29.47
+        "value": 25.97,
+        "industryAvg": 31.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.5,
-        "industryAvg": 8.62
+        "value": 8.34,
+        "industryAvg": 10.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.97,
-        "industryAvg": 12.07
+        "value": 15.67,
+        "industryAvg": 16.59
       },
       {
         "metric": "ROE",
