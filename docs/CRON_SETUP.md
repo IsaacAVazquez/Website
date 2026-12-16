@@ -81,7 +81,7 @@ The full set is the `update:*` scripts in `package.json`. After running one, com
 | `SPACEDEVS_API_TOKEN` | Optional Launch Library 2 token for `update:spacex` and `update:spacex-images`. The anonymous tier is heavily throttled, so `update-spacex.yml` passes the repository secret to both steps. |
 | `BART_API_KEY` | Optional personal BART key for `update:bay-area-transit` and the request-time transit routes. Without it the code uses BART's published demo key. |
 
-`CRON_SECRET` is no longer read anywhere. It authorized the retired scheduled-fantasy function's calls to `/api/scheduled-update` until 2026-04-15 and gated the cache purge function, `netlify/functions/purge-cache.ts`, until that function was deleted on 2026-09-28. `netlify.toml` still lists it under `SECRETS_SCAN_OMIT_KEYS`. Treat any other mention of it as historical.
+`CRON_SECRET` is no longer read anywhere. It authorized the retired scheduled-fantasy function's calls to `/api/scheduled-update` until 2026-04-15 and gated the cache purge function, `netlify/functions/purge-cache.ts`, until that function was deleted on 2026-09-28. It was removed from the Netlify environment on 2026-12-15. Treat any other mention of it as historical.
 
 ---
 
