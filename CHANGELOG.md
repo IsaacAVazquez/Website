@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 ---
 
+## 2026-12-16
+
+- Close the TODO items settled in Netlify, GitHub, and Cloudflare ([#718](https://github.com/IsaacAVazquez/Website/pull/718)).
+
+---
+
 ## 2026-12-15
 
 - Add ten easter eggs across the tools, header, and responses ([#714](https://github.com/IsaacAVazquez/Website/pull/714)).
