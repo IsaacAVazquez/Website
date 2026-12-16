@@ -44,7 +44,7 @@ There are no live `/api/fantasy-pros-*`, `/api/data-manager`, or `/api/scheduled
 | --- | --- | --- |
 | `DEPLOYMENT_COMMIT` | set by `publish-data.yml` at build time | The commit the build came from, which `next.config.mjs` inlines and `/api/data-revisions` reports as `deploymentCommit`. The route also checks `COMMIT_REF` and `GITHUB_SHA`, which exist while the site builds and not while it serves |
 
-`CRON_SECRET` is no longer read anywhere. It protected the cache purge function, which was deleted on 2026-09-28. `netlify.toml` still names it in `SECRETS_SCAN_OMIT_KEYS` and in a commented example line.
+`CRON_SECRET` is no longer read anywhere. It protected the cache purge function, which was deleted on 2026-09-28. It was removed from the Netlify environment on 2026-12-15, and `netlify.toml` no longer names it.
 
 ---
 
