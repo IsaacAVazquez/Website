@@ -1,10 +1,10 @@
 {
   "symbol": "NKE",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0864,
-      "ttmPe": 16.9,
-      "marketCap": 52275750000,
-      "psRatio": 1.14,
-      "pbRatio": 3.43,
+      "ttmPe": 16.55,
+      "marketCap": 51193160000,
+      "psRatio": 1.12,
+      "pbRatio": 3.36,
       "pegRatio": 0.05
     },
     "profitability": {
@@ -5597,17 +5597,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.0387
+      "beta5y": 1.0262
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 65.83,
-        "high": 67.82,
-        "low": 65.56,
-        "close": 67.74,
-        "volume": 16153500
-      },
       {
         "date": "2025-12-12",
         "open": 68.17,
@@ -7615,6 +7607,14 @@
         "low": 34.15,
         "close": 34.16,
         "volume": 17300500
+      },
+      {
+        "date": "2026-12-14",
+        "open": 34.65,
+        "high": 35.14,
+        "low": 34.15,
+        "close": 34.52,
+        "volume": 21251500
       }
     ],
     "news": [
@@ -7761,18 +7761,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.9,
-        "industryAvg": 15
+        "value": 16.55,
+        "industryAvg": 14.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.14,
-        "industryAvg": 1.29
+        "value": 1.12,
+        "industryAvg": 1.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.43,
-        "industryAvg": 3.23
+        "value": 3.36,
+        "industryAvg": 3.07
       },
       {
         "metric": "ROE",

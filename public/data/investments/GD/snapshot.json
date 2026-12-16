@@ -1,10 +1,10 @@
 {
   "symbol": "GD",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.007,
-      "ttmPe": 22.31,
-      "marketCap": 102654812824,
-      "psRatio": 1.82,
-      "pbRatio": 3.76,
-      "pegRatio": 1.43
+      "ttmPe": 21.93,
+      "marketCap": 100885368736,
+      "psRatio": 1.78,
+      "pbRatio": 3.7,
+      "pegRatio": 1.41
     },
     "profitability": {
       "roe": 4.54,
@@ -5311,25 +5311,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.5600000000000005,
-      "costOfEquity": 7.1,
+      "wacc": 6.45,
+      "costOfEquity": 6.99,
       "costOfDebt": 0.5,
       "taxRate": 17,
-      "beta": 0.2747,
-      "marketCap": 102654812824
+      "beta": 0.2664,
+      "marketCap": 100885368736
     },
     "beta": {
-      "beta5y": 0.2747
+      "beta5y": 0.2664
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 342.36,
-        "high": 344.53,
-        "low": 340.12,
-        "close": 341.48,
-        "volume": 1326100
-      },
       {
         "date": "2025-12-12",
         "open": 340.86,
@@ -7337,6 +7329,14 @@
         "low": 371.08,
         "close": 372.24,
         "volume": 1167700
+      },
+      {
+        "date": "2026-12-14",
+        "open": 373.27,
+        "high": 376.11,
+        "low": 371.63,
+        "close": 372.88,
+        "volume": 979700
       }
     ],
     "news": [
@@ -7430,6 +7430,12 @@
         "totalPay": 3544278
       },
       {
+        "name": "Mr. David Paddock",
+        "title": "VP & President of General Dynamics Land Systems",
+        "age": 57,
+        "yearBorn": 1968
+      },
+      {
         "name": "Mr. Gregory S. Gallopoulos",
         "title": "Senior VP, General Counsel & Secretary",
         "age": 65,
@@ -7464,10 +7470,6 @@
         "yearBorn": 1972
       },
       {
-        "name": "Ms. Amy E. Johnson",
-        "title": "VP & President of GDIT"
-      },
-      {
         "name": "Ms. Kimberly A. Kuryea",
         "title": "Senior VP & CFO",
         "age": 58,
@@ -7489,18 +7491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.31,
-        "industryAvg": 33.67
+        "value": 21.93,
+        "industryAvg": 35.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.82,
-        "industryAvg": 5.64
+        "value": 1.78,
+        "industryAvg": 5.77
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.76,
-        "industryAvg": 7.44
+        "value": 3.7,
+        "industryAvg": 7.61
       },
       {
         "metric": "ROE",

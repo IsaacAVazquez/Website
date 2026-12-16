@@ -1,10 +1,10 @@
 {
   "symbol": "WM",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.624,
-      "ttmPe": 31.8,
-      "marketCap": 96426680610,
-      "psRatio": 3.7,
-      "pbRatio": 9.77,
-      "pegRatio": 0.85
+      "ttmPe": 31.36,
+      "marketCap": 95090348802,
+      "psRatio": 3.65,
+      "pbRatio": 9.64,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 8.290000000000001,
@@ -5681,25 +5681,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.41,
+      "wacc": 6.39,
       "costOfEquity": 7.7700000000000005,
       "costOfDebt": 1.01,
       "taxRate": 22,
-      "beta": 0.3582,
-      "marketCap": 96426680610
+      "beta": 0.3632,
+      "marketCap": 95090348802
     },
     "beta": {
-      "beta5y": 0.3582
+      "beta5y": 0.3632
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 210.27,
-        "high": 213.27,
-        "low": 209.91,
-        "close": 212.05,
-        "volume": 2512300
-      },
       {
         "date": "2025-12-12",
         "open": 213.47,
@@ -7707,6 +7699,14 @@
         "low": 240.3,
         "close": 240.53,
         "volume": 1800500
+      },
+      {
+        "date": "2026-12-14",
+        "open": 241.68,
+        "high": 242.75,
+        "low": 238,
+        "close": 239.09,
+        "volume": 1497600
       }
     ],
     "news": [
@@ -7751,11 +7751,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ed234077-1961-3f76-9ef4-41a280a24eea",
-        "title": "Why Waste Management Stock Is Sinking Today",
-        "publisher": "Motley Fool",
+        "uuid": "2ff0690d-bca8-31dc-b369-1aa6c786077c",
+        "title": "WM Announces Cash Dividend",
+        "publisher": "Business Wire",
         "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/m/ed234077-1961-3f76-9ef4-41a280a24eea/why-waste-management-stock-is.html",
+        "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
         "type": "STORY"
       },
       {
@@ -7767,11 +7767,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2ff0690d-bca8-31dc-b369-1aa6c786077c",
-        "title": "WM Announces Cash Dividend",
-        "publisher": "Business Wire",
+        "uuid": "ed234077-1961-3f76-9ef4-41a280a24eea",
+        "title": "Why Waste Management Stock Is Sinking Today",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
+        "link": "https://finance.yahoo.com/m/ed234077-1961-3f76-9ef4-41a280a24eea/why-waste-management-stock-is.html",
         "type": "STORY"
       },
       {
@@ -7857,18 +7857,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.8,
-        "industryAvg": 32.9
+        "value": 31.36,
+        "industryAvg": 32.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.7,
-        "industryAvg": 3.7
+        "value": 3.65,
+        "industryAvg": 3.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.77,
-        "industryAvg": 5.81
+        "value": 9.64,
+        "industryAvg": 5.72
       },
       {
         "metric": "ROE",

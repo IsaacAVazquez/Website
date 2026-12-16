@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 24.36,
-      "marketCap": 349918760000,
-      "psRatio": 2.04,
-      "pbRatio": 19.3,
-      "pegRatio": 8.73
+      "ttmPe": 23.6,
+      "marketCap": 338950740000,
+      "psRatio": 1.98,
+      "pbRatio": 18.69,
+      "pegRatio": 8.46
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,25 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.32,
-      "costOfEquity": 12.02,
+      "wacc": 10.24,
+      "costOfEquity": 11.99,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.8926,
-      "marketCap": 349918760000
+      "beta": 0.8902,
+      "marketCap": 338950740000
     },
     "beta": {
-      "beta5y": 0.8926
+      "beta5y": 0.8902
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 356,
-        "high": 362.72,
-        "low": 353.94,
-        "close": 357.46,
-        "volume": 6609800
-      },
       {
         "date": "2025-12-12",
         "open": 359.26,
@@ -7618,6 +7610,14 @@
         "low": 345.71,
         "close": 346.02,
         "volume": 3960800
+      },
+      {
+        "date": "2026-12-14",
+        "open": 348.04,
+        "high": 348.52,
+        "low": 339.59,
+        "close": 339.63,
+        "volume": 3683400
       }
     ],
     "news": [
@@ -7686,11 +7686,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "3af9c020-af6f-39f0-bb96-5f4046687d0b",
-        "title": "Stock Market Today: Dow Jones Falls, S&P 500 Ends Win Streak; Coffee Kiosks Stock Sinks",
-        "publisher": "Investor's Business Daily",
+        "uuid": "9f2764b1-3a4c-3f9f-8251-57e17cb449eb",
+        "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/m/3af9c020-af6f-39f0-bb96-5f4046687d0b/stock-market-today%3A-dow-jones.html",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500728.html",
         "type": "STORY"
       },
       {
@@ -7767,18 +7767,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.36,
-        "industryAvg": 22.95
+        "value": 23.6,
+        "industryAvg": 22.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.04,
-        "industryAvg": 1.82
+        "value": 1.98,
+        "industryAvg": 1.75
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.3,
-        "industryAvg": 16.63
+        "value": 18.69,
+        "industryAvg": 16.11
       },
       {
         "metric": "ROE",

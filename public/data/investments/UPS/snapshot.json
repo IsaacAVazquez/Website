@@ -1,10 +1,10 @@
 {
   "symbol": "UPS",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.1909,
-      "ttmPe": 21.92,
-      "marketCap": 96832420000,
-      "psRatio": 1.06,
-      "pbRatio": 6.46,
+      "ttmPe": 20.92,
+      "marketCap": 92399231000,
+      "psRatio": 1.01,
+      "pbRatio": 6.16,
       "pegRatio": 3.46
     },
     "profitability": {
@@ -5612,25 +5612,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.3,
-      "costOfEquity": 11.99,
+      "wacc": 9.19,
+      "costOfEquity": 11.97,
       "costOfDebt": 0.95,
       "taxRate": 26,
-      "beta": 0.8898,
-      "marketCap": 96832420000
+      "beta": 0.8875,
+      "marketCap": 92399231000
     },
     "beta": {
-      "beta5y": 0.8898
+      "beta5y": 0.8875
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 100.11,
-        "high": 101.2,
-        "low": 99,
-        "close": 100.48,
-        "volume": 5264200
-      },
       {
         "date": "2025-12-12",
         "open": 101.06,
@@ -7638,6 +7630,14 @@
         "low": 108.5,
         "close": 109.63,
         "volume": 4373600
+      },
+      {
+        "date": "2026-12-14",
+        "open": 109.8,
+        "high": 110.01,
+        "low": 108.15,
+        "close": 108.59,
+        "volume": 3874100
       }
     ],
     "news": [
@@ -7714,11 +7714,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0fba0a98-39a0-3601-a7ee-58e518cda02b",
-        "title": "Argus Cuts Price Target on United Parcel Service to $120 From $150",
-        "publisher": "MT Newswires",
+        "uuid": "1aeb326d-bd7e-31e3-8c71-1560136cb176",
+        "title": "Freight industry layoffs surge across California, Texas",
+        "publisher": "FreightWaves",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/argus-cuts-price-target-united-183911996.html",
+        "link": "https://finance.yahoo.com/m/1aeb326d-bd7e-31e3-8c71-1560136cb176/freight-industry-layoffs.html",
         "type": "STORY"
       }
     ],
@@ -7786,18 +7786,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.92,
-        "industryAvg": 20.38
+        "value": 20.92,
+        "industryAvg": 19.54
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.06,
-        "industryAvg": 0.98
+        "value": 1.01,
+        "industryAvg": 0.94
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.46,
-        "industryAvg": 3.52
+        "value": 6.16,
+        "industryAvg": 3.38
       },
       {
         "metric": "ROE",

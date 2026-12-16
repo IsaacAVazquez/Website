@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 19.72,
-      "marketCap": 131919150000,
-      "psRatio": 1.46,
-      "pbRatio": -17.74,
-      "pegRatio": 5.6
+      "ttmPe": 18.87,
+      "marketCap": 126264270000,
+      "psRatio": 1.4,
+      "pbRatio": -16.98,
+      "pegRatio": 5.36
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,25 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.36,
-      "costOfEquity": 10.8,
+      "wacc": 8.290000000000001,
+      "costOfEquity": 10.82,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
-      "beta": 0.7394,
-      "marketCap": 131919150000
+      "beta": 0.7441,
+      "marketCap": 126264270000
     },
     "beta": {
-      "beta5y": 0.7394
+      "beta5y": 0.7441
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 248.63,
-        "high": 251.89,
-        "low": 247.51,
-        "close": 248.08,
-        "volume": 2832100
-      },
       {
         "date": "2025-12-12",
         "open": 249.15,
@@ -7884,6 +7876,14 @@
         "low": 228.48,
         "close": 228.63,
         "volume": 2957200
+      },
+      {
+        "date": "2026-12-14",
+        "open": 230.22,
+        "high": 230.32,
+        "low": 224.91,
+        "close": 225.07,
+        "volume": 3715300
       }
     ],
     "news": [
@@ -7944,20 +7944,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
-        "title": "Lowe's Just Issued a Warning About Its Coming Quarters. Should You Consider Buying the Stock Anyway?",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
         "title": "Homeowners are feeling especially stressed about home repairs",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-25",
         "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
+        "title": "Lowe's Just Issued a Warning About Its Coming Quarters. Should You Consider Buying the Stock Anyway?",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-25",
+        "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
+        "type": "STORY"
       },
       {
         "uuid": "aff55959-70ca-319c-bee0-b6838ba8d029",
@@ -8033,18 +8033,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.72,
-        "industryAvg": 22.95
+        "value": 18.87,
+        "industryAvg": 22.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.46,
-        "industryAvg": 1.82
+        "value": 1.4,
+        "industryAvg": 1.75
       },
       {
         "metric": "P/B Ratio",
-        "value": -17.74,
-        "industryAvg": 16.63
+        "value": -16.98,
+        "industryAvg": 16.11
       },
       {
         "metric": "ROE",

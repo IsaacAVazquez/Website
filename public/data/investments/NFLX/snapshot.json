@@ -1,10 +1,10 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 17.32,
-      "marketCap": 246133174446,
-      "psRatio": 4.95,
-      "pbRatio": 8.4,
+      "ttmPe": 17.17,
+      "marketCap": 243956821719,
+      "psRatio": 4.91,
+      "pbRatio": 8.33,
       "pegRatio": 0.35
     },
     "profitability": {
@@ -5084,25 +5084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.79,
-      "costOfEquity": 17.76,
+      "wacc": 16.650000000000002,
+      "costOfEquity": 17.62,
       "costOfDebt": 1.22,
       "taxRate": 15,
-      "beta": 1.6147,
-      "marketCap": 246133174446
+      "beta": 1.5927,
+      "marketCap": 243956821719
     },
     "beta": {
-      "beta5y": 1.6147
+      "beta5y": 1.5927
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 93.9,
-        "high": 94.82,
-        "low": 92.76,
-        "close": 94.09,
-        "volume": 43949000
-      },
       {
         "date": "2025-12-12",
         "open": 95.5,
@@ -7109,7 +7101,15 @@
         "high": 62.71,
         "low": 58.81,
         "close": 61.89,
-        "volume": 60746100
+        "volume": 60833600
+      },
+      {
+        "date": "2026-12-14",
+        "open": 62.22,
+        "high": 62.27,
+        "low": 58.9,
+        "close": 59.41,
+        "volume": 46961800
       }
     ],
     "news": [
@@ -7170,14 +7170,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
-        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
         "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
         "publisher": "StockStory",
@@ -7191,6 +7183,14 @@
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/m/05dbfc24-c26d-3a9b-8683-7997581c6245/stock-market-today%3A-dow.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
+        "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
         "type": "STORY"
       }
     ],
@@ -7256,18 +7256,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.32,
-        "industryAvg": 20.82
+        "value": 17.17,
+        "industryAvg": 20.64
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.95,
-        "industryAvg": 2.67
+        "value": 4.91,
+        "industryAvg": 2.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.4,
-        "industryAvg": 3.12
+        "value": 8.33,
+        "industryAvg": 3.1
       },
       {
         "metric": "ROE",

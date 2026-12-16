@@ -1,10 +1,10 @@
 {
   "symbol": "ABNB",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.1854,
-      "ttmPe": 86.75,
-      "marketCap": 111852200000,
-      "psRatio": 8.03,
-      "pbRatio": 12.01,
+      "ttmPe": 85.01,
+      "marketCap": 109610200000,
+      "psRatio": 7.87,
+      "pbRatio": 11.77,
       "pegRatio": 1.08
     },
     "profitability": {
@@ -5715,25 +5715,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.34,
-      "costOfEquity": 14.610000000000001,
+      "wacc": 14.069999999999999,
+      "costOfEquity": 14.34,
       "costOfDebt": 1.87,
       "taxRate": 13,
-      "beta": 1.2184,
-      "marketCap": 111852200000
+      "beta": 1.1831,
+      "marketCap": 109610200000
     },
     "beta": {
-      "beta5y": 1.2184
+      "beta5y": 1.1831
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 127.6,
-        "high": 129.61,
-        "low": 126.97,
-        "close": 128,
-        "volume": 5075500
-      },
       {
         "date": "2025-12-12",
         "open": 128.93,
@@ -7741,6 +7733,14 @@
         "low": 186.61,
         "close": 189.61,
         "volume": 4951100
+      },
+      {
+        "date": "2026-12-14",
+        "open": 190.175,
+        "high": 190.82,
+        "low": 185.75,
+        "close": 185.78,
+        "volume": 4461300
       }
     ],
     "news": [
@@ -7833,8 +7833,8 @@
       {
         "name": "Mr. Brian Chesky",
         "title": "Co-Founder, CEO & Chairman of the Board",
-        "age": 43,
-        "yearBorn": 1982,
+        "age": 44,
+        "yearBorn": 1981,
         "totalPay": 242122
       },
       {
@@ -7886,18 +7886,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 86.75,
-        "industryAvg": 18.53
+        "value": 85.01,
+        "industryAvg": 17.86
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.03,
-        "industryAvg": 3.47
+        "value": 7.87,
+        "industryAvg": 3.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.01,
-        "industryAvg": 5.4
+        "value": 11.77,
+        "industryAvg": 5.18
       },
       {
         "metric": "ROE",

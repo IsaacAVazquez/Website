@@ -1,10 +1,10 @@
 {
   "symbol": "UBER",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.6864,
-      "ttmPe": 36.51,
-      "marketCap": 125558777450,
-      "psRatio": 2.22,
-      "pbRatio": 4.54,
+      "ttmPe": 35.72,
+      "marketCap": 122826135550,
+      "psRatio": 2.17,
+      "pbRatio": 4.44,
       "pegRatio": 0.18
     },
     "profitability": {
@@ -6508,24 +6508,16 @@
     },
     "wacc": {
       "wacc": 13.29,
-      "costOfEquity": 15.079999999999998,
+      "costOfEquity": 15.120000000000001,
       "costOfDebt": 0.86,
       "taxRate": 28.999999999999996,
-      "beta": 1.2776,
-      "marketCap": 125558777450
+      "beta": 1.2812,
+      "marketCap": 122826135550
     },
     "beta": {
-      "beta5y": 1.2776
+      "beta5y": 1.2812
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 84.055,
-        "high": 85.745,
-        "low": 83.34,
-        "close": 85.44,
-        "volume": 23346300
-      },
       {
         "date": "2025-12-12",
         "open": 85.5,
@@ -8532,24 +8524,32 @@
         "high": 61.21,
         "low": 59.79,
         "close": 60.37,
-        "volume": 32584900
+        "volume": 32597100
+      },
+      {
+        "date": "2026-12-14",
+        "open": 60.88,
+        "high": 61.795,
+        "low": 60.185,
+        "close": 60.23,
+        "volume": 24167200
       }
     ],
     "news": [
-      {
-        "uuid": "c2e34397-295e-3abc-9815-85c23901bc88",
-        "title": "The Zacks Analyst Blog Highlights Shell, Uber, TotalEnergies, Geospace and Natural Health Trends",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-20",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-shell-090000565.html",
-        "type": "STORY"
-      },
       {
         "uuid": "0def18d7-3d06-37f9-bff5-e0daf4d38d99",
         "title": "Top Analyst Reports for Shell, Uber & TotalEnergies",
         "publisher": "Zacks",
         "reportDate": "2025-03-20",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-shell-uber-223100107.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c2e34397-295e-3abc-9815-85c23901bc88",
+        "title": "The Zacks Analyst Blog Highlights Shell, Uber, TotalEnergies, Geospace and Natural Health Trends",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-20",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-shell-090000565.html",
         "type": "STORY"
       },
       {
@@ -8680,18 +8680,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.51,
-        "industryAvg": 26.19
+        "value": 35.72,
+        "industryAvg": 25.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.22,
-        "industryAvg": 4.49
+        "value": 2.17,
+        "industryAvg": 4.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.54,
-        "industryAvg": 4.78
+        "value": 4.44,
+        "industryAvg": 4.6
       },
       {
         "metric": "ROE",

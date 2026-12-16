@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 132.06,
-      "marketCap": 453908516730,
-      "psRatio": 62.28,
-      "pbRatio": 40.43,
-      "pegRatio": 0.96
+      "ttmPe": 123.28,
+      "marketCap": 423745921170,
+      "psRatio": 58.14,
+      "pbRatio": 37.74,
+      "pegRatio": 0.9
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,25 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.26,
-      "costOfEquity": 18.27,
+      "wacc": 18.12,
+      "costOfEquity": 18.13,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6791,
-      "marketCap": 453908516730
+      "beta": 1.6566,
+      "marketCap": 423745921170
     },
     "beta": {
-      "beta5y": 1.6791
+      "beta5y": 1.6566
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 184.8,
-        "high": 188.05,
-        "low": 180.21,
-        "close": 187.54,
-        "volume": 36843200
-      },
       {
         "date": "2025-12-12",
         "open": 185.81,
@@ -7326,7 +7318,15 @@
         "high": 180.998,
         "low": 173.11,
         "close": 179.83,
-        "volume": 18616200
+        "volume": 18631400
+      },
+      {
+        "date": "2026-12-14",
+        "open": 179,
+        "high": 182.73,
+        "low": 175.78,
+        "close": 175.89,
+        "volume": 16872600
       }
     ],
     "news": [
@@ -7339,19 +7339,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
-        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
         "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
         "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
+        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-03-14",
+        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
         "type": "STORY"
       },
       {
@@ -7426,8 +7426,8 @@
       {
         "name": "Mr. David A. Glazer J.D.",
         "title": "CFO & Treasurer",
-        "age": 40,
-        "yearBorn": 1985,
+        "age": 41,
+        "yearBorn": 1984,
         "totalPay": 486735
       },
       {
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 132.06,
-        "industryAvg": 29.12
+        "value": 123.28,
+        "industryAvg": 27.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 62.28,
-        "industryAvg": 6.93
+        "value": 58.14,
+        "industryAvg": 6.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 40.43,
-        "industryAvg": 7.47
+        "value": 37.74,
+        "industryAvg": 7.02
       },
       {
         "metric": "ROE",

@@ -1,11 +1,14 @@
 {
   "symbol": "AVGO",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
-    }
+      "price": "2026-12-14"
+    },
+    "retainedSections": [
+      "info"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -39,11 +42,11 @@
       "longName": "Broadcom Inc."
     },
     "fundamentals": {
-      "ttmEps": 7.8333,
-      "ttmPe": 40.39,
-      "marketCap": 1510350380000,
-      "psRatio": 16.95,
-      "pbRatio": 15.15,
+      "ttmEps": 6.091,
+      "ttmPe": 57.15,
+      "marketCap": 1661924880000,
+      "psRatio": 18.65,
+      "pbRatio": 16.67,
       "pegRatio": 0.19
     },
     "profitability": {
@@ -81,7 +84,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 214.4
+        "yoyGrowth": -100
       }
     ],
     "income_statement": {
@@ -6215,25 +6218,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.85,
-      "costOfEquity": 16.43,
+      "wacc": 15.47,
+      "costOfEquity": 15.98,
       "costOfDebt": 1.31,
       "taxRate": 14.000000000000002,
-      "beta": 1.4484,
-      "marketCap": 1510350380000
+      "beta": 1.388,
+      "marketCap": 1661924880000
     },
     "beta": {
-      "beta5y": 1.4484
+      "beta5y": 1.388
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 404.83,
-        "high": 409.3,
-        "low": 394.19,
-        "close": 406.37,
-        "volume": 45681600
-      },
       {
         "date": "2025-12-12",
         "open": 379.96,
@@ -8240,7 +8235,15 @@
         "high": 353.22,
         "low": 329.5,
         "close": 350.8,
-        "volume": 59564400
+        "volume": 59654300
+      },
+      {
+        "date": "2026-12-14",
+        "open": 353.02,
+        "high": 366.17,
+        "low": 348.07,
+        "close": 348.12,
+        "volume": 36407100
       }
     ],
     "news": [
@@ -8384,18 +8387,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.39,
-        "industryAvg": 17.24
+        "value": 57.15,
+        "industryAvg": 16.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.95,
-        "industryAvg": 8.45
+        "value": 18.65,
+        "industryAvg": 8.12
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.15,
-        "industryAvg": 7.69
+        "value": 16.67,
+        "industryAvg": 7.4
       },
       {
         "metric": "ROE",

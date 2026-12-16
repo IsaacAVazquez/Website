@@ -1,10 +1,10 @@
 {
   "symbol": "ANET",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.7236,
-      "ttmPe": 52.37,
-      "marketCap": 245934000000,
-      "psRatio": 20.68,
-      "pbRatio": 14.95,
-      "pegRatio": 0.63
+      "ttmPe": 50.82,
+      "marketCap": 238656876000,
+      "psRatio": 20.07,
+      "pbRatio": 14.51,
+      "pegRatio": 0.62
     },
     "profitability": {
       "roe": 9.99,
@@ -5487,17 +5487,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.5468
+      "beta5y": 1.5152
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 135.53,
-        "high": 136.4,
-        "low": 128.95,
-        "close": 134.39,
-        "volume": 6679500
-      },
       {
         "date": "2025-12-12",
         "open": 132.48,
@@ -7505,6 +7497,14 @@
         "low": 184.59,
         "close": 189.56,
         "volume": 5477700
+      },
+      {
+        "date": "2026-12-14",
+        "open": 190.46,
+        "high": 204.05,
+        "low": 188.84,
+        "close": 189.23,
+        "volume": 6475200
       }
     ],
     "news": [
@@ -7541,19 +7541,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fc02e84f-6989-34d6-a08b-93c18e28509b",
-        "title": "Buy 5 Big AI Laggards of Q1 That Found Wings and Soared Past Month",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/buy-5-big-ai-laggards-130000558.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4da000f1-5e34-311b-ab91-cafccc27f54d",
         "title": "Zacks Investment Ideas feature highlights: Arista Networks, Apple and Applied Industrial Technologies",
         "publisher": "Zacks",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-132600703.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fc02e84f-6989-34d6-a08b-93c18e28509b",
+        "title": "Buy 5 Big AI Laggards of Q1 That Found Wings and Soared Past Month",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/buy-5-big-ai-laggards-130000558.html",
         "type": "STORY"
       },
       {
@@ -7581,11 +7581,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f090691f-d60d-31b4-8801-b74f7623f74f",
-        "title": "Buy 5 Internet-Centric AI Stocks on the Dip to Boost Portfolio Returns",
+        "uuid": "c5387320-7e0a-3c5c-98ce-eec930f7dbc2",
+        "title": "The New York Times Company Leverages Digital Subscriptions for Growth",
         "publisher": "Zacks",
         "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/buy-5-internet-centric-ai-120200754.html",
+        "link": "https://finance.yahoo.com/news/york-times-company-leverages-digital-144500877.html",
         "type": "STORY"
       }
     ],
@@ -7648,18 +7648,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 52.37,
-        "industryAvg": 15
+        "value": 50.82,
+        "industryAvg": 13.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 20.68,
-        "industryAvg": 2.22
+        "value": 20.07,
+        "industryAvg": 2.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.95,
-        "industryAvg": 5.21
+        "value": 14.51,
+        "industryAvg": 5.05
       },
       {
         "metric": "ROE",

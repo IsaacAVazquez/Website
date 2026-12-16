@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 25.37,
-      "marketCap": 234266255000,
-      "psRatio": 5.25,
-      "pbRatio": 4.5,
-      "pegRatio": 2.26
+      "ttmPe": 23.97,
+      "marketCap": 221339273700,
+      "psRatio": 4.96,
+      "pbRatio": 4.25,
+      "pegRatio": 2.13
     },
     "profitability": {
       "roe": 4.96,
@@ -6277,24 +6277,16 @@
     },
     "wacc": {
       "wacc": 13.03,
-      "costOfEquity": 13.59,
+      "costOfEquity": 13.62,
       "costOfDebt": 2.71,
       "taxRate": 24,
-      "beta": 1.091,
-      "marketCap": 234266255000
+      "beta": 1.0939,
+      "marketCap": 221339273700
     },
     "beta": {
-      "beta5y": 1.091
+      "beta5y": 1.0939
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 244.64,
-        "high": 247.88,
-        "low": 244.5,
-        "close": 247.39,
-        "volume": 1515200
-      },
       {
         "date": "2025-12-12",
         "open": 246.57,
@@ -8302,6 +8294,14 @@
         "low": 195.67,
         "close": 196.43,
         "volume": 1414400
+      },
+      {
+        "date": "2026-12-14",
+        "open": 197.2,
+        "high": 198.85,
+        "low": 195.81,
+        "close": 196.05,
+        "volume": 1898100
       }
     ],
     "news": [
@@ -8346,22 +8346,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
-        "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/tariff-driven-dollar-woes-help-120000170.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
-        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9cb35d97-fe51-3712-8b96-bd733c33494f",
         "title": "SAP Reimagines How Enterprises Run With Business AI",
         "publisher": "PR Newswire",
@@ -8378,11 +8362,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "dc7431e9-96a0-3d51-92a5-36d5bd27848d",
-        "title": "SAP SE (SAP) Earns Bullish Call From Wells Fargo, Cited as ‘Defensive Horizontal Story’",
-        "publisher": "Insider Monkey",
+        "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
+        "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/tariff-driven-dollar-woes-help-120000170.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
+        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7f6fe3a9-58be-3b3b-b6ab-8f6850d4fd81",
+        "title": "SAP & Accenture Unveil ADVANCE to Boost Cloud-First Transformation",
+        "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/sap-se-sap-earns-bullish-040315005.html",
+        "link": "https://finance.yahoo.com/news/sap-accenture-unveil-advance-boost-111200942.html",
         "type": "STORY"
       }
     ],
@@ -8461,18 +8461,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.37,
-        "industryAvg": 26.19
+        "value": 23.97,
+        "industryAvg": 25.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.25,
-        "industryAvg": 4.49
+        "value": 4.96,
+        "industryAvg": 4.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.5,
-        "industryAvg": 4.78
+        "value": 4.25,
+        "industryAvg": 4.6
       },
       {
         "metric": "ROE",

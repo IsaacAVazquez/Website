@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 31.98,
-      "marketCap": 85254152000,
-      "psRatio": 4.49,
-      "pbRatio": 4.11,
-      "pegRatio": 1.78
+      "ttmPe": 32.31,
+      "marketCap": 86129898000,
+      "psRatio": 4.54,
+      "pbRatio": 4.15,
+      "pegRatio": 1.79
     },
     "profitability": {
       "roe": 3.65,
@@ -6487,25 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.57,
-      "costOfEquity": 14.38,
+      "wacc": 12.55,
+      "costOfEquity": 14.34,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1908,
-      "marketCap": 85254152000
+      "beta": 1.1829,
+      "marketCap": 86129898000
     },
     "beta": {
-      "beta5y": 1.1908
+      "beta5y": 1.1829
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 137,
-        "high": 140.85,
-        "low": 137,
-        "close": 139.57,
-        "volume": 2281600
-      },
       {
         "date": "2025-12-12",
         "open": 139.83,
@@ -8513,6 +8505,14 @@
         "low": 152.1,
         "close": 154.38,
         "volume": 2559000
+      },
+      {
+        "date": "2026-12-14",
+        "open": 155,
+        "high": 157.27,
+        "low": 154.2,
+        "close": 154.41,
+        "volume": 3692700
       }
     ],
     "news": [
@@ -8549,14 +8549,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
-        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
         "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
         "publisher": "MT Newswires",
@@ -8573,6 +8565,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
+        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "818f6acd-b246-3fe0-80c9-8362811fc57f",
         "title": "Emerson Electric Co. (NYSE:EMR) is a favorite amongst institutional investors who own 83%",
         "publisher": "Simply Wall St.",
@@ -8581,19 +8581,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
-        "title": "3 Large-Cap Stocks in Hot Water",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f6a1359b-cb8a-30d0-a8d1-682ec7309443",
         "title": "Emerson's 'Project Beyond' to Modernize and Seamlessly Integrate the Industrial Automation Technology Stack",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/emersons-project-beyond-modernize-seamlessly-130000736.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
+        "title": "3 Large-Cap Stocks in Hot Water",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
         "type": "STORY"
       }
     ],
@@ -8607,21 +8607,14 @@
         "title": "Senior VP, Secretary & Chief Legal Officer",
         "age": 51,
         "yearBorn": 1974,
-        "totalPay": 1769053
-      },
-      {
-        "name": "Mr. Michael H. Train",
-        "title": "Senior VP & Chief Sustainability Officer",
-        "age": 63,
-        "yearBorn": 1962,
-        "totalPay": 2117782
+        "totalPay": 1876236
       },
       {
         "name": "Mr. Michael J. Baughman",
         "title": "Executive VP, Chief Accounting Officer & CFO",
         "age": 60,
         "yearBorn": 1965,
-        "totalPay": 2353975
+        "totalPay": 2496652
       },
       {
         "name": "Mr. Nick J. Piazza",
@@ -8634,7 +8627,7 @@
         "title": "Executive VP & COO",
         "age": 54,
         "yearBorn": 1971,
-        "totalPay": 2839564
+        "totalPay": 3062401
       },
       {
         "name": "Mr. Rudy Sengupta",
@@ -8643,11 +8636,18 @@
         "yearBorn": 1983
       },
       {
+        "name": "Mr. Sabyasachi Mitra",
+        "title": "Group President of Systems & Software",
+        "age": 61,
+        "yearBorn": 1964,
+        "totalPay": 1972523
+      },
+      {
         "name": "Mr. Surendralal Lanca Karsanbhai",
         "title": "President, CEO & Director",
         "age": 55,
         "yearBorn": 1970,
-        "totalPay": 5789937
+        "totalPay": 6273307
       },
       {
         "name": "Ms. Lisa A. Flavin",
@@ -8665,23 +8665,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.98,
-        "industryAvg": 24.95
+        "value": 32.31,
+        "industryAvg": 24.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.49,
+        "value": 4.54,
         "industryAvg": 3.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.11,
-        "industryAvg": 5.46
+        "value": 4.15,
+        "industryAvg": 5.48
       },
       {
         "metric": "ROE",
         "value": 3.65,
-        "industryAvg": 19.86
+        "industryAvg": 19.81
       },
       {
         "metric": "ROA",

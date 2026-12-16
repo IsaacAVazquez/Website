@@ -1,10 +1,10 @@
 {
   "symbol": "CAT",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 18.3624,
-      "ttmPe": 31.31,
-      "marketCap": 264253309763,
-      "psRatio": 3.4,
-      "pbRatio": 12.3,
+      "ttmPe": 28.98,
+      "marketCap": 244638981780,
+      "psRatio": 3.15,
+      "pbRatio": 11.39,
       "pegRatio": 0.52
     },
     "profitability": {
@@ -5704,25 +5704,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.229999999999999,
-      "costOfEquity": 17.8,
+      "wacc": 15.1,
+      "costOfEquity": 17.849999999999998,
       "costOfDebt": 0.29,
       "taxRate": 23,
-      "beta": 1.6195,
-      "marketCap": 264253309763
+      "beta": 1.6223,
+      "marketCap": 244638981780
     },
     "beta": {
-      "beta5y": 1.6195
+      "beta5y": 1.6223
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 610.45,
-        "high": 626.81,
-        "low": 604.26,
-        "close": 625.61,
-        "volume": 2779500
-      },
       {
         "date": "2025-12-12",
         "open": 626,
@@ -7730,6 +7722,14 @@
         "low": 528,
         "close": 530,
         "volume": 3490700
+      },
+      {
+        "date": "2026-12-14",
+        "open": 530.77,
+        "high": 545.51,
+        "low": 529.79,
+        "close": 532.2,
+        "volume": 2817500
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
-        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51d5bce2-4ffb-38b7-bc4d-a544e60fda11",
         "title": "Terex Q1 Earnings & Revenues Beat Estimates, Decline Y/Y on Low Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/terex-q1-earnings-revenues-beat-164100155.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b9d2a8d3-3cf0-32f2-8da6-9ba442fc5cfa",
+        "title": "Construction Machinery Stocks Q1 Teardown: Caterpillar (NYSE:CAT) Vs The Rest",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/construction-machinery-stocks-q1-teardown-033232238.html",
         "type": "STORY"
       },
       {
@@ -7806,11 +7806,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c52b702e-e7f6-3501-b1fb-2f47570a6b3c",
-        "title": "Caterpillar Earnings Prospects Improve Following Trade War De-escalation, UBS Says in Upgrade",
-        "publisher": "MT Newswires",
+        "uuid": "31b6ac16-e96e-3659-b668-020b7272712b",
+        "title": "CAT Vs KMTUY: Which Heavy Equipment Stock is the Better Buy Now?",
+        "publisher": "Zacks",
         "reportDate": "2025-05-17",
-        "link": "https://finance.yahoo.com/news/caterpillar-earnings-prospects-improve-following-200218943.html",
+        "link": "https://finance.yahoo.com/news/cat-vs-kmtuy-heavy-equipment-180000856.html",
         "type": "STORY"
       }
     ],
@@ -7876,18 +7876,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.31,
-        "industryAvg": 25.68
+        "value": 28.98,
+        "industryAvg": 24.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.4,
-        "industryAvg": 2.5
+        "value": 3.15,
+        "industryAvg": 2.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.3,
-        "industryAvg": 5.49
+        "value": 11.39,
+        "industryAvg": 5.14
       },
       {
         "metric": "ROE",

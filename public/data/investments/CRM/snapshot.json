@@ -1,10 +1,10 @@
 {
   "symbol": "CRM",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.2523,
-      "ttmPe": 15.53,
-      "marketCap": 139116920000,
-      "psRatio": 3.17,
-      "pbRatio": 3.62,
-      "pegRatio": 1.21
+      "ttmPe": 14.62,
+      "marketCap": 130942000000,
+      "psRatio": 2.98,
+      "pbRatio": 3.41,
+      "pegRatio": 1.14
     },
     "profitability": {
       "roe": 9.71,
@@ -5558,24 +5558,16 @@
     },
     "wacc": {
       "wacc": 12.02,
-      "costOfEquity": 15.370000000000001,
+      "costOfEquity": 15.58,
       "costOfDebt": 1.13,
       "taxRate": 23,
-      "beta": 1.314,
-      "marketCap": 139116920000
+      "beta": 1.3379,
+      "marketCap": 130942000000
     },
     "beta": {
-      "beta5y": 1.314
+      "beta5y": 1.3379
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 263.5,
-        "high": 267.9,
-        "low": 260.77,
-        "close": 262.35,
-        "volume": 7783800
-      },
       {
         "date": "2025-12-12",
         "open": 263.52,
@@ -7583,6 +7575,14 @@
         "low": 163.75,
         "close": 164.55,
         "volume": 10534000
+      },
+      {
+        "date": "2026-12-14",
+        "open": 166,
+        "high": 168.88,
+        "low": 164.09,
+        "close": 164.5,
+        "volume": 7587300
       }
     ],
     "news": [
@@ -7722,7 +7722,7 @@
         "title": "President & Chief Marketing Officer"
       },
       {
-        "name": "Ms. Robin L. Washington CPA",
+        "name": "Ms. Robin L. Washington C.P.A.",
         "title": "President, Chief Operating & Financial Officer and Director",
         "age": 62,
         "yearBorn": 1963,
@@ -7732,18 +7732,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.53,
-        "industryAvg": 26.19
+        "value": 14.62,
+        "industryAvg": 25.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.17,
-        "industryAvg": 4.49
+        "value": 2.98,
+        "industryAvg": 4.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.62,
-        "industryAvg": 4.78
+        "value": 3.41,
+        "industryAvg": 4.6
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "ASML",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 40.597,
-      "ttmPe": 32.25,
-      "marketCap": 504604269548,
-      "psRatio": 11.29,
-      "pbRatio": 20.19,
+      "ttmPe": 31.32,
+      "marketCap": 490085546247.23,
+      "psRatio": 10.96,
+      "pbRatio": 19.61,
       "pegRatio": 0.24
     },
     "profitability": {
@@ -6145,25 +6145,17 @@
       ]
     },
     "wacc": {
-      "wacc": 19.28,
-      "costOfEquity": 19.45,
+      "wacc": 19.139999999999997,
+      "costOfEquity": 19.32,
       "costOfDebt": 0.25,
       "taxRate": 15,
-      "beta": 1.828,
-      "marketCap": 504604269548
+      "beta": 1.8057,
+      "marketCap": 490085546247.23
     },
     "beta": {
-      "beta5y": 1.828
+      "beta5y": 1.8057
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 1114.75,
-        "high": 1127.75,
-        "low": 1095.47,
-        "close": 1122.84,
-        "volume": 1403600
-      },
       {
         "date": "2025-12-12",
         "open": 1109.39,
@@ -8171,6 +8163,14 @@
         "low": 1261.4399,
         "close": 1313.11,
         "volume": 1768600
+      },
+      {
+        "date": "2026-12-14",
+        "open": 1308.22,
+        "high": 1326.59,
+        "low": 1270.34,
+        "close": 1271.5699,
+        "volume": 1427700
       }
     ],
     "news": [
@@ -8239,19 +8239,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "565bcd88-476f-35bb-b736-8293be6c6500",
+        "title": "Beyond Tariffs: Why Berenberg Still Sees a “Buy” in ASML’s Future",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/beyond-tariffs-why-berenberg-still-200027130.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "bc155dde-75b1-32a4-8e95-930c51b3acb0",
         "title": "ASML Holding Stock Soars 17% in a Month: Should You Bet on It Now?",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/asml-holding-stock-soars-17-131400634.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "cf65fdbe-ff73-3e8d-9162-f16a47573a8b",
-        "title": "ASML Holding N.V. (ASML) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/asml-holding-n-v-asml-130014706.html",
         "type": "STORY"
       }
     ],
@@ -8315,18 +8315,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.25,
-        "industryAvg": 31.35
+        "value": 31.32,
+        "industryAvg": 30.07
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.29,
-        "industryAvg": 9.25
+        "value": 10.96,
+        "industryAvg": 8.83
       },
       {
         "metric": "P/B Ratio",
-        "value": 20.19,
-        "industryAvg": 12.98
+        "value": 19.61,
+        "industryAvg": 12.45
       },
       {
         "metric": "ROE",

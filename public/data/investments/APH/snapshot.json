@@ -1,10 +1,10 @@
 {
   "symbol": "APH",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     },
     "retainedSections": [
       "profitability",
@@ -44,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3017,
-      "ttmPe": 31.83,
-      "marketCap": 180600552000,
-      "psRatio": 6.97,
-      "pbRatio": 10.55,
-      "pegRatio": 0.51
+      "ttmPe": 31.61,
+      "marketCap": 179343300000,
+      "psRatio": 6.92,
+      "pbRatio": 10.47,
+      "pegRatio": 0.5
     },
     "profitability": {
       "roe": 6.81,
@@ -5480,25 +5480,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.69,
-      "costOfEquity": 14.96,
+      "wacc": 13.700000000000001,
+      "costOfEquity": 14.979999999999999,
       "costOfDebt": 1.1900000000000002,
       "taxRate": 27,
-      "beta": 1.2629,
-      "marketCap": 180600552000
+      "beta": 1.2637,
+      "marketCap": 179343300000
     },
     "beta": {
-      "beta5y": 1.2629
+      "beta5y": 1.2637
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 68.9,
-        "high": 69.575,
-        "low": 67.08,
-        "close": 69.545,
-        "volume": 14496000
-      },
       {
         "date": "2025-12-12",
         "open": 69.055,
@@ -7506,6 +7498,14 @@
         "low": 73.07,
         "close": 74.54,
         "volume": 13038700
+      },
+      {
+        "date": "2026-12-14",
+        "open": 74.59,
+        "high": 76.15,
+        "low": 72.72,
+        "close": 72.75,
+        "volume": 13098100
       }
     ],
     "news": [
@@ -7542,19 +7542,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "40de7d5f-e710-39e6-a3d3-3994e03989ae",
-        "title": "COMM Stock Surges 378.2% in a Year: Is it Still Worth Buying?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/comm-stock-surges-378-2-180800505.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
         "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "40de7d5f-e710-39e6-a3d3-3994e03989ae",
+        "title": "COMM Stock Surges 378.2% in a Year: Is it Still Worth Buying?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/comm-stock-surges-378-2-180800505.html",
         "type": "STORY"
       },
       {
@@ -7566,19 +7566,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2b8730c7-db2e-35cd-9838-28d50f21a239",
-        "title": "Electronic Components & Manufacturing Stocks Q1 In Review: Plexus (NASDAQ:PLXS) Vs Peers",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/electronic-components-manufacturing-stocks-q1-033103132.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "77157e20-209b-33bc-b69e-3d9030d48cfc",
         "title": "The stock market’s bulls are charged up. But this S&P 500 target is the test.",
         "publisher": "MarketWatch",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2b8730c7-db2e-35cd-9838-28d50f21a239",
+        "title": "Electronic Components & Manufacturing Stocks Q1 In Review: Plexus (NASDAQ:PLXS) Vs Peers",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/electronic-components-manufacturing-stocks-q1-033103132.html",
         "type": "STORY"
       },
       {

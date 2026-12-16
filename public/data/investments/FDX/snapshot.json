@@ -1,10 +1,10 @@
 {
   "symbol": "FDX",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.8824,
-      "ttmPe": 25.25,
-      "marketCap": 70204680000,
-      "psRatio": 0.74,
-      "pbRatio": 2.03,
+      "ttmPe": 24.76,
+      "marketCap": 68831100000,
+      "psRatio": 0.72,
+      "pbRatio": 1.99,
       "pegRatio": 0.51
     },
     "profitability": {
@@ -5728,17 +5728,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.2356
+      "beta5y": 1.2395
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 229.3795,
-        "high": 232.4255,
-        "low": 229.1297,
-        "close": 229.4762,
-        "volume": 1684782
-      },
       {
         "date": "2025-12-12",
         "open": 230.4593,
@@ -7746,6 +7738,14 @@
         "low": 296.89,
         "close": 297.66,
         "volume": 1487900
+      },
+      {
+        "date": "2026-12-14",
+        "open": 299.16,
+        "high": 299.94,
+        "low": 293.83,
+        "close": 294.15,
+        "volume": 1137200
       }
     ],
     "news": [
@@ -7898,18 +7898,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.25,
-        "industryAvg": 19.76
+        "value": 24.76,
+        "industryAvg": 19.54
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.74,
-        "industryAvg": 0.95
+        "value": 0.72,
+        "industryAvg": 0.94
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.03,
-        "industryAvg": 3.41
+        "value": 1.99,
+        "industryAvg": 3.38
       },
       {
         "metric": "ROE",

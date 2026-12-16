@@ -1,10 +1,10 @@
 {
   "symbol": "GE",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6566,
-      "ttmPe": 39.98,
-      "marketCap": 357663759281.88,
-      "psRatio": 6.8,
-      "pbRatio": 20.41,
-      "pegRatio": 4.69
+      "ttmPe": 39.09,
+      "marketCap": 349686282621.6,
+      "psRatio": 6.65,
+      "pbRatio": 19.96,
+      "pegRatio": 4.59
     },
     "profitability": {
       "roe": 13.01,
@@ -7105,25 +7105,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.27,
-      "costOfEquity": 16.04,
+      "wacc": 15.09,
+      "costOfEquity": 15.870000000000001,
       "costOfDebt": 1.2,
       "taxRate": 14.000000000000002,
-      "beta": 1.3985,
-      "marketCap": 357663759281.88
+      "beta": 1.3744,
+      "marketCap": 349686282621.6
     },
     "beta": {
-      "beta5y": 1.3985
+      "beta5y": 1.3744
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 282.08,
-        "high": 289.36,
-        "low": 279.64,
-        "close": 288.42,
-        "volume": 5971500
-      },
       {
         "date": "2025-12-12",
         "open": 290.93,
@@ -9131,6 +9123,14 @@
         "low": 340.01,
         "close": 346.19,
         "volume": 5488900
+      },
+      {
+        "date": "2026-12-14",
+        "open": 340,
+        "high": 346.33,
+        "low": 337.1,
+        "close": 338.4,
+        "volume": 5555300
       }
     ],
     "news": [
@@ -9159,19 +9159,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "60c8b30b-fb84-30f1-bb0d-808be867ee93",
-        "title": "GE Vernova: What's Energizing This General Electric Spinoff? Eye-Popping Growth For Starters",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/m/60c8b30b-fb84-30f1-bb0d-808be867ee93/ge-vernova%3A-what%27s-energizing.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7cea8e87-7aed-3f2d-bbc4-b640c0bea25f",
         "title": "Dow Jones Futures Rise As Trump Says 80% China Tariff 'Seems Right'; Robinhood Leads 6 New Buys",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/m/7cea8e87-7aed-3f2d-bbc4-b640c0bea25f/dow-jones-futures-rise-as.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "60c8b30b-fb84-30f1-bb0d-808be867ee93",
+        "title": "GE Vernova: What's Energizing This General Electric Spinoff? Eye-Popping Growth For Starters",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/m/60c8b30b-fb84-30f1-bb0d-808be867ee93/ge-vernova%3A-what%27s-energizing.html",
         "type": "STORY"
       },
       {
@@ -9225,7 +9225,7 @@
       },
       {
         "name": "Mr. Christoph A. Pereira",
-        "title": "CEO of SaaS & Aerospace Carbon Solutions and Sustainability",
+        "title": "CEO of Software, Strategy & Sustainability",
         "age": 52,
         "yearBorn": 1973
       },
@@ -9281,18 +9281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.98,
-        "industryAvg": 33.67
+        "value": 39.09,
+        "industryAvg": 35.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.8,
-        "industryAvg": 5.64
+        "value": 6.65,
+        "industryAvg": 5.77
       },
       {
         "metric": "P/B Ratio",
-        "value": 20.41,
-        "industryAvg": 7.44
+        "value": 19.96,
+        "industryAvg": 7.61
       },
       {
         "metric": "ROE",

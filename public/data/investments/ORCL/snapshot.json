@@ -1,10 +1,10 @@
 {
   "symbol": "ORCL",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.3783,
-      "ttmPe": 15.58,
-      "marketCap": 300434400000,
-      "psRatio": 4.19,
-      "pbRatio": 4.5,
+      "ttmPe": 15.46,
+      "marketCap": 298166400000,
+      "psRatio": 4.15,
+      "pbRatio": 4.47,
       "pegRatio": 0.28
     },
     "profitability": {
@@ -6182,25 +6182,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.08,
-      "costOfEquity": 19.46,
+      "wacc": 13.05,
+      "costOfEquity": 19.470000000000002,
       "costOfDebt": 0.9199999999999999,
       "taxRate": 15,
-      "beta": 1.8291,
-      "marketCap": 300434400000
+      "beta": 1.8244,
+      "marketCap": 298166400000
     },
     "beta": {
-      "beta5y": 1.8291
+      "beta5y": 1.8244
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 190.62,
-        "high": 201.99,
-        "low": 186.23,
-        "close": 198.85,
-        "volume": 100612700
-      },
       {
         "date": "2025-12-12",
         "open": 196.37,
@@ -8207,7 +8199,15 @@
         "high": 99.33,
         "low": 95.35,
         "close": 97.18,
-        "volume": 29575700
+        "volume": 29786000
+      },
+      {
+        "date": "2026-12-14",
+        "open": 99.57,
+        "high": 103.5,
+        "low": 97.44,
+        "close": 98.6,
+        "volume": 67671100
       }
     ],
     "news": [
@@ -8276,19 +8276,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
-        "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ca06a274-32e3-3e67-865f-0b228b4d8f22",
         "title": "White House calls out Boeing, GE Vernova exports in Saudi Arabia pact",
         "publisher": "TipRanks",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/white-house-calls-boeing-ge-142742667.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
+        "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
         "type": "STORY"
       }
     ],
@@ -8367,18 +8367,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.58,
-        "industryAvg": 29.12
+        "value": 15.46,
+        "industryAvg": 27.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.19,
-        "industryAvg": 6.93
+        "value": 4.15,
+        "industryAvg": 6.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.5,
-        "industryAvg": 7.47
+        "value": 4.47,
+        "industryAvg": 7.02
       },
       {
         "metric": "ROE",

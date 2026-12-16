@@ -1,11 +1,14 @@
 {
   "symbol": "ADBE",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
-    }
+      "price": "2026-12-14"
+    },
+    "retainedSections": [
+      "info"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -39,12 +42,12 @@
       "longName": "Adobe Inc."
     },
     "fundamentals": {
-      "ttmEps": 17.9251,
-      "ttmPe": 11.61,
-      "marketCap": 81367100000,
-      "psRatio": 3.13,
-      "pbRatio": 6.92,
-      "pegRatio": 1.1
+      "ttmEps": 13.4743,
+      "ttmPe": 15.21,
+      "marketCap": 80127630000,
+      "psRatio": 3.09,
+      "pbRatio": 6.81,
+      "pegRatio": 1.24
     },
     "profitability": {
       "roe": 15.690000000000001,
@@ -81,7 +84,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 10.56
+        "yoyGrowth": -100
       }
     ],
     "income_statement": {
@@ -6060,25 +6063,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.25,
-      "costOfEquity": 16.45,
+      "wacc": 15.21,
+      "costOfEquity": 16.43,
       "costOfDebt": 0.98,
       "taxRate": 22,
-      "beta": 1.4501,
-      "marketCap": 81367100000
+      "beta": 1.4448,
+      "marketCap": 80127630000
     },
     "beta": {
-      "beta5y": 1.4501
+      "beta5y": 1.4448
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 341.65,
-        "high": 357,
-        "low": 333.79,
-        "close": 350.43,
-        "volume": 10158700
-      },
       {
         "date": "2025-12-12",
         "open": 351.54,
@@ -8086,6 +8081,14 @@
         "low": 198.9,
         "close": 207.89,
         "volume": 9043300
+      },
+      {
+        "date": "2026-12-14",
+        "open": 209.22,
+        "high": 213.07,
+        "low": 204.1,
+        "close": 204.93,
+        "volume": 5184200
       }
     ],
     "news": [
@@ -8232,18 +8235,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.61,
-        "industryAvg": 26.19
+        "value": 15.21,
+        "industryAvg": 25.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.13,
-        "industryAvg": 4.49
+        "value": 3.09,
+        "industryAvg": 4.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.92,
-        "industryAvg": 4.78
+        "value": 6.81,
+        "industryAvg": 4.6
       },
       {
         "metric": "ROE",

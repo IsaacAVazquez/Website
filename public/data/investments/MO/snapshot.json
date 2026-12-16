@@ -1,10 +1,10 @@
 {
   "symbol": "MO",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.3386,
-      "ttmPe": 23.53,
-      "marketCap": 130716628192,
-      "psRatio": 6.34,
-      "pbRatio": -58.75,
+      "ttmPe": 22.73,
+      "marketCap": 126290632380,
+      "psRatio": 6.12,
+      "pbRatio": -56.76,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -6205,25 +6205,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.32,
-      "costOfEquity": 8.51,
+      "wacc": 7.26,
+      "costOfEquity": 8.48,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 24,
-      "beta": 0.4514,
-      "marketCap": 130716628192
+      "beta": 0.4517,
+      "marketCap": 126290632380
     },
     "beta": {
-      "beta5y": 0.4514
+      "beta5y": 0.4517
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 58.86,
-        "high": 59.38,
-        "low": 58.52,
-        "close": 58.72,
-        "volume": 7515600
-      },
       {
         "date": "2025-12-12",
         "open": 58.62,
@@ -8231,6 +8223,14 @@
         "low": 75.39,
         "close": 75.41,
         "volume": 8151000
+      },
+      {
+        "date": "2026-12-14",
+        "open": 76.09,
+        "high": 76.38,
+        "low": 74.78,
+        "close": 75.9,
+        "volume": 9865900
       }
     ],
     "news": [
@@ -8267,19 +8267,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
-        "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/investors-heavily-search-altria-group-130013726.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
         "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
+        "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/investors-heavily-search-altria-group-130013726.html",
         "type": "STORY"
       },
       {
@@ -8380,18 +8380,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.53,
-        "industryAvg": 22.42
+        "value": 22.73,
+        "industryAvg": 21.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.34,
-        "industryAvg": 6.06
+        "value": 6.12,
+        "industryAvg": 5.88
       },
       {
         "metric": "P/B Ratio",
-        "value": -58.75,
-        "industryAvg": 1.97
+        "value": -56.76,
+        "industryAvg": 1.93
       },
       {
         "metric": "ROE",

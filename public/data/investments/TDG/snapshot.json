@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-12T02:08:30.214134+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-12T02:08:30.214134+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 35.49,
-      "marketCap": 68862406504,
-      "psRatio": 6.52,
-      "pbRatio": -6.89,
+      "ttmPe": 35.37,
+      "marketCap": 68620079296,
+      "psRatio": 6.5,
+      "pbRatio": -6.86,
       "pegRatio": 1.07
     },
     "profitability": {
@@ -6471,25 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.25,
-      "costOfEquity": 11.84,
+      "wacc": 8.200000000000001,
+      "costOfEquity": 11.77,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.8708,
-      "marketCap": 68862406504
+      "beta": 0.863,
+      "marketCap": 68620079296
     },
     "beta": {
-      "beta5y": 0.8708
+      "beta5y": 0.863
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 1310.7,
-        "high": 1319.15,
-        "low": 1304,
-        "close": 1317.49,
-        "volume": 293500
-      },
       {
         "date": "2025-12-12",
         "open": 1320,
@@ -8497,6 +8489,14 @@
         "low": 1271.33,
         "close": 1285.67,
         "volume": 562500
+      },
+      {
+        "date": "2026-12-14",
+        "open": 1284.1899,
+        "high": 1289.55,
+        "low": 1254.61,
+        "close": 1257.28,
+        "volume": 406500
       }
     ],
     "news": [
@@ -8509,19 +8509,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "704b40dc-d37f-348f-9e86-981d6c82988c",
-        "title": "TransDigm Group to Acquire Servotronics in Cash Deal Valued at About $110 million",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/transdigm-group-acquire-servotronics-cash-124829708.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "eb4ff7d6-48e9-3d51-9a5c-b34eb59b0dd2",
         "title": "TransDigm Group and Servotronics, Inc. Announce Acquisition Agreement",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/transdigm-group-servotronics-inc-announce-123000757.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "704b40dc-d37f-348f-9e86-981d6c82988c",
+        "title": "TransDigm Group to Acquire Servotronics in Cash Deal Valued at About $110 million",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/transdigm-group-acquire-servotronics-cash-124829708.html",
         "type": "STORY"
       },
       {
@@ -8640,18 +8640,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.49,
-        "industryAvg": 33.02
+        "value": 35.37,
+        "industryAvg": 35.05
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.52,
-        "industryAvg": 5.61
+        "value": 6.5,
+        "industryAvg": 5.77
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.89,
-        "industryAvg": 7.4
+        "value": -6.86,
+        "industryAvg": 7.61
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "UNP",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.8245,
-      "ttmPe": 22.85,
-      "marketCap": 174059098850,
-      "psRatio": 6.6,
-      "pbRatio": 7.91,
-      "pegRatio": 1.45
+      "ttmPe": 22.16,
+      "marketCap": 168802579400,
+      "psRatio": 6.4,
+      "pbRatio": 7.67,
+      "pegRatio": 1.4
     },
     "profitability": {
       "roe": 9.73,
@@ -5159,25 +5159,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.86,
-      "costOfEquity": 11.49,
+      "wacc": 9.83,
+      "costOfEquity": 11.5,
       "costOfDebt": 1,
       "taxRate": 24,
-      "beta": 0.8269,
-      "marketCap": 174059098850
+      "beta": 0.829,
+      "marketCap": 168802579400
     },
     "beta": {
-      "beta5y": 0.8269
+      "beta5y": 0.829
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 233.8,
-        "high": 236.2,
-        "low": 232.73,
-        "close": 236.12,
-        "volume": 2888600
-      },
       {
         "date": "2025-12-12",
         "open": 235.81,
@@ -7185,6 +7177,14 @@
         "low": 282.89,
         "close": 286.6,
         "volume": 3170600
+      },
+      {
+        "date": "2026-12-14",
+        "open": 287.2,
+        "high": 287.55,
+        "low": 283.23,
+        "close": 284.2,
+        "volume": 3378100
       }
     ],
     "news": [
@@ -7213,11 +7213,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
-        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
-        "publisher": "Insider Monkey",
+        "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
+        "title": "Why Railroad Stocks Are Moving Higher Today",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
+        "link": "https://finance.yahoo.com/m/dbb50989-5ece-3897-80fa-8dc913bc3bc2/why-railroad-stocks-are.html",
         "type": "STORY"
       },
       {
@@ -7229,11 +7229,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
-        "title": "Why Railroad Stocks Are Moving Higher Today",
-        "publisher": "Motley Fool",
+        "uuid": "a72ebd97-5e59-3caa-a4d3-cd8b9510f38c",
+        "title": "Union Pacific Corporation (UNP): A Bull Case Theory",
+        "publisher": "Insider Monkey",
         "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/m/dbb50989-5ece-3897-80fa-8dc913bc3bc2/why-railroad-stocks-are.html",
+        "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
         "type": "STORY"
       },
       {
@@ -7242,14 +7242,6 @@
         "publisher": "FreightWaves",
         "reportDate": "2025-05-15",
         "link": "https://finance.yahoo.com/news/class-railroads-fresh-look-mergers-150000401.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
-        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
         "type": "STORY"
       },
       {
@@ -7266,6 +7258,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/top-research-reports-amd-union-205400329.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
+        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
         "type": "STORY"
       }
     ],
@@ -7336,18 +7336,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.85,
-        "industryAvg": 25.21
+        "value": 22.16,
+        "industryAvg": 24.3
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.6,
-        "industryAvg": 5.71
+        "value": 6.4,
+        "industryAvg": 5.51
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.91,
-        "industryAvg": 4.32
+        "value": 7.67,
+        "industryAvg": 4.16
       },
       {
         "metric": "ROE",

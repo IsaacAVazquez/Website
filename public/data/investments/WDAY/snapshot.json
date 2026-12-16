@@ -1,10 +1,10 @@
 {
   "symbol": "WDAY",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.9529,
-      "ttmPe": 34.78,
-      "marketCap": 41165360000,
-      "psRatio": 4.05,
-      "pbRatio": 6.37,
-      "pegRatio": 12.79
+      "ttmPe": 32.94,
+      "marketCap": 38990460000,
+      "psRatio": 3.84,
+      "pbRatio": 6.04,
+      "pegRatio": 12.11
     },
     "profitability": {
       "roe": 9.62,
@@ -5793,24 +5793,16 @@
     },
     "wacc": {
       "wacc": 12.09,
-      "costOfEquity": 13.16,
+      "costOfEquity": 13.22,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.0359,
-      "marketCap": 41165360000
+      "beta": 1.0442,
+      "marketCap": 38990460000
     },
     "beta": {
-      "beta5y": 1.0359
+      "beta5y": 1.0442
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 221.58,
-        "high": 226.5,
-        "low": 221.32,
-        "close": 224.04,
-        "volume": 2271700
-      },
       {
         "date": "2025-12-12",
         "open": 225.5,
@@ -7818,6 +7810,14 @@
         "low": 163.83,
         "close": 163.99,
         "volume": 2464200
+      },
+      {
+        "date": "2026-12-14",
+        "open": 165.8,
+        "high": 167.84,
+        "low": 162.18,
+        "close": 163.14,
+        "volume": 1510400
       }
     ],
     "news": [
@@ -7894,12 +7894,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "a8a7c6bc-d151-3b29-bb14-3b60f20774ca",
-        "title": "Workday Q1 Earnings Beat Estimates on Solid Revenue Growth",
-        "publisher": "Zacks",
+        "uuid": "3cde1379-a5ed-38e8-912f-564b5cfa411a",
+        "title": "Quantum stocks, MNTN IPO, Workday earnings: Trending tickers",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/workday-q1-earnings-beat-estimates-154200149.html",
-        "type": "STORY"
+        "link": "https://finance.yahoo.com/video/quantum-stocks-mntn-ipo-workday-144923004.html",
+        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7968,18 +7968,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.78,
-        "industryAvg": 26.19
+        "value": 32.94,
+        "industryAvg": 25.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.05,
-        "industryAvg": 4.49
+        "value": 3.84,
+        "industryAvg": 4.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.37,
-        "industryAvg": 4.78
+        "value": 6.04,
+        "industryAvg": 4.6
       },
       {
         "metric": "ROE",

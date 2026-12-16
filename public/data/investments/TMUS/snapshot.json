@@ -1,10 +1,10 @@
 {
   "symbol": "TMUS",
-  "lastUpdated": "2026-12-11T02:12:15.110847+00:00",
+  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-11T02:12:15.110847+00:00",
+    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
     "sections": {
-      "price": "2026-12-11"
+      "price": "2026-12-14"
     }
   },
   "source": "prefetched",
@@ -32,7 +32,7 @@
       "country": "United States",
       "industry": "Telecom Services",
       "sector": "Communication Services",
-      "longBusinessSummary": "T-Mobile US, Inc., together with its subsidiaries, provides wireless communications services in the United States, Puerto Rico, and the United States Virgin Islands. The company offers voice, messaging, and data services to postpaid, prepaid, and wholesale and other services customers. It also provides wireless devices, including smartphones, wearables, tablets, home broadband gateways, headsets, and other mobile communication devices, as well as accessories; financing through equipment installment plans; reinsurance for device insurance policies and extended warranty contracts. The company offers services under the T-Mobile, Metro by T-Mobile, and Mint Mobile brands through its owned and operated retail stores, customer care channels, national retailers, and its websites, as well as through T-Mobile, Metro by T-Mobile, and Mint Mobile apps. It also sells devices to dealers and other third-party distributors for resale through independent third-party retail outlets and various third-party websites. It has 700 MHz wireless spectrum licenses. The company was founded in 1994 and is headquartered in Bellevue, Washington. T-Mobile US, Inc. operates as a subsidiary of Deutsche Telekom AG.",
+      "longBusinessSummary": "T-Mobile US, Inc., together with its subsidiaries, provides wireless communications services in the United States, Puerto Rico, and the United States Virgin Islands. The company offers voice, messaging, and data services to postpaid, prepaid, and wholesale and other services customers. It also provides wireless devices, including smartphones, wearables, tablets, home broadband gateways, headsets, and other mobile communication devices, as well as accessories; financing through equipment installment plans; reinsurance for device insurance policies and extended warranty contracts. The company offers services under the T-Mobile, Metro by T-Mobile, and Mint Mobile brands through its owned and operated retail stores, customer care channels, national retailers, and its websites, as well as through T-Mobile, Metro by T-Mobile, and Mint Mobile apps. It also sells devices to dealers and other third-party distributors for resale through independent third-party retail outlets and various third-party websites. The company has 700 MHz wireless spectrum licenses. It has strategic partnership with Serve Robotics Inc. for the deployment and commercialization of physical AI. The company was founded in 1994 and is headquartered in Bellevue, Washington. T-Mobile US, Inc. operates as a subsidiary of Deutsche Telekom AG.",
       "fullTimeEmployees": 75000,
       "website": "https://www.t-mobile.com",
       "shortName": "T-Mobile US, Inc.",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.3707,
-      "ttmPe": 15.73,
-      "marketCap": 173403210695,
-      "psRatio": 1.85,
-      "pbRatio": 3.08,
-      "pegRatio": 0.46
+      "ttmPe": 15.21,
+      "marketCap": 167600075357,
+      "psRatio": 1.79,
+      "pbRatio": 2.98,
+      "pegRatio": 0.45
     },
     "profitability": {
       "roe": 6.140000000000001,
@@ -5899,25 +5899,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.87,
-      "costOfEquity": 7.7299999999999995,
+      "wacc": 4.88,
+      "costOfEquity": 7.85,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 24,
-      "beta": 0.3538,
-      "marketCap": 173403210695
+      "beta": 0.3735,
+      "marketCap": 167600075357
     },
     "beta": {
-      "beta5y": 0.3538
+      "beta5y": 0.3735
     },
     "price": [
-      {
-        "date": "2025-12-11",
-        "open": 196.65,
-        "high": 197.75,
-        "low": 194.65,
-        "close": 195.33,
-        "volume": 4627700
-      },
       {
         "date": "2025-12-12",
         "open": 194.24,
@@ -7924,7 +7916,15 @@
         "high": 163.12,
         "low": 157.87,
         "close": 158.27,
-        "volume": 9246900
+        "volume": 9257800
+      },
+      {
+        "date": "2026-12-14",
+        "open": 160.4,
+        "high": 161,
+        "low": 157.63,
+        "close": 157.69,
+        "volume": 5195600
       }
     ],
     "news": [
@@ -8076,18 +8076,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.73,
-        "industryAvg": 12.78
+        "value": 15.21,
+        "industryAvg": 12.71
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.85,
-        "industryAvg": 1.17
+        "value": 1.79,
+        "industryAvg": 1.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.08,
-        "industryAvg": 1.57
+        "value": 2.98,
+        "industryAvg": 1.56
       },
       {
         "metric": "ROE",
