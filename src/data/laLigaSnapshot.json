@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-16T09:21:19.233Z",
+  "generatedAt": "2026-12-16T21:17:25.634Z",
   "updatedAt": "2026-12-16",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
@@ -1370,9 +1370,8 @@
         },
         {
           "id": "564813",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T13:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -1465,7 +1464,7 @@
         "goalsFor": 14,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "fcb": {
       "team": {
@@ -1667,9 +1666,8 @@
         },
         {
           "id": "564811",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -1762,7 +1760,7 @@
         "goalsFor": 20,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "cel": {
       "team": {
@@ -1964,9 +1962,8 @@
         },
         {
           "id": "564815",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-11T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -2059,7 +2056,7 @@
         "goalsFor": 4,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "elc": {
       "team": {
@@ -2261,9 +2258,8 @@
         },
         {
           "id": "564809",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-08T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -2356,7 +2352,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "esp": {
       "team": {
@@ -2558,9 +2554,8 @@
         },
         {
           "id": "564816",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T15:15:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -2653,7 +2648,7 @@
         "goalsFor": 4,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "get": {
       "team": {
@@ -2855,9 +2850,8 @@
         },
         {
           "id": "564809",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-08T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -2950,7 +2944,7 @@
         "goalsFor": 0,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "lev": {
       "team": {
@@ -3152,9 +3146,8 @@
         },
         {
           "id": "564810",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3247,7 +3240,7 @@
         "goalsFor": 6,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "mal": {
       "team": {
@@ -3449,9 +3442,8 @@
         },
         {
           "id": "564817",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T17:30:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3544,7 +3536,7 @@
         "goalsFor": 5,
         "goalsAgainst": 19
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "osa": {
       "team": {
@@ -3746,9 +3738,8 @@
         },
         {
           "id": "564811",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -3841,7 +3832,7 @@
         "goalsFor": 5,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "ray": {
       "team": {
@@ -4043,9 +4034,8 @@
         },
         {
           "id": "564812",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T15:15:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -4138,7 +4128,7 @@
         "goalsFor": 3,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "bet": {
       "team": {
@@ -4340,9 +4330,8 @@
         },
         {
           "id": "564816",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T15:15:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -4435,7 +4424,7 @@
         "goalsFor": 10,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "rma": {
       "team": {
@@ -4637,9 +4626,8 @@
         },
         {
           "id": "564810",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -4732,7 +4720,7 @@
         "goalsFor": 13,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "rso": {
       "team": {
@@ -4934,9 +4922,8 @@
         },
         {
           "id": "564814",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T13:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -5029,7 +5016,7 @@
         "goalsFor": 7,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "sev": {
       "team": {
@@ -5231,9 +5218,8 @@
         },
         {
           "id": "564815",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-11T20:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -5326,7 +5312,7 @@
         "goalsFor": 11,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "val": {
       "team": {
@@ -5528,9 +5514,8 @@
         },
         {
           "id": "564817",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T17:30:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -5623,7 +5608,7 @@
         "goalsFor": 7,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "vil": {
       "team": {
@@ -5825,9 +5810,8 @@
         },
         {
           "id": "564808",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T17:30:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -5920,7 +5904,7 @@
         "goalsFor": 11,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "ala": {
       "team": {
@@ -6122,9 +6106,8 @@
         },
         {
           "id": "564814",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T13:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -6217,7 +6200,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "ath": {
       "team": {
@@ -6419,9 +6402,8 @@
         },
         {
           "id": "564808",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-10T17:30:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -6514,7 +6496,7 @@
         "goalsFor": 11,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "dep": {
       "team": {
@@ -6716,9 +6698,8 @@
         },
         {
           "id": "564812",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T15:15:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -6811,7 +6792,7 @@
         "goalsFor": 5,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     },
     "san": {
       "team": {
@@ -7013,9 +6994,8 @@
         },
         {
           "id": "564813",
-          "utcDate": "2027-01-10T00:00:00Z",
-          "status": "SCHEDULED",
-          "startTimeTbd": true,
+          "utcDate": "2027-01-09T13:00:00Z",
+          "status": "TIMED",
           "matchday": 19,
           "stage": "REGULAR_SEASON",
           "homeTeam": {
@@ -7108,7 +7088,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-16T09:21:19.233Z"
+      "generatedAt": "2026-12-16T21:17:25.634Z"
     }
   }
 }
