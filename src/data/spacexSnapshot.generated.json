@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T06:51:35.756Z",
+  "generatedAt": "2026-12-16T04:25:49.803Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "134",
+        "value": "135",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-15T06:51:30.432Z"
+    "generatedAt": "2026-12-16T04:25:43.723Z"
   },
   "upcomingLaunches": [
     {
@@ -225,7 +225,7 @@
     {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Starlink Group 15-19",
-      "flightNumber": 760,
+      "flightNumber": 761,
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -750,7 +750,7 @@
       "launchpadName": "Unknown Pad",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_on_slc_image_20241221043403.jpg",
+      "vehicleImage": "/data/spacex/images/9018f2346ed5c77f.jpg",
       "payloadCount": 5,
       "coreCount": 1,
       "hasExactTime": false,
@@ -2976,6 +2976,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-15T06:51:35.344Z"
+    "generatedAt": "2026-12-16T04:25:49.161Z"
   }
 }
