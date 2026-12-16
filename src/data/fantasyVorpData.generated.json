@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T13:21:37.331Z",
+  "generatedAt": "2026-12-16T08:06:17.150Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-15T13:21:37.780Z",
+        "accessedAt": "2026-12-16T08:06:17.631Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -3079,7 +3079,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 342,
@@ -3286,7 +3286,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 365,
@@ -3988,7 +3988,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 443,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-15T13:21:38.472Z",
+        "accessedAt": "2026-12-16T08:06:18.651Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -8873,7 +8873,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 390,
@@ -8900,7 +8900,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 393,
@@ -9188,7 +9188,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 425,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-15T13:21:39.216Z",
+        "accessedAt": "2026-12-16T08:06:19.069Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -14271,7 +14271,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 394,
@@ -14550,7 +14550,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 425,
@@ -14613,7 +14613,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 432,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-15T13:21:39.857Z",
+        "accessedAt": "2026-12-16T08:06:19.693Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -19662,7 +19662,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 397,
@@ -19761,7 +19761,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 408,
@@ -20319,7 +20319,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 470,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-15T13:21:40.318Z",
+        "accessedAt": "2026-12-16T08:06:20.562Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -24799,7 +24799,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 372,
@@ -25303,7 +25303,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 428,
@@ -25411,7 +25411,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 440,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-15T13:21:41.234Z",
+        "accessedAt": "2026-12-16T08:06:21.186Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -30350,7 +30350,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 129,
             "rank": 393,
@@ -30692,7 +30692,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 431,
@@ -31151,7 +31151,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 482,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-15T13:21:41.865Z",
+        "accessedAt": "2026-12-16T08:06:22.144Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -35588,7 +35588,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 127,
             "rank": 379,
@@ -36308,7 +36308,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 459,
@@ -36713,7 +36713,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 504,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-15T13:21:42.618Z",
+        "accessedAt": "2026-12-16T08:06:22.786Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -41076,7 +41076,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 127,
             "rank": 393,
@@ -41697,7 +41697,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 462,
@@ -42480,7 +42480,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 549,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-15T13:21:43.023Z",
+        "accessedAt": "2026-12-16T08:06:23.299Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -46375,7 +46375,7 @@
           {
             "playerId": "fp-27222",
             "name": "Theo Wease Jr.",
-            "team": "FA",
+            "team": "LAC",
             "position": "WR",
             "positionRank": 127,
             "rank": 386,
@@ -46762,7 +46762,7 @@
           {
             "playerId": "fp-25495",
             "name": "Jared Wayne",
-            "team": "MIA",
+            "team": "FA",
             "position": "WR",
             "positionRank": 152,
             "rank": 429,
@@ -47842,7 +47842,7 @@
           {
             "playerId": "fp-27798",
             "name": "Ben Sauls",
-            "team": "FA",
+            "team": "NYG",
             "position": "K",
             "positionRank": 33,
             "rank": 549,
