@@ -1,8 +1,8 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-15T19:43:20.540Z",
-  "updatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16T09:21:19.233Z",
+  "updatedAt": "2026-12-16",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
     "standings": "https://www.football-data.org/documentation/api",
@@ -560,7 +560,7 @@
     },
     {
       "matchday": 16,
-      "totalGoals": 29
+      "totalGoals": 31
     },
     {
       "matchday": 23,
@@ -568,6 +568,32 @@
     }
   ],
   "recentFixtures": [
+    {
+      "id": "564778",
+      "utcDate": "2026-12-14T20:00:00Z",
+      "status": "FINISHED",
+      "matchday": 16,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "80",
+        "name": "RCD Espanyol de Barcelona",
+        "shortName": "Espanyol",
+        "tla": "ESP",
+        "crest": "https://crests.football-data.org/80.png"
+      },
+      "awayTeam": {
+        "id": "558",
+        "name": "RC Celta de Vigo",
+        "shortName": "Celta",
+        "tla": "CEL",
+        "crest": "https://crests.football-data.org/558.png"
+      },
+      "score": {
+        "winner": "DRAW",
+        "home": 1,
+        "away": 1
+      }
+    },
     {
       "id": "564780",
       "utcDate": "2026-12-13T20:00:00Z",
@@ -749,61 +775,9 @@
         "home": 2,
         "away": 0
       }
-    },
-    {
-      "id": "564782",
-      "utcDate": "2026-12-12T13:00:00Z",
-      "status": "FINISHED",
-      "matchday": 16,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "88",
-        "name": "Levante UD",
-        "shortName": "Levante",
-        "tla": "LEV",
-        "crest": "https://crests.football-data.org/88.png"
-      },
-      "awayTeam": {
-        "id": "263",
-        "name": "Deportivo Alavés",
-        "shortName": "Alavés",
-        "tla": "ALA",
-        "crest": "https://crests.football-data.org/263.png"
-      },
-      "score": {
-        "winner": "DRAW",
-        "home": 3,
-        "away": 3
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "564778",
-      "utcDate": "2026-12-14T20:00:00Z",
-      "status": "TIMED",
-      "matchday": 16,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "80",
-        "name": "RCD Espanyol de Barcelona",
-        "shortName": "Espanyol",
-        "tla": "ESP",
-        "crest": "https://crests.football-data.org/80.png"
-      },
-      "awayTeam": {
-        "id": "558",
-        "name": "RC Celta de Vigo",
-        "shortName": "Celta",
-        "tla": "CEL",
-        "crest": "https://crests.football-data.org/558.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "564797",
       "utcDate": "2026-12-19T13:00:00Z",
@@ -979,6 +953,32 @@
         "shortName": "Levante",
         "tla": "LEV",
         "crest": "https://crests.football-data.org/88.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "564790",
+      "utcDate": "2026-12-20T17:30:00Z",
+      "status": "TIMED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "263",
+        "name": "Deportivo Alavés",
+        "shortName": "Alavés",
+        "tla": "ALA",
+        "crest": "https://crests.football-data.org/263.png"
+      },
+      "awayTeam": {
+        "id": "285",
+        "name": "Elche CF",
+        "shortName": "Elche",
+        "tla": "ELC",
+        "crest": "https://crests.football-data.org/285.png"
       },
       "score": {
         "winner": null,
@@ -1465,7 +1465,7 @@
         "goalsFor": 14,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "fcb": {
       "team": {
@@ -1762,7 +1762,7 @@
         "goalsFor": 20,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "cel": {
       "team": {
@@ -2059,7 +2059,7 @@
         "goalsFor": 4,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "elc": {
       "team": {
@@ -2356,7 +2356,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "esp": {
       "team": {
@@ -2653,7 +2653,7 @@
         "goalsFor": 4,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "get": {
       "team": {
@@ -2950,7 +2950,7 @@
         "goalsFor": 0,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "lev": {
       "team": {
@@ -3247,7 +3247,7 @@
         "goalsFor": 6,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "mal": {
       "team": {
@@ -3544,7 +3544,7 @@
         "goalsFor": 5,
         "goalsAgainst": 19
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "osa": {
       "team": {
@@ -3841,7 +3841,7 @@
         "goalsFor": 5,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "ray": {
       "team": {
@@ -4138,7 +4138,7 @@
         "goalsFor": 3,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "bet": {
       "team": {
@@ -4435,7 +4435,7 @@
         "goalsFor": 10,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "rma": {
       "team": {
@@ -4732,7 +4732,7 @@
         "goalsFor": 13,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "rso": {
       "team": {
@@ -5029,7 +5029,7 @@
         "goalsFor": 7,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "sev": {
       "team": {
@@ -5326,7 +5326,7 @@
         "goalsFor": 11,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "val": {
       "team": {
@@ -5623,7 +5623,7 @@
         "goalsFor": 7,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "vil": {
       "team": {
@@ -5920,7 +5920,7 @@
         "goalsFor": 11,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "ala": {
       "team": {
@@ -6217,7 +6217,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "ath": {
       "team": {
@@ -6514,7 +6514,7 @@
         "goalsFor": 11,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "dep": {
       "team": {
@@ -6811,7 +6811,7 @@
         "goalsFor": 5,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     },
     "san": {
       "team": {
@@ -7108,7 +7108,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-15T19:43:20.540Z"
+      "generatedAt": "2026-12-16T09:21:19.233Z"
     }
   }
 }
