@@ -1174,7 +1174,7 @@
         "totalGoals": 34
       }
     ],
-    "generatedAt": "2026-12-17T15:07:01.851Z"
+    "generatedAt": "2026-12-17T20:35:08.566Z"
   },
   "teamSnapshots": {
     "57": {
@@ -1190,7 +1190,7 @@
         "clubColors": "Red / White",
         "website": "http://www.arsenal.com",
         "address": "75 Drayton Park London N5 1BU",
-        "manager": "Mikel Arteta"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -1471,7 +1471,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "58": {
       "team": {
@@ -1486,7 +1486,7 @@
         "clubColors": "Claret / Sky Blue",
         "website": "http://www.avfc.co.uk",
         "address": "Villa Park Birmingham B6 6HE",
-        "manager": "Unai Emery"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -1767,7 +1767,7 @@
         "goalsFor": 13,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "61": {
       "team": {
@@ -1782,7 +1782,7 @@
         "clubColors": "Royal Blue / White",
         "website": "http://www.chelseafc.com",
         "address": "Fulham Road London SW6 1HS",
-        "manager": "Xabi Alonso"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -2063,7 +2063,7 @@
         "goalsFor": 11,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "62": {
       "team": {
@@ -2078,7 +2078,7 @@
         "clubColors": "Blue / White",
         "website": "http://www.evertonfc.com",
         "address": "Goodison Park Liverpool L4 4EL",
-        "manager": "David Moyes"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -2359,7 +2359,7 @@
         "goalsFor": 5,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "63": {
       "team": {
@@ -2374,7 +2374,7 @@
         "clubColors": "White / Black",
         "website": "http://www.fulhamfc.com",
         "address": "Craven Cottage, Stevenage Road London SW6 6HH",
-        "manager": "Arbeloa"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -2655,7 +2655,7 @@
         "goalsFor": 5,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "64": {
       "team": {
@@ -2670,7 +2670,7 @@
         "clubColors": "Red / White",
         "website": "http://www.liverpoolfc.tv",
         "address": "Anfield Road Liverpool L4 0TH",
-        "manager": "Andoni Iraola"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -2951,7 +2951,7 @@
         "goalsFor": 7,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "65": {
       "team": {
@@ -2966,7 +2966,7 @@
         "clubColors": "Sky Blue / White",
         "website": "https://www.mancity.com",
         "address": "SportCity Manchester M11 3FF",
-        "manager": "Enzo Maresca"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -3247,7 +3247,7 @@
         "goalsFor": 9,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "66": {
       "team": {
@@ -3262,7 +3262,7 @@
         "clubColors": "Red / White",
         "website": "http://www.manutd.com",
         "address": "Sir Matt Busby Way Manchester M16 0RA",
-        "manager": "Michael Carrick"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -3543,7 +3543,7 @@
         "goalsFor": 5,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "67": {
       "team": {
@@ -3558,7 +3558,7 @@
         "clubColors": "Black / White",
         "website": "http://www.nufc.co.uk",
         "address": "Sports Direct Arena Newcastle upon Tyne NE1 4ST",
-        "manager": "Matthias Jaissle"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -3839,7 +3839,7 @@
         "goalsFor": 8,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "71": {
       "team": {
@@ -3854,7 +3854,7 @@
         "clubColors": "Red / White",
         "website": "http://www.safc.com",
         "address": "The Sunderland Stadium of Light Sunderland SR5 1SU",
-        "manager": "Regis Le Bris"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -4135,7 +4135,7 @@
         "goalsFor": 4,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "73": {
       "team": {
@@ -4431,7 +4431,7 @@
         "goalsFor": 6,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "322": {
       "team": {
@@ -4446,7 +4446,7 @@
         "clubColors": "Orange / Black",
         "website": "http://www.hullcitytigers.com",
         "address": "Walton Street Hull HU3 6HU",
-        "manager": "Sergej Jakirović"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -4727,7 +4727,7 @@
         "goalsFor": 10,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "341": {
       "team": {
@@ -4742,7 +4742,7 @@
         "clubColors": "White / Blue",
         "website": "http://www.leedsunited.com",
         "address": "Elland Road Leeds LS11 0ES",
-        "manager": "Daniel Farke"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -5023,7 +5023,7 @@
         "goalsFor": 9,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "349": {
       "team": {
@@ -5038,7 +5038,7 @@
         "clubColors": "Blue / White",
         "website": "http://www.itfc.co.uk",
         "address": "Portman Road Ipswich IP1 2DA",
-        "manager": "Gary O'Neil"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -5319,7 +5319,7 @@
         "goalsFor": 3,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "351": {
       "team": {
@@ -5334,7 +5334,7 @@
         "clubColors": "Red / White",
         "website": "http://www.nottinghamforest.co.uk",
         "address": "Pavilion Road, West Bridgeford Nottingham NG2 5GJ",
-        "manager": "Oliver Glasner"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -5615,7 +5615,7 @@
         "goalsFor": 6,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "354": {
       "team": {
@@ -5630,7 +5630,7 @@
         "clubColors": "Red / Blue",
         "website": "http://www.cpfc.co.uk",
         "address": "Whitehorse Lane London SE25 6PU",
-        "manager": "Pierre Sage"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -5911,7 +5911,7 @@
         "goalsFor": 10,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "397": {
       "team": {
@@ -5926,7 +5926,7 @@
         "clubColors": "Blue / White",
         "website": "http://www.seagulls.co.uk",
         "address": "44 North Road Brighton & Hove BN1 1YR",
-        "manager": "Fabian Hürzeler"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -6207,7 +6207,7 @@
         "goalsFor": 2,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "402": {
       "team": {
@@ -6222,7 +6222,7 @@
         "clubColors": "Red / White / Black",
         "website": "http://www.brentfordfc.co.uk",
         "address": "Braemar Road Brentford TW8 0NT",
-        "manager": "Keith Andrews"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -6503,7 +6503,7 @@
         "goalsFor": 12,
         "goalsAgainst": 2
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "1044": {
       "team": {
@@ -6518,7 +6518,7 @@
         "clubColors": "Red / Black",
         "website": "http://www.afcb.co.uk",
         "address": "Dean Court, Kings Park Bournemouth BH7 7AF",
-        "manager": "Marco Rose"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -6799,7 +6799,7 @@
         "goalsFor": 5,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     },
     "1076": {
       "team": {
@@ -6814,7 +6814,7 @@
         "clubColors": "Sky Blue / White",
         "website": "http://www.ccfc.co.uk",
         "address": "Judds Lane Coventry CV6 6GE",
-        "manager": "Frank Lampard"
+        "manager": null
       },
       "recentFixtures": [
         {
@@ -7095,7 +7095,7 @@
         "goalsFor": 6,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-17T15:07:01.851Z"
+      "generatedAt": "2026-12-17T20:35:08.566Z"
     }
   }
 }
