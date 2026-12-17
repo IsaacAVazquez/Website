@@ -1,42 +1,69 @@
 {
-  "generatedAt": "2026-12-17T01:50:33.187Z",
+  "generatedAt": "2026-12-17T15:54:49.994Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-      "name": "USSF-491",
-      "flightNumber": 757,
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-17T04:16:56Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T08:53:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
-        "article": "https://www.spacex.com/launches/ussf491",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
     "nextLaunch": {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": true,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T08:53:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "presskit": null
+      }
+    },
+    "fallbackLaunch": {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "USSF-491",
       "flightNumber": 757,
-      "upcoming": true,
-      "success": null,
+      "upcoming": false,
+      "success": true,
       "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-17T04:16:56Z",
+      "dateUtc": "2026-12-17T06:19:16Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -52,33 +79,6 @@
       "links": {
         "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
         "article": "https://www.spacex.com/launches/ussf491",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      }
-    },
-    "fallbackLaunch": {
-      "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-      "name": "USSF-321",
-      "flightNumber": 756,
-      "upcoming": false,
-      "success": true,
-      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-      "dateUtc": "2026-12-14T02:10:58Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
-        "article": "https://www.spacex.com/launches/ussf321",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       }
@@ -89,13 +89,13 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "136",
+        "value": "135",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
         "id": "past",
         "label": "Completed archive",
-        "value": "756",
+        "value": "757",
         "description": "historical SpaceX launches available from the active provider"
       },
       {
@@ -111,36 +111,9 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-17T01:50:20.950Z"
+    "generatedAt": "2026-12-17T15:54:43.811Z"
   },
   "upcomingLaunches": [
-    {
-      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-      "name": "USSF-491",
-      "flightNumber": 757,
-      "upcoming": true,
-      "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-17T04:16:56Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
-        "article": "https://www.spacex.com/launches/ussf491",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      }
-    },
     {
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Amazon Leo (LF-04)",
@@ -761,9 +734,63 @@
         "wikipedia": "",
         "presskit": null
       }
+    },
+    {
+      "id": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
+      "name": "WSF-M2 & BLAZE-2 (USSF-178)",
+      "flightNumber": 784,
+      "upcoming": true,
+      "success": null,
+      "details": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energetic charged particle (ECP) sensor space weather payload developed by the Air Force Research Laboratory. The radiometer leverages the Ball-built Global Precipitation Measurement (GPM) Microwave Imager (GMI) instrument. \r\n\r\nThis mission will improve weather forecasting over maritime regions by taking global measurements of the atmosphere and ocean surface.\r\n\r\nThe launch will also include BLAZE-2, a launch opportunity for operational, research, development, and prototype small satellites from across the DoD.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      }
     }
   ],
   "pastLaunches": [
+    {
+      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+      "name": "USSF-491",
+      "flightNumber": 757,
+      "upcoming": false,
+      "success": true,
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2026-12-17T06:19:16Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
+        "article": "https://www.spacex.com/launches/ussf491",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      }
+    },
     {
       "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
       "name": "USSF-321",
@@ -839,8 +866,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
+        "webcast": null,
+        "article": "https://oneweb.net/",
         "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
         "presskit": null
       }
@@ -1384,15 +1411,17 @@
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
         "presskit": null
       }
-    },
-    {
-      "id": "18441371-8b2e-457c-afb5-1ec1b11ab630",
-      "name": "Crew-13",
-      "flightNumber": 733,
-      "upcoming": false,
-      "success": true,
-      "details": "SpaceX Crew-13 is the thirteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
-      "dateUtc": "2026-10-01T15:10:06Z",
+    }
+  ],
+  "launchDetails": {
+    "9b9db235-8ffb-4569-b09b-0e852ad231a0": {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": true,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T08:53:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1400,48 +1429,19 @@
       "launchpadName": "Space Launch Complex 40",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
-      "payloadCount": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
-        "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-        "presskit": null
-      }
-    }
-  ],
-  "launchDetails": {
-    "05ffd064-8ad7-417e-a36c-905f046c602f": {
-      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-      "name": "USSF-491",
-      "flightNumber": 757,
-      "upcoming": true,
-      "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-17T04:16:56Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
-        "article": "https://www.spacex.com/launches/ussf491",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 14400,
+      "window": 8700,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -1459,29 +1459,28 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       },
       "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
+        "id": "80",
+        "name": "Space Launch Complex 40",
+        "fullName": "Space Launch Complex 40",
+        "locality": "Cape Canaveral SFS, FL, USA",
         "region": null,
-        "timezone": "America/Los_Angeles",
+        "timezone": "America/New_York",
         "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
+        "details": "",
+        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "7919",
-          "name": "USSF-491",
-          "type": "Government/Top Secret",
+          "id": "7642",
+          "name": "Amazon Leo (LF-04)",
+          "type": "Communications",
           "customers": [
-            "United States Space Force"
+            "Amazon Leo"
           ],
           "manufacturers": [
             "SpaceX"
@@ -1498,14 +1497,14 @@
       "capsules": [],
       "cores": [
         {
-          "id": "193",
-          "serial": "B1093",
-          "flight": 19,
+          "id": "123",
+          "serial": "B1080",
+          "flight": 30,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
+          "landpadName": "A Shortfall of Gravitas",
           "landpadLocation": null
         }
       ],
@@ -1551,7 +1550,7 @@
           "event": "Liftoff"
         },
         {
-          "label": "T+1:07",
+          "label": "T+1:13",
           "event": "Max-Q"
         },
         {
@@ -1559,23 +1558,27 @@
           "event": "MECO"
         },
         {
-          "label": "T+2:29",
+          "label": "T+2:30",
           "event": "Stage 2 Separation"
         },
         {
-          "label": "T+2:36",
+          "label": "T+2:37",
           "event": "SES-1"
         },
         {
-          "label": "T+2:57",
+          "label": "T+3:22",
           "event": "Fairing Separation"
         },
         {
-          "label": "T+6:04",
+          "label": "T+3:25",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:02",
           "event": "Entry Burn Startup"
         },
         {
-          "label": "T+6:27",
+          "label": "T+6:30",
           "event": "Entry Burn Shutdown"
         },
         {
@@ -1583,8 +1586,28 @@
           "event": "Stage 1 Landing Burn"
         },
         {
-          "label": "T+8:22",
+          "label": "T+8:24",
           "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:30",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+52:49",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+52:52",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+58:27",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:06:07",
+          "event": "Payload Deployment Sequence End"
         }
       ]
     },
@@ -1967,14 +1990,14 @@
       ],
       "timeline": []
     },
-    "204d06d4-dc38-4551-9f8b-129db30504c5": {
-      "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-      "name": "USSF-321",
-      "flightNumber": 756,
+    "05ffd064-8ad7-417e-a36c-905f046c602f": {
+      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
+      "name": "USSF-491",
+      "flightNumber": 757,
       "upcoming": false,
       "success": true,
-      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-      "dateUtc": "2026-12-14T02:10:58Z",
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2026-12-17T06:19:16Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1988,8 +2011,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
-        "article": "https://www.spacex.com/launches/ussf321",
+        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
+        "article": "https://www.spacex.com/launches/ussf491",
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       },
@@ -2030,8 +2053,8 @@
       "crew": [],
       "payloads": [
         {
-          "id": "7911",
-          "name": "USSF-321",
+          "id": "7919",
+          "name": "USSF-491",
           "type": "Government/Top Secret",
           "customers": [
             "United States Space Force"
@@ -2042,8 +2065,8 @@
           "nationalities": [
             "USA"
           ],
-          "orbit": "Polar Orbit",
-          "regime": "PO",
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
           "massKg": null,
           "massLbs": null
         }
@@ -2051,9 +2074,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "248",
-          "serial": "B1103",
-          "flight": 8,
+          "id": "193",
+          "serial": "B1093",
+          "flight": 19,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": true,
@@ -2120,192 +2143,15 @@
           "event": "SES-1"
         },
         {
-          "label": "T+2:56",
+          "label": "T+2:57",
           "event": "Fairing Separation"
         },
         {
-          "label": "T+6:03",
+          "label": "T+6:04",
           "event": "Entry Burn Startup"
         },
         {
-          "label": "T+6:26",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:01",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:23",
-          "event": "Stage 1 Landing"
-        }
-      ]
-    },
-    "9b9db235-8ffb-4569-b09b-0e852ad231a0": {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T08:53:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 8700,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "80",
-        "name": "Space Launch Complex 40",
-        "fullName": "Space Launch Complex 40",
-        "locality": "Cape Canaveral SFS, FL, USA",
-        "region": null,
-        "timezone": "America/New_York",
-        "status": null,
-        "details": "",
-        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7642",
-          "name": "Amazon Leo (LF-04)",
-          "type": "Communications",
-          "customers": [
-            "Amazon Leo"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "123",
-          "serial": "B1080",
-          "flight": 30,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "A Shortfall of Gravitas",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:13",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:30",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:37",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+3:22",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+3:25",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:02",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:30",
+          "label": "T+6:27",
           "event": "Entry Burn Shutdown"
         },
         {
@@ -2313,28 +2159,8 @@
           "event": "Stage 1 Landing Burn"
         },
         {
-          "label": "T+8:24",
+          "label": "T+8:22",
           "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:30",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+52:49",
-          "event": "SES-2"
-        },
-        {
-          "label": "T+52:52",
-          "event": "SECO-2"
-        },
-        {
-          "label": "T+58:27",
-          "event": "Payload Deployment Sequence Start"
-        },
-        {
-          "label": "T+1:06:07",
-          "event": "Payload Deployment Sequence End"
         }
       ]
     },
@@ -2528,6 +2354,180 @@
         }
       ]
     },
+    "204d06d4-dc38-4551-9f8b-129db30504c5": {
+      "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
+      "name": "USSF-321",
+      "flightNumber": 756,
+      "upcoming": false,
+      "success": true,
+      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
+      "dateUtc": "2026-12-14T02:10:58Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
+        "article": "https://www.spacex.com/launches/ussf321",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7911",
+          "name": "USSF-321",
+          "type": "Government/Top Secret",
+          "customers": [
+            "United States Space Force"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Polar Orbit",
+          "regime": "PO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "248",
+          "serial": "B1103",
+          "flight": 8,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:29",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:03",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
+      ]
+    },
     "8fca9e92-5fe8-405e-8713-a4c9ccff9c95": {
       "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
       "name": "NROL-53",
@@ -2708,208 +2708,6 @@
           "event": "Stage 1 Landing"
         }
       ]
-    },
-    "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c": {
-      "id": "b0dc988c-ea4a-423f-81b6-6b0fbe7cc17c",
-      "name": "OneWeb 21",
-      "flightNumber": 754,
-      "upcoming": false,
-      "success": true,
-      "details": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit.",
-      "dateUtc": "2026-12-07T15:50:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/cf16114172058b43.jpg",
-      "payloadCount": 32,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEavMdqmBpqy",
-        "article": "https://www.spacex.com/launches/oneweblaunch21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Eutelsat_OneWeb",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/cf16114172058b43.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7865",
-          "name": "OneWeb 21",
-          "type": "Communications",
-          "customers": [
-            "Eutelsat OneWeb"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "GBR"
-          ],
-          "orbit": "Polar Orbit",
-          "regime": "PO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "196",
-          "serial": "B1095",
-          "flight": 9,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": true,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Landing Zone 4",
-          "landpadLocation": "Vandenberg SFB, CA, USA"
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:05",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:12",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:16",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:24",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Booster Boostback Burn Startup"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Booster Boostback Burn Shutdown"
-        },
-        {
-          "label": "T+2:58",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:02",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:17",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+7:09",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+7:42",
-          "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:08",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+50:58",
-          "event": "SES-2"
-        },
-        {
-          "label": "T+51:02",
-          "event": "SECO-2"
-        },
-        {
-          "label": "T+55:10",
-          "event": "Payload Deployment Sequence Start"
-        },
-        {
-          "label": "T+1:29:00",
-          "event": "Payload Deployment Sequence End"
-        }
-      ]
     }
   },
   "cadence": {
@@ -2972,10 +2770,10 @@
       {
         "monthKey": "2026-12",
         "label": "Dec 26",
-        "count": 5
+        "count": 6
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-17T01:50:31.126Z"
+    "generatedAt": "2026-12-17T15:54:49.560Z"
   }
 }
