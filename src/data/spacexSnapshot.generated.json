@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:32:32.693Z",
+  "generatedAt": "2026-12-17T01:50:33.187Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "135",
+        "value": "136",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-16T19:32:24.637Z"
+    "generatedAt": "2026-12-17T01:50:20.950Z"
   },
   "upcomingLaunches": [
     {
@@ -216,7 +216,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
         "article": "https://www.spacex.com/launches/starship-flight-16",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null
@@ -1609,7 +1609,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://www.youtube.com/watch?v=HP8cnsgYsn8",
         "article": "https://www.spacex.com/launches/starship-flight-16",
         "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null
@@ -2976,6 +2976,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-16T19:32:32.176Z"
+    "generatedAt": "2026-12-17T01:50:31.126Z"
   }
 }
