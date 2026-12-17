@@ -1,10 +1,10 @@
 {
   "symbol": "REGN",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.2973,
-      "ttmPe": 22.98,
-      "pegRatio": 0.65,
-      "marketCap": 107649740000,
-      "psRatio": 6.37,
-      "pbRatio": 3.21
+      "ttmPe": 22.57,
+      "pegRatio": 0.64,
+      "marketCap": 105728568000,
+      "psRatio": 6.26,
+      "pbRatio": 3.16
     },
     "profitability": {
       "roe": 5.9799999999999995,
@@ -5895,33 +5895,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.29,
-      "costOfEquity": 5.41,
+      "wacc": 5.319999999999999,
+      "costOfEquity": 5.45,
       "costOfDebt": 0.38999999999999996,
       "taxRate": 15,
-      "beta": 0.0666,
-      "marketCap": 107649740000
+      "beta": 0.0686,
+      "marketCap": 105728568000
     },
     "beta": {
-      "beta5y": 0.0666
+      "beta5y": 0.0686
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 741.59,
-        "high": 746.05,
-        "low": 734.38,
-        "close": 741.29,
-        "volume": 804800
-      },
-      {
-        "date": "2025-12-15",
-        "open": 748.85,
-        "high": 756.67,
-        "low": 746.38,
-        "close": 752.62,
-        "volume": 932800
-      },
       {
         "date": "2025-12-16",
         "open": 752.57,
@@ -7921,23 +7905,39 @@
         "low": 1024.24,
         "close": 1034.47,
         "volume": 676200
+      },
+      {
+        "date": "2026-12-15",
+        "open": 1044,
+        "high": 1044.5,
+        "low": 1009.23,
+        "close": 1010.46,
+        "volume": 710600
+      },
+      {
+        "date": "2026-12-16",
+        "open": 1002.28,
+        "high": 1032,
+        "low": 997.47,
+        "close": 1022.52,
+        "volume": 833800
       }
     ],
     "news": [
-      {
-        "uuid": "aeaafdcd-7d73-3a09-a3c2-004f2810e27a",
-        "title": "Sector Update: Health Care Stocks Rise in Afternoon Trading",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-15",
-        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-175408390.html",
-        "type": "STORY"
-      },
       {
         "uuid": "a1261d76-bd14-306c-8ca0-f1dd4ac1adaf",
         "title": "Sector Update: Health Care Stocks Rise in Late Afternoon Trading",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-15",
         "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-195050024.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "aeaafdcd-7d73-3a09-a3c2-004f2810e27a",
+        "title": "Sector Update: Health Care Stocks Rise in Afternoon Trading",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-15",
+        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-rise-175408390.html",
         "type": "STORY"
       },
       {
@@ -8068,23 +8068,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.98,
-        "industryAvg": 23.46
+        "value": 22.57,
+        "industryAvg": 23.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.37,
-        "industryAvg": 11.15
+        "value": 6.26,
+        "industryAvg": 11.01
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.21,
-        "industryAvg": 4.74
+        "value": 3.16,
+        "industryAvg": 4.69
       },
       {
         "metric": "ROE",
         "value": 5.9799999999999995,
-        "industryAvg": -18.21
+        "industryAvg": -18.22
       },
       {
         "metric": "ROA",

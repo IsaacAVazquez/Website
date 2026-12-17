@@ -1,10 +1,10 @@
 {
   "symbol": "ABNB",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.1854,
-      "ttmPe": 85.01,
-      "marketCap": 109610200000,
-      "psRatio": 7.87,
-      "pbRatio": 11.77,
+      "ttmPe": 83.38,
+      "marketCap": 107503900000,
+      "psRatio": 7.72,
+      "pbRatio": 11.54,
       "pegRatio": 1.08
     },
     "profitability": {
@@ -5715,33 +5715,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.069999999999999,
-      "costOfEquity": 14.34,
+      "wacc": 14.11,
+      "costOfEquity": 14.39,
       "costOfDebt": 1.87,
       "taxRate": 13,
-      "beta": 1.1831,
-      "marketCap": 109610200000
+      "beta": 1.1901,
+      "marketCap": 107503900000
     },
     "beta": {
-      "beta5y": 1.1831
+      "beta5y": 1.1901
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 128.93,
-        "high": 130.6,
-        "low": 128.19,
-        "close": 128.39,
-        "volume": 3581000
-      },
-      {
-        "date": "2025-12-15",
-        "open": 129.29,
-        "high": 132.25,
-        "low": 128.3,
-        "close": 131.81,
-        "volume": 5518100
-      },
       {
         "date": "2025-12-16",
         "open": 132.03,
@@ -7741,6 +7725,22 @@
         "low": 185.75,
         "close": 185.78,
         "volume": 4461300
+      },
+      {
+        "date": "2026-12-15",
+        "open": 187.43,
+        "high": 187.831,
+        "low": 180.03,
+        "close": 180.12,
+        "volume": 5816300
+      },
+      {
+        "date": "2026-12-16",
+        "open": 177.97,
+        "high": 183.98,
+        "low": 177.97,
+        "close": 182.21,
+        "volume": 4515100
       }
     ],
     "news": [
@@ -7761,19 +7761,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0f845723-da1a-38d7-86f0-b68559ac2540",
-        "title": "Cathie Wood Just Bought These 2 Stocks Down 42% and 87%. Should You?",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/m/0f845723-da1a-38d7-86f0-b68559ac2540/cathie-wood-just-bought-these.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c9f32a90-1596-32fd-ae3e-2aa7c7b77417",
         "title": "1 Cash-Heavy Stock That Stand Out and 2 to Question",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/1-cash-heavy-stock-stand-043422120.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0f845723-da1a-38d7-86f0-b68559ac2540",
+        "title": "Cathie Wood Just Bought These 2 Stocks Down 42% and 87%. Should You?",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/m/0f845723-da1a-38d7-86f0-b68559ac2540/cathie-wood-just-bought-these.html",
         "type": "STORY"
       },
       {
@@ -7809,20 +7809,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "8889024b-212d-3bfa-9863-6cc7b5c693a6",
-        "title": "Airbnb vs. Spain, Victoria's Secret, Uber stock hits record high",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/video/airbnb-vs-spain-victorias-secret-181015112.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "16c32cc9-5059-3e73-a151-ddeade7598cc",
         "title": "Equity Markets Drop as S&P 500 Snaps 6-Day Winning Streak",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/equity-markets-drop-p-500-205908788.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "8889024b-212d-3bfa-9863-6cc7b5c693a6",
+        "title": "Airbnb vs. Spain, Victoria's Secret, Uber stock hits record high",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/video/airbnb-vs-spain-victorias-secret-181015112.html",
+        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7886,18 +7886,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 85.01,
-        "industryAvg": 17.86
+        "value": 83.38,
+        "industryAvg": 17.45
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.87,
-        "industryAvg": 3.34
+        "value": 7.72,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.77,
-        "industryAvg": 5.18
+        "value": 11.54,
+        "industryAvg": 5.08
       },
       {
         "metric": "ROE",

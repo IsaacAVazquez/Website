@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 123.28,
-      "marketCap": 423745921170,
-      "psRatio": 58.14,
-      "pbRatio": 37.74,
-      "pegRatio": 0.9
+      "ttmPe": 128.24,
+      "marketCap": 440778632880,
+      "psRatio": 60.48,
+      "pbRatio": 39.26,
+      "pegRatio": 0.94
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,33 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.12,
-      "costOfEquity": 18.13,
+      "wacc": 17.919999999999998,
+      "costOfEquity": 17.93,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6566,
-      "marketCap": 423745921170
+      "beta": 1.6344,
+      "marketCap": 440778632880
     },
     "beta": {
-      "beta5y": 1.6566
+      "beta5y": 1.6344
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 185.81,
-        "high": 186.525,
-        "low": 177.667,
-        "close": 183.57,
-        "volume": 42427400
-      },
-      {
-        "date": "2025-12-15",
-        "open": 185.08,
-        "high": 187.78,
-        "low": 180.03,
-        "close": 183.25,
-        "volume": 32796100
-      },
       {
         "date": "2025-12-16",
         "open": 181.655,
@@ -7327,23 +7311,39 @@
         "low": 175.78,
         "close": 175.89,
         "volume": 16933300
+      },
+      {
+        "date": "2026-12-15",
+        "open": 179.81,
+        "high": 182.415,
+        "low": 175.501,
+        "close": 177.96,
+        "volume": 12795800
+      },
+      {
+        "date": "2026-12-16",
+        "open": 179.81,
+        "high": 184.04,
+        "low": 177.23,
+        "close": 182.96,
+        "volume": 17606300
       }
     ],
     "news": [
-      {
-        "uuid": "944b24c7-5dc1-3bf4-a1c9-ea3e0b527d80",
-        "title": "Palantir (PLTR) Joins Forces with Ondas to Elevate AI-Powered Autonomous Drones",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/palantir-pltr-joins-forces-ondas-151809996.html",
-        "type": "STORY"
-      },
       {
         "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
         "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
         "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "944b24c7-5dc1-3bf4-a1c9-ea3e0b527d80",
+        "title": "Palantir (PLTR) Joins Forces with Ondas to Elevate AI-Powered Autonomous Drones",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-03-14",
+        "link": "https://finance.yahoo.com/news/palantir-pltr-joins-forces-ondas-151809996.html",
         "type": "STORY"
       },
       {
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 123.28,
-        "industryAvg": 27.41
+        "value": 128.24,
+        "industryAvg": 27.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 58.14,
-        "industryAvg": 6.51
+        "value": 60.48,
+        "industryAvg": 6.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 37.74,
-        "industryAvg": 7.02
+        "value": 39.26,
+        "industryAvg": 7.12
       },
       {
         "metric": "ROE",

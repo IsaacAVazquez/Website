@@ -1,10 +1,10 @@
 {
   "symbol": "TJX",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5174,
-      "ttmPe": 25.08,
-      "marketCap": 152390598003,
-      "psRatio": 2.44,
-      "pbRatio": 14.31,
-      "pegRatio": 2.9
+      "ttmPe": 25.34,
+      "marketCap": 153965267814,
+      "psRatio": 2.47,
+      "pbRatio": 14.46,
+      "pegRatio": 2.93
     },
     "profitability": {
       "roe": 14.44,
@@ -5545,33 +5545,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.53,
-      "costOfEquity": 9.32,
+      "wacc": 8.51,
+      "costOfEquity": 9.29,
       "costOfDebt": 0.13,
       "taxRate": 25,
-      "beta": 0.5567,
-      "marketCap": 152390598003
+      "beta": 0.5512,
+      "marketCap": 153965267814
     },
     "beta": {
-      "beta5y": 0.5567
+      "beta5y": 0.5512
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 156.09,
-        "high": 157.14,
-        "low": 155.6,
-        "close": 156.14,
-        "volume": 4431100
-      },
-      {
-        "date": "2025-12-15",
-        "open": 156.21,
-        "high": 157.34,
-        "low": 155.93,
-        "close": 156.71,
-        "volume": 5709900
-      },
       {
         "date": "2025-12-16",
         "open": 157.04,
@@ -7571,23 +7555,39 @@
         "low": 135.09,
         "close": 138.39,
         "volume": 8752100
+      },
+      {
+        "date": "2026-12-15",
+        "open": 138.19,
+        "high": 138.29,
+        "low": 134.97,
+        "close": 136.29,
+        "volume": 9278300
+      },
+      {
+        "date": "2026-12-16",
+        "open": 135.25,
+        "high": 140.03,
+        "low": 135.14,
+        "close": 139.82,
+        "volume": 9087000
       }
     ],
     "news": [
-      {
-        "uuid": "165f6e57-3343-3dd2-a85b-a91349831079",
-        "title": "5 Stocks That Recently Hiked Their Dividend Amid Market Mayhem",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-04",
-        "link": "https://finance.yahoo.com/news/5-stocks-recently-hiked-dividend-120800238.html",
-        "type": "STORY"
-      },
       {
         "uuid": "bc384cdc-c2a8-3c40-8561-b2d2746f3a9e",
         "title": "Block upgraded, Nvidia downgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-04-04",
         "link": "https://finance.yahoo.com/news/block-upgraded-nvidia-downgraded-wall-134047763.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "165f6e57-3343-3dd2-a85b-a91349831079",
+        "title": "5 Stocks That Recently Hiked Their Dividend Amid Market Mayhem",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-04",
+        "link": "https://finance.yahoo.com/news/5-stocks-recently-hiked-dividend-120800238.html",
         "type": "STORY"
       },
       {
@@ -7599,19 +7599,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
-        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
         "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
+        "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
         "type": "STORY"
       },
       {
@@ -7639,19 +7639,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9a965619-0d00-38cd-8688-ecf9a8d18f7f",
-        "title": "Q1 Retailers Report Earnings: TGT Misses, LOW & TJX Beat",
-        "publisher": "Zacks",
+        "uuid": "a33e6f17-9cf5-3ecd-b2ea-0a29b462994a",
+        "title": "NYSE Content Advisory: Pre-Market update + Retailers report earnings",
+        "publisher": "CNW Group",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/q1-retailers-report-earnings-tgt-142600297.html",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500529.html",
         "type": "STORY"
       },
       {
-        "uuid": "e678c910-efc6-3e2e-b7d7-30f7395f728e",
-        "title": "TJX Earnings and Sales Surpass Estimates in Q1, Comp Sales Rise",
+        "uuid": "13938a79-8fd7-324f-becb-ec38238bc7db",
+        "title": "Earnings Data Deluge",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/tjx-earnings-sales-surpass-estimates-145700362.html",
+        "link": "https://finance.yahoo.com/news/earnings-data-deluge-145600062.html",
         "type": "STORY"
       }
     ],
@@ -7720,18 +7720,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.08,
-        "industryAvg": 21.66
+        "value": 25.34,
+        "industryAvg": 21.57
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.44,
-        "industryAvg": 2.2
+        "value": 2.47,
+        "industryAvg": 2.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.31,
-        "industryAvg": 7.62
+        "value": 14.46,
+        "industryAvg": 7.59
       },
       {
         "metric": "ROE",

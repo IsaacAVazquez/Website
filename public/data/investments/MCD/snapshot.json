@@ -1,10 +1,10 @@
 {
   "symbol": "MCD",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6407,
-      "ttmPe": 22.45,
-      "pegRatio": 2.18,
-      "marketCap": 200802728000,
-      "psRatio": 7.23,
-      "pbRatio": -585.43
+      "ttmPe": 22.07,
+      "pegRatio": 2.14,
+      "marketCap": 197420400000,
+      "psRatio": 7.11,
+      "pbRatio": -575.57
     },
     "profitability": {
       "roe": -364.25,
@@ -5713,32 +5713,16 @@
     },
     "wacc": {
       "wacc": 6.25,
-      "costOfEquity": 7.79,
+      "costOfEquity": 7.82,
       "costOfDebt": 0.75,
       "taxRate": 22,
-      "beta": 0.3636,
-      "marketCap": 200802728000
+      "beta": 0.3661,
+      "marketCap": 197420400000
     },
     "beta": {
-      "beta5y": 0.3636
+      "beta5y": 0.3661
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 310.53,
-        "high": 317.79,
-        "low": 310.37,
-        "close": 316.72,
-        "volume": 3771900
-      },
-      {
-        "date": "2025-12-15",
-        "open": 316.7,
-        "high": 319.66,
-        "low": 315.8,
-        "close": 318.73,
-        "volume": 3814900
-      },
       {
         "date": "2025-12-16",
         "open": 319.11,
@@ -7738,6 +7722,22 @@
         "low": 283.67,
         "close": 287.52,
         "volume": 5057300
+      },
+      {
+        "date": "2026-12-15",
+        "open": 288.12,
+        "high": 288.78,
+        "low": 282.71,
+        "close": 282.71,
+        "volume": 4088200
+      },
+      {
+        "date": "2026-12-16",
+        "open": 278,
+        "high": 282.72,
+        "low": 277.02,
+        "close": 279,
+        "volume": 6007000
       }
     ],
     "news": [
@@ -7766,19 +7766,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "585d7010-b707-3a2f-a43a-bdd082df3457",
-        "title": "Shopify initiated, Comcast downgraded: Wall Street’s top analyst calls",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f5df691a-39e5-31d7-bcb8-7d2f48d17b70",
         "title": "Wendy's (WEN) Upgraded on Rebound Potential Despite Industry Slump",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/wendys-wen-upgraded-rebound-potential-201625694.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "585d7010-b707-3a2f-a43a-bdd082df3457",
+        "title": "Shopify initiated, Comcast downgraded: Wall Street’s top analyst calls",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
         "type": "STORY"
       },
       {
@@ -7892,18 +7892,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.45,
-        "industryAvg": 23.6
+        "value": 22.07,
+        "industryAvg": 22.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.23,
-        "industryAvg": 3.06
+        "value": 7.11,
+        "industryAvg": 2.98
       },
       {
         "metric": "P/B Ratio",
-        "value": -585.43,
-        "industryAvg": 5.96
+        "value": -575.57,
+        "industryAvg": 5.65
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "CI",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.198,
-      "ttmPe": 15.06,
+      "ttmPe": 14.39,
       "pegRatio": 1.13,
-      "marketCap": 68285115000,
-      "psRatio": 0.24,
-      "pbRatio": 1.57
+      "marketCap": 65239380000,
+      "psRatio": 0.23,
+      "pbRatio": 1.5
     },
     "profitability": {
       "roe": 3.35,
@@ -6089,33 +6089,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.91,
-      "costOfEquity": 6.75,
+      "wacc": 4.9799999999999995,
+      "costOfEquity": 6.94,
       "costOfDebt": 1.0699999999999998,
       "taxRate": 19,
-      "beta": 0.2335,
-      "marketCap": 68285115000
+      "beta": 0.2562,
+      "marketCap": 65239380000
     },
     "beta": {
-      "beta5y": 0.2335
+      "beta5y": 0.2562
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 273.86,
-        "high": 275.27,
-        "low": 272.4,
-        "close": 274.7,
-        "volume": 1758600
-      },
-      {
-        "date": "2025-12-15",
-        "open": 276.01,
-        "high": 278,
-        "low": 274.21,
-        "close": 277.15,
-        "volume": 1713700
-      },
       {
         "date": "2025-12-16",
         "open": 277.49,
@@ -8115,6 +8099,22 @@
         "low": 255.01,
         "close": 255.42,
         "volume": 2214900
+      },
+      {
+        "date": "2026-12-15",
+        "open": 255.59,
+        "high": 255.74,
+        "low": 249.51,
+        "close": 249.53,
+        "volume": 2299200
+      },
+      {
+        "date": "2026-12-16",
+        "open": 247,
+        "high": 250.07,
+        "low": 242.75,
+        "close": 247.4,
+        "volume": 3959200
       }
     ],
     "news": [
@@ -8151,19 +8151,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "57db747c-5305-374e-9a78-ade7bacdd84e",
-        "title": "Cigna Announced a New Agreement for Copay Caps on Eli Lilly and Novo Nordisk Weight Loss Drugs",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cigna-announced-agreement-copay-caps-021100886.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "72ae963e-6170-3791-9c2f-d77469c5531d",
         "title": "CMS to recover ‘uncollected overpayments’ amid Medicare audits",
         "publisher": "TipRanks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/cms-recover-uncollected-overpayments-amid-205523484.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "57db747c-5305-374e-9a78-ade7bacdd84e",
+        "title": "Cigna Announced a New Agreement for Copay Caps on Eli Lilly and Novo Nordisk Weight Loss Drugs",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cigna-announced-agreement-copay-caps-021100886.html",
         "type": "STORY"
       },
       {
@@ -8261,18 +8261,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.06,
-        "industryAvg": 15.65
+        "value": 14.39,
+        "industryAvg": 15.36
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.24,
+        "value": 0.23,
         "industryAvg": 0.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.57,
-        "industryAvg": 2.11
+        "value": 1.5,
+        "industryAvg": 2.07
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 37.73,
-      "marketCap": 4921349510350,
-      "psRatio": 10.28,
-      "pbRatio": 43.9,
-      "pegRatio": 2.78
+      "ttmPe": 36.39,
+      "marketCap": 4745799821630,
+      "psRatio": 9.91,
+      "pbRatio": 42.34,
+      "pegRatio": 2.68
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,33 +5486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.07,
-      "costOfEquity": 13.350000000000001,
+      "wacc": 13.139999999999999,
+      "costOfEquity": 13.43,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0596,
-      "marketCap": 4921349510350
+      "beta": 1.0703,
+      "marketCap": 4745799821630
     },
     "beta": {
-      "beta5y": 1.0596
+      "beta5y": 1.0703
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 277.9,
-        "high": 279.22,
-        "low": 276.82,
-        "close": 278.28,
-        "volume": 39532900
-      },
-      {
-        "date": "2025-12-15",
-        "open": 280.15,
-        "high": 280.15,
-        "low": 272.84,
-        "close": 274.11,
-        "volume": 50409100
-      },
       {
         "date": "2025-12-16",
         "open": 272.82,
@@ -7512,6 +7496,22 @@
         "low": 331.28,
         "close": 332.67,
         "volume": 46795800
+      },
+      {
+        "date": "2026-12-15",
+        "open": 332.21,
+        "high": 333.38,
+        "low": 327.63,
+        "close": 327.68,
+        "volume": 39987700
+      },
+      {
+        "date": "2026-12-16",
+        "open": 326.58,
+        "high": 328.5,
+        "low": 323.2,
+        "close": 326.57,
+        "volume": 55184300
       }
     ],
     "news": [
@@ -7588,11 +7588,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "14994a53-0cf2-37e2-adcc-a14ff49a9edd",
-        "title": "Top Premarket Gainers",
-        "publisher": "MT Newswires",
+        "uuid": "6e50f65f-5aca-390e-8e7f-f69216aa062f",
+        "title": "Apple upgraded, Wayfair downgraded: Wall Street's top analyst calls",
+        "publisher": "The Fly",
         "reportDate": "2025-04-14",
-        "link": "https://finance.yahoo.com/news/top-premarket-gainers-124855383.html",
+        "link": "https://finance.yahoo.com/news/apple-upgraded-wayfair-downgraded-wall-134329732.html",
         "type": "STORY"
       }
     ],
@@ -7662,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.73,
-        "industryAvg": 37.22
+        "value": 36.39,
+        "industryAvg": 35.9
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.28,
-        "industryAvg": 7.85
+        "value": 9.91,
+        "industryAvg": 7.58
       },
       {
         "metric": "P/B Ratio",
-        "value": 43.9,
-        "industryAvg": 22.58
+        "value": 42.34,
+        "industryAvg": 21.78
       },
       {
         "metric": "ROE",

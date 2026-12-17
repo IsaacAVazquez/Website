@@ -1,10 +1,10 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 18.62,
+      "ttmPe": 19.36,
       "pegRatio": 1.17,
-      "marketCap": 63597182572,
-      "psRatio": 3.02,
-      "pbRatio": 2.48
+      "marketCap": 66128917547,
+      "psRatio": 3.14,
+      "pbRatio": 2.58
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,33 +6853,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.779999999999999,
-      "costOfEquity": 9.120000000000001,
+      "wacc": 7.68,
+      "costOfEquity": 8.95,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.5302,
-      "marketCap": 63597182572
+      "beta": 0.5085,
+      "marketCap": 66128917547
     },
     "beta": {
-      "beta5y": 0.5302
+      "beta5y": 0.5085
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 92.21,
-        "high": 93.38,
-        "low": 91.53,
-        "close": 92.58,
-        "volume": 7775100
-      },
-      {
-        "date": "2025-12-15",
-        "open": 92.8,
-        "high": 93.12,
-        "low": 91.77,
-        "close": 92.19,
-        "volume": 11765300
-      },
       {
         "date": "2025-12-16",
         "open": 91.59,
@@ -8879,6 +8863,22 @@
         "low": 43.94,
         "close": 45.16,
         "volume": 15921300
+      },
+      {
+        "date": "2026-12-15",
+        "open": 45.26,
+        "high": 45.89,
+        "low": 44.75,
+        "close": 45.65,
+        "volume": 15678200
+      },
+      {
+        "date": "2026-12-16",
+        "open": 45.04,
+        "high": 46.42,
+        "low": 44.87,
+        "close": 45.71,
+        "volume": 26060600
       }
     ],
     "news": [
@@ -8899,19 +8899,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
-        "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a042a14e-e4f0-3fab-bde6-907c05b8f8ff",
         "title": "Intelligent Bio Solutions Stock Drops Despite Key U.S. Patent Win",
         "publisher": "Zacks",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/intelligent-bio-solutions-stock-drops-144800234.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
+        "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
         "type": "STORY"
       },
       {
@@ -9029,18 +9029,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.62,
-        "industryAvg": 25.35
+        "value": 19.36,
+        "industryAvg": 25.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.02,
-        "industryAvg": 3.18
+        "value": 3.14,
+        "industryAvg": 3.21
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.48,
-        "industryAvg": 3.09
+        "value": 2.58,
+        "industryAvg": 3.12
       },
       {
         "metric": "ROE",

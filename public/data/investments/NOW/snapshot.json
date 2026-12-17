@@ -1,10 +1,10 @@
 {
   "symbol": "NOW",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.3877,
-      "ttmPe": 56.2,
-      "marketCap": 80947146752.01,
-      "psRatio": 5.25,
-      "pbRatio": 6.18,
+      "ttmPe": 54.7,
+      "marketCap": 78788279394.09,
+      "psRatio": 5.11,
+      "pbRatio": 6.02,
       "pegRatio": 22.53
     },
     "profitability": {
@@ -5623,33 +5623,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.15,
-      "costOfEquity": 13.34,
+      "wacc": 12.2,
+      "costOfEquity": 13.43,
       "costOfDebt": 0.96,
       "taxRate": 25,
-      "beta": 1.0587,
-      "marketCap": 80947146752.01
+      "beta": 1.0698,
+      "marketCap": 78788279394.09
     },
     "beta": {
-      "beta5y": 1.0587
+      "beta5y": 1.0698
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 173.478,
-        "high": 174.926,
-        "low": 171.582,
-        "close": 173.012,
-        "volume": 7495000
-      },
-      {
-        "date": "2025-12-15",
-        "open": 159.6,
-        "high": 160.68,
-        "low": 152.106,
-        "close": 153.04,
-        "volume": 29629000
-      },
       {
         "date": "2025-12-16",
         "open": 154.894,
@@ -7649,6 +7633,22 @@
         "low": 75.52,
         "close": 77.99,
         "volume": 22865500
+      },
+      {
+        "date": "2026-12-15",
+        "open": 78.69,
+        "high": 79.27,
+        "low": 76.73,
+        "close": 77.27,
+        "volume": 15690100
+      },
+      {
+        "date": "2026-12-16",
+        "open": 76.7,
+        "high": 77.09,
+        "low": 74.24,
+        "close": 75.91,
+        "volume": 22279800
       }
     ],
     "news": [
@@ -7669,19 +7669,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
-        "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
         "title": "Top Research Reports for Visa, ServiceNow & Progressive",
         "publisher": "Zacks",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
+        "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
         "type": "STORY"
       },
       {
@@ -7701,19 +7701,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0d66b766-bead-3972-a483-2318d3521577",
-        "title": "Nice enters partnership with ServiceNow for customer service fulfillment",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/nice-enters-partnership-servicenow-customer-151028608.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9f38eca9-f098-3ec9-8940-f848a225631e",
         "title": "Zoom, ServiceNow plan to integrate Zoom CX with ServiceNow CRM, ITSM",
         "publisher": "TipRanks",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/zoom-servicenow-plan-integrate-zoom-150553095.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0d66b766-bead-3972-a483-2318d3521577",
+        "title": "Nice enters partnership with ServiceNow for customer service fulfillment",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/nice-enters-partnership-servicenow-customer-151028608.html",
         "type": "STORY"
       },
       {
@@ -7796,18 +7796,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 56.2,
-        "industryAvg": 25.28
+        "value": 54.7,
+        "industryAvg": 25.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.25,
-        "industryAvg": 4.32
+        "value": 5.11,
+        "industryAvg": 4.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.18,
-        "industryAvg": 4.6
+        "value": 6.02,
+        "industryAvg": 4.55
       },
       {
         "metric": "ROE",
@@ -7822,7 +7822,7 @@
       {
         "metric": "Gross Margin",
         "value": 70.50999999999999,
-        "industryAvg": 63.51
+        "industryAvg": 63.519999999999996
       },
       {
         "metric": "EBITDA Margin",

@@ -1,10 +1,10 @@
 {
   "symbol": "UBER",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.6864,
-      "ttmPe": 35.72,
-      "marketCap": 122826135550,
-      "psRatio": 2.17,
-      "pbRatio": 4.44,
+      "ttmPe": 34.57,
+      "marketCap": 118890315500,
+      "psRatio": 2.1,
+      "pbRatio": 4.3,
       "pegRatio": 0.18
     },
     "profitability": {
@@ -6507,33 +6507,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.29,
-      "costOfEquity": 15.120000000000001,
+      "wacc": 13.309999999999999,
+      "costOfEquity": 15.21,
       "costOfDebt": 0.86,
       "taxRate": 28.999999999999996,
-      "beta": 1.2812,
-      "marketCap": 122826135550
+      "beta": 1.2942,
+      "marketCap": 118890315500
     },
     "beta": {
-      "beta5y": 1.2812
+      "beta5y": 1.2942
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 85.5,
-        "high": 86.45,
-        "low": 84.518,
-        "close": 85.11,
-        "volume": 16211600
-      },
-      {
-        "date": "2025-12-15",
-        "open": 83.46,
-        "high": 83.62,
-        "low": 81.165,
-        "close": 81.86,
-        "volume": 32070900
-      },
       {
         "date": "2025-12-16",
         "open": 81.745,
@@ -8533,23 +8517,39 @@
         "low": 60.185,
         "close": 60.23,
         "volume": 24167200
+      },
+      {
+        "date": "2026-12-15",
+        "open": 60.5,
+        "high": 60.749,
+        "low": 57.545,
+        "close": 57.61,
+        "volume": 27866300
+      },
+      {
+        "date": "2026-12-16",
+        "open": 57.22,
+        "high": 58.76,
+        "low": 56.13,
+        "close": 58.3,
+        "volume": 40374400
       }
     ],
     "news": [
-      {
-        "uuid": "0def18d7-3d06-37f9-bff5-e0daf4d38d99",
-        "title": "Top Analyst Reports for Shell, Uber & TotalEnergies",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-20",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-shell-uber-223100107.html",
-        "type": "STORY"
-      },
       {
         "uuid": "c2e34397-295e-3abc-9815-85c23901bc88",
         "title": "The Zacks Analyst Blog Highlights Shell, Uber, TotalEnergies, Geospace and Natural Health Trends",
         "publisher": "Zacks",
         "reportDate": "2025-03-20",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-shell-090000565.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0def18d7-3d06-37f9-bff5-e0daf4d38d99",
+        "title": "Top Analyst Reports for Shell, Uber & TotalEnergies",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-20",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-shell-uber-223100107.html",
         "type": "STORY"
       },
       {
@@ -8669,29 +8669,29 @@
         "yearBorn": 1974
       },
       {
-        "name": "Mr. Pradeep Parameswaran",
-        "title": "Global Head of Mobility"
-      },
-      {
         "name": "Mr. Praveen Neppalli Naga",
         "title": "Chief Technology Officer"
+      },
+      {
+        "name": "Ms. Katie Bentley",
+        "title": "Head of People"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.72,
-        "industryAvg": 25.28
+        "value": 34.57,
+        "industryAvg": 25.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.17,
-        "industryAvg": 4.32
+        "value": 2.1,
+        "industryAvg": 4.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.44,
-        "industryAvg": 4.6
+        "value": 4.3,
+        "industryAvg": 4.55
       },
       {
         "metric": "ROE",
@@ -8706,7 +8706,7 @@
       {
         "metric": "Gross Margin",
         "value": 43.46,
-        "industryAvg": 63.51
+        "industryAvg": 63.519999999999996
       },
       {
         "metric": "EBITDA Margin",

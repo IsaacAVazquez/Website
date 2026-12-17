@@ -1,10 +1,10 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 47.27,
-      "marketCap": 119060643000,
-      "psRatio": 3.14,
-      "pbRatio": -15.52,
-      "pegRatio": 0.12
+      "ttmPe": 45.54,
+      "marketCap": 114705461000,
+      "psRatio": 3.03,
+      "pbRatio": -14.96,
+      "pegRatio": 0.11
     },
     "profitability": {
       "roe": -8.83,
@@ -6584,33 +6584,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.67,
-      "costOfEquity": 12.6,
+      "wacc": 10.7,
+      "costOfEquity": 12.72,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.9663,
-      "marketCap": 119060643000
+      "beta": 0.9818,
+      "marketCap": 114705461000
     },
     "beta": {
-      "beta5y": 0.9663
+      "beta5y": 0.9818
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 85.11,
-        "high": 85.93,
-        "low": 84.86,
-        "close": 85.35,
-        "volume": 9071500
-      },
-      {
-        "date": "2025-12-15",
-        "open": 86,
-        "high": 87.56,
-        "low": 84.66,
-        "close": 85.4,
-        "volume": 11718600
-      },
       {
         "date": "2025-12-16",
         "open": 85.64,
@@ -8610,6 +8594,22 @@
         "low": 102.72,
         "close": 104.43,
         "volume": 10421000
+      },
+      {
+        "date": "2026-12-15",
+        "open": 104.74,
+        "high": 104.92,
+        "low": 102.71,
+        "close": 102.9,
+        "volume": 8775500
+      },
+      {
+        "date": "2026-12-16",
+        "open": 102.03,
+        "high": 102.35,
+        "low": 100.56,
+        "close": 100.61,
+        "volume": 10719800
       }
     ],
     "news": [
@@ -8686,11 +8686,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "b34f0011-f284-3cc7-aae0-417e841264f0",
-        "title": "3 Magnificent Dividend Stocks Down 15% to 64% to Buy and Hold for 20 Years",
-        "publisher": "Motley Fool",
+        "uuid": "37a0ba7a-0d07-31b4-b9de-0adb0e7334c8",
+        "title": "Is Realty Income’s (O) 9-Year Low a Golden Opportunity for Dividend Investors?",
+        "publisher": "TipRanks",
         "reportDate": "2025-05-31",
-        "link": "https://finance.yahoo.com/m/b34f0011-f284-3cc7-aae0-417e841264f0/3-magnificent-dividend-stocks.html",
+        "link": "https://finance.yahoo.com/news/realty-income-o-9-low-182100233.html",
         "type": "STORY"
       }
     ],
@@ -8757,18 +8757,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.27,
-        "industryAvg": 23.74
+        "value": 45.54,
+        "industryAvg": 22.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.14,
-        "industryAvg": 3.08
+        "value": 3.03,
+        "industryAvg": 2.98
       },
       {
         "metric": "P/B Ratio",
-        "value": -15.52,
-        "industryAvg": 5.86
+        "value": -14.96,
+        "industryAvg": 5.65
       },
       {
         "metric": "ROE",

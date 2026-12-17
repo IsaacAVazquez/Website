@@ -1,10 +1,10 @@
 {
   "symbol": "MDLZ",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "profitability",
@@ -44,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.1725,
-      "ttmPe": 19.85,
-      "marketCap": 79998625646,
-      "psRatio": 2.04,
-      "pbRatio": 3.01,
-      "pegRatio": 0.26
+      "ttmPe": 19.73,
+      "marketCap": 79503238793,
+      "psRatio": 2.02,
+      "pbRatio": 2.99,
+      "pegRatio": 0.25
     },
     "profitability": {
       "roe": 2.17,
@@ -6106,33 +6106,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6,
-      "costOfEquity": 7.539999999999999,
+      "wacc": 6.03,
+      "costOfEquity": 7.59,
       "costOfDebt": 0.66,
       "taxRate": 25,
-      "beta": 0.3343,
-      "marketCap": 79998625646
+      "beta": 0.3374,
+      "marketCap": 79503238793
     },
     "beta": {
-      "beta5y": 0.3343
+      "beta5y": 0.3374
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 53.97,
-        "high": 54.65,
-        "low": 53.88,
-        "close": 54.04,
-        "volume": 9288900
-      },
-      {
-        "date": "2025-12-15",
-        "open": 54.5,
-        "high": 54.92,
-        "low": 54,
-        "close": 54.26,
-        "volume": 17381400
-      },
       {
         "date": "2025-12-16",
         "open": 54.72,
@@ -8132,6 +8116,22 @@
         "low": 62.6,
         "close": 62.98,
         "volume": 13369100
+      },
+      {
+        "date": "2026-12-15",
+        "open": 62.98,
+        "high": 63.62,
+        "low": 62.48,
+        "close": 63.32,
+        "volume": 12030800
+      },
+      {
+        "date": "2026-12-16",
+        "open": 62.7,
+        "high": 63.44,
+        "low": 62.18,
+        "close": 62.59,
+        "volume": 13662500
       }
     ],
     "news": [
@@ -8168,19 +8168,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
-        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "95ccc4a4-a3af-39b6-b1d1-1ef0134e0bf4",
         "title": "Mondelez Q1 Earnings Beat Estimates, Net Revenues Rise 0.2% Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/mondelez-q1-earnings-beat-estimates-162200745.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ee5143bb-558c-3eac-a0e4-f5ff6a1f801c",
+        "title": "Closing Bell Movers: Snap falls 14% after Q1 results, no guidance",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/closing-bell-movers-snap-falls-234039126.html",
         "type": "STORY"
       },
       {
@@ -8285,18 +8285,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.85,
-        "industryAvg": 26.56
+        "value": 19.73,
+        "industryAvg": 25.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.04,
-        "industryAvg": 2.29
+        "value": 2.02,
+        "industryAvg": 2.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.01,
-        "industryAvg": 3.62
+        "value": 2.99,
+        "industryAvg": 3.54
       },
       {
         "metric": "ROE",

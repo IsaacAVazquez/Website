@@ -1,10 +1,10 @@
 {
   "symbol": "ORCL",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -39,12 +39,12 @@
       "longName": "Oracle Corporation"
     },
     "fundamentals": {
-      "ttmEps": 6.3783,
-      "ttmPe": 15.46,
-      "marketCap": 298166400000,
-      "psRatio": 4.15,
-      "pbRatio": 4.47,
-      "pegRatio": 0.28
+      "ttmEps": 5.8587,
+      "ttmPe": 19.19,
+      "marketCap": 339958080000,
+      "psRatio": 4.74,
+      "pbRatio": 5.09,
+      "pegRatio": 0.31
     },
     "profitability": {
       "roe": 8.559999999999999,
@@ -81,7 +81,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 55.010000000000005
+        "yoyGrowth": -24.75
       }
     ],
     "income_statement": {
@@ -6182,33 +6182,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.05,
-      "costOfEquity": 19.470000000000002,
+      "wacc": 13.239999999999998,
+      "costOfEquity": 18.96,
       "costOfDebt": 0.9199999999999999,
       "taxRate": 15,
-      "beta": 1.8244,
-      "marketCap": 298166400000
+      "beta": 1.7644,
+      "marketCap": 339958080000
     },
     "beta": {
-      "beta5y": 1.8244
+      "beta5y": 1.7644
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 196.37,
-        "high": 197.85,
-        "low": 185.98,
-        "close": 189.97,
-        "volume": 55201600
-      },
-      {
-        "date": "2025-12-15",
-        "open": 188.29,
-        "high": 188.97,
-        "low": 181.4,
-        "close": 184.92,
-        "volume": 43897500
-      },
       {
         "date": "2025-12-16",
         "open": 184.7,
@@ -8208,6 +8192,22 @@
         "low": 97.44,
         "close": 98.6,
         "volume": 68991700
+      },
+      {
+        "date": "2026-12-15",
+        "open": 103.03,
+        "high": 110.29,
+        "low": 101.58,
+        "close": 108.32,
+        "volume": 98575900
+      },
+      {
+        "date": "2026-12-16",
+        "open": 112.59,
+        "high": 115.58,
+        "low": 106.61,
+        "close": 112.42,
+        "volume": 57177600
       }
     ],
     "news": [
@@ -8367,18 +8367,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.46,
-        "industryAvg": 27.41
+        "value": 19.19,
+        "industryAvg": 27.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.15,
-        "industryAvg": 6.51
+        "value": 4.74,
+        "industryAvg": 6.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.47,
-        "industryAvg": 7.02
+        "value": 5.09,
+        "industryAvg": 7.12
       },
       {
         "metric": "ROE",

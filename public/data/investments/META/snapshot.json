@@ -1,10 +1,10 @@
 {
   "symbol": "META",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 29.3266,
-      "ttmPe": 23.44,
-      "marketCap": 1757006895142,
-      "psRatio": 7.27,
-      "pbRatio": 6.45,
+      "ttmPe": 23.12,
+      "marketCap": 1732901539683,
+      "psRatio": 7.17,
+      "pbRatio": 6.36,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -5806,33 +5806,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.59,
-      "costOfEquity": 14.44,
+      "wacc": 13.489999999999998,
+      "costOfEquity": 14.34,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 24,
-      "beta": 1.1969,
-      "marketCap": 1757006895142
+      "beta": 1.1848,
+      "marketCap": 1732901539683
     },
     "beta": {
-      "beta5y": 1.1969
+      "beta5y": 1.1848
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 649.8,
-        "high": 711,
-        "low": 638.61,
-        "close": 644.23,
-        "volume": 14016900
-      },
-      {
-        "date": "2025-12-15",
-        "open": 645.7,
-        "high": 653,
-        "low": 638.7,
-        "close": 647.51,
-        "volume": 15549100
-      },
       {
         "date": "2025-12-16",
         "open": 643.5,
@@ -7832,6 +7816,22 @@
         "low": 657.19,
         "close": 659.14,
         "volume": 16389400
+      },
+      {
+        "date": "2026-12-15",
+        "open": 674.65,
+        "high": 678.41,
+        "low": 657.71,
+        "close": 657.72,
+        "volume": 11932600
+      },
+      {
+        "date": "2026-12-16",
+        "open": 668.9,
+        "high": 681.31,
+        "low": 661.55,
+        "close": 677.91,
+        "volume": 13265400
       }
     ],
     "news": [
@@ -7852,14 +7852,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
-        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bbf455ff-77a4-32a7-81aa-06dd1d624504",
         "title": "The Zacks Analyst Blog Highlights Apple, Meta Platforms, Chevron, Taylor Devices and GSI Technology",
         "publisher": "Zacks",
@@ -7868,11 +7860,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
-        "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
-        "publisher": "Yahoo Finance",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
+        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
+        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
         "type": "STORY"
       },
       {
@@ -7881,6 +7873,14 @@
         "publisher": "TipRanks",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/closing-bell-movers-gamestop-gains-000022309.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
+        "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
+        "publisher": "Yahoo Finance",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
         "type": "STORY"
       },
       {
@@ -7985,18 +7985,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.44,
-        "industryAvg": 15.4
+        "value": 23.12,
+        "industryAvg": 15.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.27,
-        "industryAvg": 6.57
+        "value": 7.17,
+        "industryAvg": 6.5
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.45,
-        "industryAvg": 4.79
+        "value": 6.36,
+        "industryAvg": 4.73
       },
       {
         "metric": "ROE",

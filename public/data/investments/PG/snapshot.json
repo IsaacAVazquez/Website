@@ -1,10 +1,10 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-12-13T00:47:45.315534+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-13T00:47:45.315534+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.08,
-      "pegRatio": 31.42,
-      "marketCap": 402156828000,
+      "ttmPe": 26.04,
+      "pegRatio": 31.37,
+      "marketCap": 401506164000,
       "psRatio": 4.57,
-      "pbRatio": 7.3
+      "pbRatio": 7.29
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,33 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.65,
-      "costOfEquity": 7.249999999999999,
+      "wacc": 6.64,
+      "costOfEquity": 7.24,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.296,
-      "marketCap": 402156828000
+      "beta": 0.2939,
+      "marketCap": 401506164000
     },
     "beta": {
-      "beta5y": 0.296
+      "beta5y": 0.2939
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 141,
-        "high": 143.11,
-        "low": 140.84,
-        "close": 142.84,
-        "volume": 10268800
-      },
-      {
-        "date": "2025-12-15",
-        "open": 143.27,
-        "high": 145.32,
-        "low": 143.2,
-        "close": 145.13,
-        "volume": 13877700
-      },
       {
         "date": "2025-12-16",
         "open": 146.1,
@@ -7981,6 +7965,22 @@
         "low": 172.36,
         "close": 172.72,
         "volume": 7417400
+      },
+      {
+        "date": "2026-12-15",
+        "open": 172.32,
+        "high": 173.07,
+        "low": 171.47,
+        "close": 171.84,
+        "volume": 9062600
+      },
+      {
+        "date": "2026-12-16",
+        "open": 170.26,
+        "high": 175,
+        "low": 169.69,
+        "close": 172.78,
+        "volume": 14299900
       }
     ],
     "news": [
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.08,
-        "industryAvg": 26.13
+        "value": 26.04,
+        "industryAvg": 25.86
       },
       {
         "metric": "P/S Ratio",
         "value": 4.57,
-        "industryAvg": 3.35
+        "industryAvg": 3.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.3,
-        "industryAvg": 7.06
+        "value": 7.29,
+        "industryAvg": 6.95
       },
       {
         "metric": "ROE",

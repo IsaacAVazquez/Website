@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
     "sections": {
-      "price": "2026-12-14"
+      "price": "2026-12-16"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 32.08,
-      "marketCap": 228723300000,
-      "psRatio": 2.23,
-      "pbRatio": 2.05,
+      "ttmPe": 30.63,
+      "marketCap": 218395200000,
+      "psRatio": 2.13,
+      "pbRatio": 1.96,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,33 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.78,
-      "costOfEquity": 15.24,
+      "wacc": 12.8,
+      "costOfEquity": 15.379999999999999,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.2961,
-      "marketCap": 228723300000
+      "beta": 1.3154,
+      "marketCap": 218395200000
     },
     "beta": {
-      "beta5y": 1.2961
+      "beta5y": 1.3154
     },
     "price": [
-      {
-        "date": "2025-12-12",
-        "open": 111.73,
-        "high": 113.34,
-        "low": 111.15,
-        "close": 111.6,
-        "volume": 13059100
-      },
-      {
-        "date": "2025-12-15",
-        "open": 110.7,
-        "high": 111.55,
-        "low": 108.55,
-        "close": 110.49,
-        "volume": 14318000
-      },
       {
         "date": "2025-12-16",
         "open": 111.22,
@@ -8510,6 +8494,22 @@
         "low": 131.65,
         "close": 132.21,
         "volume": 12407200
+      },
+      {
+        "date": "2026-12-15",
+        "open": 133.89,
+        "high": 134.39,
+        "low": 129.6,
+        "close": 129.72,
+        "volume": 14520900
+      },
+      {
+        "date": "2026-12-16",
+        "open": 126.66,
+        "high": 126.75,
+        "low": 123.59,
+        "close": 126.24,
+        "volume": 22680000
       }
     ],
     "news": [
@@ -8530,6 +8530,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "666c9e9e-97f8-3e6f-9139-9dab41a1dd62",
+        "title": "A Look Back at Media Stocks’ Q4 Earnings: Warner Bros. Discovery (NASDAQ:WBD) Vs The Rest Of The Pack",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/look-back-media-stocks-q4-090350655.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "2e19c401-f4d2-3786-b01e-eaa6f4669d92",
         "title": "Media Stocks Q4 In Review: fuboTV (NYSE:FUBO) Vs Peers",
         "publisher": "StockStory",
@@ -8538,11 +8546,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "666c9e9e-97f8-3e6f-9139-9dab41a1dd62",
-        "title": "A Look Back at Media Stocks’ Q4 Earnings: Warner Bros. Discovery (NASDAQ:WBD) Vs The Rest Of The Pack",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/look-back-media-stocks-q4-090350655.html",
+        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
+        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8559,14 +8567,6 @@
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
-        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8655,18 +8655,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.08,
-        "industryAvg": 20.64
+        "value": 30.63,
+        "industryAvg": 20.28
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.23,
-        "industryAvg": 2.65
+        "value": 2.13,
+        "industryAvg": 2.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.05,
-        "industryAvg": 3.1
+        "value": 1.96,
+        "industryAvg": 3.05
       },
       {
         "metric": "ROE",
