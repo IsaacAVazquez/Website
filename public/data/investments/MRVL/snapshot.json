@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 92.94,
-      "marketCap": 129513780000,
-      "psRatio": 13.7,
-      "pbRatio": 6.99,
+      "ttmPe": 111.33,
+      "marketCap": 155133820000,
+      "psRatio": 16.42,
+      "pbRatio": 8.37,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,25 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 22.13,
-      "costOfEquity": 22.98,
+      "wacc": 22.1,
+      "costOfEquity": 22.81,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.2625,
-      "marketCap": 129513780000
+      "beta": 2.2616,
+      "marketCap": 155133820000
     },
     "beta": {
-      "beta5y": 2.2625
+      "beta5y": 2.2616
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 83.58,
-        "high": 84.45,
-        "low": 82.23,
-        "close": 84.07,
-        "volume": 9483800
-      },
       {
         "date": "2025-12-17",
         "open": 86.5,
@@ -7980,7 +7972,15 @@
         "high": 161.14,
         "low": 151.7,
         "close": 159.15,
-        "volume": 23850600
+        "volume": 23943300
+      },
+      {
+        "date": "2026-12-17",
+        "open": 165.11,
+        "high": 176.92,
+        "low": 164.62,
+        "close": 176.69,
+        "volume": 32794500
       }
     ],
     "news": [
@@ -8025,14 +8025,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
-        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
         "title": "3 Hyped Up  Stocks with Mounting Challenges",
         "publisher": "StockStory",
@@ -8041,11 +8033,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0ec29ba7-0bf8-37f6-973f-9f96816a4ebd",
-        "title": "Microchip Technology, Marvell Technology, onsemi, Amplitude, and Genesco Shares Are Soaring, What You Need To Know",
+        "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
+        "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/mrvl-post-q1-earnings-time-135000425.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6ed708cc-4393-3b86-93c6-18b8e7eb5389",
+        "title": "What To Expect From Marvell Technology’s (MRVL) Q1 Earnings",
         "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/microchip-technology-marvell-technology-onsemi-182802034.html",
+        "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
         "type": "STORY"
       },
       {
@@ -8057,11 +8057,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "6ed708cc-4393-3b86-93c6-18b8e7eb5389",
-        "title": "What To Expect From Marvell Technology’s (MRVL) Q1 Earnings",
-        "publisher": "StockStory",
+        "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
+        "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
+        "publisher": "The Fly",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
+        "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 92.94,
-        "industryAvg": 6.01
+        "value": 111.33,
+        "industryAvg": 18.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.7,
-        "industryAvg": 2.04
+        "value": 16.42,
+        "industryAvg": 9.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.99,
-        "industryAvg": 2.83
+        "value": 8.37,
+        "industryAvg": 8.33
       },
       {
         "metric": "ROE",

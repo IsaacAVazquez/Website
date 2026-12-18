@@ -1,10 +1,10 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 14.45,
-      "marketCap": 168347160000,
-      "psRatio": 5.84,
-      "pbRatio": 2.74,
-      "pegRatio": 0.15
+      "ttmPe": 14.64,
+      "marketCap": 170549010000,
+      "psRatio": 5.92,
+      "pbRatio": 2.77,
+      "pegRatio": 0.16
     },
     "profitability": {
       "roe": 8.05,
@@ -6068,25 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.86,
-      "costOfEquity": 9.520000000000001,
+      "wacc": 5.8999999999999995,
+      "costOfEquity": 9.54,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5815,
-      "marketCap": 168347160000
+      "beta": 0.5769,
+      "marketCap": 170549010000
     },
     "beta": {
-      "beta5y": 0.5815
+      "beta5y": 0.5769
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 81.64,
-        "high": 81.85,
-        "low": 80.19,
-        "close": 81.32,
-        "volume": 6616600
-      },
       {
         "date": "2025-12-17",
         "open": 80.97,
@@ -8093,17 +8085,25 @@
         "high": 80.23,
         "low": 78.51,
         "close": 80.09,
-        "volume": 11031900
+        "volume": 11071300
+      },
+      {
+        "date": "2026-12-17",
+        "open": 80.16,
+        "high": 81.35,
+        "low": 79.9,
+        "close": 81.33,
+        "volume": 10520300
       }
     ],
     "news": [
       {
-        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
-        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
-        "publisher": "Yahoo Finance Video",
+        "uuid": "03e55f62-1ff6-3798-8ef9-27158b99013d",
+        "title": "SunRun and Other Solar Stocks Fall on Tax Bill",
+        "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
-        "type": "VIDEO"
+        "link": "https://finance.yahoo.com/m/03e55f62-1ff6-3798-8ef9-27158b99013d/sunrun-and-other-solar-stocks.html",
+        "type": "STORY"
       },
       {
         "uuid": "4150e7ba-4c41-3339-a01a-07b6567d5930",
@@ -8114,12 +8114,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "03e55f62-1ff6-3798-8ef9-27158b99013d",
-        "title": "SunRun and Other Solar Stocks Fall on Tax Bill",
-        "publisher": "The Wall Street Journal",
+        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
+        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/m/03e55f62-1ff6-3798-8ef9-27158b99013d/sunrun-and-other-solar-stocks.html",
-        "type": "STORY"
+        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "bbf85e9c-6c76-348e-af03-add4ed60974d",
@@ -8154,19 +8154,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4f71c377-d695-3cb2-a196-7bcde1c2d0c4",
-        "title": "NextEra Energy price target lowered to $94 from $95 at Morgan Stanley",
-        "publisher": "TipRanks",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/news/nextera-energy-price-target-lowered-132104119.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
         "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
         "publisher": "Zacks",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4f71c377-d695-3cb2-a196-7bcde1c2d0c4",
+        "title": "NextEra Energy price target lowered to $94 from $95 at Morgan Stanley",
+        "publisher": "TipRanks",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/news/nextera-energy-price-target-lowered-132104119.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.45,
-        "industryAvg": 4.15
+        "value": 14.64,
+        "industryAvg": 15.44
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.84,
-        "industryAvg": 0.65
+        "value": 5.92,
+        "industryAvg": 2.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.74,
-        "industryAvg": 0.48
+        "value": 2.77,
+        "industryAvg": 1.69
       },
       {
         "metric": "ROE",

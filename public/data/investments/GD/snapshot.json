@@ -1,10 +1,10 @@
 {
   "symbol": "GD",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.007,
-      "ttmPe": 21.93,
-      "marketCap": 100885368736,
-      "psRatio": 1.78,
-      "pbRatio": 3.7,
-      "pegRatio": 1.41
+      "ttmPe": 21.13,
+      "marketCap": 97205790816,
+      "psRatio": 1.72,
+      "pbRatio": 3.56,
+      "pegRatio": 1.36
     },
     "profitability": {
       "roe": 4.54,
@@ -5311,25 +5311,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.45,
-      "costOfEquity": 6.99,
+      "wacc": 6.65,
+      "costOfEquity": 7.23,
       "costOfDebt": 0.5,
       "taxRate": 17,
-      "beta": 0.2664,
-      "marketCap": 100885368736
+      "beta": 0.2841,
+      "marketCap": 97205790816
     },
     "beta": {
-      "beta5y": 0.2664
+      "beta5y": 0.2841
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 342.4,
-        "high": 342.52,
-        "low": 334.72,
-        "close": 337.49,
-        "volume": 966300
-      },
       {
         "date": "2025-12-17",
         "open": 336.41,
@@ -7337,6 +7329,14 @@
         "low": 352.21,
         "close": 358.98,
         "volume": 1848200
+      },
+      {
+        "date": "2026-12-17",
+        "open": 356.06,
+        "high": 361.34,
+        "low": 356,
+        "close": 359.28,
+        "volume": 1435200
       }
     ],
     "news": [
@@ -7365,19 +7365,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "da7a4e0b-6089-37e9-9dff-9f0f3f65089e",
-        "title": "Q1 Earnings Outperformers: General Dynamics (NYSE:GD) And The Rest Of The Defense Contractors Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-general-dynamics-033410705.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "f3e2f4a8-aa5d-3425-823a-26f4af03befd",
         "title": "General Dynamics Corporation (GD): An Undervalued Dividend Aristocrat to Buy Now",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/general-dynamics-corporation-gd-undervalued-121923392.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "da7a4e0b-6089-37e9-9dff-9f0f3f65089e",
+        "title": "Q1 Earnings Outperformers: General Dynamics (NYSE:GD) And The Rest Of The Defense Contractors Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-general-dynamics-033410705.html",
         "type": "STORY"
       },
       {
@@ -7491,18 +7491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.93,
-        "industryAvg": 35.05
+        "value": 21.13,
+        "industryAvg": 18.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.78,
-        "industryAvg": 5.77
+        "value": 1.72,
+        "industryAvg": 4.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.7,
-        "industryAvg": 7.61
+        "value": 3.56,
+        "industryAvg": 4.67
       },
       {
         "metric": "ROE",

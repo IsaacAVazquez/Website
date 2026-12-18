@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 31.08,
-      "marketCap": 66637537756,
-      "psRatio": 3.44,
-      "pbRatio": 15.35,
+      "ttmPe": 30.65,
+      "marketCap": 65700268625,
+      "psRatio": 3.39,
+      "pbRatio": 15.13,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -5319,25 +5319,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.57,
-      "costOfEquity": 12.08,
+      "wacc": 11.690000000000001,
+      "costOfEquity": 12.21,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9019,
-      "marketCap": 66637537756
+      "beta": 0.9167,
+      "marketCap": 65700268625
     },
     "beta": {
-      "beta5y": 0.9019
+      "beta5y": 0.9167
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 1030.55,
-        "high": 1031,
-        "low": 1017.77,
-        "close": 1022.08,
-        "volume": 274300
-      },
       {
         "date": "2025-12-17",
         "open": 1018.27,
@@ -7345,6 +7337,14 @@
         "low": 1375.1801,
         "close": 1393.54,
         "volume": 246900
+      },
+      {
+        "date": "2026-12-17",
+        "open": 1390.98,
+        "high": 1417.75,
+        "low": 1387.17,
+        "close": 1401.25,
+        "volume": 260800
       }
     ],
     "news": [
@@ -7389,19 +7389,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
-        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e70770cb-4bce-39f8-bf9d-63bbef571d8e",
         "title": "Is W.W. Grainger, Inc. (NYSE:GWW) Worth US$1.0k Based On Its Intrinsic Value?",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/w-w-grainger-inc-nyse-110018632.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
+        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
         "type": "STORY"
       },
       {
@@ -7413,19 +7413,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "df7e4f5c-67ef-3c4d-ad6d-6cd45c2fd6f1",
-        "title": "SIEGY vs. GWW: Which Stock Is the Better Value Option?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/siegy-vs-gww-stock-better-154012764.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "8c50dfea-f9d2-302f-b7a7-3a4fd659354a",
         "title": "W.W. Grainger, Inc. (GWW): Among Benjamin Graham Stocks for Defensive Investors",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/w-w-grainger-inc-gww-083523334.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "df7e4f5c-67ef-3c4d-ad6d-6cd45c2fd6f1",
+        "title": "SIEGY vs. GWW: Which Stock Is the Better Value Option?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/siegy-vs-gww-stock-better-154012764.html",
         "type": "STORY"
       }
     ],
@@ -7497,18 +7497,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.08,
-        "industryAvg": 26.1
+        "value": 30.65,
+        "industryAvg": 25.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.44,
-        "industryAvg": 1.67
+        "value": 3.39,
+        "industryAvg": 1.65
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.35,
-        "industryAvg": 4.77
+        "value": 15.13,
+        "industryAvg": 4.71
       },
       {
         "metric": "ROE",

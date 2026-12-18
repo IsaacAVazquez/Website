@@ -1,10 +1,10 @@
 {
   "symbol": "SLB",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0536,
-      "ttmPe": 20.78,
-      "marketCap": 62995680000,
-      "psRatio": 1.71,
-      "pbRatio": 2.42,
+      "ttmPe": 21.14,
+      "marketCap": 64073160000,
+      "psRatio": 1.74,
+      "pbRatio": 2.46,
       "pegRatio": 74.83
     },
     "profitability": {
@@ -6210,25 +6210,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.950000000000001,
-      "costOfEquity": 11.81,
+      "wacc": 9.84,
+      "costOfEquity": 11.65,
       "costOfDebt": 1.04,
       "taxRate": 23,
-      "beta": 0.868,
-      "marketCap": 62995680000
+      "beta": 0.8457,
+      "marketCap": 64073160000
     },
     "beta": {
-      "beta5y": 0.868
+      "beta5y": 0.8457
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 38.6,
-        "high": 38.9,
-        "low": 37.49,
-        "close": 37.61,
-        "volume": 19127100
-      },
       {
         "date": "2025-12-17",
         "open": 37.83,
@@ -8236,6 +8228,14 @@
         "low": 41.65,
         "close": 41.9,
         "volume": 13713100
+      },
+      {
+        "date": "2026-12-17",
+        "open": 42.22,
+        "high": 43.47,
+        "low": 42.18,
+        "close": 43.41,
+        "volume": 10665800
       }
     ],
     "news": [
@@ -8296,6 +8296,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "3f5455fd-c3ed-36f7-96d4-3d92d3a83551",
+        "title": "SLB OneSubsea and Subsea7 Awarded EPCI Contract for bp's Ginger Project",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/slb-onesubsea-subsea7-awarded-epci-122700119.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "884696e5-33d7-3d20-8d0c-205e0348294d",
         "title": "Is Schlumberger Limited (SLB) the Most Undervalued Energy Stock to Buy According to Hedge Funds?",
         "publisher": "Insider Monkey",
@@ -8309,14 +8317,6 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/schlumberger-limited-slb-best-falling-220831710.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "3f5455fd-c3ed-36f7-96d4-3d92d3a83551",
-        "title": "SLB OneSubsea and Subsea7 Awarded EPCI Contract for bp's Ginger Project",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/slb-onesubsea-subsea7-awarded-epci-122700119.html",
         "type": "STORY"
       }
     ],
@@ -8386,18 +8386,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.78,
-        "industryAvg": 16.91
+        "value": 21.14,
+        "industryAvg": 17.31
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.71,
-        "industryAvg": 1.47
+        "value": 1.74,
+        "industryAvg": 1.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.42,
-        "industryAvg": 2.12
+        "value": 2.46,
+        "industryAvg": 2.14
       },
       {
         "metric": "ROE",

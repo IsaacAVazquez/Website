@@ -1,10 +1,10 @@
 {
   "symbol": "UNP",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.8245,
-      "ttmPe": 22.16,
-      "marketCap": 168802579400,
-      "psRatio": 6.4,
-      "pbRatio": 7.67,
-      "pegRatio": 1.4
+      "ttmPe": 21.74,
+      "marketCap": 165583332460,
+      "psRatio": 6.28,
+      "pbRatio": 7.52,
+      "pegRatio": 1.38
     },
     "profitability": {
       "roe": 9.73,
@@ -5159,25 +5159,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.83,
-      "costOfEquity": 11.5,
+      "wacc": 9.87,
+      "costOfEquity": 11.58,
       "costOfDebt": 1,
       "taxRate": 24,
-      "beta": 0.829,
-      "marketCap": 168802579400
+      "beta": 0.8366,
+      "marketCap": 165583332460
     },
     "beta": {
-      "beta5y": 0.829
+      "beta5y": 0.8366
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 241.52,
-        "high": 241.52,
-        "low": 235.16,
-        "close": 235.88,
-        "volume": 2755700
-      },
       {
         "date": "2025-12-17",
         "open": 235.29,
@@ -7185,6 +7177,14 @@
         "low": 275.55,
         "close": 275.75,
         "volume": 3866000
+      },
+      {
+        "date": "2026-12-17",
+        "open": 275.09,
+        "high": 278.94,
+        "low": 274,
+        "close": 278.78,
+        "volume": 3795300
       }
     ],
     "news": [
@@ -7213,19 +7213,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
-        "title": "Why Railroad Stocks Are Moving Higher Today",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/m/dbb50989-5ece-3897-80fa-8dc913bc3bc2/why-railroad-stocks-are.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2a45ddb4-58b4-3e4a-af45-f8feeeb2d743",
         "title": "Transport Stocks Warm as Tariffs Cool. Difficulties Remain.",
         "publisher": "Barrons.com",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/m/2a45ddb4-58b4-3e4a-af45-f8feeeb2d743/transport-stocks-warm-as.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
+        "title": "Why Railroad Stocks Are Moving Higher Today",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/m/dbb50989-5ece-3897-80fa-8dc913bc3bc2/why-railroad-stocks-are.html",
         "type": "STORY"
       },
       {
@@ -7245,14 +7245,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "c60edc5e-6f41-3a85-8023-3a659ec26fe8",
-        "title": "BofA Securities Adjusts Price Target on Union Pacific to $262 From $256, Maintains Buy Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/bofa-securities-adjusts-price-target-141706657.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "84fa3dac-1ce0-3da0-ab28-b322a428e7fc",
         "title": "Top Research Reports for AMD, Union Pacific & Lowe's",
         "publisher": "Zacks",
@@ -7266,6 +7258,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c60edc5e-6f41-3a85-8023-3a659ec26fe8",
+        "title": "BofA Securities Adjusts Price Target on Union Pacific to $262 From $256, Maintains Buy Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/bofa-securities-adjusts-price-target-141706657.html",
         "type": "STORY"
       }
     ],
@@ -7336,18 +7336,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.16,
-        "industryAvg": 24.3
+        "value": 21.74,
+        "industryAvg": 23.62
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.4,
-        "industryAvg": 5.51
+        "value": 6.28,
+        "industryAvg": 5.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.67,
-        "industryAvg": 4.16
+        "value": 7.52,
+        "industryAvg": 3.85
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "WELL",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     },
     "retainedSections": [
       "profitability",
@@ -45,9 +45,9 @@
     "fundamentals": {
       "ttmEps": -0.5799,
       "ttmPe": 141.68,
-      "marketCap": 185802392382,
-      "psRatio": 16.04,
-      "pbRatio": 3.82,
+      "marketCap": 186256229530,
+      "psRatio": 16.08,
+      "pbRatio": 3.83,
       "pegRatio": 3.5
     },
     "profitability": {
@@ -5559,25 +5559,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.719999999999999,
-      "costOfEquity": 10.73,
+      "wacc": 9.879999999999999,
+      "costOfEquity": 10.9,
       "costOfDebt": 0.91,
       "taxRate": 2,
-      "beta": 0.7326,
-      "marketCap": 185802392382
+      "beta": 0.7504,
+      "marketCap": 186256229530
     },
     "beta": {
-      "beta5y": 0.7326
+      "beta5y": 0.7504
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 190.59,
-        "high": 193.18,
-        "low": 189.93,
-        "close": 190.4,
-        "volume": 2852700
-      },
       {
         "date": "2025-12-17",
         "open": 190.07,
@@ -7585,6 +7577,14 @@
         "low": 248.22,
         "close": 253.16,
         "volume": 3763000
+      },
+      {
+        "date": "2026-12-17",
+        "open": 251.4,
+        "high": 255.67,
+        "low": 250.33,
+        "close": 254.45,
+        "volume": 3156000
       }
     ],
     "news": [
@@ -7621,19 +7621,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bc41e0cd-3b1b-3c8d-a2da-6519281550c3",
-        "title": "Terreno Realty Expands Portfolio With Property Buyout in Redmond",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/terreno-realty-expands-portfolio-property-152800503.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
         "title": "Why Camden Property Remains a Solid Hold in the Current Market",
         "publisher": "Zacks",
         "reportDate": "2025-04-11",
         "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bc41e0cd-3b1b-3c8d-a2da-6519281550c3",
+        "title": "Terreno Realty Expands Portfolio With Property Buyout in Redmond",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/terreno-realty-expands-portfolio-property-152800503.html",
         "type": "STORY"
       },
       {
@@ -7653,19 +7653,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d330e486-d14e-3b8d-b368-dfbe97bf79d9",
-        "title": "Welltower Inc (WELL) Q1 2025 Earnings Call Highlights: Strong FFO Growth and Strategic ...",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/welltower-inc-well-q1-2025-071314978.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f40111d-551f-37eb-97c5-15cf5acf2705",
         "title": "Welltower's Q1 FFO & Revenues Beat Estimates, Same Store NOI Rises",
         "publisher": "Zacks",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/welltowers-q1-ffo-revenues-beat-162300193.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "98c1c2e2-dea3-3751-bd49-8afb96bc5212",
+        "title": "Welltower (NYSE:WELL) Increases Dividend And Raises 2025 Earnings Guidance",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/welltower-nyse-well-increases-dividend-174407979.html",
         "type": "STORY"
       }
     ],
@@ -7724,24 +7724,24 @@
         "title": "Chief Information Officer"
       },
       {
-        "name": "Ms. Pam Byrne",
-        "title": "Senior VP & Head of Human Capital"
+        "name": "Mr. Zac Stein",
+        "title": "Senior VP and Head of Corporate Financial Planning & Analysis"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
         "value": 141.68,
-        "industryAvg": 61.83
+        "industryAvg": 61.87
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.04,
+        "value": 16.08,
         "industryAvg": 9.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.82,
+        "value": 3.83,
         "industryAvg": 2.59
       },
       {

@@ -1,11 +1,14 @@
 {
   "symbol": "JPM",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
-    }
+      "price": "2026-12-17"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.8359,
-      "ttmPe": 12.34,
-      "marketCap": 780985404000,
-      "psRatio": 3.93,
-      "pbRatio": 2.1,
-      "pegRatio": 1.27
+      "ttmPe": 12.62,
+      "marketCap": 799070040000,
+      "psRatio": 4.02,
+      "pbRatio": 2.15,
+      "pegRatio": 1.3
     },
     "profitability": {
       "roe": 4,
@@ -6408,25 +6411,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.44,
-      "costOfEquity": 13.33,
+      "wacc": 9.45,
+      "costOfEquity": 13.26,
       "costOfDebt": 4.9,
       "taxRate": 24,
-      "beta": 1.0572,
-      "marketCap": 780985404000
+      "beta": 1.0493,
+      "marketCap": 799070040000
     },
     "beta": {
-      "beta5y": 1.0572
+      "beta5y": 1.0493
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 319.09,
-        "high": 319.52,
-        "low": 314.4,
-        "close": 315.55,
-        "volume": 8331300
-      },
       {
         "date": "2025-12-17",
         "open": 318.43,
@@ -8434,6 +8429,14 @@
         "low": 288.09,
         "close": 292.01,
         "volume": 11018400
+      },
+      {
+        "date": "2026-12-17",
+        "open": 295.06,
+        "high": 301.56,
+        "low": 293.83,
+        "close": 300.9,
+        "volume": 9342500
       }
     ],
     "news": [

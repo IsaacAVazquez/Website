@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 32.31,
-      "marketCap": 86129898000,
-      "psRatio": 4.54,
-      "pbRatio": 4.15,
-      "pegRatio": 1.79
+      "ttmPe": 33.33,
+      "marketCap": 88857540000,
+      "psRatio": 4.68,
+      "pbRatio": 4.28,
+      "pegRatio": 1.85
     },
     "profitability": {
       "roe": 3.65,
@@ -6487,25 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.55,
-      "costOfEquity": 14.34,
+      "wacc": 12.590000000000002,
+      "costOfEquity": 14.330000000000002,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1829,
-      "marketCap": 86129898000
+      "beta": 1.1849,
+      "marketCap": 88857540000
     },
     "beta": {
-      "beta5y": 1.1829
+      "beta5y": 1.1849
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 137.36,
-        "high": 137.62,
-        "low": 133.67,
-        "close": 134.09,
-        "volume": 3156200
-      },
       {
         "date": "2025-12-17",
         "open": 134.3,
@@ -8513,6 +8505,14 @@
         "low": 151.31,
         "close": 156.92,
         "volume": 5696700
+      },
+      {
+        "date": "2026-12-17",
+        "open": 159.04,
+        "high": 161.06,
+        "low": 158.36,
+        "close": 159.3,
+        "volume": 3092600
       }
     ],
     "news": [
@@ -8557,19 +8557,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c836c773-8e11-3036-9ef2-ef666517922d",
-        "title": "JPMorgan Adjusts Price Target on Emerson Electric to $133 From $113, Maintains Neutral Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-emerson-103847764.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
         "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c836c773-8e11-3036-9ef2-ef666517922d",
+        "title": "JPMorgan Adjusts Price Target on Emerson Electric to $133 From $113, Maintains Neutral Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-emerson-103847764.html",
         "type": "STORY"
       },
       {
@@ -8581,19 +8581,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "db47beb6-8992-35e3-8b08-5069a876a9cf",
+        "title": "Q1 Earnings Outperformers: SmartRent (NYSE:SMRT) And The Rest Of The Internet of Things Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-smartrent-nyse-033437919.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f6a1359b-cb8a-30d0-a8d1-682ec7309443",
         "title": "Emerson's 'Project Beyond' to Modernize and Seamlessly Integrate the Industrial Automation Technology Stack",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/emersons-project-beyond-modernize-seamlessly-130000736.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
-        "title": "3 Large-Cap Stocks in Hot Water",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
         "type": "STORY"
       }
     ],
@@ -8665,18 +8665,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.31,
-        "industryAvg": 24.97
+        "value": 33.33,
+        "industryAvg": 25.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.54,
-        "industryAvg": 3.02
+        "value": 4.68,
+        "industryAvg": 3.09
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.15,
-        "industryAvg": 5.48
+        "value": 4.28,
+        "industryAvg": 5.58
       },
       {
         "metric": "ROE",

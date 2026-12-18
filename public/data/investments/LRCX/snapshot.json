@@ -1,10 +1,10 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 25.97,
-      "marketCap": 217963311050,
-      "psRatio": 8.34,
-      "pbRatio": 15.67,
-      "pegRatio": 0.34
+      "ttmPe": 29.72,
+      "marketCap": 249391799250,
+      "psRatio": 9.55,
+      "pbRatio": 17.93,
+      "pegRatio": 0.38
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,25 +5781,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.880000000000003,
-      "costOfEquity": 21.22,
+      "wacc": 20.61,
+      "costOfEquity": 20.91,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.042,
-      "marketCap": 217963311050
+      "beta": 2.0197,
+      "marketCap": 249391799250
     },
     "beta": {
-      "beta5y": 2.042
+      "beta5y": 2.0197
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 164.5,
-        "high": 166.19,
-        "low": 160.79,
-        "close": 163.26,
-        "volume": 8078600
-      },
       {
         "date": "2025-12-17",
         "open": 163.86,
@@ -7806,7 +7798,15 @@
         "high": 187.68,
         "low": 178.91,
         "close": 184.87,
-        "volume": 14190500
+        "volume": 14228300
+      },
+      {
+        "date": "2026-12-17",
+        "open": 195.48,
+        "high": 200.23,
+        "low": 194.24,
+        "close": 199.65,
+        "volume": 13804200
       }
     ],
     "news": [
@@ -7827,19 +7827,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
-        "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6ea661cf-866d-30ad-a40a-20e88bc0485e",
         "title": "Zacks Industry Outlook Highlights Broadcom, Lam Research and Impinj",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-broadcom-121700216.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "af00fe49-89e9-3a2b-8426-c4bc577bd74a",
+        "title": "3 Stocks to Buy From the Prospering Semiconductor Industry",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/3-stocks-buy-prospering-semiconductor-164400530.html",
         "type": "STORY"
       },
       {
@@ -7875,19 +7875,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
-        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1c35cfa7-d448-3e5c-83b8-22d64a5b1af1",
         "title": "Lam Research Corporation (LRCX): A Bull Case Theory",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/lam-research-corporation-lrcx-bull-205147649.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7b5f70bd-96be-3f94-85ec-502e0fce0baa",
+        "title": "Qualcomm (QCOM) Up 9.7% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/qualcomm-qcom-9-7-since-153116338.html",
         "type": "STORY"
       }
     ],
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.97,
-        "industryAvg": 31.01
+        "value": 29.72,
+        "industryAvg": 32.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.34,
-        "industryAvg": 10.5
+        "value": 9.55,
+        "industryAvg": 9.54
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.67,
-        "industryAvg": 16.59
+        "value": 17.93,
+        "industryAvg": 13.2
       },
       {
         "metric": "ROE",

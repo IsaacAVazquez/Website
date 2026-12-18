@@ -1,10 +1,10 @@
 {
   "symbol": "FDX",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.8824,
-      "ttmPe": 24.76,
-      "marketCap": 68831100000,
-      "psRatio": 0.72,
-      "pbRatio": 1.99,
+      "ttmPe": 25.22,
+      "marketCap": 70118100000,
+      "psRatio": 0.74,
+      "pbRatio": 2.03,
       "pegRatio": 0.51
     },
     "profitability": {
@@ -5728,17 +5728,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.2395
+      "beta5y": 1.2413
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 227.2442,
-        "high": 228.9202,
-        "low": 226.3094,
-        "close": 227.6068,
-        "volume": 2023699
-      },
       {
         "date": "2025-12-17",
         "open": 227.5987,
@@ -7746,6 +7738,14 @@
         "low": 288.45,
         "close": 292.2,
         "volume": 1840200
+      },
+      {
+        "date": "2026-12-17",
+        "open": 295.93,
+        "high": 302.06,
+        "low": 295.5,
+        "close": 299.65,
+        "volume": 1403400
       }
     ],
     "news": [
@@ -7832,13 +7832,13 @@
     ],
     "officers": [
       {
-        "name": "Mr. Claude F. Russ",
+        "name": "Mr. Claude Russ",
         "title": "Enterprise VP of Finance & Interim Chief Accounting Officer",
         "age": 49,
         "yearBorn": 1976
       },
       {
-        "name": "Mr. Jamere Jackson CPA",
+        "name": "Mr. Jamere Jackson C.P.A.",
         "title": "Executive VP & CFO",
         "age": 56,
         "yearBorn": 1969
@@ -7865,7 +7865,7 @@
         "totalPay": 7481426
       },
       {
-        "name": "Ms. Brie A. Carere",
+        "name": "Ms. Brie Carere",
         "title": "Executive VP & Chief Customer Officer",
         "age": 47,
         "yearBorn": 1978,
@@ -7882,10 +7882,10 @@
         "title": "Vice President of Investor Relations"
       },
       {
-        "name": "Ms. Jill C. Brannon",
+        "name": "Ms. Jill Brannon",
         "title": "Executive VP & Chief Sales Officer",
-        "age": 61,
-        "yearBorn": 1964
+        "age": 62,
+        "yearBorn": 1963
       },
       {
         "name": "Ms. Tracy B. Brightman",
@@ -7898,18 +7898,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.76,
-        "industryAvg": 19.54
+        "value": 25.22,
+        "industryAvg": 14.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.72,
-        "industryAvg": 0.94
+        "value": 0.74,
+        "industryAvg": 0.98
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.99,
-        "industryAvg": 3.38
+        "value": 2.03,
+        "industryAvg": 2.51
       },
       {
         "metric": "ROE",

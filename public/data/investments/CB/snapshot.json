@@ -1,10 +1,10 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 28.5733,
-      "ttmPe": 12.42,
-      "marketCap": 136865362940,
-      "psRatio": 2.19,
-      "pbRatio": 1.87,
-      "pegRatio": 2.74
+      "ttmPe": 12.35,
+      "marketCap": 136059387880,
+      "psRatio": 2.18,
+      "pbRatio": 1.86,
+      "pegRatio": 2.73
     },
     "profitability": {
       "roe": 3.83,
@@ -5729,24 +5729,16 @@
     },
     "wacc": {
       "wacc": 6.41,
-      "costOfEquity": 7.17,
+      "costOfEquity": 7.180000000000001,
       "costOfDebt": 1.09,
       "taxRate": 20,
-      "beta": 0.2878,
-      "marketCap": 136865362940
+      "beta": 0.2774,
+      "marketCap": 136059387880
     },
     "beta": {
-      "beta5y": 0.2878
+      "beta5y": 0.2774
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 311.4,
-        "high": 313.46,
-        "low": 310.77,
-        "close": 311.04,
-        "volume": 2479100
-      },
       {
         "date": "2025-12-17",
         "open": 309,
@@ -7754,6 +7746,14 @@
         "low": 344.38,
         "close": 348.48,
         "volume": 2440700
+      },
+      {
+        "date": "2026-12-17",
+        "open": 347.59,
+        "high": 353.5,
+        "low": 346.57,
+        "close": 352.82,
+        "volume": 2234200
       }
     ],
     "news": [
@@ -7774,19 +7774,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f8a64642-b0de-3ae9-996c-8fa7c4dbc687",
-        "title": "Selective Insurance Q1 Earnings Miss Estimates on Higher Expenses",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/news/selective-insurance-q1-earnings-miss-132900509.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "620c0335-ead1-3f65-9f49-8c719c4cef3f",
         "title": "First American Q1 Earnings Surpass Estimates on Higher Revenues",
         "publisher": "Zacks",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/news/first-american-q1-earnings-surpass-134200770.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f8a64642-b0de-3ae9-996c-8fa7c4dbc687",
+        "title": "Selective Insurance Q1 Earnings Miss Estimates on Higher Expenses",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/news/selective-insurance-q1-earnings-miss-132900509.html",
         "type": "STORY"
       },
       {
@@ -7798,19 +7798,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c50f9178-bc22-3ab0-a07c-8cb31d7541f4",
-        "title": "Zacks Industry Outlook Highlights Berkshire Hathaway, The Progressive, Chubb, The Travelers Companies and The Allstate",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-berkshire-132800117.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7157263e-9335-325f-9342-9023ba098971",
         "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c50f9178-bc22-3ab0-a07c-8cb31d7541f4",
+        "title": "Zacks Industry Outlook Highlights Berkshire Hathaway, The Progressive, Chubb, The Travelers Companies and The Allstate",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-berkshire-132800117.html",
         "type": "STORY"
       },
       {
@@ -7822,19 +7822,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
-        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
-        "publisher": "MT Newswires",
+        "uuid": "8e275efe-3b8c-3fc2-8c11-0992983bc8e1",
+        "title": "Deutsche Bank cuts Chubb rating on ’slowing growth and peaking margins’",
+        "publisher": "Investing.com",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
+        "link": "https://finance.yahoo.com/news/deutsche-bank-cuts-chubb-rating-140513816.html",
         "type": "STORY"
       },
       {
-        "uuid": "23c03313-94ba-3621-96f0-9965660917fe",
-        "title": "Chubb rejigs investment and asset management leadership",
-        "publisher": "Life Insurance International",
+        "uuid": "8e43ad91-9211-34f7-9c0d-ee98cb851263",
+        "title": "CB Raises Dividend, Okays Buyback: Is the Stock a Buy Now?",
+        "publisher": "Zacks",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/m/23c03313-94ba-3621-96f0-9965660917fe/chubb-rejigs-investment-and.html",
+        "link": "https://finance.yahoo.com/news/cb-raises-dividend-okays-buyback-182400982.html",
         "type": "STORY"
       }
     ],
@@ -7902,18 +7902,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.42,
-        "industryAvg": 224.05
+        "value": 12.35,
+        "industryAvg": 30.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.19,
-        "industryAvg": 17.6
+        "value": 2.18,
+        "industryAvg": 3.69
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.87,
-        "industryAvg": 18.69
+        "value": 1.86,
+        "industryAvg": 4.53
       },
       {
         "metric": "ROE",

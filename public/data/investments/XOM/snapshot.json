@@ -1,10 +1,10 @@
 {
   "symbol": "XOM",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.7294,
-      "ttmPe": 15.54,
-      "marketCap": 621857760000,
-      "psRatio": 1.6,
-      "pbRatio": 2.34,
+      "ttmPe": 15.43,
+      "marketCap": 617334560000,
+      "psRatio": 1.59,
+      "pbRatio": 2.32,
       "pegRatio": 0.14
     },
     "profitability": {
@@ -5374,25 +5374,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4,
-      "costOfEquity": 6.7299999999999995,
+      "wacc": 6.39,
+      "costOfEquity": 6.72,
       "costOfDebt": 0.53,
       "taxRate": 25,
-      "beta": 0.2335,
-      "marketCap": 621857760000
+      "beta": 0.2195,
+      "marketCap": 617334560000
     },
     "beta": {
-      "beta5y": 0.2335
+      "beta5y": 0.2195
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 116.77,
-        "high": 116.84,
-        "low": 114.61,
-        "close": 114.68,
-        "volume": 17638700
-      },
       {
         "date": "2025-12-17",
         "open": 115.21,
@@ -7399,7 +7391,15 @@
         "high": 147.57,
         "low": 145.68,
         "close": 146.9,
-        "volume": 20399700
+        "volume": 20424700
+      },
+      {
+        "date": "2026-12-17",
+        "open": 148.66,
+        "high": 150.39,
+        "low": 148.03,
+        "close": 150.13,
+        "volume": 13028300
       }
     ],
     "news": [
@@ -7436,19 +7436,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
-        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
         "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
+        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
         "type": "STORY"
       },
       {
@@ -7551,18 +7551,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.54,
-        "industryAvg": 7.58
+        "value": 15.43,
+        "industryAvg": 8.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.6,
-        "industryAvg": 0.6
+        "value": 1.59,
+        "industryAvg": 0.86
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.34,
-        "industryAvg": 1.04
+        "value": 2.32,
+        "industryAvg": 1.5
       },
       {
         "metric": "ROE",

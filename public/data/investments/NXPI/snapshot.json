@@ -1,10 +1,10 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 18.91,
-      "marketCap": 60631108600,
-      "psRatio": 4.39,
-      "pbRatio": 5.02,
-      "pegRatio": 0.47
+      "ttmPe": 21.45,
+      "marketCap": 68749703520,
+      "psRatio": 4.98,
+      "pbRatio": 5.69,
+      "pegRatio": 0.53
     },
     "profitability": {
       "roe": 7.53,
@@ -6139,25 +6139,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.619999999999997,
-      "costOfEquity": 19.49,
+      "wacc": 16.76,
+      "costOfEquity": 19.31,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8261,
-      "marketCap": 60631108600
+      "beta": 1.8172,
+      "marketCap": 68749703520
     },
     "beta": {
-      "beta5y": 1.8261
+      "beta5y": 1.8172
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 232.17,
-        "high": 233,
-        "low": 227.96,
-        "close": 229.75,
-        "volume": 2467200
-      },
       {
         "date": "2025-12-17",
         "open": 230.32,
@@ -8165,6 +8157,14 @@
         "low": 247.11,
         "close": 252.66,
         "volume": 4707800
+      },
+      {
+        "date": "2026-12-17",
+        "open": 261,
+        "high": 273.62,
+        "low": 258.73,
+        "close": 272.76,
+        "volume": 5193600
       }
     ],
     "news": [
@@ -8209,19 +8209,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "50b590cf-d065-3ced-aa2a-2509fcd4e582",
-        "title": "NXP Semiconductors (NasdaqGS:NXPI) Unveils Powerful S32R47 Radar Processors for Autonomous Driving",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/nxp-semiconductors-nasdaqgs-nxpi-unveils-174847555.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
         "title": "3 Profitable Stocks with Mounting Challenges",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "50b590cf-d065-3ced-aa2a-2509fcd4e582",
+        "title": "NXP Semiconductors (NasdaqGS:NXPI) Unveils Powerful S32R47 Radar Processors for Autonomous Driving",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/nxp-semiconductors-nasdaqgs-nxpi-unveils-174847555.html",
         "type": "STORY"
       },
       {
@@ -8313,18 +8313,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.91,
-        "industryAvg": 6.01
+        "value": 21.45,
+        "industryAvg": 18.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.39,
-        "industryAvg": 2.04
+        "value": 4.98,
+        "industryAvg": 9.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.02,
-        "industryAvg": 2.83
+        "value": 5.69,
+        "industryAvg": 8.33
       },
       {
         "metric": "ROE",

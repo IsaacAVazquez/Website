@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 35.37,
-      "marketCap": 68620079296,
-      "psRatio": 6.5,
-      "pbRatio": -6.86,
-      "pegRatio": 1.07
+      "ttmPe": 35.21,
+      "marketCap": 68325902798,
+      "psRatio": 6.47,
+      "pbRatio": -6.83,
+      "pegRatio": 1.06
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,25 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.200000000000001,
-      "costOfEquity": 11.77,
+      "wacc": 8.36,
+      "costOfEquity": 12.030000000000001,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.863,
-      "marketCap": 68620079296
+      "beta": 0.8933,
+      "marketCap": 68325902798
     },
     "beta": {
-      "beta5y": 0.863
+      "beta5y": 0.8933
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 1289.79,
-        "high": 1292.5,
-        "low": 1264.28,
-        "close": 1270.5699,
-        "volume": 399300
-      },
       {
         "date": "2025-12-17",
         "open": 1263.8,
@@ -8497,6 +8489,14 @@
         "low": 1220.1899,
         "close": 1236.03,
         "volume": 441600
+      },
+      {
+        "date": "2026-12-17",
+        "open": 1239.84,
+        "high": 1261.66,
+        "low": 1234.6801,
+        "close": 1251.89,
+        "volume": 262500
       }
     ],
     "news": [
@@ -8509,14 +8509,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "eb4ff7d6-48e9-3d51-9a5c-b34eb59b0dd2",
-        "title": "TransDigm Group and Servotronics, Inc. Announce Acquisition Agreement",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/transdigm-group-servotronics-inc-announce-123000757.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "704b40dc-d37f-348f-9e86-981d6c82988c",
         "title": "TransDigm Group to Acquire Servotronics in Cash Deal Valued at About $110 million",
         "publisher": "MT Newswires",
@@ -8525,11 +8517,27 @@
         "type": "STORY"
       },
       {
+        "uuid": "eb4ff7d6-48e9-3d51-9a5c-b34eb59b0dd2",
+        "title": "TransDigm Group and Servotronics, Inc. Announce Acquisition Agreement",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/transdigm-group-servotronics-inc-announce-123000757.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "204de1cc-01c3-368b-a226-3f4eb4a4e436",
         "title": "TransDigm Group Incorporated (TDG) to Acquire Servotronics, Inc. (SVT) in Newly Announced Merger Deal",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/transdigm-group-incorporated-tdg-acquire-010704911.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
+        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
         "type": "STORY"
       },
       {
@@ -8546,14 +8554,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
-        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
         "type": "STORY"
       },
       {
@@ -8640,18 +8640,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.37,
-        "industryAvg": 35.05
+        "value": 35.21,
+        "industryAvg": 18.58
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.5,
-        "industryAvg": 5.77
+        "value": 6.47,
+        "industryAvg": 4.24
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.86,
-        "industryAvg": 7.61
+        "value": -6.83,
+        "industryAvg": 4.67
       },
       {
         "metric": "ROE",

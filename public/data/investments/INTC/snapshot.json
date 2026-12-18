@@ -1,10 +1,10 @@
 {
   "symbol": "INTC",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -41,9 +41,9 @@
     "fundamentals": {
       "ttmEps": -2.3911,
       "ttmPe": 3518.87,
-      "marketCap": 275376600000,
-      "psRatio": 4.6,
-      "pbRatio": 2.4,
+      "marketCap": 311112900000,
+      "psRatio": 5.19,
+      "pbRatio": 2.71,
       "pegRatio": 28.58
     },
     "profitability": {
@@ -6198,25 +6198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.54,
-      "costOfEquity": 24.18,
+      "wacc": 20.66,
+      "costOfEquity": 23.9,
       "costOfDebt": 0.65,
       "taxRate": 12,
-      "beta": 2.4114,
-      "marketCap": 275376600000
+      "beta": 2.3997,
+      "marketCap": 311112900000
     },
     "beta": {
-      "beta5y": 2.4114
+      "beta5y": 2.3997
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 37.58,
-        "high": 37.96,
-        "low": 36.92,
-        "close": 37.31,
-        "volume": 50490300
-      },
       {
         "date": "2025-12-17",
         "open": 37.59,
@@ -8223,7 +8215,15 @@
         "high": 54.51,
         "low": 51.57,
         "close": 53.65,
-        "volume": 104529400
+        "volume": 104868200
+      },
+      {
+        "date": "2026-12-17",
+        "open": 54.93,
+        "high": 58.83,
+        "low": 54.87,
+        "close": 58.59,
+        "volume": 118349000
       }
     ],
     "news": [
@@ -8300,11 +8300,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5aeb5313-0a8a-304b-9136-ed60d6dfb814",
-        "title": "Why Arm Holdings Stock Was Moving Higher Today",
+        "uuid": "4e7d3ddf-3e5f-37c6-a16b-3e53c35496f0",
+        "title": "Why Intel Stock Is Sinking Today",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-15",
-        "link": "https://finance.yahoo.com/m/5aeb5313-0a8a-304b-9136-ed60d6dfb814/why-arm-holdings-stock-was.html",
+        "link": "https://finance.yahoo.com/m/4e7d3ddf-3e5f-37c6-a16b-3e53c35496f0/why-intel-stock-is-sinking.html",
         "type": "STORY"
       }
     ],
@@ -8369,17 +8369,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 3518.87,
-        "industryAvg": 6.01
+        "industryAvg": 18.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.6,
-        "industryAvg": 2.04
+        "value": 5.19,
+        "industryAvg": 9.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.4,
-        "industryAvg": 2.83
+        "value": 2.71,
+        "industryAvg": 8.33
       },
       {
         "metric": "ROE",

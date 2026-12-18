@@ -1,10 +1,10 @@
 {
   "symbol": "MMM",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.7093,
-      "ttmPe": 27.05,
-      "marketCap": 93791589696,
-      "psRatio": 3.71,
-      "pbRatio": 22.73,
+      "ttmPe": 27.07,
+      "marketCap": 93863931840,
+      "psRatio": 3.72,
+      "pbRatio": 22.74,
       "pegRatio": 0.39
     },
     "profitability": {
@@ -6486,25 +6486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.82,
-      "costOfEquity": 12.36,
+      "wacc": 10.870000000000001,
+      "costOfEquity": 12.41,
       "costOfDebt": 1.4500000000000002,
       "taxRate": 16,
-      "beta": 0.936,
-      "marketCap": 93791589696
+      "beta": 0.9422,
+      "marketCap": 93863931840
     },
     "beta": {
-      "beta5y": 0.936
+      "beta5y": 0.9422
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 166,
-        "high": 167,
-        "low": 162.84,
-        "close": 163.2,
-        "volume": 2786500
-      },
       {
         "date": "2025-12-17",
         "open": 162.19,
@@ -8512,6 +8504,14 @@
         "low": 175.73,
         "close": 178.65,
         "volume": 2454400
+      },
+      {
+        "date": "2026-12-17",
+        "open": 177.81,
+        "high": 181.71,
+        "low": 177.09,
+        "close": 181.65,
+        "volume": 2212100
       }
     ],
     "news": [
@@ -8540,19 +8540,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "07587108-fbac-3f3c-9f60-b2f428b9a291",
-        "title": "3M Annual Meeting Results",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/3m-annual-meeting-results-203000265.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "851ab5aa-5348-3d05-8328-b9a523adc9fb",
         "title": "3M Board Declares Quarterly Dividend",
         "publisher": "PR Newswire",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/3m-board-declares-quarterly-dividend-201500097.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "07587108-fbac-3f3c-9f60-b2f428b9a291",
+        "title": "3M Annual Meeting Results",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/3m-annual-meeting-results-203000265.html",
         "type": "STORY"
       },
       {
@@ -8658,18 +8658,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.05,
-        "industryAvg": 24.47
+        "value": 27.07,
+        "industryAvg": 18.57
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.71,
-        "industryAvg": 1.71
+        "value": 3.72,
+        "industryAvg": 1.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 22.73,
-        "industryAvg": 2.85
+        "value": 22.74,
+        "industryAvg": 2.57
       },
       {
         "metric": "ROE",

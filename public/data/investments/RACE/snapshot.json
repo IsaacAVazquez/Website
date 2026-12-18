@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 35.46,
-      "marketCap": 68786072145,
-      "psRatio": 8.11,
-      "pbRatio": 15.53,
-      "pegRatio": 2.92
+      "ttmPe": 35.05,
+      "marketCap": 67994943730,
+      "psRatio": 8.02,
+      "pbRatio": 15.35,
+      "pegRatio": 2.88
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,25 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.41,
-      "costOfEquity": 11.99,
+      "wacc": 11.51,
+      "costOfEquity": 12.1,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8899,
-      "marketCap": 68786072145
+      "beta": 0.9017,
+      "marketCap": 67994943730
     },
     "beta": {
-      "beta5y": 0.8899
+      "beta5y": 0.9017
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 366.59,
-        "high": 371.713,
-        "low": 365.94,
-        "close": 370.42,
-        "volume": 655900
-      },
       {
         "date": "2025-12-17",
         "open": 365.87,
@@ -8262,6 +8254,14 @@
         "low": 386.73,
         "close": 386.82,
         "volume": 338800
+      },
+      {
+        "date": "2026-12-17",
+        "open": 386.7,
+        "high": 390.42,
+        "low": 385.52,
+        "close": 387.62,
+        "volume": 496100
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e1d1e38a-ad1b-36e5-963c-bb0bfe3a7bb8",
-        "title": "Is GRINDR INC (GRND) Stock Outpacing Its Computer and Technology Peers This Year?",
+        "uuid": "1bd401d7-9a6f-3b96-9a23-0b650ba3477d",
+        "title": "Are Basic Materials Stocks Lagging  CF Industries (CF) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/grindr-inc-grnd-stock-outpacing-134004098.html",
+        "link": "https://finance.yahoo.com/news/basic-materials-stocks-lagging-cf-134003198.html",
         "type": "STORY"
       },
       {
-        "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
-        "title": "Zacks.com featured highlights Intuit and Ferrari",
+        "uuid": "91855b6c-81ee-3f12-b7d7-e20a4bcd97c8",
+        "title": "Is Douglas Dynamics (PLOW) Outperforming Other Auto-Tires-Trucks Stocks This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
+        "link": "https://finance.yahoo.com/news/douglas-dynamics-plow-outperforming-other-134003262.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.46,
-        "industryAvg": 9.28
+        "value": 35.05,
+        "industryAvg": 29.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.11,
-        "industryAvg": 0.59
+        "value": 8.02,
+        "industryAvg": 1.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.53,
-        "industryAvg": 0.96
+        "value": 15.35,
+        "industryAvg": 2.22
       },
       {
         "metric": "ROE",

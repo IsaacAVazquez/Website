@@ -1,10 +1,10 @@
 {
   "symbol": "APH",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     },
     "retainedSections": [
       "profitability",
@@ -44,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3017,
-      "ttmPe": 31.61,
-      "marketCap": 179343300000,
-      "psRatio": 6.92,
-      "pbRatio": 10.47,
-      "pegRatio": 0.5
+      "ttmPe": 33.63,
+      "marketCap": 190806480000,
+      "psRatio": 7.37,
+      "pbRatio": 11.14,
+      "pegRatio": 0.54
     },
     "profitability": {
       "roe": 6.81,
@@ -5480,25 +5480,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.700000000000001,
-      "costOfEquity": 14.979999999999999,
+      "wacc": 13.639999999999999,
+      "costOfEquity": 14.84,
       "costOfDebt": 1.1900000000000002,
       "taxRate": 27,
-      "beta": 1.2637,
-      "marketCap": 179343300000
+      "beta": 1.2504,
+      "marketCap": 190806480000
     },
     "beta": {
-      "beta5y": 1.2637
+      "beta5y": 1.2504
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 64.53,
-        "high": 65.21,
-        "low": 63.905,
-        "close": 64.565,
-        "volume": 15803400
-      },
       {
         "date": "2025-12-17",
         "open": 64.73,
@@ -7506,6 +7498,14 @@
         "low": 70.61,
         "close": 73.61,
         "volume": 23306300
+      },
+      {
+        "date": "2026-12-17",
+        "open": 75.8,
+        "high": 78.12,
+        "low": 75.7,
+        "close": 77.4,
+        "volume": 21114700
       }
     ],
     "news": [
@@ -7566,19 +7566,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "77157e20-209b-33bc-b69e-3d9030d48cfc",
-        "title": "The stock market’s bulls are charged up. But this S&P 500 target is the test.",
-        "publisher": "MarketWatch",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2b8730c7-db2e-35cd-9838-28d50f21a239",
         "title": "Electronic Components & Manufacturing Stocks Q1 In Review: Plexus (NASDAQ:PLXS) Vs Peers",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/electronic-components-manufacturing-stocks-q1-033103132.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "77157e20-209b-33bc-b69e-3d9030d48cfc",
+        "title": "The stock market’s bulls are charged up. But this S&P 500 target is the test.",
+        "publisher": "MarketWatch",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/m/77157e20-209b-33bc-b69e-3d9030d48cfc/the-stock-market%E2%80%99s-bulls-are.html",
         "type": "STORY"
       },
       {
@@ -7657,18 +7657,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.83,
-        "industryAvg": 30.02
+        "value": 33.63,
+        "industryAvg": 17.64
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.97,
-        "industryAvg": 2.53
+        "value": 7.37,
+        "industryAvg": 1.07
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.55,
-        "industryAvg": 4.63
+        "value": 11.14,
+        "industryAvg": 2.66
       },
       {
         "metric": "ROE",

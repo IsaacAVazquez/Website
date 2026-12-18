@@ -1,10 +1,10 @@
 {
   "symbol": "ECL",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.3545,
-      "ttmPe": 41.05,
-      "marketCap": 84634007626,
-      "psRatio": 4.87,
-      "pbRatio": 8.12,
+      "ttmPe": 40.63,
+      "marketCap": 83762185680,
+      "psRatio": 4.82,
+      "pbRatio": 8.04,
       "pegRatio": 11.65
     },
     "profitability": {
@@ -6315,25 +6315,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.91,
-      "costOfEquity": 11.42,
+      "wacc": 10,
+      "costOfEquity": 11.53,
       "costOfDebt": 0.97,
       "taxRate": 20,
-      "beta": 0.8191,
-      "marketCap": 84634007626
+      "beta": 0.8302,
+      "marketCap": 83762185680
     },
     "beta": {
-      "beta5y": 0.8191
+      "beta5y": 0.8302
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 261.08,
-        "high": 261.25,
-        "low": 258.56,
-        "close": 259.53,
-        "volume": 1310400
-      },
       {
         "date": "2025-12-17",
         "open": 258.68,
@@ -8341,6 +8333,14 @@
         "low": 287.61,
         "close": 296.92,
         "volume": 1909700
+      },
+      {
+        "date": "2026-12-17",
+        "open": 294.43,
+        "high": 299.3,
+        "low": 291.87,
+        "close": 298.8,
+        "volume": 1025100
       }
     ],
     "news": [
@@ -8409,19 +8409,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "025a58bd-f587-3a4b-9c8e-c9f103ed0054",
-        "title": "Ecolab Life Sciences Opens New State-of-the-Art Bioprocessing Applications Laboratory in Pennsylvania, US",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/ecolab-life-sciences-opens-state-100000161.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7f8fe418-4d71-3d61-ad8f-70b39b60400b",
         "title": "Ecolab Opens New Bioprocessing Lab in Pennsylvania",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/ecolab-opens-bioprocessing-lab-pennsylvania-130414090.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "025a58bd-f587-3a4b-9c8e-c9f103ed0054",
+        "title": "Ecolab Life Sciences Opens New State-of-the-Art Bioprocessing Applications Laboratory in Pennsylvania, US",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/ecolab-life-sciences-opens-state-100000161.html",
         "type": "STORY"
       }
     ],
@@ -8491,18 +8491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 41.05,
-        "industryAvg": 16.29
+        "value": 40.63,
+        "industryAvg": 27.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.87,
-        "industryAvg": 1.09
+        "value": 4.82,
+        "industryAvg": 2.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.12,
-        "industryAvg": 2.19
+        "value": 8.04,
+        "industryAvg": 2.9
       },
       {
         "metric": "ROE",

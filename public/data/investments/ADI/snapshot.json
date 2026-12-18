@@ -1,10 +1,10 @@
 {
   "symbol": "ADI",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.2297,
-      "ttmPe": 31.95,
-      "marketCap": 157753127812,
-      "psRatio": 11.36,
-      "pbRatio": 4.7,
-      "pegRatio": 0.28
+      "ttmPe": 35.47,
+      "marketCap": 175143958504,
+      "psRatio": 12.62,
+      "pbRatio": 5.22,
+      "pegRatio": 0.31
     },
     "profitability": {
       "roe": 3.9800000000000004,
@@ -6102,25 +6102,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.63,
-      "costOfEquity": 15.43,
+      "wacc": 14.549999999999999,
+      "costOfEquity": 15.260000000000002,
       "costOfDebt": 0.97,
       "taxRate": 13,
-      "beta": 1.3195,
-      "marketCap": 157753127812
+      "beta": 1.3031,
+      "marketCap": 175143958504
     },
     "beta": {
-      "beta5y": 1.3195
+      "beta5y": 1.3031
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 280.96,
-        "high": 282,
-        "low": 277.72,
-        "close": 278.4,
-        "volume": 3625300
-      },
       {
         "date": "2025-12-17",
         "open": 279.38,
@@ -8128,6 +8120,14 @@
         "low": 330.65,
         "close": 339.24,
         "volume": 5479400
+      },
+      {
+        "date": "2026-12-17",
+        "open": 349.22,
+        "high": 363.38,
+        "low": 346.58,
+        "close": 362.86,
+        "volume": 5217700
       }
     ],
     "news": [
@@ -8180,19 +8180,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "65e9ae31-50a3-3afc-be78-09c46be08d27",
-        "title": "Analog Devices to Participate in Bernstein Strategic Decisions Conference",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/analog-devices-participate-bernstein-strategic-200000274.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e475f2ac-cd94-38a1-812b-ee573876a8ee",
         "title": "JPMorgan Reaffirms $300 Price Target for Analog Devices After Strong Q2",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/jpmorgan-reaffirms-300-price-target-082801242.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "65e9ae31-50a3-3afc-be78-09c46be08d27",
+        "title": "Analog Devices to Participate in Bernstein Strategic Decisions Conference",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/analog-devices-participate-bernstein-strategic-200000274.html",
         "type": "STORY"
       },
       {
@@ -8281,18 +8281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.95,
-        "industryAvg": 6.01
+        "value": 35.47,
+        "industryAvg": 18.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.36,
-        "industryAvg": 2.04
+        "value": 12.62,
+        "industryAvg": 9.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.7,
-        "industryAvg": 2.83
+        "value": 5.22,
+        "industryAvg": 8.33
       },
       {
         "metric": "ROE",

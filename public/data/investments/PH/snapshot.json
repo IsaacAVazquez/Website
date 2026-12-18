@@ -1,10 +1,10 @@
 {
   "symbol": "PH",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 22.1957,
-      "ttmPe": 42.06,
-      "marketCap": 117617220000,
-      "psRatio": 5.25,
-      "pbRatio": 7.37,
+      "ttmPe": 41.84,
+      "marketCap": 117014940000,
+      "psRatio": 5.22,
+      "pbRatio": 7.33,
       "pegRatio": 1.76
     },
     "profitability": {
@@ -6531,25 +6531,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.959999999999999,
-      "costOfEquity": 13.639999999999999,
+      "wacc": 12.07,
+      "costOfEquity": 13.780000000000001,
       "costOfDebt": 0.84,
       "taxRate": 22,
-      "beta": 1.0965,
-      "marketCap": 117617220000
+      "beta": 1.1155,
+      "marketCap": 117014940000
     },
     "beta": {
-      "beta5y": 1.0965
+      "beta5y": 1.1155
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 883.05,
-        "high": 885.61,
-        "low": 869.2,
-        "close": 874.49,
-        "volume": 653800
-      },
       {
         "date": "2025-12-17",
         "open": 875.53,
@@ -8557,6 +8549,14 @@
         "low": 897.07,
         "close": 912.28,
         "volume": 824000
+      },
+      {
+        "date": "2026-12-17",
+        "open": 919.53,
+        "high": 929.27,
+        "low": 913.01,
+        "close": 928.69,
+        "volume": 480900
       }
     ],
     "news": [
@@ -8585,19 +8585,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
-        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
         "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
+        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
         "type": "STORY"
       },
       {
@@ -8705,18 +8705,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 42.06,
-        "industryAvg": 25.62
+        "value": 41.84,
+        "industryAvg": 25.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.25,
-        "industryAvg": 2.24
+        "value": 5.22,
+        "industryAvg": 3.09
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.37,
-        "industryAvg": 7.61
+        "value": 7.33,
+        "industryAvg": 5.58
       },
       {
         "metric": "ROE",

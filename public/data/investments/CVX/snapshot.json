@@ -1,10 +1,10 @@
 {
   "symbol": "CVX",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
     "sections": {
-      "price": "2026-12-16"
+      "price": "2026-12-17"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 13.672,
-      "ttmPe": 14.4,
-      "marketCap": 388989853544,
+      "ttmPe": 14.39,
+      "marketCap": 388713245562,
       "psRatio": 1.72,
       "pbRatio": 2,
       "pegRatio": 0.08
@@ -5622,25 +5622,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.35,
-      "costOfEquity": 9.01,
+      "wacc": 8.33,
+      "costOfEquity": 8.99,
       "costOfDebt": 0.91,
       "taxRate": 26,
-      "beta": 0.5175,
-      "marketCap": 388989853544
+      "beta": 0.5076,
+      "marketCap": 388713245562
     },
     "beta": {
-      "beta5y": 0.5175
+      "beta5y": 0.5076
     },
     "price": [
-      {
-        "date": "2025-12-16",
-        "open": 148.54,
-        "high": 148.82,
-        "low": 146.49,
-        "close": 146.75,
-        "volume": 11290500
-      },
       {
         "date": "2025-12-17",
         "open": 147.5,
@@ -7647,7 +7639,15 @@
         "high": 193.04,
         "low": 190.45,
         "close": 192.81,
-        "volume": 10645900
+        "volume": 10680500
+      },
+      {
+        "date": "2026-12-17",
+        "open": 195.41,
+        "high": 197.4,
+        "low": 194.45,
+        "close": 196.74,
+        "volume": 7661600
       }
     ],
     "news": [
@@ -7668,19 +7668,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bbf455ff-77a4-32a7-81aa-06dd1d624504",
-        "title": "The Zacks Analyst Blog Highlights Apple, Meta Platforms, Chevron, Taylor Devices and GSI Technology",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-apple-085500208.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
         "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
         "publisher": "Zacks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bbf455ff-77a4-32a7-81aa-06dd1d624504",
+        "title": "The Zacks Analyst Blog Highlights Apple, Meta Platforms, Chevron, Taylor Devices and GSI Technology",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-apple-085500208.html",
         "type": "STORY"
       },
       {
@@ -7802,18 +7802,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.4,
-        "industryAvg": 7.58
+        "value": 14.39,
+        "industryAvg": 8.73
       },
       {
         "metric": "P/S Ratio",
         "value": 1.72,
-        "industryAvg": 0.6
+        "industryAvg": 0.86
       },
       {
         "metric": "P/B Ratio",
         "value": 2,
-        "industryAvg": 1.04
+        "industryAvg": 1.5
       },
       {
         "metric": "ROE",
