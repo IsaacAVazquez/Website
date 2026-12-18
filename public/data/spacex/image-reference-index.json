@@ -71,37 +71,6 @@
       "crew": []
     }
   },
-  "18441371-8b2e-457c-afb5-1ec1b11ab630": {
-    "launchId": "18441371-8b2e-457c-afb5-1ec1b11ab630",
-    "launchName": "Falcon 9 Block 5 | Crew-13",
-    "window": "upcoming",
-    "images": {
-      "launch": [
-        {
-          "label": "Falcon 9 Block 5 | Crew-13",
-          "localPath": "/data/spacex/images/b210241b31da2900.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon2520925_image_20220301072106.jpeg"
-        }
-      ],
-      "patch": [],
-      "rocket": [
-        {
-          "label": "Falcon 9 Block 5",
-          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
-        }
-      ],
-      "spacecraft": [],
-      "pad": [
-        {
-          "label": "Space Launch Complex 40",
-          "localPath": "/data/spacex/images/9b1f5cf5035d37b9.jpg",
-          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_80_20200803143323.jpg"
-        }
-      ],
-      "crew": []
-    }
-  },
   "204d06d4-dc38-4551-9f8b-129db30504c5": {
     "launchId": "204d06d4-dc38-4551-9f8b-129db30504c5",
     "launchName": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
@@ -1038,6 +1007,37 @@
           "label": "Falcon 9 Block 5 | OneWeb 21",
           "localPath": "/data/spacex/images/cf16114172058b43.jpg",
           "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_liftof_image_20241020164113.jpeg"
+        }
+      ],
+      "patch": [],
+      "rocket": [
+        {
+          "label": "Falcon 9 Block 5",
+          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
+        }
+      ],
+      "spacecraft": [],
+      "pad": [
+        {
+          "label": "Space Launch Complex 4E",
+          "localPath": "/data/spacex/images/b752567507d74cae.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/map_images/pad_16_20200803143532.jpg"
+        }
+      ],
+      "crew": []
+    }
+  },
+  "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03": {
+    "launchId": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
+    "launchName": "Falcon 9 Block 5 | WSF-M2 & BLAZE-2 (USSF-178)",
+    "window": "upcoming",
+    "images": {
+      "launch": [
+        {
+          "label": "Falcon 9 Block 5 | WSF-M2 & BLAZE-2 (USSF-178)",
+          "localPath": "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "remoteUrl": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/falcon_9_image_20230807133459.jpeg"
         }
       ],
       "patch": [],
