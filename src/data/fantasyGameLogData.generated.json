@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T21:18:38.219Z",
+  "generatedAt": "2026-12-18T21:14:01.450Z",
   "data": {
     "PPR": {
       "entries": [
@@ -57,9 +57,9 @@
           "name": "Brock Purdy",
           "team": "SF",
           "position": "QB",
-          "games": 12,
+          "games": 13,
           "low": 12,
-          "median": 21.6,
+          "median": 22.2,
           "average": 22.8,
           "high": 31.7
         },
@@ -97,10 +97,10 @@
           "name": "Christian McCaffrey",
           "team": "SF",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 13.6,
-          "median": 21.6,
-          "average": 21.9,
+          "median": 21.8,
+          "average": 22.3,
           "high": 46.3
         },
         {
@@ -614,16 +614,6 @@
           "high": 36.7
         },
         {
-          "name": "George Kittle",
-          "team": "SF",
-          "position": "TE",
-          "games": 13,
-          "low": 3.2,
-          "median": 14.8,
-          "average": 14.3,
-          "high": 26.2
-        },
-        {
           "name": "Sam Darnold",
           "team": "SEA",
           "position": "QB",
@@ -642,6 +632,16 @@
           "median": 12.9,
           "average": 14.3,
           "high": 29.1
+        },
+        {
+          "name": "George Kittle",
+          "team": "SF",
+          "position": "TE",
+          "games": 14,
+          "low": 3.2,
+          "median": 14.3,
+          "average": 14.2,
+          "high": 26.2
         },
         {
           "name": "Geno Smith",
@@ -694,16 +694,6 @@
           "high": 36.8
         },
         {
-          "name": "Deebo Samuel Sr.",
-          "team": "SF",
-          "position": "WR",
-          "games": 9,
-          "low": 2.5,
-          "median": 15.4,
-          "average": 13.9,
-          "high": 25.9
-        },
-        {
           "name": "Rhamondre Stevenson",
           "team": "NE",
           "position": "RB",
@@ -712,6 +702,26 @@
           "median": 14.5,
           "average": 13.9,
           "high": 42
+        },
+        {
+          "name": "Justin Herbert",
+          "team": "LAC",
+          "position": "QB",
+          "games": 13,
+          "low": 5,
+          "median": 10.4,
+          "average": 13.8,
+          "high": 32.6
+        },
+        {
+          "name": "Deebo Samuel Sr.",
+          "team": "SF",
+          "position": "WR",
+          "games": 10,
+          "low": 2.5,
+          "median": 14.8,
+          "average": 13.5,
+          "high": 25.9
         },
         {
           "name": "Omar Cooper Jr.",
@@ -744,6 +754,16 @@
           "high": 28.3
         },
         {
+          "name": "Mike Evans",
+          "team": "SF",
+          "position": "WR",
+          "games": 11,
+          "low": 2.8,
+          "median": 12.4,
+          "average": 13.2,
+          "high": 26.3
+        },
+        {
           "name": "Baker Mayfield",
           "team": "TB",
           "position": "QB",
@@ -762,16 +782,6 @@
           "median": 11.1,
           "average": 13.1,
           "high": 25.4
-        },
-        {
-          "name": "Justin Herbert",
-          "team": "LAC",
-          "position": "QB",
-          "games": 12,
-          "low": 5,
-          "median": 10.3,
-          "average": 13.1,
-          "high": 32.6
         },
         {
           "name": "Garrett Wilson",
@@ -802,16 +812,6 @@
           "median": 11.4,
           "average": 13.1,
           "high": 23.7
-        },
-        {
-          "name": "Mike Evans",
-          "team": "SF",
-          "position": "WR",
-          "games": 10,
-          "low": 2.8,
-          "median": 12.4,
-          "average": 13,
-          "high": 26.3
         },
         {
           "name": "Blake Corum",
@@ -1054,16 +1054,6 @@
           "high": 21.3
         },
         {
-          "name": "Ladd McConkey",
-          "team": "LAC",
-          "position": "WR",
-          "games": 10,
-          "low": 0,
-          "median": 11.6,
-          "average": 11.3,
-          "high": 20.7
-        },
-        {
           "name": "Tyquan Thornton",
           "team": "KC",
           "position": "WR",
@@ -1154,6 +1144,16 @@
           "high": 18.1
         },
         {
+          "name": "Ladd McConkey",
+          "team": "LAC",
+          "position": "WR",
+          "games": 11,
+          "low": 0,
+          "median": 10.6,
+          "average": 10.7,
+          "high": 20.7
+        },
+        {
           "name": "Caleb Douglas",
           "team": "MIA",
           "position": "WR",
@@ -1214,16 +1214,6 @@
           "high": 27
         },
         {
-          "name": "Omarion Hampton",
-          "team": "LAC",
-          "position": "RB",
-          "games": 13,
-          "low": 4.7,
-          "median": 8.3,
-          "average": 10.3,
-          "high": 19.9
-        },
-        {
           "name": "Tyler Allgeier",
           "team": "ARI",
           "position": "RB",
@@ -1234,14 +1224,14 @@
           "high": 36.1
         },
         {
-          "name": "Keenan Allen",
-          "team": "SF",
-          "position": "WR",
-          "games": 13,
-          "low": 1.5,
-          "median": 9.2,
-          "average": 10.1,
-          "high": 22.9
+          "name": "Omarion Hampton",
+          "team": "LAC",
+          "position": "RB",
+          "games": 14,
+          "low": 4.7,
+          "median": 8.4,
+          "average": 10.2,
+          "high": 19.9
         },
         {
           "name": "Shedeur Sanders",
@@ -1302,6 +1292,16 @@
           "median": 7.8,
           "average": 9.7,
           "high": 21.4
+        },
+        {
+          "name": "Keenan Allen",
+          "team": "SF",
+          "position": "WR",
+          "games": 14,
+          "low": 1.5,
+          "median": 8,
+          "average": 9.6,
+          "high": 22.9
         },
         {
           "name": "David Montgomery",
@@ -1874,6 +1874,16 @@
           "high": 13.6
         },
         {
+          "name": "Quentin Johnston",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": 1.6,
+          "median": 5,
+          "average": 7.2,
+          "high": 24.6
+        },
+        {
           "name": "Greg Dulcich",
           "team": "MIA",
           "position": "TE",
@@ -1994,26 +2004,6 @@
           "high": 14.6
         },
         {
-          "name": "Jordan Watkins",
-          "team": "SF",
-          "position": "WR",
-          "games": 8,
-          "low": 0,
-          "median": 6.9,
-          "average": 6.9,
-          "high": 18.6
-        },
-        {
-          "name": "Demarcus Robinson",
-          "team": "SF",
-          "position": "WR",
-          "games": 4,
-          "low": 2.6,
-          "median": 5.8,
-          "average": 6.8,
-          "high": 13
-        },
-        {
           "name": "Jahan Dotson",
           "team": "ATL",
           "position": "WR",
@@ -2032,16 +2022,6 @@
           "median": 4.5,
           "average": 6.8,
           "high": 20.3
-        },
-        {
-          "name": "Quentin Johnston",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": 1.6,
-          "median": 4.5,
-          "average": 6.8,
-          "high": 24.6
         },
         {
           "name": "Jonathon Brooks",
@@ -2214,6 +2194,16 @@
           "high": 11.7
         },
         {
+          "name": "Jordan Watkins",
+          "team": "SF",
+          "position": "WR",
+          "games": 9,
+          "low": 0,
+          "median": 6.9,
+          "average": 6.3,
+          "high": 18.6
+        },
+        {
           "name": "Josh Cameron",
           "team": "JAX",
           "position": "WR",
@@ -2304,6 +2294,16 @@
           "high": 16.9
         },
         {
+          "name": "David Njoku",
+          "team": "LAC",
+          "position": "TE",
+          "games": 7,
+          "low": 0,
+          "median": 4.4,
+          "average": 5.8,
+          "high": 10.8
+        },
+        {
           "name": "Kendre Miller",
           "team": "DAL",
           "position": "RB",
@@ -2324,6 +2324,16 @@
           "high": 22.7
         },
         {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "position": "RB",
+          "games": 14,
+          "low": 0.6,
+          "median": 4.4,
+          "average": 5.8,
+          "high": 14.6
+        },
+        {
           "name": "Austin Ekeler",
           "team": "WAS",
           "position": "RB",
@@ -2342,16 +2352,6 @@
           "median": 3.6,
           "average": 5.7,
           "high": 14.5
-        },
-        {
-          "name": "Kaelon Black",
-          "team": "SF",
-          "position": "RB",
-          "games": 13,
-          "low": 0.6,
-          "median": 4.1,
-          "average": 5.6,
-          "high": 14.6
         },
         {
           "name": "TreVeyon Henderson",
@@ -2414,6 +2414,16 @@
           "high": 11.7
         },
         {
+          "name": "Demarcus Robinson",
+          "team": "SF",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 5.2,
+          "average": 5.4,
+          "high": 13
+        },
+        {
           "name": "Ja'Kobi Lane",
           "team": "BAL",
           "position": "WR",
@@ -2472,16 +2482,6 @@
           "median": 2.2,
           "average": 5.1,
           "high": 15.9
-        },
-        {
-          "name": "David Njoku",
-          "team": "LAC",
-          "position": "TE",
-          "games": 6,
-          "low": 0,
-          "median": 4.3,
-          "average": 5,
-          "high": 10.8
         },
         {
           "name": "Evan Engram",
@@ -2614,16 +2614,6 @@
           "high": 10.5
         },
         {
-          "name": "Keaton Mitchell",
-          "team": "LAC",
-          "position": "RB",
-          "games": 12,
-          "low": 0,
-          "median": 3.4,
-          "average": 4.5,
-          "high": 13.7
-        },
-        {
           "name": "Davis Allen",
           "team": "LA",
           "position": "TE",
@@ -2632,16 +2622,6 @@
           "median": 3.1,
           "average": 4.5,
           "high": 18
-        },
-        {
-          "name": "Oronde Gadsden II",
-          "team": "LAC",
-          "position": "TE",
-          "games": 12,
-          "low": 0,
-          "median": 4.2,
-          "average": 4.5,
-          "high": 10.3
         },
         {
           "name": "Isaac TeSlaa",
@@ -2734,6 +2714,16 @@
           "high": 11.1
         },
         {
+          "name": "Keaton Mitchell",
+          "team": "LAC",
+          "position": "RB",
+          "games": 13,
+          "low": 0,
+          "median": 1.9,
+          "average": 4.3,
+          "high": 13.7
+        },
+        {
           "name": "Tyrone Tracy Jr.",
           "team": "NYG",
           "position": "RB",
@@ -2762,6 +2752,16 @@
           "median": 4,
           "average": 4.3,
           "high": 9.7
+        },
+        {
+          "name": "Oronde Gadsden II",
+          "team": "LAC",
+          "position": "TE",
+          "games": 13,
+          "low": 0,
+          "median": 3.7,
+          "average": 4.3,
+          "high": 10.3
         },
         {
           "name": "Cyrus Allen",
@@ -2804,6 +2804,16 @@
           "high": 10.4
         },
         {
+          "name": "Charlie Kolar",
+          "team": "LAC",
+          "position": "TE",
+          "games": 12,
+          "low": 0,
+          "median": 3.3,
+          "average": 4.1,
+          "high": 16.2
+        },
+        {
           "name": "George Holani",
           "team": "SEA",
           "position": "RB",
@@ -2842,16 +2852,6 @@
           "median": 2.7,
           "average": 4.1,
           "high": 10.1
-        },
-        {
-          "name": "Mac Jones",
-          "team": "SF",
-          "position": "QB",
-          "games": 4,
-          "low": -0.3,
-          "median": -0.1,
-          "average": 4.1,
-          "high": 16.8
         },
         {
           "name": "Ben Sinnott",
@@ -3204,6 +3204,16 @@
           "high": 18.1
         },
         {
+          "name": "Mac Jones",
+          "team": "SF",
+          "position": "QB",
+          "games": 5,
+          "low": -0.3,
+          "median": -0.2,
+          "average": 3.2,
+          "high": 16.8
+        },
+        {
           "name": "Jonnu Smith",
           "team": "GB",
           "position": "TE",
@@ -3252,16 +3262,6 @@
           "median": 1.7,
           "average": 3,
           "high": 8.5
-        },
-        {
-          "name": "Charlie Kolar",
-          "team": "LAC",
-          "position": "TE",
-          "games": 11,
-          "low": 0,
-          "median": 3,
-          "average": 3,
-          "high": 6.4
         },
         {
           "name": "Marvin Mims Jr.",
@@ -3334,6 +3334,16 @@
           "high": 8.7
         },
         {
+          "name": "KeAndre Lambert-Smith",
+          "team": "LAC",
+          "position": "WR",
+          "games": 7,
+          "low": 0,
+          "median": 3,
+          "average": 2.7,
+          "high": 6.2
+        },
+        {
           "name": "Dyami Brown",
           "team": "WAS",
           "position": "WR",
@@ -3382,16 +3392,6 @@
           "median": 1.9,
           "average": 2.6,
           "high": 8
-        },
-        {
-          "name": "KeAndre Lambert-Smith",
-          "team": "LAC",
-          "position": "WR",
-          "games": 6,
-          "low": 0,
-          "median": 1.7,
-          "average": 2.6,
-          "high": 6.2
         },
         {
           "name": "Eli Stowers",
@@ -3562,6 +3562,16 @@
           "median": 2,
           "average": 2.1,
           "high": 2.9
+        },
+        {
+          "name": "Derius Davis",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": -0.3,
+          "median": 0,
+          "average": 2.1,
+          "high": 14.4
         },
         {
           "name": "Emari Demercado",
@@ -4044,16 +4054,6 @@
           "high": 3.7
         },
         {
-          "name": "Derius Davis",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": -0.3,
-          "median": 0,
-          "average": 1.1,
-          "high": 8.5
-        },
-        {
           "name": "Jaylin Lane",
           "team": "WAS",
           "position": "WR",
@@ -4244,6 +4244,16 @@
           "high": 2.8
         },
         {
+          "name": "Jordan James",
+          "team": "SF",
+          "position": "RB",
+          "games": 11,
+          "low": 0,
+          "median": 0,
+          "average": 0.7,
+          "high": 2.7
+        },
+        {
           "name": "Nicholas Singleton",
           "team": "TEN",
           "position": "RB",
@@ -4292,16 +4302,6 @@
           "median": 0,
           "average": 0.6,
           "high": 3.2
-        },
-        {
-          "name": "Jordan James",
-          "team": "SF",
-          "position": "RB",
-          "games": 10,
-          "low": 0,
-          "median": 0,
-          "average": 0.6,
-          "high": 2.7
         },
         {
           "name": "David Moore",
@@ -4707,7 +4707,7 @@
       "season": 2026,
       "seasonType": "REG",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-      "throughWeek": 14
+      "throughWeek": 15
     },
     "HALF_PPR": {
       "entries": [
@@ -4735,9 +4735,9 @@
           "name": "Brock Purdy",
           "team": "SF",
           "position": "QB",
-          "games": 12,
+          "games": 13,
           "low": 12,
-          "median": 21.6,
+          "median": 22.2,
           "average": 22.8,
           "high": 31.7
         },
@@ -4795,10 +4795,10 @@
           "name": "Christian McCaffrey",
           "team": "SF",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 11.3,
-          "median": 19,
-          "average": 19.8,
+          "median": 19.3,
+          "average": 20.1,
           "high": 44.3
         },
         {
@@ -5222,6 +5222,16 @@
           "high": 27.3
         },
         {
+          "name": "Justin Herbert",
+          "team": "LAC",
+          "position": "QB",
+          "games": 13,
+          "low": 5,
+          "median": 10.4,
+          "average": 13.8,
+          "high": 32.6
+        },
+        {
           "name": "Zay Flowers",
           "team": "BAL",
           "position": "WR",
@@ -5280,16 +5290,6 @@
           "median": 11.9,
           "average": 13.2,
           "high": 28.2
-        },
-        {
-          "name": "Justin Herbert",
-          "team": "LAC",
-          "position": "QB",
-          "games": 12,
-          "low": 5,
-          "median": 10.3,
-          "average": 13.1,
-          "high": 32.6
         },
         {
           "name": "Trey McBride",
@@ -5465,9 +5465,9 @@
           "name": "George Kittle",
           "team": "SF",
           "position": "TE",
-          "games": 13,
+          "games": 14,
           "low": 2.2,
-          "median": 12.5,
+          "median": 12.2,
           "average": 12.1,
           "high": 23.2
         },
@@ -5495,10 +5495,10 @@
           "name": "Deebo Samuel Sr.",
           "team": "SF",
           "position": "WR",
-          "games": 9,
+          "games": 10,
           "low": 1.5,
-          "median": 13.9,
-          "average": 12,
+          "median": 12.5,
+          "average": 11.6,
           "high": 24.4
         },
         {
@@ -5532,6 +5532,16 @@
           "high": 23.6
         },
         {
+          "name": "Mike Evans",
+          "team": "SF",
+          "position": "WR",
+          "games": 11,
+          "low": 2.3,
+          "median": 10.9,
+          "average": 11.2,
+          "high": 22.8
+        },
+        {
           "name": "Omar Cooper Jr.",
           "team": "NYJ",
           "position": "WR",
@@ -5560,16 +5570,6 @@
           "median": 9.1,
           "average": 11,
           "high": 22.4
-        },
-        {
-          "name": "Mike Evans",
-          "team": "SF",
-          "position": "WR",
-          "games": 10,
-          "low": 2.3,
-          "median": 10.5,
-          "average": 11,
-          "high": 22.8
         },
         {
           "name": "Chase Brown",
@@ -5812,16 +5812,6 @@
           "high": 20.6
         },
         {
-          "name": "Omarion Hampton",
-          "team": "LAC",
-          "position": "RB",
-          "games": 13,
-          "low": 3.7,
-          "median": 8.3,
-          "average": 9.7,
-          "high": 18.9
-        },
-        {
           "name": "Braelon Allen",
           "team": "NYJ",
           "position": "RB",
@@ -5832,14 +5822,14 @@
           "high": 22.3
         },
         {
-          "name": "Ladd McConkey",
+          "name": "Omarion Hampton",
           "team": "LAC",
-          "position": "WR",
-          "games": 10,
-          "low": 0,
-          "median": 9.6,
+          "position": "RB",
+          "games": 14,
+          "low": 3.7,
+          "median": 7.5,
           "average": 9.5,
-          "high": 18.2
+          "high": 18.9
         },
         {
           "name": "Tyler Allgeier",
@@ -5930,6 +5920,16 @@
           "median": 8.5,
           "average": 8.9,
           "high": 23.3
+        },
+        {
+          "name": "Ladd McConkey",
+          "team": "LAC",
+          "position": "WR",
+          "games": 11,
+          "low": 0,
+          "median": 8.6,
+          "average": 8.9,
+          "high": 18.2
         },
         {
           "name": "Emeka Egbuka",
@@ -6092,16 +6092,6 @@
           "high": 13
         },
         {
-          "name": "Keenan Allen",
-          "team": "SF",
-          "position": "WR",
-          "games": 13,
-          "low": 1,
-          "median": 6.2,
-          "average": 7.8,
-          "high": 19.4
-        },
-        {
           "name": "DeMario Douglas",
           "team": "NE",
           "position": "WR",
@@ -6230,6 +6220,16 @@
           "median": 6,
           "average": 7.5,
           "high": 16.4
+        },
+        {
+          "name": "Keenan Allen",
+          "team": "SF",
+          "position": "WR",
+          "games": 14,
+          "low": 1,
+          "median": 5.8,
+          "average": 7.4,
+          "high": 19.4
         },
         {
           "name": "Mack Hollins",
@@ -6552,6 +6552,16 @@
           "high": 13.7
         },
         {
+          "name": "Quentin Johnston",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": 1.1,
+          "median": 4.5,
+          "average": 6.1,
+          "high": 22.1
+        },
+        {
           "name": "Jack Bech",
           "team": "LV",
           "position": "WR",
@@ -6662,16 +6672,6 @@
           "high": 10.9
         },
         {
-          "name": "Jordan Watkins",
-          "team": "SF",
-          "position": "WR",
-          "games": 8,
-          "low": 0,
-          "median": 5.7,
-          "average": 5.9,
-          "high": 16.6
-        },
-        {
           "name": "Kalif Raymond",
           "team": "CHI",
           "position": "WR",
@@ -6692,16 +6692,6 @@
           "high": 16.2
         },
         {
-          "name": "Quentin Johnston",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": 1.1,
-          "median": 3.7,
-          "average": 5.8,
-          "high": 22.1
-        },
-        {
           "name": "AJ Barner",
           "team": "SEA",
           "position": "TE",
@@ -6720,16 +6710,6 @@
           "median": 4.8,
           "average": 5.8,
           "high": 20.2
-        },
-        {
-          "name": "Demarcus Robinson",
-          "team": "SF",
-          "position": "WR",
-          "games": 4,
-          "low": 2.1,
-          "median": 4.3,
-          "average": 5.7,
-          "high": 12
         },
         {
           "name": "Rico Dowdle",
@@ -6832,6 +6812,16 @@
           "high": 16.8
         },
         {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "position": "RB",
+          "games": 14,
+          "low": 0.6,
+          "median": 3.9,
+          "average": 5.5,
+          "high": 13.6
+        },
+        {
           "name": "Tyler Higbee",
           "team": "LA",
           "position": "TE",
@@ -6882,6 +6872,16 @@
           "high": 11.2
         },
         {
+          "name": "Jordan Watkins",
+          "team": "SF",
+          "position": "WR",
+          "games": 9,
+          "low": 0,
+          "median": 5.4,
+          "average": 5.4,
+          "high": 16.6
+        },
+        {
           "name": "Savion Williams",
           "team": "GB",
           "position": "WR",
@@ -6920,16 +6920,6 @@
           "median": 4.1,
           "average": 5.3,
           "high": 16.2
-        },
-        {
-          "name": "Kaelon Black",
-          "team": "SF",
-          "position": "RB",
-          "games": 13,
-          "low": 0.6,
-          "median": 3.6,
-          "average": 5.3,
-          "high": 13.6
         },
         {
           "name": "Kimani Vidal",
@@ -7102,6 +7092,26 @@
           "high": 6.3
         },
         {
+          "name": "Demarcus Robinson",
+          "team": "SF",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 3.7,
+          "average": 4.5,
+          "high": 12
+        },
+        {
+          "name": "David Njoku",
+          "team": "LAC",
+          "position": "TE",
+          "games": 7,
+          "low": 0,
+          "median": 3.4,
+          "average": 4.5,
+          "high": 8.8
+        },
+        {
           "name": "Ja'Kobi Lane",
           "team": "BAL",
           "position": "WR",
@@ -7180,16 +7190,6 @@
           "median": 2.7,
           "average": 4.1,
           "high": 13.7
-        },
-        {
-          "name": "Mac Jones",
-          "team": "SF",
-          "position": "QB",
-          "games": 4,
-          "low": -0.3,
-          "median": -0.1,
-          "average": 4.1,
-          "high": 16.8
         },
         {
           "name": "Efton Chism III",
@@ -7312,16 +7312,6 @@
           "high": 9.9
         },
         {
-          "name": "David Njoku",
-          "team": "LAC",
-          "position": "TE",
-          "games": 6,
-          "low": 0,
-          "median": 3.3,
-          "average": 3.8,
-          "high": 8.3
-        },
-        {
           "name": "Rashid Shaheed",
           "team": "SEA",
           "position": "WR",
@@ -7382,16 +7372,6 @@
           "high": 8.5
         },
         {
-          "name": "Keaton Mitchell",
-          "team": "LAC",
-          "position": "RB",
-          "games": 12,
-          "low": 0,
-          "median": 2.5,
-          "average": 3.7,
-          "high": 12.2
-        },
-        {
           "name": "Brian Thomas Jr.",
           "team": "JAX",
           "position": "WR",
@@ -7442,16 +7422,6 @@
           "high": 9.4
         },
         {
-          "name": "Oronde Gadsden II",
-          "team": "LAC",
-          "position": "TE",
-          "games": 12,
-          "low": 0,
-          "median": 3,
-          "average": 3.6,
-          "high": 9.3
-        },
-        {
           "name": "Gavin Bartholomew",
           "team": "MIN",
           "position": "TE",
@@ -7470,6 +7440,16 @@
           "median": 3.5,
           "average": 3.5,
           "high": 6.9
+        },
+        {
+          "name": "Keaton Mitchell",
+          "team": "LAC",
+          "position": "RB",
+          "games": 13,
+          "low": 0,
+          "median": 1.4,
+          "average": 3.5,
+          "high": 12.2
         },
         {
           "name": "Isaiah Williams",
@@ -7550,6 +7530,16 @@
           "median": 2.8,
           "average": 3.4,
           "high": 8.3
+        },
+        {
+          "name": "Oronde Gadsden II",
+          "team": "LAC",
+          "position": "TE",
+          "games": 13,
+          "low": 0,
+          "median": 2.7,
+          "average": 3.4,
+          "high": 9.3
         },
         {
           "name": "Nate Boerkircher",
@@ -7682,6 +7672,16 @@
           "high": 15.3
         },
         {
+          "name": "Mac Jones",
+          "team": "SF",
+          "position": "QB",
+          "games": 5,
+          "low": -0.3,
+          "median": -0.2,
+          "average": 3.2,
+          "high": 16.8
+        },
+        {
           "name": "Xavier Restrepo",
           "team": "TEN",
           "position": "WR",
@@ -7720,6 +7720,16 @@
           "median": 2,
           "average": 3.1,
           "high": 12.1
+        },
+        {
+          "name": "Charlie Kolar",
+          "team": "LAC",
+          "position": "TE",
+          "games": 12,
+          "low": 0,
+          "median": 2.5,
+          "average": 3.1,
+          "high": 13.7
         },
         {
           "name": "Myles Price",
@@ -8012,16 +8022,6 @@
           "high": 8.1
         },
         {
-          "name": "Charlie Kolar",
-          "team": "LAC",
-          "position": "TE",
-          "games": 11,
-          "low": 0,
-          "median": 2.5,
-          "average": 2.2,
-          "high": 4.9
-        },
-        {
           "name": "Xavier Smith",
           "team": "LA",
           "position": "WR",
@@ -8122,6 +8122,16 @@
           "high": 7.2
         },
         {
+          "name": "KeAndre Lambert-Smith",
+          "team": "LAC",
+          "position": "WR",
+          "games": 7,
+          "low": 0,
+          "median": 2.5,
+          "average": 2.1,
+          "high": 5.5
+        },
+        {
           "name": "Dyami Brown",
           "team": "WAS",
           "position": "WR",
@@ -8130,16 +8140,6 @@
           "median": 0.9,
           "average": 2,
           "high": 8
-        },
-        {
-          "name": "KeAndre Lambert-Smith",
-          "team": "LAC",
-          "position": "WR",
-          "games": 6,
-          "low": 0,
-          "median": 1.4,
-          "average": 2,
-          "high": 5.5
         },
         {
           "name": "Eli Stowers",
@@ -8210,6 +8210,16 @@
           "median": 0,
           "average": 1.8,
           "high": 7.4
+        },
+        {
+          "name": "Derius Davis",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": -0.3,
+          "median": 0,
+          "average": 1.8,
+          "high": 12.4
         },
         {
           "name": "Troy Franklin",
@@ -8722,16 +8732,6 @@
           "high": 1.6
         },
         {
-          "name": "Derius Davis",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": -0.3,
-          "median": 0,
-          "average": 0.9,
-          "high": 8
-        },
-        {
           "name": "Jaylin Lane",
           "team": "WAS",
           "position": "WR",
@@ -8882,6 +8882,16 @@
           "high": 6.3
         },
         {
+          "name": "Jordan James",
+          "team": "SF",
+          "position": "RB",
+          "games": 11,
+          "low": 0,
+          "median": 0,
+          "average": 0.7,
+          "high": 2.2
+        },
+        {
           "name": "Brady Russell",
           "team": "SEA",
           "position": "RB",
@@ -8920,16 +8930,6 @@
           "median": 0,
           "average": 0.6,
           "high": 2.3
-        },
-        {
-          "name": "Jordan James",
-          "team": "SF",
-          "position": "RB",
-          "games": 10,
-          "low": 0,
-          "median": 0,
-          "average": 0.6,
-          "high": 2.2
         },
         {
           "name": "LeQuint Allen Jr.",
@@ -9415,7 +9415,7 @@
       "season": 2026,
       "seasonType": "REG",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-      "throughWeek": 14
+      "throughWeek": 15
     },
     "STANDARD": {
       "entries": [
@@ -9443,9 +9443,9 @@
           "name": "Brock Purdy",
           "team": "SF",
           "position": "QB",
-          "games": 12,
+          "games": 13,
           "low": 12,
-          "median": 21.6,
+          "median": 22.2,
           "average": 22.8,
           "high": 31.7
         },
@@ -9573,10 +9573,10 @@
           "name": "Christian McCaffrey",
           "team": "SF",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 8.8,
-          "median": 16,
-          "average": 17.7,
+          "median": 16.8,
+          "average": 17.9,
           "high": 42.3
         },
         {
@@ -9810,6 +9810,16 @@
           "high": 31.4
         },
         {
+          "name": "Justin Herbert",
+          "team": "LAC",
+          "position": "QB",
+          "games": 13,
+          "low": 5,
+          "median": 10.4,
+          "average": 13.8,
+          "high": 32.6
+        },
+        {
           "name": "Derrick Henry",
           "team": "BAL",
           "position": "RB",
@@ -9848,16 +9858,6 @@
           "median": 10.8,
           "average": 13.2,
           "high": 26.7
-        },
-        {
-          "name": "Justin Herbert",
-          "team": "LAC",
-          "position": "QB",
-          "games": 12,
-          "low": 5,
-          "median": 10.3,
-          "average": 13.1,
-          "high": 32.6
         },
         {
           "name": "Malik Willis",
@@ -10230,16 +10230,6 @@
           "high": 14.2
         },
         {
-          "name": "Deebo Samuel Sr.",
-          "team": "SF",
-          "position": "WR",
-          "games": 9,
-          "low": 0.5,
-          "median": 10.9,
-          "average": 10.1,
-          "high": 22.9
-        },
-        {
           "name": "Nico Collins",
           "team": "HOU",
           "position": "WR",
@@ -10273,9 +10263,9 @@
           "name": "George Kittle",
           "team": "SF",
           "position": "TE",
-          "games": 13,
+          "games": 14,
           "low": 1.2,
-          "median": 11.5,
+          "median": 10.7,
           "average": 10,
           "high": 20.2
         },
@@ -10288,6 +10278,16 @@
           "median": 6.4,
           "average": 9.8,
           "high": 24.2
+        },
+        {
+          "name": "Deebo Samuel Sr.",
+          "team": "SF",
+          "position": "WR",
+          "games": 10,
+          "low": 0.5,
+          "median": 9.6,
+          "average": 9.7,
+          "high": 22.9
         },
         {
           "name": "Emanuel Wilson",
@@ -10340,23 +10340,13 @@
           "high": 15.7
         },
         {
-          "name": "Omarion Hampton",
-          "team": "LAC",
-          "position": "RB",
-          "games": 13,
-          "low": 2.7,
-          "median": 8.3,
-          "average": 9.1,
-          "high": 17.9
-        },
-        {
           "name": "Mike Evans",
           "team": "SF",
           "position": "WR",
-          "games": 10,
+          "games": 11,
           "low": 1.8,
-          "median": 8.5,
-          "average": 9,
+          "median": 9.4,
+          "average": 9.1,
           "high": 19.3
         },
         {
@@ -10438,6 +10428,16 @@
           "median": 6.3,
           "average": 8.7,
           "high": 24.9
+        },
+        {
+          "name": "Omarion Hampton",
+          "team": "LAC",
+          "position": "RB",
+          "games": 14,
+          "low": 2.7,
+          "median": 7.2,
+          "average": 8.7,
+          "high": 17.9
         },
         {
           "name": "Saquon Barkley",
@@ -10600,16 +10600,6 @@
           "high": 18.8
         },
         {
-          "name": "Ladd McConkey",
-          "team": "LAC",
-          "position": "WR",
-          "games": 10,
-          "low": 0,
-          "median": 7.6,
-          "average": 7.7,
-          "high": 15.7
-        },
-        {
           "name": "Jordan Mason",
           "team": "MIN",
           "position": "RB",
@@ -10678,6 +10668,16 @@
           "median": 2.7,
           "average": 7.2,
           "high": 23.4
+        },
+        {
+          "name": "Ladd McConkey",
+          "team": "LAC",
+          "position": "WR",
+          "games": 11,
+          "low": 0,
+          "median": 6.6,
+          "average": 7.1,
+          "high": 15.7
         },
         {
           "name": "Jeremiyah Love",
@@ -11030,16 +11030,6 @@
           "high": 9.6
         },
         {
-          "name": "Keenan Allen",
-          "team": "SF",
-          "position": "WR",
-          "games": 13,
-          "low": 0.5,
-          "median": 3.8,
-          "average": 5.5,
-          "high": 15.9
-        },
-        {
           "name": "Antonio Williams",
           "team": "WAS",
           "position": "WR",
@@ -11140,6 +11130,26 @@
           "high": 14.4
         },
         {
+          "name": "Kaelon Black",
+          "team": "SF",
+          "position": "RB",
+          "games": 14,
+          "low": 0.6,
+          "median": 3.4,
+          "average": 5.3,
+          "high": 12.6
+        },
+        {
+          "name": "Keenan Allen",
+          "team": "SF",
+          "position": "WR",
+          "games": 14,
+          "low": 0.5,
+          "median": 3.5,
+          "average": 5.2,
+          "high": 15.9
+        },
+        {
           "name": "Hunter Henry",
           "team": "NE",
           "position": "TE",
@@ -11220,16 +11230,6 @@
           "high": 20
         },
         {
-          "name": "Kaelon Black",
-          "team": "SF",
-          "position": "RB",
-          "games": 13,
-          "low": 0.6,
-          "median": 3.1,
-          "average": 5,
-          "high": 12.6
-        },
-        {
           "name": "Jadarian Price",
           "team": "SEA",
           "position": "RB",
@@ -11248,6 +11248,16 @@
           "median": 1.9,
           "average": 4.9,
           "high": 14.7
+        },
+        {
+          "name": "Quentin Johnston",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": 0.6,
+          "median": 3.7,
+          "average": 4.9,
+          "high": 19.6
         },
         {
           "name": "Jordan Addison",
@@ -11300,16 +11310,6 @@
           "high": 12.1
         },
         {
-          "name": "Jordan Watkins",
-          "team": "SF",
-          "position": "WR",
-          "games": 8,
-          "low": 0,
-          "median": 4.4,
-          "average": 4.9,
-          "high": 14.6
-        },
-        {
           "name": "Cooper Kupp",
           "team": "SEA",
           "position": "WR",
@@ -11328,16 +11328,6 @@
           "median": 3.8,
           "average": 4.8,
           "high": 11.7
-        },
-        {
-          "name": "Quentin Johnston",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": 0.6,
-          "median": 3,
-          "average": 4.8,
-          "high": 19.6
         },
         {
           "name": "TreVeyon Henderson",
@@ -11430,16 +11420,6 @@
           "high": 10.7
         },
         {
-          "name": "Demarcus Robinson",
-          "team": "SF",
-          "position": "WR",
-          "games": 4,
-          "low": 1.6,
-          "median": 2.8,
-          "average": 4.5,
-          "high": 11
-        },
-        {
           "name": "Rico Dowdle",
           "team": "PIT",
           "position": "RB",
@@ -11498,6 +11478,16 @@
           "median": 3.8,
           "average": 4.5,
           "high": 11.6
+        },
+        {
+          "name": "Jordan Watkins",
+          "team": "SF",
+          "position": "WR",
+          "games": 9,
+          "low": 0,
+          "median": 3.9,
+          "average": 4.5,
+          "high": 14.6
         },
         {
           "name": "Dalton Schultz",
@@ -11648,16 +11638,6 @@
           "median": 2.9,
           "average": 4.1,
           "high": 8.4
-        },
-        {
-          "name": "Mac Jones",
-          "team": "SF",
-          "position": "QB",
-          "games": 4,
-          "low": -0.3,
-          "median": -0.1,
-          "average": 4.1,
-          "high": 16.8
         },
         {
           "name": "Austin Ekeler",
@@ -11820,6 +11800,16 @@
           "high": 10.1
         },
         {
+          "name": "Demarcus Robinson",
+          "team": "SF",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 2.2,
+          "average": 3.6,
+          "high": 11
+        },
+        {
           "name": "Salvon Ahmed",
           "team": "CHI",
           "position": "RB",
@@ -11920,6 +11910,16 @@
           "high": 9.2
         },
         {
+          "name": "Mac Jones",
+          "team": "SF",
+          "position": "QB",
+          "games": 5,
+          "low": -0.3,
+          "median": -0.2,
+          "average": 3.2,
+          "high": 16.8
+        },
+        {
           "name": "Chris Moore",
           "team": "BAL",
           "position": "WR",
@@ -11928,6 +11928,16 @@
           "median": 2.9,
           "average": 3.1,
           "high": 6.4
+        },
+        {
+          "name": "David Njoku",
+          "team": "LAC",
+          "position": "TE",
+          "games": 7,
+          "low": 0,
+          "median": 2.4,
+          "average": 3.1,
+          "high": 6.8
         },
         {
           "name": "Kaleb Johnson",
@@ -12170,16 +12180,6 @@
           "high": 11.3
         },
         {
-          "name": "Keaton Mitchell",
-          "team": "LAC",
-          "position": "RB",
-          "games": 12,
-          "low": 0,
-          "median": 1.6,
-          "average": 2.8,
-          "high": 10.7
-        },
-        {
           "name": "Sione Vaki",
           "team": "DET",
           "position": "RB",
@@ -12270,6 +12270,16 @@
           "high": 7.5
         },
         {
+          "name": "Keaton Mitchell",
+          "team": "LAC",
+          "position": "RB",
+          "games": 13,
+          "low": 0,
+          "median": 0.9,
+          "average": 2.7,
+          "high": 10.7
+        },
+        {
           "name": "George Holani",
           "team": "SEA",
           "position": "RB",
@@ -12278,16 +12288,6 @@
           "median": 2,
           "average": 2.7,
           "high": 8
-        },
-        {
-          "name": "Oronde Gadsden II",
-          "team": "LAC",
-          "position": "TE",
-          "games": 12,
-          "low": 0,
-          "median": 1.7,
-          "average": 2.7,
-          "high": 8.3
         },
         {
           "name": "Gunnar Helm",
@@ -12400,16 +12400,6 @@
           "high": 9.6
         },
         {
-          "name": "David Njoku",
-          "team": "LAC",
-          "position": "TE",
-          "games": 6,
-          "low": 0,
-          "median": 2.3,
-          "average": 2.5,
-          "high": 5.8
-        },
-        {
           "name": "Nate Adkins",
           "team": "DEN",
           "position": "TE",
@@ -12418,6 +12408,16 @@
           "median": 0.5,
           "average": 2.5,
           "high": 9.8
+        },
+        {
+          "name": "Oronde Gadsden II",
+          "team": "LAC",
+          "position": "TE",
+          "games": 13,
+          "low": 0,
+          "median": 1.7,
+          "average": 2.5,
+          "high": 8.3
         },
         {
           "name": "Calvin Ridley",
@@ -12548,6 +12548,16 @@
           "median": 1.6,
           "average": 2.2,
           "high": 5.8
+        },
+        {
+          "name": "Charlie Kolar",
+          "team": "LAC",
+          "position": "TE",
+          "games": 12,
+          "low": 0,
+          "median": 1.6,
+          "average": 2.2,
+          "high": 11.2
         },
         {
           "name": "Chris Brooks",
@@ -12820,6 +12830,16 @@
           "high": 6.9
         },
         {
+          "name": "Derius Davis",
+          "team": "LAC",
+          "position": "WR",
+          "games": 13,
+          "low": -0.3,
+          "median": 0,
+          "average": 1.5,
+          "high": 10.4
+        },
+        {
           "name": "Lan Larison",
           "team": "NE",
           "position": "RB",
@@ -12838,6 +12858,16 @@
           "median": 0.6,
           "average": 1.5,
           "high": 4.9
+        },
+        {
+          "name": "KeAndre Lambert-Smith",
+          "team": "LAC",
+          "position": "WR",
+          "games": 7,
+          "low": 0,
+          "median": 1.2,
+          "average": 1.5,
+          "high": 5
         },
         {
           "name": "Andrew Armstrong",
@@ -12870,16 +12900,6 @@
           "high": 6.5
         },
         {
-          "name": "Charlie Kolar",
-          "team": "LAC",
-          "position": "TE",
-          "games": 11,
-          "low": 0,
-          "median": 1.6,
-          "average": 1.4,
-          "high": 3.4
-        },
-        {
           "name": "Emari Demercado",
           "team": "HOU",
           "position": "RB",
@@ -12908,16 +12928,6 @@
           "median": 0.4,
           "average": 1.4,
           "high": 5.7
-        },
-        {
-          "name": "KeAndre Lambert-Smith",
-          "team": "LAC",
-          "position": "WR",
-          "games": 6,
-          "low": 0,
-          "median": 0.6,
-          "average": 1.4,
-          "high": 5
         },
         {
           "name": "Eli Stowers",
@@ -13320,16 +13330,6 @@
           "high": 2.6
         },
         {
-          "name": "Derius Davis",
-          "team": "LAC",
-          "position": "WR",
-          "games": 12,
-          "low": -0.3,
-          "median": 0,
-          "average": 0.8,
-          "high": 7.5
-        },
-        {
           "name": "Jonathan Mingo",
           "team": "DAL",
           "position": "WR",
@@ -13490,6 +13490,16 @@
           "high": 1
         },
         {
+          "name": "Jordan James",
+          "team": "SF",
+          "position": "RB",
+          "games": 11,
+          "low": 0,
+          "median": 0,
+          "average": 0.6,
+          "high": 2
+        },
+        {
           "name": "Mark Redman",
           "team": "GB",
           "position": "TE",
@@ -13578,16 +13588,6 @@
           "median": 0.4,
           "average": 0.5,
           "high": 1.1
-        },
-        {
-          "name": "Jordan James",
-          "team": "SF",
-          "position": "RB",
-          "games": 10,
-          "low": 0,
-          "median": 0,
-          "average": 0.5,
-          "high": 1.7
         },
         {
           "name": "Nicholas Singleton",
@@ -14123,7 +14123,7 @@
       "season": 2026,
       "seasonType": "REG",
       "sourceUrl": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv",
-      "throughWeek": 14
+      "throughWeek": 15
     }
   }
 }
