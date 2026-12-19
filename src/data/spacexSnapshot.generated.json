@@ -1,85 +1,85 @@
 {
-  "generatedAt": "2026-12-19T00:44:11.169Z",
+  "generatedAt": "2026-12-19T15:04:54.216Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 759,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T08:53:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null
-      }
-    },
-    "nextLaunch": {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T08:53:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null
-      }
-    },
-    "fallbackLaunch": {
-      "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
-      "name": "USSF-491",
-      "flightNumber": 757,
-      "upcoming": false,
-      "success": true,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-17T06:19:16Z",
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-20T20:45:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2lgXAnpmAebLqr",
-        "article": "https://www.spacex.com/launches/ussf491",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "article": "https://www.spacex.com/launches/sl-15-21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      }
+    },
+    "nextLaunch": {
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 759,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-20T20:45:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "article": "https://www.spacex.com/launches/sl-15-21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      }
+    },
+    "fallbackLaunch": {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": false,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T11:18:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
@@ -89,13 +89,13 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "135",
+        "value": "134",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
         "id": "past",
         "label": "Completed archive",
-        "value": "757",
+        "value": "758",
         "description": "historical SpaceX launches available from the active provider"
       },
       {
@@ -111,36 +111,9 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-19T00:44:05.518Z"
+    "generatedAt": "2026-12-19T15:04:50.483Z"
   },
   "upcomingLaunches": [
-    {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T08:53:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null
-      }
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Starlink Group 15-21",
@@ -216,8 +189,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://starlink.com",
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       }
@@ -277,33 +250,6 @@
       }
     },
     {
-      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
-      "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 769,
-      "upcoming": true,
-      "success": null,
-      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Launch Complex 39A Starship Pad",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": null,
-      "coreCount": 2,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      }
-    },
-    {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
       "flightNumber": 769,
@@ -327,6 +273,33 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
+        "presskit": null
+      }
+    },
+    {
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 769,
+      "upcoming": true,
+      "success": null,
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": null,
+      "coreCount": 2,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null
       }
     },
@@ -761,9 +734,63 @@
         "wikipedia": "https://en.wikipedia.org/wiki/Cape_Canaveral_Air_Force_Station_Space_Launch_Complex_40",
         "presskit": null
       }
+    },
+    {
+      "id": "d89815f1-7cc8-4dad-b3c4-5db80a9f4c01",
+      "name": "Bandwagon 6 (Dedicated Mid-Inclination Rideshare)",
+      "flightNumber": 782,
+      "upcoming": true,
+      "success": null,
+      "details": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
+      "dateUtc": "2027-04-30T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/6337115b056501f2.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
+        "presskit": null
+      }
     }
   ],
   "pastLaunches": [
+    {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": false,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T11:18:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "presskit": null
+      }
+    },
     {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "USSF-491",
@@ -832,15 +859,15 @@
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
+      "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
-        "article": "https://www.spacex.com/launches/nrol53",
+        "webcast": null,
+        "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
         "presskit": null
       }
@@ -1384,64 +1411,37 @@
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
         "presskit": null
       }
-    },
-    {
-      "id": "67213393-7983-4c06-8b44-b8c785a5ed79",
-      "name": "Transporter 18 (Dedicated SSO Rideshare)",
-      "flightNumber": 734,
-      "upcoming": false,
-      "success": true,
-      "details": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
-      "dateUtc": "2026-10-01T18:32:00Z",
+    }
+  ],
+  "launchDetails": {
+    "3cdb9dee-b5cb-406c-bbd1-06a219930fb7": {
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 759,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-20T20:45:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
-        "presskit": null
-      }
-    }
-  ],
-  "launchDetails": {
-    "9b9db235-8ffb-4569-b09b-0e852ad231a0": {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T08:53:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "article": "https://www.spacex.com/launches/sl-15-21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 8700,
+      "window": 14400,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -1459,28 +1459,29 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/b317ff9ea04bd623.png"
         ]
       },
       "launchpad": {
-        "id": "80",
-        "name": "Space Launch Complex 40",
-        "fullName": "Space Launch Complex 40",
-        "locality": "Cape Canaveral SFS, FL, USA",
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
         "region": null,
-        "timezone": "America/New_York",
+        "timezone": "America/Los_Angeles",
         "status": null,
-        "details": "",
-        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "7642",
-          "name": "Amazon Leo (LF-04)",
+          "id": "7881",
+          "name": "Starlink Group 15-21",
           "type": "Communications",
           "customers": [
-            "Amazon Leo"
+            "SpaceX"
           ],
           "manufacturers": [
             "SpaceX"
@@ -1497,14 +1498,14 @@
       "capsules": [],
       "cores": [
         {
-          "id": "123",
-          "serial": "B1080",
-          "flight": 30,
+          "id": "196",
+          "serial": "B1095",
+          "flight": 10,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "A Shortfall of Gravitas",
+          "landpadName": "Of Course I Still Love You",
           "landpadLocation": null
         }
       ],
@@ -1550,7 +1551,7 @@
           "event": "Liftoff"
         },
         {
-          "label": "T+1:13",
+          "label": "T+1:08",
           "event": "Max-Q"
         },
         {
@@ -1558,56 +1559,48 @@
           "event": "MECO"
         },
         {
-          "label": "T+2:30",
+          "label": "T+2:29",
           "event": "Stage 2 Separation"
         },
         {
-          "label": "T+2:37",
+          "label": "T+2:36",
           "event": "SES-1"
         },
         {
-          "label": "T+3:22",
+          "label": "T+2:58",
           "event": "Fairing Separation"
         },
         {
-          "label": "T+3:25",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:02",
+          "label": "T+6:01",
           "event": "Entry Burn Startup"
         },
         {
-          "label": "T+6:30",
+          "label": "T+6:24",
           "event": "Entry Burn Shutdown"
         },
         {
-          "label": "T+7:59",
+          "label": "T+7:58",
           "event": "Stage 1 Landing Burn"
         },
         {
-          "label": "T+8:24",
+          "label": "T+8:21",
           "event": "Stage 1 Landing"
         },
         {
-          "label": "T+8:30",
+          "label": "T+8:39",
           "event": "SECO-1"
         },
         {
-          "label": "T+52:49",
+          "label": "T+53:03",
           "event": "SES-2"
         },
         {
-          "label": "T+52:52",
+          "label": "T+53:05",
           "event": "SECO-2"
         },
         {
-          "label": "T+58:27",
-          "event": "Payload Deployment Sequence Start"
-        },
-        {
-          "label": "T+1:06:07",
-          "event": "Payload Deployment Sequence End"
+          "label": "T+1:01:55",
+          "event": "Starlink Deployment"
         }
       ]
     },
@@ -1990,6 +1983,393 @@
       ],
       "timeline": []
     },
+    "9b9db235-8ffb-4569-b09b-0e852ad231a0": {
+      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
+      "name": "Amazon Leo (LF-04)",
+      "flightNumber": 758,
+      "upcoming": false,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2026-12-19T11:18:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 24,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
+        "article": "https://www.spacex.com/launches/lf-04",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 8640,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "80",
+        "name": "Space Launch Complex 40",
+        "fullName": "Space Launch Complex 40",
+        "locality": "Cape Canaveral SFS, FL, USA",
+        "region": null,
+        "timezone": "America/New_York",
+        "status": null,
+        "details": "",
+        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7642",
+          "name": "Amazon Leo (LF-04)",
+          "type": "Communications",
+          "customers": [
+            "Amazon Leo"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "123",
+          "serial": "B1080",
+          "flight": 30,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "A Shortfall of Gravitas",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:13",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:37",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+3:22",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+3:25",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:02",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:30",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:59",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:24",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:30",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+52:49",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+52:52",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+58:27",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:06:07",
+          "event": "Payload Deployment Sequence End"
+        }
+      ]
+    },
+    "935c53f8-218c-425f-9644-6d083e9aa2fc": {
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
+      "flightNumber": 761,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-23T20:02:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/b317ff9ea04bd623.png"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7920",
+          "name": "Starlink Group 15-19",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "199",
+          "serial": "B1097",
+          "flight": 16,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:08",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:34",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:39",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+53:01",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+53:03",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+1:01:53",
+          "event": "Starlink Deployment"
+        }
+      ]
+    },
     "05ffd064-8ad7-417e-a36c-905f046c602f": {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "USSF-491",
@@ -2161,196 +2541,6 @@
         {
           "label": "T+8:22",
           "event": "Stage 1 Landing"
-        }
-      ]
-    },
-    "3cdb9dee-b5cb-406c-bbd1-06a219930fb7": {
-      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
-      "name": "Starlink Group 15-21",
-      "flightNumber": 759,
-      "upcoming": true,
-      "success": null,
-      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-20T20:45:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
-      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "payloadCount": 27,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
-        "article": "https://www.spacex.com/launches/sl-15-21",
-        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 14400,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/b317ff9ea04bd623.png"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7881",
-          "name": "Starlink Group 15-21",
-          "type": "Communications",
-          "customers": [
-            "SpaceX"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "196",
-          "serial": "B1095",
-          "flight": 10,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:08",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:58",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:01",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:24",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+7:58",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:21",
-          "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:39",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+53:03",
-          "event": "SES-2"
-        },
-        {
-          "label": "T+53:05",
-          "event": "SECO-2"
-        },
-        {
-          "label": "T+1:01:55",
-          "event": "Starlink Deployment"
         }
       ]
     },
@@ -2527,187 +2717,6 @@
           "event": "Stage 1 Landing"
         }
       ]
-    },
-    "8fca9e92-5fe8-405e-8713-a4c9ccff9c95": {
-      "id": "8fca9e92-5fe8-405e-8713-a4c9ccff9c95",
-      "name": "NROL-53",
-      "flightNumber": 755,
-      "upcoming": false,
-      "success": true,
-      "details": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit.",
-      "dateUtc": "2026-12-11T14:00:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/mission_patch_images/nrol-53_mission_patch_20261204053553.png",
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2rJRYjqaenZgAn",
-        "article": "https://www.spacex.com/launches/nrol53",
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 4800,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7910",
-          "name": "NROL-53",
-          "type": "Government/Top Secret",
-          "customers": [
-            "National Reconnaissance Office"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Unknown",
-          "regime": "N/A",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "199",
-          "serial": "B1097",
-          "flight": 15,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": true,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Landing Zone 4",
-          "landpadLocation": "Vandenberg SFB, CA, USA"
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:04",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:11",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:15",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:22",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:28",
-          "event": "Booster Boostback Burn Startup"
-        },
-        {
-          "label": "T+2:57",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+3:25",
-          "event": "Booster Boostback Burn Shutdown"
-        },
-        {
-          "label": "T+6:09",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:26",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+7:27",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+7:52",
-          "event": "Stage 1 Landing"
-        }
-      ]
     }
   },
   "cadence": {
@@ -2770,10 +2779,10 @@
       {
         "monthKey": "2026-12",
         "label": "Dec 26",
-        "count": 6
+        "count": 7
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-19T00:44:10.776Z"
+    "generatedAt": "2026-12-19T15:04:53.703Z"
   }
 }
