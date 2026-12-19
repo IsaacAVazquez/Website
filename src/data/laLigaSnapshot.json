@@ -1,7 +1,7 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-19T14:25:53.919Z",
+  "generatedAt": "2026-12-19T20:00:18.307Z",
   "updatedAt": "2026-12-19",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
@@ -85,17 +85,33 @@
       "won": 8,
       "drawn": 5,
       "lost": 4,
-      "goalsFor": 30,
+      "goalsFor": 32,
       "goalsAgainst": 23,
-      "goalDifference": 7,
+      "goalDifference": 9,
       "accentColor": "#D2001C"
+    },
+    {
+      "id": "vil",
+      "code": "VIL",
+      "name": "Villarreal CF",
+      "shortName": "Villarreal",
+      "position": 6,
+      "points": 27,
+      "played": 17,
+      "won": 8,
+      "drawn": 3,
+      "lost": 6,
+      "goalsFor": 29,
+      "goalsAgainst": 21,
+      "goalDifference": 8,
+      "accentColor": "#FDE100"
     },
     {
       "id": "rso",
       "code": "RSO",
       "name": "Real Sociedad de Fútbol",
       "shortName": "Real Sociedad",
-      "position": 6,
+      "position": 7,
       "points": 25,
       "played": 17,
       "won": 8,
@@ -111,7 +127,7 @@
       "code": "ATH",
       "name": "Athletic Club",
       "shortName": "Athletic",
-      "position": 7,
+      "position": 8,
       "points": 24,
       "played": 16,
       "won": 6,
@@ -123,27 +139,27 @@
       "accentColor": "#EE2523"
     },
     {
-      "id": "vil",
-      "code": "VIL",
-      "name": "Villarreal CF",
-      "shortName": "Villarreal",
-      "position": 8,
-      "points": 24,
-      "played": 16,
-      "won": 7,
-      "drawn": 3,
+      "id": "esp",
+      "code": "ESP",
+      "name": "RCD Espanyol de Barcelona",
+      "shortName": "Espanyol",
+      "position": 9,
+      "points": 21,
+      "played": 17,
+      "won": 5,
+      "drawn": 6,
       "lost": 6,
-      "goalsFor": 26,
-      "goalsAgainst": 20,
-      "goalDifference": 6,
-      "accentColor": "#FDE100"
+      "goalsFor": 19,
+      "goalsAgainst": 17,
+      "goalDifference": 2,
+      "accentColor": "#0057A8"
     },
     {
       "id": "ala",
       "code": "ALA",
       "name": "Deportivo Alavés",
       "shortName": "Alavés",
-      "position": 9,
+      "position": 10,
       "points": 21,
       "played": 16,
       "won": 5,
@@ -159,15 +175,15 @@
       "code": "SAN",
       "name": "Real Racing Club de Santander",
       "shortName": "Santander",
-      "position": 10,
+      "position": 11,
       "points": 21,
       "played": 17,
       "won": 6,
       "drawn": 3,
       "lost": 8,
       "goalsFor": 25,
-      "goalsAgainst": 38,
-      "goalDifference": -13,
+      "goalsAgainst": 40,
+      "goalDifference": -15,
       "accentColor": "#00953B"
     },
     {
@@ -175,7 +191,7 @@
       "code": "DEP",
       "name": "RC Deportivo La Coruña",
       "shortName": "Deportivo",
-      "position": 11,
+      "position": 12,
       "points": 19,
       "played": 16,
       "won": 4,
@@ -191,32 +207,16 @@
       "code": "OSA",
       "name": "CA Osasuna",
       "shortName": "Osasuna",
-      "position": 12,
+      "position": 13,
       "points": 19,
-      "played": 16,
+      "played": 17,
       "won": 5,
       "drawn": 4,
-      "lost": 7,
-      "goalsFor": 16,
-      "goalsAgainst": 29,
-      "goalDifference": -13,
-      "accentColor": "#D2001C"
-    },
-    {
-      "id": "esp",
-      "code": "ESP",
-      "name": "RCD Espanyol de Barcelona",
-      "shortName": "Espanyol",
-      "position": 13,
-      "points": 18,
-      "played": 16,
-      "won": 4,
-      "drawn": 6,
-      "lost": 6,
+      "lost": 8,
       "goalsFor": 17,
-      "goalsAgainst": 17,
-      "goalDifference": 0,
-      "accentColor": "#0057A8"
+      "goalsAgainst": 32,
+      "goalDifference": -15,
+      "accentColor": "#D2001C"
     },
     {
       "id": "ray",
@@ -241,13 +241,13 @@
       "shortName": "Valencia",
       "position": 15,
       "points": 17,
-      "played": 16,
+      "played": 17,
       "won": 4,
       "drawn": 5,
-      "lost": 7,
+      "lost": 8,
       "goalsFor": 15,
-      "goalsAgainst": 23,
-      "goalDifference": -8,
+      "goalsAgainst": 25,
+      "goalDifference": -10,
       "accentColor": "#EE3524"
     },
     {
@@ -338,8 +338,8 @@
       "clubId": "fcb",
       "clubCode": "FCB",
       "total": 22,
-      "appearances": 16,
-      "perMatch": 1.375
+      "appearances": 17,
+      "perMatch": 1.2941176470588236
     },
     {
       "rank": 2,
@@ -374,8 +374,8 @@
       "clubId": "fcb",
       "clubCode": "FCB",
       "total": 10,
-      "appearances": 15,
-      "perMatch": 0.6666666666666666
+      "appearances": 16,
+      "perMatch": 0.625
     },
     {
       "rank": 6,
@@ -383,20 +383,29 @@
       "clubId": "osa",
       "clubCode": "OSA",
       "total": 10,
-      "appearances": 16,
-      "perMatch": 0.625
+      "appearances": 17,
+      "perMatch": 0.5882352941176471
     },
     {
       "rank": 7,
       "name": "Roberto Fernández",
       "clubId": "esp",
       "clubCode": "ESP",
+      "total": 9,
+      "appearances": 17,
+      "perMatch": 0.5294117647058824
+    },
+    {
+      "rank": 8,
+      "name": "Georges Mikautadze",
+      "clubId": "vil",
+      "clubCode": "VIL",
       "total": 8,
       "appearances": 17,
       "perMatch": 0.47058823529411764
     },
     {
-      "rank": 8,
+      "rank": 9,
       "name": "Alejandro Grimaldo",
       "clubId": "atl",
       "clubCode": "ATL",
@@ -405,22 +414,13 @@
       "perMatch": 0.47058823529411764
     },
     {
-      "rank": 9,
+      "rank": 10,
       "name": "Pierre-Emerick Aubameyang",
       "clubId": "dep",
       "clubCode": "DEP",
       "total": 7,
       "appearances": 13,
       "perMatch": 0.5384615384615384
-    },
-    {
-      "rank": 10,
-      "name": "Álex Baena",
-      "clubId": "atl",
-      "clubCode": "ATL",
-      "total": 7,
-      "appearances": 16,
-      "perMatch": 0.4375
     }
   ],
   "assists": [
@@ -439,29 +439,20 @@
       "clubId": "fcb",
       "clubCode": "FCB",
       "total": 6,
-      "appearances": 15,
-      "perMatch": 0.4
+      "appearances": 16,
+      "perMatch": 0.375
     },
     {
       "rank": 3,
-      "name": "Álex Baena",
-      "clubId": "atl",
-      "clubCode": "ATL",
-      "total": 4,
-      "appearances": 16,
-      "perMatch": 0.25
-    },
-    {
-      "rank": 4,
       "name": "Raphinha",
       "clubId": "fcb",
       "clubCode": "FCB",
       "total": 3,
-      "appearances": 16,
-      "perMatch": 0.1875
+      "appearances": 17,
+      "perMatch": 0.17647058823529413
     },
     {
-      "rank": 5,
+      "rank": 4,
       "name": "Kylian Mbappé",
       "clubId": "rma",
       "clubCode": "RMA",
@@ -470,7 +461,7 @@
       "perMatch": 0.17647058823529413
     },
     {
-      "rank": 6,
+      "rank": 5,
       "name": "Alejandro Grimaldo",
       "clubId": "atl",
       "clubCode": "ATL",
@@ -479,7 +470,7 @@
       "perMatch": 0.11764705882352941
     },
     {
-      "rank": 7,
+      "rank": 6,
       "name": "Pierre-Emerick Aubameyang",
       "clubId": "dep",
       "clubCode": "DEP",
@@ -488,10 +479,19 @@
       "perMatch": 0.15384615384615385
     },
     {
-      "rank": 8,
+      "rank": 7,
       "name": "Roberto Fernández",
       "clubId": "esp",
       "clubCode": "ESP",
+      "total": 1,
+      "appearances": 17,
+      "perMatch": 0.058823529411764705
+    },
+    {
+      "rank": 8,
+      "name": "Georges Mikautadze",
+      "clubId": "vil",
+      "clubCode": "VIL",
       "total": 1,
       "appearances": 17,
       "perMatch": 0.058823529411764705
@@ -563,11 +563,93 @@
       "totalGoals": 31
     },
     {
+      "matchday": 17,
+      "totalGoals": 10
+    },
+    {
       "matchday": 23,
       "totalGoals": 7
     }
   ],
   "recentFixtures": [
+    {
+      "id": "564792",
+      "utcDate": "2026-12-19T17:30:00Z",
+      "status": "FINISHED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "79",
+        "name": "CA Osasuna",
+        "shortName": "Osasuna",
+        "tla": "OSA",
+        "crest": "https://crests.football-data.org/79.png"
+      },
+      "awayTeam": {
+        "id": "94",
+        "name": "Villarreal CF",
+        "shortName": "Villarreal",
+        "tla": "VIL",
+        "crest": "https://crests.football-data.org/94.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 1,
+        "away": 3
+      }
+    },
+    {
+      "id": "564791",
+      "utcDate": "2026-12-19T15:15:00Z",
+      "status": "FINISHED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "95",
+        "name": "Valencia CF",
+        "shortName": "Valencia",
+        "tla": "VAL",
+        "crest": "https://crests.football-data.org/95.png"
+      },
+      "awayTeam": {
+        "id": "80",
+        "name": "RCD Espanyol de Barcelona",
+        "shortName": "Espanyol",
+        "tla": "ESP",
+        "crest": "https://crests.football-data.org/80.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 0,
+        "away": 2
+      }
+    },
+    {
+      "id": "564797",
+      "utcDate": "2026-12-19T13:00:00Z",
+      "status": "FINISHED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "559",
+        "name": "Sevilla FC",
+        "shortName": "Sevilla FC",
+        "tla": "SEV",
+        "crest": "https://crests.football-data.org/559.png"
+      },
+      "awayTeam": {
+        "id": "5335",
+        "name": "Real Racing Club de Santander",
+        "shortName": "Santander",
+        "tla": "SAN",
+        "crest": "https://crests.football-data.org/5335.png"
+      },
+      "score": {
+        "winner": "HOME_TEAM",
+        "home": 4,
+        "away": 0
+      }
+    },
     {
       "id": "564778",
       "utcDate": "2026-12-14T20:00:00Z",
@@ -697,139 +779,9 @@
         "home": 2,
         "away": 2
       }
-    },
-    {
-      "id": "564785",
-      "utcDate": "2026-12-12T20:00:00Z",
-      "status": "FINISHED",
-      "matchday": 16,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "90",
-        "name": "Real Betis Balompié",
-        "shortName": "Real Betis",
-        "tla": "BET",
-        "crest": "https://crests.football-data.org/90.png"
-      },
-      "awayTeam": {
-        "id": "5335",
-        "name": "Real Racing Club de Santander",
-        "shortName": "Santander",
-        "tla": "SAN",
-        "crest": "https://crests.football-data.org/5335.png"
-      },
-      "score": {
-        "winner": "DRAW",
-        "home": 1,
-        "away": 1
-      }
-    },
-    {
-      "id": "564779",
-      "utcDate": "2026-12-12T17:30:00Z",
-      "status": "FINISHED",
-      "matchday": 16,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "84",
-        "name": "Málaga CF",
-        "shortName": "Málaga",
-        "tla": "MAL",
-        "crest": "https://crests.football-data.org/84.png"
-      },
-      "awayTeam": {
-        "id": "81",
-        "name": "FC Barcelona",
-        "shortName": "Barça",
-        "tla": "FCB",
-        "crest": "https://crests.football-data.org/81.png"
-      },
-      "score": {
-        "winner": "AWAY_TEAM",
-        "home": 0,
-        "away": 6
-      }
-    },
-    {
-      "id": "564784",
-      "utcDate": "2026-12-12T15:15:00Z",
-      "status": "FINISHED",
-      "matchday": 16,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "94",
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "awayTeam": {
-        "id": "87",
-        "name": "Rayo Vallecano de Madrid",
-        "shortName": "Rayo Vallecano",
-        "tla": "RAY",
-        "crest": "https://crests.football-data.org/87.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 2,
-        "away": 0
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "564791",
-      "utcDate": "2026-12-19T15:15:00Z",
-      "status": "TIMED",
-      "matchday": 17,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "95",
-        "name": "Valencia CF",
-        "shortName": "Valencia",
-        "tla": "VAL",
-        "crest": "https://crests.football-data.org/95.png"
-      },
-      "awayTeam": {
-        "id": "80",
-        "name": "RCD Espanyol de Barcelona",
-        "shortName": "Espanyol",
-        "tla": "ESP",
-        "crest": "https://crests.football-data.org/80.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
-    {
-      "id": "564792",
-      "utcDate": "2026-12-19T17:30:00Z",
-      "status": "TIMED",
-      "matchday": 17,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "79",
-        "name": "CA Osasuna",
-        "shortName": "Osasuna",
-        "tla": "OSA",
-        "crest": "https://crests.football-data.org/79.png"
-      },
-      "awayTeam": {
-        "id": "94",
-        "name": "Villarreal CF",
-        "shortName": "Villarreal",
-        "tla": "VIL",
-        "crest": "https://crests.football-data.org/94.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "564793",
       "utcDate": "2026-12-19T20:00:00Z",
@@ -979,6 +931,58 @@
         "shortName": "Real Madrid",
         "tla": "RMA",
         "crest": "https://crests.football-data.org/86.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "564788",
+      "utcDate": "2026-12-21T20:00:00Z",
+      "status": "TIMED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "77",
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
+      },
+      "awayTeam": {
+        "id": "90",
+        "name": "Real Betis Balompié",
+        "shortName": "Real Betis",
+        "tla": "BET",
+        "crest": "https://crests.football-data.org/90.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "564807",
+      "utcDate": "2027-01-02T13:00:00Z",
+      "status": "TIMED",
+      "matchday": 18,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "87",
+        "name": "Rayo Vallecano de Madrid",
+        "shortName": "Rayo Vallecano",
+        "tla": "RAY",
+        "crest": "https://crests.football-data.org/87.png"
+      },
+      "awayTeam": {
+        "id": "78",
+        "name": "Club Atlético de Madrid",
+        "shortName": "Atleti",
+        "tla": "ATL",
+        "crest": "https://crests.football-data.org/78.png"
       },
       "score": {
         "winner": null,
@@ -1464,7 +1468,7 @@
         "goalsFor": 14,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "fcb": {
       "team": {
@@ -1613,32 +1617,6 @@
       ],
       "upcomingFixtures": [
         {
-          "id": "564793",
-          "utcDate": "2026-12-19T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "81",
-            "name": "FC Barcelona",
-            "shortName": "Barça",
-            "tla": "FCB",
-            "crest": "https://crests.football-data.org/81.png"
-          },
-          "awayTeam": {
-            "id": "92",
-            "name": "Real Sociedad de Fútbol",
-            "shortName": "Real Sociedad",
-            "tla": "RSO",
-            "crest": "https://crests.football-data.org/92.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
-        {
           "id": "564805",
           "utcDate": "2027-01-02T20:00:00Z",
           "status": "TIMED",
@@ -1743,6 +1721,33 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564844",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "81",
+            "name": "FC Barcelona",
+            "shortName": "Barça",
+            "tla": "FCB",
+            "crest": "https://crests.football-data.org/81.png"
+          },
+          "awayTeam": {
+            "id": "95",
+            "name": "Valencia CF",
+            "shortName": "Valencia",
+            "tla": "VAL",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -1760,7 +1765,7 @@
         "goalsFor": 20,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "cel": {
       "team": {
@@ -2056,7 +2061,7 @@
         "goalsFor": 4,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "elc": {
       "team": {
@@ -2352,7 +2357,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "esp": {
       "team": {
@@ -2368,6 +2373,32 @@
         "manager": "Eder Sarabia"
       },
       "recentFixtures": [
+        {
+          "id": "564791",
+          "utcDate": "2026-12-19T15:15:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "95",
+            "name": "Valencia CF",
+            "shortName": "Valencia",
+            "tla": "VAL",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "awayTeam": {
+            "id": "80",
+            "name": "RCD Espanyol de Barcelona",
+            "shortName": "Espanyol",
+            "tla": "ESP",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 0,
+            "away": 2
+          }
+        },
         {
           "id": "564778",
           "utcDate": "2026-12-14T20:00:00Z",
@@ -2471,61 +2502,9 @@
             "home": 0,
             "away": 1
           }
-        },
-        {
-          "id": "564745",
-          "utcDate": "2026-11-07T15:15:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "80",
-            "name": "RCD Espanyol de Barcelona",
-            "shortName": "Espanyol",
-            "tla": "ESP",
-            "crest": "https://crests.football-data.org/80.png"
-          },
-          "awayTeam": {
-            "id": "560",
-            "name": "RC Deportivo La Coruña",
-            "shortName": "Deportivo",
-            "tla": "DEP",
-            "crest": "https://crests.football-data.org/560.png"
-          },
-          "score": {
-            "winner": "DRAW",
-            "home": 0,
-            "away": 0
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564791",
-          "utcDate": "2026-12-19T15:15:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "95",
-            "name": "Valencia CF",
-            "shortName": "Valencia",
-            "tla": "VAL",
-            "crest": "https://crests.football-data.org/95.png"
-          },
-          "awayTeam": {
-            "id": "80",
-            "name": "RCD Espanyol de Barcelona",
-            "shortName": "Espanyol",
-            "tla": "ESP",
-            "crest": "https://crests.football-data.org/80.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564805",
           "utcDate": "2027-01-02T20:00:00Z",
@@ -2631,24 +2610,51 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564840",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "78",
+            "name": "Club Atlético de Madrid",
+            "shortName": "Atleti",
+            "tla": "ATL",
+            "crest": "https://crests.football-data.org/78.png"
+          },
+          "awayTeam": {
+            "id": "80",
+            "name": "RCD Espanyol de Barcelona",
+            "shortName": "Espanyol",
+            "tla": "ESP",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "D",
-          "D",
-          "D",
           "W",
-          "D"
+          "D",
+          "D",
+          "D",
+          "W"
         ],
-        "wins": 1,
-        "draws": 4,
+        "wins": 2,
+        "draws": 3,
         "losses": 0,
-        "points": 7,
-        "goalsFor": 4,
+        "points": 9,
+        "goalsFor": 6,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "get": {
       "team": {
@@ -2944,7 +2950,7 @@
         "goalsFor": 0,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "lev": {
       "team": {
@@ -3240,7 +3246,7 @@
         "goalsFor": 6,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "mal": {
       "team": {
@@ -3536,7 +3542,7 @@
         "goalsFor": 5,
         "goalsAgainst": 19
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "osa": {
       "team": {
@@ -3552,6 +3558,32 @@
         "manager": "Jagoba Arrasate"
       },
       "recentFixtures": [
+        {
+          "id": "564792",
+          "utcDate": "2026-12-19T17:30:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "79",
+            "name": "CA Osasuna",
+            "shortName": "Osasuna",
+            "tla": "OSA",
+            "crest": "https://crests.football-data.org/79.png"
+          },
+          "awayTeam": {
+            "id": "94",
+            "name": "Villarreal CF",
+            "shortName": "Villarreal",
+            "tla": "VIL",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 1,
+            "away": 3
+          }
+        },
         {
           "id": "564780",
           "utcDate": "2026-12-13T20:00:00Z",
@@ -3655,61 +3687,9 @@
             "home": 1,
             "away": 0
           }
-        },
-        {
-          "id": "564739",
-          "utcDate": "2026-11-07T17:30:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "79",
-            "name": "CA Osasuna",
-            "shortName": "Osasuna",
-            "tla": "OSA",
-            "crest": "https://crests.football-data.org/79.png"
-          },
-          "awayTeam": {
-            "id": "77",
-            "name": "Athletic Club",
-            "shortName": "Athletic",
-            "tla": "ATH",
-            "crest": "https://crests.football-data.org/77.png"
-          },
-          "score": {
-            "winner": "DRAW",
-            "home": 1,
-            "away": 1
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564792",
-          "utcDate": "2026-12-19T17:30:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "79",
-            "name": "CA Osasuna",
-            "shortName": "Osasuna",
-            "tla": "OSA",
-            "crest": "https://crests.football-data.org/79.png"
-          },
-          "awayTeam": {
-            "id": "94",
-            "name": "Villarreal CF",
-            "shortName": "Villarreal",
-            "tla": "VIL",
-            "crest": "https://crests.football-data.org/94.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564799",
           "utcDate": "2027-01-02T17:30:00Z",
@@ -3815,24 +3795,51 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564846",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "79",
+            "name": "CA Osasuna",
+            "shortName": "Osasuna",
+            "tla": "OSA",
+            "crest": "https://crests.football-data.org/79.png"
+          },
+          "awayTeam": {
+            "id": "560",
+            "name": "RC Deportivo La Coruña",
+            "shortName": "Deportivo",
+            "tla": "DEP",
+            "crest": "https://crests.football-data.org/560.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
+          "L",
           "W",
           "D",
-          "W",
-          "D"
+          "W"
         ],
         "wins": 2,
-        "draws": 2,
-        "losses": 1,
-        "points": 8,
+        "draws": 1,
+        "losses": 2,
+        "points": 7,
         "goalsFor": 5,
-        "goalsAgainst": 7
+        "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "ray": {
       "team": {
@@ -4128,7 +4135,7 @@
         "goalsFor": 3,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "bet": {
       "team": {
@@ -4424,7 +4431,7 @@
         "goalsFor": 10,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "rma": {
       "team": {
@@ -4720,7 +4727,7 @@
         "goalsFor": 13,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "rso": {
       "team": {
@@ -4869,32 +4876,6 @@
       ],
       "upcomingFixtures": [
         {
-          "id": "564793",
-          "utcDate": "2026-12-19T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "81",
-            "name": "FC Barcelona",
-            "shortName": "Barça",
-            "tla": "FCB",
-            "crest": "https://crests.football-data.org/81.png"
-          },
-          "awayTeam": {
-            "id": "92",
-            "name": "Real Sociedad de Fútbol",
-            "shortName": "Real Sociedad",
-            "tla": "RSO",
-            "crest": "https://crests.football-data.org/92.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
-        {
           "id": "564799",
           "utcDate": "2027-01-02T17:30:00Z",
           "status": "TIMED",
@@ -4999,6 +4980,33 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564843",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "88",
+            "name": "Levante UD",
+            "shortName": "Levante",
+            "tla": "LEV",
+            "crest": "https://crests.football-data.org/88.png"
+          },
+          "awayTeam": {
+            "id": "92",
+            "name": "Real Sociedad de Fútbol",
+            "shortName": "Real Sociedad",
+            "tla": "RSO",
+            "crest": "https://crests.football-data.org/92.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -5016,7 +5024,7 @@
         "goalsFor": 7,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "sev": {
       "team": {
@@ -5032,6 +5040,32 @@
         "manager": "Luís García"
       },
       "recentFixtures": [
+        {
+          "id": "564797",
+          "utcDate": "2026-12-19T13:00:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "559",
+            "name": "Sevilla FC",
+            "shortName": "Sevilla FC",
+            "tla": "SEV",
+            "crest": "https://crests.football-data.org/559.png"
+          },
+          "awayTeam": {
+            "id": "5335",
+            "name": "Real Racing Club de Santander",
+            "shortName": "Santander",
+            "tla": "SAN",
+            "crest": "https://crests.football-data.org/5335.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 4,
+            "away": 0
+          }
+        },
         {
           "id": "564783",
           "utcDate": "2026-12-11T20:00:00Z",
@@ -5134,32 +5168,6 @@
             "winner": "DRAW",
             "home": 1,
             "away": 1
-          }
-        },
-        {
-          "id": "564740",
-          "utcDate": "2026-11-06T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "559",
-            "name": "Sevilla FC",
-            "shortName": "Sevilla FC",
-            "tla": "SEV",
-            "crest": "https://crests.football-data.org/559.png"
-          },
-          "awayTeam": {
-            "id": "263",
-            "name": "Deportivo Alavés",
-            "shortName": "Alavés",
-            "tla": "ALA",
-            "crest": "https://crests.football-data.org/263.png"
-          },
-          "score": {
-            "winner": "DRAW",
-            "home": 0,
-            "away": 0
           }
         }
       ],
@@ -5300,20 +5308,20 @@
       ],
       "form": {
         "sequence": [
+          "W",
           "D",
           "W",
           "W",
-          "D",
           "D"
         ],
-        "wins": 2,
-        "draws": 3,
+        "wins": 3,
+        "draws": 2,
         "losses": 0,
-        "points": 9,
-        "goalsFor": 11,
+        "points": 11,
+        "goalsFor": 15,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "val": {
       "team": {
@@ -5329,6 +5337,32 @@
         "manager": "Javier Aguirre"
       },
       "recentFixtures": [
+        {
+          "id": "564791",
+          "utcDate": "2026-12-19T15:15:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "95",
+            "name": "Valencia CF",
+            "shortName": "Valencia",
+            "tla": "VAL",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "awayTeam": {
+            "id": "80",
+            "name": "RCD Espanyol de Barcelona",
+            "shortName": "Espanyol",
+            "tla": "ESP",
+            "crest": "https://crests.football-data.org/80.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 0,
+            "away": 2
+          }
+        },
         {
           "id": "564787",
           "utcDate": "2026-12-13T13:00:00Z",
@@ -5432,61 +5466,9 @@
             "home": 0,
             "away": 1
           }
-        },
-        {
-          "id": "564741",
-          "utcDate": "2026-11-07T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "95",
-            "name": "Valencia CF",
-            "shortName": "Valencia",
-            "tla": "VAL",
-            "crest": "https://crests.football-data.org/95.png"
-          },
-          "awayTeam": {
-            "id": "86",
-            "name": "Real Madrid CF",
-            "shortName": "Real Madrid",
-            "tla": "RMA",
-            "crest": "https://crests.football-data.org/86.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 0,
-            "away": 3
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564791",
-          "utcDate": "2026-12-19T15:15:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "95",
-            "name": "Valencia CF",
-            "shortName": "Valencia",
-            "tla": "VAL",
-            "crest": "https://crests.football-data.org/95.png"
-          },
-          "awayTeam": {
-            "id": "80",
-            "name": "RCD Espanyol de Barcelona",
-            "shortName": "Espanyol",
-            "tla": "ESP",
-            "crest": "https://crests.football-data.org/80.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564800",
           "utcDate": "2027-01-02T15:15:00Z",
@@ -5592,24 +5574,51 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564844",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "81",
+            "name": "FC Barcelona",
+            "shortName": "Barça",
+            "tla": "FCB",
+            "crest": "https://crests.football-data.org/81.png"
+          },
+          "awayTeam": {
+            "id": "95",
+            "name": "Valencia CF",
+            "shortName": "Valencia",
+            "tla": "VAL",
+            "crest": "https://crests.football-data.org/95.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "L",
           "D",
           "W",
           "D",
-          "W",
-          "L"
+          "W"
         ],
         "wins": 2,
         "draws": 2,
         "losses": 1,
         "points": 8,
         "goalsFor": 7,
-        "goalsAgainst": 6
+        "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "vil": {
       "team": {
@@ -5625,6 +5634,32 @@
         "manager": "Inigo Perez"
       },
       "recentFixtures": [
+        {
+          "id": "564792",
+          "utcDate": "2026-12-19T17:30:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "79",
+            "name": "CA Osasuna",
+            "shortName": "Osasuna",
+            "tla": "OSA",
+            "crest": "https://crests.football-data.org/79.png"
+          },
+          "awayTeam": {
+            "id": "94",
+            "name": "Villarreal CF",
+            "shortName": "Villarreal",
+            "tla": "VIL",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 1,
+            "away": 3
+          }
+        },
         {
           "id": "564784",
           "utcDate": "2026-12-12T15:15:00Z",
@@ -5728,61 +5763,9 @@
             "home": 3,
             "away": 2
           }
-        },
-        {
-          "id": "564747",
-          "utcDate": "2026-11-08T17:30:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "94",
-            "name": "Villarreal CF",
-            "shortName": "Villarreal",
-            "tla": "VIL",
-            "crest": "https://crests.football-data.org/94.png"
-          },
-          "awayTeam": {
-            "id": "82",
-            "name": "Getafe CF",
-            "shortName": "Getafe",
-            "tla": "GET",
-            "crest": "https://crests.football-data.org/82.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 2,
-            "away": 0
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564792",
-          "utcDate": "2026-12-19T17:30:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "79",
-            "name": "CA Osasuna",
-            "shortName": "Osasuna",
-            "tla": "OSA",
-            "crest": "https://crests.football-data.org/79.png"
-          },
-          "awayTeam": {
-            "id": "94",
-            "name": "Villarreal CF",
-            "shortName": "Villarreal",
-            "tla": "VIL",
-            "crest": "https://crests.football-data.org/94.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564806",
           "utcDate": "2027-01-03T13:00:00Z",
@@ -5888,6 +5871,33 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564842",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "94",
+            "name": "Villarreal CF",
+            "shortName": "Villarreal",
+            "tla": "VIL",
+            "crest": "https://crests.football-data.org/94.png"
+          },
+          "awayTeam": {
+            "id": "5335",
+            "name": "Real Racing Club de Santander",
+            "shortName": "Santander",
+            "tla": "SAN",
+            "crest": "https://crests.football-data.org/5335.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -5895,17 +5905,17 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "wins": 4,
         "draws": 0,
         "losses": 1,
         "points": 12,
-        "goalsFor": 11,
-        "goalsAgainst": 5
+        "goalsFor": 12,
+        "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "ala": {
       "team": {
@@ -6201,7 +6211,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "ath": {
       "team": {
@@ -6497,7 +6507,7 @@
         "goalsFor": 11,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "dep": {
       "team": {
@@ -6793,7 +6803,7 @@
         "goalsFor": 5,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     },
     "san": {
       "team": {
@@ -6809,6 +6819,32 @@
         "manager": "José Alberto López"
       },
       "recentFixtures": [
+        {
+          "id": "564797",
+          "utcDate": "2026-12-19T13:00:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "559",
+            "name": "Sevilla FC",
+            "shortName": "Sevilla FC",
+            "tla": "SEV",
+            "crest": "https://crests.football-data.org/559.png"
+          },
+          "awayTeam": {
+            "id": "5335",
+            "name": "Real Racing Club de Santander",
+            "shortName": "Santander",
+            "tla": "SAN",
+            "crest": "https://crests.football-data.org/5335.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 4,
+            "away": 0
+          }
+        },
         {
           "id": "564785",
           "utcDate": "2026-12-12T20:00:00Z",
@@ -6910,32 +6946,6 @@
           "score": {
             "winner": "HOME_TEAM",
             "home": 3,
-            "away": 2
-          }
-        },
-        {
-          "id": "564744",
-          "utcDate": "2026-11-07T13:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "84",
-            "name": "Málaga CF",
-            "shortName": "Málaga",
-            "tla": "MAL",
-            "crest": "https://crests.football-data.org/84.png"
-          },
-          "awayTeam": {
-            "id": "5335",
-            "name": "Real Racing Club de Santander",
-            "shortName": "Santander",
-            "tla": "SAN",
-            "crest": "https://crests.football-data.org/5335.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 1,
             "away": 2
           }
         }
@@ -7077,20 +7087,20 @@
       ],
       "form": {
         "sequence": [
+          "L",
           "D",
           "L",
           "W",
-          "W",
           "W"
         ],
-        "wins": 3,
+        "wins": 2,
         "draws": 1,
-        "losses": 1,
-        "points": 10,
-        "goalsFor": 10,
-        "goalsAgainst": 7
+        "losses": 2,
+        "points": 7,
+        "goalsFor": 8,
+        "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-19T14:25:53.919Z"
+      "generatedAt": "2026-12-19T20:00:18.307Z"
     }
   }
 }
