@@ -1,10 +1,10 @@
 {
   "symbol": "GEHC",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7333,
-      "ttmPe": 16.31,
+      "ttmPe": 16.46,
       "pegRatio": 0.42,
-      "marketCap": 34895779300,
-      "psRatio": 1.61,
-      "pbRatio": 3
+      "marketCap": 35230359200,
+      "psRatio": 1.63,
+      "pbRatio": 3.03
     },
     "profitability": {
       "roe": 5.45,
@@ -6441,25 +6441,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.35,
-      "costOfEquity": 10.549999999999999,
+      "wacc": 8.27,
+      "costOfEquity": 10.43,
       "costOfDebt": 1.17,
       "taxRate": 17,
-      "beta": 0.7088,
-      "marketCap": 34895779300
+      "beta": 0.6906,
+      "marketCap": 35230359200
     },
     "beta": {
-      "beta5y": 0.7088
+      "beta5y": 0.6906
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 82.2,
-        "high": 83.56,
-        "low": 82.11,
-        "close": 82.38,
-        "volume": 3100800
-      },
       {
         "date": "2025-12-18",
         "open": 82.81,
@@ -8467,23 +8459,31 @@
         "low": 76.36,
         "close": 76.73,
         "volume": 3573700
+      },
+      {
+        "date": "2026-12-18",
+        "open": 77.395,
+        "high": 79.11,
+        "low": 76.93,
+        "close": 77.92,
+        "volume": 9226900
       }
     ],
     "news": [
-      {
-        "uuid": "3a8a0cd7-61db-3a85-96ee-ff05c2acb719",
-        "title": "GE HealthCare reports first quarter 2025 financial results",
-        "publisher": "Business Wire",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/ge-healthcare-reports-first-quarter-102000941.html",
-        "type": "STORY"
-      },
       {
         "uuid": "1d6650b7-877d-3eb1-9d7a-65084f0cea49",
         "title": "GE Healthcare Hit by Tariffs, But Stock Still Rises",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/m/1d6650b7-877d-3eb1-9d7a-65084f0cea49/ge-healthcare-hit-by-tariffs%2C.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3a8a0cd7-61db-3a85-96ee-ff05c2acb719",
+        "title": "GE HealthCare reports first quarter 2025 financial results",
+        "publisher": "Business Wire",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/ge-healthcare-reports-first-quarter-102000941.html",
         "type": "STORY"
       },
       {
@@ -8495,14 +8495,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "d868eb89-e2b7-3144-a275-167379eaed5b",
-        "title": "Etsy's tariff concerns, GE HealthCare earnings, Seagate Q3 results",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/video/etsys-tariff-concerns-ge-healthcare-195743035.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
         "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
         "publisher": "Yahoo Finance Video",
@@ -8511,12 +8503,12 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "e549ad41-6909-3b6c-8007-0fe3b02c2395",
-        "title": "GE HealthCare Technologies Inc. Just Beat Earnings Expectations: Here's What Analysts Think Will Happen Next",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/ge-healthcare-technologies-inc-just-104314967.html",
-        "type": "STORY"
+        "uuid": "d868eb89-e2b7-3144-a275-167379eaed5b",
+        "title": "Etsy's tariff concerns, GE HealthCare earnings, Seagate Q3 results",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/video/etsys-tariff-concerns-ge-healthcare-195743035.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "7032561a-b88b-36a7-9ea6-1f81fe0e3ea9",
@@ -8524,6 +8516,14 @@
         "publisher": "Business Wire",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/estro-2025-congress-ge-healthcare-130000986.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e549ad41-6909-3b6c-8007-0fe3b02c2395",
+        "title": "GE HealthCare Technologies Inc. Just Beat Earnings Expectations: Here's What Analysts Think Will Happen Next",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/ge-healthcare-technologies-inc-just-104314967.html",
         "type": "STORY"
       },
       {
@@ -8615,17 +8615,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.31,
-        "industryAvg": 25.49
+        "value": 16.46,
+        "industryAvg": 25.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.61,
-        "industryAvg": 3.21
+        "value": 1.63,
+        "industryAvg": 3.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 3,
+        "value": 3.03,
         "industryAvg": 3.12
       },
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 27.54,
+      "ttmPe": 27.58,
       "pegRatio": 1.43,
-      "marketCap": 256883030000,
-      "psRatio": 6.6,
-      "pbRatio": 17.9
+      "marketCap": 257267140000,
+      "psRatio": 6.61,
+      "pbRatio": 17.93
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,25 +5506,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.7,
-      "costOfEquity": 7.9,
+      "wacc": 6.83,
+      "costOfEquity": 8.06,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.3797,
-      "marketCap": 256883030000
+      "beta": 0.3898,
+      "marketCap": 257267140000
     },
     "beta": {
-      "beta5y": 0.3797
+      "beta5y": 0.3898
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 327.52,
-        "high": 330.04,
-        "low": 325.43,
-        "close": 326.01,
-        "volume": 2517300
-      },
       {
         "date": "2025-12-18",
         "open": 326.27,
@@ -7532,6 +7524,14 @@
         "low": 463.29,
         "close": 471.95,
         "volume": 2940500
+      },
+      {
+        "date": "2026-12-18",
+        "open": 475.71,
+        "high": 478.24,
+        "low": 465.46,
+        "close": 475.54,
+        "volume": 8833300
       }
     ],
     "news": [
@@ -7608,11 +7608,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "a5c3d64b-cace-3675-a8fc-06676a70e152",
-        "title": "The Smartest High-Yielding Dividend Stocks in the Nasdaq Composite Index to Buy With $1,500 Right Now",
-        "publisher": "Motley Fool",
+        "uuid": "2ae33d5c-c3e6-3385-bf18-c31dafc8863f",
+        "title": "With 81% institutional ownership, Amgen Inc. (NASDAQ:AMGN) is a favorite amongst the big guns",
+        "publisher": "Simply Wall St.",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/a5c3d64b-cace-3675-a8fc-06676a70e152/the-smartest-high-yielding.html",
+        "link": "https://finance.yahoo.com/news/81-institutional-ownership-amgen-inc-140011063.html",
         "type": "STORY"
       }
     ],
@@ -7674,18 +7674,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.54,
-        "industryAvg": 10.27
+        "value": 27.58,
+        "industryAvg": 28.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.6,
-        "industryAvg": 3.48
+        "value": 6.61,
+        "industryAvg": 4.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.9,
-        "industryAvg": 5.34
+        "value": 17.93,
+        "industryAvg": 6
       },
       {
         "metric": "ROE",

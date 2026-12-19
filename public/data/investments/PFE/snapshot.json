@@ -1,10 +1,10 @@
 {
   "symbol": "PFE",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.6992,
-      "ttmPe": 39.99,
+      "ttmPe": 36.89,
       "pegRatio": 0,
-      "marketCap": 159372000000,
-      "psRatio": 2.5,
-      "pbRatio": 1.79
+      "marketCap": 147003000000,
+      "psRatio": 2.31,
+      "pbRatio": 1.65
     },
     "profitability": {
       "roe": 3.7199999999999998,
@@ -6699,25 +6699,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.37,
-      "costOfEquity": 7.08,
+      "wacc": 5.4,
+      "costOfEquity": 7.2700000000000005,
       "costOfDebt": 1.06,
       "taxRate": 4,
-      "beta": 0.2775,
-      "marketCap": 159372000000
+      "beta": 0.2904,
+      "marketCap": 147003000000
     },
     "beta": {
-      "beta5y": 0.2775
+      "beta5y": 0.2904
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 25.4,
-        "high": 25.49,
-        "low": 25.03,
-        "close": 25.04,
-        "volume": 61255300
-      },
       {
         "date": "2025-12-18",
         "open": 25.01,
@@ -8724,7 +8716,15 @@
         "high": 26.02,
         "low": 25.46,
         "close": 26.01,
-        "volume": 43294600
+        "volume": 43373900
+      },
+      {
+        "date": "2026-12-18",
+        "open": 25.99,
+        "high": 26.06,
+        "low": 25.59,
+        "close": 25.79,
+        "volume": 97767300
       }
     ],
     "news": [
@@ -8753,11 +8753,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "1c278afa-490c-38a3-b9cc-8a26e4829669",
-        "title": "Pfizer sells entire Haleon stake for $3.24 billion",
-        "publisher": "Reuters",
+        "uuid": "84700e1b-87b4-372d-b5f1-19e96ff72fbe",
+        "title": "Pfizer Sells Final Haleon Shares for $3.2B, Ends Stake in Consumer Healthcare Giant",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-sells-entire-haleon-stake-072643649.html",
+        "link": "https://finance.yahoo.com/news/pfizer-sells-final-haleon-shares-133919948.html",
         "type": "STORY"
       },
       {
@@ -8766,6 +8766,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/haleon-agrees-buy-back-over-150207516.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "af863e42-7898-396f-9797-62a0d3789ed3",
+        "title": "Top Midday Stories: EC Notifies Alphabet of DMA Noncompliance, Adopts Requirements for Apple; Boeing Expects Less Q1 Cash Outflow",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/top-midday-stories-ec-notifies-155033951.html",
         "type": "STORY"
       },
       {
@@ -8785,27 +8793,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "84700e1b-87b4-372d-b5f1-19e96ff72fbe",
-        "title": "Pfizer Sells Final Haleon Shares for $3.2B, Ends Stake in Consumer Healthcare Giant",
-        "publisher": "GuruFocus.com",
+        "uuid": "1c278afa-490c-38a3-b9cc-8a26e4829669",
+        "title": "Pfizer sells entire Haleon stake for $3.24 billion",
+        "publisher": "Reuters",
         "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-sells-final-haleon-shares-133919948.html",
+        "link": "https://finance.yahoo.com/news/pfizer-sells-entire-haleon-stake-072643649.html",
         "type": "STORY"
       },
       {
-        "uuid": "af863e42-7898-396f-9797-62a0d3789ed3",
-        "title": "Top Midday Stories: EC Notifies Alphabet of DMA Noncompliance, Adopts Requirements for Apple; Boeing Expects Less Q1 Cash Outflow",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/top-midday-stories-ec-notifies-155033951.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "e841ce48-7c32-3ca8-b63e-53c4bb7fcf57",
-        "title": "Pfizer Sells Remaining 7.3% Stake in Haleon for Around 3.3B",
-        "publisher": "Zacks",
+        "uuid": "5c370e40-7e16-3e2a-b93b-b48b50d34db4",
+        "title": "Pfizer sells 7.3% stake in Haleon for $3.3bn",
+        "publisher": "Pharmaceutical Technology",
         "reportDate": "2025-03-20",
-        "link": "https://finance.yahoo.com/news/pfizer-sells-remaining-7-3-124500233.html",
+        "link": "https://finance.yahoo.com/m/5c370e40-7e16-3e2a-b93b-b48b50d34db4/pfizer-sells-7.3%25-stake-in.html",
         "type": "STORY"
       }
     ],
@@ -8872,18 +8872,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.99,
-        "industryAvg": 10.27
+        "value": 36.89,
+        "industryAvg": 28.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.5,
-        "industryAvg": 3.48
+        "value": 2.31,
+        "industryAvg": 4.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.79,
-        "industryAvg": 5.34
+        "value": 1.65,
+        "industryAvg": 6
       },
       {
         "metric": "ROE",

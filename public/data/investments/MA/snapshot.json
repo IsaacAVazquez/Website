@@ -1,10 +1,10 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 47.45,
-      "marketCap": 573255450000,
-      "psRatio": 15.8,
-      "pbRatio": 84.89,
+      "ttmPe": 47.32,
+      "marketCap": 571640400000,
+      "psRatio": 15.75,
+      "pbRatio": 84.65,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5641,25 +5641,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.17,
-      "costOfEquity": 10.56,
+      "wacc": 10.280000000000001,
+      "costOfEquity": 10.68,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7122,
-      "marketCap": 573255450000
+      "beta": 0.7222,
+      "marketCap": 571640400000
     },
     "beta": {
-      "beta5y": 0.7122
+      "beta5y": 0.7222
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 565.52,
-        "high": 571.76,
-        "low": 563.56,
-        "close": 565.47,
-        "volume": 3287100
-      },
       {
         "date": "2025-12-18",
         "open": 565,
@@ -7667,6 +7659,14 @@
         "low": 637.92,
         "close": 645.77,
         "volume": 3280100
+      },
+      {
+        "date": "2026-12-18",
+        "open": 648.92,
+        "high": 661,
+        "low": 648.01,
+        "close": 654.8,
+        "volume": 7879100
       }
     ],
     "news": [
@@ -7695,19 +7695,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5b9dcc4b-b056-3ada-bc95-f86c8ba1a7bd",
-        "title": "Top Stock Reports for Microsoft, Amazon.com & Mastercard",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-microsoft-amazon-204300431.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "484110ff-a690-397a-aa34-0318000b0bcc",
         "title": "The Zacks Analyst Blog Highlights Microsoft, Amazon.com, Mastercard and CBL & Associates",
         "publisher": "Zacks",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-130600270.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5b9dcc4b-b056-3ada-bc95-f86c8ba1a7bd",
+        "title": "Top Stock Reports for Microsoft, Amazon.com & Mastercard",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-microsoft-amazon-204300431.html",
         "type": "STORY"
       },
       {
@@ -7791,7 +7791,7 @@
       },
       {
         "name": "Mr. Otto Chan",
-        "title": "CTO, Chief Infrastructure?& Operations Mastercard??"
+        "title": "CTO, Chief Infrastructure?& Operations"
       },
       {
         "name": "Mr. Richard R. Verma J.D., Ph.D.",
@@ -7817,18 +7817,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.45,
-        "industryAvg": 22.85
+        "value": 47.32,
+        "industryAvg": 22.91
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.8,
-        "industryAvg": 5.39
+        "value": 15.75,
+        "industryAvg": 5.4
       },
       {
         "metric": "P/B Ratio",
-        "value": 84.89,
-        "industryAvg": 5.9
+        "value": 84.65,
+        "industryAvg": 5.91
       },
       {
         "metric": "ROE",

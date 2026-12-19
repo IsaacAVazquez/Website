@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 36.39,
-      "marketCap": 4745799821630,
-      "psRatio": 9.91,
-      "pbRatio": 42.34,
-      "pegRatio": 2.68
+      "ttmPe": 37.64,
+      "marketCap": 4908415799840,
+      "psRatio": 10.25,
+      "pbRatio": 43.79,
+      "pegRatio": 2.77
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,25 +5486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.139999999999999,
-      "costOfEquity": 13.43,
+      "wacc": 13.08,
+      "costOfEquity": 13.36,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0703,
-      "marketCap": 4745799821630
+      "beta": 1.062,
+      "marketCap": 4908415799840
     },
     "beta": {
-      "beta5y": 1.0703
+      "beta5y": 1.062
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 275.01,
-        "high": 276.16,
-        "low": 271.64,
-        "close": 271.84,
-        "volume": 50138700
-      },
       {
         "date": "2025-12-18",
         "open": 273.61,
@@ -7511,7 +7503,15 @@
         "high": 329.9,
         "low": 324.96,
         "close": 328.73,
-        "volume": 62507700
+        "volume": 62630900
+      },
+      {
+        "date": "2026-12-18",
+        "open": 331.72,
+        "high": 338.8,
+        "low": 326.33,
+        "close": 337.76,
+        "volume": 146100300
       }
     ],
     "news": [
@@ -7524,19 +7524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
-        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
         "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2cfa6437-c187-3ab8-9ea8-027695257bb0",
+        "title": "Top Research Reports for Apple, Meta Platforms & Chevron",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/top-research-reports-apple-meta-213400955.html",
         "type": "STORY"
       },
       {
@@ -7662,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.39,
-        "industryAvg": 35.9
+        "value": 37.64,
+        "industryAvg": 37.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.91,
-        "industryAvg": 7.58
+        "value": 10.25,
+        "industryAvg": 7.83
       },
       {
         "metric": "P/B Ratio",
-        "value": 42.34,
-        "industryAvg": 21.78
+        "value": 43.79,
+        "industryAvg": 22.51
       },
       {
         "metric": "ROE",

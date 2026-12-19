@@ -1,10 +1,10 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 19.36,
+      "ttmPe": 19.06,
       "pegRatio": 1.17,
-      "marketCap": 66128917547,
-      "psRatio": 3.14,
-      "pbRatio": 2.58
+      "marketCap": 65116223557,
+      "psRatio": 3.09,
+      "pbRatio": 2.54
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,25 +6853,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.68,
-      "costOfEquity": 8.95,
+      "wacc": 7.84,
+      "costOfEquity": 9.16,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.5085,
-      "marketCap": 66128917547
+      "beta": 0.5298,
+      "marketCap": 65116223557
     },
     "beta": {
-      "beta5y": 0.5085
+      "beta5y": 0.5298
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 93.77,
-        "high": 95.99,
-        "low": 93.58,
-        "close": 94.48,
-        "volume": 12335900
-      },
       {
         "date": "2025-12-18",
         "open": 95,
@@ -8879,6 +8871,14 @@
         "low": 44.68,
         "close": 45.34,
         "volume": 18703200
+      },
+      {
+        "date": "2026-12-18",
+        "open": 45.35,
+        "high": 46.19,
+        "low": 44.96,
+        "close": 45.01,
+        "volume": 26916400
       }
     ],
     "news": [
@@ -9001,7 +9001,7 @@
         "totalPay": 5732403
       },
       {
-        "name": "Mr. Paudie O'Connor",
+        "name": "Mr. Paudie A. O'Connor",
         "title": "Executive Vice President of Global Operations",
         "age": 57,
         "yearBorn": 1968
@@ -9029,17 +9029,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.36,
-        "industryAvg": 25.49
+        "value": 19.06,
+        "industryAvg": 25.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.14,
-        "industryAvg": 3.21
+        "value": 3.09,
+        "industryAvg": 3.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.58,
+        "value": 2.54,
         "industryAvg": 3.12
       },
       {

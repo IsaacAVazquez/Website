@@ -1,10 +1,10 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "info"
@@ -35,7 +35,7 @@
       "country": "United States",
       "industry": "Software-Infrastructure",
       "sector": "Technology",
-      "longBusinessSummary": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates in two segments, Design Automation and Design IP. The company offers Digital and Custom IC Design solution that provides digital design implementation solutions; Verification solution that offers virtual prototyping, static and formal verification, simulation, emulation, field programmable gate array (FPGA)-based prototyping, and debug solutions; FPGA design products that are programmed to perform specific functions; synopsys technology computer-aided design (TCAD), mask synthesis, and manufacturing analytic solutions; and AI-driven EDA solutions. It also provides pre-verified and silicon-proven IP solutions, logic libraries and embedded memories, processor and security solutions, IP Offerings for the automotive market, SOC infrastructure IP, data path and building block IP, and mathematical and floating-point components. Synopsys, Inc. has a strategic collaboration with Arm Holdings plc for development of AGI CPU that provides solutions across its full-stack design portfolio including EDA, interface IP, and hardware-assisted verification (HAV). It has a strategic partnership with OpenAI to revolutionize the design of semiconductors. Synopsys, Inc. has a strategic agreement with Amazon to accelerate Amazon's custom silicon innovation and advance the development of complex AI-powered products and cloud infrastructure. The company was incorporated in 1986 and is headquartered in Sunnyvale, California.",
+      "longBusinessSummary": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates through Design Automation and Design IP segments. The company offers Digital and Custom IC Design solution that provides digital design implementation solutions; Verification solution that offers virtual prototyping, static and formal verification, simulation, emulation, field programmable gate array (FPGA)-based prototyping, and debug solutions; FPGA design products that are programmed to perform specific functions; synopsys technology computer-aided design (TCAD), mask synthesis, and manufacturing analytic solutions; and AI-driven EDA solutions. It also provides pre-verified and silicon-proven IP solutions, logic libraries and embedded memories, security IP solutions, IP Offerings for the automotive market, SOC infrastructure IP, data path and building block IP, and mathematical and floating-point components. Synopsys, Inc. has a strategic collaboration with Arm Holdings plc for development of AGI CPU that provides solutions across its full-stack design portfolio including EDA, interface IP, and hardware-assisted verification (HAV). It has a strategic partnership with OpenAI to revolutionize the design of semiconductors. Synopsys, Inc. has a strategic agreement with Amazon to accelerate Amazon's custom silicon innovation and advance the development of complex AI-powered products and cloud infrastructure. The company was incorporated in 1986 and is headquartered in Sunnyvale, California.",
       "fullTimeEmployees": 28000,
       "website": "https://www.synopsys.com",
       "shortName": "Synopsys, Inc.",
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1108,
-      "ttmPe": 109.74,
-      "marketCap": 85949638000,
-      "psRatio": 9.13,
-      "pbRatio": 2.76,
+      "ttmPe": 116.98,
+      "marketCap": 91619662000,
+      "psRatio": 9.73,
+      "pbRatio": 2.94,
       "pegRatio": 0.93
     },
     "profitability": {
@@ -6285,25 +6285,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.509999999999998,
-      "costOfEquity": 13.96,
+      "wacc": 12.85,
+      "costOfEquity": 14.249999999999998,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1373,
-      "marketCap": 85949638000
+      "beta": 1.1748,
+      "marketCap": 91619662000
     },
     "beta": {
-      "beta5y": 1.1373
+      "beta5y": 1.1748
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 465.91,
-        "high": 467,
-        "low": 452.96,
-        "close": 453.07,
-        "volume": 2526100
-      },
       {
         "date": "2025-12-18",
         "open": 460.32,
@@ -8311,6 +8303,14 @@
         "low": 462.4,
         "close": 474.32,
         "volume": 2056000
+      },
+      {
+        "date": "2026-12-18",
+        "open": 473.48,
+        "high": 485.13,
+        "low": 472.16,
+        "close": 480.88,
+        "volume": 3958700
       }
     ],
     "news": [
@@ -8339,19 +8339,19 @@
         "type": "VIDEO"
       },
       {
+        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
+        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
+        "publisher": "Barrons.com",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
         "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
-        "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-011750043.html",
         "type": "STORY"
       },
       {
@@ -8363,19 +8363,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
-        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
-        "publisher": "Barrons.com",
+        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
+        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
+        "publisher": "Verdict",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
-        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
+        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
         "type": "STORY"
       },
       {
@@ -8392,6 +8384,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
+        "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-011750043.html",
         "type": "STORY"
       }
     ],
@@ -8456,18 +8456,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 109.74,
-        "industryAvg": 27.72
+        "value": 116.98,
+        "industryAvg": 29.74
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.13,
-        "industryAvg": 6.61
+        "value": 9.73,
+        "industryAvg": 7.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.76,
-        "industryAvg": 7.12
+        "value": 2.94,
+        "industryAvg": 7.65
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 13.25,
-      "marketCap": 2976842160000,
-      "psRatio": 9.83,
-      "pbRatio": 13,
-      "pegRatio": 0.12
+      "ttmPe": 15.17,
+      "marketCap": 3410039340000,
+      "psRatio": 11.26,
+      "pbRatio": 14.89,
+      "pegRatio": 0.14
     },
     "profitability": {
       "roe": 28.12,
@@ -5937,25 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.799999999999997,
-      "costOfEquity": 24.099999999999998,
+      "wacc": 23.47,
+      "costOfEquity": 23.73,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.4095,
-      "marketCap": 2976842160000
+      "beta": 2.3762,
+      "marketCap": 3410039340000
     },
     "beta": {
-      "beta5y": 2.4095
+      "beta5y": 2.3762
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 176.1,
-        "high": 176.13,
-        "low": 170.31,
-        "close": 170.94,
-        "volume": 222775500
-      },
       {
         "date": "2025-12-18",
         "open": 174.53,
@@ -7962,7 +7954,15 @@
         "high": 138.46,
         "low": 130.35,
         "close": 137.77,
-        "volume": 386340900
+        "volume": 390900900
+      },
+      {
+        "date": "2026-12-18",
+        "open": 137.69,
+        "high": 141.72,
+        "low": 134.57,
+        "close": 141.22,
+        "volume": 377201600
       }
     ],
     "news": [
@@ -7999,14 +7999,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "6847b701-a805-3273-8363-1f5569a55995",
-        "title": "Stereotaxis Jumps 15% on NVIDIA's AI-Driven Collaboration: Is It a Buy Now?",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-22",
-        "link": "https://finance.yahoo.com/news/stereotaxis-jumps-15-nvidias-ai-160200798.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9fa0933e-573c-36a8-8e69-eacfa956fa70",
         "title": "Accenture reports Q2 beat, Apple TV+ losing $1B annually: Morning Buzz",
         "publisher": "TipRanks",
@@ -8015,11 +8007,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
-        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-03-24",
-        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
+        "uuid": "6847b701-a805-3273-8363-1f5569a55995",
+        "title": "Stereotaxis Jumps 15% on NVIDIA's AI-Driven Collaboration: Is It a Buy Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-22",
+        "link": "https://finance.yahoo.com/news/stereotaxis-jumps-15-nvidias-ai-160200798.html",
         "type": "STORY"
       },
       {
@@ -8028,6 +8020,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-03-24",
         "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
+        "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-03-24",
+        "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
         "type": "STORY"
       },
       {
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.25,
-        "industryAvg": 17.55
+        "value": 15.17,
+        "industryAvg": 19.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.83,
-        "industryAvg": 8.6
+        "value": 11.26,
+        "industryAvg": 9.39
       },
       {
         "metric": "P/B Ratio",
-        "value": 13,
-        "industryAvg": 7.71
+        "value": 14.89,
+        "industryAvg": 8.41
       },
       {
         "metric": "ROE",

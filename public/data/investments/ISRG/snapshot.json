@@ -1,10 +1,10 @@
 {
   "symbol": "ISRG",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.2651,
-      "ttmPe": 49.65,
+      "ttmPe": 50.51,
       "pegRatio": 1.77,
-      "marketCap": 142227310000,
-      "psRatio": 12.28,
-      "pbRatio": 8.9
+      "marketCap": 144702034000,
+      "psRatio": 12.5,
+      "pbRatio": 9.05
     },
     "profitability": {
       "roe": 3.06,
@@ -5242,17 +5242,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.3799
+      "beta5y": 1.3943
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 554.68,
-        "high": 561.46,
-        "low": 554,
-        "close": 556.86,
-        "volume": 1705500
-      },
       {
         "date": "2025-12-18",
         "open": 557.29,
@@ -7260,6 +7252,14 @@
         "low": 401.96,
         "close": 410.22,
         "volume": 2393200
+      },
+      {
+        "date": "2026-12-18",
+        "open": 411.54,
+        "high": 421.66,
+        "low": 409.37,
+        "close": 417.49,
+        "volume": 6419500
       }
     ],
     "news": [
@@ -7336,11 +7336,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "63b9f8af-133d-3653-91c4-a1722b33de46",
-        "title": "Intuitive Surgical, Inc. (ISRG) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
+        "uuid": "ff42a39e-bc52-373b-996d-47249d04e6d3",
+        "title": "Intuitive Surgical (NASDAQ:ISRG): Strongest Q1 Results from the Surgical Equipment & Consumables - Specialty Group",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/intuitive-surgical-inc-isrg-attracting-130009154.html",
+        "link": "https://finance.yahoo.com/news/intuitive-surgical-nasdaq-isrg-strongest-033505396.html",
         "type": "STORY"
       }
     ],
@@ -7407,18 +7407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 49.65,
-        "industryAvg": 36.7
+        "value": 50.51,
+        "industryAvg": 39.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.28,
-        "industryAvg": 3.24
+        "value": 12.5,
+        "industryAvg": 3.21
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.9,
-        "industryAvg": 1.37
+        "value": 9.05,
+        "industryAvg": 3.27
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "KKR",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4253,
-      "ttmPe": 25.45,
-      "marketCap": 78147376877,
-      "psRatio": 3.89,
-      "pbRatio": 2.58,
-      "pegRatio": 0.79
+      "ttmPe": 26.93,
+      "marketCap": 82673632792,
+      "psRatio": 4.11,
+      "pbRatio": 2.73,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 3.66,
@@ -5986,25 +5986,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.35,
-      "costOfEquity": 18.529999999999998,
+      "wacc": 11.53,
+      "costOfEquity": 18.44,
       "costOfDebt": 1.31,
       "taxRate": 18,
-      "beta": 1.7066,
-      "marketCap": 78147376877
+      "beta": 1.7056,
+      "marketCap": 82673632792
     },
     "beta": {
-      "beta5y": 1.7066
+      "beta5y": 1.7056
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 133.52,
-        "high": 135.72,
-        "low": 132.04,
-        "close": 132.15,
-        "volume": 3527100
-      },
       {
         "date": "2025-12-18",
         "open": 134.45,
@@ -8012,6 +8004,14 @@
         "low": 86.74,
         "close": 89.44,
         "volume": 7232900
+      },
+      {
+        "date": "2026-12-18",
+        "open": 89.88,
+        "high": 92.36,
+        "low": 89.85,
+        "close": 92.24,
+        "volume": 9009300
       }
     ],
     "news": [
@@ -8102,6 +8102,13 @@
         "title": "Principal"
       },
       {
+        "name": "Mr. Dane Eric Holmes",
+        "title": "Chief Administrative Officer & Partner of Business Operations",
+        "age": 54,
+        "yearBorn": 1971,
+        "totalPay": 3600000
+      },
+      {
         "name": "Mr. George R. Roberts J.D.",
         "title": "Co-Founder & Co-Executive Chairman",
         "age": 82,
@@ -8141,10 +8148,6 @@
         "totalPay": 80356440
       },
       {
-        "name": "Ms. Anusha Sriram",
-        "title": "Director & Head of Technology Strategy"
-      },
-      {
         "name": "Ms. Carla King",
         "title": "Director, Corporate Counsel & COO"
       },
@@ -8159,23 +8162,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.45,
-        "industryAvg": 20.28
+        "value": 26.93,
+        "industryAvg": 18.02
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.89,
-        "industryAvg": 6.58
+        "value": 4.11,
+        "industryAvg": 3.18
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.58,
-        "industryAvg": 0.89
+        "value": 2.73,
+        "industryAvg": 2.62
       },
       {
         "metric": "ROE",
         "value": 3.66,
-        "industryAvg": 8.6
+        "industryAvg": 8.63
       },
       {
         "metric": "ROA",
@@ -8190,12 +8193,12 @@
       {
         "metric": "EBITDA Margin",
         "value": 49.4,
-        "industryAvg": 41.97
+        "industryAvg": 42.02
       },
       {
         "metric": "Net Margin",
         "value": 24.9,
-        "industryAvg": 7.55
+        "industryAvg": 7.57
       }
     ]
   }

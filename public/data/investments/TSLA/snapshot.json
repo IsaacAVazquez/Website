@@ -1,11 +1,14 @@
 {
   "symbol": "TSLA",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
-    }
+      "price": "2026-12-18"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9091,
-      "ttmPe": 399.91,
-      "marketCap": 1437152680000,
-      "psRatio": 13.88,
-      "pbRatio": 16.1,
+      "ttmPe": 432.66,
+      "marketCap": 1554833490000,
+      "psRatio": 15.01,
+      "pbRatio": 17.41,
       "pegRatio": 23.5
     },
     "profitability": {
@@ -6208,25 +6211,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.55,
-      "costOfEquity": 18.759999999999998,
+      "wacc": 18.42,
+      "costOfEquity": 18.61,
       "costOfDebt": 0.5499999999999999,
       "taxRate": 16,
-      "beta": 1.7393,
-      "marketCap": 1437152680000
+      "beta": 1.7269,
+      "marketCap": 1554833490000
     },
     "beta": {
-      "beta5y": 1.7393
+      "beta5y": 1.7269
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 488.22,
-        "high": 495.28,
-        "low": 466.2,
-        "close": 467.26,
-        "volume": 106490400
-      },
       {
         "date": "2025-12-18",
         "open": 478.16,
@@ -8233,7 +8228,15 @@
         "high": 381.13,
         "low": 371.08,
         "close": 376.03,
-        "volume": 26533700
+        "volume": 26664600
+      },
+      {
+        "date": "2026-12-18",
+        "open": 375.5,
+        "high": 393.82,
+        "low": 374.59,
+        "close": 393.33,
+        "volume": 57212900
       }
     ],
     "news": [
@@ -8270,19 +8273,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
-        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0f7139d3-271d-3e22-b37b-14abca6b8855",
         "title": "These Stocks Moved the Most Today: Nvidia, Tesla, Rivian, Accenture, Carvana, D-Wave Quantum, and More",
         "publisher": "Barrons.com",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/m/0f7139d3-271d-3e22-b37b-14abca6b8855/these-stocks-moved-the-most.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
+        "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
         "type": "STORY"
       },
       {

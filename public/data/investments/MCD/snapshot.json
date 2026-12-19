@@ -1,10 +1,10 @@
 {
   "symbol": "MCD",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6407,
-      "ttmPe": 22.07,
-      "pegRatio": 2.14,
-      "marketCap": 197420400000,
-      "psRatio": 7.11,
-      "pbRatio": -575.57
+      "ttmPe": 22.36,
+      "pegRatio": 2.17,
+      "marketCap": 199967760000,
+      "psRatio": 7.2,
+      "pbRatio": -583
     },
     "profitability": {
       "roe": -364.25,
@@ -5712,25 +5712,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.25,
-      "costOfEquity": 7.82,
+      "wacc": 6.36,
+      "costOfEquity": 7.93,
       "costOfDebt": 0.75,
       "taxRate": 22,
-      "beta": 0.3661,
-      "marketCap": 197420400000
+      "beta": 0.374,
+      "marketCap": 199967760000
     },
     "beta": {
-      "beta5y": 0.3661
+      "beta5y": 0.374
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 315.55,
-        "high": 319.2,
-        "low": 315,
-        "close": 318.69,
-        "volume": 3328600
-      },
       {
         "date": "2025-12-18",
         "open": 319.38,
@@ -7738,23 +7730,31 @@
         "low": 274.8,
         "close": 279.68,
         "volume": 3377300
+      },
+      {
+        "date": "2026-12-18",
+        "open": 281.33,
+        "high": 285.11,
+        "low": 279.73,
+        "close": 282.6,
+        "volume": 8210400
       }
     ],
     "news": [
-      {
-        "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
-        "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
-        "type": "STORY"
-      },
       {
         "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
         "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
+        "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
         "type": "STORY"
       },
       {
@@ -7766,19 +7766,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f5df691a-39e5-31d7-bcb8-7d2f48d17b70",
-        "title": "Wendy's (WEN) Upgraded on Rebound Potential Despite Industry Slump",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/wendys-wen-upgraded-rebound-potential-201625694.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "585d7010-b707-3a2f-a43a-bdd082df3457",
         "title": "Shopify initiated, Comcast downgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f5df691a-39e5-31d7-bcb8-7d2f48d17b70",
+        "title": "Wendy's (WEN) Upgraded on Rebound Potential Despite Industry Slump",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/wendys-wen-upgraded-rebound-potential-201625694.html",
         "type": "STORY"
       },
       {
@@ -7892,18 +7892,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.07,
-        "industryAvg": 22.99
+        "value": 22.36,
+        "industryAvg": 23.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.11,
-        "industryAvg": 2.98
+        "value": 7.2,
+        "industryAvg": 3.05
       },
       {
         "metric": "P/B Ratio",
-        "value": -575.57,
-        "industryAvg": 5.65
+        "value": -583,
+        "industryAvg": 5.8
       },
       {
         "metric": "ROE",

@@ -1,14 +1,13 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
-      "fundamentals",
-      "industry"
+      "fundamentals"
     ]
   },
   "source": "prefetched",
@@ -44,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 34.06,
+      "ttmPe": 33.77,
       "pegRatio": 3.82,
-      "marketCap": 134240216700,
-      "psRatio": 10.36,
-      "pbRatio": 6.42
+      "marketCap": 133089224096,
+      "psRatio": 10.28,
+      "pbRatio": 6.37
     },
     "profitability": {
       "roe": 3.18,
@@ -5662,25 +5661,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.529999999999999,
-      "costOfEquity": 6.819999999999999,
+      "wacc": 6.68,
+      "costOfEquity": 6.98,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2448,
-      "marketCap": 134240216700
+      "beta": 0.2538,
+      "marketCap": 133089224096
     },
     "beta": {
-      "beta5y": 0.2448
+      "beta5y": 0.2538
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 453.83,
-        "high": 456.05,
-        "low": 447.31,
-        "close": 449.52,
-        "volume": 1349700
-      },
       {
         "date": "2025-12-18",
         "open": 449.74,
@@ -7688,6 +7679,14 @@
         "low": 512.55,
         "close": 528.35,
         "volume": 1217600
+      },
+      {
+        "date": "2026-12-18",
+        "open": 527.03,
+        "high": 531.02,
+        "low": 520.24,
+        "close": 524.96,
+        "volume": 3326200
       }
     ],
     "news": [
@@ -7708,19 +7707,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bb8a4622-9ea5-346d-9b42-b1d653307b4a",
-        "title": "Stocks to Watch Recap: Palantir, Ford, Mattel, DoorDash",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
         "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/m/2a52960f-5f7d-319d-8850-8de18c4df34b/stock-market-today%3A-dow.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bb8a4622-9ea5-346d-9b42-b1d653307b4a",
+        "title": "Stocks to Watch Recap: Palantir, Ford, Mattel, DoorDash",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
         "type": "STORY"
       },
       {
@@ -7840,23 +7839,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.54,
-        "industryAvg": 23.46
+        "value": 33.77,
+        "industryAvg": 22.98
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.21,
-        "industryAvg": 11.15
+        "value": 10.28,
+        "industryAvg": 11.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.32,
-        "industryAvg": 4.74
+        "value": 6.37,
+        "industryAvg": 4.71
       },
       {
         "metric": "ROE",
         "value": 3.18,
-        "industryAvg": -18.21
+        "industryAvg": -18.22
       },
       {
         "metric": "ROA",

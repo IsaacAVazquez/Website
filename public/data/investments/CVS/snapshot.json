@@ -1,10 +1,10 @@
 {
   "symbol": "CVS",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6027,
-      "ttmPe": 8.92,
+      "ttmPe": 9.18,
       "pegRatio": 0.06,
-      "marketCap": 98227200000,
-      "psRatio": 0.23,
-      "pbRatio": 1.22
+      "marketCap": 101132800000,
+      "psRatio": 0.24,
+      "pbRatio": 1.26
     },
     "profitability": {
       "roe": 2.71,
@@ -5798,25 +5798,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.66,
-      "costOfEquity": 9.42,
+      "wacc": 5.680000000000001,
+      "costOfEquity": 9.35,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 24,
-      "beta": 0.5671,
-      "marketCap": 98227200000
+      "beta": 0.5535,
+      "marketCap": 101132800000
     },
     "beta": {
-      "beta5y": 0.5671
+      "beta5y": 0.5535
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 78.5,
-        "high": 78.59,
-        "low": 77.13,
-        "close": 77.88,
-        "volume": 6305100
-      },
       {
         "date": "2025-12-18",
         "open": 77.64,
@@ -7824,9 +7816,25 @@
         "low": 76.16,
         "close": 78.27,
         "volume": 11725100
+      },
+      {
+        "date": "2026-12-18",
+        "open": 78.6,
+        "high": 79.11,
+        "low": 78,
+        "close": 79.01,
+        "volume": 24333500
       }
     ],
     "news": [
+      {
+        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
+        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
+        "type": "STORY"
+      },
       {
         "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
         "title": "3 things we've learned from healthcare earnings",
@@ -7841,14 +7849,6 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/51553283-f460-34be-9ced-b04dec0abc5b/why-eli-lilly%2C-viking.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
-        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
         "type": "STORY"
       },
       {
@@ -7884,14 +7884,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2698cddb-15c9-48d9-bc0a-8ecf627a14ef",
-        "title": "Aetna ACA exit is bad for marketplace, good for Oscar: CEO Bertolini",
-        "publisher": "Yahoo Finance",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/aetna-aca-exit-is-bad-for-marketplace-good-for-oscar-ceo-bertolini-131538581.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "72fc7b97-1dc2-33b1-8fef-05e1bcd2ecb9",
         "title": "INGN Stock Gains Following Q1 Earnings Beat, Revenues Up Y/Y",
         "publisher": "Zacks",
@@ -7900,11 +7892,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "05c0ea41-f713-3abc-bac5-4735abe28c53",
-        "title": "TMDX Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
+        "uuid": "2698cddb-15c9-48d9-bc0a-8ecf627a14ef",
+        "title": "Aetna ACA exit is bad for marketplace, good for Oscar: CEO Bertolini",
+        "publisher": "Yahoo Finance",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/aetna-aca-exit-is-bad-for-marketplace-good-for-oscar-ceo-bertolini-131538581.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cf7dda7f-04f4-38a3-8e64-6923ae47ece8",
+        "title": "AMN Stock Gains Following Q1 Earnings & Revenue Beat, Margins Down",
         "publisher": "Zacks",
         "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/tmdx-stock-gains-post-q1-160300345.html",
+        "link": "https://finance.yahoo.com/news/amn-stock-gains-following-q1-160100419.html",
         "type": "STORY"
       }
     ],
@@ -7978,18 +7978,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 8.92,
-        "industryAvg": 15.36
+        "value": 9.18,
+        "industryAvg": 15.8
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.23,
-        "industryAvg": 0.37
+        "value": 0.24,
+        "industryAvg": 0.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.22,
-        "industryAvg": 2.07
+        "value": 1.26,
+        "industryAvg": 2.13
       },
       {
         "metric": "ROE",

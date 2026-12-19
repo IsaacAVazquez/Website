@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 13.88,
-      "marketCap": 3270204000000,
-      "psRatio": 6.94,
-      "pbRatio": 4.83,
+      "ttmPe": 14.74,
+      "marketCap": 3472932060000,
+      "psRatio": 7.37,
+      "pbRatio": 5.13,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,25 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.02,
-      "costOfEquity": 14.6,
+      "wacc": 13.91,
+      "costOfEquity": 14.46,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.2175,
-      "marketCap": 3270204000000
+      "beta": 1.2016,
+      "marketCap": 3472932060000
     },
     "beta": {
-      "beta5y": 1.2175
+      "beta5y": 1.2016
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 308.01,
-        "high": 308.09,
-        "low": 296.12,
-        "close": 296.72,
-        "volume": 43930400
-      },
       {
         "date": "2025-12-18",
         "open": 301.72,
@@ -8123,7 +8115,15 @@
         "high": 280.85,
         "low": 270.91,
         "close": 279.92,
-        "volume": 36221400
+        "volume": 36449200
+      },
+      {
+        "date": "2026-12-18",
+        "open": 279.32,
+        "high": 283.27,
+        "low": 276.03,
+        "close": 282.49,
+        "volume": 59295200
       }
     ],
     "news": [
@@ -8144,19 +8144,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
-        "title": "Top Research Reports for Alphabet, IBM & RTX",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
         "title": "3 Cheap Tech Stocks to Buy Right Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-17",
         "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
+        "title": "Top Research Reports for Alphabet, IBM & RTX",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-17",
+        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
         "type": "STORY"
       },
       {
@@ -8192,19 +8192,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "5aaffa19-4a82-37d7-9153-92797cff77b1",
+        "title": "Down 25%, Is Now the Time to Pounce on IonQ Stock for Just $40?",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/m/5aaffa19-4a82-37d7-9153-92797cff77b1/down-25%25%2C-is-now-the-time-to.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "39f83f45-7225-377c-98bd-298bd43e5330",
         "title": "2 Ad Tech Stocks That Could Help Make You a Fortune",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "4d7fe1de-6ce8-3bad-a565-20d668edb258",
-        "title": "3 Growth Stocks to Buy and Forget About",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/4d7fe1de-6ce8-3bad-a565-20d668edb258/3-growth-stocks-to-buy-and.html",
         "type": "STORY"
       }
     ],
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.88,
-        "industryAvg": 15.22
+        "value": 14.74,
+        "industryAvg": 16.12
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.94,
-        "industryAvg": 6.5
+        "value": 7.37,
+        "industryAvg": 6.88
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.83,
-        "industryAvg": 4.73
+        "value": 5.13,
+        "industryAvg": 5.01
       },
       {
         "metric": "ROE",

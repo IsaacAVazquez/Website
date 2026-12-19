@@ -1,10 +1,10 @@
 {
   "symbol": "MDT",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1952,
-      "ttmPe": 18.18,
+      "ttmPe": 17.94,
       "pegRatio": 0.17,
-      "marketCap": 120900429705,
-      "psRatio": 3.22,
-      "pbRatio": 2.41
+      "marketCap": 119313171549,
+      "psRatio": 3.18,
+      "pbRatio": 2.38
     },
     "profitability": {
       "roe": 2.9499999999999997,
@@ -5946,25 +5946,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.71,
-      "costOfEquity": 9.379999999999999,
+      "wacc": 7.82,
+      "costOfEquity": 9.53,
       "costOfDebt": 0.66,
       "taxRate": 16,
-      "beta": 0.5623,
-      "marketCap": 120900429705
+      "beta": 0.5773,
+      "marketCap": 119313171549
     },
     "beta": {
-      "beta5y": 0.5623
+      "beta5y": 0.5773
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 97.81,
-        "high": 98.59,
-        "low": 97.76,
-        "close": 98.3,
-        "volume": 5574300
-      },
       {
         "date": "2025-12-18",
         "open": 98.69,
@@ -7972,6 +7964,14 @@
         "low": 93.23,
         "close": 93.39,
         "volume": 8687900
+      },
+      {
+        "date": "2026-12-18",
+        "open": 92.89,
+        "high": 93.98,
+        "low": 92.75,
+        "close": 93.21,
+        "volume": 24001600
       }
     ],
     "news": [
@@ -8040,19 +8040,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "940e6104-e3f4-3bbe-9b75-88ea96d84d70",
-        "title": "Medtronic chairman and CEO Geoff Martha to speak at Bernstein's Strategic Decisions Conference",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/medtronic-chairman-ceo-geoff-martha-205900126.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "90506fc7-276f-37e8-8bab-5a0a1b6094f4",
         "title": "Medtronic's (NYSE:MDT) Upcoming Dividend Will Be Larger Than Last Year's",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/news/medtronics-nyse-mdt-upcoming-dividend-132923227.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "940e6104-e3f4-3bbe-9b75-88ea96d84d70",
+        "title": "Medtronic chairman and CEO Geoff Martha to speak at Bernstein's Strategic Decisions Conference",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/medtronic-chairman-ceo-geoff-martha-205900126.html",
         "type": "STORY"
       }
     ],
@@ -8117,17 +8117,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.18,
-        "industryAvg": 25.49
+        "value": 17.94,
+        "industryAvg": 25.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.22,
-        "industryAvg": 3.21
+        "value": 3.18,
+        "industryAvg": 3.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.41,
+        "value": 2.38,
         "industryAvg": 3.12
       },
       {

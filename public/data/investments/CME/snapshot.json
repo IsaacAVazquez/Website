@@ -1,10 +1,10 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-16T19:26:32.069817+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T19:26:32.069817+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 25.83,
-      "marketCap": 113176194281,
-      "psRatio": 16.23,
-      "pbRatio": 4.26,
-      "pegRatio": 1.59
+      "ttmPe": 25.61,
+      "marketCap": 112195365068,
+      "psRatio": 16.09,
+      "pbRatio": 4.22,
+      "pegRatio": 1.58
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,25 +5611,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.1,
-      "costOfEquity": 6.260000000000001,
+      "wacc": 6.2,
+      "costOfEquity": 6.36,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1743,
-      "marketCap": 113176194281
+      "beta": 0.1748,
+      "marketCap": 112195365068
     },
     "beta": {
-      "beta5y": 0.1743
+      "beta5y": 0.1748
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 273.35,
-        "high": 276.51,
-        "low": 272.14,
-        "close": 273.74,
-        "volume": 1409700
-      },
       {
         "date": "2025-12-18",
         "open": 272.98,
@@ -7637,6 +7629,14 @@
         "low": 304.27,
         "close": 306.66,
         "volume": 2019200
+      },
+      {
+        "date": "2026-12-18",
+        "open": 308.37,
+        "high": 313.9,
+        "low": 306.81,
+        "close": 312.28,
+        "volume": 3773700
       }
     ],
     "news": [
@@ -7673,11 +7673,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "46b7a220-ca41-30c8-bbc7-9560f27e7ff6",
-        "title": "Market Chatter: CME Group in Talks to Add Hong Kong to Aluminum Delivery Network",
-        "publisher": "MT Newswires",
+        "uuid": "c37c3b44-7721-379d-ac7f-db111170144a",
+        "title": "FX Spot+ Trades $1.4 Billion in a Single Day With Over 40 Clients Active in First Month",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/market-chatter-cme-group-talks-172140861.html",
+        "link": "https://finance.yahoo.com/news/fx-spot-trades-1-4-100000839.html",
         "type": "STORY"
       },
       {
@@ -7689,19 +7689,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c37c3b44-7721-379d-ac7f-db111170144a",
-        "title": "FX Spot+ Trades $1.4 Billion in a Single Day With Over 40 Clients Active in First Month",
-        "publisher": "PR Newswire",
+        "uuid": "46b7a220-ca41-30c8-bbc7-9560f27e7ff6",
+        "title": "Market Chatter: CME Group in Talks to Add Hong Kong to Aluminum Delivery Network",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/fx-spot-trades-1-4-100000839.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
-        "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
+        "link": "https://finance.yahoo.com/news/market-chatter-cme-group-talks-172140861.html",
         "type": "STORY"
       },
       {
@@ -7710,6 +7702,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
+        "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.83,
-        "industryAvg": 25.88
+        "value": 25.61,
+        "industryAvg": 26.11
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.23,
-        "industryAvg": 0.66
+        "value": 16.09,
+        "industryAvg": 7.96
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.26,
-        "industryAvg": 2.64
+        "value": 4.22,
+        "industryAvg": 4.49
       },
       {
         "metric": "ROE",

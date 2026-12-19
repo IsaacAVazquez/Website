@@ -1,10 +1,10 @@
 {
   "symbol": "AMZN",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
     "sections": {
-      "price": "2026-12-17"
+      "price": "2026-12-18"
     },
     "retainedSections": [
       "profitability",
@@ -44,10 +44,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.3716,
-      "ttmPe": 20.23,
-      "marketCap": 2705885190000,
-      "psRatio": 3.64,
-      "pbRatio": 4.41,
+      "ttmPe": 21.37,
+      "marketCap": 2858212180000,
+      "psRatio": 3.85,
+      "pbRatio": 4.66,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -5103,25 +5103,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.079999999999998,
-      "costOfEquity": 16.55,
+      "wacc": 15.24,
+      "costOfEquity": 16.64,
       "costOfDebt": 0.62,
       "taxRate": 23,
-      "beta": 1.4623,
-      "marketCap": 2705885190000
+      "beta": 1.4776,
+      "marketCap": 2858212180000
     },
     "beta": {
-      "beta5y": 1.4623
+      "beta5y": 1.4776
     },
     "price": [
-      {
-        "date": "2025-12-17",
-        "open": 224.66,
-        "high": 225.19,
-        "low": 220.99,
-        "close": 221.27,
-        "volume": 44034400
-      },
       {
         "date": "2025-12-18",
         "open": 225.71,
@@ -7128,7 +7120,15 @@
         "high": 260.3,
         "low": 253.87,
         "close": 259.43,
-        "volume": 47497400
+        "volume": 47635400
+      },
+      {
+        "date": "2026-12-18",
+        "open": 260.9,
+        "high": 266.71,
+        "low": 258.89,
+        "close": 264.38,
+        "volume": 89609600
       }
     ],
     "news": [
@@ -7141,20 +7141,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "94ecea1b-28cf-3159-aeeb-c2ed83b84ea4",
-        "title": "Game On: Discord reportedly in talks for IPO in 2025",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-13",
-        "link": "https://finance.yahoo.com/news/game-discord-reportedly-talks-ipo-163531942.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ed50c2b8-db3e-337c-9a32-5264eaa77397",
         "title": "iRobot stock dives on its 'substantial doubt' of surviving in 2025",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-03-13",
         "link": "https://finance.yahoo.com/video/irobot-stock-dives-substantial-doubt-192908228.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "94ecea1b-28cf-3159-aeeb-c2ed83b84ea4",
+        "title": "Game On: Discord reportedly in talks for IPO in 2025",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-13",
+        "link": "https://finance.yahoo.com/news/game-discord-reportedly-talks-ipo-163531942.html",
+        "type": "STORY"
       },
       {
         "uuid": "0ed5f0fd-d31a-398c-a525-af185fbf4ff7",
@@ -7279,18 +7279,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.23,
-        "industryAvg": 23.12
+        "value": 21.37,
+        "industryAvg": 24.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.64,
-        "industryAvg": 2.1
+        "value": 3.85,
+        "industryAvg": 2.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.41,
-        "industryAvg": 3.1
+        "value": 4.66,
+        "industryAvg": 3.24
       },
       {
         "metric": "ROE",
