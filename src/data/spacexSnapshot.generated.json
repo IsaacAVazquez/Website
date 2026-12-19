@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:52:34.745Z",
+  "generatedAt": "2026-12-19T00:44:11.169Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "134",
+        "value": "135",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-18T15:52:29.354Z"
+    "generatedAt": "2026-12-19T00:44:05.518Z"
   },
   "upcomingLaunches": [
     {
@@ -202,7 +202,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-22T20:16:00Z",
+      "dateUtc": "2026-12-23T20:02:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -224,7 +224,7 @@
     },
     {
       "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-xxx (\"R-9\")",
+      "name": "USSF-494",
       "flightNumber": 762,
       "upcoming": true,
       "success": null,
@@ -669,7 +669,7 @@
       "launchpadName": "Space Launch Complex 40",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "https://thespacedevs-prod.nyc3.digitaloceanspaces.com/media/images/f9_on_slc-40_2_image_20240919072420.jpg",
+      "vehicleImage": "/data/spacex/images/fcff0e91470c97ae.jpg",
       "payloadCount": 1,
       "coreCount": 1,
       "hasExactTime": false,
@@ -2248,9 +2248,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "124",
-          "serial": "B1081",
-          "flight": 30,
+          "id": "196",
+          "serial": "B1095",
+          "flight": 10,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -2774,6 +2774,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-18T15:52:34.225Z"
+    "generatedAt": "2026-12-19T00:44:10.776Z"
   }
 }
