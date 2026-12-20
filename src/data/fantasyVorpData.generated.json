@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-19T20:20:22.259Z",
+  "generatedAt": "2026-12-20T16:21:03.483Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-19T20:20:22.791Z",
+        "accessedAt": "2026-12-20T16:21:04.297Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -2809,7 +2809,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 312,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-19T20:20:23.500Z",
+        "accessedAt": "2026-12-20T16:21:04.806Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -7730,7 +7730,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 263,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-19T20:20:23.993Z",
+        "accessedAt": "2026-12-20T16:21:05.434Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -12759,7 +12759,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 226,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-19T20:20:24.714Z",
+        "accessedAt": "2026-12-20T16:21:06.331Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -18465,7 +18465,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 264,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-19T20:20:25.308Z",
+        "accessedAt": "2026-12-20T16:21:07.192Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -24025,7 +24025,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 286,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-19T20:20:25.995Z",
+        "accessedAt": "2026-12-20T16:21:07.611Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -28802,7 +28802,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 73,
             "rank": 221,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-19T20:20:26.655Z",
+        "accessedAt": "2026-12-20T16:21:08.646Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -34697,7 +34697,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 280,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-19T20:20:27.196Z",
+        "accessedAt": "2026-12-20T16:21:09.170Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -39978,7 +39978,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 271,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-19T20:20:27.838Z",
+        "accessedAt": "2026-12-20T16:21:09.819Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -44926,7 +44926,7 @@
           {
             "playerId": "fp-25876",
             "name": "Jaleel McLaughlin",
-            "team": "FA",
+            "team": "LAC",
             "position": "RB",
             "positionRank": 74,
             "rank": 225,
