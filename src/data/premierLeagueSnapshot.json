@@ -420,136 +420,6 @@
     ],
     "recentFixtures": [
       {
-        "id": "560700",
-        "utcDate": "2026-12-19T17:30:00Z",
-        "status": "FINISHED",
-        "matchday": 16,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "64",
-          "name": "Liverpool FC",
-          "shortName": "Liverpool",
-          "tla": "LIV",
-          "crest": "https://crests.football-data.org/64.png"
-        },
-        "awayTeam": {
-          "id": "73",
-          "name": "Tottenham Hotspur FC",
-          "shortName": "Tottenham",
-          "tla": "TOT",
-          "crest": "https://crests.football-data.org/73.png"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "home": 2,
-          "away": 1
-        }
-      },
-      {
-        "id": "560692",
-        "utcDate": "2026-12-19T15:00:00Z",
-        "status": "FINISHED",
-        "matchday": 16,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "341",
-          "name": "Leeds United FC",
-          "shortName": "Leeds United",
-          "tla": "LEE",
-          "crest": "https://crests.football-data.org/341.png"
-        },
-        "awayTeam": {
-          "id": "63",
-          "name": "Fulham FC",
-          "shortName": "Fulham",
-          "tla": "FUL",
-          "crest": "https://crests.football-data.org/63.png"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "home": 3,
-          "away": 0
-        }
-      },
-      {
-        "id": "560696",
-        "utcDate": "2026-12-19T15:00:00Z",
-        "status": "FINISHED",
-        "matchday": 16,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "65",
-          "name": "Manchester City FC",
-          "shortName": "Man City",
-          "tla": "MCI",
-          "crest": "https://crests.football-data.org/65.png"
-        },
-        "awayTeam": {
-          "id": "322",
-          "name": "Hull City AFC",
-          "shortName": "Hull City",
-          "tla": "HUL",
-          "crest": "https://crests.football-data.org/322.png"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "home": 2,
-          "away": 1
-        }
-      },
-      {
-        "id": "560698",
-        "utcDate": "2026-12-19T15:00:00Z",
-        "status": "FINISHED",
-        "matchday": 16,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "1044",
-          "name": "AFC Bournemouth",
-          "shortName": "Bournemouth",
-          "tla": "BOU",
-          "crest": "https://crests.football-data.org/bournemouth.png"
-        },
-        "awayTeam": {
-          "id": "1076",
-          "name": "Coventry City FC",
-          "shortName": "Coventry City",
-          "tla": "COV",
-          "crest": "https://crests.football-data.org/1076.png"
-        },
-        "score": {
-          "winner": "DRAW",
-          "home": 1,
-          "away": 1
-        }
-      },
-      {
-        "id": "560695",
-        "utcDate": "2026-12-19T12:30:00Z",
-        "status": "FINISHED",
-        "matchday": 16,
-        "stage": "REGULAR_SEASON",
-        "homeTeam": {
-          "id": "402",
-          "name": "Brentford FC",
-          "shortName": "Brentford",
-          "tla": "BRE",
-          "crest": "https://crests.football-data.org/402.png"
-        },
-        "awayTeam": {
-          "id": "67",
-          "name": "Newcastle United FC",
-          "shortName": "Newcastle",
-          "tla": "NEW",
-          "crest": "https://crests.football-data.org/67.png"
-        },
-        "score": {
-          "winner": "AWAY_TEAM",
-          "home": 1,
-          "away": 4
-        }
-      },
-      {
         "id": "560684",
         "utcDate": "2026-12-14T20:00:00Z",
         "status": "FINISHED",
@@ -625,6 +495,136 @@
           "winner": "AWAY_TEAM",
           "home": 0,
           "away": 6
+        }
+      },
+      {
+        "id": "560682",
+        "utcDate": "2026-12-13T14:00:00Z",
+        "status": "FINISHED",
+        "matchday": 15,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "71",
+          "name": "Sunderland AFC",
+          "shortName": "Sunderland",
+          "tla": "SUN",
+          "crest": "https://crests.football-data.org/71.png"
+        },
+        "awayTeam": {
+          "id": "351",
+          "name": "Nottingham Forest FC",
+          "shortName": "Nottingham",
+          "tla": "NOT",
+          "crest": "https://crests.football-data.org/351.png"
+        },
+        "score": {
+          "winner": "DRAW",
+          "home": 2,
+          "away": 2
+        }
+      },
+      {
+        "id": "560685",
+        "utcDate": "2026-12-13T14:00:00Z",
+        "status": "FINISHED",
+        "matchday": 15,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "397",
+          "name": "Brighton & Hove Albion FC",
+          "shortName": "Brighton Hove",
+          "tla": "BHA",
+          "crest": "https://crests.football-data.org/397.png"
+        },
+        "awayTeam": {
+          "id": "62",
+          "name": "Everton FC",
+          "shortName": "Everton",
+          "tla": "EVE",
+          "crest": "https://crests.football-data.org/62.png"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "home": 2,
+          "away": 1
+        }
+      },
+      {
+        "id": "560688",
+        "utcDate": "2026-12-13T14:00:00Z",
+        "status": "FINISHED",
+        "matchday": 15,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "57",
+          "name": "Arsenal FC",
+          "shortName": "Arsenal",
+          "tla": "ARS",
+          "crest": "https://crests.football-data.org/57.png"
+        },
+        "awayTeam": {
+          "id": "1044",
+          "name": "AFC Bournemouth",
+          "shortName": "Bournemouth",
+          "tla": "BOU",
+          "crest": "https://crests.football-data.org/bournemouth.png"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "home": 4,
+          "away": 1
+        }
+      },
+      {
+        "id": "560689",
+        "utcDate": "2026-12-12T17:30:00Z",
+        "status": "FINISHED",
+        "matchday": 15,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "65",
+          "name": "Manchester City FC",
+          "shortName": "Man City",
+          "tla": "MCI",
+          "crest": "https://crests.football-data.org/65.png"
+        },
+        "awayTeam": {
+          "id": "61",
+          "name": "Chelsea FC",
+          "shortName": "Chelsea",
+          "tla": "CHE",
+          "crest": "https://crests.football-data.org/61.png"
+        },
+        "score": {
+          "winner": "DRAW",
+          "home": 3,
+          "away": 3
+        }
+      },
+      {
+        "id": "560686",
+        "utcDate": "2026-12-12T15:00:00Z",
+        "status": "FINISHED",
+        "matchday": 15,
+        "stage": "REGULAR_SEASON",
+        "homeTeam": {
+          "id": "349",
+          "name": "Ipswich Town FC",
+          "shortName": "Ipswich Town",
+          "tla": "IPS",
+          "crest": "https://crests.football-data.org/349.png"
+        },
+        "awayTeam": {
+          "id": "67",
+          "name": "Newcastle United FC",
+          "shortName": "Newcastle",
+          "tla": "NEW",
+          "crest": "https://crests.football-data.org/67.png"
+        },
+        "score": {
+          "winner": "AWAY_TEAM",
+          "home": 0,
+          "away": 3
         }
       }
     ],
@@ -1172,13 +1172,9 @@
       {
         "matchday": 15,
         "totalGoals": 34
-      },
-      {
-        "matchday": 16,
-        "totalGoals": 16
       }
     ],
-    "generatedAt": "2026-12-19T23:04:10.792Z"
+    "generatedAt": "2026-12-20T05:06:10.800Z"
   },
   "teamSnapshots": {
     "57": {
@@ -1475,7 +1471,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "58": {
       "team": {
@@ -1771,7 +1767,7 @@
         "goalsFor": 13,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "61": {
       "team": {
@@ -2067,7 +2063,7 @@
         "goalsFor": 11,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "62": {
       "team": {
@@ -2363,7 +2359,7 @@
         "goalsFor": 5,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "63": {
       "team": {
@@ -2659,7 +2655,7 @@
         "goalsFor": 4,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "64": {
       "team": {
@@ -2955,7 +2951,7 @@
         "goalsFor": 5,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "65": {
       "team": {
@@ -3251,7 +3247,7 @@
         "goalsFor": 10,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "66": {
       "team": {
@@ -3547,7 +3543,7 @@
         "goalsFor": 5,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "67": {
       "team": {
@@ -3843,7 +3839,7 @@
         "goalsFor": 10,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "71": {
       "team": {
@@ -4139,7 +4135,7 @@
         "goalsFor": 4,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "73": {
       "team": {
@@ -4435,7 +4431,7 @@
         "goalsFor": 5,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "322": {
       "team": {
@@ -4731,7 +4727,7 @@
         "goalsFor": 9,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "341": {
       "team": {
@@ -5027,7 +5023,7 @@
         "goalsFor": 8,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "349": {
       "team": {
@@ -5323,7 +5319,7 @@
         "goalsFor": 3,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "351": {
       "team": {
@@ -5619,7 +5615,7 @@
         "goalsFor": 6,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "354": {
       "team": {
@@ -5915,7 +5911,7 @@
         "goalsFor": 10,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "397": {
       "team": {
@@ -6211,7 +6207,7 @@
         "goalsFor": 2,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "402": {
       "team": {
@@ -6507,7 +6503,7 @@
         "goalsFor": 9,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "1044": {
       "team": {
@@ -6803,7 +6799,7 @@
         "goalsFor": 4,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     },
     "1076": {
       "team": {
@@ -7099,7 +7095,7 @@
         "goalsFor": 4,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-19T23:04:10.792Z"
+      "generatedAt": "2026-12-20T05:06:10.800Z"
     }
   }
 }
