@@ -52,6 +52,13 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
   const searchId = useId();
   const listboxId = `${searchId}-suggestions`;
   const [input, setInput] = useState(value);
+  // Follows the prop during render and not from an effect, since an effect
+  // would also run on mount and undo the early-typing recovery below.
+  const [syncedValue, setSyncedValue] = useState(value);
+  if (value !== syncedValue) {
+    setSyncedValue(value);
+    setInput(value);
+  }
   const [index, setIndex] = useState<InvestmentsIndex | null>(null);
   const [showDropdown, setShowDropdown] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -74,10 +81,15 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
       .catch(() => null);
   }, []);
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Mirror controlled prop value into local input state when external value changes
-    setInput(value);
-  }, [value]);
+  // The server's box takes typing before React is ready, and React's next
+  // render would put its own value back over it. defaultValue is what the
+  // server sent, so a difference on mount is text a visitor already typed.
+  useLayoutEffect(() => {
+    const box = inputRef.current;
+    if (!box || box.value === box.defaultValue) return;
+    setInput(box.value);
+    setShowDropdown(document.activeElement === box);
+  }, []);
 
   useEffect(() => {
     function handleClick(e: MouseEvent) {
