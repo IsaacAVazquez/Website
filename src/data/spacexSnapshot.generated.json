@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T23:56:10.885Z",
+  "generatedAt": "2026-12-20T15:21:12.178Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -9,7 +9,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-20T20:45:00Z",
+      "dateUtc": "2026-12-20T20:59:29Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -36,7 +36,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-20T20:45:00Z",
+      "dateUtc": "2026-12-20T20:59:29Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-19T23:56:05.739Z"
+    "generatedAt": "2026-12-20T15:21:08.280Z"
   },
   "upcomingLaunches": [
     {
@@ -121,7 +121,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-20T20:45:00Z",
+      "dateUtc": "2026-12-20T20:59:29Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -252,7 +252,7 @@
     {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
-      "flightNumber": 769,
+      "flightNumber": 770,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -279,7 +279,7 @@
     {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
       "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 769,
+      "flightNumber": 770,
       "upcoming": true,
       "success": null,
       "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
@@ -360,7 +360,7 @@
     {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 769,
+      "flightNumber": 770,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
@@ -381,33 +381,6 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null
-      }
-    },
-    {
-      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
-      "name": "Amazon Leo (LF-05)",
-      "flightNumber": 770,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 276,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
@@ -435,6 +408,33 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
+        "presskit": null
+      }
+    },
+    {
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Amazon Leo (LF-05)",
+      "flightNumber": 770,
+      "upcoming": true,
+      "success": null,
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 276,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
@@ -468,7 +468,7 @@
     {
       "id": "3624047e-9891-420b-820f-7db4a7570383",
       "name": "SDA Tranche 2 Transport Layer G",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -495,7 +495,7 @@
     {
       "id": "22023c17-c196-4b56-bfd4-7fc5e9db84c0",
       "name": "Transporter 19 (Dedicated SSO Rideshare)",
-      "flightNumber": 772,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Dedicated rideshare flight to a sun-synchronous orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
@@ -522,7 +522,7 @@
     {
       "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
       "name": "SDA Tranche 2 Transport Layer H",
-      "flightNumber": 780,
+      "flightNumber": 781,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -570,6 +570,33 @@
         "webcast": null,
         "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
         "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
+        "presskit": null
+      }
+    },
+    {
+      "id": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
+      "name": "WSF-M2 & BLAZE-2 (USSF-178)",
+      "flightNumber": 781,
+      "upcoming": true,
+      "success": null,
+      "details": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energetic charged particle (ECP) sensor space weather payload developed by the Air Force Research Laboratory. The radiometer leverages the Ball-built Global Precipitation Measurement (GPM) Microwave Imager (GMI) instrument. \r\n\r\nThis mission will improve weather forecasting over maritime regions by taking global measurements of the atmosphere and ocean surface.\r\n\r\nThe launch will also include BLAZE-2, a launch opportunity for operational, research, development, and prototype small satellites from across the DoD.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       }
     },
@@ -624,33 +651,6 @@
         "webcast": null,
         "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/Globalstar",
-        "presskit": null
-      }
-    },
-    {
-      "id": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
-      "name": "WSF-M2 & BLAZE-2 (USSF-178)",
-      "flightNumber": 780,
-      "upcoming": true,
-      "success": null,
-      "details": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energetic charged particle (ECP) sensor space weather payload developed by the Air Force Research Laboratory. The radiometer leverages the Ball-built Global Precipitation Measurement (GPM) Microwave Imager (GMI) instrument. \r\n\r\nThis mission will improve weather forecasting over maritime regions by taking global measurements of the atmosphere and ocean surface.\r\n\r\nThe launch will also include BLAZE-2, a launch opportunity for operational, research, development, and prototype small satellites from across the DoD.",
-      "dateUtc": "2027-03-31T00:00:00Z",
-      "datePrecision": "quarter",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       }
     },
@@ -1421,7 +1421,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-20T20:45:00Z",
+      "dateUtc": "2026-12-20T20:59:29Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1868,7 +1868,7 @@
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 769,
+      "flightNumber": 770,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
@@ -2783,6 +2783,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-19T23:56:10.611Z"
+    "generatedAt": "2026-12-20T15:21:11.683Z"
   }
 }
