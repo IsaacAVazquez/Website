@@ -3,4 +3,4 @@
  * Do not edit manually. Regenerate with `npm run update:fantasy`.
  */
 
-export const fantasySnapshotRevision = "2026-12-20T20:36:57.452Z";
+export const fantasySnapshotRevision = "2026-12-21T23:39:08.073Z";

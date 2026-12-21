@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-20T20:36:50.363Z",
+  "generatedAt": "2026-12-21T23:39:02.365Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-20T20:36:51.080Z",
+        "accessedAt": "2026-12-21T23:39:02.960Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -1882,7 +1882,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 209,
@@ -4915,7 +4915,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-20T20:36:51.637Z",
+        "accessedAt": "2026-12-21T23:39:03.386Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -7442,7 +7442,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 231,
@@ -10277,7 +10277,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-20T20:36:52.090Z",
+        "accessedAt": "2026-12-21T23:39:03.890Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -13137,7 +13137,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 268,
@@ -15639,7 +15639,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-20T20:36:53.323Z",
+        "accessedAt": "2026-12-21T23:39:04.761Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -17988,7 +17988,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 211,
@@ -20778,7 +20778,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 521,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-20T20:36:54.138Z",
+        "accessedAt": "2026-12-21T23:39:05.393Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -23566,7 +23566,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 235,
@@ -26338,7 +26338,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 543,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-20T20:36:54.860Z",
+        "accessedAt": "2026-12-21T23:39:05.880Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -29207,7 +29207,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 266,
@@ -31718,7 +31718,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 545,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-20T20:36:55.525Z",
+        "accessedAt": "2026-12-21T23:39:06.567Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -34184,7 +34184,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 223,
@@ -36992,7 +36992,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 535,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-20T20:36:56.566Z",
+        "accessedAt": "2026-12-21T23:39:07.025Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -39708,7 +39708,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 241,
@@ -42291,7 +42291,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 528,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-20T20:36:56.939Z",
+        "accessedAt": "2026-12-21T23:39:07.491Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -45565,7 +45565,7 @@
           {
             "playerId": "fp-23370",
             "name": "Riley Patterson",
-            "team": "FA",
+            "team": "WAS",
             "position": "K",
             "positionRank": 25,
             "rank": 296,
@@ -47779,7 +47779,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "KC",
+            "team": "FA",
             "position": "TE",
             "positionRank": 118,
             "rank": 542,
