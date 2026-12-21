@@ -8,6 +8,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 - Keep stock search text typed before hydration ([#721](https://github.com/IsaacAVazquez/Website/pull/721)).
 - Combine the seven open dependency updates ([#720](https://github.com/IsaacAVazquez/Website/pull/720)).
+- Add four class project write-ups to the work page ([#722](https://github.com/IsaacAVazquez/Website/pull/722)).
 
 ---
 
