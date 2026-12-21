@@ -70,6 +70,8 @@ const COVER_WRONG_SUBJECT = "The fetched photo showed a different subject than t
 const RISO_PLATE = "Riso plate made for the site; no third-party credit, and the builder must not overwrite it.";
 // Set on 2026-09-25 for the write-ups about past employers.
 const CAREER_WRITEUP = "Career write-up about a past employer; the only real subject is the company's own brand, which is not ours to use.";
+// Set on 2026-12-20 for the class project write-ups.
+const CLASS_PROJECT = "Class project write-up whose subject is software and coursework, with no photograph that shows it.";
 // Set on 2026-09-27, when the loose Commons queries were replaced with pinned file titles.
 const NO_PINNED_PHOTO = "No Commons photograph was pinned for this post in the 2026-09-27 cover review, so it keeps the editorial card.";
 // Set on 2026-09-28 for the monthly company series.
@@ -361,6 +363,12 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   // September 2026 batch
   { slug: "juno-mba-growth-internship", strategy: "editorial-card", reason: CAREER_WRITEUP },
   { slug: "civitech-quality-and-product-work", strategy: "editorial-card", reason: CAREER_WRITEUP },
+
+  // Class projects, December 2026
+  { slug: "prioritize-commitments-class-project", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "spotify-review-insight-pipeline", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "fundamentals-of-agentic-ai-coursework", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "verdant-proactive-outreach-console", strategy: "editorial-card", reason: CLASS_PROJECT },
 
   // Company series, October 2025 to September 2026 (Anthropic, Apple, Microsoft)
   { slug: "anthropic-agent-skills-written-procedures-platform-bet", strategy: "editorial-card", reason: COMPANY_SERIES },

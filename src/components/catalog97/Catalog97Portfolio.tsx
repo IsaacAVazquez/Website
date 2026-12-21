@@ -38,13 +38,52 @@ const CAREER_WRITE_UPS = [
   },
 ] as const;
 
+/*
+ * Class projects from the MBA, each with its own write-up. Copy is the
+ * excerpt of each write-up, so the card and the article say the same thing.
+ */
+export const CLASS_PROJECT_WRITE_UPS = [
+  {
+    title: "Prioritize Commitments",
+    course: "New Product Development, team of five",
+    when: "Fall 2026",
+    href: "/writing/prioritize-commitments-class-project",
+    summary:
+      "For New Product Development at Berkeley, my team built a phone-first planner that picks up to three commitments worth your time today, including the undated promises nobody is chasing you on. Seven real people used it, and the launch plan says plainly how thin that evidence is.",
+  },
+  {
+    title: "Spotify review insight pipeline",
+    course: "Fundamentals of Agentic AI, capstone",
+    when: "Fall 2026",
+    href: "/writing/spotify-review-insight-pipeline",
+    summary:
+      "For my Fundamentals of Agentic AI capstone I built a Python pipeline that labels 660,622 Spotify app store reviews with Claude, ranks the product issues in plain code, and writes a decision memo where every number traces back to a saved calculation.",
+  },
+  {
+    title: "Agentic AI coursework",
+    course: "Fundamentals of Agentic AI, four assignments",
+    when: "Fall 2026",
+    href: "/writing/fundamentals-of-agentic-ai-coursework",
+    summary:
+      "The first four assignments in Fundamentals of Agentic AI each had me run one idea end to end on my own laptop, from a networking tracker with row level security, to a Ms. Pac-Man agent, to a small language model, to a wiki I can question with the Wi-Fi off.",
+  },
+  {
+    title: "Verdant outreach console",
+    course: "AI Workflow Automation, team of five",
+    when: "Fall 2026",
+    href: "/writing/verdant-proactive-outreach-console",
+    summary:
+      "For AI Workflow Automation at Haas, my team built an outreach console for stuck retail orders. I owned the Make and Gemini routing layer that decides whether an AI voice agent calls the customer, a person reviews the case, or nobody calls, and it got every disposition right on 27 test cases.",
+  },
+] as const;
+
 /**
  * The work page, in the Catalog 97 language.
  *
  * This is the curated story, and /dashboards is the inventory. Four full-weight
- * entries lead on saffron, the two jobs the product work came from follow on
- * blue, and one line in the hero points at /dashboards, which indexes and
- * filters all of the tools. Until 2026-10-19 this route also carried a search
+ * entries lead on saffron, four class projects follow on bone, the two jobs the
+ * product work came from follow on blue, and one line in the hero points at
+ * /dashboards, which indexes and filters all of the tools. Until 2026-10-19 this route also carried a search
  * field, a sort select, the nine-bucket category filter, and a thirty-row
  * ledger of the remaining tools, which made it the same inventory as
  * /dashboards in a second layout and buried the first project below the fold.
@@ -68,7 +107,8 @@ export function Catalog97Portfolio({ projects }: Catalog97PortfolioProps) {
             The work I&rsquo;d show first, and the decisions behind it.
           </h1>
           <p className="c97-lead" style={{ maxWidth: "var(--c97-measure-body)" }}>
-            Four things I built and the two jobs the product work came from.
+            Four things I built, four class projects, and the two jobs the
+            product work came from.
             The full inventory, all {projects.length} tools, is on{" "}
             <Link className="c97-link" href="/dashboards">
               Dashboards
@@ -166,6 +206,49 @@ export function Catalog97Portfolio({ projects }: Catalog97PortfolioProps) {
                 ) : null}
                 <div className="c97-kicker c97-tabular">{project.timeline}</div>
               </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Class projects */}
+      <section
+        aria-labelledby="work-class-projects"
+        className="c97-band c97-band-tall c97-sheet"
+        data-c97-surface="bone"
+        data-seam="torn"
+      >
+        <div
+          className="c97-shell"
+          style={{ display: "grid", gap: "var(--c97-sp-4)" }}
+        >
+          <h2 id="work-class-projects" className="c97-poster-sm">Class projects</h2>
+          {CLASS_PROJECT_WRITE_UPS.map((project) => (
+            <article
+              key={project.href}
+              className="c97-row c97-row-stack-sm"
+              style={{ alignItems: "start" }}
+            >
+              <div>
+                <h3 className="c97-serif c97-h3">
+                  <Link href={project.href} className="c97-link-heading">
+                    {project.title}
+                  </Link>
+                </h3>
+                <p
+                  className="c97-prose"
+                  style={{ marginTop: "var(--c97-sp-1)" }}
+                >
+                  {project.summary}
+                </p>
+                <p
+                  className="c97-meta"
+                  style={{ marginTop: "var(--c97-sp-2)" }}
+                >
+                  <span>{project.course}</span>
+                </p>
+              </div>
+              <div className="c97-kicker c97-tabular">{project.when}</div>
             </article>
           ))}
         </div>

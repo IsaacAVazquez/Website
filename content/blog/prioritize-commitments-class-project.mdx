@@ -1,0 +1,50 @@
+---
+title: "Prioritize Commitments, a Planner for the Promises Nobody Is Chasing"
+excerpt: "For New Product Development at Berkeley, my team built a phone-first planner that picks up to three commitments worth your time today, including the undated promises nobody is chasing you on. Seven real people used it, and the launch plan says plainly how thin that evidence is."
+publishedAt: "2026-12-20"
+updatedAt: "2026-12-20"
+category: "Product Development"
+tags: ["Product Development", "Class Project", "Customer Discovery", "AI Product", "Berkeley Haas", "Next.js"]
+featured: false
+cluster: "PM Workflows"
+author: "Isaac Vazquez"
+coverImage: "/writing/prioritize-commitments-class-project/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "A Planner for Undated Commitments, NPD Class"
+  description: "How my Berkeley product team built a phone-first planner for undated commitments, what seven real users did with it, and what changed."
+  keywords: ["new product development class project", "student planner app", "commitment tracking", "customer discovery", "Berkeley Haas MBA project", "AI planner"]
+---
+
+# Prioritize Commitments, a Planner for the Promises Nobody Is Chasing
+
+In the fall of 2026 I took New Product Development at Berkeley, and my team of five spent the semester taking one problem from discovery to a launch plan. I worked on it with Andres Zocchi, Andres Felipe Torres, Shravan Davuluri and Yashodh Jayaraman. What we built is [Prioritize Commitments](https://prioritize-commitments.vercel.app), a phone-first planner that picks up to three commitments worth your time today, including the undated promises nobody is chasing you on, like the gym, a call home, or a faith commitment that never got a slot. There's a made-up sample week at `/sample` for anyone who doesn't want to connect an account.
+
+## Where the problem came from
+
+Each of us started with individual discovery, and the problem I brought was people juggling competing commitments across scattered places, from an MBA candidate balancing classes, recruiting, clubs and a social life, to a professional balancing a full-time job with relationships and hobbies. I interviewed a second-year MBA in my cohort who recruited for both consulting and tech while holding roles in more than one club and keeping up a relationship and family in another city. He tracked his commitments in a spreadsheet, a couple of note apps and phone reminders, and the spreadsheet was always a week behind. The slips that hurt him most were on the people side, meaning club handoffs, replies someone was waiting on, and calls home, which he said add up in a way that is harder to fix than a missed deadline.
+
+What surprised me was how different our versions of the same problem were. His problem is deciding what matters first, and mine is getting everything into one view, since once I can see it all I can usually decide. I sized the market bottom up from public counts, about 74.5 million people in management and professional jobs plus graduate students as the ceiling, and about 156,000 US MBA students as the slice we could serve first, at a price somewhere between $0 and $60 a year.
+
+## What the product does
+
+The person we designed for first is a second-year MBA at Haas whose assigned work mostly gets done and whose self-owned promises slip, because nothing about them has a date, a slot or anyone pushing. They won't keep another tool fed, so setup cost decides everything.
+
+The deployed product reads 28 days of the calendars a person selects and previews of the last two weeks of their Gmail inbox and sent mail, and the model reads at most 500 characters of each message. Claude finds the commitments, and plain code ranks them and fits a first step into the open time around calendar events. Today shows up to three suggestions that fit the day's gaps and an optional time budget, each with a reason it was picked and a first step, and a check-in records whether you did it, put it off or dropped it. Recorded choices only start to move the ranking after three different days, and by at most one point per commitment. The product never sends, books or changes anything in a connected account, and a notice on first arrival says so before anyone grants access. WhatsApp chats can come in as an exported file, and the live WhatsApp reader runs only on my laptop.
+
+## What customers changed
+
+Our October 26 sessions found that a lot of promises live only in people's heads, and that two of the three testers would not grant Gmail access. So on October 30 we made typing a promise, without signing in, the first way in, and I would still keep typed promises separate from automatically found ones when judging whether that call was right.
+
+The November 16 session changed the layout. Our tester's own gym promise sat on Today below a calendar item, and he went to the calendar item first and only mentioned the promise when we asked about it by name. Now the one undated promise that fits the day gets its own card above the schedule. He also said he relies on other people and his AI agent to remind him, that the sticky notes he writes go unread, and that he would open the product every day if notifications kept coming, which is why the final build added opt-in phone reminders and a weekly review that carries unfinished commitments into next week.
+
+## What the evidence says
+
+The product logged 299 events from 21 browsers between October 29 and November 16. The IDs are random, so I matched each browser by hand against our own testing records, and most of the activity turned out to be us. Seven browsers belonged to real customers. Five of the six we didn't observe in a session only viewed the plan for a few minutes, one of the seven came back on a second day and only looked, and an undated promise was acted on twice, both times on the day it was entered.
+
+That doesn't support our core assumption yet, and the launch plan says so. The $7.99 a month price is a hypothesis no customer has answered, since the one answer to our paid-version question came from our own release check. I think saying that plainly is worth more than a projection built on seven people, and it points at the real problem, which is that the product waits to be opened by people who don't open things unprompted.

@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { getPortfolioProjects } from "@/constants/caseStudies";
-import { WORK_LEAD_COUNT } from "@/components/catalog97/Catalog97Portfolio";
+import fs from "fs";
+import path from "path";
+import {
+  CLASS_PROJECT_WRITE_UPS,
+  WORK_LEAD_COUNT,
+} from "@/components/catalog97/Catalog97Portfolio";
 import Home from "../page";
 import PortfolioPage from "../portfolio/page";
 
@@ -116,13 +121,17 @@ describe("Portfolio shell page semantics", () => {
   });
 
   // Since 2026-10-19 the page is the curated story, not the inventory: four
-  // lead projects, the two career write-ups, and one link to the full index.
-  it("shows the lead projects, both career write-ups, and the way to the full inventory", () => {
+  // lead projects, the class projects (2026-12-20), the two career write-ups,
+  // and one link to the full index.
+  it("shows the lead projects, the class projects, both career write-ups, and the way to the full inventory", () => {
     const { container } = render(<PortfolioPage />);
     const projects = getPortfolioProjects();
     const hrefs = Array.from(container.querySelectorAll("main a"), (a) => a.getAttribute("href"));
 
-    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(WORK_LEAD_COUNT + 1);
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(WORK_LEAD_COUNT + 2);
+    for (const project of CLASS_PROJECT_WRITE_UPS) {
+      expect(hrefs).toContain(project.href);
+    }
     expect(hrefs).toContain("/writing/juno-mba-growth-internship");
     expect(hrefs).toContain("/writing/civitech-quality-and-product-work");
     expect(container.querySelector('main a[href="/dashboards"]')?.closest("p")).toHaveTextContent(
@@ -130,6 +139,14 @@ describe("Portfolio shell page semantics", () => {
     );
     expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
     expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  });
+
+  // A renamed or deleted write-up would leave a class project card linking nowhere.
+  it("links every class project to a write-up that exists", () => {
+    for (const project of CLASS_PROJECT_WRITE_UPS) {
+      const slug = project.href.replace("/writing/", "");
+      expect(fs.existsSync(path.join(process.cwd(), "content", "blog", `${slug}.mdx`))).toBe(true);
+    }
   });
 
   it("gives the portfolio index exactly one main landmark and one h1", () => {
