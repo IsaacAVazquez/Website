@@ -24,6 +24,23 @@ These are the open items that need Isaac, either because they need an account, a
 - [ ] Check Cloudflare's AI Crawl Control again in January to see whether Perplexity's crawler gets through. On 2026-12-10 the only blocked PerplexityBot requests in Cloudflare's security events were the audit's own December 9 tests, blocked by the managed rule "Block AI training crawlers for Bot Preference Sync disallow," and AI Crawl Control, which has PerplexityBot allowed, counted no visits from the real crawler over the previous seven days. If real requests show up as blocked, allow them, since `public/robots.txt` and `crawler-policy.test.ts` allow PerplexityBot. Finding 4 of `docs/seo-aeo-audit-2026-12-09.md` and its December 10 correction.
 - [ ] Confirm the job feed refreshes in production once the 2026-12-10 fix is deployed. Netlify ends a function at 30 seconds, and on 2026-12-10 its logs showed each `/api/mba-jobs` refresh running to exactly 30,000 ms, which left the feed on its 2026-12-07 copy. The fix cut the scan's CPU time from 6.2 to 2.8 seconds on a laptop and settles a scan at 20 seconds with the boards that answered. On the pull request's Netlify preview on 2026-12-10 one refresh finished and saved 2,459 jobs with no board cut off, in a copy stamped 17 seconds after the request, and since the preview and production share the saved copy, production served it too. Production's own function has not run the new code yet. It's done when `netlify logs --source functions` shows the refresh ending under 30 seconds and `/api/data-revisions` reports `mba-jobs` as fresh. If a board is still cut off on every run, the scan needs to move to a background function, which has a longer limit.
 
+## Projects still to add to the work page
+
+The first four class projects went onto the work page on 2026-12-21 (#722), each as a write-up in `content/blog/` with a card in the class projects band of `Catalog97Portfolio.tsx`. The rest of the drafted write-ups are in the "Project write-ups for isaacvazquez.com" doc (https://claude.ai/artifact/4psVgpjKtXvii6wKULUAMp), and each one goes on the same way, as an article with a cover plan entry, a card, and a regenerated sitemap. The ones that wait on Isaac say what they wait on. Score Pools is left off because `/score-pools` and its build note, `building-a-score-pools-engine`, are already live.
+
+- [ ] Lyft event and venue mobility (Haas@Work, spring 2026). Confirm Lyft is fine being named at this level of detail and that the seven teammates are fine appearing on a public page, and keep Lyft's concept scores out.
+- [ ] Eisenhower Health live case and Markstrat (Marketing Strategy, fall 2026). Confirm Eisenhower Health is fine being named, and add Talos's final share price standing or drop the Markstrat paragraph.
+- [ ] Adaptation for All counselor portal (Designing Futures, spring 2026). Nothing blocks it. The `future-stage-kit` repo is private, so decide whether to link it.
+- [ ] Ledger (AI Foundations, spring 2026). Only the proposal was found, so add what the final report concluded or drop the entry.
+- [ ] NFL Edge backtester. Nothing blocks it, though the code isn't in a GitHub repository, so there's nothing to link yet.
+- [ ] Room Sense. Update the status line if the ESP32 boards have been flashed since November 2026.
+- [ ] Haas OLR bid watcher. Check that automated bidding is within Haas registration rules before it goes on a public page.
+- [ ] Case Prep Pro, Civic Compass, and Election Pulse. Nothing blocks them past deciding which private repos to make public or link.
+- [ ] Thunder League dashboard and BART Ride Guide. Decide whether each gets its own entry or one line in the Fantasy Football and Bay Area Transit Pulse case studies.
+- [ ] Haas Tech Club website and Consortium Club website. Nothing blocks them.
+- [ ] Consortium buddy program matching. Confirm the script went live for the '26 R2 round before the write-up says it did.
+- [ ] Haas Boats 2027. Confirm Rohan and Chris are fine being named by first name, or drop the names.
+
 ## Open calls, not blocked
 
 - [ ] Decide what the La Liga status line should print when a fixture is played early. football-data.org's `currentMatchday` read 23 on 2026-12-10 because one matchday 23 fixture had been played, so the page said "Matchday 23 of 38" with 15 matchdays finished. The goals strip now names its matchdays as "MD 1 to 15, 23", and the status line still prints the feed's number.
