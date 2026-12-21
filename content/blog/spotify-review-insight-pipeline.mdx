@@ -1,0 +1,48 @@
+---
+title: "Turning 660,622 Spotify Reviews Into One Checked Recommendation"
+excerpt: "For my Fundamentals of Agentic AI capstone I built a Python pipeline that labels 660,622 Spotify app store reviews with Claude, ranks the product issues in plain code, and writes a decision memo where every number traces back to a saved calculation."
+publishedAt: "2026-12-20"
+updatedAt: "2026-12-20"
+category: "Agentic AI"
+tags: ["Agentic AI", "Class Project", "LLM Evaluation", "Python", "Claude", "Customer Feedback"]
+featured: false
+cluster: "Agentic AI"
+author: "Isaac Vazquez"
+coverImage: "/writing/spotify-review-insight-pipeline/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "An LLM Pipeline Over 660,622 Spotify Reviews"
+  description: "A review pipeline where models label and verify, code ranks the issues, and every number in the memo is checked against a saved calculation."
+  keywords: ["multi agent pipeline", "LLM review classification", "customer feedback analysis", "LLM evaluation golden set", "agentic AI class project", "Spotify app reviews"]
+---
+
+# Turning 660,622 Spotify Reviews Into One Checked Recommendation
+
+The capstone for Fundamentals of Agentic AI, which I took at Berkeley in the fall of 2026, gave every student the same CSV of 660,622 Spotify app store reviews and asked for an insight pipeline that a product team could act on. I built a Python program that turns that file into a ranked list of product issues and a decision memo, and I spent most of my effort on one property, which is that every number in the memo traces back to a saved calculation. The code, the results and a grading export are on [GitHub](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI).
+
+## Models read, code decides
+
+The pipeline has four model roles, and each one exists because code can't do its job. An enricher reads batches of up to 50 reviews and labels each one, since messy language is something keyword rules handle badly. A verifier reads a seeded random sample on its own, without seeing the first labels, so the enricher can be audited. An issue namer turns a label like `ISS-billing` into a phrase a product manager would recognize, and a memo writer turns the final table into an argument.
+
+Everything else is code, from preparing and hashing the rows, to dispatching batches, retrying a bad response once and then quarantining it with a reason, to grouping the complaints into issues and ranking them. The priority score is plain arithmetic, the number of complaints times their mean severity. The memo writer only sees the aggregates and an evidence pack of quotes, and code checks every claim id, number, issue id and review id it cites, so the prose can't introduce a number of its own.
+
+## The full run
+
+I ran the whole corpus on the evening of October 20, 2026, in a little under five hours, with Claude Haiku 5.5 at low effort and thinking turned off. Every review id was accounted for, with 660,144 completed classifications and 478 quarantined with a reason. The orchestrator reserves budget before each batch and stops on its own when the next reservation would cross the spending cap, which I wanted in place before I let it near the full file.
+
+## What it recommended
+
+The memo recommends putting next quarter's product effort on playback controls that broke after recent updates. That issue ranked first with 68,832 complaints and a priority score of 155,358, ahead of the playback issue at 144,846. The gap is small, so the memo says the ordering should be read as directional, and it names the strongest case for switching, which is billing. Billing ranked fourth on the overall score but had the most stated cancellation intent of any issue, 8,206 reviews, so a team that weights churn signals above volume could reasonably pick it instead.
+
+The memo is also clear about what the data can't say. These are self-selected public reviews, there's no account, plan or spending information in them, and cancellation intent is something people wrote, not something anyone observed, so the memo can't size the business impact in dollars.
+
+## How I checked it
+
+The part I care about most is the checking. I graded the enricher's labels against a 50-review golden set field by field, had the verifier re-label a seeded sample of 1,000 records from the text alone, where it agreed with the first pass on topic 86.07% of the time and on intent 92.38% of the time, planted a known error to see whether the verifier would catch it, and tested whether instructions hidden inside review text could change a label. Before spending on the full corpus I ran a cold and a warm pilot and built a cost calculator that replays saved calls offline, so the projection came from measured calls and not a guess. The results also load into a small dashboard, with Postgres on Neon behind a FastAPI backend on Vercel.
+
+I think the habit this project reinforced is one I picked up in QA at [Civitech](/writing/civitech-quality-and-product-work), which is that a model's output is only as useful as the check that sits after it.
