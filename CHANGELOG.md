@@ -7,6 +7,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 ## 2026-12-22
 
 - Give each Fundamentals of Agentic AI assignment its own write-up ([#727](https://github.com/IsaacAVazquez/Website/pull/727)).
+- Add the Catalog 97 design sync setup ([#729](https://github.com/IsaacAVazquez/Website/pull/729)).
 
 ---
 
