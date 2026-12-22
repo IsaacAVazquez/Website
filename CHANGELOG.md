@@ -16,6 +16,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Record the indexing requests and the production check for the December 21 audit ([#737](https://github.com/IsaacAVazquez/Website/pull/737)).
 - Write the changelog entries from September 27 to December and undate the page ([#736](https://github.com/IsaacAVazquez/Website/pull/736)).
 - Open the README with the tools and move the reference lists to a guide ([#735](https://github.com/IsaacAVazquez/Website/pull/735)).
+- Consolidate open work into docs/TODO.md ([#738](https://github.com/IsaacAVazquez/Website/pull/738)).
 
 ---
 
