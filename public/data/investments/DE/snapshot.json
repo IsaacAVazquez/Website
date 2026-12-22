@@ -1,14 +1,11 @@
 {
   "symbol": "DE",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
-    },
-    "retainedSections": [
-      "info"
-    ]
+      "price": "2026-12-21"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -36,17 +33,17 @@
       "industry": "Farm & Heavy Construction Machinery",
       "sector": "Industrials",
       "longBusinessSummary": "Deere & Company manufactures and distributes various equipment worldwide. It operates through Production and Precision Agriculture, Small Agriculture and Turf, Construction and Forestry, and Financial Services segments. The Production and Precision Agriculture segment provides 4WD/track and row crop tractors, mid-size tractors, harvesters, cotton pickers and strippers, sugarcane harvesters and loaders, soil preparation, tillage, seeding, and crop care equipment; and application equipment, such as sprayer and nutrient management, soil preparation machinery, and related attachments and service parts. The Small Agriculture and Turf segment offers specialty, utility, and compact tractors; self-propelled forage harvesters and attachments; rotary mowers, hay and forage equipment, and utility vehicles; turf and utility equipment, including riding lawn, commercial mowing, and golf course equipment, and utility vehicles, as well as implements for mowing, tilling, snow and debris handling, aerating, residential, commercial, golf, and sports turf care applications. The Construction and Forestry segment provides backhoe loaders, crawler dozers and loaders, loaders, excavators, motor graders, articulated dump trucks, skid-steer loaders, milling machines, recyclers, slipform and asphalt pavers, surface miners, compactors, tandem, static rollers, mobile crushers and screens, mobile and stationary asphalt plants, and log harvesters; and road building and rehabilitation equipment. The Financial Services segment finances sales and leases agriculture and turf, and construction and forestry equipment. It also offers wholesale financing to dealers of the foregoing equipment; and extended equipment warranties. It has a strategic partnership with Tarter USA to develop and produce flex wing rotary cutters. It also has strategic partnership with Yamaha Motor Corporation, Usa to co-develop future side-by-side vehicles. The company was founded in 1837 and is headquartered in Moline, Illinois.",
-      "fullTimeEmployees": 73100,
+      "fullTimeEmployees": 35500,
       "website": "https://www.deere.com",
       "shortName": "Deere & Company",
       "longName": "Deere & Company"
     },
     "fundamentals": {
       "ttmEps": 17.9531,
-      "ttmPe": 34.17,
-      "marketCap": 165420575408,
-      "psRatio": 3.53,
-      "pbRatio": 5.91,
+      "ttmPe": 34.93,
+      "marketCap": 169065910816,
+      "psRatio": 3.61,
+      "pbRatio": 6.04,
       "pegRatio": 5.17
     },
     "profitability": {
@@ -6789,24 +6786,16 @@
     },
     "wacc": {
       "wacc": 8.97,
-      "costOfEquity": 12.139999999999999,
+      "costOfEquity": 12.07,
       "costOfDebt": 1.11,
       "taxRate": 28.000000000000004,
-      "beta": 0.9068,
-      "marketCap": 165420575408
+      "beta": 0.8982,
+      "marketCap": 169065910816
     },
     "beta": {
-      "beta5y": 0.9068
+      "beta5y": 0.8982
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 483.04,
-        "high": 487.13,
-        "low": 469.78,
-        "close": 475.05,
-        "volume": 1927500
-      },
       {
         "date": "2025-12-19",
         "open": 475.1,
@@ -8814,6 +8803,14 @@
         "low": 614.72,
         "close": 622.73,
         "volume": 1658000
+      },
+      {
+        "date": "2026-12-21",
+        "open": 622.03,
+        "high": 629.82,
+        "low": 621.11,
+        "close": 627.04,
+        "volume": 847400
       }
     ],
     "news": [
@@ -8890,11 +8887,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e2172edb-fe3c-3850-92bd-2d27a0683b0d",
-        "title": "Company News for May 16, 2025",
+        "uuid": "eb1c925a-7dc4-3517-af71-a95b66837f2b",
+        "title": "Deere Q2 Earnings Top Estimates, Dip Y/Y on Lower Shipment Volumes",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/company-news-may-16-2025-132700526.html",
+        "link": "https://finance.yahoo.com/news/deere-q2-earnings-top-estimates-164200944.html",
         "type": "STORY"
       }
     ],
@@ -8958,18 +8955,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.17,
-        "industryAvg": 23.24
+        "value": 34.93,
+        "industryAvg": 25.13
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.53,
-        "industryAvg": 2.25
+        "value": 3.61,
+        "industryAvg": 2.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.91,
-        "industryAvg": 4.62
+        "value": 6.04,
+        "industryAvg": 5.37
       },
       {
         "metric": "ROE",

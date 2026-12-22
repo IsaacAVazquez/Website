@@ -1,10 +1,10 @@
 {
   "symbol": "ORCL",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.8587,
-      "ttmPe": 19.19,
-      "marketCap": 339958080000,
-      "psRatio": 4.74,
-      "pbRatio": 5.09,
+      "ttmPe": 20.65,
+      "marketCap": 365843520000,
+      "psRatio": 5.1,
+      "pbRatio": 5.48,
       "pegRatio": 0.31
     },
     "profitability": {
@@ -6182,25 +6182,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.239999999999998,
-      "costOfEquity": 18.96,
+      "wacc": 13.700000000000001,
+      "costOfEquity": 19.21,
       "costOfDebt": 0.9199999999999999,
       "taxRate": 15,
-      "beta": 1.7644,
-      "marketCap": 339958080000
+      "beta": 1.808,
+      "marketCap": 365843520000
     },
     "beta": {
-      "beta5y": 1.7644
+      "beta5y": 1.808
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 182.72,
-        "high": 184.76,
-        "low": 178.58,
-        "close": 180.03,
-        "volume": 36297300
-      },
       {
         "date": "2025-12-19",
         "open": 188.39,
@@ -8207,7 +8199,15 @@
         "high": 121.47,
         "low": 118.64,
         "close": 120.46,
-        "volume": 44912400
+        "volume": 45149800
+      },
+      {
+        "date": "2026-12-21",
+        "open": 124.51,
+        "high": 126,
+        "low": 120.58,
+        "close": 120.98,
+        "volume": 27067300
       }
     ],
     "news": [
@@ -8260,14 +8260,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2fa586c6-fea0-3ed3-9dbe-a55dc20b7137",
-        "title": "Olo jumps after Bloomberg says company exploring possible sale",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/olo-jumps-bloomberg-says-company-155559972.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "853459fc-a326-3b0c-b0f7-fc98e76b003b",
         "title": "Why Oracle Stock Was on Fire Today",
         "publisher": "Motley Fool",
@@ -8276,11 +8268,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ca06a274-32e3-3e67-865f-0b228b4d8f22",
-        "title": "White House calls out Boeing, GE Vernova exports in Saudi Arabia pact",
+        "uuid": "2fa586c6-fea0-3ed3-9dbe-a55dc20b7137",
+        "title": "Olo jumps after Bloomberg says company exploring possible sale",
         "publisher": "TipRanks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/white-house-calls-boeing-ge-142742667.html",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/olo-jumps-bloomberg-says-company-155559972.html",
         "type": "STORY"
       },
       {
@@ -8289,6 +8281,14 @@
         "publisher": "Bloomberg",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ca06a274-32e3-3e67-865f-0b228b4d8f22",
+        "title": "White House calls out Boeing, GE Vernova exports in Saudi Arabia pact",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/white-house-calls-boeing-ge-142742667.html",
         "type": "STORY"
       }
     ],
@@ -8367,18 +8367,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.19,
-        "industryAvg": 27.72
+        "value": 20.65,
+        "industryAvg": 30.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.74,
-        "industryAvg": 6.61
+        "value": 5.1,
+        "industryAvg": 7.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.09,
-        "industryAvg": 7.12
+        "value": 5.48,
+        "industryAvg": 7.75
       },
       {
         "metric": "ROE",

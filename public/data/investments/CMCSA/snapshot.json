@@ -1,10 +1,10 @@
 {
   "symbol": "CMCSA",
-  "lastUpdated": "2026-12-16T04:14:27.873269+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-16T04:14:27.873269+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.153,
-      "ttmPe": 8.28,
-      "marketCap": 92668029734,
-      "psRatio": 0.75,
-      "pbRatio": 1,
-      "pegRatio": 1.15
+      "ttmPe": 8.32,
+      "marketCap": 93093926462,
+      "psRatio": 0.76,
+      "pbRatio": 1.01,
+      "pegRatio": 1.16
     },
     "profitability": {
       "roe": 3.7800000000000002,
@@ -5763,25 +5763,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.54,
-      "costOfEquity": 9.98,
+      "wacc": 5.6899999999999995,
+      "costOfEquity": 10.24,
       "costOfDebt": 1.0999999999999999,
       "taxRate": 24,
-      "beta": 0.6389,
-      "marketCap": 92668029734
+      "beta": 0.6652,
+      "marketCap": 93093926462
     },
     "beta": {
-      "beta5y": 0.6389
+      "beta5y": 0.6652
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 28.0412,
-        "high": 28.5192,
-        "low": 27.8725,
-        "close": 28.3693,
-        "volume": 49457691
-      },
       {
         "date": "2025-12-19",
         "open": 28.2474,
@@ -7789,6 +7781,14 @@
         "low": 25.54,
         "close": 26.62,
         "volume": 77296700
+      },
+      {
+        "date": "2026-12-21",
+        "open": 26.52,
+        "high": 26.73,
+        "low": 26.23,
+        "close": 26.23,
+        "volume": 23935500
       }
     ],
     "news": [
@@ -7817,14 +7817,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
-        "title": "Tariffs on films may end up hurting industry, says Barclays",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
         "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
         "publisher": "TipRanks",
@@ -7833,11 +7825,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d567be28-893c-3fff-93de-afee0d415d42",
-        "title": "Altice (ATUS) To Report Earnings Tomorrow: Here Is What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/altice-atus-report-earnings-tomorrow-070443772.html",
+        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
+        "title": "Tariffs on films may end up hurting industry, says Barclays",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
         "type": "STORY"
       },
       {
@@ -7846,6 +7838,14 @@
         "publisher": "TipRanks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d567be28-893c-3fff-93de-afee0d415d42",
+        "title": "Altice (ATUS) To Report Earnings Tomorrow: Here Is What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/altice-atus-report-earnings-tomorrow-070443772.html",
         "type": "STORY"
       },
       {
@@ -7940,18 +7940,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 8.28,
-        "industryAvg": 12.71
+        "value": 8.32,
+        "industryAvg": 13.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.75,
-        "industryAvg": 1.16
+        "value": 0.76,
+        "industryAvg": 1.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 1,
-        "industryAvg": 1.56
+        "value": 1.01,
+        "industryAvg": 1.64
       },
       {
         "metric": "ROE",

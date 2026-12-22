@@ -1,10 +1,10 @@
 {
   "symbol": "LOW",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.9268,
-      "ttmPe": 18.07,
-      "marketCap": 120901110000,
+      "ttmPe": 18.08,
+      "marketCap": 120996480000,
       "psRatio": 1.34,
-      "pbRatio": -16.26,
-      "pegRatio": 5.13
+      "pbRatio": -16.27,
+      "pegRatio": 5.14
     },
     "profitability": {
       "roe": -28.63,
@@ -5858,25 +5858,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.33,
-      "costOfEquity": 10.979999999999999,
+      "wacc": 8.260000000000002,
+      "costOfEquity": 10.89,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 24,
-      "beta": 0.7626,
-      "marketCap": 120901110000
+      "beta": 0.7475,
+      "marketCap": 120996480000
     },
     "beta": {
-      "beta5y": 0.7626
+      "beta5y": 0.7475
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 250.76,
-        "high": 254.04,
-        "low": 247.46,
-        "close": 247.71,
-        "volume": 2553400
-      },
       {
         "date": "2025-12-19",
         "open": 247.04,
@@ -7884,6 +7876,14 @@
         "low": 215.79,
         "close": 218.2,
         "volume": 5034800
+      },
+      {
+        "date": "2026-12-21",
+        "open": 216.9,
+        "high": 218.97,
+        "low": 215.08,
+        "close": 215.68,
+        "volume": 2514700
       }
     ],
     "news": [
@@ -7904,19 +7904,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
-        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "84fa3dac-1ce0-3da0-ab28-b322a428e7fc",
         "title": "Top Research Reports for AMD, Union Pacific & Lowe's",
         "publisher": "Zacks",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/top-research-reports-amd-union-205400329.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8634dc71-3253-3775-a52c-0ae332272b4d",
+        "title": "The Zacks Analyst Blog Highlights Advanced Micro Devices, Union Pacific, Lowe's Companies and Syntec Optics",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-advanced-110800675.html",
         "type": "STORY"
       },
       {
@@ -7928,14 +7928,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "a33e6f17-9cf5-3ecd-b2ea-0a29b462994a",
-        "title": "NYSE Content Advisory: Pre-Market update + Retailers report earnings",
-        "publisher": "CNW Group",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500529.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "02f10c9f-69b5-35e4-bd1a-e7cc2b039c87",
         "title": "Nvidia CEO, VFC Vans prices, Lowe's earnings: Trending Tickers",
         "publisher": "Yahoo Finance Video",
@@ -7944,12 +7936,12 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
-        "title": "Homeowners are feeling especially stressed about home repairs",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-25",
-        "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
-        "type": "VIDEO"
+        "uuid": "a33e6f17-9cf5-3ecd-b2ea-0a29b462994a",
+        "title": "NYSE Content Advisory: Pre-Market update + Retailers report earnings",
+        "publisher": "CNW Group",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500529.html",
+        "type": "STORY"
       },
       {
         "uuid": "a5be009f-e52b-3ac7-95ad-512d273b64e1",
@@ -7958,6 +7950,14 @@
         "reportDate": "2025-05-25",
         "link": "https://finance.yahoo.com/m/a5be009f-e52b-3ac7-95ad-512d273b64e1/lowe%27s-just-issued-a-warning.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "4f3736bb-b565-3e3d-b39f-5e2cdc6636e3",
+        "title": "Homeowners are feeling especially stressed about home repairs",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-25",
+        "link": "https://finance.yahoo.com/video/homeowners-feeling-especially-stressed-home-140025695.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "aff55959-70ca-319c-bee0-b6838ba8d029",
@@ -8033,8 +8033,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.07,
-        "industryAvg": 21.37
+        "value": 18.08,
+        "industryAvg": 21.33
       },
       {
         "metric": "P/S Ratio",
@@ -8043,8 +8043,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": -16.26,
-        "industryAvg": 15.58
+        "value": -16.27,
+        "industryAvg": 15.53
       },
       {
         "metric": "ROE",

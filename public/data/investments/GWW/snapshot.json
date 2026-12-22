@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 30.65,
-      "marketCap": 65700268625,
-      "psRatio": 3.39,
-      "pbRatio": 15.13,
+      "ttmPe": 31.09,
+      "marketCap": 66640824527.69,
+      "psRatio": 3.44,
+      "pbRatio": 15.35,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -5320,24 +5320,16 @@
     },
     "wacc": {
       "wacc": 11.690000000000001,
-      "costOfEquity": 12.21,
+      "costOfEquity": 12.2,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9167,
-      "marketCap": 65700268625
+      "beta": 0.9145,
+      "marketCap": 66640824527.69
     },
     "beta": {
-      "beta5y": 0.9167
+      "beta5y": 0.9145
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 1022.95,
-        "high": 1029.9301,
-        "low": 1012.86,
-        "close": 1019.52,
-        "volume": 369200
-      },
       {
         "date": "2025-12-19",
         "open": 1022.11,
@@ -7345,6 +7337,14 @@
         "low": 1404.9399,
         "close": 1427.24,
         "volume": 507100
+      },
+      {
+        "date": "2026-12-21",
+        "open": 1426.2,
+        "high": 1433.35,
+        "low": 1412.47,
+        "close": 1421.3101,
+        "volume": 246500
       }
     ],
     "news": [
@@ -7365,19 +7365,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d6a8168f-b467-332a-9d8a-d9cb4a0fd2ba",
-        "title": "Are You a Growth Investor? This 1 Stock Could Be the Perfect Pick",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/growth-investor-1-stock-could-134509593.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "89866829-8ca7-38ea-aa5f-807b6996e60a",
         "title": "Redburn Atlantic Adjusts Price Target on W.W. Grainger to $978 From $932, Maintains Neutral Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/redburn-atlantic-adjusts-price-target-152951269.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d6a8168f-b467-332a-9d8a-d9cb4a0fd2ba",
+        "title": "Are You a Growth Investor? This 1 Stock Could Be the Perfect Pick",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/growth-investor-1-stock-could-134509593.html",
         "type": "STORY"
       },
       {
@@ -7497,18 +7497,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.65,
-        "industryAvg": 25.88
+        "value": 31.09,
+        "industryAvg": 26.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.39,
-        "industryAvg": 1.65
+        "value": 3.44,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.13,
-        "industryAvg": 4.71
+        "value": 15.35,
+        "industryAvg": 4.76
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 23.97,
-      "marketCap": 221316693820,
-      "psRatio": 4.96,
-      "pbRatio": 4.25,
-      "pegRatio": 2.13
+      "ttmPe": 24.59,
+      "marketCap": 227097143100,
+      "psRatio": 5.09,
+      "pbRatio": 4.36,
+      "pegRatio": 2.19
     },
     "profitability": {
       "roe": 4.96,
@@ -6276,25 +6276,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.059999999999999,
-      "costOfEquity": 13.66,
+      "wacc": 13.04,
+      "costOfEquity": 13.62,
       "costOfDebt": 2.71,
       "taxRate": 24,
-      "beta": 1.1007,
-      "marketCap": 221316693820
+      "beta": 1.0954,
+      "marketCap": 227097143100
     },
     "beta": {
-      "beta5y": 1.1007
+      "beta5y": 1.0954
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 243.73,
-        "high": 246.34,
-        "low": 243.44,
-        "close": 244.31,
-        "volume": 1263200
-      },
       {
         "date": "2025-12-19",
         "open": 243.58,
@@ -8302,6 +8294,14 @@
         "low": 197.06,
         "close": 199.82,
         "volume": 1863700
+      },
+      {
+        "date": "2026-12-21",
+        "open": 202.85,
+        "high": 203.55,
+        "low": 200.85,
+        "close": 201.15,
+        "volume": 1316600
       }
     ],
     "news": [
@@ -8354,14 +8354,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
-        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9cb35d97-fe51-3712-8b96-bd733c33494f",
         "title": "SAP Reimagines How Enterprises Run With Business AI",
         "publisher": "PR Newswire",
@@ -8375,6 +8367,14 @@
         "publisher": "Investing.com",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/best-both-worlds-wells-fargo-130238554.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
+        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
         "type": "STORY"
       },
       {
@@ -8461,18 +8461,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.97,
-        "industryAvg": 25.39
+        "value": 24.59,
+        "industryAvg": 25.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.96,
-        "industryAvg": 4.35
+        "value": 5.09,
+        "industryAvg": 4.42
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.25,
-        "industryAvg": 4.52
+        "value": 4.36,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",

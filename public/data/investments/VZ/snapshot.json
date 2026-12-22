@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 12.2,
-      "marketCap": 198255350000,
-      "psRatio": 1.42,
-      "pbRatio": 1.87,
-      "pegRatio": 1.79
+      "ttmPe": 12.8,
+      "marketCap": 207996100000,
+      "psRatio": 1.49,
+      "pbRatio": 1.96,
+      "pegRatio": 1.88
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,25 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.82,
-      "costOfEquity": 6.69,
+      "wacc": 3.9600000000000004,
+      "costOfEquity": 6.83,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.2242,
-      "marketCap": 198255350000
+      "beta": 0.2308,
+      "marketCap": 207996100000
     },
     "beta": {
-      "beta5y": 0.2242
+      "beta5y": 0.2308
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 40.78,
-        "high": 40.91,
-        "low": 40.39,
-        "close": 40.41,
-        "volume": 18822600
-      },
       {
         "date": "2025-12-19",
         "open": 40.14,
@@ -6472,7 +6464,15 @@
         "high": 50.11,
         "low": 48.55,
         "close": 50.11,
-        "volume": 71904800
+        "volume": 71926600
+      },
+      {
+        "date": "2026-12-21",
+        "open": 49.9,
+        "high": 50.36,
+        "low": 49.73,
+        "close": 50.18,
+        "volume": 18577300
       }
     ],
     "news": [
@@ -6618,18 +6618,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.2,
-        "industryAvg": 12.64
+        "value": 12.8,
+        "industryAvg": 13.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.42,
-        "industryAvg": 1.16
+        "value": 1.49,
+        "industryAvg": 1.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.87,
-        "industryAvg": 1.56
+        "value": 1.96,
+        "industryAvg": 1.64
       },
       {
         "metric": "ROE",

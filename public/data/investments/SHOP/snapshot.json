@@ -1,10 +1,10 @@
 {
   "symbol": "SHOP",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.6391,
-      "ttmPe": 102.65,
-      "marketCap": 216446786754,
-      "psRatio": 15.28,
-      "pbRatio": 16.98,
-      "pegRatio": 1.32
+      "ttmPe": 105.94,
+      "marketCap": 223380390585,
+      "psRatio": 15.77,
+      "pbRatio": 17.52,
+      "pegRatio": 1.36
     },
     "profitability": {
       "roe": 3.63,
@@ -6031,25 +6031,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24.97,
-      "costOfEquity": 25.11,
+      "wacc": 25.97,
+      "costOfEquity": 26.11,
       "costOfDebt": 0.02,
       "taxRate": 40,
-      "beta": 2.5352,
-      "marketCap": 216446786754
+      "beta": 2.6867,
+      "marketCap": 223380390585
     },
     "beta": {
-      "beta5y": 2.5352
+      "beta5y": 2.6867
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 167.18,
-        "high": 172.96,
-        "low": 165.3,
-        "close": 166.8,
-        "volume": 7835000
-      },
       {
         "date": "2025-12-19",
         "open": 167.04,
@@ -8056,7 +8048,15 @@
         "high": 171.3,
         "low": 161,
         "close": 165.71,
-        "volume": 28589700
+        "volume": 28601600
+      },
+      {
+        "date": "2026-12-21",
+        "open": 166.9,
+        "high": 174.32,
+        "low": 164.28,
+        "close": 173.65,
+        "volume": 22318600
       }
     ],
     "news": [
@@ -8077,14 +8077,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2c7705bb-7fc7-3f89-919a-6f977813128a",
-        "title": "Shopify Inc to Join the Nasdaq-100 Index® Beginning May 19, 2025",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/shopify-inc-join-nasdaq-100-000000866.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "127420de-f523-347a-ac88-313c41c0756c",
         "title": "Trump announces trade deal, BoE lowers Bank Rate: Morning Buzz",
         "publisher": "TipRanks",
@@ -8093,11 +8085,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "c7534cd2-6874-332c-b15b-f41ab84cd81f",
-        "title": "Shopify vs. Etsy: Which E-Commerce Stock Has More Fuel for Growth?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
+        "uuid": "2c7705bb-7fc7-3f89-919a-6f977813128a",
+        "title": "Shopify Inc to Join the Nasdaq-100 Index® Beginning May 19, 2025",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-05-10",
+        "link": "https://finance.yahoo.com/news/shopify-inc-join-nasdaq-100-000000866.html",
         "type": "STORY"
       },
       {
@@ -8106,6 +8098,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/exploring-high-growth-us-tech-113900064.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c7534cd2-6874-332c-b15b-f41ab84cd81f",
+        "title": "Shopify vs. Etsy: Which E-Commerce Stock Has More Fuel for Growth?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/shopify-vs-etsy-e-commerce-174500079.html",
         "type": "STORY"
       },
       {
@@ -8201,18 +8201,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 102.65,
-        "industryAvg": 25.01
+        "value": 105.94,
+        "industryAvg": 25.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.28,
-        "industryAvg": 4.28
+        "value": 15.77,
+        "industryAvg": 4.42
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.98,
-        "industryAvg": 4.55
+        "value": 17.52,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",

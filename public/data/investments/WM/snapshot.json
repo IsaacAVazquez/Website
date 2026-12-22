@@ -1,10 +1,10 @@
 {
   "symbol": "WM",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.624,
-      "ttmPe": 30.85,
-      "marketCap": 93543226560,
+      "ttmPe": 30.88,
+      "marketCap": 93630724476,
       "psRatio": 3.59,
-      "pbRatio": 9.48,
+      "pbRatio": 9.49,
       "pegRatio": 0.82
     },
     "profitability": {
@@ -5681,25 +5681,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.460000000000001,
-      "costOfEquity": 7.88,
+      "wacc": 6.45,
+      "costOfEquity": 7.86,
       "costOfDebt": 1.01,
       "taxRate": 22,
-      "beta": 0.3662,
-      "marketCap": 93543226560
+      "beta": 0.3613,
+      "marketCap": 93630724476
     },
     "beta": {
-      "beta5y": 0.3662
+      "beta5y": 0.3613
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 218.55,
-        "high": 220.53,
-        "low": 217.92,
-        "close": 218.32,
-        "volume": 1476800
-      },
       {
         "date": "2025-12-19",
         "open": 218.31,
@@ -7707,6 +7699,14 @@
         "low": 235.57,
         "close": 236.37,
         "volume": 3803500
+      },
+      {
+        "date": "2026-12-21",
+        "open": 235.26,
+        "high": 236.57,
+        "low": 234.05,
+        "close": 235.42,
+        "volume": 2200300
       }
     ],
     "news": [
@@ -7751,6 +7751,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "2c7a8e80-fcac-3d00-accf-d41a7dc503a8",
+        "title": "WM Q1 Earnings Call: Margin Pressure Despite Revenue Growth and Sustainability Investments",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/wm-q1-earnings-call-margin-182355199.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "ed234077-1961-3f76-9ef4-41a280a24eea",
         "title": "Why Waste Management Stock Is Sinking Today",
         "publisher": "Motley Fool",
@@ -7764,14 +7772,6 @@
         "publisher": "Business Wire",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/wm-announces-cash-dividend-213300031.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2c7a8e80-fcac-3d00-accf-d41a7dc503a8",
-        "title": "WM Q1 Earnings Call: Margin Pressure Despite Revenue Growth and Sustainability Investments",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/wm-q1-earnings-call-margin-182355199.html",
         "type": "STORY"
       },
       {
@@ -7857,8 +7857,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.85,
-        "industryAvg": 31.97
+        "value": 30.88,
+        "industryAvg": 32.11
       },
       {
         "metric": "P/S Ratio",
@@ -7867,8 +7867,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.48,
-        "industryAvg": 5.64
+        "value": 9.49,
+        "industryAvg": 5.65
       },
       {
         "metric": "ROE",

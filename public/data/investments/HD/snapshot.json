@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 22.83,
-      "marketCap": 327882920000,
+      "ttmPe": 22.76,
+      "marketCap": 326904880000,
       "psRatio": 1.91,
-      "pbRatio": 18.08,
-      "pegRatio": 8.18
+      "pbRatio": 18.03,
+      "pegRatio": 8.16
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,25 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.299999999999999,
-      "costOfEquity": 12.11,
+      "wacc": 10.27,
+      "costOfEquity": 12.08,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.9041,
-      "marketCap": 327882920000
+      "beta": 0.8991,
+      "marketCap": 326904880000
     },
     "beta": {
-      "beta5y": 0.9041
+      "beta5y": 0.8991
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 363.54,
-        "high": 366.3,
-        "low": 354.56,
-        "close": 354.99,
-        "volume": 4805200
-      },
       {
         "date": "2025-12-19",
         "open": 354.11,
@@ -7618,6 +7610,14 @@
         "low": 329.66,
         "close": 332.2,
         "volume": 8721600
+      },
+      {
+        "date": "2026-12-21",
+        "open": 330.67,
+        "high": 332.79,
+        "low": 327.07,
+        "close": 327.56,
+        "volume": 3626300
       }
     ],
     "news": [
@@ -7678,28 +7678,28 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f2764b1-3a4c-3f9f-8251-57e17cb449eb",
-        "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500728.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
-        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "bc814b46-ca9a-30c1-b402-2c6c831412ea",
         "title": "NYSE Content Advisory: Pre-Market update + Home Depot reaffirms full-year outlook",
         "publisher": "CNW Group",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500969.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "6de80f5d-3e1e-354a-a33e-7414775e46a2",
+        "title": "Jefferies Adjusts Home Depot Price Target to $456 From $461",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/jefferies-adjusts-home-depot-price-155048144.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "908df7b4-4364-3a10-95b0-0287015bc746",
+        "title": "Home Depot & Lowe's, Elon Musk, D-Wave unveils Advantage2",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
+        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7767,8 +7767,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.83,
-        "industryAvg": 21.37
+        "value": 22.76,
+        "industryAvg": 21.33
       },
       {
         "metric": "P/S Ratio",
@@ -7777,8 +7777,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.08,
-        "industryAvg": 15.58
+        "value": 18.03,
+        "industryAvg": 15.53
       },
       {
         "metric": "ROE",

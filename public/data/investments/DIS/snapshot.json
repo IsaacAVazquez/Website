@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 30.63,
-      "marketCap": 218395200000,
-      "psRatio": 2.13,
-      "pbRatio": 1.96,
+      "ttmPe": 31.72,
+      "marketCap": 226162900000,
+      "psRatio": 2.21,
+      "pbRatio": 2.03,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,25 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.8,
-      "costOfEquity": 15.379999999999999,
+      "wacc": 13.01,
+      "costOfEquity": 15.540000000000001,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.3154,
-      "marketCap": 218395200000
+      "beta": 1.3407,
+      "marketCap": 226162900000
     },
     "beta": {
-      "beta5y": 1.3154
+      "beta5y": 1.3407
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 110.53,
-        "high": 112.8,
-        "low": 110.42,
-        "close": 111.87,
-        "volume": 12913900
-      },
       {
         "date": "2025-12-19",
         "open": 112.32,
@@ -8510,6 +8502,14 @@
         "low": 125.57,
         "close": 129.12,
         "volume": 23779700
+      },
+      {
+        "date": "2026-12-21",
+        "open": 129.33,
+        "high": 131.17,
+        "low": 128.78,
+        "close": 130.73,
+        "volume": 11183600
       }
     ],
     "news": [
@@ -8546,14 +8546,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
-        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
         "title": "Tariffs on films may end up hurting industry, says Barclays",
         "publisher": "TipRanks",
@@ -8567,6 +8559,14 @@
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
+        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8655,18 +8655,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 30.63,
-        "industryAvg": 20.28
+        "value": 31.72,
+        "industryAvg": 21.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.13,
-        "industryAvg": 2.6
+        "value": 2.21,
+        "industryAvg": 2.69
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.96,
-        "industryAvg": 3.05
+        "value": 2.03,
+        "industryAvg": 3.16
       },
       {
         "metric": "ROE",

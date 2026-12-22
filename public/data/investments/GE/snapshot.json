@@ -1,10 +1,10 @@
 {
   "symbol": "GE",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6566,
-      "ttmPe": 38.33,
-      "marketCap": 342917827683.15,
-      "psRatio": 6.52,
-      "pbRatio": 19.57,
-      "pegRatio": 4.5
+      "ttmPe": 40.34,
+      "marketCap": 360867150168.78,
+      "psRatio": 6.86,
+      "pbRatio": 20.6,
+      "pegRatio": 4.73
     },
     "profitability": {
       "roe": 13.01,
@@ -7105,25 +7105,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.25,
-      "costOfEquity": 16.05,
+      "wacc": 15.260000000000002,
+      "costOfEquity": 16.02,
       "costOfDebt": 1.2,
       "taxRate": 14.000000000000002,
-      "beta": 1.4034,
-      "marketCap": 342917827683.15
+      "beta": 1.4016,
+      "marketCap": 360867150168.78
     },
     "beta": {
-      "beta5y": 1.4034
+      "beta5y": 1.4016
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 296,
-        "high": 302.31,
-        "low": 295.42,
-        "close": 301.69,
-        "volume": 4495100
-      },
       {
         "date": "2025-12-19",
         "open": 304.23,
@@ -9131,6 +9123,14 @@
         "low": 331,
         "close": 339.44,
         "volume": 8352800
+      },
+      {
+        "date": "2026-12-21",
+        "open": 341.46,
+        "high": 349.88,
+        "low": 340,
+        "close": 349.22,
+        "volume": 5516300
       }
     ],
     "news": [
@@ -9207,11 +9207,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d134cc19-fe13-3ca1-af10-ebf5dc460470",
-        "title": "Jim Cramer Says GE Vernova (GEV) Has “Four Secular Trends Going for It”",
-        "publisher": "Insider Monkey",
+        "uuid": "cb785922-1f2c-30be-9fee-e7382907a66d",
+        "title": "Why GE Vernova’s stock is power surging after just one year of existence",
+        "publisher": "Fortune",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/jim-cramer-says-ge-vernova-181249654.html",
+        "link": "https://finance.yahoo.com/news/why-ge-vernova-stock-power-100000031.html",
         "type": "STORY"
       }
     ],
@@ -9281,18 +9281,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.33,
-        "industryAvg": 18.58
+        "value": 40.34,
+        "industryAvg": 34.04
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.52,
-        "industryAvg": 4.24
+        "value": 6.86,
+        "industryAvg": 5.95
       },
       {
         "metric": "P/B Ratio",
-        "value": 19.57,
-        "industryAvg": 4.67
+        "value": 20.6,
+        "industryAvg": 7.84
       },
       {
         "metric": "ROE",
