@@ -107,17 +107,18 @@ export function Catalog97Writing({
   /*
     The archive shows 30 rows and offers the rest behind one control.
 
-    Unfiltered this index is 195 rows and rendered the route at 42,598px, about
-    47 screens, with well over 90% of that height being the one list. The brief
-    already treats the archive as unbounded and that is why it sits on Paper
-    rather than Blue, but taking the field away from it does not make it
-    shorter.
+    On 2026-08-03 this index was 195 rows unfiltered and rendered the route at
+    42,598px, about 47 screens, with well over 90% of that height being the one
+    list. The brief already treats the archive as unbounded and that is why it
+    sits on Paper rather than Blue, but taking the field away from it does not
+    make it shorter.
 
     Every row is in the HTML and the folded ones carry `hidden`, which takes
-    their height away the same as leaving them out. The sitemap lists every
-    post, but on 2026-12-21 Search Console still had 121 of 258 discovered and
-    not crawled, and this page linked only 32 of them, which left the rest
-    three clicks from home. A link in the HTML puts each one two clicks away.
+    their height away the same as leaving them out. Until 2026-12-22 the folded
+    rows were left out of the HTML, so the page linked 32 of 266 articles and
+    215 sat three clicks from home. A link in the HTML puts each one two clicks
+    away. docs/seo-aeo-audit-2026-12-21.md, finding 1, has what that costs in
+    page weight and what it has not been shown to change.
   */
   const archivePageSize = 30;
   const [active, setActive] = useState<string>(ALL);
