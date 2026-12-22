@@ -17,6 +17,8 @@ Current API route map.
 | `/api/fantasy-data` | GET | Snapshot-backed redraft rankings read from `public/data/fantasy/{ppr,half_ppr,standard}.json`, one file per scoring format |
 | `/api/formula-1/meetings/[meetingId]` | GET | Snapshot-backed Formula 1 meeting detail payload |
 | `/api/golf/players/[playerId]` | GET | Snapshot-backed golf player detail payload |
+| `/api/flights/conditions` | GET | FAA delay events and weather reports for one or two airports, fetched at request time |
+| `/api/flights/live` | GET | A plane's current position by callsign from adsb.lol, fetched at request time |
 | `/api/investments/quotes` | GET | Finnhub quote proxy for the investments UI, limited to 25 symbols a request and to the curated symbols in `public/data/investments/index.json` |
 | `/api/la-liga/teams/[teamId]` | GET | Snapshot-backed team drilldown payload for `/la-liga` |
 | `/api/mba-jobs` | GET | Live MBA-role aggregator across Greenhouse/Lever/Ashby/SmartRecruiters/direct-HTML boards for `/mba-internship-notifications` |

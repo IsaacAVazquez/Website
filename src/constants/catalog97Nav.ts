@@ -60,6 +60,7 @@ export const DASHBOARD_ROUTES: readonly string[] = [
   "/fintech-tools/interchange-iq",
   "/fintech-tools/offer-comparison",
   "/fintech-tools/rent-vs-buy",
+  "/flight-tracker",
   "/food-map",
   "/formula-1",
   "/frontier-models",
@@ -113,6 +114,8 @@ export const WIDE_TOOL_ROUTES: ReadonlySet<string> = new Set([
   "/fantasy-football/trade-calculator",
   "/fantasy-football/waivers",
   "/fantasy-football/weekly",
+  // The route map needs the width beside the log.
+  "/flight-tracker",
   "/investments",
   "/score-pools",
 ]);

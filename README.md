@@ -18,7 +18,7 @@ This repo powers a multi-surface personal site with several live product areas:
 - Sports and data dashboards: off-nav products like `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`, `/golf`, `/world-cup-2026`, `/earthquake-pulse`, `/bay-area-transit`, `/tech-startup-tracker`, `/polling-aggregator`, `/news-pulse`, and `/spacex-mission-control`
 - Fintech tools: standalone calculators under `/fintech-tools/*`
 - Job search tracker: `/mba-internship-notifications`
-- Personal tools: `/travel`, `/travel-deals`, `/food-map`, `/recipe-finder`, `/wine-cellar`, and `/museum-log`
+- Personal tools: `/travel`, `/travel-deals`, `/flight-tracker`, `/food-map`, `/recipe-finder`, `/wine-cellar`, and `/museum-log`
 
 The site is portfolio-first. `Writing` is live and promoted in the global header.
 
@@ -92,6 +92,7 @@ The site is portfolio-first. `Writing` is live and promoted in the global header
 | `/museum-log` | Museum visit log |
 | `/travel` | Browser-persisted travel planner |
 | `/travel-deals` | Travel Deal Lab trip cost optimizer |
+| `/flight-tracker` | Flight log filled in from federal on-time records |
 | `/now` | Current focus / status page |
 | `/changelog` | Running log of what's shipped |
 | `/arcade` | Reactor, a neon reflex arcade game (style experiment) |

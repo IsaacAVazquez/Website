@@ -593,6 +593,23 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
         "I built a travel planner that lays a trip's dates out as a day-by-day itinerary, lets you check off stops, and keeps a journal entry per day.",
     },
   },
+  "flight-tracker": {
+    slug: "flight-tracker",
+    title: "Flight Tracker",
+    description:
+      "A flight log that fills in past US flights from the federal on-time records, draws every route on one map, and adds up the miles, hours, delays, airports, and planes. Saved locally in your browser.",
+    role: "Product Builder & Designer",
+    timeline: "2026",
+    tools: ["Next.js", "TypeScript", "D3", "Open Data"],
+    metrics: "Federal on-time records · Flight log & map · Browser persistence",
+    link: "/flight-tracker",
+
+    overview: {
+      summary:
+        "I built a flight log that looks up what happened on a past US flight, from the gate times to the plane and the reason it ran late, so all I have to remember is the flight number and the date.",
+    },
+  },
+
   "travel-deal-lab": {
     slug: "travel-deal-lab",
     title: "Travel Deal Lab",
@@ -649,6 +666,7 @@ const PORTFOLIO_PROJECT_ORDER = [
   "wine-cellar",
   "recipe-finder",
   "travel-planner",
+  "flight-tracker",
   "travel-deal-lab",
   "blackjack-trainer",
   "budget-planner",

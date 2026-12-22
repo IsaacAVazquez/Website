@@ -1,13 +1,13 @@
 # Personal-Interest Tools
 
 The browser-persisted lifestyle surfaces: `/travel`, `/travel-deals`,
-`/wine-cellar`, `/museum-log`, `/recipe-finder`, `/food-map`, and
-`/blackjack-trainer`. They have no
-server, no API, and no snapshot pipeline — state lives in the user's browser.
+`/wine-cellar`, `/museum-log`, `/recipe-finder`, `/food-map`,
+`/blackjack-trainer`, and `/flight-tracker`. All but the last have no
+server, no API, and no snapshot pipeline, and the state lives in the user's browser.
 This doc captures the shared pattern and the per-tool specifics so the next one
 is easy to add.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-21
 
 ---
 
@@ -190,6 +190,16 @@ receives changes from other tabs and other hook instances in the same tab.
   `parseFoodRecords` in `foodPersonal.ts`. Records for places that have left the
   catalog are kept, up to 200 of them. `RestaurantRecord.tsx` can also add a
   place to a trip in the travel planner's own store.
+
+### `/flight-tracker`, a flight log filled in from public records
+
+- The log is a user-authored store under `flight_log_v1`, read through
+  `useBrowserRecord` and validated by `decodeLog` in `src/lib/flightLog/log.ts`.
+- What it looks up is packed DOT data the site serves as static files, so a
+  search downloads whole files and the flight itself is never sent anywhere.
+  Look up is the exception. It sends the flight's callsign and its two airports
+  to `/api/flights/live` and `/api/flights/conditions`.
+- `docs/FLIGHT_TRACKER.md` covers the data, the imports, and the limits.
 
 ---
 

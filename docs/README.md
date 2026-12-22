@@ -50,6 +50,7 @@ Subsystem references (current):
 - `../PERSONAL_INTEREST_TOOLS.md` - browser-persisted localStorage tools
 - `../RETIREMENT_PLANNER_ENGINE.md` - pure retirement projection engine (`src/lib/retirement/`)
 - `../SCORE_POOLS_ENGINE.md` - exact-score prediction engine behind `/score-pools` (`src/lib/scorePools/`)
+- `FLIGHT_TRACKER.md` - the packed DOT on-time records, sources, saved log, and limits behind `/flight-tracker`
 - `BEFORE_YOU_BUY.md` - the comparison model and saved state behind `/investments/before-you-buy`
 - `FANTASY_DRAFT_MODEL.md` - fantasy draft and trade metrics, formulas, data limits, and validation contract
 - `FANTASY_DRAFT_COMPANION.md` - private Chrome and Edge side panel build, installation, and operating limits

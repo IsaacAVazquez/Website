@@ -63,6 +63,7 @@ const SPORTS = new Set([
 const CIVIC = new Set(["polling-aggregator"]);
 const LIFESTYLE = new Set([
   "food-map",
+  "flight-tracker",
   "museum-log",
   "wine-cellar",
   "recipe-finder",
