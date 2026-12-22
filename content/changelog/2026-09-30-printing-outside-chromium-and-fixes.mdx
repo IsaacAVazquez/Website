@@ -1,0 +1,15 @@
+---
+title: The site prints in Firefox's and Safari's engines, and a run of smaller fixes
+publishedAt: "2026-09-30"
+category: Fix
+summary: Pages that printed blank or squeezed outside Chromium now print, the retirement projection prints and labels its edges, and search, the league pages' clicks, and links to a section were fixed.
+tags:
+  - fixes
+  - reliability
+---
+
+Printed outside Chromium, the site had several faults. Through Firefox's engine with backgrounds on, every page printed as flat paper with no text, because the grain on every surface is a repeating SVG background and that engine drops the whole page when it has to repeat a vector image. The live [About](/about) page had printed 1,006 words with backgrounds off and none with them on, and the grain now turns off in print. The same engine printed the portrait as a grey block because of the CSS filter on photographs, and Safari's engine printed desktop layouts squeezed onto the page and, with backgrounds on, every torn seam in black. All of that is fixed. In Chromium too, the résumé's contact link printed as "et in touch" with its G cut off at the edge of the page, and that's fixed as well.
+
+Printing [investments](/investments) from the top of the page used to print "Crunching scenarios…" where the retirement projection belongs, because the planner waits until its section is near the screen and a print never scrolls, so the projection now turns on when a print starts. Its chart names the age axis in the caption now, since the old label ran into whichever tick sat near the right edge, and its margins grow with its type on a phone.
+
+Four other fixes went in on September 30. Every search on the site had been returning recent posts that didn't match the query, because a recency bonus applied whether or not anything matched, and now it only breaks ties between real matches. On the [Premier League](/premier-league) page, a tab or a filter opened a club's details nobody asked for, and a click on a dot in the points ladder could select a different club. A link that names a section, like the research section on investments, now lands on that section on a fresh load, where before it often stayed at the top of the page, and the featured date on [writing](/writing) no longer throws a hydration error in Safari's engine while a September post is featured.
