@@ -176,13 +176,14 @@ describe("getPollingSnapshot", () => {
   });
 
   it("serves what the builder writes from real VoteHub rows", async () => {
-    jest.spyOn(global, "fetch").mockImplementation(async (input) =>
-      Response.json(
-        String(input).includes("poll_type=approval")
-          ? votehubApprovalPolls
-          : votehubGenericBallotPolls
-      )
-    );
+    // The day the rows were saved, since the builder drops polls over a year old.
+    jest.spyOn(Date, "now").mockReturnValue(Date.parse("2026-09-27T19:02:00.000Z"));
+    jest.spyOn(global, "fetch").mockImplementation(async (input) => {
+      const items = String(input).includes("poll_type=approval")
+        ? votehubApprovalPolls
+        : votehubGenericBallotPolls;
+      return Response.json({ items, total: items.length });
+    });
     const built = await buildPollingSnapshotData();
     jest.restoreAllMocks();
     mockRead.mockResolvedValue({ value: built, savedAt: AFTER_SEED });

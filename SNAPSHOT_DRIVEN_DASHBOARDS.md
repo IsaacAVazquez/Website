@@ -276,6 +276,10 @@ curated value.
   governor); a race row is the two leading names from the race's newest poll,
   averaged over the recent polls that asked about both, with no party, since
   VoteHub publishes none.
+  The API moved to `polling.votehub.com` in December 2026 and ignores date and
+  sample size filters, so the builder pages through each series and applies both
+  limits itself. It also drops race polls filed under the wrong race and fixes
+  the misspelled names listed in `NAME_FIXES`.
 - `/news-pulse` is API-backed at request time, not a build-time snapshot.
   `/api/news-pulse` and the page's server render both call `getNewsPulseData()`
   in `src/lib/newsPulseServer.ts`, which keeps each feed's last good result in
