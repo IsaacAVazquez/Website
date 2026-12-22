@@ -109,12 +109,13 @@
     line-height: 1.2;
   }
 }
-/* Below 1024px the plot is narrow enough that every other label is all that fits, and the
-   spread's legend needs about 300px. */
+/* Below 1024px the plot is narrow enough that every other label is all that fits. The spread's
+   legend needs about 270px, and with My team beside the board from 1200px the column does not
+   reach that until just past 1400px. */
 @media (max-width: 1023.98px) {
   .ffb-wk-board .ffb-wk-scale > :nth-child(even) { visibility: hidden; }
 }
-@media (max-width: 1279.98px) {
+@media (max-width: 1439.98px) {
   .ffb-wk-board .ffb-spread-key { display: none; }
 }
 
