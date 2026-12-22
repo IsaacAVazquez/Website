@@ -1,10 +1,10 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 45.54,
-      "marketCap": 114705461000,
-      "psRatio": 3.03,
-      "pbRatio": -14.96,
-      "pegRatio": 0.11
+      "ttmPe": 46.82,
+      "marketCap": 117931944000,
+      "psRatio": 3.11,
+      "pbRatio": -15.38,
+      "pegRatio": 0.12
     },
     "profitability": {
       "roe": -8.83,
@@ -6584,25 +6584,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.7,
-      "costOfEquity": 12.72,
+      "wacc": 10.71,
+      "costOfEquity": 12.67,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.9818,
-      "marketCap": 114705461000
+      "beta": 0.974,
+      "marketCap": 117931944000
     },
     "beta": {
-      "beta5y": 0.9818
+      "beta5y": 0.974
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 87.69,
-        "high": 90.58,
-        "low": 87.3,
-        "close": 89.42,
-        "volume": 16466100
-      },
       {
         "date": "2025-12-19",
         "open": 89.22,
@@ -8610,6 +8602,14 @@
         "low": 102.9,
         "close": 104.88,
         "volume": 16832800
+      },
+      {
+        "date": "2026-12-21",
+        "open": 104.05,
+        "high": 105.03,
+        "low": 103.03,
+        "close": 103.44,
+        "volume": 6555100
       }
     ],
     "news": [
@@ -8670,19 +8670,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
-        "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/why-yum-yum-down-3-153112989.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
         "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
         "publisher": "Zacks",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
+        "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/why-yum-yum-down-3-153112989.html",
         "type": "STORY"
       },
       {
@@ -8757,18 +8757,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 45.54,
-        "industryAvg": 22.99
+        "value": 46.82,
+        "industryAvg": 23.32
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.03,
-        "industryAvg": 2.98
+        "value": 3.11,
+        "industryAvg": 3.03
       },
       {
         "metric": "P/B Ratio",
-        "value": -14.96,
-        "industryAvg": 5.65
+        "value": -15.38,
+        "industryAvg": 5.78
       },
       {
         "metric": "ROE",

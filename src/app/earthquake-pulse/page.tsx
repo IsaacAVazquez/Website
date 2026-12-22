@@ -8,11 +8,11 @@ import { normalizeEarthquakeState } from "./earthquake-state";
 export const metadata = constructMetadata({
   title: "Earthquake Pulse",
   description:
-    "Frequently refreshed global earthquake monitor covering the past 24 hours of seismic activity, significant quakes worldwide, magnitude distribution, and the busiest regions.",
+    "A frequently refreshed global earthquake monitor covering the past 24 hours of significant quakes, magnitude distribution, and the busiest regions.",
   canonicalUrl: "/earthquake-pulse",
   image: "/earthquake-pulse/opengraph-image",
   // The later of the redesign and the committed fallback snapshot.
-  dateModified: laterDate(earthquakeSnapshot.summary.generatedAt?.slice(0, 10), "2026-12-11"),
+  dateModified: laterDate(earthquakeSnapshot.summary.generatedAt?.slice(0, 10), "2026-12-22"),
 });
 
 interface EarthquakePageProps {

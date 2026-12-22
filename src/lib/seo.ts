@@ -71,16 +71,6 @@ function truncateMetadataText(
     .replace(/[\s,;:|/-]+$/g, "")}${suffix}`;
 }
 
-export function fitSearchTitle(title: string): string {
-  const brandSuffix = ` | ${siteConfig.name}`;
-  const withoutTrailingBrand = title.replace(
-    new RegExp(`\\s+\\|\\s+${siteConfig.name}$`, "i"),
-    "",
-  );
-  const unbrandedBudget = 60 - brandSuffix.length;
-  return truncateMetadataText(withoutTrailingBrand, unbrandedBudget);
-}
-
 export function fitMetaDescription(description: string): string {
   const normalized = description.replace(/\s+/g, " ").trim();
   if (normalized.length <= 160) {

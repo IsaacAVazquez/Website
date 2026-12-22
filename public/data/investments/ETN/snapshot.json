@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 33.15,
-      "marketCap": 128857680000,
-      "psRatio": 4.03,
-      "pbRatio": 6.14,
-      "pegRatio": 4.83
+      "ttmPe": 33.68,
+      "marketCap": 130940040000,
+      "psRatio": 4.09,
+      "pbRatio": 6.24,
+      "pegRatio": 4.9
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5430,25 +5430,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.15,
-      "costOfEquity": 14.000000000000002,
+      "wacc": 12.18,
+      "costOfEquity": 14.01,
       "costOfDebt": 0.95,
       "taxRate": 21,
-      "beta": 1.1428,
-      "marketCap": 128857680000
+      "beta": 1.1458,
+      "marketCap": 130940040000
     },
     "beta": {
-      "beta5y": 1.1428
+      "beta5y": 1.1458
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 322.04,
-        "high": 323.08,
-        "low": 314,
-        "close": 315.95,
-        "volume": 3826600
-      },
       {
         "date": "2025-12-19",
         "open": 315.68,
@@ -7456,6 +7448,14 @@
         "low": 329,
         "close": 335.34,
         "volume": 4829600
+      },
+      {
+        "date": "2026-12-21",
+        "open": 337.97,
+        "high": 339.35,
+        "low": 334.94,
+        "close": 337.04,
+        "volume": 2022200
       }
     ],
     "news": [
@@ -7476,19 +7476,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "514d68fe-9e46-3355-97b4-005d7bb11ba7",
-        "title": "Eaton: Q1 Earnings Snapshot",
-        "publisher": "Associated Press Finance",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-snapshot-103722378.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7b1f9a32-8f98-3e6c-a815-862c5aae8bdb",
         "title": "Eaton Reports Record First Quarter 2025 Results, with Accelerating Organic Growth; Raises Full-Year Organic Growth Guidance",
         "publisher": "Business Wire",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/eaton-reports-record-first-quarter-103000345.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "514d68fe-9e46-3355-97b4-005d7bb11ba7",
+        "title": "Eaton: Q1 Earnings Snapshot",
+        "publisher": "Associated Press Finance",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-snapshot-103722378.html",
         "type": "STORY"
       },
       {
@@ -7601,18 +7601,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.15,
-        "industryAvg": 25.61
+        "value": 33.68,
+        "industryAvg": 26.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.03,
-        "industryAvg": 3.09
+        "value": 4.09,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.14,
-        "industryAvg": 5.58
+        "value": 6.24,
+        "industryAvg": 5.71
       },
       {
         "metric": "ROE",

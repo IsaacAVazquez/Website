@@ -236,7 +236,7 @@ export function BestBallDraftTrackerClient({
   return (
     <section
       className="relative overflow-x-clip min-h-dvh"
-      aria-label="Best ball draft assistant"
+      aria-label="Best ball draft tracker"
       data-testid="best-ball-draft-tracker-shell"
       data-hydrated={isHydrated ? "true" : "false"}
     >

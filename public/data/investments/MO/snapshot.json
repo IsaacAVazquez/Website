@@ -1,10 +1,10 @@
 {
   "symbol": "MO",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.3386,
-      "ttmPe": 22.38,
-      "marketCap": 124327220704,
-      "psRatio": 6.03,
-      "pbRatio": -55.88,
+      "ttmPe": 22.7,
+      "marketCap": 126124241560,
+      "psRatio": 6.11,
+      "pbRatio": -56.69,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -6205,25 +6205,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.3,
-      "costOfEquity": 8.55,
+      "wacc": 7.37,
+      "costOfEquity": 8.61,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 24,
-      "beta": 0.4585,
-      "marketCap": 124327220704
+      "beta": 0.4568,
+      "marketCap": 126124241560
     },
     "beta": {
-      "beta5y": 0.4585
+      "beta5y": 0.4568
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 58.92,
-        "high": 59.13,
-        "low": 58.38,
-        "close": 58.39,
-        "volume": 10777700
-      },
       {
         "date": "2025-12-19",
         "open": 58.25,
@@ -8231,6 +8223,14 @@
         "low": 75.65,
         "close": 76.39,
         "volume": 18445300
+      },
+      {
+        "date": "2026-12-21",
+        "open": 76.03,
+        "high": 76.69,
+        "low": 74.68,
+        "close": 75.8,
+        "volume": 7626800
       }
     ],
     "news": [
@@ -8267,19 +8267,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
-        "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/investors-heavily-search-altria-group-130013726.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bf267d57-4c87-39da-b572-2a5b56eb8e55",
         "title": "Why Altria (MO) is a Top Growth Stock for the Long-Term",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/why-altria-mo-top-growth-134508811.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "26ea5d2b-0f7b-3ec4-be91-7e85c1402902",
+        "title": "Investors Heavily Search Altria Group, Inc. (MO): Here is What You Need to Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/investors-heavily-search-altria-group-130013726.html",
         "type": "STORY"
       },
       {
@@ -8325,15 +8325,15 @@
       },
       {
         "name": "Mr. Daniel J. Bryant",
-        "title": "VP, Senior Vice President Technology & Corporate Development and Treasurer",
+        "title": "Senior VP of Technology & Corporate Development and Treasurer",
         "age": 55,
         "yearBorn": 1970
       },
       {
         "name": "Mr. Jody L. Begley",
         "title": "Executive VP & COO",
-        "age": 52,
-        "yearBorn": 1973,
+        "age": 53,
+        "yearBorn": 1972,
         "totalPay": 3383920
       },
       {
@@ -8380,18 +8380,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.38,
-        "industryAvg": 21.23
+        "value": 22.7,
+        "industryAvg": 21.62
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.03,
-        "industryAvg": 5.74
+        "value": 6.11,
+        "industryAvg": 5.85
       },
       {
         "metric": "P/B Ratio",
-        "value": -55.88,
-        "industryAvg": 1.91
+        "value": -56.69,
+        "industryAvg": 1.89
       },
       {
         "metric": "ROE",

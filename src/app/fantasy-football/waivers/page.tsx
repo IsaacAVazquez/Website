@@ -13,7 +13,7 @@ import type { WeeklyRouteState } from "../weekly/weekly-state";
 export const metadata: Metadata = constructMetadata({
   title: "Fantasy Football Waiver Targets",
   description:
-    "In-season waiver adds where the weekly expert consensus rank runs ahead of how widely a player is rostered, with the rank, percentile, and rostered rate printed beside each gap.",
+    "In-season waiver adds where the weekly expert consensus rank runs ahead of how widely a player is rostered, with the rank and rostered rate beside each gap.",
   canonicalUrl: "/fantasy-football/waivers",
   image: "/fantasy-football/waivers/opengraph-image",
   dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-10-13"),

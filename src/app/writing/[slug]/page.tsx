@@ -5,7 +5,6 @@ import { AuthorBio } from "@/components/ui/AuthorBio";
 import {
   constructMetadata,
   absoluteUrl,
-  fitSearchTitle,
   siteConfig,
 } from "@/lib/seo";
 import { profile } from "@/lib/profile";
@@ -48,7 +47,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return constructMetadata({
-    title: fitSearchTitle(post.seo?.title || post.title),
+    // The title goes out whole, since search engines shorten it on screen.
+    title: post.seo?.title || post.title,
     // constructMetadata fits the description itself.
     description: post.seo?.description || post.excerpt || post.title,
     image: `/writing/${slug}/opengraph-image`,

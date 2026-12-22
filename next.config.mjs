@@ -222,6 +222,12 @@ const nextConfig = {
         destination: '/writing/:slug',
         permanent: true,
       },
+      // A retired post points at the guide that covers the same ground.
+      {
+        source: '/writing/qa-engineering-silicon-valley-uc-berkeley-mba-perspective',
+        destination: '/writing/complete-guide-qa-engineering',
+        permanent: true,
+      },
 
       // Release history has one canonical home.
       {

@@ -1,10 +1,10 @@
 {
   "symbol": "FDX",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.8824,
-      "ttmPe": 25.22,
-      "marketCap": 70118100000,
+      "ttmPe": 25.51,
+      "marketCap": 70918380000,
       "psRatio": 0.74,
-      "pbRatio": 2.03,
+      "pbRatio": 2.05,
       "pegRatio": 0.51
     },
     "profitability": {
@@ -5728,17 +5728,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.2413
+      "beta5y": 1.2381
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 228.1547,
-        "high": 232.1112,
-        "low": 226.9138,
-        "close": 231.3618,
-        "volume": 5041563
-      },
       {
         "date": "2025-12-19",
         "open": 219.2264,
@@ -7746,6 +7738,14 @@
         "low": 299.72,
         "close": 301.16,
         "volume": 2419500
+      },
+      {
+        "date": "2026-12-21",
+        "open": 300.84,
+        "high": 303.72,
+        "low": 299.61,
+        "close": 303.07,
+        "volume": 1198800
       }
     ],
     "news": [
@@ -7838,7 +7838,7 @@
         "yearBorn": 1976
       },
       {
-        "name": "Mr. Jamere Jackson C.P.A.",
+        "name": "Mr. Jamere Jackson CPA",
         "title": "Executive VP & CFO",
         "age": 56,
         "yearBorn": 1969
@@ -7898,43 +7898,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.22,
-        "industryAvg": 14.79
+        "value": 25.51,
+        "industryAvg": 19.98
       },
       {
         "metric": "P/S Ratio",
         "value": 0.74,
-        "industryAvg": 0.98
+        "industryAvg": 0.96
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.03,
-        "industryAvg": 2.51
+        "value": 2.05,
+        "industryAvg": 3.45
       },
       {
         "metric": "ROE",
         "value": 0.88,
-        "industryAvg": 18.01
+        "industryAvg": 6.59
       },
       {
         "metric": "ROA",
         "value": 0.3,
-        "industryAvg": 2.48
+        "industryAvg": 1.8900000000000001
       },
       {
         "metric": "Gross Margin",
         "value": 20.79,
-        "industryAvg": 20.11
+        "industryAvg": 10.25
       },
       {
         "metric": "EBITDA Margin",
         "value": 4.67,
-        "industryAvg": 13.200000000000001
+        "industryAvg": 9.82
       },
       {
         "metric": "Net Margin",
         "value": 1.27,
-        "industryAvg": 6.21
+        "industryAvg": 2
       }
     ]
   }

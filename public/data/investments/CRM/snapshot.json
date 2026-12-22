@@ -1,10 +1,10 @@
 {
   "symbol": "CRM",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.2523,
-      "ttmPe": 13.93,
-      "marketCap": 124788920000,
-      "psRatio": 2.84,
-      "pbRatio": 3.25,
-      "pegRatio": 1.09
+      "ttmPe": 13.81,
+      "marketCap": 123658600000,
+      "psRatio": 2.81,
+      "pbRatio": 3.22,
+      "pegRatio": 1.08
     },
     "profitability": {
       "roe": 9.71,
@@ -5557,25 +5557,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.99,
-      "costOfEquity": 15.709999999999999,
+      "wacc": 11.709999999999999,
+      "costOfEquity": 15.370000000000001,
       "costOfDebt": 1.13,
       "taxRate": 23,
-      "beta": 1.3566,
-      "marketCap": 124788920000
+      "beta": 1.318,
+      "marketCap": 123658600000
     },
     "beta": {
-      "beta5y": 1.3566
+      "beta5y": 1.318
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 258.42,
-        "high": 260.07,
-        "low": 256.16,
-        "close": 257.85,
-        "volume": 5654200
-      },
       {
         "date": "2025-12-19",
         "open": 260.68,
@@ -7583,6 +7575,14 @@
         "low": 156.46,
         "close": 157.66,
         "volume": 17832500
+      },
+      {
+        "date": "2026-12-21",
+        "open": 159.71,
+        "high": 160.8,
+        "low": 155,
+        "close": 155.35,
+        "volume": 9162200
       }
     ],
     "news": [
@@ -7651,19 +7651,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3b4d0821-7c9c-3cf8-964d-d99cc9ab3503",
-        "title": "Takeda Taps Salesforce (CRM) for AI-Driven Customer Experience Platform",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/takeda-taps-salesforce-crm-ai-173342909.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dd9e1206-7f9f-30a5-8c2a-d095e81c7ffa",
         "title": "3 S&P 500 Stocks Facing Headwinds",
         "publisher": "StockStory",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/3-p-500-stocks-facing-043804051.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3b4d0821-7c9c-3cf8-964d-d99cc9ab3503",
+        "title": "Takeda Taps Salesforce (CRM) for AI-Driven Customer Experience Platform",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/takeda-taps-salesforce-crm-ai-173342909.html",
         "type": "STORY"
       }
     ],
@@ -7722,7 +7722,7 @@
         "title": "President & Chief Marketing Officer"
       },
       {
-        "name": "Ms. Robin L. Washington C.P.A.",
+        "name": "Ms. Robin L. Washington CPA",
         "title": "President, Chief Operating & Financial Officer and Director",
         "age": 62,
         "yearBorn": 1963,
@@ -7732,18 +7732,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.93,
-        "industryAvg": 25.01
+        "value": 13.81,
+        "industryAvg": 25.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.84,
-        "industryAvg": 4.28
+        "value": 2.81,
+        "industryAvg": 4.42
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.25,
-        "industryAvg": 4.55
+        "value": 3.22,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",

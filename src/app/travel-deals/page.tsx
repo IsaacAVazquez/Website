@@ -5,7 +5,7 @@ import { TravelDealLabClient } from "./travel-deal-lab-client";
 export const metadata = constructMetadata({
   title: "Travel Deal Lab",
   description:
-    "Optimize a trip's cost without the busywork. Get booking-window timing, a fare deal-score, a cash-vs-points check, a budget split, and the playbook and tools for finding deals on flights and hotels. Browser-persisted, no account required.",
+    "Plan a cheaper trip with booking-window timing, a fare deal score, a cash versus points check, and a budget split. It saves in your browser with no account.",
   canonicalUrl: "/travel-deals",
   dateModified: "2026-12-11",
 });

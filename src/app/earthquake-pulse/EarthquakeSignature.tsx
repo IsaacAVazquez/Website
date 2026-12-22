@@ -191,7 +191,7 @@ export function EpicentrePlot({ quakes, spikes, selectedId, onSelect }: Epicentr
     <svg
       viewBox={`0 0 ${W} ${PLOT_VIEW_H}`}
       role="img"
-      aria-label={`Epicentres of ${plotted} on a latitude and longitude grid, shaded by depth`}
+      aria-label={`Epicenters of ${plotted} on a latitude and longitude grid, shaded by depth`}
       className="eq-plot-svg"
     >
       {[-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150].map((lon) => (

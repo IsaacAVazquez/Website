@@ -1,10 +1,10 @@
 {
   "symbol": "PYPL",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.2425,
-      "ttmPe": 10.24,
-      "marketCap": 44921790000,
-      "psRatio": 1.31,
-      "pbRatio": 2.31,
+      "ttmPe": 10.57,
+      "marketCap": 46386540000,
+      "psRatio": 1.35,
+      "pbRatio": 2.38,
       "pegRatio": 0.21
     },
     "profitability": {
@@ -5912,25 +5912,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.72,
-      "costOfEquity": 14.99,
+      "wacc": 11.77,
+      "costOfEquity": 14.96,
       "costOfDebt": 1.02,
       "taxRate": 22,
-      "beta": 1.2664,
-      "marketCap": 44921790000
+      "beta": 1.2668,
+      "marketCap": 46386540000
     },
     "beta": {
-      "beta5y": 1.2664
+      "beta5y": 1.2668
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 59.59,
-        "high": 60.32,
-        "low": 58.915,
-        "close": 59.44,
-        "volume": 23734500
-      },
       {
         "date": "2025-12-19",
         "open": 58.92,
@@ -7938,6 +7930,14 @@
         "low": 54.21,
         "close": 55.37,
         "volume": 21454700
+      },
+      {
+        "date": "2026-12-21",
+        "open": 55.26,
+        "high": 55.53,
+        "low": 54.94,
+        "close": 55.42,
+        "volume": 7426000
       }
     ],
     "news": [
@@ -7982,19 +7982,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "dd249649-9658-3812-8958-99484302c249",
-        "title": "This Week In Digital Payment - Africa's Fintech Surge Fuels Financial Inclusion Growth",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-06-02",
-        "link": "https://finance.yahoo.com/news/week-digital-payment-africas-fintech-123737084.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6e21c432-40d9-32e7-b141-7c9c78c408a7",
         "title": "Boeing upgraded, PayPal initiated: Wall Street's top analyst calls",
         "publisher": "The Fly",
         "reportDate": "2025-06-02",
         "link": "https://finance.yahoo.com/news/boeing-upgraded-paypal-initiated-wall-134407712.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dd249649-9658-3812-8958-99484302c249",
+        "title": "This Week In Digital Payment - Africa's Fintech Surge Fuels Financial Inclusion Growth",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-06-02",
+        "link": "https://finance.yahoo.com/news/week-digital-payment-africas-fintech-123737084.html",
         "type": "STORY"
       },
       {
@@ -8083,18 +8083,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.24,
-        "industryAvg": 22.32
+        "value": 10.57,
+        "industryAvg": 23.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.31,
-        "industryAvg": 5.26
+        "value": 1.35,
+        "industryAvg": 5.43
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.31,
-        "industryAvg": 5.76
+        "value": 2.38,
+        "industryAvg": 5.95
       },
       {
         "metric": "ROE",

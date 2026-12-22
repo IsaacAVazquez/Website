@@ -2,7 +2,7 @@
 title: "Multi-Agent Architectures for Business Workflows (Without the Hype)"
 excerpt: "Most teams reach for multiple agents too early. I would start with one agent and better tool design, then move to multi-agent only when the workflow earns the extra failure surface."
 publishedAt: "2026-04-10"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-22"
 category: "Agentic AI"
 tags: ["AI", "Agentic AI", "Product Management", "Architecture", "Workflow Automation"]
 featured: false
@@ -32,7 +32,7 @@ That is why I usually start by asking whether the proposed multi-agent system is
 
 The hardest part of multi-agent systems is keeping the chain legible once real inputs, real latency, and real failures show up, long after the demo works. Context drifts as outputs get passed from one agent to another. Early assumptions get treated as facts farther downstream. A research agent can miss something, a synthesis agent can smooth over the gap, and a reviewer agent can approve the polished result without anybody noticing the original hole. By the time the error is visible, it is harder to trace and more annoying to fix.
 
-Latency is another tax people underplay. Every extra agent is another step that can slow down, retry, or fail. That may be acceptable when the workflow is high value and asynchronous. It is much less acceptable when the user expects a quick answer or when the unit economics are already tight. I think this is where a lot of business workflow prototypes hit reality, and I worked through the cost side of it in [What an AI Agent Actually Costs in Production](/writing/what-an-ai-agent-actually-costs-in-production). The multi-agent design looks elegant until the real cost and response times arrive.
+Latency is another tax people underplay. Every extra agent is another step that can slow down, retry, or fail. That may be acceptable when the workflow is high value and asynchronous. It is much less acceptable when the user expects a quick answer or when the unit economics are already tight. I think this is where a lot of business workflow prototypes hit reality, and I later worked through the cost side of it in [What an AI Agent Actually Costs in Production](/writing/what-an-ai-agent-actually-costs-in-production). The multi-agent design looks elegant until the real cost and response times arrive.
 
 The teams I trust in this area are the ones that invest hardest in observability and graceful degradation, whatever they say about orchestration. They can show what each agent did, what it was given, what it returned, and what the system does when one part of the chain goes sideways. Without that, multi-agent design spreads bugs across the handoffs between agents, where they are harder to find and trace.
 

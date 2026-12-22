@@ -1,10 +1,10 @@
 {
   "symbol": "UNP",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.8245,
-      "ttmPe": 21.74,
-      "marketCap": 165583332460,
-      "psRatio": 6.28,
-      "pbRatio": 7.52,
-      "pegRatio": 1.38
+      "ttmPe": 22.04,
+      "marketCap": 167881946050,
+      "psRatio": 6.37,
+      "pbRatio": 7.62,
+      "pegRatio": 1.4
     },
     "profitability": {
       "roe": 9.73,
@@ -5159,25 +5159,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.87,
-      "costOfEquity": 11.58,
+      "wacc": 9.85,
+      "costOfEquity": 11.53,
       "costOfDebt": 1,
       "taxRate": 24,
-      "beta": 0.8366,
-      "marketCap": 165583332460
+      "beta": 0.8298,
+      "marketCap": 167881946050
     },
     "beta": {
-      "beta5y": 0.8366
+      "beta5y": 0.8298
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 236.8,
-        "high": 238.01,
-        "low": 234.08,
-        "close": 234.42,
-        "volume": 3053400
-      },
       {
         "date": "2025-12-19",
         "open": 234.42,
@@ -7185,6 +7177,14 @@
         "low": 278.79,
         "close": 281.92,
         "volume": 5448100
+      },
+      {
+        "date": "2026-12-21",
+        "open": 280.05,
+        "high": 283.19,
+        "low": 279.25,
+        "close": 282.65,
+        "volume": 2759800
       }
     ],
     "news": [
@@ -7213,14 +7213,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "2a45ddb4-58b4-3e4a-af45-f8feeeb2d743",
-        "title": "Transport Stocks Warm as Tariffs Cool. Difficulties Remain.",
-        "publisher": "Barrons.com",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/m/2a45ddb4-58b4-3e4a-af45-f8feeeb2d743/transport-stocks-warm-as.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dbb50989-5ece-3897-80fa-8dc913bc3bc2",
         "title": "Why Railroad Stocks Are Moving Higher Today",
         "publisher": "Motley Fool",
@@ -7234,6 +7226,14 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/union-pacific-corporation-unp-bull-140512502.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2a45ddb4-58b4-3e4a-af45-f8feeeb2d743",
+        "title": "Transport Stocks Warm as Tariffs Cool. Difficulties Remain.",
+        "publisher": "Barrons.com",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/m/2a45ddb4-58b4-3e4a-af45-f8feeeb2d743/transport-stocks-warm-as.html",
         "type": "STORY"
       },
       {
@@ -7336,18 +7336,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.74,
-        "industryAvg": 23.62
+        "value": 22.04,
+        "industryAvg": 24.4
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.28,
-        "industryAvg": 5.17
+        "value": 6.37,
+        "industryAvg": 5.52
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.52,
-        "industryAvg": 3.85
+        "value": 7.62,
+        "industryAvg": 4.16
       },
       {
         "metric": "ROE",

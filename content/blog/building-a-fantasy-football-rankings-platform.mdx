@@ -1,8 +1,8 @@
 ---
 title: "Building a Fantasy Football Rankings Platform That Keeps Draft Decisions Honest"
-excerpt: "How I built a fantasy football platform around a single product idea. The draft assistant and the public rankings board should always be reading from the same data."
+excerpt: "How I built a fantasy football platform around a single product idea. The draft tracker and the public rankings board should always be reading from the same data."
 publishedAt: "2026-04-02"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-22"
 category: "Fantasy Football Analytics"
 tags: ["Fantasy Football", "Fantasy Football Analytics", "Draft Strategy", "Rankings", "Sports Product", "Data Products", "Next.js"]
 featured: false
@@ -12,15 +12,15 @@ coverImageAlt: "A football resting on an open wooden card-catalogue drawer full 
 coverImage: "/images/writing/covers/building-a-fantasy-football-rankings-platform.jpg"
 seo:
   title: "Building a Fantasy Football Rankings Platform With Snapshot-Backed Draft Utility"
-  description: "Learn how I built a fantasy football rankings platform that keeps public rankings, scoring toggles, freshness timestamps, and the draft assistant aligned around the same published snapshot data."
+  description: "How I built a fantasy football rankings platform that keeps public rankings, scoring toggles, freshness timestamps, and the draft tracker on one snapshot."
   keywords: ["fantasy football rankings platform", "fantasy draft assistant", "fantasy football analytics", "snapshot-backed rankings", "fantasy football product design", "draft strategy tools"]
 ---
 
 # Building a Fantasy Football Rankings Platform That Keeps Draft Decisions Honest
 
-If you want to try the product first, start with the [Fantasy Football Rankings board](/fantasy-football) and then open the [Draft Assistant](/fantasy-football/draft-tracker).
+If you want to try the product first, start with the [Fantasy Football Rankings board](/fantasy-football) and then open the [Draft Tracker](/fantasy-football/draft-tracker).
 
-Fantasy football tools often fail in a predictable way. The rankings say one thing, the draft tool says another, and the freshness of the data is hard to verify. That gap creates exactly the kind of confusion a fantasy product is supposed to remove. I built this platform around a stricter product idea, rankings first and draft utility second. The public board and the draft assistant should behave like parts of the same system.
+Fantasy football tools often fail in a predictable way. The rankings say one thing, the draft tool says another, and the freshness of the data is hard to verify. That gap creates exactly the kind of confusion a fantasy product is supposed to remove. I built this platform around a stricter product idea, rankings first and draft utility second. The public board and the draft tracker should behave like parts of the same system.
 
 ## The problem with most fantasy product workflows
 
@@ -32,13 +32,13 @@ For fantasy players, that matters. Draft decisions are fast, emotional, and hard
 
 The foundation of the product is published snapshot data. That sounds less glamorous than "real-time AI," but it solves the right problem.
 
-A published snapshot gives the user a stable reference point. The season and week are clear, the last updated timestamp is visible, the scoring format is explicit, and the same source data can power both the rankings board and the draft assistant. This improves trust because the product is honest about freshness instead of implying constant live precision it cannot guarantee.
+A published snapshot gives the user a stable reference point. The season and week are clear, the last updated timestamp is visible, the scoring format is explicit, and the same source data can power both the rankings board and the draft tracker. This improves trust because the product is honest about freshness instead of implying constant live precision it cannot guarantee.
 
 It also improves interface consistency. When the rankings page and the draft tracker both read from the same published snapshot, users do not have to wonder whether the "best available" list was generated from different assumptions than the public board. That consistency is the central product decision.
 
 ## The decisions and tradeoffs
 
-The "rankings first, draft utility second" framing matters because it keeps the product anchored to a clear public artifact, which is the board. The draft assistant exists to make that board usable in a live draft, not to invent a separate decision model behind the scenes. This makes the user experience more predictable. If a player is ranked a certain way on the board, the draft tool should reflect that ordering rather than surprise the user with a hidden override.
+The "rankings first, draft utility second" framing matters because it keeps the product anchored to a clear public artifact, which is the board. The draft tracker exists to make that board usable in a live draft, not to invent a separate decision model behind the scenes. This makes the user experience more predictable. If a player is ranked a certain way on the board, the draft tool should reflect that ordering rather than surprise the user with a hidden override.
 
 PPR, Half PPR, and Standard formats create different player values, different position tradeoffs, and different draft behaviors, so switching between them is more than cosmetic. That is why the platform treats scoring as route state and data state, not just UI state. The toggle changes the published board the user is looking at, and the timestamps stay attached to that specific view. When scoring changes, the user should feel they are looking at a different board, not the same board with a different badge.
 
@@ -48,7 +48,7 @@ One of my favorite decisions in the product is also one of the least flashy, whi
 
 The public rankings route lets users move between overall and position-specific views, switch across scoring systems, search the board quickly, inspect tier groupings and player context, and see freshness metadata for the published snapshot. This makes the board useful as a reference surface even outside a live draft.
 
-The draft assistant builds on the same published rankings and adds draft-specific utility. That combination matters because a draft room is more than a list-reading exercise. Users need help staying oriented while picks disappear, rosters evolve, and positional runs distort the room. The assistant works because it is connected to the same source logic as the board instead of trying to be a separate rankings universe.
+The draft tracker builds on the same published rankings and adds draft-specific utility. That combination matters because a draft room is more than a list-reading exercise. Users need help staying oriented while picks disappear, rosters evolve, and positional runs distort the room. The tracker works because it is connected to the same source logic as the board instead of trying to be a separate rankings universe.
 
 ## Why alignment matters more than feature volume
 
@@ -60,4 +60,4 @@ The biggest lesson from this project is that utility products become better when
 
 ## Try the live product
 
-You can explore the published board at [Fantasy Football Rankings](/fantasy-football) and then test the same logic inside the [Draft Assistant](/fantasy-football/draft-tracker). The product is easiest to understand if you switch scoring formats, compare overall versus position views, and then move into the draft tracker to see how the same rankings hold together in a faster, higher-pressure workflow.
+You can explore the published board at [Fantasy Football Rankings](/fantasy-football) and then test the same logic inside the [Draft Tracker](/fantasy-football/draft-tracker). The product is easiest to understand if you switch scoring formats, compare overall versus position views, and then move into the draft tracker to see how the same rankings hold together in a faster, higher-pressure workflow.

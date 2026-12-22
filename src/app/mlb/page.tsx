@@ -8,7 +8,7 @@ import { buildTeamAliasMap, normalizeState, resolveDefaultState } from "./mlb-st
 export const metadata = constructMetadata({
   title: "MLB Pulse",
   description:
-    "Interactive Major League Baseball dashboard with division standings, AL and NL splits, wild card race, recent results, and league-wide hitting and pitching leaders.",
+    "A Major League Baseball dashboard with division standings, AL and NL splits, the wild card race, recent results, and league-wide hitting and pitching leaders.",
   canonicalUrl: "/mlb",
   // The redesign shipped on 2026-10-12, so the page is at least that new.
   dateModified: mlbSnapshot.updatedAt > "2026-10-12" ? mlbSnapshot.updatedAt : "2026-10-12",

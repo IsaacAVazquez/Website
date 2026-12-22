@@ -54,7 +54,7 @@ const EXTRA_ROUTES = [
   "/score-pools/settings",
   "/writing/complete-guide-qa-engineering",
   "/writing/is-the-ai-mega-cap-rally-a-bubble",
-  "/writing/qa-engineering-silicon-valley-uc-berkeley-mba-perspective",
+  "/writing/ai-annual-planning-pm-2026",
   "/writing/topics/sports-fantasy",
   "/this-page-does-not-exist",
 ];

@@ -50,7 +50,7 @@ export default async function BestBallPage({ searchParams }: BestBallPageProps) 
       <StructuredData
         type="SportsApplication"
         data={{
-          name: "Best Ball Rankings and Draft Assistant",
+          name: "Best Ball Rankings and Draft Tracker",
           description:
             "A sourced 2026 best ball rankings board with contest specific draft guidance and a manual draft tracker.",
           url: absoluteUrl("/fantasy-football/best-ball"),
@@ -63,7 +63,7 @@ export default async function BestBallPage({ searchParams }: BestBallPageProps) 
             "Published Underdog average draft position",
             "Best Ball Mania, Puppy, Eliminator, Weekly Winners, Sit and Go, and Superflex guidance",
             "Week 17 opponent context",
-            "Linked manual draft assistant",
+            "Linked manual draft tracker",
             "Room-relative Draft Outlook and expected return calculator",
           ],
           about: {

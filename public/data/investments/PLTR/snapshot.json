@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-17T15:39:12.482279+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-17T15:39:12.482279+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 128.24,
-      "marketCap": 440778632880,
-      "psRatio": 60.48,
-      "pbRatio": 39.26,
-      "pegRatio": 0.94
+      "ttmPe": 145.12,
+      "marketCap": 498791037120,
+      "psRatio": 68.44,
+      "pbRatio": 44.42,
+      "pegRatio": 1.06
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,25 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.919999999999998,
-      "costOfEquity": 17.93,
+      "wacc": 18.18,
+      "costOfEquity": 18.19,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6344,
-      "marketCap": 440778632880
+      "beta": 1.6781,
+      "marketCap": 498791037120
     },
     "beta": {
-      "beta5y": 1.6344
+      "beta5y": 1.6781
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 181.51,
-        "high": 187.33,
-        "low": 181.51,
-        "close": 185.69,
-        "volume": 40221500
-      },
       {
         "date": "2025-12-19",
         "open": 186.74,
@@ -7326,16 +7318,24 @@
         "high": 206.32,
         "low": 194.15,
         "close": 204.26,
-        "volume": 42158600
+        "volume": 42226300
+      },
+      {
+        "date": "2026-12-21",
+        "open": 206.265,
+        "high": 210.97,
+        "low": 204.71,
+        "close": 207.04,
+        "volume": 21190900
       }
     ],
     "news": [
       {
-        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
-        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
-        "publisher": "MT Newswires",
+        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
+        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
         "type": "STORY"
       },
       {
@@ -7347,11 +7347,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
-        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
-        "publisher": "GuruFocus.com",
+        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
+        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
+        "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
+        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
         "type": "STORY"
       },
       {
@@ -7395,20 +7395,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "5f3936c2-86dc-3310-a7c4-553590e3dde3",
-        "title": "Palantir declines, Lemonade lifts guidance, Celsius Q1 miss",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/video/palantir-declines-lemonade-lifts-guidance-151158298.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
         "title": "Nebius Group Stock Earns 84 RS Rating",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "5f3936c2-86dc-3310-a7c4-553590e3dde3",
+        "title": "Palantir declines, Lemonade lifts guidance, Celsius Q1 miss",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/video/palantir-declines-lemonade-lifts-guidance-151158298.html",
+        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 128.24,
-        "industryAvg": 27.72
+        "value": 145.12,
+        "industryAvg": 30.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 60.48,
-        "industryAvg": 6.61
+        "value": 68.44,
+        "industryAvg": 7.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 39.26,
-        "industryAvg": 7.12
+        "value": 44.42,
+        "industryAvg": 7.75
       },
       {
         "metric": "ROE",

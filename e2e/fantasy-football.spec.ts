@@ -464,7 +464,7 @@ test.describe("Fantasy football draft tracker", () => {
       }
 
       await expect(page.getByText(`${scoring.chip} scoring`, { exact: true })).toBeVisible();
-      await expect(page.getByText("Draft assistant unavailable for this scoring format")).toHaveCount(0);
+      await expect(page.getByText("Draft tracker unavailable for this scoring format")).toHaveCount(0);
       const board = page.getByRole("region", { name: "Draft board" });
       const firstPick = board.getByRole("button", { name: /^Log / }).first();
       await expect(firstPick).toHaveAccessibleName(`Log ${scoring.topPlayer}`);

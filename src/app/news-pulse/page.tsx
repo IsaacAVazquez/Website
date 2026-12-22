@@ -6,7 +6,7 @@ import { NewsPulseClient } from "./news-pulse-client";
 export const metadata = constructMetadata({
   title: "News Pulse Dashboard",
   description:
-    "Live news media analytics dashboard aggregating RSS feeds from 6 major outlets. Visualizes coverage patterns, extracts trending topics, and performs lightweight sentiment analysis.",
+    "A live news analytics dashboard aggregating RSS feeds from 6 major outlets, with coverage patterns, trending topics, and lightweight sentiment analysis.",
   canonicalUrl: "/news-pulse",
   dateModified: "2026-11-03",
   image: "/news-pulse/opengraph-image",

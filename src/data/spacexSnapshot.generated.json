@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:45:50.314Z",
+  "generatedAt": "2026-12-22T17:00:26.293Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-22T02:45:44.652Z"
+    "generatedAt": "2026-12-22T17:00:22.420Z"
   },
   "upcomingLaunches": [
     {
@@ -250,29 +250,29 @@
       }
     },
     {
-      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
-      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
+      "name": "SDA Tranche 2 Transport Layer C",
       "flightNumber": 770,
       "upcoming": true,
       "success": null,
-      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
       "dateUtc": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Launch Complex 39A Starship Pad",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Unknown Pad",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
         "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
         "presskit": null
       }
     },
@@ -304,12 +304,12 @@
       }
     },
     {
-      "id": "de3d5d91-f115-4a86-b923-203a91a08735",
-      "name": "Axiom Space Mission 5",
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Amazon Leo (LF-05)",
       "flightNumber": 770,
       "upcoming": true,
       "success": null,
-      "details": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
       "dateUtc": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
@@ -317,16 +317,16 @@
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 40",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": "/data/spacex/images/46273d1610459cce.png",
-      "vehicleImage": "/data/spacex/images/77e6ae370a1968ae.jpg",
-      "payloadCount": null,
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": 276,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
         "webcast": null,
-        "article": "https://www.axiomspace.com/missions/",
-        "wikipedia": "https://en.wikipedia.org/wiki/Axiom_Space#Missions",
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
@@ -358,39 +358,12 @@
       }
     },
     {
-      "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
-      "name": "SDA Tranche 2 Transport Layer C",
+      "id": "de3d5d91-f115-4a86-b923-203a91a08735",
+      "name": "Axiom Space Mission 5",
       "flightNumber": 770,
       "upcoming": true,
       "success": null,
-      "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Unknown Pad",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null
-      }
-    },
-    {
-      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
-      "name": "Amazon Leo (LF-05)",
-      "flightNumber": 770,
-      "upcoming": true,
-      "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+      "details": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
       "dateUtc": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
@@ -398,70 +371,43 @@
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 40",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 276,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
-        "presskit": null
-      }
-    },
-    {
-      "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
-      "name": "SICRAL 3A",
-      "flightNumber": 773,
-      "upcoming": true,
-      "success": null,
-      "details": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements.",
-      "dateUtc": "2027-02-28T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Unknown Pad",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "patchImage": "/data/spacex/images/46273d1610459cce.png",
+      "vehicleImage": "/data/spacex/images/77e6ae370a1968ae.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
         "webcast": null,
-        "article": null,
-        "wikipedia": "",
+        "article": "https://www.axiomspace.com/missions/",
+        "wikipedia": "https://en.wikipedia.org/wiki/Axiom_Space#Missions",
         "presskit": null
       }
     },
     {
-      "id": "3624047e-9891-420b-820f-7db4a7570383",
-      "name": "SDA Tranche 2 Transport Layer G",
-      "flightNumber": 773,
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 770,
       "upcoming": true,
       "success": null,
-      "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-      "dateUtc": "2027-02-28T00:00:00Z",
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-01-31T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
         "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null
       }
     },
@@ -493,13 +439,13 @@
       }
     },
     {
-      "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
-      "name": "SDA Tranche 2 Transport Layer H",
-      "flightNumber": 781,
+      "id": "3624047e-9891-420b-820f-7db4a7570383",
+      "name": "SDA Tranche 2 Transport Layer G",
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
-      "dateUtc": "2027-03-31T00:00:00Z",
+      "dateUtc": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -520,72 +466,18 @@
       }
     },
     {
-      "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
-      "name": "Crew-14",
-      "flightNumber": 781,
+      "id": "8d066e3a-ed12-4997-a5f4-3bc13cf5c8a2",
+      "name": "SICRAL 3A",
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
-      "details": "SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
-      "dateUtc": "2027-03-31T00:00:00Z",
+      "details": "SICRAL 3A and 3B are next generation communication satellites for the Italian Ministry of Defence, providing UHF and SHF communications services in replacement of SICRAL 2 and adding Ka-band capacities. One of the satellites will provide UHF and SHF band communications, while the other carries a Ka-band payload. These 2 geostationary satellites will provide confidential strategic and tactical communications, to support defense missions both in Italy and abroad, as well as supporting security, public rescue and civil protection services. The new SICRAL 3 system is designed to meet Italian defense communications and interoperability requirements.",
+      "dateUtc": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
-        "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
-        "presskit": null
-      }
-    },
-    {
-      "id": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
-      "name": "WSF-M2 & BLAZE-2 (USSF-178)",
-      "flightNumber": 781,
-      "upcoming": true,
-      "success": null,
-      "details": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energetic charged particle (ECP) sensor space weather payload developed by the Air Force Research Laboratory. The radiometer leverages the Ball-built Global Precipitation Measurement (GPM) Microwave Imager (GMI) instrument. \r\n\r\nThis mission will improve weather forecasting over maritime regions by taking global measurements of the atmosphere and ocean surface.\r\n\r\nThe launch will also include BLAZE-2, a launch opportunity for operational, research, development, and prototype small satellites from across the DoD.",
-      "dateUtc": "2027-03-31T00:00:00Z",
-      "datePrecision": "quarter",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      }
-    },
-    {
-      "id": "e61d353c-db55-4a57-8184-0fab187231e6",
-      "name": "Globalstar 2-R Mission 2 (x 9)",
-      "flightNumber": 781,
-      "upcoming": true,
-      "success": null,
-      "details": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
-      "dateUtc": "2027-03-31T00:00:00Z",
-      "datePrecision": "quarter",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
+      "launchpadName": "Unknown Pad",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
@@ -596,17 +488,17 @@
       "links": {
         "webcast": null,
         "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Globalstar",
+        "wikipedia": "",
         "presskit": null
       }
     },
     {
-      "id": "9bfa0324-db74-444f-8dc3-1c7d373ca659",
-      "name": "5x Astranis MicroGEO",
+      "id": "0c26b3d4-43e3-4c1a-8976-592ff319bc51",
+      "name": "Nova-C IM-3",
       "flightNumber": 781,
       "upcoming": true,
       "success": null,
-      "details": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
+      "details": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface. This mission also includes a rideshare possibility due to available excess capacity on the launch vehicle.",
       "dateUtc": "2027-03-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
@@ -615,15 +507,15 @@
       "launchpadName": "Unknown Pad",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/9018f2346ed5c77f.jpg",
-      "payloadCount": 5,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
         "webcast": null,
         "article": null,
-        "wikipedia": "",
+        "wikipedia": "https://en.wikipedia.org/wiki/Intuitive_Machines",
         "presskit": null
       }
     },
@@ -682,18 +574,126 @@
       }
     },
     {
-      "id": "0c26b3d4-43e3-4c1a-8976-592ff319bc51",
-      "name": "Nova-C IM-3",
+      "id": "9bfa0324-db74-444f-8dc3-1c7d373ca659",
+      "name": "5x Astranis MicroGEO",
       "flightNumber": 781,
       "upcoming": true,
       "success": null,
-      "details": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface. This mission also includes a rideshare possibility due to available excess capacity on the launch vehicle.",
+      "details": "Five Astranis MicroGEO communications satellite to be inserted in a custom geostationary orbit, from where they conduct on-orbit maneuvers to reach their individual slots.\r\n\r\nThe 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)\r\n\r\n* Thaicom-9 (Thailand)\r\n\r\n* 1x for Chunghwa Telecom (Taiwan)\r\n\r\n* 1x for MB Group (Oman)",
       "dateUtc": "2027-03-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Unknown Pad",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/9018f2346ed5c77f.jpg",
+      "payloadCount": 5,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "",
+        "presskit": null
+      }
+    },
+    {
+      "id": "a5556e79-a01f-48c6-b822-69bbadb4460d",
+      "name": "Crew-14",
+      "flightNumber": 781,
+      "upcoming": true,
+      "success": null,
+      "details": "SpaceX Crew-14 is the fourteenth crewed operational flight of a Crew Dragon spacecraft to the International Space Station as part of NASA's Commercial Crew Program.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/b210241b31da2900.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.nasa.gov/exploration/commercial/crew/index.html",
+        "wikipedia": "https://en.wikipedia.org/wiki/Commercial_Crew_Program",
+        "presskit": null
+      }
+    },
+    {
+      "id": "bb34dbf6-9b46-400a-94d6-a0b6dbd6cb03",
+      "name": "WSF-M2 & BLAZE-2 (USSF-178)",
+      "flightNumber": 781,
+      "upcoming": true,
+      "success": null,
+      "details": "Second Weather System Follow-on (WSF) satellite.\r\n\r\nWSF-M (Weather System Follow-on - Microwave) is the next-generation operational environmental satellite system for the Department of Defense (DoD), to replace the microwave wavelength weather forecasting capabilities of the DMSP satellites.\r\n\r\nBall Aerospace has been selected in late November 2017 to be the prime contractor for 2 Low Earth Orbit (LEO) weather satellites with a passive microwave imaging radiometer instrument and hosted Government furnished energetic charged particle (ECP) sensor space weather payload developed by the Air Force Research Laboratory. The radiometer leverages the Ball-built Global Precipitation Measurement (GPM) Microwave Imager (GMI) instrument. \r\n\r\nThis mission will improve weather forecasting over maritime regions by taking global measurements of the atmosphere and ocean surface.\r\n\r\nThe launch will also include BLAZE-2, a launch opportunity for operational, research, development, and prototype small satellites from across the DoD.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      }
+    },
+    {
+      "id": "cedcc397-f2c2-439f-9bed-b983669fc205",
+      "name": "SDA Tranche 2 Transport Layer H",
+      "flightNumber": 781,
+      "upcoming": true,
+      "success": null,
+      "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
+        "presskit": null
+      }
+    },
+    {
+      "id": "e61d353c-db55-4a57-8184-0fab187231e6",
+      "name": "Globalstar 2-R Mission 2 (x 9)",
+      "flightNumber": 781,
+      "upcoming": true,
+      "success": null,
+      "details": "The Globalstar global mobile communications network offers global, digital real time voice, data and fax services via its Low Earth Orbit satellite constellation. The constellation operates in a 1410 km orbit inclined at 52 degrees.\r\n\r\nIn early 2022, Globalstar contracted with MDA for the construction of 17 new 2nd generation refresh satellites to replenish the existing constellation. Rocket Lab is sub-contracted to build the satellites' buses and the launch dispensers.",
+      "dateUtc": "2027-03-31T00:00:00Z",
+      "datePrecision": "quarter",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
@@ -704,7 +704,7 @@
       "links": {
         "webcast": null,
         "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Intuitive_Machines",
+        "wikipedia": "https://en.wikipedia.org/wiki/Globalstar",
         "presskit": null
       }
     },
@@ -1604,114 +1604,6 @@
         }
       ]
     },
-    "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
-      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
-      "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 770,
-      "upcoming": true,
-      "success": null,
-      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Launch Complex 39A Starship Pad",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "522",
-        "name": "Starship V3",
-        "type": "V3",
-        "active": true,
-        "costPerLaunch": null,
-        "successRatePct": 100,
-        "firstFlight": "2026-05-22",
-        "company": "SpaceX",
-        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
-        "heightMeters": 124.4,
-        "diameterMeters": 9,
-        "massKg": 5250000,
-        "image": null,
-        "flickrImages": [
-          "/data/spacex/images/56003ef67adca6f6.jpg",
-          "/data/spacex/images/60c7d400e27d7eb3.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "203",
-        "name": "Launch Complex 39A Starship Pad",
-        "fullName": "Launch Complex 39A Starship Pad",
-        "locality": "Kennedy Space Center, FL, USA",
-        "region": null,
-        "timezone": "America/New_York",
-        "status": null,
-        "details": "",
-        "image": "/data/spacex/images/d4fa662e76527b8f.png"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7915",
-          "name": "Starlink Group 30-1 (Starship Flight 17)",
-          "type": "Communications",
-          "customers": [
-            "SpaceX"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [
-        {
-          "id": "640",
-          "serial": "S44",
-          "status": "Active",
-          "type": "Reuseable Upper Stage",
-          "reuseCount": 0,
-          "waterLandings": null,
-          "landLandings": null,
-          "lastUpdate": null
-        }
-      ],
-      "cores": [
-        {
-          "id": "264",
-          "serial": "Booster 24",
-          "flight": 1,
-          "reused": false,
-          "landingAttempt": null,
-          "landingSuccess": null,
-          "landingType": null,
-          "landpadName": null,
-          "landpadLocation": null
-        }
-      ],
-      "timeline": []
-    },
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
@@ -1825,6 +1717,114 @@
           "landingSuccess": null,
           "landingType": "Return to Launch Site",
           "landpadName": "Unknown",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": []
+    },
+    "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 770,
+      "upcoming": true,
+      "success": null,
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "522",
+        "name": "Starship V3",
+        "type": "V3",
+        "active": true,
+        "costPerLaunch": null,
+        "successRatePct": 100,
+        "firstFlight": "2026-05-22",
+        "company": "SpaceX",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
+        "heightMeters": 124.4,
+        "diameterMeters": 9,
+        "massKg": 5250000,
+        "image": null,
+        "flickrImages": [
+          "/data/spacex/images/56003ef67adca6f6.jpg",
+          "/data/spacex/images/60c7d400e27d7eb3.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "203",
+        "name": "Launch Complex 39A Starship Pad",
+        "fullName": "Launch Complex 39A Starship Pad",
+        "locality": "Kennedy Space Center, FL, USA",
+        "region": null,
+        "timezone": "America/New_York",
+        "status": null,
+        "details": "",
+        "image": "/data/spacex/images/d4fa662e76527b8f.png"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7915",
+          "name": "Starlink Group 30-1 (Starship Flight 17)",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [
+        {
+          "id": "640",
+          "serial": "S44",
+          "status": "Active",
+          "type": "Reuseable Upper Stage",
+          "reuseCount": 0,
+          "waterLandings": null,
+          "landLandings": null,
+          "lastUpdate": null
+        }
+      ],
+      "cores": [
+        {
+          "id": "264",
+          "serial": "Booster 24",
+          "flight": 1,
+          "reused": false,
+          "landingAttempt": null,
+          "landingSuccess": null,
+          "landingType": null,
+          "landpadName": null,
           "landpadLocation": null
         }
       ],
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-22T02:45:49.849Z"
+    "generatedAt": "2026-12-22T17:00:24.800Z"
   }
 }

@@ -5,9 +5,9 @@ import { StructuredData } from "@/components/StructuredData";
 import { DraftTrackerClient } from "./draft-tracker-client";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Fantasy Football Draft Assistant",
+  title: "Fantasy Football Draft Tracker",
   description:
-    "Manual fantasy football draft assistant with snake-order tracking, roster pressure, a room-relative Draft Outlook, and an expected return calculator.",
+    "Manual fantasy football draft tracker with snake-order picks, roster pressure, a room-relative Draft Outlook, and an expected return calculator.",
   canonicalUrl: "/fantasy-football/draft-tracker",
   image: "/fantasy-football/draft-tracker/opengraph-image",
   dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-10-13"),
@@ -16,7 +16,7 @@ export const metadata: Metadata = constructMetadata({
 const breadcrumbs = [
   { name: "Home", url: "/" },
   { name: "Fantasy Football", url: "/fantasy-football" },
-  { name: "Draft Assistant", url: "/fantasy-football/draft-tracker" },
+  { name: "Draft Tracker", url: "/fantasy-football/draft-tracker" },
 ];
 
 export default function DraftTrackerPage() {
@@ -31,7 +31,7 @@ export default function DraftTrackerPage() {
       <StructuredData
         type="SoftwareApplication"
         data={{
-          name: "Fantasy Football Draft Assistant",
+          name: "Fantasy Football Draft Tracker",
           description: "Manual fantasy football draft tracker with sourced rankings, snake-order awareness, room-relative draft value, and expected return math",
           url: "https://isaacvazquez.com/fantasy-football/draft-tracker",
           applicationCategory: "SportsApplication",

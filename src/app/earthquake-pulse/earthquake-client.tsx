@@ -627,7 +627,7 @@ export function EarthquakeClient({
                     onSelect={(id) => handleSelectQuake(id, true)}
                   />
                   <figcaption className="eq-muted eq-small">
-                    Epicentres from the trace above, solid for shallow quakes and fainter for
+                    Epicenters from the trace above, solid for shallow quakes and fainter for
                     deeper ones, and the plate boundaries draw themselves.
                   </figcaption>
                 </figure>

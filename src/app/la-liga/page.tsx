@@ -17,7 +17,7 @@ import {
 export const metadata = constructMetadata({
   title: "La Liga Pulse",
   description:
-    "Interactive La Liga dashboard with standings, title-race context, European qualification cutoffs, relegation pressure, and leaderboards from a checked-in football-data.org snapshot.",
+    "A La Liga dashboard with standings, title-race context, European qualification cutoffs, relegation pressure, and leaderboards from a football-data.org snapshot.",
   canonicalUrl: "/la-liga",
   image: "/la-liga/opengraph-image",
   dateModified: laLigaSnapshot.updatedAt,

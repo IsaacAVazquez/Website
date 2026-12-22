@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
     "sections": {
-      "price": "2026-12-18"
+      "price": "2026-12-21"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 35.21,
-      "marketCap": 68325902798,
-      "psRatio": 6.47,
-      "pbRatio": -6.83,
-      "pegRatio": 1.06
+      "ttmPe": 35.98,
+      "marketCap": 69807700928,
+      "psRatio": 6.61,
+      "pbRatio": -6.98,
+      "pegRatio": 1.09
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,25 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.36,
-      "costOfEquity": 12.030000000000001,
+      "wacc": 8.459999999999999,
+      "costOfEquity": 12.1,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.8933,
-      "marketCap": 68325902798
+      "beta": 0.9021,
+      "marketCap": 69807700928
     },
     "beta": {
-      "beta5y": 0.8933
+      "beta5y": 0.9021
     },
     "price": [
-      {
-        "date": "2025-12-18",
-        "open": 1270.99,
-        "high": 1276.77,
-        "low": 1237.09,
-        "close": 1262.78,
-        "volume": 720100
-      },
       {
         "date": "2025-12-19",
         "open": 1263.5699,
@@ -8497,6 +8489,14 @@
         "low": 1251.1899,
         "close": 1268.5,
         "volume": 663700
+      },
+      {
+        "date": "2026-12-21",
+        "open": 1279.48,
+        "high": 1286.21,
+        "low": 1273.5601,
+        "close": 1279.04,
+        "volume": 384900
       }
     ],
     "news": [
@@ -8557,19 +8557,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ed77a5e7-8829-3f7a-b272-30e43dbd5d3d",
-        "title": "Alembic Global Advisory Adjusts TransDigm Group Price Target to $1,537 From $1,463",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/alembic-global-advisory-adjusts-transdigm-113010660.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "28cf1455-f3f5-3322-b721-77dafa9041c3",
         "title": "TransDigm Agrees to Buy Servotronics for $110M, Expands Portfolio",
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/transdigm-agrees-buy-servotronics-110m-154100080.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ed77a5e7-8829-3f7a-b272-30e43dbd5d3d",
+        "title": "Alembic Global Advisory Adjusts TransDigm Group Price Target to $1,537 From $1,463",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/alembic-global-advisory-adjusts-transdigm-113010660.html",
         "type": "STORY"
       },
       {
@@ -8640,18 +8640,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.21,
-        "industryAvg": 18.58
+        "value": 35.98,
+        "industryAvg": 34.04
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.47,
-        "industryAvg": 4.24
+        "value": 6.61,
+        "industryAvg": 5.95
       },
       {
         "metric": "P/B Ratio",
-        "value": -6.83,
-        "industryAvg": 4.67
+        "value": -6.98,
+        "industryAvg": 7.84
       },
       {
         "metric": "ROE",

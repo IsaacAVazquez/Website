@@ -154,7 +154,6 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   // ---------------------------------------------------------------------------
   // Systems & Quality — one concrete framing subject
   // ---------------------------------------------------------------------------
-  { slug: "qa-engineering-silicon-valley-uc-berkeley-mba-perspective", strategy: "manual", note: RISO_PLATE },
 
   // ---------------------------------------------------------------------------
   // Manual — curated team photos already in frontmatter

@@ -43,10 +43,10 @@ Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their cano
 - [Weekly Board](https://isaacvazquez.com/fantasy-football/weekly): In-season weekly flex and quarterback consensus rankings with each player's opponent and rostered rate.
 - [Waiver Targets](https://isaacvazquez.com/fantasy-football/waivers): In-season adds where the weekly consensus rank runs ahead of how widely a player is rostered, with the rank, percentile, and rostered rate beside each gap.
 - [Trade Calculator](https://isaacvazquez.com/fantasy-football/trade-calculator): Compares one-QB redraft trades using expert consensus, mock-draft ADP, and league settings, with visible source dates and data limits.
-- [Draft Assistant](https://isaacvazquez.com/fantasy-football/draft-tracker): Manual snake-draft tracker with local persistence, roster-pressure cues, queueing, notes, and comparison state.
+- [Draft Tracker](https://isaacvazquez.com/fantasy-football/draft-tracker): Manual snake-draft tracker with local persistence, roster-pressure cues, queueing, notes, and comparison state.
 - [Mock Draft Simulator](https://isaacvazquez.com/fantasy-football/mock-draft): Rehearses the early rounds of a one-QB draft against a seeded room that picks from the published consensus board and market ADP.
 - [Best Ball Rankings](https://isaacvazquez.com/fantasy-football/best-ball): Best ball rankings with Underdog ADP, contest specific strategy, and expected return math for Best Ball Mania and related formats.
-- [Best Ball Draft Assistant](https://isaacvazquez.com/fantasy-football/best-ball/draft-tracker): Manual best ball draft tracker with contest specific roster targets and a room-relative Draft Outlook.
+- [Best Ball Draft Tracker](https://isaacvazquez.com/fantasy-football/best-ball/draft-tracker): Manual best ball draft tracker with contest specific roster targets and a room-relative Draft Outlook.
 
 ## AI and product tools
 

@@ -6,13 +6,13 @@ import { MBAJobsClient } from "./mba-jobs-client";
 import { JOB_PAGE_SIZE, normalizeMBAJobsState } from "./mba-jobs-state";
 
 const POLLED_BOARD_COUNT = MBA_COMPANIES.filter((company) => company.atsType !== "manual").length;
-const PAGE_DESCRIPTION = `Live dashboard polling ${POLLED_BOARD_COUNT} public tech company job boards for full-time business roles across product, PMM, strategy, operations, growth, finance, chief of staff, and MBA leadership programs, with an application pipeline and fit scoring.`;
+const PAGE_DESCRIPTION = `A dashboard polling ${POLLED_BOARD_COUNT} public tech company job boards for full-time roles in product, strategy, and operations, with an application pipeline and fit scoring.`;
 
 export const metadata = constructMetadata({
-  title: "Full-Time Job Search Tracker | Tech Business Roles",
+  title: "Full-Time Tech Job Search Tracker",
   description: PAGE_DESCRIPTION,
   canonicalUrl: "/mba-internship-notifications",
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-22",
 });
 
 interface MBAJobsPageProps {
@@ -63,7 +63,7 @@ export default async function MBAJobsPage({ searchParams }: MBAJobsPageProps) {
           name: "Job Search",
           description: PAGE_DESCRIPTION,
           url: "https://isaacvazquez.com/mba-internship-notifications",
-          dateModified: "2026-10-12",
+          dateModified: "2026-12-22",
           applicationCategory: "BusinessApplication",
           programmingLanguage: ["TypeScript", "Next.js"],
           author: "Isaac Vazquez",
