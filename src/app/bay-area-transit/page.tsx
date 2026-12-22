@@ -15,7 +15,7 @@ export const metadata = constructMetadata({
   canonicalUrl: "/bay-area-transit",
   image: "/bay-area-transit/opengraph-image",
   // The later of the redesign and the committed fallback snapshot.
-  dateModified: laterDate(bayAreaTransitSnapshot.summary.system?.generatedAt?.slice(0, 10), "2026-10-12"),
+  dateModified: laterDate(bayAreaTransitSnapshot.summary.system?.generatedAt?.slice(0, 10), "2026-12-22"),
 });
 
 interface TransitPageProps {

@@ -218,7 +218,7 @@ describe("EarthquakeClient", () => {
   it("leaves the epicentre plot and its caption out when no quake falls in the trace's window", () => {
     // The fixture quake's origin time is after the feed time, so the 24-hour window is empty.
     const { container } = renderClient();
-    expect(screen.queryByText(/Epicentres from the trace above/)).toBeNull();
+    expect(screen.queryByText(/Epicenters from the trace above/)).toBeNull();
     expect(container.querySelector(".eq-board")).toHaveAttribute("data-plot", "none");
     expect(screen.getByRole("tablist", { name: "Earthquake view switcher" })).toBeInTheDocument();
   });
@@ -226,8 +226,8 @@ describe("EarthquakeClient", () => {
   it("draws a quake inside the window on the trace and the plot, and a pick on either pushes its id", () => {
     const { container } = renderClient(drawn);
 
-    expect(screen.getByRole("img", { name: /Epicentres of the past day's 1 quake on/ })).toBeInTheDocument();
-    expect(screen.getByText(/Epicentres from the trace above/)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: /Epicenters of the past day's 1 quake on/ })).toBeInTheDocument();
+    expect(screen.getByText(/Epicenters from the trace above/)).toBeInTheDocument();
     expect(container.querySelector(".eq-board")).not.toHaveAttribute("data-plot");
 
     fireEvent.click(container.querySelector(".eq-trace-svg rect") as Element);

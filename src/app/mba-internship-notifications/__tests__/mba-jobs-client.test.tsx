@@ -816,7 +816,7 @@ describe("MBAJobsClient", () => {
           atsType: "external-api",
           status: "external-disabled",
           jobCount: 0,
-          message: "Set ADZUNA_APP_ID and ADZUNA_APP_KEY to enable external leads.",
+          message: "External leads are off on this site.",
         },
         {
           companyId: "microsoft",
@@ -844,7 +844,7 @@ describe("MBAJobsClient", () => {
     expect(screen.getByText(/Adzuna leads · external-disabled/)).toBeVisible();
     // A source's reason is printed text, since a tooltip is mouse only.
     expect(
-      screen.getByText("Adzuna leads: Set ADZUNA_APP_ID and ADZUNA_APP_KEY to enable external leads.")
+      screen.getByText("Adzuna leads: External leads are off on this site.")
     ).toBeVisible();
 
     // Source health prints after the roles, with a link to it beside them.

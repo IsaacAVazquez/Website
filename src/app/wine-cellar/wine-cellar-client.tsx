@@ -217,7 +217,7 @@ function WineRack({ rows }: { rows: WineRackRow[] }) {
       role="img"
       aria-label={`The cellar rack. ${totalBottles} bottle${totalBottles === 1 ? "" : "s"} across ${rows.length} region${
         rows.length === 1 ? "" : "s"
-      }, one bottle end per bottle, grouped by region and coloured by type.`}
+      }, one bottle end per bottle, grouped by region and colored by type.`}
     >
       {rows.map((row) => {
         const cells = Math.ceil(row.slots.length / RACK_COLUMNS) * RACK_COLUMNS;

@@ -12,7 +12,7 @@ export const metadata = constructMetadata({
   canonicalUrl: "/earthquake-pulse",
   image: "/earthquake-pulse/opengraph-image",
   // The later of the redesign and the committed fallback snapshot.
-  dateModified: laterDate(earthquakeSnapshot.summary.generatedAt?.slice(0, 10), "2026-12-11"),
+  dateModified: laterDate(earthquakeSnapshot.summary.generatedAt?.slice(0, 10), "2026-12-22"),
 });
 
 interface EarthquakePageProps {

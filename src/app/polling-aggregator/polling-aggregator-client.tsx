@@ -456,7 +456,7 @@ function RacesBoard({
           A row averages the two leading names from that race&apos;s newest poll over the recent
           polls that asked about both of them, and the selected race&apos;s panel lists those polls.
           VoteHub publishes candidate names without a party or an incumbency flag, so I print the
-          names as the pollsters gave them and do not colour the race rows by party.
+          names as the pollsters gave them and do not color the race rows by party.
         </p>
       </section>
 
