@@ -56,6 +56,7 @@ Fast route reference for the current app.
 | `/museum-log` | `src/app/museum-log/page.tsx` | Server page for museum log content |
 | `/travel` | `src/app/travel/page.tsx` | Server page -> `TravelPlannerClient` (browser-persisted planner) |
 | `/travel-deals` | `src/app/travel-deals/page.tsx` | Server page -> `TravelDealLabClient` |
+| `/flight-tracker` | `src/app/flight-tracker/page.tsx` | Server page -> `FlightTrackerClient` |
 | `/score-pools` | `src/app/score-pools/page.tsx` | Async server page -> `ScorePoolsClient` |
 | `/score-pools/tracker` | `src/app/score-pools/tracker/page.tsx` | Server page -> `TrackerClient` |
 | `/score-pools/settings` | `src/app/score-pools/settings/page.tsx` | Server page -> `SettingsClient` |
@@ -177,7 +178,7 @@ Footer behavior:
 - `/earthquake-pulse` is a live USGS earthquake monitor backed by `src/data/earthquakeSnapshot.json` and `/api/earthquake-pulse/summary`
 - `/tech-startup-tracker` is a live curated startup funding tracker backed by `src/data/techStartupSnapshot.json`
 - `/ai-dev-tools` and `/frontier-models` are live AI/knowledge surfaces, and `/frontier-models` reads `getFrontierModelsSnapshot`, which serves the Netlify Blobs copy that `netlify/functions/refresh-frontier-models.ts` writes daily, for up to three days, and otherwise the committed `src/data/frontierModelsSnapshot.json`
-- `/decision-lab`, `/food-map`, `/recipe-finder`, `/wine-cellar`, `/museum-log`, `/travel`, `/travel-deals`, `/now`, and `/changelog` are live personal or utility surfaces
+- `/decision-lab`, `/food-map`, `/recipe-finder`, `/wine-cellar`, `/museum-log`, `/travel`, `/travel-deals`, `/flight-tracker`, `/now`, and `/changelog` are live personal or utility surfaces
 - `/fintech-tools/budget-planner`, `/fintech-tools/interchange-iq`, `/fintech-tools/rent-vs-buy`, and `/fintech-tools/offer-comparison` are live fintech tool routes, and `/fintech-tools` itself redirects to `/dashboards`
 - `/mba-internship-notifications` is a live route backed by `/api/mba-jobs` that polls the Greenhouse, Lever, Ashby, SmartRecruiters, and direct-HTML job boards of the companies in `src/constants/mba-companies.ts` (companies marked `manual` are skipped and get a career page link instead) for full-time and internship tech PM and business roles (Feed, Pipeline with fit grading and interview rounds, Candidates review, dev-mode file sync), with the route name kept for its inbound links
 

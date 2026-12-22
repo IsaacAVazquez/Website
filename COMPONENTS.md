@@ -198,7 +198,7 @@ Most of these are snapshot-driven dashboards that share one architecture
 (seed → builder → GitHub Action → accessors → API). See
 `SNAPSHOT_DRIVEN_DASHBOARDS.md` for the shared pattern, and
 `PERSONAL_INTEREST_TOOLS.md` for the personal-interest tools, meaning the browser-persisted
-`/travel`, `/wine-cellar`, `/museum-log`, and `/recipe-finder` and the curated `/food-map`,
+`/travel`, `/wine-cellar`, `/museum-log`, `/recipe-finder`, and `/flight-tracker` and the curated `/food-map`,
 which keeps no browser state.
 
 | Area | Primary files | Role |
@@ -224,6 +224,7 @@ which keeps no browser state.
 | Before You Buy | `src/app/investments/before-you-buy/*`, `src/lib/beforeYouBuy.ts` | Compares two purchases of the same amount against an edited portfolio, reading the investments snapshots and the saved holdings |
 | Decision Lab | `src/app/decision-lab/*` | Product-bet triage tool, with saved bets kept in the browser through `useBrowserRecord` |
 | Enablement Assistant | `src/app/enablement-assistant/*` | Platform enablement tool that recommends a test stack and builds an onboarding plan, with saved teams kept in the browser through `useBrowserRecord` |
+| Flight Tracker | `src/app/flight-tracker/*`, `src/lib/flightLog/*` | Browser-persisted flight log filled in from packed DOT records, with its own `ft-` styles |
 | Travel Deal Lab | `src/app/travel-deals/*`, `src/data/travelDealsSnapshot.ts`, `src/lib/travelDeals.ts` | Browser-persisted trip cost planner reasoning against a hand-authored fare snapshot |
 | Reactor Arcade | `src/app/arcade/*` | A reflex game on its own fonts and state machine (`ArcadeClient.tsx`), which keeps its high score in the browser and gives 30 lives for the Konami code |
 

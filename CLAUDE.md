@@ -44,7 +44,7 @@ surfaces.
 6. Fintech tools, the calculators under `/fintech-tools/*`
 7. The full-time job search tracker, `/mba-internship-notifications` (full-time and internship feed, candidate triage, application pipeline with interview rounds and fit grading, dev-mode file sync)
 8. Personal-interest tools, which are browser-persisted (`/travel`, `/recipe-finder`,
-   `/wine-cellar`, `/museum-log`, `/blackjack-trainer`), plus the curated `/food-map`, which saves a saved flag, a visited flag, and a note per place
+   `/wine-cellar`, `/museum-log`, `/blackjack-trainer`, `/flight-tracker`), plus the curated `/food-map`, which saves a saved flag, a visited flag, and a note per place
 
 The site also has utility pages (`/now`, `/changelog`, `/search`, `/privacy`,
 `/accessibility`), the `/arcade` reflex game, and the easter-egg pages under
@@ -143,7 +143,8 @@ writes a Netlify Blob, which their accessors read before the committed seed. Out
 pattern, the RSS feeds behind `/news-pulse` (`src/lib/newsPulseServer.ts`), the company job
 boards behind the job feed on `/mba-internship-notifications` (`src/lib/mbaJobsServer.ts`),
 and the live portfolio quotes on `/investments`, which `/api/investments/quotes` reads from
-Finnhub, are fetched at request time. The first two keep a last-good copy in Netlify Blobs.
+Finnhub, are fetched at request time, and so are the plane position, FAA delays, and weather
+behind the look up on `/flight-tracker` (`/api/flights/*`). The first two keep a last-good copy in Netlify Blobs.
 Canonical reference: `SNAPSHOT_DRIVEN_DASHBOARDS.md`. Per-tool sources, schedules, and route state are in
 `AGENTS.md` and `docs/DATA_UPDATE_OPERATIONS.md`.
 
@@ -203,7 +204,7 @@ Shared conventions worth internalizing:
 
 ### Browser-persisted tools
 
-`/travel`, `/wine-cellar`, `/museum-log`, `/recipe-finder`, the
+`/travel`, `/wine-cellar`, `/museum-log`, `/recipe-finder`, `/flight-tracker`, the
 investments portfolio, retirement plan, and fantasy draft tracker keep state in
 localStorage via dedicated hooks. `/food-map` keeps its filters in the URL and saves each place's saved flag, visited flag,
 and note under `food-map-records-v1`. All local stores subscribe to browser storage
@@ -366,7 +367,7 @@ Before merging any UI, run the single pre-merge `DESIGN_CHECKLIST.md`.
   way, so a responsive display utility such as `md:hidden` on a button does nothing; put the
   utility on a wrapper `div`.
 - The dense tools in `WIDE_TOOL_ROUTES` (`src/constants/catalog97Nav.ts`), which are Bay Area
-  Transit, all eight fantasy football routes, Investments, and score pools, print on the
+  Transit, all eight fantasy football routes, Investments, score pools, and the flight tracker, print on the
   1376px `--c97-container-wide`, and every shell on those pages widens with them, header and
   footer included, so a page keeps one edge. Content outside a `.c97-band` pairs `.c97-shell`
   with `.c97-frame`. `node scripts/layoutSweep.mjs <baseUrl>` checks every route from phone to
@@ -467,6 +468,7 @@ Subsystem references:
   ranking refresh, automatic pick sync, and the opt-in away controller
 - `docs/FANTASY_FOOTBALL_KIT.md`, the kit the eight fantasy football pages draw with, covering
   its tokens, classes, cascade, shared parts, and how a page is put together
+- `docs/FLIGHT_TRACKER.md`, the packed DOT on-time records behind `/flight-tracker`, their sources, the saved log, and what the free data can't show
 - `docs/BEFORE_YOU_BUY.md`, the comparison model and saved state behind `/investments/before-you-buy`
 - `docs/PROJECT_TOOL_WORKFLOWS.md`, the workflows added to the project tools on 2026-10-22 and where each keeps its records
 - `docs/DATA_UPDATE_OPERATIONS.md`, the command → artifact → schedule runbook for every refresh

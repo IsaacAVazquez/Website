@@ -42,6 +42,7 @@ describe("edge cache policy", () => {
       "/fantasy-football/best-ball/draft-tracker",
       "/fantasy-football/trade-calculator",
       "/fantasy-formula-1",
+      "/flight-tracker",
       "/food-map",
       "/formula-1",
       "/github-trending-pulse",

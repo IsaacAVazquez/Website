@@ -81,6 +81,7 @@ Legacy `/projects`, `/work`, and `/blog` URLs redirect permanently to their cano
 - [Earthquake Pulse](https://isaacvazquez.com/earthquake-pulse)
 - [SpaceX Mission Control](https://isaacvazquez.com/spacex-mission-control)
 - [Polling Aggregator](https://isaacvazquez.com/polling-aggregator)
+- [Flight Tracker](https://isaacvazquez.com/flight-tracker): A flight log that fills in past US domestic flights from the Department of Transportation's on-time records, with a map, totals, and each flight number's record of delays.
 - [Food Map](https://isaacvazquez.com/food-map)
 - [Recipe Finder](https://isaacvazquez.com/recipe-finder)
 - [Travel Planner](https://isaacvazquez.com/travel)

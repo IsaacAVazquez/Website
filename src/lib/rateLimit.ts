@@ -57,6 +57,14 @@ export const mbaJobsRateLimiter = createRateLimiter({
   uniqueTokenPerInterval: 30,
 });
 
+// A tracked flight asks for its position once a minute and for both airports'
+// conditions with it. The position feed allows 500 calls a day in all, which the
+// shared CDN copy protects, so this only stops one address from walking callsigns.
+export const flightLiveRateLimiter = createRateLimiter({
+  interval: 60 * 1000,
+  uniqueTokenPerInterval: 20,
+});
+
 // Signing up is a one-time action, so a handful of attempts an hour covers a
 // typo and a retry while capping automated fan-out at the form.
 export const newsletterRateLimiter = createRateLimiter({

@@ -42,6 +42,7 @@
     "update:score-pools": "tsx scripts/buildScorePoolsSnapshot.ts",
     "update:spacex": "tsx --env-file-if-exists=.env.local scripts/buildSpaceXSnapshot.ts",
     "update:spacex-images": "tsx --env-file-if-exists=.env.local scripts/buildSpaceXImageSnapshots.ts",
+    "update:flight-history": "tsx scripts/buildFlightHistory.ts",
     "update:fantasy": "npm run update:fantasy:redraft && npm run update:fantasy:best-ball && npm run update:fantasy:weekly",
     "update:fantasy:redraft": "tsx scripts/buildFantasyPositionData.ts && tsx scripts/buildFantasyAdpData.ts && tsx scripts/buildFantasyGameLogData.ts && tsx scripts/buildFantasyVorpData.ts && tsx scripts/buildFantasySnapshots.ts",
     "update:fantasy:best-ball": "tsx scripts/buildBestBallSnapshot.ts",

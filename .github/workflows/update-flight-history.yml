@@ -1,0 +1,66 @@
+name: Refresh Flight History
+
+on:
+  # Wednesdays at 09:50 UTC. The DOT posts one month at a time, six to seven weeks
+  # after it ends and on no fixed day, so most runs find nothing and commit nothing.
+  schedule:
+    - cron: "50 9 * * 3"
+  workflow_dispatch:
+
+# Don't stack a manual dispatch on top of a scheduled run.
+concurrency:
+  group: refresh-flight-history
+  cancel-in-progress: false
+
+jobs:
+  refresh-flight-history:
+    name: Refresh Flight History
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    permissions:
+      contents: write
+      issues: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          # A deploy key, since the ruleset on main exempts deploy keys from required
+          # checks and cannot exempt GITHUB_TOKEN on a personal repo.
+          ssh-key: ${{ secrets.SNAPSHOT_DEPLOY_KEY }}
+          fetch-depth: 1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci --prefer-offline --no-audit --fund=false
+
+      # The builder fails on a short month, an airport it can't place, thin aircraft
+      # coverage, or records more than 120 days old, so nothing below checks again.
+      - name: Refresh flight history
+        run: npm run update:flight-history
+
+      - name: Commit and push refreshed flight history
+        run: |
+          bash scripts/ci/commit-and-push-snapshot.sh \
+            "chore: refresh flight history [automated] [skip ci]" \
+            public/data/flights \
+            src/data/flightHistorySnapshot.json
+
+      - name: Notify on failure via GitHub issue
+        if: failure()
+        uses: actions/github-script@v9
+        with:
+          script: await require('./scripts/ci/failure-issue.cjs').open({ github, context }, 'flight-history-refresh-failure', 'Flight history refresh failed')
+
+      - name: Close resolved failure issues
+        if: success()
+        uses: actions/github-script@v9
+        with:
+          script: await require('./scripts/ci/failure-issue.cjs').close({ github, context }, 'flight-history-refresh-failure')

@@ -44,6 +44,7 @@ timeout, and a response served from the committed artifact carries the
 | World Cup 2026 | `update:world-cup` | `buildWorldCupSnapshot.ts` | ESPN `soccer/fifa.world` | `src/data/worldCupSnapshot.json` | `update-world-cup.yml` | no schedule; manual dispatch only, and its gate job skips the refresh outside the tournament window it reads from the snapshot, which for 2026 closed on July 22 |
 | Score pools | `update:score-pools` | `buildScorePoolsSnapshot.ts` | The Odds API + API-Football *(tokens required for live leagues)* + manual/CSV | `src/data/scorePoolsSnapshot.json` | `update-score-pools.yml` | every 6h; the run skips the refresh and passes with a notice until both provider keys are set |
 | Bay Area Transit | `update:bay-area-transit` | `buildBayAreaTransitSnapshot.ts` | BART public API *(`BART_API_KEY` optional; demo-key fallback)* | `src/data/bayAreaTransitSnapshot.json` | `update-bay-area-transit.yml` | every 6h, year-round |
+| Flight history | `update:flight-history` | `buildFlightHistory.ts` | DOT Marketing Carrier On-Time Performance, OurAirports, mwgg/Airports, tar1090-db, and vradarserver/standing-data | `public/data/flights/`, `src/data/flightHistorySnapshot.json` | `update-flight-history.yml` | Wednesdays 09:50 UTC; commits only when a new month is posted |
 | Earthquake Pulse | `update:earthquake` | `buildEarthquakeSnapshot.ts` | USGS GeoJSON feeds | `src/data/earthquakeSnapshot.json` | `update-earthquake.yml` | daily 06:20 UTC |
 | GitHub Trending | `update:github-trending` | `buildGitHubTrendingSnapshot.ts` | GitHub Search API *(`GITHUB_TOKEN` optional)* | `src/data/githubTrendingSnapshot.json`, which also carries `agentEditions`, the latest Agents ranking observed in each UTC week (52 weeks kept, never backfilled, and a run whose Agents segment failed or was reused adds nothing) | `update-github-trending.yml` | daily 07:45 UTC |
 | SpaceX data | `update:spacex` | `buildSpaceXSnapshot.ts` | Launch Library / SpaceDevs | `src/data/spacexSnapshot.generated.json` | `update-spacex.yml` | daily 09:25 + 21:25 UTC |
@@ -178,8 +179,8 @@ new poll, so the age of the newest poll fails nothing and the page prints it.
   refreshes and keep those snapshots as fallbacks. No other snapshot route
   prefers live data, though the SpaceX summary and launch-list helpers in
   `src/lib/spacexData.ts` fetch Launch Library at request time when the
-  committed snapshot has no data. `/api/news-pulse`, `/api/mba-jobs`, and
-  `/api/investments/quotes` have no committed snapshot and fetch their sources
+  committed snapshot has no data. `/api/news-pulse`, `/api/mba-jobs`,
+  `/api/investments/quotes`, and the two `/api/flights/*` routes have no committed snapshot and fetch their sources
   at request time.
 - Premier League and La Liga refresh through their dedicated workflows every
   four hours in season; NFL refreshes through `update-nfl.yml` (or a manual
@@ -234,7 +235,7 @@ helper regenerates it on every refresh commit.
 
 ## How workflows commit (shared CI helper)
 
-All 17 `update-*.yml` workflows route their git commit + push through one
+All 18 `update-*.yml` workflows route their git commit + push through one
 shared helper, `scripts/ci/commit-and-push-snapshot.sh`, rather than each
 hand-rolling its own git steps. Thirteen of them (transit, earthquake, Formula 1,
 GitHub Trending, golf, La Liga, MLB, NBA, NFL, polling, Premier League, score
@@ -263,8 +264,8 @@ other file or after exhausting every attempt. Usage is asserted by
 variant). `changelog-on-merge.yml` also commits through the helper, without
 installing dependencies, so its commits skip the sitemap.
 
-The 17 update workflows are `update-article-images`, `update-bay-area-transit`, `update-earthquake`, `update-fantasy`,
-`update-formula-1`, `update-github-trending`, `update-golf`, `update-investments`,
+The 18 update workflows are `update-article-images`, `update-bay-area-transit`, `update-earthquake`, `update-fantasy`,
+`update-flight-history`, `update-formula-1`, `update-github-trending`, `update-golf`, `update-investments`,
 `update-la-liga`, `update-mlb`, `update-nba`, `update-nfl`, `update-premier-league`,
 `update-polling`, `update-score-pools`, `update-spacex`, and `update-world-cup`.
 

@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { DecisionLabClient } from "@/app/decision-lab/decision-lab-client";
 import { BudgetPlannerClient } from "@/app/fintech-tools/budget-planner/budget-planner-client";
 import { RentVsBuyClient } from "@/app/fintech-tools/rent-vs-buy/rent-vs-buy-client";
+import { FlightTrackerClient } from "@/app/flight-tracker/flight-tracker-client";
 import { OfferComparisonClient } from "@/app/fintech-tools/offer-comparison/offer-comparison-client";
 import { TravelPlannerClient } from "@/app/travel/travel-planner-client";
 import { MBAJobsClient } from "@/app/mba-internship-notifications/mba-jobs-client";
@@ -45,6 +46,7 @@ describe("server-rendered first paint", () => {
     ["Budget Planner", <BudgetPlannerClient key="b" />],
     ["Rent vs. Buy", <RentVsBuyClient key="r" />],
     ["Offer Comparison", <OfferComparisonClient key="o" />],
+    ["Flight Tracker", <FlightTrackerClient key="k" />],
     ["Travel Planner", <TravelPlannerClient key="t" />],
     ["Job Search", <MBAJobsClient key="j" initialState={DEFAULT_MBA_JOBS_STATE} />],
     ["Food Map", <FoodMapClient key="f" />],

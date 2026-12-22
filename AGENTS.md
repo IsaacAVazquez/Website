@@ -55,6 +55,7 @@ Primary live routes:
 - `/recipe-finder`
 - `/travel`
 - `/travel-deals`
+- `/flight-tracker`
 - `/wine-cellar`
 - `/news-pulse`
 - `/spacex-mission-control`
@@ -155,6 +156,7 @@ Confirm live API routes from `src/app/api/**/route.ts`. Current routes:
 - `/api/bay-area-transit/summary` and `/api/bay-area-transit/stations/[stationId]`
 - `/api/earthquake-pulse/summary`
 - `/api/fantasy-data`
+- `/api/flights/conditions` and `/api/flights/live` (FAA delays with airport weather, and a plane's position from adsb.lol, both fetched at request time with no key)
 - `/api/formula-1/meetings/[meetingId]`
 - `/api/golf/players/[playerId]`
 - `/api/investments/quotes` (calls Finnhub at request time with `FINNHUB_API_KEY`, which `.env.example` does not list; without the key every quote comes back unavailable and the page shows the latest saved data)
@@ -345,6 +347,7 @@ The MLB, NBA, NFL, golf, and World Cup dashboards read committed JSON snapshots 
 ### Other data refresh workflows
 
 - `npm run update:formula-1` writes `src/data/formula1Snapshot.json` from OpenF1 data and keeps the existing snapshot if refresh fails. From 45 minutes before a session starts to 45 minutes after it ends, a margin around the window when OpenF1 closes to anonymous callers, it keeps the snapshot on purpose and reports `live_lock=true`, and the workflow then skips its freshness check.
+- `npm run update:flight-history` packs any new month of the DOT's on-time records into `public/data/flights/history/`, then rebuilds the summaries, the airport, aircraft, airline, and route tables, and `src/data/flightHistorySnapshot.json`. It stops early when there is no new month. Name months (`-- 2024-01 2024-02`) to backfill, then run it again with no arguments. `docs/FLIGHT_TRACKER.md` has the format and the sources.
 - `npm run update:earthquake` writes `src/data/earthquakeSnapshot.json` from the USGS public GeoJSON feeds, with no token, and keeps the existing snapshot if the fetch fails. `/api/earthquake-pulse/summary` fetches USGS live, so this file is its fallback seed.
 - `npm run update:polling` writes the fallback seed `src/data/pollingSnapshot.json` from the VoteHub API through `src/lib/pollingData.ts`, the same code `netlify/functions/refresh-polling.ts` runs every six hours into the `dashboard-snapshots` blob store.
 - `npm run update:bay-area-transit` writes `src/data/bayAreaTransitSnapshot.json` from BART's public API (stations, lines, advisories, elevator outages, real-time departures); a failed or thin fetch keeps the previous snapshot.
@@ -435,6 +438,7 @@ Checked-in operational workflows:
 - `.github/workflows/update-la-liga.yml`
 - `.github/workflows/update-fantasy.yml`
 - `.github/workflows/update-github-trending.yml`
+- `.github/workflows/update-flight-history.yml`
 - `.github/workflows/update-formula-1.yml`
 - `.github/workflows/update-spacex.yml`
 - `.github/workflows/update-mlb.yml`
@@ -460,6 +464,7 @@ Current behavior:
 - `update-premier-league.yml` and `update-la-liga.yml` run every four hours during the season (August through May; skipped June and July). They share one concurrency group, since both spend the same football-data.org request budget
 - `update-fantasy.yml` runs daily at 17:17 UTC July through December and January 1 through 12, on Wednesdays January through June, and on Sundays at 11:47 UTC September through January so the weekly board is current before kickoff. It builds and commits the weekly board first, and it discards redraft or best ball files that failed their gates so a later lane never commits them
 - `update-github-trending.yml` runs on manual dispatch and daily at `07:45 UTC`, then commits `src/data/githubTrendingSnapshot.json`, which changes on every successful run because each one stamps a new `generatedAt`
+- `update-flight-history.yml` runs on manual dispatch and Wednesdays at 09:50 UTC, and commits only when the DOT has posted a new month. It fails once the newest month is more than 120 days old
 - `update-formula-1.yml` runs every three hours Thursday through Sunday and daily otherwise
 - `update-spacex.yml` runs on manual dispatch and daily at `09:25 UTC` and `21:25 UTC`, then commits SpaceX data, manifest, image reference, and cached image artifacts when they change
 - `update-mlb.yml` runs every four hours from March 20 through November 6
@@ -510,6 +515,7 @@ Subsystem references:
 
 - `SNAPSHOT_DRIVEN_DASHBOARDS.md`: shared snapshot-driven dashboard pattern
 - `PERSONAL_INTEREST_TOOLS.md`: browser-persisted localStorage tools
+- `docs/FLIGHT_TRACKER.md`: the flight tracker's packed DOT records, sources, log format, and limits
 - `RETIREMENT_PLANNER_ENGINE.md`: pure retirement projection engine
 - `SCORE_POOLS_ENGINE.md`: exact-score prediction engine and its data flow
 - `docs/DATA_UPDATE_OPERATIONS.md`: command → artifact → schedule runbook

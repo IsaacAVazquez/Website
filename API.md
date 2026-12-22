@@ -47,6 +47,13 @@ Current API route inventory for the app.
 | `/api/bay-area-transit/stations/[stationId]` | GET | Request-time station board with snapshot fallback, keyed by lowercased BART abbreviation |
 | `/api/earthquake-pulse/summary` | GET | Request-time USGS earthquake summary with checked-in last-good fallback |
 
+### Flights
+
+| Route | Methods | Notes |
+|------|---------|-------|
+| `/api/flights/live` | GET | `?callsign=UAL1741`. Where a plane is now, from adsb.lol, or `position: null` when no receiver hears it. Cached 45 seconds |
+| `/api/flights/conditions` | GET | `?airports=KSFO,KJFK`, one or two ICAO codes. FAA delay events and the latest weather report at each, and either half can come back `null` when its source fails. Cached two minutes |
+
 ### MBA internship notifications and job search
 
 | Route | Methods | Notes |
@@ -127,7 +134,7 @@ Most failures carry an `error` string. `/api/mba-jobs` and `/api/news-pulse` rep
 
 The snapshot-backed routes, meaning `/api/fantasy-data` and the team, golf, Formula 1, SpaceX, Bay Area transit, and earthquake routes, build their headers with `createSnapshotResponseHeaders` in `src/lib/snapshotResponse.ts`. A success carries `Cache-Control` with a durable `Netlify-CDN-Cache-Control` companion, `ETag`, `X-Data-Revision`, `X-Data-Source`, and `X-Data-Status`, plus `Last-Modified` and `X-Data-Source-As-Of` when the source time is known. The id-keyed drilldowns return 400 for a malformed id and 404 for a well-formed id the snapshot does not hold, and they send every error `no-store` so the CDN never keeps a failure. `/api/fantasy-data`, `/api/investments/quotes`, `/api/mba-jobs`, `/api/spacex/launches`, and `/api/search` also send `Netlify-Vary: query`, because Netlify's cache key for a route handler leaves out the query string unless a response asks for it.
 
-The four rate-limited routes are `/api/fantasy-data`, `/api/investments/quotes`, `/api/mba-jobs`, and `/api/newsletter/subscribe`, which allows five attempts an hour per IP. Each one counts requests in its own server process's memory and answers a request over the limit with 429, `Retry-After` and `X-RateLimit-*` headers, and a `{ error, message, retryAfter }` body.
+The six rate-limited routes are `/api/fantasy-data`, `/api/flights/live` and `/api/flights/conditions` (20 a minute each per IP), `/api/investments/quotes`, `/api/mba-jobs`, and `/api/newsletter/subscribe`, which allows five attempts an hour per IP. Each one counts requests in its own server process's memory and answers a request over the limit with 429, `Retry-After` and `X-RateLimit-*` headers, and a `{ error, message, retryAfter }` body.
 
 ---
 

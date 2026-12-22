@@ -72,6 +72,7 @@ Current route inventory and page ownership for the live app.
 | `/museum-log` | `src/app/museum-log/page.tsx` | Museum visit log |
 | `/travel` | `src/app/travel/page.tsx` | Browser-persisted travel planner (trips, day-by-day itineraries, journaling) via `useTravelPlanner` |
 | `/travel-deals` | `src/app/travel-deals/page.tsx` | Travel Deal Lab: browser-persisted trip cost optimizer (booking-window timing, fare deal score, cash vs points, budget split) over a curated, unverified deals dataset |
+| `/flight-tracker` | `src/app/flight-tracker/page.tsx` | Flight log that fills in past US flights from DOT on-time records, with a map, totals, and a look up by flight number. The log saves in the browser under `flight_log_v1` (`docs/FLIGHT_TRACKER.md`) |
 | `/arcade` | `src/app/arcade/page.tsx` | Reactor, a neon synthwave reflex game and deliberate style experiment, and the first route to keep its own palette (see `STYLING.md`) |
 
 ### Fantasy football
@@ -141,7 +142,7 @@ Fantasy shortcut and typo redirects also live in `next.config.mjs`, along with t
 - `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`, `/golf`, and `/world-cup-2026` are live off-nav sports data dashboards
 - `/bay-area-transit` is the live off-nav Bay Area civic transit dashboard, `/earthquake-pulse` is the live USGS earthquake monitor, and `/tech-startup-tracker` is a live curated startup funding tracker
 - `/ai-dev-tools`, `/frontier-models`, `/decision-lab`, `/enablement-assistant`, `/news-pulse`, `/github-trending-pulse`, `/agent-build-index`, `/spacex-mission-control`, `/polling-aggregator`, `/score-pools`, `/investments/before-you-buy`, `/mba-internship-notifications`, and `/fintech-tools/*` are live standalone tool surfaces even though they are not promoted in the global header
-- `/food-map`, `/recipe-finder`, `/wine-cellar`, `/museum-log`, `/travel`, `/travel-deals`, `/now`, and `/changelog` are live personal or utility surfaces
+- `/food-map`, `/recipe-finder`, `/wine-cellar`, `/museum-log`, `/travel`, `/travel-deals`, `/flight-tracker`, `/now`, and `/changelog` are live personal or utility surfaces
 - `/search` exists, and since 2026-10-09 `/api/search` indexes the full text of every published article, every case study, and a hand-listed set of pages, but it indexes no dashboard data, so it is not full site search
 - `/back-room/[discovery]` holds the five easter egg pages, which are noindexed and left out of the sitemap
 - there is no `/admin` page; it and NextAuth were removed on 2026-10-02

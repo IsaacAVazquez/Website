@@ -1,0 +1,313 @@
+/*
+ * Flight Tracker, drawn as an aeronautical chart. Routes are the magenta line
+ * pilots fly along, chart blue marks airports and anything on time, and the
+ * type is B612, which was drawn for cockpit screens. The map runs off the
+ * right edge of the window, and nothing else on the page is boxed.
+ */
+
+.ft-root {
+  --ft-paper: #fafbf7;
+  --ft-field: #eef1e8;
+  --ft-sea: #d9e7ee;
+  --ft-land: #eff0dc;
+  --ft-line: #b9c4b0;
+  --ft-ink: #14223a;
+  --ft-ink-2: #46556b;
+  --ft-magenta: #a60f69;
+  --ft-on-magenta: #ffffff;
+  --ft-blue: #1b5a9e;
+  --ft-late: #a8430a;
+  --ft-rule: rgba(20, 34, 58, 0.18);
+  --ft-edge: rgba(20, 34, 58, 0.5);
+
+  --c97-surface: var(--ft-paper);
+  --c97-field: var(--ft-field);
+  --c97-ink: var(--ft-ink);
+  --c97-ink-2: var(--ft-ink-2);
+  --c97-rule: var(--ft-rule);
+  --c97-accent: var(--ft-magenta);
+
+  --ft-gutter: max(var(--c97-gutter), calc((100% - var(--c97-container-wide)) / 2));
+  background: var(--ft-paper);
+  color: var(--ft-ink);
+  font-family: var(--font-ft), var(--c97-font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  padding-block: var(--c97-sp-3) var(--c97-sp-4);
+}
+
+.dark .ft-root {
+  --ft-paper: #131d2b;
+  --ft-field: #1e2b3d;
+  --ft-sea: #0c1521;
+  --ft-land: #223144;
+  --ft-line: #41546b;
+  --ft-ink: #eaf0f6;
+  --ft-ink-2: #aebccb;
+  --ft-magenta: #ea62a9;
+  --ft-on-magenta: #2a0419;
+  --ft-blue: #5f9ee6;
+  --ft-late: #dd7f3e;
+  --ft-rule: rgba(234, 240, 246, 0.2);
+  --ft-edge: rgba(234, 240, 246, 0.5);
+}
+
+.ft-root :is(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ft-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+.ft-root h2 { font-size: 1.25rem; line-height: 1.3; }
+.ft-root h3 { font-size: 1rem; line-height: 1.4; }
+.ft-root :where(p, ul, ol, li, dl, dd, figure) { margin: 0; padding: 0; max-inline-size: none; line-height: inherit; }
+.ft-root :where(ul, ol) { list-style: none; }
+.ft-root :where(p) { max-inline-size: 68ch; text-wrap: pretty; }
+.ft-root :where(button, input, select, textarea) { font: inherit; color: inherit; }
+.ft-root :where(table) { border-collapse: collapse; font-variant-numeric: tabular-nums; }
+
+/* Title row */
+.ft-head {
+  padding-inline: var(--ft-gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--c97-sp-2) var(--c97-sp-4);
+  padding-block-end: var(--c97-sp-2);
+}
+.ft-head h1 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem); line-height: 1.1; }
+.ft-head p { max-inline-size: none; color: var(--ft-ink-2); margin-block-start: var(--c97-sp-0); }
+
+.ft-tabs { display: flex; gap: var(--c97-sp-2); }
+.ft-tabs button {
+  min-block-size: 44px;
+  padding: 0 var(--c97-sp-0);
+  background: none;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  color: var(--ft-ink-2);
+  cursor: pointer;
+}
+.ft-tabs button[aria-selected="true"] { color: var(--ft-ink); font-weight: 700; border-block-end-color: var(--ft-magenta); }
+
+/* Log: the list keeps the page's left edge and the chart runs to the window's right edge. */
+.ft-panel { padding-inline: var(--ft-gutter); min-block-size: 60vh; }
+.ft-side, .ft-wide, .ft-lookup, .ft-stats { display: flex; flex-direction: column; gap: var(--c97-sp-2); min-inline-size: 0; }
+/* An empty live region stays in the tree and gives its gap back. */
+.ft-side > [role="status"]:empty { margin-block-start: calc(-1 * var(--c97-sp-2)); }
+.ft-map { position: relative; background: var(--ft-sea); overflow: hidden; margin-inline: calc(-1 * var(--ft-gutter)); block-size: 46vh; min-block-size: 260px; }
+.ft-root[data-view="log"] .ft-panel { display: flex; flex-direction: column; gap: var(--c97-sp-2); }
+
+/* On one column the map goes above the flights, since under a long log nobody would reach it.
+   Nothing in it takes focus, so the tab order still follows the page. */
+@media (max-width: 999.98px) {
+  .ft-root[data-view="log"] .ft-side { display: contents; }
+  .ft-root[data-view="log"] .ft-map { block-size: 36vh; }
+  .ft-side > :is(.ft-tally, h2, .ft-list, .ft-files) { order: 1; }
+}
+
+@media (min-width: 1000px) {
+  .ft-root[data-view="log"] .ft-panel { display: grid; grid-template-columns: minmax(400px, 31rem) minmax(0, 1fr); padding-inline-end: 0; gap: var(--c97-sp-3); align-items: start; }
+  .ft-root[data-view="log"] .ft-map { position: sticky; inset-block-start: 0; margin-inline: 0; block-size: calc(100vh - 7rem); min-block-size: 420px; max-block-size: 900px; }
+}
+
+.ft-map svg { display: block; position: absolute; inset: 0; }
+.ft-map-graticule { fill: none; stroke: var(--ft-line); stroke-width: 0.5; }
+.ft-map-land { fill: var(--ft-land); stroke: var(--ft-line); stroke-width: 0.75; }
+.ft-map-borders { fill: none; stroke: var(--ft-line); stroke-width: 0.75; stroke-dasharray: 3 3; }
+.ft-map-route { fill: none; stroke: var(--ft-magenta); stroke-linecap: round; transition: opacity 160ms ease-out; }
+.ft-map-route[data-state="muted"] { opacity: 0.28; }
+.ft-map-hit { fill: none; stroke: transparent; stroke-width: 16; }
+.ft-map-stop circle { fill: var(--ft-paper); stroke: var(--ft-blue); stroke-width: 2; }
+.ft-map-stop text { fill: var(--ft-ink); font-size: 12px; font-weight: 700; paint-order: stroke; stroke: var(--ft-land); stroke-width: 3px; stroke-linejoin: round; }
+.ft-map-plane { fill: var(--ft-ink); stroke: var(--ft-paper); stroke-width: 1.5; paint-order: stroke; }
+.ft-map-note { position: absolute; inset-block-end: var(--c97-sp-1); inset-inline-start: var(--c97-sp-1); background: var(--ft-paper); padding: 2px var(--c97-sp-1); font-size: 0.8125rem; pointer-events: none; }
+
+/* Forms */
+.ft-form { display: flex; flex-direction: column; gap: var(--c97-sp-1); }
+.ft-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--c97-sp-1); align-items: end; }
+.ft-form-row > .ft-button { grid-column: 1 / -1; }
+.ft-form-row[data-mode="lookup"] { grid-template-columns: minmax(0, 16rem) auto; justify-content: start; }
+.ft-form-row[data-mode="lookup"] > .ft-button { grid-column: auto; }
+.ft-field-wide { grid-column: 1 / -1; }
+.ft-form-row:has(.ft-field small:not(:empty)) { align-items: start; }
+.ft-field { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.ft-field label, .ft-field > span { font-size: 0.8125rem; color: var(--ft-ink-2); }
+.ft-field :is(input, select, textarea) {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: 0 var(--c97-sp-1);
+  background: var(--ft-field);
+  border: 1px solid var(--ft-edge);
+  border-radius: 4px;
+  font-size: 1rem;
+}
+.ft-field textarea { padding-block: var(--c97-sp-1); resize: vertical; }
+.ft-field ::placeholder { color: var(--ft-ink-2); opacity: 1; }
+.ft-field [aria-invalid] { border-color: var(--ft-late); }
+.ft-field small { font-size: 0.8125rem; color: var(--ft-ink-2); }
+.ft-field small:empty { display: none; }
+.ft-root :is(input, select, textarea):focus-visible { outline: 3px solid var(--ft-magenta); outline-offset: 1px; }
+
+@media (max-width: 480px) {
+  /* Five labels don't fit here, so the low end and the two hour mark go. */
+  .ft-delays-axis > :is(:nth-child(1), :nth-child(4)) { display: none; }
+  .ft-row .ft-needle { inline-size: 58px; }
+  .ft-row-outcome > span { inline-size: 6.25rem; }
+}
+
+@media (min-width: 560px) {
+  .ft-form-row[data-mode="number"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; max-inline-size: 34rem; }
+  .ft-form-row[data-mode="number"] > .ft-button { grid-column: auto; }
+  .ft-form-row[data-mode="detail"] { grid-template-columns: 1fr 1.4fr 1.2fr; }
+}
+
+.ft-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: 0 var(--c97-sp-2);
+  background: var(--ft-magenta);
+  color: var(--ft-on-magenta);
+  border: 1px solid var(--ft-magenta);
+  border-radius: 4px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.ft-button:disabled { opacity: 0.7; cursor: progress; }
+.ft-button-quiet { background: none; color: var(--ft-ink); border-color: var(--ft-edge); font-weight: 400; align-self: flex-start; }
+.ft-button:focus-within { outline: 3px solid var(--ft-magenta); outline-offset: 2px; }
+.ft-link { display: inline-flex; align-items: center; align-self: flex-start; min-block-size: 44px; padding: 0; background: none; border: 0; color: var(--ft-magenta); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ft-notice .ft-link { margin-inline-start: var(--c97-sp-1); }
+
+.ft-switch { display: flex; flex-wrap: wrap; gap: 0 var(--c97-sp-2); }
+.ft-switch button { min-block-size: 44px; padding: 0; background: none; border: 0; color: var(--ft-ink-2); cursor: pointer; text-decoration: underline transparent 2px; text-underline-offset: 6px; }
+.ft-switch button[aria-pressed="true"] { color: var(--ft-ink); font-weight: 700; text-decoration-color: var(--ft-magenta); }
+
+.ft-problem { color: var(--ft-late); }
+.ft-why, .ft-sample, .ft-small, .ft-source { color: var(--ft-ink-2); }
+.ft-small { font-size: 0.8125rem; }
+.ft-tally { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ft-choices li { display: flex; justify-content: space-between; align-items: center; gap: var(--c97-sp-2); padding-block: var(--c97-sp-1); border-block-end: 1px solid var(--ft-rule); }
+
+/* A flight in the log */
+.ft-row { border-block-start: 1px solid var(--ft-rule); content-visibility: auto; contain-intrinsic-size: auto 68px; }
+.ft-list .ft-row:last-child { border-block-end: 1px solid var(--ft-rule); }
+.ft-row-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--c97-sp-2);
+  inline-size: 100%;
+  min-block-size: 64px;
+  padding: var(--c97-sp-1) 0;
+  background: none;
+  border: 0;
+  text-align: start;
+  cursor: pointer;
+}
+.ft-row-route { font-size: 1.1875rem; font-weight: 700; line-height: 1.3; }
+.ft-row-to { font-size: 0.875rem; font-weight: 400; color: var(--ft-ink-2); }
+.ft-row-date, .ft-row-meta { color: var(--ft-ink-2); font-size: 0.875rem; }
+.ft-row-date { text-align: end; align-self: center; }
+.ft-row-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ft-row-outcome { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--c97-sp-1); font-size: 0.875rem; }
+/* A fixed width for the words keeps every needle in one column. */
+.ft-row-outcome > span { inline-size: 6.75rem; text-align: end; }
+.ft-row-outcome[data-late] { color: var(--ft-late); }
+@media (hover: hover) { .ft-row-head:hover .ft-row-route { color: var(--ft-magenta); } .ft-row-head:hover .ft-row-to { color: inherit; } }
+.ft-row[data-open] .ft-row-route { color: var(--ft-magenta); }
+
+.ft-needle { flex: none; display: inline-block; vertical-align: middle; }
+.ft-needle circle { fill: none; stroke: var(--ft-ink-2); stroke-width: 1; }
+.ft-needle-center { stroke: var(--ft-ink-2); stroke-width: 1; }
+.ft-needle-hand { stroke: var(--ft-blue); stroke-width: 3; }
+.ft-needle-hand[data-late] { stroke: var(--ft-late); }
+
+.ft-detail { display: flex; flex-direction: column; gap: var(--c97-sp-2); padding-block: var(--c97-sp-1) var(--c97-sp-3); }
+.ft-detail table { inline-size: 100%; }
+/* Holds the sentence's height while it loads, so nothing below it moves under a click. */
+.ft-record { min-block-size: 3lh; }
+@media (max-width: 480px) { .ft-record { min-block-size: 5lh; } }
+.ft-detail :is(th, td) { text-align: start; padding-block: 2px; padding-inline-end: var(--c97-sp-2); vertical-align: top; }
+.ft-detail :is(thead th, tbody th) { font-weight: 400; font-size: 0.8125rem; color: var(--ft-ink-2); }
+.ft-detail tbody td { font-weight: 700; }
+
+.ft-files { border-block-start: 1px solid var(--ft-rule); }
+.ft-files summary { min-block-size: 44px; display: flex; align-items: center; cursor: pointer; color: var(--ft-magenta); text-decoration: underline; text-underline-offset: 3px; }
+.ft-files-row { display: flex; flex-wrap: wrap; gap: var(--c97-sp-1); margin-block-start: var(--c97-sp-1); }
+
+/* Totals */
+.ft-stats { gap: var(--c97-sp-4); padding-block-start: var(--c97-sp-1); }
+.ft-stats section { display: flex; flex-direction: column; gap: var(--c97-sp-2); min-inline-size: 0; }
+.ft-stats .ft-headline { font-size: clamp(1.375rem, 1rem + 2vw, 2.25rem); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; max-inline-size: 34ch; }
+.ft-stats .ft-headline + p { margin-block-start: calc(var(--c97-sp-2) - var(--c97-sp-4)); }
+/* Positioned, so the hidden header text inside scrolls with the table instead of widening the page. */
+.ft-scroll { position: relative; overflow-x: auto; }
+.ft-calendar { inline-size: 100%; min-inline-size: 640px; max-inline-size: 60rem; table-layout: fixed; }
+.ft-calendar :is(th, td) { block-size: 40px; text-align: center; font-weight: 400; border: 2px solid var(--ft-paper); }
+.ft-calendar th { color: var(--ft-ink-2); font-size: 0.8125rem; }
+.ft-calendar td { background: var(--ft-field); }
+.ft-calendar td[data-flights] { background: color-mix(in srgb, var(--ft-blue) var(--ft-heat), var(--ft-field)); font-weight: 700; }
+.ft-calendar td:last-child { background: none; font-weight: 700; }
+
+.ft-delays { max-inline-size: 60rem; margin-inline-end: var(--c97-sp-4); }
+.ft-delays-plot { position: relative; border-block-end: 1px solid var(--ft-edge); min-block-size: 72px; }
+.ft-delays-dot { position: absolute; inline-size: 10px; block-size: 10px; margin-inline-start: -5px; border-radius: 50%; background: var(--ft-blue); }
+.ft-delays-dot[data-late] { background: var(--ft-late); }
+.ft-delays-zero, .ft-delays-late { position: absolute; inset-block: 0; border-inline-start: 1px solid var(--ft-edge); }
+.ft-delays-late { border-inline-start-style: dashed; }
+.ft-delays-axis { position: relative; block-size: 1.75rem; font-size: 0.8125rem; color: var(--ft-ink-2); }
+.ft-delays-axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; inset-block-start: 4px; }
+.ft-delays-axis span:first-child { transform: none; }
+.ft-delays-axis span:last-child { transform: translateX(-100%); }
+
+.ft-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--c97-sp-3); }
+.ft-facts dt { color: var(--ft-ink-2); font-size: 0.8125rem; }
+.ft-facts strong { display: block; font-size: 1.25rem; line-height: 1.3; }
+.ft-rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: var(--c97-sp-3) var(--c97-sp-4); }
+.ft-ranking li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto; gap: var(--c97-sp-1); align-items: center; padding-block: 5px; }
+.ft-ranking small { color: var(--ft-ink-2); font-size: 0.8125rem; }
+.ft-ranking-bar span { display: block; block-size: 10px; background: var(--ft-blue); border-radius: 0 4px 4px 0; }
+.ft-ranking-count { font-variant-numeric: tabular-nums; min-inline-size: 5.5rem; text-align: end; }
+
+/* Look up */
+.ft-lookup { gap: var(--c97-sp-3); }
+.ft-lookup-top { display: flex; flex-direction: column; gap: var(--c97-sp-3); }
+.ft-lookup-facts, .ft-lookup-facts section, .ft-lookup-record { display: flex; flex-direction: column; gap: var(--c97-sp-1); min-inline-size: 0; }
+.ft-lookup-facts { gap: var(--c97-sp-2); }
+.ft-lookup-facts section { gap: 2px; }
+.ft-lookup-record { gap: var(--c97-sp-2); }
+@media (min-width: 1000px) {
+  .ft-lookup-top { display: grid; grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); }
+  .ft-lookup-top .ft-map { margin-inline: 0 calc(-1 * var(--ft-gutter)); block-size: auto; min-block-size: 420px; }
+}
+.ft-bars { display: flex; flex-direction: column; gap: var(--c97-sp-1); }
+.ft-bars-plot { display: grid; grid-template-columns: minmax(0, 1fr) 4.5rem; gap: var(--c97-sp-1); }
+.ft-bars-plot svg { display: block; inline-size: 100%; }
+.ft-bars-rule { stroke: var(--ft-rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ft-bars-rule[data-zero] { stroke: var(--ft-edge); }
+.ft-bars-bar { fill: var(--ft-blue); }
+.ft-bars-bar[data-kind="late"] { fill: var(--ft-late); }
+.ft-bars-bar[data-kind="missing"] { fill: var(--ft-rule); }
+.ft-bars-labels { position: relative; font-size: 0.8125rem; color: var(--ft-ink-2); }
+.ft-bars-labels span { position: absolute; transform: translateY(-50%); white-space: nowrap; }
+.ft-past { inline-size: 100%; min-inline-size: 700px; max-inline-size: 64rem; }
+.ft-past :is(th, td) { text-align: start; font-weight: 400; padding: 0 var(--c97-sp-2) 0 0; block-size: 44px; border-block-end: 1px solid var(--ft-rule); white-space: nowrap; }
+.ft-past thead th { color: var(--ft-ink-2); font-size: 0.8125rem; }
+
+.ft-root .ft-source { margin-inline: var(--ft-gutter); margin-block-start: var(--c97-sp-4); font-size: 0.8125rem; max-inline-size: 90ch; }
+.ft-source a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) { .ft-map-route { transition: none; } }
+
+@media print {
+  .ft-tabs, .ft-add, .ft-files, .ft-sample, .ft-notice, .ft-switch, .ft-row .ft-button { display: none; }
+  .ft-root[data-view="log"] .ft-panel { display: block; }
+  .ft-root .ft-map { position: static; block-size: 380px; margin: 0; break-inside: avoid; }
+}
