@@ -806,7 +806,7 @@ describe("DraftTrackerClient", () => {
     });
     render(<DraftTrackerClient />);
 
-    expect(screen.getByText("Draft assistant unavailable for this scoring format")).toBeVisible();
+    expect(screen.getByText("Draft tracker unavailable for this scoring format")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "New room" }));
     expect(screen.getByTestId("draft-setup-mock")).toBeVisible();
   });

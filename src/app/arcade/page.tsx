@@ -26,7 +26,7 @@ const vt323 = VT323({
 export const metadata: Metadata = constructMetadata({
   title: "Reactor Arcade | Isaac Vazquez",
   description:
-    "Reactor is a neon synthwave reflex arcade game inside Isaac Vazquez's portfolio, a deliberate style experiment where you light the live cell, dodge the decoys, and keep the combo alive.",
+    "Reactor is a neon synthwave reflex game in Isaac Vazquez's portfolio, a style experiment where you light the live cell, dodge decoys, and keep the combo alive.",
   canonicalUrl: "/arcade",
   dateModified: "2026-07-16",
 });

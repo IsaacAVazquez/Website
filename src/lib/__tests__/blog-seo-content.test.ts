@@ -6,7 +6,7 @@ import {
   BLOG_TOPIC_PAGES,
   getBlogTopicPageForPost,
 } from "../blog-config";
-import { fitMetaDescription, fitSearchTitle } from "../seo";
+import { fitMetaDescription } from "../seo";
 
 const LEAD_GEN_BLOG_SLUGS = [
   "ai-prd-writing-prompts-structure",
@@ -149,18 +149,41 @@ describe("article search metadata rules", () => {
       const { data } = matter(fs.readFileSync(path.join(blogDirectory, file), "utf8"));
       if (!data.cluster) continue;
 
-      // Check authored text before the fitting helpers can silently clip it.
+      // Check authored text before the fitting helper can silently clip it.
       const title = data.seo?.title;
       const description = data.seo?.description;
       expect(typeof title).toBe("string");
       expect(typeof description).toBe("string");
-      expect(fitSearchTitle(title)).toBe(title);
+      // 44 characters keeps the title within 60 once the site name is added.
+      expect(title.length).toBeLessThanOrEqual(44);
       expect(fitMetaDescription(description)).toBe(description);
       expect(description).toMatch(/[.!?]$/);
       expect(titles.has(title.toLowerCase())).toBe(false);
       titles.add(title.toLowerCase());
     }
     expect(titles.size).toBeGreaterThan(0);
+  });
+
+  // Every post, lead or archive, as the article page sends it out.
+  it("ships every post a whole title and a description that fits", () => {
+    const files = fs.readdirSync(blogDirectory).filter((file) => /\.mdx?$/.test(file));
+    const problems: string[] = [];
+
+    for (const file of files) {
+      const { data } = matter(fs.readFileSync(path.join(blogDirectory, file), "utf8"));
+      const title = String(data.seo?.title || data.title);
+      const description = fitMetaDescription(
+        String(data.seo?.description || data.excerpt || data.title),
+      );
+      // constructMetadata adds the site name, so an authored suffix would show beside it.
+      if (title.includes(" | ")) problems.push(`${file}: title carries its own suffix`);
+      if (description.endsWith("…")) problems.push(`${file}: description is clipped`);
+      if (description.length < 110) {
+        problems.push(`${file}: description is ${description.length} characters`);
+      }
+    }
+
+    expect(problems).toEqual([]);
   });
 
   // blog.ts drops a post that fails either check, which would 404 it quietly.

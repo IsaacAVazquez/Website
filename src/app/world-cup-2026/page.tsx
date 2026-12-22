@@ -11,7 +11,7 @@ import { normalizeWorldCupState } from "./world-cup-state";
 export const metadata = constructMetadata({
   title: "World Cup Pulse",
   description:
-    "Interactive 2026 FIFA World Cup dashboard with group standings, the expanded 32-team knockout bracket, the match schedule across the United States, Canada, and Mexico, and host venue context.",
+    "A 2026 FIFA World Cup dashboard with group standings, the 32-team knockout bracket, the match schedule across the United States, Canada, and Mexico, and venues.",
   canonicalUrl: "/world-cup-2026",
   image: "/world-cup-2026/opengraph-image",
   dateModified:

@@ -2,6 +2,10 @@
 # Public crawl policy for isaacvazquez.com
 
 User-agent: *
+# Content signal (contentsignals.org): search may index, model training may not.
+# Cloudflare's managed block sends the same line, so this one keeps the policy
+# in the repo if that block is ever switched off.
+Content-Signal: search=yes,ai-train=no,use=reference
 Disallow: /api/
 # ...but the public RSS feed lives under /api and should stay crawlable
 Allow: /api/rss
@@ -42,7 +46,10 @@ Allow: /_next/image
 Disallow: /node_modules/
 Allow: /
 
-# Model-training crawlers are not permitted.
+# Model-training crawlers are not permitted. The names after cohere-ai are the
+# rest of Cloudflare's managed list as it stood on 2026-12-22, so the policy
+# does not depend on that switch. Baiduspider and PetalBot are on that list too,
+# but they are search engines and stay with the * group.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: CCBot
@@ -50,6 +57,28 @@ User-agent: Applebot-Extended
 User-agent: Meta-ExternalAgent
 User-agent: Amazonbot
 User-agent: cohere-ai
+User-agent: Bytespider
+User-agent: Diffbot
+User-agent: omgili
+User-agent: anthropic-ai
+User-agent: Claude-Web
+User-agent: MistralAI-Training
+User-agent: GoogleOther
+User-agent: AwarioSmartBot
+User-agent: AwarioRssBot
+User-agent: Google-CloudVertexBot
+User-agent: QualifiedBot
+User-agent: Cotoyogi
+User-agent: ICC-Crawler
+User-agent: atlassian-bot
+User-agent: FishBot
+User-agent: BorderxBot
+User-agent: NavuBot
+User-agent: SemrushBot-SWA
+User-agent: WARDBot
+User-agent: magpie-crawler
+User-agent: KimiBot
+User-agent: CitibotSiteCrawler
 Disallow: /
 
 Host: isaacvazquez.com

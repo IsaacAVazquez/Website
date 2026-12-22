@@ -8,7 +8,7 @@ import { normalizeFrontierModelsState } from "./frontier-models-state";
 export const metadata = constructMetadata({
   title: "Frontier Model Tracker",
   description:
-    "Compare frontier models by pricing, context window, and listed capabilities. Estimate monthly text-token costs for your workload and save model comparisons in your browser.",
+    "Compare frontier models by pricing, context window, and listed capabilities, estimate monthly text-token costs, and save comparisons in your browser.",
   canonicalUrl: "/frontier-models",
   dateModified: laterDate(frontierModelsSnapshot.generatedAt.slice(0, 10), "2026-12-11"),
 });

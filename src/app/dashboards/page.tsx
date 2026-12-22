@@ -12,7 +12,7 @@ import { formatPtTime, getSnapshotReadouts } from "@/lib/catalog97Readouts";
 export const metadata = constructMetadata({
   title: "Isaac Vazquez Dashboards | Data Tools",
   description:
-    "The instruments I built and keep running, from football ledgers to markets and spaceflight. Most dashboards read a committed snapshot that a scheduled job refreshes, some every few hours and some only weekly or in season. A few trackers are curated by hand, and the lifestyle tools and calculators keep their state in your browser.",
+    "The instruments I built and keep running, from football ledgers to markets and spaceflight. Most read a committed snapshot that a scheduled job refreshes.",
   canonicalUrl: "/dashboards",
   dateModified: "2026-12-11",
 });

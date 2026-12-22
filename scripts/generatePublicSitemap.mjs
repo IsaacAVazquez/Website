@@ -28,8 +28,6 @@ function renderEntry(entry) {
     "<url>",
     `<loc>${escapeXml(`${siteUrl}${pathname}`)}</loc>`,
     `<lastmod>${escapeXml(entry.lastmod)}</lastmod>`,
-    `<changefreq>${escapeXml(entry.changefreq)}</changefreq>`,
-    `<priority>${escapeXml(entry.priority)}</priority>`,
     "</url>",
   ].join("");
 }

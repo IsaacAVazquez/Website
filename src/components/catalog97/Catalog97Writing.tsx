@@ -105,7 +105,7 @@ export function Catalog97Writing({
 }: Catalog97WritingProps) {
   const searchInputRef = useRef<HTMLInputElement>(null);
   /*
-    The archive renders 30 rows and offers the rest behind one control.
+    The archive shows 30 rows and offers the rest behind one control.
 
     Unfiltered this index is 195 rows and rendered the route at 42,598px, about
     47 screens, with well over 90% of that height being the one list. The brief
@@ -113,10 +113,11 @@ export function Catalog97Writing({
     rather than Blue, but taking the field away from it does not make it
     shorter.
 
-    Slicing rather than hiding with CSS is deliberate, because hiding leaves the
-    height in place, which is the thing being fixed. Discovery does not depend
-    on the rows being in the initial HTML, since every post is written into the
-    sitemap by `scripts/generatePublicSitemap.mjs` at build time.
+    Every row is in the HTML and the folded ones carry `hidden`, which takes
+    their height away the same as leaving them out. The sitemap lists every
+    post, but on 2026-12-21 Search Console still had 121 of 258 discovered and
+    not crawled, and this page linked only 32 of them, which left the rest
+    three clicks from home. A link in the HTML puts each one two clicks away.
   */
   const archivePageSize = 30;
   const [active, setActive] = useState<string>(ALL);
@@ -209,8 +210,7 @@ export function Catalog97Writing({
     ? filtered.filter((post) => post.cluster).slice(0, 2)
     : [];
   const archive = filtered.filter((post) => !featured.includes(post));
-  const visibleArchive = archive.slice(0, archiveLimit);
-  const remainingArchive = archive.length - visibleArchive.length;
+  const remainingArchive = Math.max(archive.length - archiveLimit, 0);
 
   return (
     <Catalog97Shell>
@@ -532,11 +532,12 @@ export function Catalog97Writing({
                 marginTop: "var(--c97-sp-4)",
               }}
             >
-              {visibleArchive.map((post, index) => (
+              {archive.map((post, index) => (
                 <article
                   key={post.slug}
                   className="c97-row c97-row-stack-sm"
                   data-archive-row={index}
+                  hidden={index >= archiveLimit}
                 >
                   <div>
                     <h3 className="c97-serif c97-h3">
@@ -623,7 +624,7 @@ export function Catalog97Writing({
               onClick={() => {
                 // The button unmounts, so hand focus to the first row it
                 // revealed rather than letting it fall back to the page.
-                const firstRevealed = visibleArchive.length;
+                const firstRevealed = archiveLimit;
                 setArchiveLimit(archive.length);
                 window.setTimeout(() => {
                   document

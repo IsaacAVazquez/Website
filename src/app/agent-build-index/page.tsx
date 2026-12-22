@@ -20,7 +20,7 @@ const RANKED_LIMIT = 10;
 export const metadata = constructMetadata({
   title: "Agent Build Index",
   description:
-    "A daily read on the public AI agent repositories gaining attention on GitHub, ranked by seven-day star movement, with each figure labeled measured, partial, or baseline.",
+    "A daily read on public AI agent repositories on GitHub, ranked by seven-day star movement, with each figure labeled measured, partial, or baseline.",
   canonicalUrl: PATH,
   dateModified: index.generatedAt.slice(0, 10),
 });

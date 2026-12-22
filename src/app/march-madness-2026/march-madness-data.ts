@@ -2,7 +2,7 @@ import type { MarchMadnessAnalytics, MarchMadnessView } from "./march-madness-st
 
 export const MARCH_MADNESS_TITLE = "March Madness 2026 Bracket Analysis";
 export const MARCH_MADNESS_DESCRIPTION =
-  "Interactive 2026 March Madness bracket analysis with best upset picks, Final Four predictions, KenPom rankings, S-curve seed errors, injury notes, and a custom time-zone travel penalty model.";
+  "A 2026 March Madness bracket analysis with upset and Final Four picks, KenPom rankings, S-curve seed errors, injury notes, and a time-zone travel model.";
 // The day the picks were locked, which is the page's published date.
 export const MARCH_MADNESS_UPDATED_AT = "2026-03-17";
 // The page's last change. The tournament results were added below on

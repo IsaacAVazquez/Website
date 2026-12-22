@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = constructMetadata({
   title: "Fantasy Football Trade Calculator",
   description:
-    "Compare one-QB redraft trades using expert consensus, mock-draft ADP before the season or this season's scoring after kickoff, and your league settings, with visible source dates and data limits.",
+    "Compare one-QB redraft trades using expert consensus, preseason ADP or in-season scoring, and your league settings, with source dates and data limits shown.",
   canonicalUrl: "/fantasy-football/trade-calculator",
   image: "/fantasy-football/trade-calculator/opengraph-image",
   dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-10-15"),

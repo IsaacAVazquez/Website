@@ -54,7 +54,7 @@ export const caseStudiesData: Record<string, CaseStudyData> = {
     slug: "fantasy-football-analytics",
     title: "Fantasy Football Analytics Platform",
     description:
-      "Fantasy football platform with snapshot-backed consensus rankings, tier views, scoring toggles, and a manual draft assistant, fed by an automated data pipeline that runs daily from July into early January and weekly the rest of the year.",
+      "Fantasy football platform with snapshot-backed consensus rankings, tier views, scoring toggles, and a manual draft tracker, fed by an automated data pipeline that runs daily from July into early January and weekly the rest of the year.",
     role: "Solo Builder",
     timeline: "2024–2026",
     tools: ["Next.js", "TypeScript", "React", "GitHub Actions"],
