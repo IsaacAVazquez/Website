@@ -16,7 +16,7 @@ import { normalizeFantasyState } from "./fantasy-state";
 export const metadata = constructMetadata({
   title: "Fantasy Football Rankings",
   description:
-    "Fantasy football consensus and VORP rankings from published FantasyPros snapshots, with scoring and league-size controls and a linked draft assistant.",
+    "Fantasy football consensus and VORP rankings from published FantasyPros snapshots, with scoring and league-size controls and a linked draft tracker.",
   canonicalUrl: "/fantasy-football",
   image: "/fantasy-football/opengraph-image",
   dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-12-11"),
@@ -66,7 +66,7 @@ export default async function FantasyFootballPage({ searchParams }: FantasyFootb
           name: "Fantasy Football Rankings",
           url: absoluteUrl("/fantasy-football"),
           description:
-            "Published fantasy football rankings and draft assistant with sourced overall and position boards.",
+            "Published fantasy football rankings and draft tracker with sourced overall and position boards.",
           applicationCategory: "SportsApplication",
           operatingSystem: "Web browser",
           featureList: [

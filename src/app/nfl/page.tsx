@@ -8,7 +8,7 @@ import { buildTeamAliasMap, normalizeState, resolveDefaultState } from "./nfl-st
 export const metadata = constructMetadata({
   title: "NFL Pulse",
   description:
-    "Interactive NFL dashboard with conference seedings, division leaders, playoff cutoffs, point differential context, and snapshot stat leaders for passing, rushing, receiving, and sacks.",
+    "An NFL dashboard with conference seedings, division leaders, playoff cutoffs, point differential, and stat leaders for passing, rushing, receiving, and sacks.",
   canonicalUrl: "/nfl",
   // The redesign shipped on 2026-10-12, so the page is at least that new.
   dateModified: nflSnapshot.updatedAt > "2026-12-22" ? nflSnapshot.updatedAt : "2026-12-22",

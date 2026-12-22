@@ -303,3 +303,33 @@ describe("WritingPage", () => {
     ).toHaveAttribute("href", "/writing/topics/sports-fantasy");
   });
 });
+
+describe("Catalog97Writing archive fold", () => {
+  // Every article is linked from this page's HTML, whether its row is folded or not.
+  it("keeps folded rows in the document and shows them on request", async () => {
+    const { Catalog97Writing } = await import(
+      "@/components/catalog97/Catalog97Writing"
+    );
+    const posts = Array.from({ length: 35 }, (_, index) => ({
+      ...mockArchiveByBucket["Sports & Fantasy"][0],
+      slug: `archive-post-${index}`,
+      title: `Archive Post ${index}`,
+    }));
+    const { container } = render(
+      <Catalog97Writing posts={posts} clusters={[]} buckets={[]} />,
+    );
+    const foldedRows = () =>
+      container.querySelectorAll("[data-archive-row][hidden]").length;
+
+    expect(
+      container.querySelectorAll('[data-archive-row] a[href^="/writing/archive-post-"]'),
+    ).toHaveLength(35);
+    expect(foldedRows()).toBe(5);
+
+    fireEvent.click(
+      screen.getByRole("button", { name: /Show the rest of the archive/ }),
+    );
+
+    expect(foldedRows()).toBe(0);
+  });
+});

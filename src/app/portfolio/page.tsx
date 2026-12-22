@@ -13,7 +13,7 @@ import { AIStructuredData } from "@/components/AIStructuredData";
 export const metadata = constructMetadata({
   title: "Isaac Vazquez Work | AI, Fintech and Analytics",
   description:
-    "The four projects I'd show first and the two jobs the product work came from, with the decisions behind them.",
+    "The four projects I'd show first and the two jobs the product work came from, Juno and Civitech, with the decisions behind them.",
   canonicalUrl: "/portfolio",
   dateModified: "2026-12-11",
 });

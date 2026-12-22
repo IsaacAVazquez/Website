@@ -7,7 +7,7 @@ import { normalizeTechStartupState } from "./tech-startup-state";
 export const metadata = constructMetadata({
   title: "Tech Startup Tracker",
   description:
-    "Curated dashboard of notable tech startups by sector and funding stage, with valuations, total raised, latest rounds, and a momentum score from a checked-in snapshot.",
+    "A curated dashboard of notable tech startups by sector and funding stage, with valuations, total raised, latest rounds, and a momentum score.",
   canonicalUrl: "/tech-startup-tracker",
   dateModified: laterDate(techStartupSnapshot.generatedAt.slice(0, 10), "2026-10-25"),
 });

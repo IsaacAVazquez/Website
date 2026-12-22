@@ -42,6 +42,29 @@ const TRAINING_AGENTS = [
   "Meta-ExternalAgent",
   "Amazonbot",
   "cohere-ai",
+  // The rest of Cloudflare's managed list, read from the live file on 2026-12-22.
+  "Bytespider",
+  "Diffbot",
+  "omgili",
+  "anthropic-ai",
+  "Claude-Web",
+  "MistralAI-Training",
+  "GoogleOther",
+  "AwarioSmartBot",
+  "AwarioRssBot",
+  "Google-CloudVertexBot",
+  "QualifiedBot",
+  "Cotoyogi",
+  "ICC-Crawler",
+  "atlassian-bot",
+  "FishBot",
+  "BorderxBot",
+  "NavuBot",
+  "SemrushBot-SWA",
+  "WARDBot",
+  "magpie-crawler",
+  "KimiBot",
+  "CitibotSiteCrawler",
 ];
 
 describe("public crawler policy", () => {
@@ -103,6 +126,20 @@ describe("public crawler policy", () => {
       directiveLines("*", "Allow")
     );
   });
+
+  it("states the content signal in the public group", () => {
+    expect(rulesFor("*")).toContain(
+      "Content-Signal: search=yes,ai-train=no,use=reference"
+    );
+  });
+
+  // Search engines on Cloudflare's list stay with the * group.
+  it.each(["Baiduspider", "PetalBot", "Googlebot", "Bingbot"])(
+    "names no group for the %s search crawler",
+    (userAgent) => {
+      expect(rulesFor(userAgent)).toBe("");
+    }
+  );
 
   it("publishes the canonical host and sitemap", () => {
     expect(robots).toContain("Host: isaacvazquez.com");
@@ -177,8 +214,6 @@ describe("SEO page sitemap freshness", () => {
 
     expect(entry).toMatchObject({
       lastmod: "2026-12-11T00:00:00.000Z",
-      changefreq: "weekly",
-      priority: 0.8,
     });
   });
 

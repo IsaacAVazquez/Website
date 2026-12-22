@@ -322,7 +322,7 @@ describe("GET /api/search", () => {
     });
   });
 
-  it("indexes the best ball rankings and draft assistant as a distinct page", async () => {
+  it("indexes the best ball rankings and draft tracker as a distinct page", async () => {
     const response = await GET(makeRequest("?q=best%20ball&type=project"));
     const body = await response.json();
 
@@ -331,7 +331,7 @@ describe("GET /api/search", () => {
       expect.arrayContaining([
         expect.objectContaining({
           id: "page-fantasy-football-best-ball",
-          title: "Best Ball Rankings and Draft Assistant",
+          title: "Best Ball Rankings and Draft Tracker",
           url: "/fantasy-football/best-ball",
           type: "project",
           category: "Sports",

@@ -982,7 +982,7 @@ export function DraftTrackerClient() {
     >
     <section
       className="relative overflow-x-clip min-h-dvh"
-      aria-label="Fantasy football draft assistant"
+      aria-label="Fantasy football draft tracker"
       data-testid="fantasy-draft-tracker-shell"
       data-hydrated={isHydrated ? "true" : "false"}
     >
@@ -1070,10 +1070,10 @@ export function DraftTrackerClient() {
           />
         ) : rankingsUnavailable ? (
           <div className="ffb-notice ffb-notice-warn">
-            <p className="ffb-notice-title">Draft assistant unavailable for this scoring format</p>
+            <p className="ffb-notice-title">Draft tracker unavailable for this scoring format</p>
             <p>
               {overallSliceMetadata?.reason ??
-                "The draft assistant needs a published overall board. Switch scoring or wait for the next snapshot update."}
+                "The draft tracker needs a published overall board. Switch scoring or wait for the next snapshot update."}
             </p>
             <div className="ffb-notice-actions">
               <button type="button" onClick={handleNewRoom} className="ffb-btn">

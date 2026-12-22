@@ -23,7 +23,7 @@ const UPDATED_LABEL = new Date(`${UPDATED}T00:00:00Z`).toLocaleDateString("en-US
 });
 
 const privacyDescription =
-  "What this site collects and where it goes, from Google Analytics, to the tools that save your entries in your own browser, to the one form that sends an email address.";
+  "What this site collects and where it goes, from Google Analytics, to tools that save entries in your own browser, to the one form that sends an email address.";
 
 export const metadata: Metadata = constructMetadata({
   title: "Privacy | Isaac Vazquez",

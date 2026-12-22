@@ -5,7 +5,7 @@ import { fantasySnapshotRevision } from "@/data/fantasySnapshotRevision.generate
 import { BestBallDraftTrackerClient } from "./draft-tracker-client";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Best Ball Draft Assistant",
+  title: "Best Ball Draft Tracker",
   description:
     "A manual best ball draft tracker with contest specific roster targets, a room-relative Draft Outlook, Best Ball Mania field economics, and expected return math.",
   canonicalUrl: "/fantasy-football/best-ball/draft-tracker",
@@ -17,7 +17,7 @@ const breadcrumbs = [
   { name: "Home", url: "/" },
   { name: "Fantasy Football", url: "/fantasy-football" },
   { name: "Best Ball", url: "/fantasy-football/best-ball" },
-  { name: "Draft Assistant", url: "/fantasy-football/best-ball/draft-tracker" },
+  { name: "Draft Tracker", url: "/fantasy-football/best-ball/draft-tracker" },
 ];
 
 export default async function BestBallDraftTrackerPage({
@@ -39,7 +39,7 @@ export default async function BestBallDraftTrackerPage({
       <StructuredData
         type="SoftwareApplication"
         data={{
-          name: "Best Ball Draft Assistant",
+          name: "Best Ball Draft Tracker",
           description:
             "Manual best ball room tracker with exact player cards for supported rooms, reference boards for other presets, roster construction signals, draft value, and expected return math",
           url: "https://isaacvazquez.com/fantasy-football/best-ball/draft-tracker",

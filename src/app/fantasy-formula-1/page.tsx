@@ -12,7 +12,7 @@ import { normalizeFantasyFormula1State } from "./fantasy-formula-1-state";
 export const metadata = constructMetadata({
   title: "Fantasy Formula 1 Optimizer",
   description:
-    "Fantasy Formula 1 team optimizer that uses the checked-in OpenF1 season snapshot, model-based prices, and official-style roster constraints for practical lineup planning.",
+    "A Fantasy Formula 1 team optimizer that uses a checked-in OpenF1 season snapshot, model-based prices, and official-style roster constraints to plan a lineup.",
   canonicalUrl: "/fantasy-formula-1",
   dateModified: formula1Snapshot.generatedAt.slice(0, 10),
 });

@@ -12,8 +12,6 @@ const { getPublicSitemapEntries } = require("../../../src/lib/sitemap.js") as {
   getPublicSitemapEntries: () => Array<{
     loc: string;
     lastmod: string;
-    changefreq: string;
-    priority: number;
   }>;
 };
 
@@ -33,10 +31,10 @@ function expectCommittedInventory() {
     return {
       loc: loc === siteUrl ? "/" : loc.replace(siteUrl, ""),
       lastmod: readTag(block, "lastmod"),
-      changefreq: readTag(block, "changefreq"),
-      priority: Number(readTag(block, "priority")),
     };
   }).sort((a, b) => a.loc.localeCompare(b.loc));
+  // Google ignores both tags and Bing reads lastmod, so neither is printed.
+  expect(sitemap).not.toMatch(/<(changefreq|priority)>/);
 
   const inventoryAt = (now: number) => {
     jest.useFakeTimers({ now });
@@ -51,8 +49,6 @@ function expectCommittedInventory() {
         .map((entry) => ({
           loc: entry.loc,
           lastmod: entry.lastmod,
-          changefreq: entry.changefreq,
-          priority: entry.priority,
         }))
         .sort((a, b) => a.loc.localeCompare(b.loc));
     } finally {
@@ -210,7 +206,7 @@ describe("public sitemap", () => {
     expect(locs).not.toContain("/score-pools/settings");
   });
 
-  it("publishes the trade calculator as a weekly fantasy leaf", () => {
+  it("dates the trade calculator with the draft tracker", () => {
     const entries = getPublicSitemapEntries();
     const draftTracker = entries.find(({ loc }) => loc === "/fantasy-football/draft-tracker");
     const tradeCalculator = entries.find(
@@ -218,8 +214,6 @@ describe("public sitemap", () => {
     );
 
     expect(tradeCalculator).toMatchObject({
-      changefreq: "weekly",
-      priority: 0.6,
       lastmod: draftTracker?.lastmod,
     });
   });

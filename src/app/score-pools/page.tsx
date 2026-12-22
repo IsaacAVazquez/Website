@@ -11,7 +11,7 @@ import { getScorePoolsModifiedDate } from "./score-pools-metadata";
 export const metadata = constructMetadata({
   title: "Score Pools",
   description:
-    "Exact-score prediction engine for pool play, with market-calibrated scoreline distributions, expected-points pick rankings, and leaderboard-aware recommendations from a checked-in odds snapshot.",
+    "An exact-score prediction engine for pools, with market-calibrated scoreline distributions, expected-points pick rankings, and leaderboard-aware picks.",
   canonicalUrl: "/score-pools",
   dateModified: getScorePoolsModifiedDate(scorePoolsSnapshot.generatedAt),
 });

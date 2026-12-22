@@ -5,7 +5,7 @@ import { FoodMapClient } from "./food-map-client";
 export const metadata = constructMetadata({
   title: "Food Map",
   description:
-    "A curated, deep-linkable map of where to eat across ten cities, from Austin, San Francisco, and New York to Tokyo, Copenhagen, and San Sebastián, filterable by city, curator (Anthony Bourdain, Isaac's picks, top-rated on Google), and cuisine.",
+    "A curated map of where to eat across ten cities, from Austin and New York to Tokyo, Copenhagen, and San Sebastián, filterable by city, curator, and cuisine.",
   canonicalUrl: "/food-map",
   dateModified: "2026-10-25",
 });
