@@ -273,6 +273,42 @@ describe("getMBAJobsData", () => {
     await jest.advanceTimersByTimeAsync(8_000);
   });
 
+  it("answers a cold instance from a saved list under 30 minutes old without scanning", async () => {
+    jest.useFakeTimers();
+    installBoards({
+      [`${GREENHOUSE}/stripe/`]: () =>
+        json({ jobs: [greenhouseJob(7001, "MBA Product Intern")], meta: { total: 1 } }),
+    });
+    const warm = await getMBAJobsData();
+    expect(warm.body.jobs).toHaveLength(1);
+
+    // A second instance starts ten minutes after the first one saved its scan.
+    jest.advanceTimersByTime(10 * 60 * 1000);
+    startColdInstance();
+    mockFetch.mockClear();
+    mockWrite.mockClear();
+    installHangingFetch();
+    const pending = getMBAJobsData();
+    await jest.advanceTimersByTimeAsync(100);
+
+    expect(mockFetch).not.toHaveBeenCalled();
+    const cold = await pending;
+    expect(cold.isError).toBe(false);
+    expect(cold.isStale).toBeFalsy();
+    expect(cold.body.jobs).toEqual(warm.body.jobs);
+    expect(cold.body.fetchedAt).toBe(warm.body.fetchedAt);
+    expect(mockWrite).not.toHaveBeenCalled();
+
+    // The list is good until 30 minutes after it was fetched, not after this
+    // instance read it.
+    jest.advanceTimersByTime(21 * 60 * 1000);
+    const expired = getMBAJobsData();
+    await jest.advanceTimersByTimeAsync(5_000);
+    expect(mockFetch).toHaveBeenCalled();
+    expect((await expired).isStale).toBe(true);
+    await jest.advanceTimersByTimeAsync(8_000);
+  });
+
   it.each([undefined, ["stripe"]])("uses the saved board for prompt failures with filter %j", async (companies) => {
     jest.useFakeTimers();
     installBoards({

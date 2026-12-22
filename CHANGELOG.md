@@ -9,6 +9,8 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Give each Fundamentals of Agentic AI assignment its own write-up ([#727](https://github.com/IsaacAVazquez/Website/pull/727)).
 - Add the Catalog 97 design sync setup ([#729](https://github.com/IsaacAVazquez/Website/pull/729)).
 - Add a flight tracker with DOT flight history ([#728](https://github.com/IsaacAVazquez/Website/pull/728)).
+- Read polls from VoteHub's new API ([#731](https://github.com/IsaacAVazquez/Website/pull/731)).
+- Answer a cold job feed instance from a recent saved list ([#730](https://github.com/IsaacAVazquez/Website/pull/730)).
 
 ---
 

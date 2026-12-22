@@ -26,7 +26,13 @@ function poll(id: string, type: "approval" | "generic-ballot", day: number) {
 describe("buildPollingSnapshot", () => {
   const originalFetch = globalThis.fetch;
 
+  // The builder drops polls over a year old, so the clock sits near the rows.
+  beforeEach(() => {
+    jest.spyOn(Date, "now").mockReturnValue(Date.parse("2026-07-20T12:00:00.000Z"));
+  });
+
   afterEach(() => {
+    jest.restoreAllMocks();
     if (originalFetch) globalThis.fetch = originalFetch;
     else delete (globalThis as { fetch?: typeof fetch }).fetch;
   });
@@ -40,15 +46,15 @@ describe("buildPollingSnapshot", () => {
     );
     globalThis.fetch = jest.fn(async (input) => {
       const url = String(input);
+      const items = url.includes("poll_type=approval")
+        ? approval
+        : url.includes("poll_type=generic-ballot")
+          ? generic
+          : [];
       return {
         ok: true,
         status: 200,
-        json: async () =>
-          url.includes("poll_type=approval")
-            ? approval
-            : url.includes("poll_type=generic-ballot")
-              ? generic
-              : [],
+        json: async () => ({ items, total: items.length }),
       } as Response;
     }) as typeof fetch;
 
@@ -67,7 +73,7 @@ describe("buildPollingSnapshot", () => {
     globalThis.fetch = jest.fn(async () => ({
       ok: true,
       status: 200,
-      json: async () => [poll("one", "approval", 15)],
+      json: async () => ({ items: [poll("one", "approval", 15)], total: 1 }),
     }) as Response) as typeof fetch;
 
     await expect(buildPollingSnapshot()).rejects.toThrow(/too little usable data/i);

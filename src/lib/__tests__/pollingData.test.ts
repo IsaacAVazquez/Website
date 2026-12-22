@@ -12,24 +12,31 @@ import {
   votehubSenateRacePolls,
 } from "./fixtures/votehubRacePolls.fixture";
 
-function mockVoteHub(withRaces: boolean, moreSenateRows: unknown[] = []) {
+// Serves rows the way polling.votehub.com does, one page of { items, total }
+// at a time. It ignores any date or sample size filter, as the API does.
+function mockVoteHub(
+  withRaces: boolean,
+  { senate = [], approval = [] }: { senate?: unknown[]; approval?: unknown[] } = {},
+  pageSize = 500
+) {
   jest.spyOn(global, "fetch").mockImplementation(async (input) => {
-    const url = String(input);
-    if (url.includes("poll_type=approval")) return Response.json(votehubApprovalPolls);
-    if (url.includes("poll_type=generic-ballot")) return Response.json(votehubGenericBallotPolls);
-    if (!withRaces) return Response.json([]);
-    return Response.json(
-      url.includes("poll_type=us-senator")
-        ? [...votehubSenateRacePolls, ...moreSenateRows]
-        : votehubGovernorRacePolls
-    );
+    const { searchParams } = new URL(String(input));
+    const rows: Record<string, unknown[]> = {
+      approval: [...votehubApprovalPolls, ...approval],
+      "generic-ballot": votehubGenericBallotPolls,
+      "us-senator": withRaces ? [...votehubSenateRacePolls, ...senate] : [],
+      governor: withRaces ? votehubGovernorRacePolls : [],
+    };
+    const items = rows[searchParams.get("poll_type") ?? ""];
+    const offset = Number(searchParams.get("offset"));
+    return Response.json({ items: items.slice(offset, offset + pageSize), total: items.length });
   });
 }
 
 // Constructed in the fixture's shape: one pollster published RV and LV rows
-// for the same fielding, and the LV row carries no sample size. The dedupe
-// prefers the LV row, which the builder then rejects, so the race's newest
-// pair has no usable poll behind it.
+// for the same fielding, and the LV row carries no id. The dedupe prefers the
+// LV row, which the builder then rejects, so the race's newest pair has no
+// usable poll behind it.
 const ohioFielding = {
   poll_type: "us-senator",
   start_date: "2026-10-02",
@@ -44,7 +51,7 @@ const ohioFielding = {
 };
 const votehubShadowedOhioRows = [
   { ...ohioFielding, id: "us-202exa-rv", sample_size: 700, population: "rv" },
-  { ...ohioFielding, id: "us-202exa-lv", sample_size: null, population: "lv" },
+  { ...ohioFielding, sample_size: 700, population: "lv" },
 ];
 
 describe("buildPollingSnapshotData against VoteHub rows saved on 2026-09-27", () => {
@@ -73,6 +80,36 @@ describe("buildPollingSnapshotData against VoteHub rows saved on 2026-09-27", ()
     expect(newestPollDate(snapshot.genericBallotPolls)).toBe("2026-09-08");
   });
 
+  it("reads every page of a series", async () => {
+    const whole = await buildPollingSnapshotData();
+    mockVoteHub(false, {}, 2);
+
+    expect(await buildPollingSnapshotData()).toEqual(whole);
+  });
+
+  it("drops polls outside the date window or under the sample floor, which the API ignores", async () => {
+    const whole = await buildPollingSnapshotData();
+    const [row] = votehubApprovalPolls;
+    mockVoteHub(false, {
+      approval: [
+        { ...row, id: "old", start_date: "2025-09-01", end_date: "2025-09-05" },
+        { ...row, id: "small", pollster: "Small Sample", sample_size: 299 },
+        { ...row, id: "unsized", pollster: "No Sample Size", sample_size: null },
+      ],
+    });
+
+    expect(await buildPollingSnapshotData()).toEqual(whole);
+  });
+
+  it.each([
+    ["a bare list, the shape before the move", []],
+    ["a page that stops short of its total", { items: [], total: 5 }],
+  ])("throws on %s", async (_label, body) => {
+    jest.spyOn(global, "fetch").mockImplementation(async () => Response.json(body));
+
+    await expect(buildPollingSnapshotData()).rejects.toThrow(/unexpected payload/i);
+  });
+
   it("writes empty race lists when VoteHub has no race polls", async () => {
     const snapshot = await buildPollingSnapshotData();
 
@@ -93,16 +130,47 @@ describe("buildPollingSnapshotData against the Michigan race rows saved on 2026-
     jest.restoreAllMocks();
   });
 
-  it("asks VoteHub for both race offices over the last four months at the same sample floor", async () => {
+  it("drops a race poll filed under a state where its names are not running", async () => {
+    const whole = await buildPollingSnapshotData();
+    const [row] = votehubSenateRacePolls;
+    mockVoteHub(true, {
+      senate: [{ ...row, id: "misfiled", subject: "2026 New York", end_date: "2026-10-08" }],
+    });
+
+    expect((await buildPollingSnapshotData()).senateRaces).toEqual(whole.senateRaces);
+  });
+
+  it("reads a known misspelling as the same candidate", async () => {
+    const poll = { ...votehubSenateRacePolls[0], subject: "2026 Ohio", start_date: "2026-10-01" };
+    const answers = (name: string, pct: number) => [
+      { choice: "Sherrod Brown", pct: 48 },
+      { choice: name, pct },
+    ];
+    mockVoteHub(true, {
+      senate: [
+        { ...poll, id: "oh-1", end_date: "2026-10-05", answers: answers("John Husted", 44) },
+        { ...poll, id: "oh-2", end_date: "2026-10-04", answers: answers("Jon Husted", 46) },
+      ],
+    });
+
+    const ohio = (await buildPollingSnapshotData()).senateRaces.find((race) => race.id === "senate-oh");
+    expect(ohio?.pollCount).toBe(2);
+    expect(ohio?.candidates).toEqual([
+      { name: "Sherrod Brown", support: 48 },
+      { name: "Jon Husted", support: 45 },
+    ]);
+  });
+
+  it("asks VoteHub for both national series and both race offices", async () => {
     await buildPollingSnapshotData();
 
     const urls = (global.fetch as jest.Mock).mock.calls.map((call) => String(call[0]));
-    expect(urls).toContain(
-      "https://api.votehub.com/polls?poll_type=us-senator&from_date=2026-06-11&min_sample_size=300"
-    );
-    expect(urls).toContain(
-      "https://api.votehub.com/polls?poll_type=governor&from_date=2026-06-11&min_sample_size=300"
-    );
+    expect(urls).toEqual([
+      "https://polling.votehub.com/polls?poll_type=approval&subject=Donald+Trump&limit=500&offset=0",
+      "https://polling.votehub.com/polls?poll_type=generic-ballot&subject=2026&limit=500&offset=0",
+      "https://polling.votehub.com/polls?poll_type=us-senator&limit=500&offset=0",
+      "https://polling.votehub.com/polls?poll_type=governor&limit=500&offset=0",
+    ]);
   });
 
   it("averages the newest poll's two leading names over the polls that asked about both", async () => {
@@ -160,7 +228,7 @@ describe("buildPollingSnapshotData against the Michigan race rows saved on 2026-
   });
 
   it("leaves out a race with no usable poll behind its newest pair and builds the rest", async () => {
-    mockVoteHub(true, votehubShadowedOhioRows);
+    mockVoteHub(true, { senate: votehubShadowedOhioRows });
 
     const snapshot = await buildPollingSnapshotData();
 
