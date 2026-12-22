@@ -131,6 +131,9 @@ describe("Portfolio shell page semantics", () => {
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(WORK_LEAD_COUNT + 2);
     for (const project of CLASS_PROJECT_WRITE_UPS) {
       expect(hrefs).toContain(project.href);
+      for (const part of "parts" in project ? project.parts : []) {
+        expect(hrefs).toContain(part.href);
+      }
     }
     expect(hrefs).toContain("/writing/juno-mba-growth-internship");
     expect(hrefs).toContain("/writing/civitech-quality-and-product-work");
@@ -142,9 +145,14 @@ describe("Portfolio shell page semantics", () => {
   });
 
   // A renamed or deleted write-up would leave a class project card linking nowhere.
-  it("links every class project to a write-up that exists", () => {
-    for (const project of CLASS_PROJECT_WRITE_UPS) {
-      const slug = project.href.replace("/writing/", "");
+  it("links every class project and its parts to write-ups that exist", () => {
+    const hrefs = CLASS_PROJECT_WRITE_UPS.flatMap((project) => [
+      project.href,
+      ...("parts" in project ? project.parts.map((part) => part.href) : []),
+    ]);
+    expect(hrefs.length).toBeGreaterThan(CLASS_PROJECT_WRITE_UPS.length);
+    for (const href of hrefs) {
+      const slug = href.replace("/writing/", "");
       expect(fs.existsSync(path.join(process.cwd(), "content", "blog", `${slug}.mdx`))).toBe(true);
     }
   });

@@ -1,8 +1,8 @@
 ---
 title: "What I Built in Fundamentals of Agentic AI, From a Pac-Man Agent to an Offline Wiki"
-excerpt: "The first four assignments in Fundamentals of Agentic AI each had me run one idea end to end on my own laptop, from a networking tracker with row level security, to a Ms. Pac-Man agent, to a small language model, to a wiki I can question with the Wi-Fi off."
+excerpt: "Fundamentals of Agentic AI had me build five things end to end on my own laptop, from a networking tracker with row level security, to a Ms. Pac-Man agent, to a small language model, to a wiki I can question offline, to a review pipeline over 660,622 Spotify reviews."
 publishedAt: "2026-12-20"
-updatedAt: "2026-12-20"
+updatedAt: "2026-12-21"
 category: "Agentic AI"
 tags: ["Agentic AI", "Class Project", "Reinforcement Learning", "Language Models", "Local LLM", "Berkeley Haas"]
 featured: false
@@ -16,27 +16,35 @@ cta:
   href: "/portfolio"
   actionLabel: "Open the work page"
 seo:
-  title: "Fundamentals of Agentic AI, Four Assignments"
-  description: "A networking tracker with row level security, a Ms. Pac-Man agent, a small nanoGPT, and an offline wiki on a local Gemma model, each run on a laptop."
-  keywords: ["agentic AI coursework", "Deep Q-Network Ms. Pac-Man", "nanoGPT training", "local LLM Ollama", "row level security", "Berkeley agentic AI class"]
+  title: "Fundamentals of Agentic AI, Five Assignments"
+  description: "The five things I built in Fundamentals of Agentic AI at Berkeley, from a secure web app to a multi-agent pipeline, each with its own write-up."
+  keywords: ["agentic AI coursework", "Deep Q-Network Ms. Pac-Man", "nanoGPT training", "local LLM Ollama", "multi agent pipeline", "Berkeley agentic AI class"]
 ---
 
 # What I Built in Fundamentals of Agentic AI, From a Pac-Man Agent to an Offline Wiki
 
-I took Fundamentals of Agentic AI at Berkeley in the fall of 2026 as part of the Haas AI for Business certificate I'm doing alongside the MBA. Each of the first four assignments took one idea from the course and had me run it end to end on my own laptop, and the fifth was the capstone, which I wrote up separately as [the Spotify review pipeline](/writing/spotify-review-insight-pipeline). All five live in one [GitHub repository](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI), and every folder has a README that says what I expected before each run and what actually happened, plus a plain-language explainer of the code for someone who doesn't write it.
+I took Fundamentals of Agentic AI at Berkeley in the fall of 2026, taught by Alexandre Mas and Pepe Alonso, as part of the Haas AI for Business certificate I'm doing alongside the MBA. It ran seven weeks, from code and software systems, to machine learning and transformers, to retrieval, production LLMs and multi-agent systems, and each of its five assignments had me build one of those ideas end to end on my own laptop and then show my evidence. All five live in one [GitHub repository](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI), and every folder has a README that says what I expected before each run and what actually happened, plus a plain-language explainer of the code for someone who doesn't write it. Each assignment has its own write-up here too.
 
-## A networking tracker where the database enforces privacy
+## A networking tracker where the database keeps each list private
 
-The first assignment is a [networking tracker](https://networking-tracker-lyart.vercel.app) for keeping a private list of the people I want to stay connected with at Berkeley, with a name, company, role, where we met, a note and a priority for each person. It runs on Next.js with Neon Postgres, managed Better Auth and the Neon Data API. Every account sees only its own contacts, and that promise is enforced inside Postgres with row level security, so a bug in the app code still can't show one person's list to someone else.
+[The first assignment](/writing/networking-tracker-row-level-security) is a [networking tracker](https://networking-tracker-lyart.vercel.app) for keeping a private list of the people I want to stay connected with, on Next.js, Neon Postgres, managed Better Auth and the Neon Data API. Row level security inside Postgres keeps each account's contacts private, and I proved it with a script that skipped the UI and attacked each account from the other.
 
 ## A Ms. Pac-Man agent and the checkpoint I almost missed
 
-The second assignment is the course's Deep Q-Network notebook for Ms. Pac-Man, which I ran on my laptop with 10% exploration and a learning rate of 0.0001. My first run trained for 500 games and ended with an agent that averaged 400 on five evaluation games, worse than the 492 the untrained network scored. Before accepting that, I replayed every checkpoint the run had saved on games the notebook never plays, and the agent saved after 450 games turned out to be far better than the one the run ended with. So I reran the notebook for 450 games, and that agent averaged 946 against the same 492 baseline. I think the lesson there carries well beyond games, since the last model a run produces isn't automatically the best one it produced.
+[The second assignment](/writing/ms-pacman-dqn-checkpoint) is the course's Deep Q-Network for Ms. Pac-Man. My 500-game run ended at an average of 400, worse than the untrained network's 492, so I replayed all 20 saved checkpoints on games the notebook never plays, found the one at 450 games was far better, and reran for 450 games to get an agent that averaged 946.
 
 ## A small language model, taught on purpose
 
-The third assignment is the course's word-token nanoGPT, a two-block, four-head transformer with a 48-token context, trained on my laptop's CPU and scored on the course's 48 fixed language tests before and after each run. I trained it twice, once on the classroom corpus and once with four teaching files I generated for grammar, opposites, negation and reference, which were skills the classroom sentences never touched. In the starter run every one of those extension tests was unscorable, since the scorer refuses any case with a word outside the model's vocabulary, so the second run was as much about getting the model to a point where it could be tested as about making it smarter.
+[The third assignment](/writing/teaching-a-tiny-nanogpt) is a word-token nanoGPT trained on my laptop's CPU. I wrote 2,215 teaching passages for grammar, opposites, negation and reference, which took it from 20 to 35 of the course's 48 language tests, and then wrote 17 probes of my own that showed some of its passes came from shortcuts, like answering milk whatever the story said.
 
 ## A wiki I can question with the Wi-Fi off
 
-The fourth assignment is a command-line program called `wiki`, written in Python with nothing but the standard library at runtime. It turns my own write-ups from this course into a linked Obsidian vault, retrieves passages with BM25, and answers questions about them with citations through a Gemma 4 model running locally in Ollama. It has a chat mode, a cited ask mode, a search mode and an ingest step that writes the wiki pages, and I recorded the graded run on the evening of September 29 with the Wi-Fi turned off. It's my coursework memory, so I can ask what learning rate I used for the Pac-Man agent and get an answer that points back into my own README.
+[The fourth assignment](/writing/offline-personal-wiki-local-gemma) is a command-line wiki in plain Python that turns my own course write-ups into a linked Obsidian vault and answers questions about them with citations, through a Gemma 4 model running locally in Ollama. I wrote its four test questions before the retrieval code existed, and the recorded run with the Wi-Fi off passed three of them and gave a partial answer on the fourth.
+
+## A review pipeline over 660,622 Spotify reviews
+
+[The capstone](/writing/spotify-review-insight-pipeline) labels 660,622 Spotify app store reviews with Claude, checks them with a blind verifier, ranks the product issues in plain code, and writes a decision memo where every number traces back to a saved calculation. It recommended fixing playback controls that broke after recent updates, and it says plainly that the gap to second place is small.
+
+## The thread through all five
+
+Looking back, the habit each assignment drilled was the same one, which is to decide what would count as evidence before running anything and to keep the check separate from the thing being checked. The database checks the app, the fresh games check the leaderboard, the probes check the test suite, the question file sits outside the wiki, and the verifier never sees the first labels.

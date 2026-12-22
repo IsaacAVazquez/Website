@@ -1,0 +1,48 @@
+---
+title: "Teaching a Tiny Language Model Four New Skills, and Catching Its Shortcuts"
+excerpt: "For the third assignment in Fundamentals of Agentic AI I trained a small word-token nanoGPT on a laptop CPU, wrote 2,215 teaching passages for grammar, opposites, negation and reference, and took the model from 20 to 35 of the course's 48 language tests, then wrote probes to see whether it was reading or guessing."
+publishedAt: "2026-12-21"
+updatedAt: "2026-12-21"
+category: "Agentic AI"
+tags: ["Agentic AI", "Class Project", "Language Models", "nanoGPT", "LLM Evaluation", "Training Data"]
+featured: false
+cluster: "Agentic AI"
+author: "Isaac Vazquez"
+coverImage: "/writing/teaching-a-tiny-nanogpt/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "Teaching a Tiny nanoGPT Four New Skills"
+  description: "How 2,215 generated teaching passages took a small nanoGPT from 20 to 35 of 48 language tests, and how probes caught the shortcuts behind some passes."
+  keywords: ["nanoGPT training", "small language model evaluation", "training data for LLMs", "eval leakage", "agentic AI class project", "language model shortcuts"]
+---
+
+# Teaching a Tiny Language Model Four New Skills, and Catching Its Shortcuts
+
+The third assignment in Fundamentals of Agentic AI was the course's word-token nanoGPT notebook, a two-block, four-head transformer with 64-number embeddings and a 48-token context, trained on my laptop's CPU and scored on 48 fixed language tests. The brief asked for two experiments on the same tests, and I ran a third. It's one of [five pieces of work from the course](/writing/fundamentals-of-agentic-ai-coursework), and the notebooks, corpus, results and an embedding viewer are on [GitHub](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI).
+
+## The starter run
+
+The first experiment trained on the course's classroom corpus for 3,000 steps at a learning rate of 0.001. The trained model got 20 of the 48 tests right, and 24 of the 48 couldn't be scored at all, because the scorer refuses any test whose words aren't in the model's vocabulary, and the 24 extension tests cover eight skills the classroom sentences never touch. Its weights came out identical to the course's published reference model, which I checked by hash, so I knew the setup matched before I changed anything.
+
+## What I added
+
+I picked four of the eight extension skills to teach, grammar, opposites, negation and reference, because they can be taught with short sentences and because they sit at different distances from what the starter corpus already did. Grammar is agreement between neighboring words, which a next-word model picks up first, and reference means carrying a name or a fact from one sentence of a story into the next.
+
+Each skill got one file, written by a deterministic script from word lists and sentence frames, the same way the notebook builds its classroom sentences, so there are no permission questions about the text. The stories are written with no space after the periods inside them, on purpose, since the notebook splits passages at a period followed by whitespace, and a normally written three-sentence story would become three one-sentence passages that never show the model a period followed by more words. The files added 2,215 passages, which took the corpus to 6,807 unique passages and the vocabulary to 427 tokens, still with no unknown words in either split.
+
+Trained the same way, the new model got 35 of 48, with 12 more tests now scorable. An optional third run doubled the steps to 6,000 and got all 12 of the extension tests in the four skills I taught but lost 1 of the 8 new phrasings of the starter patterns, for 35 of 48 again, and I read that with the caveat that each budget was trained once on one seed.
+
+## Keeping the tests out of training
+
+My teaching files went through three versions in two days. The first refused anything close to a test story, and the second added a filter that removed 58 more lines out of worry about the brief's leakage penalty. Then the instructor clarified in class on September 22 that the one thing that must stay out of the corpus is the eval questions themselves, so the final files drop only lines that contain a test prompt, and the notebook checks every passage again before training. All three versions are in the repository's history, which I think is worth more than a clean story about getting it right the first time.
+
+## Catching the shortcuts
+
+A right answer on a four-choice test is a narrow thing, so after training I wrote 17 probes of my own, which never trained anything, to ask whether the model was reading the story or guessing. At 3,000 steps colors and doors followed the story, but foods and names didn't. The model answered milk for what someone bought whether the story said rice or bread, so one of its passing tests came from a favorite word, and in the gave-and-received stories it often picked the second name whatever the question asked. At 6,000 steps all 17 probes passed and the answers moved with the story at high confidence.
+
+The limitation I'd point to is exactly that, a passing score can come from a shortcut, and a multiple-choice suite on its own can't tell the difference. The next experiment I'd run teaches the remaining four skills the same way, and this time I'd write the flipped-story probes before training, not after.

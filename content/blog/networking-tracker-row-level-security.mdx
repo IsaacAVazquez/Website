@@ -1,0 +1,44 @@
+---
+title: "A Networking Tracker Where the Database Keeps Each List Private"
+excerpt: "For the first assignment in Fundamentals of Agentic AI I built a private networking tracker on Next.js and Neon Postgres, where row level security in the database, not the app, keeps one person's contacts away from everyone else, and I proved it by attacking it from a second account."
+publishedAt: "2026-12-21"
+updatedAt: "2026-12-21"
+category: "Agentic AI"
+tags: ["Agentic AI", "Class Project", "Next.js", "Postgres", "Row Level Security", "Security"]
+featured: false
+cluster: "Agentic AI"
+author: "Isaac Vazquez"
+coverImage: "/writing/networking-tracker-row-level-security/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "A Networking Tracker With Row Level Security"
+  description: "A private contact tracker on Next.js and Neon Postgres where row level security keeps each list private, tested by attacking it from a second account."
+  keywords: ["row level security Postgres", "Neon Data API", "Next.js Neon auth", "networking tracker app", "agentic AI class project", "Better Auth"]
+---
+
+# A Networking Tracker Where the Database Keeps Each List Private
+
+The first assignment in Fundamentals of Agentic AI, which I took at Berkeley in the fall of 2026, was to ship a small web app with real accounts, real data and a security promise I could prove. I built a [networking tracker](https://networking-tracker-lyart.vercel.app) for keeping a private list of the people I want to stay connected with at Berkeley, with a name, company, role, where we met, a note and a priority of high, medium or low for each person. It's one of [five pieces of work from the course](/writing/fundamentals-of-agentic-ai-coursework), and the code is on [GitHub](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI).
+
+## Putting the trust boundary in the database
+
+The app runs on Next.js 16 on Vercel, with shadcn/ui components on Tailwind, Neon Postgres for the data, Neon's managed Better Auth for sessions, and the Neon Data API, which exposes the contacts table over HTTPS so the browser can call it directly. I picked that shape because it puts the trust boundary in the database, which is where the assignment wanted it, and because the deployed app never holds a Postgres connection string at all. The Vercel project has three environment variables, the two public Neon URLs and a cookie secret, and no `DATABASE_URL`, since nothing in the running app opens a database connection.
+
+When the browser needs contacts, it asks its own server for a short-lived token, and the server gets that token from Neon Auth using a session cookie I rewrite to be first-party, HttpOnly and signed with a secret only the server knows. The browser then sends the token with every request to the Data API. Postgres fills in each row's owner from that token, so the app never sends a user id, and row level security only lets a request read or change rows whose owner matches the token. A blank name or a priority outside high, medium and low fails in the form, and if someone skips the form, it fails again at the database through check constraints.
+
+## Proving it from a second account
+
+The part of this assignment I'm proudest of is the evidence. A screenshot of an empty list on a second account only shows that the UI filtered something, so on the evening of September 13 I ran a script against the live site that skipped the UI entirely. User A, the review account behind the walkthrough, owned four contacts, and User B, a fresh test account, owned one. Each one signed in through the app's own auth route, traded the session for a token, and then went straight to the Data API to try to read, change, delete and plant rows belonging to the other, in both directions. Reading the other account's rows came back as an empty array, and the rename and delete attempts reported zero affected rows, because row level security filters rows silently. Planting a row under the other account's id, or handing your own row to the other account, failed loudly with a Postgres permission error, and the blank name and bad priority failed with a check-constraint error, which is the database itself saying no.
+
+Five automated tests cover the validator and the database rules, and the README maps each of the assignment's seven required pieces of evidence to a file, a screenshot or that transcript, which made the grading conversation short.
+
+## What I'd fix next
+
+I wrote the limits down in the README because I think they matter as much as the features. There's no email verification and no password reset, so a typo at sign-up creates an account nobody can recover. Sorting and filtering happen in the browser over the full list, which is fine for a personal contact list but would need server-side ordering past a few thousand rows. And a session is cached in a signed cookie for up to five minutes, so signing out in one browser doesn't instantly sign out another.
+
+The reason this assignment opened an agentic AI course, I think, is that every agent I built after it inherits the same question, which is what it's allowed to touch and who enforces that, and the answer I'd give now is that the rule should live as close to the data as possible.

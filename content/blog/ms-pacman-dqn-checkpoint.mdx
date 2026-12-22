@@ -1,0 +1,48 @@
+---
+title: "My Ms. Pac-Man Agent Got Worse, Until I Checked Its Checkpoints"
+excerpt: "For the second assignment in Fundamentals of Agentic AI I trained the course's Deep Q-Network on Ms. Pac-Man. The 500-game run ended worse than the untrained network, and replaying every saved checkpoint found the agent at 450 games that more than doubled it."
+publishedAt: "2026-12-21"
+updatedAt: "2026-12-21"
+category: "Agentic AI"
+tags: ["Agentic AI", "Class Project", "Reinforcement Learning", "Deep Q-Network", "PyTorch", "Model Evaluation"]
+featured: false
+cluster: "Agentic AI"
+author: "Isaac Vazquez"
+coverImage: "/writing/ms-pacman-dqn-checkpoint/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "A Ms. Pac-Man DQN and Its Best Checkpoint"
+  description: "How a 500-game Ms. Pac-Man DQN run ended worse than untrained, and how replaying every checkpoint found an agent averaging 946 against 492."
+  keywords: ["Deep Q-Network Ms. Pac-Man", "reinforcement learning checkpoint selection", "DQN training results", "agentic AI class project", "PyTorch MPS training", "model evaluation"]
+---
+
+# My Ms. Pac-Man Agent Got Worse, Until I Checked Its Checkpoints
+
+The second assignment in Fundamentals of Agentic AI was to train the course's Deep Q-Network notebook on Ms. Pac-Man, change three settings with a reason for each, write down what I expected before every run, and then report what actually happened. I ran it on my own laptop, an Apple M4 Pro with 12 CPU cores and 24 GB of memory, where the notebook trained on the Apple GPU. It's one of [five pieces of work from the course](/writing/fundamentals-of-agentic-ai-coursework), and the notebook, results and gameplay GIFs are on [GitHub](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI).
+
+## What the agent sees and learns
+
+The agent doesn't see the game the way I do. Each observation is the last four screens, shrunk to 84 by 84 pixels in grayscale and stacked, because one still frame shows where everything is but not which way anything is moving. Every four frames it picks one of nine joystick moves, and what it learns is an estimate of how many future points each move leads to from what it's looking at. Rewards are clipped to plus or minus one for learning, so a ghost teaches it no more than a pellet does, and it learns from random batches out of a replay memory of the last 5,000 decisions.
+
+I set exploration to 10%, down from the starting 20%, so practice sits closer to the way the agent gets scored, which uses 5% random moves. I kept the learning rate at 0.0001, the notebook's reference value, since with a memory that small I wanted steady updates more than fast ones. And I raised training from 100 games to 500.
+
+## The run that got worse
+
+Before the first run I expected a clear gain over the untrained network, which averaged 492 on the five scoring games, with a lot of swing from game to game. It trained for 500 games in about 14 minutes, and the final agent averaged 400, worse than doing nothing.
+
+Five games can't tell a 92-point drop from noise, so I wrote a script that replays saved agents on games the notebook never uses for training or scoring, reusing the notebook's own game and network code. Over 30 of those games the untrained network averaged 449, and the run's 20 checkpoints ranged from 418 to 1,182, rising and falling with no steady trend. The best was the one saved after 450 games. Picking the best of 20 noisy averages tends to flatter the winner, so I tested it again on 50 more fresh games, where it averaged 1,033 against 454 for the untrained network and won 37 of the 50.
+
+## The final run
+
+I reran the notebook for 450 games with nothing else changed, after writing down that I expected something near 1,033 but wouldn't be surprised by anything from about 500 to 1,500, since five games is a small sample. The final agent averaged 946 on the five scoring games against the same 492 baseline, with two games over 1,600 and two below the untrained network's score on the same game.
+
+## What I took from it
+
+The limitation I saw most clearly is that the agent never settled on a way of playing, so where a run happens to stop decides most of the result. My guess at the cause is the small replay memory, which holds only about eight games at this agent's pace. The next experiment I proposed halves the learning rate and judges it by whether the checkpoints swing less, not by one lucky final score.
+
+I think the lesson carries well past games. The last model a run produces isn't automatically the best one it produced, and a five-game leaderboard is a weak instrument for telling them apart, which is the same thing I'd want a product team to remember before shipping whatever a training job happened to end on.

@@ -41,6 +41,8 @@ const CAREER_WRITE_UPS = [
 /*
  * Class projects from the MBA, each with its own write-up. Copy is the
  * excerpt of each write-up, so the card and the article say the same thing.
+ * A card with `parts` also links the write-ups that hang off its article, the
+ * way the Fundamentals of Agentic AI overview links each assignment.
  */
 export const CLASS_PROJECT_WRITE_UPS = [
   {
@@ -60,12 +62,18 @@ export const CLASS_PROJECT_WRITE_UPS = [
       "For my Fundamentals of Agentic AI capstone I built a Python pipeline that labels 660,622 Spotify app store reviews with Claude, ranks the product issues in plain code, and writes a decision memo where every number traces back to a saved calculation.",
   },
   {
-    title: "Agentic AI coursework",
-    course: "Fundamentals of Agentic AI, four assignments",
+    title: "Fundamentals of Agentic AI",
+    course: "Fundamentals of Agentic AI, all five assignments",
     when: "Fall 2026",
     href: "/writing/fundamentals-of-agentic-ai-coursework",
     summary:
-      "The first four assignments in Fundamentals of Agentic AI each had me run one idea end to end on my own laptop, from a networking tracker with row level security, to a Ms. Pac-Man agent, to a small language model, to a wiki I can question with the Wi-Fi off.",
+      "Fundamentals of Agentic AI had me build five things end to end on my own laptop, from a networking tracker with row level security, to a Ms. Pac-Man agent, to a small language model, to a wiki I can question offline, to a review pipeline over 660,622 Spotify reviews.",
+    parts: [
+      { label: "Networking tracker", href: "/writing/networking-tracker-row-level-security" },
+      { label: "Ms. Pac-Man agent", href: "/writing/ms-pacman-dqn-checkpoint" },
+      { label: "Small language model", href: "/writing/teaching-a-tiny-nanogpt" },
+      { label: "Offline wiki", href: "/writing/offline-personal-wiki-local-gemma" },
+    ],
   },
   {
     title: "Verdant outreach console",
@@ -247,6 +255,36 @@ export function Catalog97Portfolio({ projects }: Catalog97PortfolioProps) {
                 >
                   <span>{project.course}</span>
                 </p>
+                {"parts" in project ? (
+                  <ul
+                    aria-label={`${project.title} write-ups`}
+                    className="c97-meta"
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      columnGap: "var(--c97-sp-3)",
+                      marginTop: "var(--c97-sp-1)",
+                      listStyle: "none",
+                      padding: 0,
+                    }}
+                  >
+                    {project.parts.map((part) => (
+                      <li key={part.href}>
+                        <Link
+                          href={part.href}
+                          className="c97-link"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            minHeight: "44px",
+                          }}
+                        >
+                          {part.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
               <div className="c97-kicker c97-tabular">{project.when}</div>
             </article>
