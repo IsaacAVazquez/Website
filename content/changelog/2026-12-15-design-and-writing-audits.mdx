@@ -1,0 +1,16 @@
+---
+title: A design audit of every route, a writing audit of every post, and a job feed that fits its time limit
+publishedAt: "2026-12-15"
+category: Fix
+summary: A December design audit fixed 148 problems across all 64 routes, a writing audit applied 500 fixes to the posts and site copy, the job feed refresh fits inside Netlify's time limit again, and Interchange IQ checks a quote against a real statement.
+tags:
+  - design
+  - writing
+  - fixes
+---
+
+On December 14 I fixed the job feed on the [job search tracker](/mba-internship-notifications), which had been stuck on its December 7 copy. Netlify ends a function at 30 seconds, and the refresh was using all 30 decoding about 100 MB of job descriptions. It keeps the first 1,200 characters of each one now and settles in about 20 seconds, with the same 2,453 jobs. The same change fixed the fantasy rankings refresh, which had failed every day since November 25. The ADP feed thinned out after draft season, so the ADP step passed its own 80% checks, and then the build rejected the board because ADP covered less than 90% of the top 150 players, which also left the per-game scoring stuck at Week 11, though the site kept showing the last good rankings. The ADP step now uses the build's check and keeps the previous board, and the goals strip on the [Premier League](/premier-league) and [La Liga](/la-liga) pages no longer scrolls sideways on narrow phones.
+
+On December 15 the design audit I ran on December 10 went in. It covered all 64 routes at phone and desktop sizes in both themes and found 239 problems, 14 of them rated top priority, and 148 are fixed and 6 fixed in part, with the rest written up for me to decide. Site search needs every word of a query to match now, article tables scroll with the keyboard, the personal tools confirm every delete, MLB has an off-season state, and on thirteen pages the Back button no longer bounces you to the state you just left. Two top-priority problems in the fantasy football models were left for their own changes.
+
+The writing audit went in the same day. It read all 258 posts, this changelog, and the site copy against my writing rules, and on December 11 I approved 500 confirmed findings, 230 on voice, 225 on accuracy, and 45 on mechanics, across 175 posts, 18 changelog entries, and 38 source files. Of the accuracy fixes, 122 correct what a post says one of my tools does. [Interchange IQ](/fintech-tools/interchange-iq) also got a statement check that day, where you enter one month of sales and fees from your statement and a competing quote, flat rate or interchange plus, and it shows what the quote would have cost on the same sales, in whole cents, with nothing stored or sent.
