@@ -58,7 +58,7 @@ Subsystem references (current):
 - `ARTICLE_IMAGE_WORKFLOW.md` - blog cover-image plan, the fetch builder, and the writing-time step
 - `EASTER_EGGS.md` - every easter egg on the site, with its trigger, what it shows, and its code
 - `JOB_SEARCH_PRIVATE_DATA.md` - private job-search pipeline contract, local directory structure (`private/job-search/`), ATS candidates extraction script, and development sync route
-- `TODO.md` - open items that need Isaac or a scheduled run, each with why it is blocked
+- `TODO.md` - the one list of open work, meaning what needs Isaac or a scheduled run, each with why it is open
 
 ---
 
@@ -91,11 +91,11 @@ Dated audits and research dossiers. Each one is a point-in-time snapshot rather 
 
 - `DESIGN_AUDIT_2026-06.md` (the audit `../DESIGN_CHECKLIST.md` is derived from)
 - `DESIGN_REVIEW_2026-07.md`
-- `DESIGN_AUDIT_2026-12-10.md` (every route in a browser, 239 findings with 14 rated P1, 136 fixed on the audit's branch, and the 103 items left open)
+- `DESIGN_AUDIT_2026-12-10.md` (every route in a browser, 239 findings with 14 rated P1, 148 fixed on the audit's branch, and the 88 items left open, which `TODO.md` points at)
 - `codebase-audit-2026-10-02.md` (code correctness, security, persistence, and publication audit with verified repairs)
 - `PROJECT_AUDIT_2026-10-12.md` (37 project surfaces checked after #595, with ten verified issues, nine of them fixed in #596 and the tenth, the Interchange IQ payment channel comparison, on 2026-10-22)
 - `REPOSITORY_AUDIT_2026-11-03.md` (the whole repository at f591b5fff plus the project tools branch, 720 verified findings with 9 rated P1)
-- `REPOSITORY_REVIEW_2026-10-14.md` (five more findings from a second look at the October 7 to 12 changes, with the job search and empty-query fixes merged, two left out because main already handled them, and three smaller problems still open)
+- `REPOSITORY_REVIEW_2026-10-14.md` (five more findings from a second look at the October 7 to 12 changes, with the job search and empty-query fixes merged, two left out because main already handled them, and three smaller problems fixed later in #700 and #705)
 - `accessibility-audit-2026-06.md`
 - `research/world-cup-2026-top-ten.md` (the World Cup 2026 contender dossier, compiled 2026-06-08)
 - `research/world-cup-2026-rerank-template.md` (the template and cadence plan for re-ranking the field as the tournament played out)
