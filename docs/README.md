@@ -2,7 +2,7 @@
 
 Current map of tracked Markdown documentation.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-22
 
 Tracked Markdown audit scope: `git ls-files -- '*.md' '*.mdx'` returned 438 tracked files on 2026-11-02, split across `content/blog/` (249 live articles), `content/changelog/` (59), `docs/` (55), `.impeccable/surfaces/` (51), the repository root (23), and one asset note under `public/` that was deleted on 2026-12-09. `ds-bundle/` is gitignored and not tracked. Only the root and `docs/` files are website documentation, so the working set this index governs is 78 files. On 2026-09-30 the same command returned 621. The cleanups of 2026-10-01 and 2026-10-02 then deleted old docs and the historical `content/` snapshots, and untracked `.agents/` and the Impeccable critique output. Re-run the command rather than trusting these numbers.
 
@@ -17,6 +17,7 @@ Start here for live implementation and agent context:
 - `../AGENTS.md`
 - `../CLAUDE.md`
 - `../README.md`
+- `REPOSITORY_GUIDE.md` (every surface, route, command, and environment variable, moved out of the root README on 2026-12-22)
 - `../PAGES.md`
 - `../COMPONENTS.md`
 - `../ARCHITECTURE.md`
