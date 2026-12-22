@@ -369,6 +369,10 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   { slug: "spotify-review-insight-pipeline", strategy: "editorial-card", reason: CLASS_PROJECT },
   { slug: "fundamentals-of-agentic-ai-coursework", strategy: "editorial-card", reason: CLASS_PROJECT },
   { slug: "verdant-proactive-outreach-console", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "networking-tracker-row-level-security", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "ms-pacman-dqn-checkpoint", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "teaching-a-tiny-nanogpt", strategy: "editorial-card", reason: CLASS_PROJECT },
+  { slug: "offline-personal-wiki-local-gemma", strategy: "editorial-card", reason: CLASS_PROJECT },
 
   // Company series, October 2025 to September 2026 (Anthropic, Apple, Microsoft)
   { slug: "anthropic-agent-skills-written-procedures-platform-bet", strategy: "editorial-card", reason: COMPANY_SERIES },

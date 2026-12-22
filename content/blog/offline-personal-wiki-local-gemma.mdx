@@ -1,0 +1,48 @@
+---
+title: "A Personal Wiki I Can Question With the Wi-Fi Off"
+excerpt: "For the fourth assignment in Fundamentals of Agentic AI I built a command-line wiki in plain Python that turns my own course write-ups into a linked Obsidian vault and answers questions about them with citations, through a Gemma 4 model running on my laptop with no internet."
+publishedAt: "2026-12-21"
+updatedAt: "2026-12-21"
+category: "Agentic AI"
+tags: ["Agentic AI", "Class Project", "Local LLM", "Retrieval", "Ollama", "Obsidian"]
+featured: false
+cluster: "Agentic AI"
+author: "Isaac Vazquez"
+coverImage: "/writing/offline-personal-wiki-local-gemma/opengraph-image"
+cta:
+  eyebrow: "More work"
+  title: "See the rest of the work"
+  description: "The work page has the projects I would show first, the class projects, and the two jobs the product work came from."
+  href: "/portfolio"
+  actionLabel: "Open the work page"
+seo:
+  title: "An Offline Personal Wiki on a Local Gemma"
+  description: "A Python wiki that turns my course notes into an Obsidian vault and answers cited questions through a local Gemma 4 model, recorded with the Wi-Fi off."
+  keywords: ["local LLM personal wiki", "Ollama Gemma 4", "BM25 retrieval", "Obsidian vault AI", "offline RAG", "agentic AI class project"]
+---
+
+# A Personal Wiki I Can Question With the Wi-Fi Off
+
+The fourth assignment in Fundamentals of Agentic AI was to build a personal knowledge tool that runs on a local model, and to prove it works offline. I built `wiki`, a command-line program and the harness behind it, written in Python with nothing but the standard library at runtime, that turns four of my own course write-ups into a linked Obsidian wiki and lets me talk to it through a Gemma model running on my laptop in Ollama. It's one of [five pieces of work from the course](/writing/fundamentals-of-agentic-ai-coursework), and the code and every run's evidence are on [GitHub](https://github.com/IsaacAVazquez/Fundamentals-of-Agentic-AI).
+
+## Four commands
+
+`wiki chat` is an assistant with a persona and conversation memory that looks things up in the notes only when a turn needs them. `wiki ask` gives a standalone answer with numbered citations, or a single line starting "Insufficient evidence" when the notes don't contain the answer. `wiki search` shows the matching original passages without calling the model at all, and `wiki ingest` has the model plan and write the wiki pages, while the harness names them, links them, and keeps the index and source catalog current.
+
+## Keyword search on purpose
+
+Retrieval is my own BM25 index over passages cut at headings, from both the raw sources and the generated notes, with the file path, heading and line numbers kept on every passage so a citation can be opened and checked. The class notes made the point that at personal-wiki scale a vector database is overkill, and keyword search with stemming and heading boosts was enough to put the right section on top for most of my questions. The one addition is a small synonym map, so "machine" also reaches "laptop" and "GPU" also reaches "MPS", which is written down in the code where anyone reading it can see it.
+
+I ran Gemma 4 E4B as the default and the smaller E2B as the comparison. On 24 GB of memory the 26B model would have fit, but it would have left too little room for the context window and everything else on the laptop, and four documents didn't earn that. Answers on E4B came back in about six seconds at around 54 tokens a second.
+
+## Four test questions, written first
+
+I wrote the questions, the expected sources and the expected behavior before the retrieval code existed, and kept that file outside the vault so the harness could never retrieve its own answer key. One asked what hardware my language model trained on, one asked why my last Ms. Pac-Man run stopped at fewer games, in words that don't appear in the source, one needed two sources at once, and one asked for my grade on an assignment, which no note states.
+
+The recorded run, on the evening of September 29 with the Wi-Fi off, passed three of the four. The hardware and paraphrase questions came back with cited, correct answers, and the grade question came back as one line of "Insufficient evidence" with no citation, which is what it should do. The two-source question was a partial answer. The passage that said Assignment 2 used the Apple GPU was the first one sent, and E4B still wrote that the passages didn't say, while E2B got it right on the same passages. At the start and end of the recording the harness tried to reach two public addresses and a website and confirmed it couldn't, and every step runs as its own process started after the Wi-Fi went off.
+
+## What I'd try next
+
+The limitation I already knew about is the paraphrase gap in keyword search, and my synonym map patches two words, which isn't a method. The first improvement I'd try is hybrid retrieval, adding a small local embedding model through the same Ollama server and merging the two rankings, then rerunning the same four questions so the evidence shows what changed.
+
+It works as a memory for my coursework, so I can ask what learning rate I used for the Pac-Man agent and get an answer that points back into my own README, and I think that's the most useful kind of AI tool, one whose every answer I can check.
