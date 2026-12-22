@@ -1,0 +1,16 @@
+---
+title: Less JavaScript on first load, routes lined up with the header, and the data lanes fixed
+publishedAt: "2026-09-29"
+category: Update
+summary: The JavaScript each route loads for itself dropped 38.8% across 64 pages, 23 dashboard pages are kept at Netlify's CDN, every route lines up with the header from a phone to a big monitor, and the data audit's fixes reached every refresh lane.
+tags:
+  - performance
+  - design
+  - reliability
+---
+
+I went looking for places where the site does more work than it needs to. Across the 64 page routes, the JavaScript each route's own components load, leaving out the framework itself, went from 1,644,507 gzip bytes to 1,007,068, measured on one production build before the change and one after, which is 38.8% less. Most of that came from three places, since framer-motion was in the first load of 12 routes and is now in one, tailwind-merge sat in the shell every route loads and is now only on the 12 routes that call it, and the drawers and the investments research workspace now load after the page does. Netlify's CDN also keeps 23 dashboard pages for six hours now. On the deploy preview that made `/mlb` much faster than production's renders when an edge node already had the page, at 0.04 s, and a little faster when the request had to go back to Netlify's durable cache.
+
+I also measured all 62 public routes at twelve widths, from a 320px phone to a 2560px monitor. The four dense tools ran wider than the header, so at 1920 the trade calculator's title started 268px left of the wordmark, and on those pages the header, the page, and the footer now widen to 1376px together. Along the way I found 240 spacing classes that never rendered because a Catalog 97 class overrode them, which left kickers touching their headings and filters flush against their tables.
+
+The fixes from the September 27 and 28 data source audit went out on September 29 as well, covering every refresh lane, from golf, where a Presidents Cup week now reads as no individual event instead of failing the refresh, to investments, fantasy, the sports leagues, and the job feed. The largest was that since July 20 every read and write to the Netlify Blob stores, where the site keeps saved copies of its live data, had done nothing in production, because the code checked for a variable Netlify only sets during builds, and fixing it turned on those stores for the job search, News Pulse, polling, and the frontier models tracker at once. A follow-up took out a museum visit the log dated more than eight months after that show closed, and an email digest button on the job search that could never work for a visitor.

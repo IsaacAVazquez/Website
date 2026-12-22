@@ -1,0 +1,16 @@
+---
+title: A flight tracker on free data, class project write-ups, and the polls reading again
+publishedAt: "2026-12-22"
+category: Launch
+summary: The flight tracker fills in a flight log from public records with no API key, eight write-ups cover my class projects, and the polling page reads VoteHub's new API.
+tags:
+  - launch
+  - writing
+  - polling
+---
+
+On December 22 the [flight tracker](/flight-tracker) went live, and it runs entirely on free sources with no API key. The log takes a flight number and a date and fills in the actual times, the delay and its cause, and the plane and its age, and the totals view adds the log up. The look up view shows a flight number's last 12 months, where the plane is now, FAA delays, and the weather at both airports. It's built to import exports from Flighty and Flightradar24, and it writes its own CSV. Most of the work went into the history, since that's the part the free data does well, so the page carries the DOT's on-time records from November 2024 through October 2026, 15,528,162 flights that I checked field by field against the DOT's own files.
+
+The same week I wrote up my class projects, and [Work](/portfolio) has a Class projects band for them now. There's [Prioritize Commitments](/writing/prioritize-commitments-class-project), a planner my New Product Development team built, the [outreach console for stuck orders](/writing/verdant-proactive-outreach-console) from AI Workflow Automation, and from Fundamentals of Agentic AI, a [course overview](/writing/fundamentals-of-agentic-ai-coursework), the [capstone on 660,622 Spotify reviews](/writing/spotify-review-insight-pipeline), and one post per assignment, from a [networking tracker with row level security](/writing/networking-tracker-row-level-security), to a [Ms. Pac-Man agent](/writing/ms-pacman-dqn-checkpoint), to a [small language model](/writing/teaching-a-tiny-nanogpt), to a [personal wiki I can question offline](/writing/offline-personal-wiki-local-gemma).
+
+Two data fixes went in the same day. The [polling page](/polling-aggregator) had been showing its December 17 snapshot since its refresh started failing on December 18, because VoteHub moved its API and the old address answers with an error, and the refresh reads the new address now. And the job feed had taken about five seconds to answer whenever it started cold, so a cold start now answers from the saved list when that list is under 30 minutes old.

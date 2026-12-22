@@ -1,0 +1,16 @@
+---
+title: Two code cuts, a coverage pass, and three redesign passes
+publishedAt: "2026-10-03"
+category: Update
+summary: Two cuts took out about 39,000 lines of dead and copied code and moved the data snapshots to JSON, a coverage pass added about 660 tests, and three redesign passes went over every route.
+tags:
+  - platform
+  - reliability
+  - design
+---
+
+The first days of October mostly went to taking things out. On October 2 I cut about 39,000 lines and three dependencies from the repository, most of it committed audit output and docs for work that had already shipped, plus code that had been copied from file to file, like the 36 per-route error pages that differed only in the route name. A second cut the same day applied 40 of the 42 items from a fresh audit, and the largest change in it is that every snapshot a script writes under `src/data` is a JSON file now, which takes about 220,000 lines of data out of type checking, linting, and test coverage.
+
+A coverage pass on October 3 added about 660 tests, which moved line coverage from 81.0% to 89.9% and branch coverage from 67.2% to 77.7%, and the new tests turned up four bugs in [score pools](/score-pools), which the same pass fixed. One of them let you set a pick on a game that had already finished, and the tracker would score it, because the lock came from the analysis and a finished game has none. The lock comes from the kickoff time now.
+
+The redesign passes ran over the same days. The first went across all 59 routes with a general-purpose redesign audit filtered through Catalog 97, so the advice that conflicts with the design system came out and what stayed was the missing hover, focus, loading, empty, and error states. [Search](/search) shows an error with a retry button now when it can't load results, where it used to report an outage as "No results found." The second and third passes on October 3 went over all 60 routes again, put every spacing utility on the site's spacing scale, and fixed a hydration mismatch on March Madness, a false claim about local times on Formula 1, and an NFL page that called the season over whenever the snapshot had no upcoming games.

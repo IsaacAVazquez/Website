@@ -1,0 +1,15 @@
+---
+title: The MBA tracker becomes my full-time job search
+publishedAt: "2026-10-15"
+category: Feature
+summary: The MBA tracker became the dashboard I run my full-time job search from, with posting facts, an interview agenda, and a status history behind the conversion rates.
+tags:
+  - mba-tracker
+  - feature
+---
+
+On October 7 the [MBA tracker](/mba-internship-notifications) became the dashboard I run my full-time job search from. The address stayed, and so did the public side, which is still the live job feed with a tracker saved in your browser. Everything personal, from my own pipeline to the notes on fit, lives in a private folder that never goes into the repository, and the page reads it only when the site runs on my own machine in development. The tools behind it, from sourcing, to fit scoring, to résumé tailoring, to form filling, to interview prep, run on my machine too, so none of it is a scheduler or a model call from the server.
+
+The tracker picked up a few things over the next two days. A tracked application can carry facts read from the posting, such as base pay, work arrangement, and close date, and those show on the card, export to CSV, and match in search. Scheduled interviews collect in an agenda, and each application keeps a history of its status changes, which the conversion rates now read, so an application that reached an interview still counts after it is rejected or archived.
+
+On October 15 the private side got safer. The file sync now runs only when the dev server starts from `npm run dev` and listens on localhost, and it refuses a save that is malformed or would lose records without writing anything. A second review also found that clearing the site's data while the tab was open made the page push an empty list that wiped my private pipeline file, and that is fixed.

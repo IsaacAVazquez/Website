@@ -1,0 +1,16 @@
+---
+title: Required checks on main, and a 720-finding repository audit worked through
+publishedAt: "2026-12-10"
+category: Fix
+summary: A TypeScript upgrade stalled the data refreshes for nine days, main got required checks, and the November 3 repository audit was worked through from its top-priority findings down.
+tags:
+  - fixes
+  - reliability
+  - platform
+---
+
+On November 3 a TypeScript upgrade broke the install step in every data refresh job, so from November 3 to November 12 no data refreshed apart from score pools. I moved back to the previous TypeScript version on November 12, and the same day main got required checks for the first time, so nothing merges now unless lint, the unit tests, and the build pass, while the refresh jobs push through a deploy key of their own.
+
+The repository audit I ran on November 3 came back with 720 findings that survived verification, 9 of them rated top priority, and six of those nine were fixed on November 15. Typing 1,000, 1.5, or a negative number into a wine quantity deleted the bottle, the waiver page printed its 20-row cap as the number of players who clear the gap, the BART elevator outage count read one while the notice named two elevators, a golfer who withdrew partway through a round printed 69 under par, and every SpaceX mission showed no cores, crew, or capsules, because the launch data's newer format keeps them somewhere the code wasn't reading.
+
+The rest came down in passes. On December 1, 78 of the middle-priority findings were fixed, including the retirement chart, whose year-end balances now come down one more year of inflation so they match the "Projected at retirement" figure and read about 2.4% lower at the default inflation rate. The same day 390 of the minor findings were fixed in full and 25 in part, so search highlighting no longer breaks on apostrophes and ampersands, and Cmd or Ctrl with K no longer opens search over an open dialog. On December 9 I settled the 83 findings the verifiers had split on and fixed 35 of them, and on December 10, 30 of the 31 leftovers that could be fixed without a decision from me were fixed.
