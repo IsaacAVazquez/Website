@@ -103,11 +103,11 @@ function ChangelogRow({
 
 export async function generateMetadata(): Promise<Metadata> {
   const latest = getLatestChangelogEntryDate();
-  const interfaceUpdatedAt = "2026-12-11";
+  const interfaceUpdatedAt = "2026-12-22";
   return constructMetadata({
     title: "Changelog",
     description:
-      "A running log of what I've shipped on this site, including new features, fixes, essays, data updates, and the experiments I kept or retired.",
+      "A running log of what I've shipped on this site through September 2026, including features, fixes, essays, data updates, and experiments I kept or retired.",
     canonicalUrl: "/changelog",
     dateModified:
       latest && latest > interfaceUpdatedAt ? latest : interfaceUpdatedAt,
@@ -117,7 +117,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ChangelogPage() {
   const entries = await getAllChangelogEntries();
   const latest = getLatestChangelogEntryDate();
-  const interfaceUpdatedAt = "2026-12-11";
+  const interfaceUpdatedAt = "2026-12-22";
   const dateModified =
     latest && latest > interfaceUpdatedAt ? latest : interfaceUpdatedAt;
 
@@ -149,7 +149,7 @@ export default async function ChangelogPage() {
         data={{
           title: "Changelog",
           description:
-            "A running log of shipped features, fixes, essays, data updates, and experiments on isaacvazquez.com.",
+            "A running log of shipped features, fixes, essays, data updates, and experiments on isaacvazquez.com through September 2026.",
           url: "https://isaacvazquez.com/changelog",
           dateModified,
         }}
@@ -173,9 +173,9 @@ export default async function ChangelogPage() {
               maxWidth: "var(--c97-measure-wide)",
             }}
           >
-            A running log of changes to this site, from features and fixes to
-            writing and the occasional cleanup, and I keep it in public on
-            purpose. For the current focus, see the{" "}
+            A running log of changes to this site through September 2026, from
+            features and fixes to writing and the occasional cleanup, and I keep
+            it in public on purpose. For the current focus, see the{" "}
             <Link href="/now" className="c97-link">
               /now page
             </Link>

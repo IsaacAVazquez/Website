@@ -689,7 +689,7 @@ async function fetchAdzunaExternalLeads(): Promise<ExternalFetchResult> {
         ...sourceStatusBase,
         status: "external-disabled",
         jobCount: 0,
-        message: "Set ADZUNA_APP_ID and ADZUNA_APP_KEY to enable external leads.",
+        message: "External leads are off on this site.",
       },
     };
   }
