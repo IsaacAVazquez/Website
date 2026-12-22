@@ -1,0 +1,132 @@
+{
+  "shape": "package",
+  "pkg": "isaac-vazquez-portfolio",
+  "globalName": "Catalog97",
+  "buildCmd": "node .design-sync/gen-contracts.mjs && node .design-sync/build-css.mjs",
+  "tsconfig": "tsconfig.json",
+  "srcDir": "src/components",
+  "extraFonts": [
+    ".design-sync/fonts/fonts.css"
+  ],
+  "guidelinesGlob": [
+    "STYLING.md",
+    "DESIGN_CHECKLIST.md"
+  ],
+  "provider": {
+    "component": "Catalog97Provider",
+    "props": {
+      "inset": true
+    }
+  },
+  "overrides": {
+    "Catalog97Shell": {
+      "cardMode": "column"
+    },
+    "Catalog97Header": {
+      "cardMode": "column"
+    },
+    "ClubDrawer": {
+      "cardMode": "single",
+      "primaryStory": "OpenClubDetail"
+    },
+    "DetailDrawer": {
+      "cardMode": "single",
+      "primaryStory": "OpenTeamDetail"
+    },
+    "GoalsPulseStrip": {
+      "cardMode": "column"
+    },
+    "LeagueTableBoard": {
+      "cardMode": "column"
+    },
+    "StatFascia": {
+      "cardMode": "column"
+    },
+    "RouteLoadingState": {
+      "cardMode": "column"
+    },
+    "RouteErrorBoundary": {
+      "cardMode": "column"
+    },
+    "SeedLadder": {
+      "cardMode": "column"
+    },
+    "PointsLadder": {
+      "cardMode": "column"
+    },
+    "ProjectWorkspace": {
+      "cardMode": "column"
+    },
+    "FollowPicker": {
+      "cardMode": "column"
+    },
+    "StorageNotice": {
+      "cardMode": "column"
+    },
+    "ResultsTape": {
+      "cardMode": "column"
+    },
+    "InstrumentTape": {
+      "cardMode": "column"
+    }
+  },
+  "componentSrcMap": {
+    "Catalog97Shell": "src/components/catalog97/Catalog97Shell.tsx",
+    "Catalog97Header": "src/components/catalog97/Catalog97Header.tsx",
+    "Catalog97Slot": "src/components/catalog97/Catalog97Primitives.tsx",
+    "ModernButton": "src/components/ui/ModernButton.tsx",
+    "ThemeToggle": "src/components/ui/ThemeToggle.tsx",
+    "SegmentedTabs": "src/components/football/SegmentedTabs.tsx",
+    "RouteLoadingState": "src/components/RouteLoadingState.tsx",
+    "RouteErrorBoundary": "src/components/RouteErrorBoundary.tsx",
+    "ProjectWorkspace": "src/components/ProjectWorkspace.tsx",
+    "FollowPicker": "src/components/ProjectWorkspace.tsx",
+    "StorageNotice": "src/components/ProjectWorkspace.tsx",
+    "InstrumentTape": "src/components/editorial/InstrumentTape.tsx",
+    "CrestAvatar": "src/components/football/CrestAvatar.tsx",
+    "ClubDrawer": "src/components/football/ClubDrawer.tsx",
+    "DetailDrawer": "src/components/football/DetailDrawer.tsx",
+    "EmptyPanel": "src/components/football/EmptyPanel.tsx",
+    "FixtureCard": "src/components/football/FixtureCard.tsx",
+    "FixtureLedgerSection": "src/components/football/FixtureLedger.tsx",
+    "GoalsPulseStrip": "src/components/football/GoalsPulseStrip.tsx",
+    "InfoChip": "src/components/football/InfoChip.tsx",
+    "LeaderLedger": "src/components/football/LeaderLedger.tsx",
+    "LeagueTableBoard": "src/components/football/LeagueTableBoard.tsx",
+    "PointsLadder": "src/components/football/PointsLadderChart.tsx",
+    "ResultsTape": "src/components/football/ResultsTape.tsx",
+    "SeedLadder": "src/components/football/SeedLadderPanel.tsx",
+    "StatFascia": "src/components/football/StatFascia.tsx",
+    "TeamResultPill": "src/components/football/TeamResultPill.tsx"
+  },
+  "dtsPropsFor": {
+    "Catalog97Shell": "  children: React.ReactNode;\n  /** Widens every shell on the page, header and footer included (see `WIDE_TOOL_ROUTES`). */\n  wide?: boolean;",
+    "Catalog97Slot": "  /** The flat field the slot paints. The design specifies Stone or Vermilion for an image field, and nothing else. */\n  surface: \"ink-vermilion\" | \"ink-peach\" | \"stone\";\n  /** CSS `aspect-ratio`, e.g. `\"4 / 5\"` for a portrait or `\"3 / 2\"` for a card. */\n  ratio: string;\n  /** Rendered underneath the field, in the label step. */\n  caption?: React.ReactNode;\n  /** Photograph to lay over the field. Omit it and the slot stays the flat band the design specifies for a position that has no picture yet. */\n  src?: string;\n  /** Required whenever `src` is set. The photograph carries meaning here, since it is the one dominant image of the view, so it is never decorative. */\n  alt?: string;\n  /** Set on an above-the-fold slot so the photograph is not lazy-loaded. */\n  priority?: boolean;\n  /** Passed to `next/image` so it can pick a candidate from the srcset. */\n  sizes?: string;\n  style?: React.CSSProperties;\n  /** Sit the slot on the page's hard off-register offset, like a pasted print. */\n  offset?: boolean;",
+    "ModernButton": "  variant?: \"primary\" | \"secondary\" | \"outline\" | \"ghost\" | \"accent\";\n  size?: \"sm\" | \"md\" | \"lg\";\n  children: React.ReactNode;\n  ariaLabel?: string;\n  fullWidth?: boolean;\n  className?: string;\n  style?: React.CSSProperties;\n  id?: string;\n  type?: \"button\" | \"submit\" | \"reset\";\n  disabled?: boolean;\n  onClick?: React.MouseEventHandler<HTMLButtonElement>;\n  // Every other <button> attribute is passed through too.",
+    "ThemeToggle": "  className?: string;",
+    "SegmentedTabs": "  tabs: Array<{ id: string; label: string }>;\n  activeId: string;\n  onChange: (id: string) => void;\n  ariaLabel: string;\n  idPrefix: string;\n  panelId: string;\n  className?: string;",
+    "RouteLoadingState": "  /** Surface label rendered in the heading (\"the NFL dashboard\", \"investments\", etc.). */\n  surfaceName?: string;",
+    "RouteErrorBoundary": "  error: Error & { digest?: string };\n  reset: () => void;\n  /** Surface label rendered in the heading (\"the NBA dashboard\", \"writing\", etc.). */\n  surfaceName?: string;",
+    "ProjectWorkspace": "  id: string;\n  title: string;\n  description: string;\n  children: React.ReactNode;",
+    "FollowPicker": "  options: Array<{ id: string; name: string }>;\n  ids: Array<string>;\n  onToggle: (id: string) => void;\n  label: string;",
+    "StorageNotice": "  status: string;",
+    "InstrumentTape": "  /** Leading mono tag rendered before the scrolling track, e.g. \"Latest · Flight 412\". */\n  label?: React.ReactNode;\n  items: Array<{ key: string; content: React.ReactNode }>;\n  /** Accessible label for the scrolling region (role=\"region\"). */\n  ariaLabel: string;\n  className?: string;\n  /** Rendered instead of the track when `items` is empty. Pass nothing to render nothing. */\n  emptyFallback?: React.ReactNode;",
+    "CrestAvatar": "  crest: null | string;\n  name: string;\n  size?: \"sm\" | \"md\" | \"lg\";",
+    "ClubDrawer": "  club: null | { id: string; name: string; crest: null | string; accentColor?: null | string; position: number; points: number; played: number; won: number; draw: number; lost: number; goalsFor: number; goalsAgainst: number; goalDifference: number; manager?: null | string; venue?: null | string };\n  /** The last few league results, oldest first; the last one is marked as the latest. */\n  formSequence: Array<\"W\" | \"D\" | \"L\">;\n  topScorers: Array<{ name: string; goals: number; assists: number }>;\n  recentFixtures: Array<{ id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean }>;\n  upcomingFixtures: Array<{ id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean }>;\n  isLoadingDetail?: boolean;\n  detailError?: null | string;\n  onClose: () => void;\n  /** Optional `data-testid` on the drawer panel, for e2e coverage. */\n  testId?: string;",
+    "DetailDrawer": "  open: boolean;\n  /** The team or player name. It prints as the heading and names the dialog. */\n  title: string;\n  /** A crest or other mark set ahead of the heading. */\n  lead?: React.ReactNode;\n  onClose: () => void;\n  /** The selected id, so a new selection in an open drawer takes focus again. */\n  resetKey?: unknown;\n  /** Optional `data-testid` on the drawer panel, for e2e coverage. */\n  testId?: string;\n  children: React.ReactNode;",
+    "EmptyPanel": "  title: string;\n  description: string;",
+    "FixtureCard": "  fixture: { id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean };\n  contextTeamId?: null | string;\n  onOpenTeam?: (teamId: string) => void;\n  compact?: boolean;\n  style?: React.CSSProperties;\n  periodLabel?: string;\n  fallbackLabel?: string;",
+    "FixtureLedgerSection": "  groups: Array<{ key: string; label: string; fixtures: Array<{ id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean }> }>;\n  onOpenTeam?: (teamId: string) => void;\n  /** Says which teams `onOpenTeam` can open. A team it turns down prints as text, not a button. */\n  canOpenTeam?: (teamId: string) => boolean;\n  /** Shown in place of the ledger when there are no fixtures; nothing renders without it. */\n  emptyLabel?: string;\n  /** Set when every group label names its fixtures' day, so the rows do not print it again. */\n  dayInLabel?: boolean;\n  /** A team the page is about. Its rows carry `data-selected` and its win, draw, or loss. */\n  contextTeamId?: null | string;",
+    "GoalsPulseStrip": "  data: Array<{ matchday: number; totalGoals: number }>;\n  className?: string;",
+    "InfoChip": "  label: string;",
+    "LeaderLedger": "  title: string;\n  entries: Array<{ rank: number; name: string; clubCode: string; value: string | number }>;\n  unit: string;\n  emptyLabel?: string;",
+    "LeagueTableBoard": "  config: { title: string; leagueName: string; standfirst: string; idPrefix: string; officialHref: string; officialLabel: string };\n  /** Every club in table order. */\n  rows: Array<{ id: string; position: number; name: string; shortName: string; code: string; crest: null | string; accentColor: null | string; played: number; won: number; draw: number; lost: number; goalsFor: number; goalsAgainst: number; goalDifference: number; points: number; form: Array<\"W\" | \"D\" | \"L\"> }>;\n  /** The ids the active view shows, in table order. */\n  visibleIds: ReadonlySet<string>;\n  views: ReadonlyArray<{ id: string; label: string; count: number }>;\n  activeView: string;\n  onViewChange: (view: string) => void;\n  selectedId: null | string;\n  onSelect: (id: string) => void;\n  detail: \"fixtures\" | \"scorers\";\n  onDetailChange: (detail: \"fixtures\" | \"scorers\") => void;\n  matchday: null | number;\n  updatedLabel: string;\n  recentFixtures: Array<{ id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean } & { id: string; utcDate: string; status: string; homeTeam: { shortName: string; tla?: null | string }; awayTeam: { shortName: string; tla?: null | string }; score: { winner: null | \"HOME_TEAM\" | \"AWAY_TEAM\" | \"DRAW\"; home: null | number; away: null | number } }>;\n  upcomingFixtures: Array<{ id: string; utcDate: string; status: string; matchday: null | number; homeTeam: { id: string; shortName: string; crest: null | string }; awayTeam: { id: string; shortName: string; crest: null | string }; score: { winner: null | string; home: null | number; away: null | number; shootoutHome?: null | number; shootoutAway?: null | number }; startTimeTbd?: boolean; ifNecessary?: boolean } & { id: string; utcDate: string; status: string; homeTeam: { shortName: string; tla?: null | string }; awayTeam: { shortName: string; tla?: null | string }; score: { winner: null | \"HOME_TEAM\" | \"AWAY_TEAM\" | \"DRAW\"; home: null | number; away: null | number } }>;\n  goalsPerMatchday: Array<{ matchday: number; totalGoals: number }>;\n  scorers: Array<{ rank: number; name: string; clubCode: string; value: string | number }>;\n  assists: Array<{ rank: number; name: string; clubCode: string; value: string | number }>;\n  /** The club drawer, rendered inside the root so it reads the route's palette. */\n  drawer: React.ReactNode;\n  personalTeams?: React.ReactNode;",
+    "PointsLadder": "  clubs: Array<{ id: string; position: number; points: number; label: string; accentColor?: null | string }>;\n  selectedId: null | string;\n  onSelect: (id: string) => void;\n  /** The ladder's accessible title, e.g. \"Premier League points ladder\". */\n  title: string;",
+    "ResultsTape": "  recentFixtures: Array<{ id: string; utcDate: string; status: string; homeTeam: { shortName: string; tla?: null | string }; awayTeam: { shortName: string; tla?: null | string }; score: { winner: null | \"HOME_TEAM\" | \"AWAY_TEAM\" | \"DRAW\"; home: null | number; away: null | number } }>;\n  upcomingFixtures: Array<{ id: string; utcDate: string; status: string; homeTeam: { shortName: string; tla?: null | string }; awayTeam: { shortName: string; tla?: null | string }; score: { winner: null | \"HOME_TEAM\" | \"AWAY_TEAM\" | \"DRAW\"; home: null | number; away: null | number } }>;\n  label?: React.ReactNode;\n  emptyFallback?: React.ReactNode;\n  className?: string;",
+    "SeedLadder": "  conferences: Array<{ id: string; label: string; ladder: { bands: Array<{ label: string; teams: Array<{ id: string; name: string; seed: number; wins: number; losses: number; ties?: number; shortName: string; record: string; color: null | string }> }>; lines: Array<{ gamesClear: null | number }> } }>;\n  columns: Array<{ key: string; label: string; title: string; wide?: boolean; value: (team: { id: string; name: string; seed: number; wins: number; losses: number; ties?: number; shortName: string; record: string; color: null | string }) => string }>;\n  /** One label per line between bands, e.g. \"Playoff line\". */\n  lineLabels: Array<string>;\n  selectedId: null | string;\n  onSelect: (teamId: string) => void;\n  isBandVisible?: (bandIndex: number) => boolean;\n  seedLabel?: (team: { id: string; name: string; seed: number; wins: number; losses: number; ties?: number; shortName: string; record: string; color: null | string }) => string;",
+    "StatFascia": "  items: Array<{ eyebrow: string; metric: string; detail?: string }>;\n  className?: string;",
+    "TeamResultPill": "  result: \"W\" | \"D\" | \"L\";",
+    "Catalog97Header": "  // Catalog97Header takes no props."
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

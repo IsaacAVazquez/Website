@@ -142,7 +142,7 @@ Two more root files are owned by tooling rather than by this index, and a docume
 
 `../.impeccable/` holds that same skill's per-surface briefs, which are tracked under `surfaces/`, and its dated critique output under `critique/`, which has been gitignored since 2026-10-02. Those are working artifacts, not documentation, and the critique files are written by the tool.
 
-`../ds-bundle/` is a gitignored local leftover from the design-sync tooling, which was retired and removed from the repository on 2026-10-01 along with `../.design-sync/`, so nothing in the repository builds it, reads it, or keeps it in step with the root files, and a documentation pass leaves it alone.
+`../.design-sync/` holds the setup that builds the shared Catalog 97 components into a design system for claude.ai, and `../.design-sync/NOTES.md` is its runbook. An earlier version was removed on 2026-10-01 and this one was added on 2026-12-21. `../ds-bundle/` is its gitignored build, which carries copies of `STYLING.md` and `DESIGN_CHECKLIST.md`, so a documentation pass edits the root files and leaves the copies alone.
 
 ---
 

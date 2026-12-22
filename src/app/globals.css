@@ -8,6 +8,7 @@
  */
 @source not "../../docs";
 @source not "../../.impeccable";
+@source not "../../.design-sync";
 @source not "../../*.md";
 @source not "../../eslint.ds-adherence.mjs";
 
