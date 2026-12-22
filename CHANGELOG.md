@@ -4,6 +4,12 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 
 ---
 
+## 2026-12-22
+
+- Give each Fundamentals of Agentic AI assignment its own write-up ([#727](https://github.com/IsaacAVazquez/Website/pull/727)).
+
+---
+
 ## 2026-12-21
 
 - Keep stock search text typed before hydration ([#721](https://github.com/IsaacAVazquez/Website/pull/721)).
