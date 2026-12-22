@@ -273,7 +273,7 @@ Runs automatically as the first `postbuild` step (`npm run generate:sitemap && n
 
 ### Output fields
 
-Each entry emits `loc` and `lastmod`. The `priority` and `changefreq` fields came out on 2026-12-22, since Google's sitemap documentation says it ignores both and Bing's February 2023 post on `lastmod` says it largely disregards them. The Jest sitemap consistency test compares the two remaining fields against `public/sitemap.xml` and fails if either removed tag comes back.
+Each entry emits `loc` and `lastmod`. The `priority` and `changefreq` fields came out in #733 (2026-12-22), since Google's sitemap documentation says it ignores both and Bing's February 2023 post on `lastmod` says it largely disregards them. The Jest sitemap consistency test compares the two remaining fields against `public/sitemap.xml` and fails if either removed tag comes back.
 
 ### How `src/lib/sitemap.js` builds the list
 
@@ -296,7 +296,7 @@ Put redirects in `next.config.mjs`. On Netlify the proxy in `src/proxy.ts` answe
 
 A client component that calls `useSearchParams()` in a statically prerendered route bails the page out to client rendering at the nearest Suspense boundary, and the served HTML then drops the h1, the body text, and the JSON-LD. Render such a route per request, as the trade calculator does with `force-dynamic`, or give the client its own `<Suspense>`, and check the served HTML rather than the dev server, which renders every request.
 
-`/writing` serves a link to every published article in its HTML. The archive shows 30 rows and folds the rest with the `hidden` attribute until the reader asks for them, so a crawler that never clicks still finds every post two clicks from home. Before 2026-12-22 the folded rows were not rendered at all, and on 2026-12-22 the live page linked 32 of the 266 articles. Finding 1 of `docs/seo-aeo-audit-2026-12-21.md` has what the change costs in page weight and what Search Console's lists do and don't show about click depth.
+`/writing` serves a link to every published article in its HTML. The archive shows 30 rows and folds the rest with the `hidden` attribute until the reader asks for them, so a crawler that never clicks still finds every post two clicks from home. Before #733 the folded rows were not rendered at all, and on 2026-12-22, before it merged, the live page linked 32 of the 266 articles. Finding 1 of `docs/seo-aeo-audit-2026-12-21.md` has what the change costs in page weight and what Search Console's lists do and don't show about click depth.
 
 ---
 
@@ -310,7 +310,7 @@ A client component that calls `useSearchParams()` in a statically prerendered ro
 
 ### `public/robots.txt`
 
-The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, `/_next/` except `/_next/static/` and `/_next/image`, and `/node_modules/`. Named groups for the search and answer crawlers and for Google-Extended repeat those rules, because a named group replaces `*`, and the model-training crawlers are blocked from everything. Since 2026-12-22 the `*` group also carries Cloudflare's content signal line (`Content-Signal: search=yes,ai-train=no,use=reference`), and the training group names the rest of Cloudflare's managed list as it stood that day, so the policy holds if that managed block is switched off. Baiduspider and PetalBot are on Cloudflare's list too, but they are search engines and stay with the `*` group. The file ends with `Host` and `Sitemap` lines. `src/lib/__tests__/crawler-policy.test.ts` holds the named groups to the `*` rules, keeps the RSS feed and rendering assets open, keeps the training crawlers out, and checks the content signal and the `Host` and `Sitemap` lines, and its `RETRIEVAL_AGENTS`, `PUBLIC_GENERATIVE_AGENTS` (Google-Extended), and `TRAINING_AGENTS` lists name each crawler.
+The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, `/_next/` except `/_next/static/` and `/_next/image`, and `/node_modules/`. Named groups for the search and answer crawlers and for Google-Extended repeat those rules, because a named group replaces `*`, and the model-training crawlers are blocked from everything. Since #733 (2026-12-22) the `*` group also carries Cloudflare's content signal line (`Content-Signal: search=yes,ai-train=no,use=reference`), and the training group names the rest of Cloudflare's managed list as it stood that day, so the policy holds if that managed block is switched off. Baiduspider and PetalBot are on Cloudflare's list too, but they are search engines and stay with the `*` group. The file ends with `Host` and `Sitemap` lines. `src/lib/__tests__/crawler-policy.test.ts` holds the named groups to the `*` rules, keeps the RSS feed and rendering assets open, keeps the training crawlers out, and checks the content signal and the `Host` and `Sitemap` lines, and its `RETRIEVAL_AGENTS`, `PUBLIC_GENERATIVE_AGENTS` (Google-Extended), and `TRAINING_AGENTS` lists name each crawler.
 
 ### `llms.txt` and `llms-full.txt`
 
@@ -318,7 +318,7 @@ The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, 
 
 ### IndexNow
 
-`npm run submit:indexnow` runs `scripts/submitIndexNow.mjs`, which posts every `<loc>` in the committed `public/sitemap.xml` to `https://api.indexnow.org/indexnow`, or to `INDEXNOW_ENDPOINT` when that is set. The key file is `public/9f7d1a8c2fca455871c1520aaeb5753c.txt`. The script refuses any URL that is not HTTPS on `isaacvazquez.com` and any list outside 1 to 10,000 URLs, and `--dry-run` checks the payload without sending it. No workflow runs it, so a submission from this script only happens by hand. Cloudflare's Crawler Hints sends IndexNow pings of its own, for addresses that miss its cache. It doesn't cache the site's HTML, so the 17 addresses Bing Webmaster Tools listed from Cloudflare on 2026-12-22 were fonts, images, the favicon, robots.txt, and the résumé PDF, and this script is the only IndexNow path the pages have.
+`npm run submit:indexnow` runs `scripts/submitIndexNow.mjs`, which posts every `<loc>` in the committed `public/sitemap.xml` to `https://api.indexnow.org/indexnow`, or to `INDEXNOW_ENDPOINT` when that is set. The key file is `public/9f7d1a8c2fca455871c1520aaeb5753c.txt`. The script refuses any URL that is not HTTPS on `isaacvazquez.com` and any list outside 1 to 10,000 URLs, and `--dry-run` checks the payload without sending it. No workflow runs it, so a submission from this script only happens by hand. Cloudflare's Crawler Hints sends IndexNow pings of its own, for addresses that miss its cache. It doesn't cache the site's HTML, so the 17 addresses Bing Webmaster Tools listed from Cloudflare on 2026-12-22 were fonts, images, the favicon, robots.txt, and the résumé PDF, and as far as that list shows, this script is the only IndexNow path the pages have.
 
 ---
 
@@ -525,7 +525,7 @@ export default async function ItemPage({ params }) {
 
 ### `fitMetaDescription(description)`
 
-`fitMetaDescription` is the 160-character fitter described under `constructMetadata`, which is the only code outside the tests that calls it. `fitSearchTitle`, which clipped an article's title to 44 characters, was deleted on 2026-12-22, and `/writing/[slug]` now passes `post.seo?.title || post.title` whole, since Google and Bing shorten a long title on screen themselves and a clipped title loses its last words for good. `src/lib/__tests__/blog-seo-content.test.ts` checks every post, and it fails a description that comes out of the fitter with an ellipsis or under 110 characters, and a `seo.title` that carries a ` | ` suffix of its own.
+`fitMetaDescription` is the 160-character fitter described under `constructMetadata`, which is the only code outside the tests that calls it. `fitSearchTitle`, which clipped an article's title to 44 characters, was deleted in #733 (2026-12-22), and `/writing/[slug]` now passes `post.seo?.title || post.title` whole, since Google and Bing shorten a long title on screen themselves and a clipped title loses its last words for good. `src/lib/__tests__/blog-seo-content.test.ts` checks every post, and it fails a description that comes out of the fitter with an ellipsis or under 110 characters, and a `seo.title` that carries a ` | ` suffix of its own.
 
 ### `laterDate(a, b)`
 

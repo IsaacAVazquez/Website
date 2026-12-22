@@ -114,11 +114,11 @@ export function Catalog97Writing({
     make it shorter.
 
     Every row is in the HTML and the folded ones carry `hidden`, which takes
-    their height away the same as leaving them out. Until 2026-12-22 the folded
-    rows were left out of the HTML, so the page linked 32 of 266 articles and
-    215 sat three clicks from home. A link in the HTML puts each one two clicks
-    away. docs/seo-aeo-audit-2026-12-21.md, finding 1, has what that costs in
-    page weight and what it has not been shown to change.
+    their height away the same as leaving them out. Until #733 the folded rows
+    were left out of the HTML, so on 2026-12-22 the page linked 32 of 266
+    articles and 215 sat three clicks from home. A link in the HTML puts each
+    one two clicks away. docs/seo-aeo-audit-2026-12-21.md, finding 1, has what
+    that costs in page weight and what it has not been shown to change.
   */
   const archivePageSize = 30;
   const [active, setActive] = useState<string>(ALL);
