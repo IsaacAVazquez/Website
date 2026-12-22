@@ -19,8 +19,11 @@ import { groupBy } from "@/lib/utils";
  * sourceLabel intact.
  */
 
-const API_BASE = "https://api.votehub.com/polls";
+const API_BASE = "https://polling.votehub.com/polls";
+// The largest page the API accepts.
+const PAGE_SIZE = 500;
 const REQUEST_TIMEOUT_MS = 20_000;
+const MIN_SAMPLE_SIZE = 300;
 const MAX_RECENT_POLLS = 30;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // The national series keep a year so the monthly trend has twelve points. A
@@ -44,6 +47,20 @@ const STATE_ABBR: Readonly<Record<string, string>> = {
   Oklahoma: "OK", Oregon: "OR", Pennsylvania: "PA", "Rhode Island": "RI", "South Carolina": "SC",
   "South Dakota": "SD", Tennessee: "TN", Texas: "TX", Utah: "UT", Vermont: "VT",
   Virginia: "VA", Washington: "WA", "West Virginia": "WV", Wisconsin: "WI", Wyoming: "WY",
+};
+
+// Misspellings in VoteHub's race rows, read on 2026-12-22 and checked against
+// the pollsters' own releases and news coverage. Unfixed, one candidate splits
+// in two and the race loses the polls under the other spelling. Keys are
+// lower case.
+const NAME_FIXES: Readonly<Record<string, string>> = {
+  "john hickenloooper": "John Hickenlooper",
+  "john husted": "Jon Husted",
+  "jon osoff": "Jon Ossoff",
+  "maura healy": "Maura Healey",
+  "sarah huckabee saners": "Sarah Huckabee Sanders",
+  "tim pickens": "Terri Pickens",
+  "tod achilles": "Todd Achilles",
 };
 
 interface VoteHubAnswer {
@@ -122,20 +139,47 @@ function dedupeAndSort(polls: VoteHubPoll[]): VoteHubPoll[] {
   );
 }
 
-async function fetchPolls(query: URLSearchParams): Promise<VoteHubPoll[]> {
-  const response = await fetch(`${API_BASE}?${query}`, {
-    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
-    headers: { Accept: "application/json", "User-Agent": "isaacvazquez.com polling dashboard" },
-  });
-  if (!response.ok) throw new Error(`VoteHub returned HTTP ${response.status}.`);
-  const payload = (await response.json()) as VoteHubPoll[] | { polls?: VoteHubPoll[] };
-  const polls = Array.isArray(payload) ? payload : payload.polls;
-  if (!Array.isArray(polls)) throw new Error("VoteHub returned an unexpected payload.");
-  // VoteHub has published a poll dated after the day it was fetched (a
+async function fetchPolls(params: Record<string, string>, fromDays: number): Promise<VoteHubPoll[]> {
+  const polls: VoteHubPoll[] = [];
+  let total: number;
+  do {
+    const query = new URLSearchParams({
+      ...params,
+      limit: String(PAGE_SIZE),
+      offset: String(polls.length),
+    });
+    const response = await fetch(`${API_BASE}?${query}`, {
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+      headers: { Accept: "application/json", "User-Agent": "isaacvazquez.com polling dashboard" },
+    });
+    if (!response.ok) throw new Error(`VoteHub returned HTTP ${response.status}.`);
+    const page = (await response.json()) as { items?: VoteHubPoll[]; total?: number };
+    // An empty page short of the total would loop forever.
+    if (
+      !Array.isArray(page.items) ||
+      typeof page.total !== "number" ||
+      (page.items.length === 0 && polls.length < page.total)
+    ) {
+      throw new Error("VoteHub returned an unexpected payload.");
+    }
+    polls.push(...page.items);
+    total = page.total;
+  } while (polls.length < total);
+
+  // Since the API moved in December 2026 it ignores from_date and
+  // min_sample_size without an error, so both limits are applied here. A row
+  // with no sample size does not meet the floor.
+  // VoteHub has also published a poll dated after the day it was fetched (a
   // Michigan governor row read on 2026-10-09 ended "2026-10-27"). A date that
   // has not happened cannot head a series, so those rows are dropped.
   const now = Date.now();
-  return polls.filter((poll) => Date.parse(poll.end_date ?? "") <= now);
+  const fromDate = new Date(now - fromDays * DAY_MS).toISOString().slice(0, 10);
+  return polls.filter(
+    (poll) =>
+      Date.parse(poll.end_date ?? "") <= now &&
+      (poll.end_date ?? "") >= fromDate &&
+      Number(poll.sample_size) >= MIN_SAMPLE_SIZE
+  );
 }
 
 function buildApprovalPolls(raw: VoteHubPoll[]): ApprovalPoll[] {
@@ -210,6 +254,42 @@ function toRacePoll(poll: VoteHubPoll): RacePoll | null {
   return candidates.length < 2 ? null : { ...base, candidates };
 }
 
+/**
+ * Fixes the known misspellings, then drops a poll filed under the wrong race.
+ * VoteHub has listed Florida's two candidates for governor under California,
+ * and one such row, being the newest, replaced California's race. A poll is
+ * misfiled when its two leading names were polled more often in another race.
+ */
+function cleanRacePolls(raw: VoteHubPoll[]): VoteHubPoll[] {
+  const rows = raw.map((source) => {
+    const poll = {
+      ...source,
+      answers: source.answers?.map((answer) => ({
+        ...answer,
+        choice: NAME_FIXES[nameKey(answer.choice ?? "")] ?? answer.choice,
+      })),
+    };
+    const pair = toRacePoll(poll)
+      ?.candidates.slice(0, 2)
+      .map((candidate) => nameKey(candidate.name))
+      .sort()
+      .join("|");
+    return { poll, pair, race: `${poll.poll_type}|${poll.subject}` };
+  });
+  const countsByPair = new Map<string, Map<string, number>>();
+  for (const [pair, group] of groupBy(rows, (row) => row.pair ?? "")) {
+    const byRace = groupBy(group, (row) => row.race);
+    countsByPair.set(pair, new Map([...byRace].map(([race, polls]) => [race, polls.length])));
+  }
+  return rows
+    .filter(({ pair, race }) => {
+      if (!pair) return true;
+      const counts = countsByPair.get(pair)!;
+      return counts.get(race) === Math.max(...counts.values());
+    })
+    .map(({ poll }) => poll);
+}
+
 function supportFor(poll: RacePoll, name: string): number[] {
   const key = nameKey(name);
   return poll.candidates
@@ -225,7 +305,7 @@ function supportFor(poll: RacePoll, name: string): number[] {
  * or rating, so the row carries none.
  */
 // ponytail: names match by exact trimmed, case-folded text, so "J.B." and "JB"
-// would split one candidate in two. Add an alias table if a race shows it.
+// would split one candidate in two. Add the spelling to NAME_FIXES if a race shows it.
 function buildRaces(raw: VoteHubPoll[], office: Race["office"]): Race[] {
   const races: Race[] = [];
   for (const [subject, polls] of groupBy(raw, (poll) => poll.subject ?? "")) {
@@ -247,7 +327,7 @@ function buildRaces(raw: VoteHubPoll[], office: Race["office"]): Race[] {
         .filter((poll): poll is RacePoll => poll !== null)
     );
     // The dedupe keeps a fielding's LV row over its RV row before either is
-    // checked for a sample size, so a pair that only appears in that fielding
+    // checked for its required fields, so a pair that only appears in that fielding
     // can be left with no usable poll. The race is left out rather than
     // written with zero support, and the rest of the snapshot still builds.
     if (current.length === 0) continue;
@@ -275,14 +355,11 @@ function buildRaces(raw: VoteHubPoll[], office: Race["office"]): Race[] {
 
 export async function buildPollingSnapshotData(): Promise<PollingSnapshot> {
   const now = Date.now();
-  const fromDate = (days: number) => new Date(now - days * DAY_MS).toISOString().slice(0, 10);
-  const query = (params: Record<string, string>) =>
-    fetchPolls(new URLSearchParams({ ...params, min_sample_size: "300" }));
   const [approvalRaw, genericRaw, senateRaw, governorRaw] = await Promise.all([
-    query({ poll_type: "approval", subject: "donald-trump", from_date: fromDate(NATIONAL_FROM_DAYS) }),
-    query({ poll_type: "generic-ballot", subject: "2026", from_date: fromDate(NATIONAL_FROM_DAYS) }),
-    query({ poll_type: "us-senator", from_date: fromDate(RACE_FROM_DAYS) }),
-    query({ poll_type: "governor", from_date: fromDate(RACE_FROM_DAYS) }),
+    fetchPolls({ poll_type: "approval", subject: "Donald Trump" }, NATIONAL_FROM_DAYS),
+    fetchPolls({ poll_type: "generic-ballot", subject: "2026" }, NATIONAL_FROM_DAYS),
+    fetchPolls({ poll_type: "us-senator" }, RACE_FROM_DAYS),
+    fetchPolls({ poll_type: "governor" }, RACE_FROM_DAYS),
   ]);
 
   const approvalPolls = buildApprovalPolls(approvalRaw);
@@ -292,8 +369,11 @@ export async function buildPollingSnapshotData(): Promise<PollingSnapshot> {
       `VoteHub returned too little usable data (${approvalPolls.length} approval, ${genericBallotPolls.length} generic ballot).`
     );
   }
-  const senateRaces = buildRaces(senateRaw, "Senate");
-  const governorRaces = buildRaces(governorRaw, "Governor");
+  const racePolls = cleanRacePolls([...senateRaw, ...governorRaw]);
+  const racesFor = (pollType: string, office: Race["office"]) =>
+    buildRaces(racePolls.filter((poll) => poll.poll_type === pollType), office);
+  const senateRaces = racesFor("us-senator", "Senate");
+  const governorRaces = racesFor("governor", "Governor");
 
   const currentApproval = selectCurrent(approvalPolls);
   const currentGeneric = selectCurrent(genericBallotPolls);
