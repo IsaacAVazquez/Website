@@ -14,6 +14,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Apply the voice audit decisions ([#732](https://github.com/IsaacAVazquez/Website/pull/732)).
 - Send article titles whole, fit descriptions, link every article from /writing ([#733](https://github.com/IsaacAVazquez/Website/pull/733)).
 - Record the indexing requests and the production check for the December 21 audit ([#737](https://github.com/IsaacAVazquez/Website/pull/737)).
+- Write the changelog entries from September 27 to December and undate the page ([#736](https://github.com/IsaacAVazquez/Website/pull/736)).
 
 ---
 
