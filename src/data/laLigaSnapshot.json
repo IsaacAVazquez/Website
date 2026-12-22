@@ -1,8 +1,8 @@
 {
   "season": "2026/27",
   "matchday": 23,
-  "generatedAt": "2026-12-21T18:05:40.461Z",
-  "updatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22T02:19:43.017Z",
+  "updatedAt": "2026-12-22",
   "sourceLabel": "football-data.org",
   "sourceUrls": {
     "standings": "https://www.football-data.org/documentation/api",
@@ -65,13 +65,13 @@
       "shortName": "Real Betis",
       "position": 4,
       "points": 31,
-      "played": 16,
+      "played": 17,
       "won": 9,
       "drawn": 4,
-      "lost": 3,
-      "goalsFor": 28,
-      "goalsAgainst": 23,
-      "goalDifference": 5,
+      "lost": 4,
+      "goalsFor": 29,
+      "goalsAgainst": 25,
+      "goalDifference": 4,
       "accentColor": "#00954C"
     },
     {
@@ -91,11 +91,27 @@
       "accentColor": "#D2001C"
     },
     {
+      "id": "ath",
+      "code": "ATH",
+      "name": "Athletic Club",
+      "shortName": "Athletic",
+      "position": 6,
+      "points": 27,
+      "played": 17,
+      "won": 7,
+      "drawn": 6,
+      "lost": 4,
+      "goalsFor": 28,
+      "goalsAgainst": 18,
+      "goalDifference": 10,
+      "accentColor": "#EE2523"
+    },
+    {
       "id": "vil",
       "code": "VIL",
       "name": "Villarreal CF",
       "shortName": "Villarreal",
-      "position": 6,
+      "position": 7,
       "points": 27,
       "played": 17,
       "won": 8,
@@ -111,7 +127,7 @@
       "code": "RSO",
       "name": "Real Sociedad de Fútbol",
       "shortName": "Real Sociedad",
-      "position": 7,
+      "position": 8,
       "points": 25,
       "played": 18,
       "won": 8,
@@ -121,22 +137,6 @@
       "goalsAgainst": 37,
       "goalDifference": -9,
       "accentColor": "#0067B1"
-    },
-    {
-      "id": "ath",
-      "code": "ATH",
-      "name": "Athletic Club",
-      "shortName": "Athletic",
-      "position": 8,
-      "points": 24,
-      "played": 16,
-      "won": 6,
-      "drawn": 6,
-      "lost": 4,
-      "goalsFor": 26,
-      "goalsAgainst": 17,
-      "goalDifference": 9,
-      "accentColor": "#EE2523"
     },
     {
       "id": "ala",
@@ -564,7 +564,7 @@
     },
     {
       "matchday": 17,
-      "totalGoals": 26
+      "totalGoals": 29
     },
     {
       "matchday": 23,
@@ -572,6 +572,32 @@
     }
   ],
   "recentFixtures": [
+    {
+      "id": "564788",
+      "utcDate": "2026-12-21T20:00:00Z",
+      "status": "FINISHED",
+      "matchday": 17,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "77",
+        "name": "Athletic Club",
+        "shortName": "Athletic",
+        "tla": "ATH",
+        "crest": "https://crests.football-data.org/77.png"
+      },
+      "awayTeam": {
+        "id": "90",
+        "name": "Real Betis Balompié",
+        "shortName": "Real Betis",
+        "tla": "BET",
+        "crest": "https://crests.football-data.org/90.png"
+      },
+      "score": {
+        "winner": "HOME_TEAM",
+        "home": 2,
+        "away": 1
+      }
+    },
     {
       "id": "564796",
       "utcDate": "2026-12-20T20:00:00Z",
@@ -753,61 +779,9 @@
         "home": 1,
         "away": 3
       }
-    },
-    {
-      "id": "564791",
-      "utcDate": "2026-12-19T15:15:00Z",
-      "status": "FINISHED",
-      "matchday": 17,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "95",
-        "name": "Valencia CF",
-        "shortName": "Valencia",
-        "tla": "VAL",
-        "crest": "https://crests.football-data.org/95.png"
-      },
-      "awayTeam": {
-        "id": "80",
-        "name": "RCD Espanyol de Barcelona",
-        "shortName": "Espanyol",
-        "tla": "ESP",
-        "crest": "https://crests.football-data.org/80.png"
-      },
-      "score": {
-        "winner": "AWAY_TEAM",
-        "home": 0,
-        "away": 2
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "564788",
-      "utcDate": "2026-12-21T20:00:00Z",
-      "status": "TIMED",
-      "matchday": 17,
-      "stage": "REGULAR_SEASON",
-      "homeTeam": {
-        "id": "77",
-        "name": "Athletic Club",
-        "shortName": "Athletic",
-        "tla": "ATH",
-        "crest": "https://crests.football-data.org/77.png"
-      },
-      "awayTeam": {
-        "id": "90",
-        "name": "Real Betis Balompié",
-        "shortName": "Real Betis",
-        "tla": "BET",
-        "crest": "https://crests.football-data.org/90.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "564807",
       "utcDate": "2027-01-02T13:00:00Z",
@@ -983,6 +957,32 @@
         "shortName": "Athletic",
         "tla": "ATH",
         "crest": "https://crests.football-data.org/77.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "564802",
+      "utcDate": "2027-01-03T17:30:00Z",
+      "status": "TIMED",
+      "matchday": 18,
+      "stage": "REGULAR_SEASON",
+      "homeTeam": {
+        "id": "84",
+        "name": "Málaga CF",
+        "shortName": "Málaga",
+        "tla": "MAL",
+        "crest": "https://crests.football-data.org/84.png"
+      },
+      "awayTeam": {
+        "id": "285",
+        "name": "Elche CF",
+        "shortName": "Elche",
+        "tla": "ELC",
+        "crest": "https://crests.football-data.org/285.png"
       },
       "score": {
         "winner": null,
@@ -1469,7 +1469,7 @@
         "goalsFor": 13,
         "goalsAgainst": 12
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "fcb": {
       "team": {
@@ -1766,7 +1766,7 @@
         "goalsFor": 20,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "cel": {
       "team": {
@@ -2063,7 +2063,7 @@
         "goalsFor": 4,
         "goalsAgainst": 11
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "elc": {
       "team": {
@@ -2360,7 +2360,7 @@
         "goalsFor": 3,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "esp": {
       "team": {
@@ -2657,7 +2657,7 @@
         "goalsFor": 6,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "get": {
       "team": {
@@ -2954,7 +2954,7 @@
         "goalsFor": 1,
         "goalsAgainst": 8
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "lev": {
       "team": {
@@ -3251,7 +3251,7 @@
         "goalsFor": 6,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "mal": {
       "team": {
@@ -3548,7 +3548,7 @@
         "goalsFor": 6,
         "goalsAgainst": 20
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "osa": {
       "team": {
@@ -3845,7 +3845,7 @@
         "goalsFor": 5,
         "goalsAgainst": 9
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "ray": {
       "team": {
@@ -4142,7 +4142,7 @@
         "goalsFor": 6,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "bet": {
       "team": {
@@ -4158,6 +4158,32 @@
         "manager": "Manuel Pellegrini"
       },
       "recentFixtures": [
+        {
+          "id": "564788",
+          "utcDate": "2026-12-21T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "77",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "tla": "ATH",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "awayTeam": {
+            "id": "90",
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis",
+            "tla": "BET",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 2,
+            "away": 1
+          }
+        },
         {
           "id": "564785",
           "utcDate": "2026-12-12T20:00:00Z",
@@ -4261,61 +4287,9 @@
             "home": 1,
             "away": 1
           }
-        },
-        {
-          "id": "564738",
-          "utcDate": "2026-11-08T13:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "285",
-            "name": "Elche CF",
-            "shortName": "Elche",
-            "tla": "ELC",
-            "crest": "https://crests.football-data.org/285.png"
-          },
-          "awayTeam": {
-            "id": "90",
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis",
-            "tla": "BET",
-            "crest": "https://crests.football-data.org/90.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 0,
-            "away": 2
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564788",
-          "utcDate": "2026-12-21T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "77",
-            "name": "Athletic Club",
-            "shortName": "Athletic",
-            "tla": "ATH",
-            "crest": "https://crests.football-data.org/77.png"
-          },
-          "awayTeam": {
-            "id": "90",
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis",
-            "tla": "BET",
-            "crest": "https://crests.football-data.org/90.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564803",
           "utcDate": "2027-01-04T20:00:00Z",
@@ -4421,24 +4395,51 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564838",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "90",
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis",
+            "tla": "BET",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "awayTeam": {
+            "id": "285",
+            "name": "Elche CF",
+            "shortName": "Elche",
+            "tla": "ELC",
+            "crest": "https://crests.football-data.org/285.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "L",
           "D",
           "W",
           "L",
-          "D",
-          "W"
+          "D"
         ],
-        "wins": 2,
+        "wins": 1,
         "draws": 2,
-        "losses": 1,
-        "points": 8,
-        "goalsFor": 10,
-        "goalsAgainst": 8
+        "losses": 2,
+        "points": 5,
+        "goalsFor": 9,
+        "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "rma": {
       "team": {
@@ -4735,7 +4736,7 @@
         "goalsFor": 14,
         "goalsAgainst": 3
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "rso": {
       "team": {
@@ -5032,7 +5033,7 @@
         "goalsFor": 5,
         "goalsAgainst": 14
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "sev": {
       "team": {
@@ -5329,7 +5330,7 @@
         "goalsFor": 15,
         "goalsAgainst": 4
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "val": {
       "team": {
@@ -5626,7 +5627,7 @@
         "goalsFor": 7,
         "goalsAgainst": 5
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "vil": {
       "team": {
@@ -5923,7 +5924,7 @@
         "goalsFor": 12,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "ala": {
       "team": {
@@ -6220,7 +6221,7 @@
         "goalsFor": 12,
         "goalsAgainst": 7
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "ath": {
       "team": {
@@ -6236,6 +6237,32 @@
         "manager": "Edin Terzić"
       },
       "recentFixtures": [
+        {
+          "id": "564788",
+          "utcDate": "2026-12-21T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "77",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "tla": "ATH",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "awayTeam": {
+            "id": "90",
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis",
+            "tla": "BET",
+            "crest": "https://crests.football-data.org/90.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 2,
+            "away": 1
+          }
+        },
         {
           "id": "564781",
           "utcDate": "2026-12-13T15:15:00Z",
@@ -6339,61 +6366,9 @@
             "home": 3,
             "away": 4
           }
-        },
-        {
-          "id": "564748",
-          "utcDate": "2026-11-20T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 13,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "77",
-            "name": "Athletic Club",
-            "shortName": "Athletic",
-            "tla": "ATH",
-            "crest": "https://crests.football-data.org/77.png"
-          },
-          "awayTeam": {
-            "id": "80",
-            "name": "RCD Espanyol de Barcelona",
-            "shortName": "Espanyol",
-            "tla": "ESP",
-            "crest": "https://crests.football-data.org/80.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 0,
-            "away": 1
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "564788",
-          "utcDate": "2026-12-21T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 17,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "77",
-            "name": "Athletic Club",
-            "shortName": "Athletic",
-            "tla": "ATH",
-            "crest": "https://crests.football-data.org/77.png"
-          },
-          "awayTeam": {
-            "id": "90",
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis",
-            "tla": "BET",
-            "crest": "https://crests.football-data.org/90.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "564801",
           "utcDate": "2027-01-03T17:30:00Z",
@@ -6499,24 +6474,51 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "564845",
+          "utcDate": "2027-01-31T00:00:00Z",
+          "status": "SCHEDULED",
+          "startTimeTbd": true,
+          "matchday": 22,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "559",
+            "name": "Sevilla FC",
+            "shortName": "Sevilla FC",
+            "tla": "SEV",
+            "crest": "https://crests.football-data.org/559.png"
+          },
+          "awayTeam": {
+            "id": "77",
+            "name": "Athletic Club",
+            "shortName": "Athletic",
+            "tla": "ATH",
+            "crest": "https://crests.football-data.org/77.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "D",
           "W",
           "D",
           "W",
-          "L"
+          "D",
+          "W"
         ],
-        "wins": 2,
+        "wins": 3,
         "draws": 2,
-        "losses": 1,
-        "points": 8,
-        "goalsFor": 11,
+        "losses": 0,
+        "points": 11,
+        "goalsFor": 13,
         "goalsAgainst": 6
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "dep": {
       "team": {
@@ -6813,7 +6815,7 @@
         "goalsFor": 5,
         "goalsAgainst": 13
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     },
     "san": {
       "team": {
@@ -7110,7 +7112,7 @@
         "goalsFor": 8,
         "goalsAgainst": 10
       },
-      "generatedAt": "2026-12-21T18:05:40.461Z"
+      "generatedAt": "2026-12-22T02:19:43.017Z"
     }
   }
 }
