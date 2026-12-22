@@ -1,85 +1,85 @@
 {
-  "generatedAt": "2026-12-21T19:15:52.968Z",
+  "generatedAt": "2026-12-22T02:45:50.314Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 759,
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 760,
       "upcoming": true,
       "success": null,
-      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-      "dateUtc": "2026-12-21T21:10:35Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Orbital Launch Pad 2",
-      "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": 3,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
-        "article": "https://www.spacex.com/launches/starship-flight-16",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      }
-    },
-    "nextLaunch": {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 759,
-      "upcoming": true,
-      "success": null,
-      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-      "dateUtc": "2026-12-21T21:10:35Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Orbital Launch Pad 2",
-      "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": 3,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
-        "article": "https://www.spacex.com/launches/starship-flight-16",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      }
-    },
-    "fallbackLaunch": {
-      "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
-      "name": "Amazon Leo (LF-04)",
-      "flightNumber": 758,
-      "upcoming": false,
-      "success": true,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
-      "dateUtc": "2026-12-19T11:18:00Z",
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-23T20:02:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": 24,
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPQLRpKyvnjvj",
-        "article": "https://www.spacex.com/launches/lf-04",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "article": "https://www.spacex.com/launches/sl-15-21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      }
+    },
+    "nextLaunch": {
+      "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
+      "name": "Starlink Group 15-21",
+      "flightNumber": 760,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-23T20:02:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "article": "https://www.spacex.com/launches/sl-15-21",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      }
+    },
+    "fallbackLaunch": {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "name": "Starlink Group 31-3 (Starship Flight 16)",
+      "flightNumber": 759,
+      "upcoming": false,
+      "success": null,
+      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+      "dateUtc": "2026-12-21T21:13:57Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Orbital Launch Pad 2",
+      "launchpadLocation": "SpaceX Starbase, TX, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": 3,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
+        "article": "https://www.spacex.com/launches/starship-flight-16",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
         "presskit": null
       }
     },
@@ -89,13 +89,13 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "134",
+        "value": "133",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
         "id": "past",
         "label": "Completed archive",
-        "value": "758",
+        "value": "759",
         "description": "historical SpaceX launches available from the active provider"
       },
       {
@@ -111,36 +111,9 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-21T19:15:32.006Z"
+    "generatedAt": "2026-12-22T02:45:44.652Z"
   },
   "upcomingLaunches": [
-    {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 759,
-      "upcoming": true,
-      "success": null,
-      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-      "dateUtc": "2026-12-21T21:10:35Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Orbital Launch Pad 2",
-      "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": 3,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
-        "article": "https://www.spacex.com/launches/starship-flight-16",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      }
-    },
     {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Starlink Group 15-21",
@@ -216,8 +189,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://starlink.com",
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       }
@@ -290,10 +263,10 @@
       "rocketName": "Starship V3",
       "launchpadName": "Launch Complex 39A Starship Pad",
       "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
       "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
       "payloadCount": null,
-      "coreCount": 2,
+      "coreCount": 1,
       "hasExactTime": false,
       "isStaleSchedule": false,
       "links": {
@@ -761,9 +734,63 @@
         "wikipedia": "https://en.wikipedia.org/wiki/Cape_Canaveral_Air_Force_Station_Space_Launch_Complex_40",
         "presskit": null
       }
+    },
+    {
+      "id": "d89815f1-7cc8-4dad-b3c4-5db80a9f4c01",
+      "name": "Bandwagon 6 (Dedicated Mid-Inclination Rideshare)",
+      "flightNumber": 783,
+      "upcoming": true,
+      "success": null,
+      "details": "Dedicated rideshare flight to a mid-inclination orbit with dozens of small microsatellites and nanosatellites for commercial and government customers.",
+      "dateUtc": "2027-04-30T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/6337115b056501f2.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX",
+        "presskit": null
+      }
     }
   ],
   "pastLaunches": [
+    {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "name": "Starlink Group 31-3 (Starship Flight 16)",
+      "flightNumber": 759,
+      "upcoming": false,
+      "success": null,
+      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+      "dateUtc": "2026-12-21T21:13:57Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Orbital Launch Pad 2",
+      "launchpadLocation": "SpaceX Starbase, TX, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": 3,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
+        "article": "https://www.spacex.com/launches/starship-flight-16",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null
+      }
+    },
     {
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
       "name": "Amazon Leo (LF-04)",
@@ -839,8 +866,8 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
-        "article": "https://www.spacex.com/launches/ussf321",
+        "webcast": null,
+        "article": null,
         "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       }
@@ -1384,297 +1411,9 @@
         "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
         "presskit": null
       }
-    },
-    {
-      "id": "4651fd8a-43de-4166-bf8f-c168b3bd1d2c",
-      "name": "NROL-97",
-      "flightNumber": 735,
-      "upcoming": false,
-      "success": true,
-      "details": "Classified payload for the US National Reconnaissance Office.",
-      "dateUtc": "2026-10-02T03:54:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon Heavy",
-      "launchpadName": "Launch Complex 39A",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "payloadCount": null,
-      "coreCount": 3,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
-        "presskit": null
-      }
     }
   ],
   "launchDetails": {
-    "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
-      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
-      "name": "Starlink Group 31-3 (Starship Flight 16)",
-      "flightNumber": 759,
-      "upcoming": true,
-      "success": null,
-      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
-      "dateUtc": "2026-12-21T21:10:35Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Orbital Launch Pad 2",
-      "launchpadLocation": "SpaceX Starbase, TX, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": 3,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
-        "article": "https://www.spacex.com/launches/starship-flight-16",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 4500,
-      "failures": [],
-      "rocket": {
-        "id": "522",
-        "name": "Starship V3",
-        "type": "V3",
-        "active": true,
-        "costPerLaunch": null,
-        "successRatePct": 100,
-        "firstFlight": "2026-05-22",
-        "company": "SpaceX",
-        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
-        "heightMeters": 124.4,
-        "diameterMeters": 9,
-        "massKg": 5250000,
-        "image": null,
-        "flickrImages": [
-          "/data/spacex/images/56003ef67adca6f6.jpg",
-          "/data/spacex/images/60c7d400e27d7eb3.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "235",
-        "name": "Orbital Launch Pad 2",
-        "fullName": "Orbital Launch Pad 2",
-        "locality": "SpaceX Starbase, TX, USA",
-        "region": null,
-        "timezone": "America/Chicago",
-        "status": null,
-        "details": "The second launch and landing pad of the full version of the combined SpaceX Starship and Superheavy booster. To be first used for launch in 2025 with version 3 of Starship and the Superheavy booster.\r\n\r\nThe launch mount itself is named Orbital Launch Mount B.",
-        "image": "/data/spacex/images/71650fb231037f47.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7913",
-          "name": "Starlink Group 31-3 (Starship Flight 16)",
-          "type": "Communications",
-          "customers": [
-            "SpaceX"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [
-        {
-          "id": "639",
-          "serial": "S43",
-          "status": "Active",
-          "type": "Reuseable Upper Stage",
-          "reuseCount": 0,
-          "waterLandings": null,
-          "landLandings": null,
-          "lastUpdate": null
-        }
-      ],
-      "cores": [
-        {
-          "id": "263",
-          "serial": "Booster 23",
-          "flight": 1,
-          "reused": false,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Return to Launch Site",
-          "landpadName": "Orbital Launch Mount B",
-          "landpadLocation": "SpaceX Starbase, TX, USA"
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-50:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-36:05",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-35:53",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-34:54",
-          "event": "Stage 2 LNG Load"
-        },
-        {
-          "label": "T-33:55",
-          "event": "Stage 1 LNG Load"
-        },
-        {
-          "label": "T-21:40",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-2:50",
-          "event": "Stage 1 Propellant Load Complete"
-        },
-        {
-          "label": "T-2:10",
-          "event": "Stage 2 Propellant Load Complete"
-        },
-        {
-          "label": "T-0:30",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:17",
-          "event": "Flame Deflector Activation"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Excitement Guaranteed"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+0:58",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:18",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:20",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:25",
-          "event": "Booster Boostback Burn Startup"
-        },
-        {
-          "label": "T+3:02",
-          "event": "Booster Boostback Burn Shutdown"
-        },
-        {
-          "label": "T+6:04",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+6:29",
-          "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:08",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+25:56",
-          "event": "Orbital Insertion Burn Start"
-        },
-        {
-          "label": "T+26:16",
-          "event": "Orbital Insertion Burn End"
-        },
-        {
-          "label": "T+34:47",
-          "event": "Payload Deployment Sequence Start"
-        },
-        {
-          "label": "T+1:15:10",
-          "event": "Payload Deployment Sequence End"
-        },
-        {
-          "label": "T+1:27:36",
-          "event": "Starship Return Check"
-        },
-        {
-          "label": "T+7:02:53",
-          "event": "Starship Return Check"
-        },
-        {
-          "label": "T+20:38:32",
-          "event": "Starship Return Check"
-        },
-        {
-          "label": "T+21:35:27",
-          "event": "Deorbit Burn Start"
-        },
-        {
-          "label": "T+21:35:37",
-          "event": "Deorbit Burn End"
-        },
-        {
-          "label": "T+22:10:01",
-          "event": "Atmospheric Entry"
-        },
-        {
-          "label": "T+22:29:07",
-          "event": "Starship Transonic"
-        },
-        {
-          "label": "T+22:29:47",
-          "event": "Starship Subsonic"
-        },
-        {
-          "label": "T+22:31:51",
-          "event": "Starship Landing Burn"
-        },
-        {
-          "label": "T+22:31:52",
-          "event": "Landing Flip"
-        },
-        {
-          "label": "T+22:32:01",
-          "event": "Starship Landing"
-        },
-        {
-          "label": "T+22:32:08",
-          "event": "Starship Landing"
-        },
-        {
-          "label": "T+22:32:09",
-          "event": "Starship Catch"
-        }
-      ]
-    },
     "3cdb9dee-b5cb-406c-bbd1-06a219930fb7": {
       "id": "3cdb9dee-b5cb-406c-bbd1-06a219930fb7",
       "name": "Starlink Group 15-21",
@@ -1865,6 +1604,114 @@
         }
       ]
     },
+    "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 770,
+      "upcoming": true,
+      "success": null,
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "522",
+        "name": "Starship V3",
+        "type": "V3",
+        "active": true,
+        "costPerLaunch": null,
+        "successRatePct": 100,
+        "firstFlight": "2026-05-22",
+        "company": "SpaceX",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
+        "heightMeters": 124.4,
+        "diameterMeters": 9,
+        "massKg": 5250000,
+        "image": null,
+        "flickrImages": [
+          "/data/spacex/images/56003ef67adca6f6.jpg",
+          "/data/spacex/images/60c7d400e27d7eb3.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "203",
+        "name": "Launch Complex 39A Starship Pad",
+        "fullName": "Launch Complex 39A Starship Pad",
+        "locality": "Kennedy Space Center, FL, USA",
+        "region": null,
+        "timezone": "America/New_York",
+        "status": null,
+        "details": "",
+        "image": "/data/spacex/images/d4fa662e76527b8f.png"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7915",
+          "name": "Starlink Group 30-1 (Starship Flight 17)",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [
+        {
+          "id": "640",
+          "serial": "S44",
+          "status": "Active",
+          "type": "Reuseable Upper Stage",
+          "reuseCount": 0,
+          "waterLandings": null,
+          "landLandings": null,
+          "lastUpdate": null
+        }
+      ],
+      "cores": [
+        {
+          "id": "264",
+          "serial": "Booster 24",
+          "flight": 1,
+          "reused": false,
+          "landingAttempt": null,
+          "landingSuccess": null,
+          "landingType": null,
+          "landpadName": null,
+          "landpadLocation": null
+        }
+      ],
+      "timeline": []
+    },
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
@@ -1982,6 +1829,631 @@
         }
       ],
       "timeline": []
+    },
+    "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
+      "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
+      "name": "Starlink Group 31-3 (Starship Flight 16)",
+      "flightNumber": 759,
+      "upcoming": false,
+      "success": null,
+      "details": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching.\r\n\r\nThe ship is expected to fly at an altitude approximately 275 km above Earth and complete approximately 14 orbits around the planet for more than 22 hours, with the ship expected to attempt returning back to Starbase, Texas on its launch pad by pad arms catching.\r\n\r\nThe booster’s primary objective on Flight 16 will be executing a successful launch, ascent, stage separation, boostback burn, and return to the launch site for catch. This will potentially become the 1st ever orbital launch vehicle to fully recover all hardware stages.\r\n\r\nStarship will deliver 24 Starlink V3 satellites to orbit, which aim to greatly expand the network's capacity and user speeds. Each Starlink V3 satellite will add 1 Tbps of capacity to the constellation. 3 of the satellites have been modified with a suite of cameras to scan Starship’s heatshield and transmit imagery down to operators.",
+      "dateUtc": "2026-12-21T21:13:57Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Orbital Launch Pad 2",
+      "launchpadLocation": "SpaceX Starbase, TX, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": 3,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://www.youtube.com/watch?v=Mx-Z-yyhORk",
+        "article": "https://www.spacex.com/launches/starship-flight-16",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 4500,
+      "failures": [],
+      "rocket": {
+        "id": "522",
+        "name": "Starship V3",
+        "type": "V3",
+        "active": true,
+        "costPerLaunch": null,
+        "successRatePct": 100,
+        "firstFlight": "2026-05-22",
+        "company": "SpaceX",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
+        "heightMeters": 124.4,
+        "diameterMeters": 9,
+        "massKg": 5250000,
+        "image": null,
+        "flickrImages": [
+          "/data/spacex/images/56003ef67adca6f6.jpg",
+          "/data/spacex/images/60c7d400e27d7eb3.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "235",
+        "name": "Orbital Launch Pad 2",
+        "fullName": "Orbital Launch Pad 2",
+        "locality": "SpaceX Starbase, TX, USA",
+        "region": null,
+        "timezone": "America/Chicago",
+        "status": null,
+        "details": "The second launch and landing pad of the full version of the combined SpaceX Starship and Superheavy booster. To be first used for launch in 2025 with version 3 of Starship and the Superheavy booster.\r\n\r\nThe launch mount itself is named Orbital Launch Mount B.",
+        "image": "/data/spacex/images/71650fb231037f47.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7913",
+          "name": "Starlink Group 31-3 (Starship Flight 16)",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [
+        {
+          "id": "639",
+          "serial": "S43",
+          "status": "Active",
+          "type": "Reuseable Upper Stage",
+          "reuseCount": 0,
+          "waterLandings": null,
+          "landLandings": null,
+          "lastUpdate": null
+        }
+      ],
+      "cores": [
+        {
+          "id": "263",
+          "serial": "Booster 23",
+          "flight": 1,
+          "reused": false,
+          "landingAttempt": true,
+          "landingSuccess": true,
+          "landingType": "Return to Launch Site",
+          "landpadName": "Orbital Launch Mount B",
+          "landpadLocation": "SpaceX Starbase, TX, USA"
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-50:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-36:05",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-35:53",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-34:54",
+          "event": "Stage 2 LNG Load"
+        },
+        {
+          "label": "T-33:55",
+          "event": "Stage 1 LNG Load"
+        },
+        {
+          "label": "T-21:40",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-2:50",
+          "event": "Stage 1 Propellant Load Complete"
+        },
+        {
+          "label": "T-2:10",
+          "event": "Stage 2 Propellant Load Complete"
+        },
+        {
+          "label": "T-0:30",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:17",
+          "event": "Flame Deflector Activation"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Excitement Guaranteed"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+0:58",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:18",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:20",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:25",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+3:02",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+6:29",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:08",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+25:56",
+          "event": "Orbital Insertion Burn Start"
+        },
+        {
+          "label": "T+26:16",
+          "event": "Orbital Insertion Burn End"
+        },
+        {
+          "label": "T+34:47",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:15:10",
+          "event": "Payload Deployment Sequence End"
+        },
+        {
+          "label": "T+1:27:36",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+7:02:53",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+20:38:32",
+          "event": "Starship Return Check"
+        },
+        {
+          "label": "T+21:35:27",
+          "event": "Deorbit Burn Start"
+        },
+        {
+          "label": "T+21:35:37",
+          "event": "Deorbit Burn End"
+        },
+        {
+          "label": "T+22:10:01",
+          "event": "Atmospheric Entry"
+        },
+        {
+          "label": "T+22:29:07",
+          "event": "Starship Transonic"
+        },
+        {
+          "label": "T+22:29:47",
+          "event": "Starship Subsonic"
+        },
+        {
+          "label": "T+22:31:51",
+          "event": "Starship Landing Burn"
+        },
+        {
+          "label": "T+22:31:52",
+          "event": "Landing Flip"
+        },
+        {
+          "label": "T+22:32:01",
+          "event": "Starship Landing"
+        },
+        {
+          "label": "T+22:32:08",
+          "event": "Starship Landing"
+        },
+        {
+          "label": "T+22:32:09",
+          "event": "Starship Catch"
+        }
+      ]
+    },
+    "0825dab9-0f0f-4855-818e-3e88038d5799": {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "USSF-494",
+      "flightNumber": 761,
+      "upcoming": true,
+      "success": null,
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2026-12-28T01:48:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+        "article": "https://www.spacex.com/launches/ussf494",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/11492e0a09c1640e.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7933",
+          "name": "USSF-494",
+          "type": "Government/Top Secret",
+          "customers": [
+            "United States Space Force"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "125",
+          "serial": "B1082",
+          "flight": 28,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
+      ]
+    },
+    "935c53f8-218c-425f-9644-6d083e9aa2fc": {
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
+      "flightNumber": 762,
+      "upcoming": true,
+      "success": null,
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2026-12-30T18:21:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 14400,
+      "failures": [],
+      "rocket": {
+        "id": "164",
+        "name": "Falcon 9 Block 5",
+        "type": "Block 5",
+        "active": true,
+        "costPerLaunch": 52000000,
+        "successRatePct": 100,
+        "firstFlight": "2018-05-11",
+        "company": "SpaceX",
+        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
+        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
+        "heightMeters": 70,
+        "diameterMeters": 3.65,
+        "massKg": 549000,
+        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
+        "flickrImages": [
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/b317ff9ea04bd623.png"
+        ]
+      },
+      "launchpad": {
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
+        "region": null,
+        "timezone": "America/Los_Angeles",
+        "status": null,
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7920",
+          "name": "Starlink Group 15-19",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [],
+      "cores": [
+        {
+          "id": "199",
+          "serial": "B1097",
+          "flight": 16,
+          "reused": true,
+          "landingAttempt": true,
+          "landingSuccess": null,
+          "landingType": "Autonomous Spaceport Drone Ship",
+          "landpadName": "Of Course I Still Love You",
+          "landpadLocation": null
+        }
+      ],
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:08",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:34",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:39",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+53:01",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+53:03",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+1:01:53",
+          "event": "Starlink Deployment"
+        }
+      ]
     },
     "9b9db235-8ffb-4569-b09b-0e852ad231a0": {
       "id": "9b9db235-8ffb-4569-b09b-0e852ad231a0",
@@ -2180,180 +2652,6 @@
         }
       ]
     },
-    "0825dab9-0f0f-4855-818e-3e88038d5799": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
-      "flightNumber": 761,
-      "upcoming": true,
-      "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-28T01:48:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 14400,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7933",
-          "name": "USSF-494",
-          "type": "Government/Top Secret",
-          "customers": [
-            "United States Space Force"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "125",
-          "serial": "B1082",
-          "flight": 28,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": null,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:07",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:30",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:56",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:04",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:26",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:01",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:23",
-          "event": "Stage 1 Landing"
-        }
-      ]
-    },
     "05ffd064-8ad7-417e-a36c-905f046c602f": {
       "id": "05ffd064-8ad7-417e-a36c-905f046c602f",
       "name": "USSF-491",
@@ -2527,180 +2825,6 @@
           "event": "Stage 1 Landing"
         }
       ]
-    },
-    "204d06d4-dc38-4551-9f8b-129db30504c5": {
-      "id": "204d06d4-dc38-4551-9f8b-129db30504c5",
-      "name": "USSF-321",
-      "flightNumber": 756,
-      "upcoming": false,
-      "success": true,
-      "details": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program.\r\n\r\nThe Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability to sense and track airborne targets from space, complementing military airborne platforms that have increasing difficulties to track moving targets as adversaries develop increasingly sophisticated anti-access/area-denial (A2/AD) systems. These Low Earth orbit satellites will satisfy the requirement for a layered, highly resilient tracking architecture.",
-      "dateUtc": "2026-12-14T02:10:58Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2OdEeKlkKOygBk",
-        "article": "https://www.spacex.com/launches/ussf321",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 14400,
-      "failures": [],
-      "rocket": {
-        "id": "164",
-        "name": "Falcon 9 Block 5",
-        "type": "Block 5",
-        "active": true,
-        "costPerLaunch": 52000000,
-        "successRatePct": 100,
-        "firstFlight": "2018-05-11",
-        "company": "SpaceX",
-        "description": "Falcon 9 is a two-stage rocket designed and manufactured by SpaceX for the reliable and safe transport of satellites and the Dragon spacecraft into orbit. The Block 5 variant is the fifth major interval aimed at improving upon the ability for rapid reusability.",
-        "wikipedia": "https://en.wikipedia.org/wiki/Falcon_9",
-        "heightMeters": 70,
-        "diameterMeters": 3.65,
-        "massKg": 549000,
-        "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
-        "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
-        "region": null,
-        "timezone": "America/Los_Angeles",
-        "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7911",
-          "name": "USSF-321",
-          "type": "Government/Top Secret",
-          "customers": [
-            "United States Space Force"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Polar Orbit",
-          "regime": "PO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [],
-      "cores": [
-        {
-          "id": "248",
-          "serial": "B1103",
-          "flight": 8,
-          "reused": true,
-          "landingAttempt": true,
-          "landingSuccess": true,
-          "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:07",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:29",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:56",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:03",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:26",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:01",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:23",
-          "event": "Stage 1 Landing"
-        }
-      ]
     }
   },
   "cadence": {
@@ -2763,10 +2887,10 @@
       {
         "monthKey": "2026-12",
         "label": "Dec 26",
-        "count": 7
+        "count": 8
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-21T19:15:52.379Z"
+    "generatedAt": "2026-12-22T02:45:49.849Z"
   }
 }
