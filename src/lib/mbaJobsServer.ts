@@ -1062,6 +1062,21 @@ function getOrFetchJobs(
   entry.promise = (async () => {
     await hydrateFromDurableStore();
 
+    // An instance with nothing in memory uses the default scan another
+    // instance saved, while that scan is as recent as one of its own would
+    // have to be. On 2026-12-15 every new instance scanned all 48 boards and
+    // held its visitor for REFRESH_WAIT_MS with a 30 second old list saved,
+    // three of them in the same minute. The list keeps the age it was fetched
+    // at, so it is scanned again 30 minutes after that and not after this read.
+    const saved =
+      cacheKey === DEFAULT_CACHE_KEY ? lastServedJobs.get(cacheKey) : undefined;
+    const savedAt = saved ? Date.parse(saved.body.fetchedAt) : NaN;
+    if (saved && !saved.isStale && Date.now() - savedAt < SUCCESS_TTL_MS) {
+      entry.value = saved;
+      entry.completedAt = savedAt;
+      return saved;
+    }
+
     const settle = async (
       result: MBAJobsDataResult
     ): Promise<MBAJobsDataResult> => {
