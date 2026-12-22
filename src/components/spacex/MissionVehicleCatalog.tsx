@@ -148,7 +148,7 @@ export function MissionVehicleCatalog({ launchDetails }: MissionVehicleCatalogPr
           Scale · to height
         </h3>
         <p className="text-xs leading-5 text-[var(--c97-ink-2)]" style={{ marginBottom: "var(--c97-sp-2)", marginTop: "var(--c97-sp-0)" }}>
-          Booster + upper stage, metres. Diameter scaled for silhouette width only.
+          Booster + upper stage, meters. Diameter scaled for silhouette width only.
         </p>
         <div className="flex h-[220px] items-end justify-around border-b border-[var(--c97-rule)] pb-0.5" style={{ gap: "var(--c97-sp-1)" }}>
           {rockets.map((rocket) => (

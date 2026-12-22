@@ -29,7 +29,7 @@ const STATIC_PAGES: [string, string, string, string, 'project'?][] = [
   ['/accessibility', 'Accessibility', 'Accessibility commitments and conformance notes for this site, including WCAG references and how to report issues.', 'Site'],
   ['/privacy', 'Privacy', 'How this site handles browser storage, analytics, and personal information.', 'Site'],
   ['/now', 'Now', 'What I am focused on right now, from my second year at Haas to what I am building.', 'Site'],
-  ['/changelog', 'Changelog', 'A running log of notable changes, new tools, and updates shipped across the site.', 'Site'],
+  ['/changelog', 'Changelog', 'A running log of notable changes, new tools, and updates shipped across the site through September 2026.', 'Site'],
   ['/arcade', 'Reactor Arcade', 'Reactor is a neon synthwave reflex game built into the site, a deliberate style experiment where you light the live cell, dodge the decoys, and keep the combo alive.', 'Site'],
   ['/agent-build-index', 'Agent Build Index', 'Weekly ranking of active public AI agent repositories by measured GitHub star movement.', 'AI & dev tools', 'project'],
   ['/score-pools', 'Score Pools', 'Exact-score prediction engine for pool play, with market-calibrated scoreline distributions, expected-points pick rankings, and leaderboard-aware recommendations from a checked-in odds snapshot.', 'Sports', 'project'],

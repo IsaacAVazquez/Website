@@ -156,7 +156,7 @@ export function CommutePanel({
           {summary.sectionStatus?.advisories !== "fresh" ? (
             <p>
               Fresh advisory data is unavailable. Check the feed status above
-              before travelling.
+              before traveling.
             </p>
           ) : null}
           {alerts.length ? (

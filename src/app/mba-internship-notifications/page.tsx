@@ -12,7 +12,7 @@ export const metadata = constructMetadata({
   title: "Full-Time Job Search Tracker | Tech Business Roles",
   description: PAGE_DESCRIPTION,
   canonicalUrl: "/mba-internship-notifications",
-  dateModified: "2026-10-12",
+  dateModified: "2026-12-22",
 });
 
 interface MBAJobsPageProps {
@@ -63,7 +63,7 @@ export default async function MBAJobsPage({ searchParams }: MBAJobsPageProps) {
           name: "Job Search",
           description: PAGE_DESCRIPTION,
           url: "https://isaacvazquez.com/mba-internship-notifications",
-          dateModified: "2026-10-12",
+          dateModified: "2026-12-22",
           applicationCategory: "BusinessApplication",
           programmingLanguage: ["TypeScript", "Next.js"],
           author: "Isaac Vazquez",
