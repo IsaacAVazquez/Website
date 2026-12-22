@@ -1,7 +1,7 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-21T17:59:17.690Z",
-  "updatedAt": "2026-12-21",
+  "generatedAt": "2026-12-22T02:12:55.754Z",
+  "updatedAt": "2026-12-22",
   "sourceLabel": "ESPN",
   "sourceUrls": {
     "standings": "https://www.espn.com/nba/standings",
@@ -1216,7 +1216,7 @@
     {
       "id": "401910159",
       "utcDate": "2026-12-22T00:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1235,14 +1235,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 89,
+        "away": 82
       }
     },
     {
       "id": "401910160",
       "utcDate": "2026-12-22T00:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1261,14 +1261,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 99,
+        "away": 87
       }
     },
     {
       "id": "401910161",
       "utcDate": "2026-12-22T00:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1287,14 +1287,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 119,
+        "away": 88
       }
     },
     {
       "id": "401910162",
       "utcDate": "2026-12-22T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1313,14 +1313,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 77,
+        "away": 57
       }
     },
     {
       "id": "401910163",
       "utcDate": "2026-12-22T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1339,14 +1339,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 79,
+        "away": 73
       }
     },
     {
       "id": "401910164",
       "utcDate": "2026-12-22T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_HALFTIME",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1365,14 +1365,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 58,
+        "away": 65
       }
     },
     {
       "id": "401910165",
       "utcDate": "2026-12-22T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_HALFTIME",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1391,14 +1391,14 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 43,
+        "away": 52
       }
     },
     {
       "id": "401910166",
       "utcDate": "2026-12-22T01:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_HALFTIME",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1417,8 +1417,8 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 50,
+        "away": 47
       }
     },
     {
@@ -1926,7 +1926,7 @@
         {
           "id": "401910159",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -2067,7 +2067,7 @@
         "pointsFor": 503,
         "pointsAgainst": 576
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "mil": {
       "team": {
@@ -2218,7 +2218,7 @@
         {
           "id": "401910166",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -2237,8 +2237,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 50,
+            "away": 47
           }
         },
         {
@@ -2359,7 +2359,7 @@
         "pointsFor": 532,
         "pointsAgainst": 612
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "chi": {
       "team": {
@@ -2510,7 +2510,7 @@
         {
           "id": "401910163",
           "utcDate": "2026-12-22T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -2651,7 +2651,7 @@
         "pointsFor": 584,
         "pointsAgainst": 563
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "cle": {
       "team": {
@@ -2802,7 +2802,7 @@
         {
           "id": "401910160",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 577,
         "pointsAgainst": 578
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "bos": {
       "team": {
@@ -3235,7 +3235,7 @@
         "pointsFor": 630,
         "pointsAgainst": 566
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "lac": {
       "team": {
@@ -3527,7 +3527,7 @@
         "pointsFor": 535,
         "pointsAgainst": 596
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "mem": {
       "team": {
@@ -3678,7 +3678,7 @@
         {
           "id": "401910165",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -3697,8 +3697,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 43,
+            "away": 52
           }
         },
         {
@@ -3819,7 +3819,7 @@
         "pointsFor": 584,
         "pointsAgainst": 574
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 558,
         "pointsAgainst": 564
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "mia": {
       "team": {
@@ -4262,7 +4262,7 @@
         {
           "id": "401910163",
           "utcDate": "2026-12-22T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -4403,7 +4403,7 @@
         "pointsFor": 571,
         "pointsAgainst": 544
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "cha": {
       "team": {
@@ -4554,7 +4554,7 @@
         {
           "id": "401910159",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 544,
         "pointsAgainst": 503
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 578,
         "pointsAgainst": 650
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "sac": {
       "team": {
@@ -5138,7 +5138,7 @@
         {
           "id": "401910161",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 551,
         "pointsAgainst": 572
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "ny": {
       "team": {
@@ -5430,7 +5430,7 @@
         {
           "id": "401910160",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 544,
         "pointsAgainst": 535
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 596,
         "pointsAgainst": 563
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "orl": {
       "team": {
@@ -6014,7 +6014,7 @@
         {
           "id": "401910161",
           "utcDate": "2026-12-22T00:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 555,
         "pointsAgainst": 527
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 608,
         "pointsAgainst": 535
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "bkn": {
       "team": {
@@ -6598,7 +6598,7 @@
         {
           "id": "401910162",
           "utcDate": "2026-12-22T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -6739,7 +6739,7 @@
         "pointsFor": 533,
         "pointsAgainst": 548
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 595,
         "pointsAgainst": 612
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "ind": {
       "team": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 588,
         "pointsAgainst": 552
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "no": {
       "team": {
@@ -7474,7 +7474,7 @@
         {
           "id": "401910165",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -7493,8 +7493,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 43,
+            "away": 52
           }
         },
         {
@@ -7615,7 +7615,7 @@
         "pointsFor": 546,
         "pointsAgainst": 567
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "det": {
       "team": {
@@ -7907,7 +7907,7 @@
         "pointsFor": 555,
         "pointsAgainst": 577
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "tor": {
       "team": {
@@ -8199,7 +8199,7 @@
         "pointsFor": 525,
         "pointsAgainst": 550
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "hou": {
       "team": {
@@ -8491,7 +8491,7 @@
         "pointsFor": 573,
         "pointsAgainst": 551
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "sa": {
       "team": {
@@ -8642,7 +8642,7 @@
         {
           "id": "401910166",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -8661,8 +8661,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 50,
+            "away": 47
           }
         },
         {
@@ -8783,7 +8783,7 @@
         "pointsFor": 550,
         "pointsAgainst": 519
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "phx": {
       "team": {
@@ -8934,7 +8934,7 @@
         {
           "id": "401910164",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -8953,8 +8953,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 58,
+            "away": 65
           }
         },
         {
@@ -9075,7 +9075,7 @@
         "pointsFor": 587,
         "pointsAgainst": 554
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 581,
         "pointsAgainst": 547
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "min": {
       "team": {
@@ -9518,7 +9518,7 @@
         {
           "id": "401910164",
           "utcDate": "2026-12-22T01:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_HALFTIME",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -9537,8 +9537,8 @@
           },
           "score": {
             "winner": null,
-            "home": null,
-            "away": null
+            "home": 58,
+            "away": 65
           }
         },
         {
@@ -9659,7 +9659,7 @@
         "pointsFor": 590,
         "pointsAgainst": 595
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "por": {
       "team": {
@@ -9810,7 +9810,7 @@
         {
           "id": "401910162",
           "utcDate": "2026-12-22T00:30Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 547,
         "pointsAgainst": 578
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "gs": {
       "team": {
@@ -10243,7 +10243,7 @@
         "pointsFor": 579,
         "pointsAgainst": 586
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     },
     "wsh": {
       "team": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 517,
         "pointsAgainst": 559
       },
-      "generatedAt": "2026-12-21T17:59:17.690Z"
+      "generatedAt": "2026-12-22T02:12:55.754Z"
     }
   }
 }
