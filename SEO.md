@@ -2,7 +2,7 @@
 
 Reference for the SEO architecture in this Next.js 16 App Router project.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-22
 
 ---
 
@@ -201,8 +201,8 @@ export async function generateMetadata({ params }) {
   }
 
   return constructMetadata({
-    title: fitSearchTitle(post.seo?.title || post.title),
-    description: fitMetaDescription(post.seo?.description || post.excerpt || post.title),
+    title: post.seo?.title || post.title,
+    description: post.seo?.description || post.excerpt || post.title,
     image: `/writing/${slug}/opengraph-image`,
     ogType: "article",
     datePublished: post.publishedAt,
@@ -219,7 +219,7 @@ export async function generateMetadata({ params }) {
 <AIStructuredData schema={{ type: "Article", data: { headline, author, wordCount, ... } }} />
 ```
 
-The JSON-LD trail runs Home, Writing, the post's topic page when it has one, and the post. The page also prints a visible trail from Writing down.
+The title goes out whole, with the site name added once by `constructMetadata`, which also fits the description. The JSON-LD trail runs Home, Writing, the post's topic page when it has one, and the post. The page also prints a visible trail from Writing down.
 
 ### Case study slugs (`/portfolio/[slug]`)
 
@@ -269,11 +269,11 @@ The root layout provides the baseline for every page:
 
 Runs automatically as the first `postbuild` step (`npm run generate:sitemap && npm run build:llms`) and writes `public/sitemap.xml`. The snapshot refresh workflows also regenerate it through `scripts/ci/commit-and-push-snapshot.sh` and commit it with each changed snapshot, so snapshot-dated `lastmod` values move with the data.
 
-`scripts/generatePublicSitemap.mjs` writes `PUBLIC_SITEMAP_ENTRIES` from `src/lib/sitemap.js`, prefixing each path with `SITE_URL` (default `https://isaacvazquez.com`). The file lists them in the order `src/lib/sitemap.js` returns them, which is alphabetical by path, under the one sitemap namespace. `src/lib/sitemap.js` walks every `page.tsx` under `src/app`, skipping `api/` and `_`-prefixed folders, and lists each page unless it opts out, either with `noIndex: true` (or `index: false`) in its metadata or by rendering nothing but a redirect. Dynamic segments come from their own builders. Run `npm run generate:sitemap` after any change that alters an entry, such as a new or removed page or post, a post date, a snapshot refresh, or a row in `STATIC_ROUTE_LASTMOD` or `CHANGEFREQ_BY_ROUTE`, because the consistency test compares the committed file.
+`scripts/generatePublicSitemap.mjs` writes `PUBLIC_SITEMAP_ENTRIES` from `src/lib/sitemap.js`, prefixing each path with `SITE_URL` (default `https://isaacvazquez.com`). The file lists them in the order `src/lib/sitemap.js` returns them, which is alphabetical by path, under the one sitemap namespace. `src/lib/sitemap.js` walks every `page.tsx` under `src/app`, skipping `api/` and `_`-prefixed folders, and lists each page unless it opts out, either with `noIndex: true` (or `index: false`) in its metadata or by rendering nothing but a redirect. Dynamic segments come from their own builders. Run `npm run generate:sitemap` after any change that alters an entry, such as a new or removed page or post, a post date, a snapshot refresh, or a row in `STATIC_ROUTE_LASTMOD`, because the consistency test compares the committed file.
 
 ### Output fields
 
-Each entry emits `loc`, `lastmod`, `changefreq`, and `priority`. `priority` is 1.0 for the routes in `PRIMARY_ROUTES`, 0.8 for the section hubs in `SECTION_HUB_ROUTES`, and 0.6 for everything else, and `changefreq` comes from `CHANGEFREQ_BY_ROUTE` with `monthly` as the fallback. The Jest sitemap consistency test compares all four fields against `public/sitemap.xml`.
+Each entry emits `loc` and `lastmod`. The `priority` and `changefreq` fields came out on 2026-12-22, since Google's sitemap documentation says it ignores both and Bing's February 2023 post on `lastmod` says it largely disregards them. The Jest sitemap consistency test compares the two remaining fields against `public/sitemap.xml` and fails if either removed tag comes back.
 
 ### How `src/lib/sitemap.js` builds the list
 
@@ -296,6 +296,8 @@ Put redirects in `next.config.mjs`. On Netlify the proxy in `src/proxy.ts` answe
 
 A client component that calls `useSearchParams()` in a statically prerendered route bails the page out to client rendering at the nearest Suspense boundary, and the served HTML then drops the h1, the body text, and the JSON-LD. Render such a route per request, as the trade calculator does with `force-dynamic`, or give the client its own `<Suspense>`, and check the served HTML rather than the dev server, which renders every request.
 
+`/writing` serves a link to every published article in its HTML. The archive shows 30 rows and folds the rest with the `hidden` attribute until the reader asks for them, so a crawler that never clicks still finds every post two clicks from home. Before 2026-12-22 the folded rows were not rendered at all, and on 2026-12-22 the live page linked 32 of the 266 articles. Finding 1 of `docs/seo-aeo-audit-2026-12-21.md` has what the change costs in page weight and what Search Console's lists do and don't show about click depth.
+
 ---
 
 ## Open Graph images
@@ -308,7 +310,7 @@ A client component that calls `useSearchParams()` in a statically prerendered ro
 
 ### `public/robots.txt`
 
-The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, `/_next/` except `/_next/static/` and `/_next/image`, and `/node_modules/`. Named groups for the search and answer crawlers and for Google-Extended repeat those rules, because a named group replaces `*`, and the model-training crawlers are blocked from everything. The file ends with `Host` and `Sitemap` lines. `src/lib/__tests__/crawler-policy.test.ts` holds the named groups to the `*` rules, keeps the RSS feed and rendering assets open, keeps the training crawlers out, and checks the `Host` and `Sitemap` lines, and its `RETRIEVAL_AGENTS`, `PUBLIC_GENERATIVE_AGENTS` (Google-Extended), and `TRAINING_AGENTS` lists name each crawler.
+The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, `/_next/` except `/_next/static/` and `/_next/image`, and `/node_modules/`. Named groups for the search and answer crawlers and for Google-Extended repeat those rules, because a named group replaces `*`, and the model-training crawlers are blocked from everything. Since 2026-12-22 the `*` group also carries Cloudflare's content signal line (`Content-Signal: search=yes,ai-train=no,use=reference`), and the training group names the rest of Cloudflare's managed list as it stood that day, so the policy holds if that managed block is switched off. Baiduspider and PetalBot are on Cloudflare's list too, but they are search engines and stay with the `*` group. The file ends with `Host` and `Sitemap` lines. `src/lib/__tests__/crawler-policy.test.ts` holds the named groups to the `*` rules, keeps the RSS feed and rendering assets open, keeps the training crawlers out, and checks the content signal and the `Host` and `Sitemap` lines, and its `RETRIEVAL_AGENTS`, `PUBLIC_GENERATIVE_AGENTS` (Google-Extended), and `TRAINING_AGENTS` lists name each crawler.
 
 ### `llms.txt` and `llms-full.txt`
 
@@ -316,7 +318,7 @@ The file is maintained by hand. The `*` group blocks `/api/` except `/api/rss`, 
 
 ### IndexNow
 
-`npm run submit:indexnow` runs `scripts/submitIndexNow.mjs`, which posts every `<loc>` in the committed `public/sitemap.xml` to `https://api.indexnow.org/indexnow`, or to `INDEXNOW_ENDPOINT` when that is set. The key file is `public/9f7d1a8c2fca455871c1520aaeb5753c.txt`. The script refuses any URL that is not HTTPS on `isaacvazquez.com` and any list outside 1 to 10,000 URLs, and `--dry-run` checks the payload without sending it. No workflow runs it, so a submission only happens by hand.
+`npm run submit:indexnow` runs `scripts/submitIndexNow.mjs`, which posts every `<loc>` in the committed `public/sitemap.xml` to `https://api.indexnow.org/indexnow`, or to `INDEXNOW_ENDPOINT` when that is set. The key file is `public/9f7d1a8c2fca455871c1520aaeb5753c.txt`. The script refuses any URL that is not HTTPS on `isaacvazquez.com` and any list outside 1 to 10,000 URLs, and `--dry-run` checks the payload without sending it. No workflow runs it, so a submission from this script only happens by hand. Cloudflare's Crawler Hints sends IndexNow pings of its own, for addresses that miss its cache. It doesn't cache the site's HTML, so the 17 addresses Bing Webmaster Tools listed from Cloudflare on 2026-12-22 were fonts, images, the favicon, robots.txt, and the résumé PDF, and this script is the only IndexNow path the pages have.
 
 ---
 
@@ -330,7 +332,7 @@ All user-facing text, including meta descriptions and page titles, must follow `
 - No em dashes as stylistic devices, so use commas or periods instead
 - No colons as sentence connectors, so "The problem is X" instead of "The problem: X"
 - Data woven into sentences, as in the homepage's "I spent six years in campaign data and QA, and summer 2026 on Juno's MBA growth team," instead of a separate stats callout
-- Descriptions within 160 characters, since `fitMetaDescription` cuts anything longer
+- Descriptions of 120 to 160 characters in one or two full sentences, since `fitMetaDescription` cuts anything longer, and on a post a cut that leaves an ellipsis or fewer than 110 characters fails `blog-seo-content.test.ts`
 
 When writing or editing `description` strings in `constructMetadata()` calls, read `WRITING_VOICE.md` first. The meta description is often the first thing someone reads about a page.
 
@@ -382,9 +384,9 @@ Status of metadata and structured data for the routes listed below. The table do
 
 ### Every page must have
 - [ ] `title`, unique and within 60 characters where possible once `constructMetadata` adds the site name, which leaves 44 characters for the page's own words
-- [ ] `description` — unique, 150-160 characters, following `WRITING_VOICE.md` tone
-- [ ] `canonicalUrl` — prevents duplicate content (use relative paths like `"/about"`)
-- [ ] `dateModified` — helps search engines understand content freshness
+- [ ] `description`, unique, 120 to 160 characters in one or two full sentences, following `WRITING_VOICE.md` tone
+- [ ] `canonicalUrl`, which prevents duplicate content (use relative paths like `"/about"`)
+- [ ] `dateModified`, which helps search engines understand content freshness
 - [ ] At minimum one structured data type
 - [ ] Breadcrumb structured data (all non-homepage pages)
 
@@ -419,7 +421,7 @@ import { StructuredData } from "@/components/StructuredData";
 
 export const metadata = constructMetadata({
   title: "New Page Title",
-  description: "150-160 character description in first-person voice.",
+  description: "A 120 to 160 character description in first-person voice, in full sentences.",
   canonicalUrl: "/new-page",
   dateModified: "2026-04-05",
 });
@@ -521,9 +523,9 @@ export default async function ItemPage({ params }) {
 
 ## Utilities
 
-### `fitSearchTitle(title)` and `fitMetaDescription(description)`
+### `fitMetaDescription(description)`
 
-`fitSearchTitle` drops a trailing site-name suffix and clips the rest to 44 characters, which keeps the title within 60 once `constructMetadata` adds the suffix back. `/writing/[slug]` is the only page that calls it. `fitMetaDescription` is the 160-character fitter described under `constructMetadata`, and the article page also calls it directly.
+`fitMetaDescription` is the 160-character fitter described under `constructMetadata`, which is the only code outside the tests that calls it. `fitSearchTitle`, which clipped an article's title to 44 characters, was deleted on 2026-12-22, and `/writing/[slug]` now passes `post.seo?.title || post.title` whole, since Google and Bing shorten a long title on screen themselves and a clipped title loses its last words for good. `src/lib/__tests__/blog-seo-content.test.ts` checks every post, and it fails a description that comes out of the fitter with an ellipsis or under 110 characters, and a `seo.title` that carries a ` | ` suffix of its own.
 
 ### `laterDate(a, b)`
 
@@ -563,5 +565,5 @@ The free `Offer` (price `"0"`, currency USD) that the `SoftwareApplication` pres
 | `next.config.mjs` | Legacy URL redirects in `redirects()` |
 | `scripts/generatePublicSitemap.mjs` | Writes `public/sitemap.xml` from `src/lib/sitemap.js` |
 | `src/lib/sitemap.js` | Builds the allowlisted sitemap entries (`loc` + `lastmod`) |
-| `public/robots.txt` | Crawl directives (manually maintained). Cloudflare prepends its managed AI crawler block when it serves the file, so the live robots.txt is longer than this one, and `crawler-policy.test.ts` can't see the difference. See `docs/seo-aeo-audit-2026-11-02.md`. |
+| `public/robots.txt` | Crawl directives (manually maintained). Cloudflare prepends its managed AI crawler block when it serves the file, so the live robots.txt is longer than this one, and `crawler-policy.test.ts` can't see the difference. See `docs/seo-aeo-audit-2026-11-02.md` and `docs/seo-aeo-audit-2026-12-21.md`. |
 | `WRITING_VOICE.md` | Voice and tone rules for all user-facing text including meta content |
