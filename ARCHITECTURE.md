@@ -213,7 +213,7 @@ Important groups:
 - transit and geo: `/api/bay-area-transit/summary`, `/api/bay-area-transit/stations/[stationId]`, `/api/earthquake-pulse/summary`
 - jobs: `/api/mba-jobs` and development-only `/api/job-search`
 - content/utilities: `/api/news-pulse`, `/api/spacex/summary`, `/api/spacex/launches`, `/api/spacex/launches/[id]`, `/api/rss`, `/api/search`
-- newsletter: `/api/newsletter/subscribe`, which adds an address to Resend's contacts for `NewsletterSignup`
+- newsletter: `/api/newsletter/subscribe`, which emails a confirmation link for `NewsletterSignup`, and `/api/newsletter/confirm`, which adds the address to Resend's contacts for `NewsletterConfirm`
 
 Current caveat:
 

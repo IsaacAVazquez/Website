@@ -109,5 +109,8 @@ describe("away draft plan", () => {
     expect(formatAwayDraftPlan(plan)).toContain(
       "1\tPlayer one\tRB\tSF"
     );
+
+    plan.queue[0].player.name = "=1+1";
+    expect(formatAwayDraftPlan(plan)).toContain("1\t'=1+1\tRB\tSF");
   });
 });

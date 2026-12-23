@@ -12,6 +12,7 @@ import { GET } from "../route";
 import { getBlogPostSearchEntries } from "@/lib/blog";
 import { DASHBOARD_ROUTES } from "@/constants/catalog97Nav";
 import { categories } from "@/components/search/SearchFilters";
+import { searchRateLimiter } from "@/lib/rateLimit";
 
 const mockGetBlogPostSearchEntries =
   getBlogPostSearchEntries as jest.MockedFunction<typeof getBlogPostSearchEntries>;
@@ -39,6 +40,8 @@ function publishedDaysAgo(days: number): string {
     .toISOString()
     .slice(0, 10);
 }
+
+beforeEach(() => searchRateLimiter.reset());
 
 describe("GET /api/search", () => {
   it.each([
@@ -88,8 +91,9 @@ describe("GET /api/search", () => {
     expect(response.headers.get("Cache-Control")).toBe(
       "public, max-age=3600, stale-while-revalidate=86400"
     );
-    // Without it Netlify's edge serves one cached response for every query.
-    expect(response.headers.get("Netlify-Vary")).toBe("query");
+    // Without it Netlify's edge serves one cached response for every query, and
+    // an unknown parameter must not make a new entry.
+    expect(response.headers.get("Netlify-Vary")).toBe("query=q|type|category|limit");
 
     // Response envelope contract.
     expect(body).toMatchObject({
@@ -475,6 +479,75 @@ describe("GET /api/search", () => {
       const body = await response.json();
       expect(body.results[0].id).toBe("page-resume");
     });
+  });
+
+  it("does the work of one word for a word repeated thousands of times", async () => {
+    mockGetBlogPostSearchEntries.mockReturnValue([{ ...SAMPLE_PREVIEW, searchText: "a ".repeat(5000) }]);
+    const find = async (q: string) => {
+      const spies = (["includes", "indexOf", "split"] as const).map((name) => jest.spyOn(String.prototype, name));
+      const response = await GET(makeRequest(`?q=${encodeURIComponent(q)}&type=post`));
+      const body = await response.json();
+      const lookups = spies.map((spy) => (spy.mock.calls as unknown[][]).filter(([word]) => word === "a").length);
+      spies.forEach((spy) => spy.mockRestore());
+      return { status: response.status, body, lookups };
+    };
+    const once = await find("a");
+    const flood = await find("a ".repeat(5000));
+
+    expect(flood.status).toBe(200);
+    expect(flood.body.results[0].id).toBe(once.body.results[0].id);
+    expect(flood.body.query.length).toBeLessThanOrEqual(200);
+    expect(flood.lookups).toEqual(once.lookups);
+    // Three matches found out of 5,000, and split() would have built them all.
+    expect(once.lookups[2]).toBe(0);
+  });
+
+  it("still scores a repeated word each time it was typed", async () => {
+    const score = async (q: string) =>
+      (await (await GET(makeRequest(`?q=${q}&type=post`))).json()).results[0].relevanceScore;
+    mockGetBlogPostSearchEntries.mockReturnValue([{ ...SAMPLE_PREVIEW, publishedAt: "2020-01-01" }]);
+    expect(await score("quantum+quantum")).toBe(2 * (await score("quantum")));
+  });
+
+  it("scores no more than 24 different words", async () => {
+    const words = Array.from({ length: 60 }, (_, i) => String.fromCharCode(0x4e00 + i));
+    mockGetBlogPostSearchEntries.mockReturnValue([
+      { ...SAMPLE_PREVIEW, publishedAt: "2020-01-01", searchText: words.join(" ") },
+    ]);
+    const response = await GET(makeRequest(`?q=${encodeURIComponent(words.join(" "))}`));
+    // Two points for each word found once in the body.
+    expect((await response.json()).results[0].relevanceScore).toBe(48);
+  });
+
+  it("answers 429 past 120 searches a minute from one address", async () => {
+    for (let i = 0; i < 120; i += 1) searchRateLimiter.check("search:unknown");
+    const response = await GET(makeRequest("?q=quantum"));
+    expect(response.status).toBe(429);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(mockGetBlogPostSearchEntries).not.toHaveBeenCalled();
+  });
+
+  it("reads the posts once in production, but never keeps a failed read or a stale one", async () => {
+    jest.replaceProperty(process, "env", { ...process.env, NODE_ENV: "production" });
+    // Long past, so what this test caches has expired for the ones after it.
+    jest.useFakeTimers({ now: 0 });
+    try {
+      mockGetBlogPostSearchEntries.mockImplementationOnce(() => {
+        throw new Error("boom");
+      });
+      await GET(makeRequest("?q=quantum"));
+      for (let i = 0; i < 3; i += 1) {
+        const body = await (await GET(makeRequest("?q=quantum"))).json();
+        expect(body.results[0].id).toBe("post-quantum-search-internals");
+      }
+      expect(mockGetBlogPostSearchEntries).toHaveBeenCalledTimes(2);
+
+      jest.advanceTimersByTime(10 * 60 * 1000);
+      await GET(makeRequest("?q=quantum"));
+      expect(mockGetBlogPostSearchEntries).toHaveBeenCalledTimes(3);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it("degrades gracefully when the blog corpus loader throws", async () => {

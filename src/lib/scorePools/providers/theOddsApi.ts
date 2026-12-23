@@ -8,6 +8,8 @@
 // returns ProviderOddsEvent[] can stand in.
 // ============================================================
 
+import { isDecimalPrice, isUsableTotals } from "../odds";
+
 export interface ProviderOddsEvent {
   homeTeam: string;
   awayTeam: string;
@@ -72,14 +74,18 @@ function pickBookmaker(event: OddsApiEvent): OddsApiBookmaker | null {
 function extractMoneyline(
   event: OddsApiEvent,
   book: OddsApiBookmaker,
+  sportKey: string,
 ): ProviderOddsEvent["moneyline"] | null {
   const market = book.markets.find((m) => m.key === "h2h");
   if (!market) return null;
   const home = market.outcomes.find((o) => o.name === event.home_team)?.price;
   const away = market.outcomes.find((o) => o.name === event.away_team)?.price;
-  const draw = market.outcomes.find((o) => o.name === "Draw")?.price ?? null;
-  if (home === undefined || away === undefined) return null;
-  return { home, draw, away };
+  const draw = market.outcomes.find((o) => o.name === "Draw");
+  if (!isDecimalPrice(home) || !isDecimalPrice(away)) return null;
+  // Soccer always prices a draw, so without one the other two would read as a
+  // two-way market with the wrong probabilities.
+  if ((draw || sportKey.startsWith("soccer_")) && !isDecimalPrice(draw?.price)) return null;
+  return { home, draw: draw?.price ?? null, away };
 }
 
 function extractTotals(book: OddsApiBookmaker): ProviderOddsEvent["totals"] {
@@ -89,7 +95,8 @@ function extractTotals(book: OddsApiBookmaker): ProviderOddsEvent["totals"] {
   const under = market.outcomes.find((o) => o.name === "Under");
   const line = over?.point ?? under?.point;
   if (line === undefined) return null;
-  return { line, over: over?.price ?? null, under: under?.price ?? null };
+  const totals = { line, over: over?.price ?? null, under: under?.price ?? null };
+  return isUsableTotals(totals) ? totals : null;
 }
 
 /**
@@ -116,8 +123,13 @@ export async function fetchTheOddsApiEvents(
   for (const event of events) {
     const book = pickBookmaker(event);
     if (!book) continue;
-    const moneyline = extractMoneyline(event, book);
-    if (!moneyline) continue;
+    const moneyline = extractMoneyline(event, book, sportKey);
+    if (!moneyline) {
+      console.warn(
+        `The Odds API: no usable ${book.key} moneyline for ${event.home_team} vs ${event.away_team}, skipping it.`,
+      );
+      continue;
+    }
     mapped.push({
       homeTeam: event.home_team,
       awayTeam: event.away_team,

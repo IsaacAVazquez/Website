@@ -151,6 +151,13 @@ Snapshot-driven, per the site pattern (`SNAPSHOT_DRIVEN_DASHBOARDS.md`):
   philosophy. An odds event attaches to the fixture with the same teams and the
   nearest kickoff within 48 hours, and a manual entry matches by fixture id
   first, then by teams within the same 48 hours.
+- A price from outside has to be a finite number above 1 before it is stored.
+  The Odds API adapter leaves out an event whose moneyline has a bad price, with
+  a warning in the build log, and leaves out a totals market whose line or price
+  is bad. `src/data/scorePoolsSnapshot.ts` applies the same check to the
+  committed file as it loads, so an entry left out falls back to the one before
+  it with that entry's own timestamp, or to missing odds. The engine still throws
+  on a bad price that reaches it any other way.
 - Each page hands its client the committed snapshot, `scorePoolsSnapshot` in
   `src/data/scorePoolsSnapshot.ts`, and `src/lib/scorePoolsSnapshot.ts` maps a
   fixture's latest odds entry into the engine's input, so no route calls a

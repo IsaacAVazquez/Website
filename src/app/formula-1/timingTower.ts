@@ -1,4 +1,4 @@
-import { normaliseTeamColor } from "@/lib/formula1TeamColor";
+import { normalizeHexColor } from "@/lib/hexColor";
 
 /** The subset of a driver or constructor standing the timing tower needs. */
 export interface TimingTowerEntry {
@@ -34,7 +34,7 @@ export function timingTower<T extends TimingTowerEntry>(standings: T[]): (T & Ti
     gapToLeader: Math.max(0, leaderPoints - row.points),
     intervalToAhead: index === 0 ? null : Math.max(0, sorted[index - 1].points - row.points),
     movement: row.previousPosition === null ? null : row.previousPosition - row.position,
-    livery: normaliseTeamColor(row.teamColor),
+    livery: normalizeHexColor(row.teamColor),
   }));
 }
 

@@ -761,7 +761,7 @@ function AwayDraftView({
     if (
       live &&
       !window.confirm(
-        `Arm live autodraft in the open ${providerName} tab? It will submit picks from this ranked queue when the page says it is your turn.`
+        `Arm live autodraft in the open ${providerName} tab? It will submit picks from this ranked queue when the page says it is your turn and the pick log does not put the pick in another slot.`
       )
     ) {
       return;

@@ -8,6 +8,7 @@ import {
   updateMBAApplicationStatus,
 } from "../mba-applications";
 import type { MBAJob } from "@/types/mba-jobs";
+import { formulaCells } from "./fixtures/spreadsheetCells";
 
 const job: MBAJob = {
   id: "stripe-1",
@@ -198,6 +199,21 @@ describe("mba applications storage helpers", () => {
     // The raw formula must never sit at a cell boundary where it would evaluate.
     expect(csv).not.toMatch(/,=WEBSERVICE/);
     expect(csv).not.toMatch(/,@SUM/);
+  });
+
+  it("starts no formula cell where the spreadsheet splits on semicolons", () => {
+    const base = createMBAApplicationFromJob(job);
+    const csv = buildMBAApplicationsCsv([
+      {
+        ...base,
+        notes: "Call back\n=1+1",
+        contact: "+1 415 555 0100",
+        jobSnapshot: { ...base.jobSnapshot, companyName: "Acme;=FORMULA;x", title: 'Intern;"=FORMULA' },
+      },
+    ]);
+
+    expect(csv).toContain("\"Acme;'=FORMULA;x\"");
+    expect(formulaCells(csv)).toEqual([]);
   });
 });
 

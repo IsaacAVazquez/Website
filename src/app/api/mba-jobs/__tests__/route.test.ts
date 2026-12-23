@@ -2,6 +2,7 @@
  * @jest-environment node
  */
 import { NextRequest } from "next/server";
+import { resetSharedBudgetsForTesting } from "@/lib/sharedBudget";
 import { GET } from "../route";
 
 // The route exposes its cache reset on globalThis under a well-known Symbol
@@ -118,10 +119,11 @@ function installHangingFetch() {
 describe("GET /api/mba-jobs", () => {
   beforeEach(() => {
     jest.clearAllMocks();
-    // The route uses a module-level single-flight cache keyed by company id
-    // set. Without resetting, the second test would re-use the first test's
-    // cached result for the same key (`stripe`) and bypass the mocked fetch.
+    // The route caches each board and each answer at module level. Without
+    // resetting, the second test would re-use the first test's `stripe` board
+    // and bypass the mocked fetch.
     resetMbaJobsCache();
+    resetSharedBudgetsForTesting();
     Object.defineProperty(global, "fetch", {
       configurable: true,
       value: mockFetch,
@@ -994,6 +996,35 @@ describe("GET /api/mba-jobs", () => {
     }
   });
 
+  it("lets the CDN keep an answer only until its oldest board or held failure is due", async () => {
+    jest.useFakeTimers();
+    try {
+      const board = "https://boards-api.greenhouse.io/v1/boards";
+      const get = (companies: string) =>
+        GET(new NextRequest(`https://isaacvazquez.com/api/mba-jobs?companies=${companies}`));
+      const empty = () => new Response(JSON.stringify(buildGreenhouseResponse()));
+      installFetchMock({
+        [`${board}/stripe/jobs?content=true`]: empty(),
+        [`${board}/reddit/jobs?content=true`]: empty(),
+        [`${board}/brex/jobs?content=true`]: new Error("upstream timeout"),
+      });
+      await get("stripe");
+      jest.advanceTimersByTime(20 * 60 * 1000);
+      expect((await get("stripe,reddit")).headers.get("Cache-Control")).toBe(
+        "public, s-maxage=600, stale-while-revalidate=3600"
+      );
+
+      await get("brex");
+      jest.advanceTimersByTime(60 * 1000);
+      installFetchMock({ [`${board}/chime/jobs?content=true`]: empty() });
+      expect((await get("brex,chime")).headers.get("Cache-Control")).toBe(
+        "public, s-maxage=60, stale-while-revalidate=3600"
+      );
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it("answers with the last served jobs instead of waiting out a slow refresh", async () => {
     jest.useFakeTimers();
     try {
@@ -1249,7 +1280,7 @@ describe("GET /api/mba-jobs", () => {
     expect(response.status).toBe(200);
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(body.companiesRequested).toEqual(["stripe", "microsoft"]);
-    expect(response.headers.get("Netlify-Vary")).toBe("query");
+    expect(response.headers.get("Netlify-Vary")).toBe("query=companies|external");
     expect(body.sourceStatuses).toEqual([
       expect.objectContaining({
         companyId: "stripe",

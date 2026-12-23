@@ -22,7 +22,7 @@ import {
 } from "./formula-1-state";
 import { TimingTowerSignature } from "./TimingTowerSignature";
 import { formatDeficit } from "./timingTower";
-import { normaliseTeamColor } from "@/lib/formula1TeamColor";
+import { normalizeHexColor } from "@/lib/hexColor";
 import styles from "./formula-1.module.css";
 import {
   formatDateTime,
@@ -69,7 +69,7 @@ function formatGmtOffset(value: string | null): string | null {
 }
 
 function liveryOf(color: string | null): string {
-  return normaliseTeamColor(color) ?? "var(--f1-ink-2)";
+  return normalizeHexColor(color) ?? "var(--f1-ink-2)";
 }
 
 async function fetchFormula1Meeting(

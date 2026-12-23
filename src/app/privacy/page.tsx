@@ -8,11 +8,11 @@ import { StructuredData } from "@/components/StructuredData";
  * and `src/lib/analytics.ts` (GA4 loads only when NEXT_PUBLIC_GA_MEASUREMENT_ID
  * is set, which it is in production), the tools' storage is
  * `src/lib/browserStorage.ts` and the hooks that call it, the signup is
- * `src/app/api/newsletter/subscribe/route.ts`. Change this page when any of those
+ * `src/app/api/newsletter/*` with `src/lib/newsletterSubscription.ts`. Change this page when any of those
  * change what they collect or where they send it.
  */
 
-const UPDATED = "2026-11-16";
+const UPDATED = "2026-12-22";
 
 // The kicker prints the same date the metadata carries, so the two cannot drift.
 const UPDATED_LABEL = new Date(`${UPDATED}T00:00:00Z`).toLocaleDateString("en-US", {
@@ -114,14 +114,14 @@ export default function PrivacyPage() {
             header and search result links, filter changes on the search page, how many results a
             search returned, copying a code
             sample out of an article, how far down a long page you scroll (at 25, 50, 75, and 100
-            percent), a newsletter signup, a click on the résumé download, and a click on my email
+            percent), a confirmed newsletter signup, a click on the résumé download, and a click on my email
             address or my LinkedIn or GitHub profile. A few of the tools also send one event the
             first time you use a feature after a page loads, like making a pick in a draft tracker,
             adding a player to the trade calculator, or changing an input on the retirement or rent
             versus buy calculators. None of these events carry what you typed or which filter you
             picked. They carry the page, the name of the feature or the link you clicked, and a
             number where one applies, like the result count or the scroll percentage, and the
-            signup event carries the page it happened on and not your email address.
+            signup event carries which form you used and not your email address.
           </p>
           <p className="c97-prose" style={secondaryProseStyle}>
             I don&apos;t run session recordings or heatmaps on this site.
@@ -172,9 +172,19 @@ export default function PrivacyPage() {
             <Link href="/agent-build-index" className="c97-link">
               agent build index
             </Link>{" "}
-            sends the address you type to Resend, the service I use for email, which adds it to my
-            list. To slow down spam, the server counts signup attempts from each IP address over an
-            hour and keeps that count only in memory.
+            sends the address you type to Resend, the service I use for email, which sends you one
+            message with a link to confirm. Your address goes on my list only after you open that
+            link and press the button. The link carries your address in encrypted form, and the page
+            takes that part out of its address before Google Analytics loads. Resend also keeps its
+            own record of the emails it sends.
+          </p>
+          <p className="c97-prose" style={proseStyle}>
+            To keep the form from being used to fill up someone else&apos;s inbox, the server counts
+            signup attempts by IP address over an hour, and confirmation emails by IP address and by
+            email address over a day. Those counts are kept in Netlify&apos;s storage with each
+            address turned into a scrambled code, and the first signup after that time replaces
+            them. The server also keeps your IP address as it is, without the scrambling, in its own
+            memory for about an hour after you use the form or the confirm button.
           </p>
         </div>
       </section>

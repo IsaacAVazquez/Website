@@ -189,6 +189,67 @@ describe("The Odds API adapter", () => {
       },
     ]);
   });
+
+  /** The Arsenal event with one Pinnacle outcome changed. */
+  function eventWithPinnacle(market: "h2h" | "totals", outcome: number, change: Record<string, unknown>) {
+    const event = JSON.parse(JSON.stringify(oddsApiEvent)) as typeof oddsApiEvent;
+    const book = event.bookmakers.find(({ key }) => key === "pinnacle")!;
+    Object.assign(book.markets.find(({ key }) => key === market)!.outcomes[outcome], change);
+    return event;
+  }
+
+  it.each([
+    ["home", 0, 0],
+    ["home", 0, null],
+    ["away", 1, 1],
+    ["away", 1, "7.9"],
+    ["draw", 2, -4.8],
+    ["draw", 2, null],
+  ])("drops an event whose %s price is unusable (outcome %i, price %p)", async (_side, outcome, price) => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const bad = eventWithPinnacle("h2h", outcome, { price });
+    const fetchImpl = jest.fn(async () => jsonResponse([bad, oddsApiEvent]));
+
+    const events = await fetchTheOddsApiEvents(
+      "soccer_epl",
+      "test-key",
+      fetchImpl as unknown as typeof fetch,
+    );
+
+    expect(events).toHaveLength(1);
+    expect(events[0].moneyline).toEqual({ home: 1.45, draw: 4.8, away: 7.9 });
+    expect(warn).toHaveBeenCalledWith(expect.stringContaining("Arsenal vs Everton"));
+    warn.mockRestore();
+  });
+
+  it("drops a soccer event that lists no draw", async () => {
+    const warn = jest.spyOn(console, "warn").mockImplementation(() => {});
+    const noDraw = eventWithPinnacle("h2h", 2, { name: "draw" });
+    const fetchImpl = jest.fn(async () => jsonResponse([noDraw]));
+
+    await expect(
+      fetchTheOddsApiEvents("soccer_epl", "test-key", fetchImpl as unknown as typeof fetch),
+    ).resolves.toEqual([]);
+    warn.mockRestore();
+  });
+
+  it.each([
+    [{ price: 1 }],
+    [{ price: "1.85" }],
+    [{ point: "2.5" }],
+    [{ point: 0 }],
+  ])("keeps the moneyline and drops the totals market for %p", async (change) => {
+    const fetchImpl = jest.fn(async () => jsonResponse([eventWithPinnacle("totals", 0, change)]));
+
+    const events = await fetchTheOddsApiEvents(
+      "soccer_epl",
+      "test-key",
+      fetchImpl as unknown as typeof fetch,
+    );
+
+    expect(events[0].moneyline).toEqual({ home: 1.45, draw: 4.8, away: 7.9 });
+    expect(events[0].totals).toBeNull();
+  });
 });
 
 describe("API-Football adapter, response handling", () => {

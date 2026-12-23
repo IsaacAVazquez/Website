@@ -27,7 +27,7 @@ import type {
   FantasyFormula1OptimizationCandidate,
 } from "@/types/fantasyFormula1";
 import { GarageSignature } from "./GarageSignature";
-import { normaliseTeamColor } from "@/lib/formula1TeamColor";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { formatMoney } from "./garage";
 import "./fantasy-formula-1.css";
 import {
@@ -52,7 +52,7 @@ function formatPoints(value: number): string {
 }
 
 function getTeamAccentStyle(teamColor: string | null): CSSProperties {
-  return { boxShadow: `inset 4px 0 0 ${normaliseTeamColor(teamColor) ?? "var(--ff1-ink-2)"}` };
+  return { boxShadow: `inset 4px 0 0 ${normalizeHexColor(teamColor) ?? "var(--ff1-ink-2)"}` };
 }
 
 function AssetAvatar({ asset }: { asset: FantasyFormula1Asset }) {

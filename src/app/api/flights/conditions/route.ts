@@ -52,5 +52,5 @@ export async function GET(request: NextRequest) {
       } : null,
     }];
   }));
-  return NextResponse.json({ conditions }, { headers: buildQueryCacheHeaders("public, max-age=120, stale-while-revalidate=120") });
+  return NextResponse.json({ conditions }, { headers: buildQueryCacheHeaders("public, max-age=120, stale-while-revalidate=120", ["airports"]) });
 }

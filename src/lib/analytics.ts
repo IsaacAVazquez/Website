@@ -106,7 +106,7 @@ export function trackScrollDepth(params: {
   trackEvent(GA_EVENT.scrollDepth, params);
 }
 
-/** Successful opt-in through one of the site's email signup forms. */
+/** A signup confirmed from the emailed link. `signup_location` is the form it started on. */
 export function trackNewsletterSubscribe(params: {
   signup_location: string;
 }): void {

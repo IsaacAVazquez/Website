@@ -67,8 +67,15 @@ export function ResearchPosition({ position }: Props) {
     },
     {
       label: "Day P/L",
-      value: priced ? `${signedCurrency(dayChange)} · ${signedPercent(dayChangePercent)}` : unavailable,
-      toneValue: priced ? dayChange : undefined,
+      // The hook leaves the day's move out of a saved quote, and a zero here
+      // would read as a flat day.
+      value:
+        position.priceSource === "saved"
+          ? "No live quote"
+          : priced
+            ? `${signedCurrency(dayChange)} · ${signedPercent(dayChangePercent)}`
+            : unavailable,
+      toneValue: priced && position.priceSource !== "saved" ? dayChange : undefined,
     },
   ];
 

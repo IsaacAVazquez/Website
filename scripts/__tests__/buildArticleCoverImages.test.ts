@@ -2,6 +2,7 @@
  * @jest-environment node
  */
 import { spawnSync } from "child_process";
+import { createHash } from "crypto";
 import os from "os";
 import path from "path";
 import { promises as fs } from "fs";
@@ -14,15 +15,27 @@ import { ARTICLE_COVER_IMAGES } from "../data/articleCoverImages";
 
 const THUMB_URL = "https://upload.wikimedia.org/thumb/example/1600px-example.jpg";
 
-function commonsSearchResponse(overrides: Record<string, unknown> = {}): Response {
+type WikimediaEntry = Extract<
+  (typeof ARTICLE_COVER_IMAGES)[number],
+  { strategy: "wikimedia" }
+>;
+const WIKIMEDIA_ENTRIES = ARTICLE_COVER_IMAGES.filter(
+  (entry): entry is WikimediaEntry => entry.strategy === "wikimedia"
+);
+const HOROLOGY = WIKIMEDIA_ENTRIES.find(
+  (entry) => entry.slug === "a-history-of-horology"
+)!;
+
+function commonsFileResponse(overrides: Record<string, unknown> = {}): Response {
   const body = {
     query: {
       pages: {
         "42": {
-          index: 1,
-          title: "File:Example.jpg",
+          title: HOROLOGY.title,
           imageinfo: [
             {
+              url: overrides.url ?? "https://upload.wikimedia.org/example.jpg",
+              sha1: overrides.sha1 ?? HOROLOGY.sha1,
               thumburl: THUMB_URL,
               descriptionurl: "https://commons.wikimedia.org/wiki/File:Example.jpg",
               mime: overrides.mime ?? "image/jpeg",
@@ -52,14 +65,14 @@ function imageResponse(): Response {
   });
 }
 
-/** A mock fetch that answers Commons API searches and thumbnail downloads. */
+/** A mock fetch that answers Commons API lookups and thumbnail downloads. */
 function makeFetch(
-  searchResponse: () => Response
+  apiResponse: () => Response
 ): jest.MockedFunction<typeof fetch> {
   return jest.fn(async (input: RequestInfo | URL) => {
     const url = typeof input === "string" ? input : input.toString();
     if (url.includes("/w/api.php")) {
-      return searchResponse();
+      return apiResponse();
     }
     if (url === THUMB_URL) {
       return imageResponse();
@@ -151,7 +164,7 @@ describe("buildArticleCoverImages", () => {
   it("downloads a photo and writes attribution for a wikimedia entry", async () => {
     const projectRoot = await makeProjectRoot();
     await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
-    const fetchImpl = makeFetch(() => commonsSearchResponse());
+    const fetchImpl = makeFetch(() => commonsFileResponse());
 
     const result = await buildArticleCoverImages({
       projectRoot,
@@ -193,7 +206,7 @@ describe("buildArticleCoverImages", () => {
       path.join(coversDir, "a-history-of-horology.jpg"),
       "existing"
     );
-    const fetchImpl = makeFetch(() => commonsSearchResponse());
+    const fetchImpl = makeFetch(() => commonsFileResponse());
 
     const result = await buildArticleCoverImages({
       projectRoot,
@@ -206,7 +219,7 @@ describe("buildArticleCoverImages", () => {
     expect(fetchImpl).not.toHaveBeenCalled();
   });
 
-  it("fails soft when only non-free images match, leaving frontmatter intact", async () => {
+  it("fails soft when the file is not free, leaving frontmatter intact", async () => {
     const projectRoot = await makeProjectRoot();
     const articlePath = await writeArticle(
       projectRoot,
@@ -214,7 +227,7 @@ describe("buildArticleCoverImages", () => {
       HOROLOGY_FRONTMATTER
     );
     const fetchImpl = makeFetch(() =>
-      commonsSearchResponse({
+      commonsFileResponse({
         extmetadata: {
           License: { value: "fair use" },
           LicenseShortName: { value: "Fair use" },
@@ -236,10 +249,10 @@ describe("buildArticleCoverImages", () => {
     );
   });
 
-  it("restricts the Commons search to bitmap files", async () => {
+  it("asks Commons for the planned file by title and never searches", async () => {
     const projectRoot = await makeProjectRoot();
     await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
-    const fetchImpl = makeFetch(() => commonsSearchResponse());
+    const fetchImpl = makeFetch(() => commonsFileResponse());
 
     await buildArticleCoverImages({
       projectRoot,
@@ -248,20 +261,104 @@ describe("buildArticleCoverImages", () => {
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn() },
     });
 
-    const searchUrl = new URL(String(fetchImpl.mock.calls[0][0]));
-    expect(searchUrl.searchParams.get("gsrsearch")).toMatch(/ filetype:bitmap$/);
+    const { searchParams } = new URL(String(fetchImpl.mock.calls[0][0]));
+    expect(searchParams.get("titles")).toBe(HOROLOGY.title);
+    expect(searchParams.get("iiprop")?.split("|")).toContain("sha1");
+    expect(searchParams.has("generator")).toBe(false);
   });
+
+  it.each([
+    [
+      "has a file with another hash under the title",
+      () => commonsFileResponse({ sha1: "0".repeat(40) }),
+      /no longer the pinned file/,
+    ],
+    [
+      "has no file under the title",
+      () =>
+        new Response(
+          JSON.stringify({ query: { pages: { "-1": { title: HOROLOGY.title, missing: "" } } } })
+        ),
+      /Commons has no/,
+    ],
+  ])("fails the entry with nothing downloaded when Commons %s", async (_case, apiResponse, error) => {
+    const projectRoot = await makeProjectRoot();
+    await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
+    const fetchImpl = makeFetch(apiResponse);
+
+    const result = await buildArticleCoverImages({
+      projectRoot,
+      fetchImpl,
+      only: ["a-history-of-horology"],
+      logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn() },
+    });
+
+    expect(result.updated).toEqual([]);
+    expect(result.failed[0].error).toMatch(error);
+    // One lookup, with no second try by search and no image request.
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
+  });
+
+  describe("when Commons serves the original instead of a scaled copy", () => {
+    const original = () =>
+      commonsFileResponse({ url: `${THUMB_URL}?utm_content=original`, sha1: HOROLOGY.sha1 });
+
+    async function run() {
+      const projectRoot = await makeProjectRoot();
+      await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
+      const result = await buildArticleCoverImages({
+        projectRoot,
+        fetchImpl: makeFetch(original),
+        only: ["a-history-of-horology"],
+        logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn() },
+      });
+      return { projectRoot, result };
+    }
+
+    it("fails the entry and writes no file when the bytes do not match the hash", async () => {
+      const { projectRoot, result } = await run();
+
+      expect(result.failed[0].error).toMatch(/do not match its SHA-1/);
+      await expect(
+        fs.access(path.join(projectRoot, "public/images/writing/covers"))
+      ).rejects.toThrow();
+    });
+
+    it("saves bytes that match the hash", async () => {
+      const pinned = jest.replaceProperty(
+        HOROLOGY,
+        "sha1",
+        createHash("sha1").update("fake-image-bytes").digest("hex")
+      );
+      try {
+        const { result } = await run();
+        expect(result.updated).toEqual(["a-history-of-horology"]);
+      } finally {
+        pinned.restore();
+      }
+    });
+  });
+
+  it.each(WIKIMEDIA_ENTRIES.map((entry) => [entry.slug, entry] as const))(
+    "pins %s to the Commons file its post already credits",
+    async (slug, entry) => {
+      expect(entry.sha1).toMatch(/^[0-9a-f]{40}$/);
+      const article = await fs.readFile(path.resolve(`content/blog/${slug}.mdx`), "utf8");
+      const creditUrl = article.match(/^coverImageCreditUrl: "(.+)"$/m)?.[1];
+      // A new post has no credit until its first fetch writes one.
+      if (!creditUrl) return;
+      expect(decodeURIComponent(creditUrl).replaceAll("_", " ")).toBe(
+        `https://commons.wikimedia.org/wiki/${entry.title}`
+      );
+    }
+  );
 
   it("writes the alt text from the plan, whatever the Commons description says", async () => {
     const projectRoot = await makeProjectRoot();
     await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
-    const planned = ARTICLE_COVER_IMAGES.find(
-      (entry) => entry.slug === "a-history-of-horology"
-    );
-
     await buildArticleCoverImages({
       projectRoot,
-      fetchImpl: makeFetch(() => commonsSearchResponse()),
+      fetchImpl: makeFetch(() => commonsFileResponse()),
       only: ["a-history-of-horology"],
       logger: { log: jest.fn(), warn: jest.fn(), error: jest.fn() },
     });
@@ -270,10 +367,7 @@ describe("buildArticleCoverImages", () => {
       path.join(projectRoot, "content/blog/a-history-of-horology.mdx"),
       "utf8"
     );
-    expect(planned).toMatchObject({ strategy: "wikimedia" });
-    expect(article).toContain(
-      `coverImageAlt: ${JSON.stringify((planned as { alt: string }).alt)}`
-    );
+    expect(article).toContain(`coverImageAlt: ${JSON.stringify(HOROLOGY.alt)}`);
     expect(article).not.toContain("An example subject");
   });
 
@@ -284,7 +378,7 @@ describe("buildArticleCoverImages", () => {
     await buildArticleCoverImages({
       projectRoot,
       fetchImpl: makeFetch(() =>
-        commonsSearchResponse({
+        commonsFileResponse({
           extmetadata: {
             Artist: { value: "Waltham Watch Company" },
             Attribution: { value: "Auckland Museum" },
@@ -321,11 +415,11 @@ describe("buildArticleCoverImages", () => {
   // Commons serves scanned books as application/pdf and image/vnd.djvu, and a
   // DjVu scan would pass a check that only looked for an "image/" prefix.
   it.each(["application/pdf", "image/vnd.djvu"])(
-    "rejects a freely licensed %s result",
+    "rejects a freely licensed %s file",
     async (mime) => {
       const projectRoot = await makeProjectRoot();
       await writeArticle(projectRoot, "a-history-of-horology", HOROLOGY_FRONTMATTER);
-      const fetchImpl = makeFetch(() => commonsSearchResponse({ mime }));
+      const fetchImpl = makeFetch(() => commonsFileResponse({ mime }));
 
       const result = await buildArticleCoverImages({
         projectRoot,
@@ -342,7 +436,7 @@ describe("buildArticleCoverImages", () => {
 
   it("leaves editorial-card and manual entries untouched", async () => {
     const projectRoot = await makeProjectRoot();
-    const fetchImpl = makeFetch(() => commonsSearchResponse());
+    const fetchImpl = makeFetch(() => commonsFileResponse());
 
     const result = await buildArticleCoverImages({
       projectRoot,

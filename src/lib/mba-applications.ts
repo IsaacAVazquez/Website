@@ -21,7 +21,7 @@ import type {
   MBATrackedApplication,
 } from "@/types/mba-jobs";
 import { MBA_ROLE_FAMILIES } from "@/constants/mba-role-taxonomy";
-import { isRecord, prefixedId } from "@/lib/utils";
+import { escapeCsvValue, isRecord, prefixedId } from "@/lib/utils";
 import { mergeStatusHistory } from "@/lib/mba-application-history";
 import { normalizeMBAJobText } from "@/lib/mba-job-matching";
 
@@ -587,23 +587,6 @@ export function buildMBAApplicationsExport(
   };
 }
 
-function csvCell(value: unknown): string {
-  let text = String(value ?? "");
-  // Neutralize spreadsheet formula injection (CWE-1236). A cell that begins
-  // with =, +, -, @, tab, or carriage return is evaluated as a formula by
-  // Excel/Sheets, so an attacker-influenced field (a scraped job's location or
-  // department, or any field from an imported tracker JSON) could exfiltrate
-  // adjacent cells. Prefix a single quote so the spreadsheet treats it as
-  // literal text. Do this before the quote/comma/newline wrapping below.
-  if (/^[=+\-@\t\r]/.test(text)) {
-    text = `'${text}`;
-  }
-  if (/[",\n\r]/.test(text)) {
-    return `"${text.replace(/"/g, "\"\"")}"`;
-  }
-  return text;
-}
-
 export function buildMBAApplicationsCsv(applications: MBATrackedApplication[]): string {
   const headers = [
     "Status",
@@ -644,7 +627,7 @@ export function buildMBAApplicationsCsv(applications: MBATrackedApplication[]): 
     application.updatedAt,
   ]);
 
-  return [headers, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+  return [headers, ...rows].map((row) => row.map(escapeCsvValue).join(",")).join("\n");
 }
 
 export function buildMBAApplicationSearchText(application: MBATrackedApplication): string {

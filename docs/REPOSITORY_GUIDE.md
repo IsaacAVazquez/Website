@@ -35,7 +35,7 @@ The site is portfolio-first. `Writing` is live and promoted in the global header
 | Theme | `next-themes` |
 | Content | `gray-matter`, `remark`, `remark-gfm`, `remark-rehype`, `rehype-sanitize`, `rehype-stringify` |
 | Data | Version-controlled snapshots for repeatable builds, request-time USGS and BART overlays, and Netlify Blobs for runtime last-good caches and for the polling and frontier model snapshots that two scheduled functions in `netlify/functions/` refresh. |
-| Email | Resend (newsletter contacts) |
+| Email | Resend (newsletter confirmation email and contacts) |
 | Tests | Jest, Playwright |
 | Deploy | Netlify + `@netlify/plugin-nextjs` |
 
@@ -173,8 +173,8 @@ ADZUNA_APP_ID=...             # optional, with ADZUNA_APP_KEY; extra job leads o
 ADZUNA_APP_KEY=...
 
 # Newsletter contacts in Resend
-RESEND_CONTACTS_API_KEY=...       # server-only key with contact access
-RESEND_API_KEY=...                # fallback when the contacts key is unset
+RESEND_CONTACTS_API_KEY=...       # server-only key with Full access
+RESEND_FROM_EMAIL=...             # sender on a domain verified in Resend
 RESEND_NEWSLETTER_SEGMENT_ID=...  # optional segment for new contacts
 ```
 

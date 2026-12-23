@@ -1,14 +1,23 @@
 /**
  * @jest-environment node
  */
+jest.mock("@netlify/blobs", () => ({ getStore: jest.fn() }));
+
+import { getStore } from "@netlify/blobs";
 import { NextRequest } from "next/server";
+import { fakeBlobStore } from "@/lib/__tests__/fixtures/fakeBlobStore";
+import { flightLiveRateLimiter } from "@/lib/rateLimit";
+import { resetSharedBudgetsForTesting } from "@/lib/sharedBudget";
 import { GET as conditions } from "../conditions/route";
 import { GET as live } from "../live/route";
 
-const ask = (path: string) => new NextRequest(`http://localhost/api/flights/${path}`);
+const ask = (path: string, ip = "203.0.113.1") =>
+  new NextRequest(`http://localhost/api/flights/${path}`, { headers: { "x-nf-client-connection-ip": ip } });
 const fetchMock = jest.fn();
 
 beforeEach(() => {
+  flightLiveRateLimiter.reset();
+  resetSharedBudgetsForTesting();
   fetchMock.mockReset();
   global.fetch = fetchMock as unknown as typeof fetch;
   jest.spyOn(console, "error").mockImplementation(() => {});
@@ -45,6 +54,111 @@ describe("/api/flights/live", () => {
   });
 });
 
+describe("/api/flights/live on Netlify", () => {
+  const NOW = Date.UTC(2026, 11, 22, 1);
+  let store: ReturnType<typeof fakeBlobStore>;
+  const callsign = (i: number) => `UAL${i + 1}`;
+
+  beforeEach(() => {
+    store = fakeBlobStore();
+    (getStore as jest.Mock).mockReturnValue(store);
+    globalThis.netlifyBlobsContext = "context";
+    jest.useFakeTimers({ now: NOW, doNotFake: ["setTimeout", "clearTimeout"] });
+    fetchMock.mockImplementation(async () => Response.json({ ac: [{ lat: 39.5, lon: -98 }] }));
+  });
+  afterEach(() => {
+    jest.useRealTimers();
+    delete globalThis.netlifyBlobsContext;
+  });
+
+  it("shares one answer for two minutes, whatever else is in the query", async () => {
+    const first = await live(ask("live?callsign=UAL1741"));
+    expect(first.headers.get("Netlify-Vary")).toBe("query=callsign");
+    expect(first.headers.get("Cache-Control")).toContain("max-age=120,");
+    jest.setSystemTime(NOW + 30_000);
+    const second = await live(ask("live?callsign=ual1741&junk=1", "203.0.113.2"));
+    expect(await second.json()).toEqual(await first.json());
+    expect(second.headers.get("Cache-Control")).toContain("max-age=90,");
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    jest.setSystemTime(NOW + 120_000);
+    await live(ask("live?callsign=UAL1741"));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("follows one plane for thirteen hours, then stops that client and nobody else", async () => {
+    let now = NOW;
+    const poll = async (i: number, ip?: string) => {
+      flightLiveRateLimiter.reset();
+      jest.setSystemTime((now += 240_000));
+      return live(ask(`live?callsign=${callsign(i)}`, ip));
+    };
+    for (let i = 0; i < 195; i += 1) expect((await poll(0)).status).toBe(200);
+    for (let i = 0; i < 5; i += 1) await poll(i);
+    const refused = await poll(9);
+    expect(refused.status).toBe(503);
+    expect(refused.headers.get("Cache-Control")).toBe("no-store");
+    expect(fetchMock).toHaveBeenCalledTimes(200);
+    expect((await poll(9, "203.0.113.2")).status).toBe(200);
+  });
+
+  it.each([1, 119, 121, 239])("costs two tabs %i seconds apart no more than one", async (offsetSeconds) => {
+    for (let minute = 0; minute < 12 * 60; minute += 4) {
+      for (const offset of [0, offsetSeconds]) {
+        flightLiveRateLimiter.reset();
+        jest.setSystemTime(NOW + minute * 60_000 + offset * 1000);
+        expect((await live(ask("live?callsign=UAL1"))).status).toBe(200);
+      }
+    }
+    expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(181);
+  });
+
+  it.each([
+    ["no answer", null],
+    ["an answer without a time", { position: null }],
+    ["an answer without a position", { checkedAt: new Date(NOW).toISOString() }],
+    ["half a position", { position: { lat: 1 }, checkedAt: new Date(NOW).toISOString() }],
+  ])("asks the feed when the saved record holds %s", async (_, saved) => {
+    store.entries.set("flight-positions", {
+      data: { savedAt: new Date(NOW).toISOString(), value: { UAL1: saved } },
+      etag: "v0",
+    });
+    const response = await live(ask("live?callsign=UAL1"));
+    expect((await response.json()).position).toMatchObject({ lat: 39.5 });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  // The feed can take eight seconds more, and a function gets 30.
+  it.each([
+    ["hangs", Infinity],
+    ["takes 2.9 seconds a call", 2_900],
+  ])("spends ten seconds at most on a store that %s", async (_, delayMs) => {
+    jest.useFakeTimers({ now: NOW });
+    const slowly = <T,>(answer: T) =>
+      new Promise<T>((resolve) => {
+        if (Number.isFinite(delayMs)) setTimeout(resolve, delayMs, answer);
+      });
+    store.get.mockImplementation(() => slowly(null));
+    store.getWithMetadata.mockImplementation(() => slowly(null));
+    store.setJSON.mockImplementation(() => slowly({ modified: true, etag: "v1" }));
+    let status: number | undefined;
+    void live(ask("live?callsign=UAL1")).then((response) => (status = response.status));
+    await jest.advanceTimersByTimeAsync(10_000);
+    expect(status).toBe(200);
+  });
+
+  it("stops every client below the feed's 500 calls a day and keeps one small record", async () => {
+    for (let i = 0; i < 600; i += 1) {
+      jest.setSystemTime(NOW + i * 10_000);
+      await live(ask(`live?callsign=${callsign(i)}`, `203.0.113.${i % 200}`));
+    }
+    expect(fetchMock).toHaveBeenCalledTimes(450);
+    expect([...store.entries.keys()].sort()).toEqual(["budget/adsb-lol", "flight-positions"]);
+    const saved = store.entries.get("flight-positions")?.data as { value: object };
+    expect(Object.keys(saved.value).length).toBeLessThanOrEqual(12);
+  });
+});
+
 describe("/api/flights/conditions", () => {
   const faa = [{ airportId: "SFO", groundStop: { impactingCondition: "FOG" } }];
   const metar = [{ icaoId: "KSFO", obsTime: 1797897600, temp: 10, wspd: 10, visib: 0.5, wxString: "FG", cover: "OVX" }];
@@ -52,7 +166,9 @@ describe("/api/flights/conditions", () => {
 
   it("pairs each airport with its delays and weather", async () => {
     answer(Response.json(faa), Response.json(metar));
-    const { conditions: found } = await (await conditions(ask("conditions?airports=KSFO,KJFK"))).json();
+    const response = await conditions(ask("conditions?airports=KSFO,KJFK"));
+    expect(response.headers.get("Netlify-Vary")).toBe("query=airports");
+    const { conditions: found } = await response.json();
     expect(found.KSFO.delays[0]).toContain("Ground stop because of fog.");
     expect(found.KSFO.weather).toMatchObject({ fahrenheit: 50, windMph: 12, gustMph: null, visibilityMiles: "0.5", sky: "fog" });
     expect(found.KJFK).toEqual({ delays: [], weather: null });

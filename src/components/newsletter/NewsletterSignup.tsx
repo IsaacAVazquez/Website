@@ -2,7 +2,6 @@
 
 import { useState, type FormEvent } from "react";
 import { ArrowRight } from "lucide-react";
-import { trackNewsletterSubscribe } from "@/lib/analytics";
 
 type NewsletterSource = "writing" | "agent_build_index";
 
@@ -11,6 +10,9 @@ interface NewsletterSignupProps {
 }
 
 type SubmitState = "idle" | "submitting" | "success" | "error";
+
+// The form leaves the page once it is sent, so focus moves to the answer.
+const focusOnMount = (node: HTMLElement | null) => node?.focus();
 
 export function NewsletterSignup({ source }: NewsletterSignupProps) {
   const [state, setState] = useState<SubmitState>("idle");
@@ -46,8 +48,7 @@ export function NewsletterSignup({ source }: NewsletterSignupProps) {
 
       form.reset();
       setState("success");
-      setMessage(payload.message || "You are on the list.");
-      trackNewsletterSubscribe({ signup_location: source });
+      setMessage(payload.message || "Check your inbox for an email from me.");
     } catch (error) {
       setState("error");
       setMessage(
@@ -60,7 +61,12 @@ export function NewsletterSignup({ source }: NewsletterSignupProps) {
 
   if (state === "success") {
     return (
-      <div role="status" style={{ display: "grid", gap: "var(--c97-sp-1)" }}>
+      <div
+        role="status"
+        tabIndex={-1}
+        ref={focusOnMount}
+        style={{ display: "grid", gap: "var(--c97-sp-1)" }}
+      >
         <p className="c97-prose" style={{ color: "var(--c97-positive)" }}>
           {message}
         </p>
@@ -100,7 +106,7 @@ export function NewsletterSignup({ source }: NewsletterSignupProps) {
           autoComplete="email"
           required
           placeholder="you@example.com"
-          disabled={state === "submitting"}
+          readOnly={state === "submitting"}
           aria-invalid={state === "error" || undefined}
           aria-describedby={state === "error" ? `newsletter-error-${source}` : undefined}
           className="c97-field"
@@ -108,7 +114,7 @@ export function NewsletterSignup({ source }: NewsletterSignupProps) {
         />
         <button
           type="submit"
-          disabled={state === "submitting"}
+          aria-disabled={state === "submitting" || undefined}
           className="c97-btn"
           style={{
             gap: "var(--c97-sp-1)",
@@ -116,12 +122,13 @@ export function NewsletterSignup({ source }: NewsletterSignupProps) {
             cursor: state === "submitting" ? "wait" : undefined,
           }}
         >
-          {state === "submitting" ? "Joining…" : "Join the list"}
+          {state === "submitting" ? "Sending…" : "Join the list"}
           <ArrowRight size={16} className="c97-arrow" aria-hidden="true" />
         </button>
       </div>
       <p className="c97-prose" style={{ fontSize: "var(--c97-fs-small)", color: "var(--c97-ink-2)" }}>
-        One note a month at most. Unsubscribe whenever you want.
+        I will email you a link to confirm first. After that it is one note a month at most, and you
+        can unsubscribe whenever you want.
       </p>
       {state === "error" ? (
         <p

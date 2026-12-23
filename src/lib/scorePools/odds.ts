@@ -14,6 +14,7 @@ import type {
   OddsFormat,
   OutcomeProbabilities,
 } from "./types";
+import type { SnapshotOddsEntry } from "@/types/scorePools";
 
 /** Convert a price in any supported format to decimal odds. */
 export function toDecimal(value: number | string, format: OddsFormat): number {
@@ -48,9 +49,40 @@ export function toDecimal(value: number | string, format: OddsFormat): number {
   }
 }
 
+/** Whether a value from outside is a decimal price the de-vig can take. */
+export function isDecimalPrice(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value > 1;
+}
+
+/** Whether a totals market has a real line and no bad price. A null side is unquoted. */
+export function isUsableTotals(totals: NonNullable<SnapshotOddsEntry["totals"]>): boolean {
+  return (
+    Number.isFinite(totals.line) &&
+    totals.line > 0 &&
+    (totals.over === null || isDecimalPrice(totals.over)) &&
+    (totals.under === null || isDecimalPrice(totals.under))
+  );
+}
+
+/**
+ * A fixture's odds history without the entries the engine would throw on. A bad
+ * moneyline price drops the whole entry, since losing one side would misstate
+ * the others, and a bad totals market drops only the totals.
+ */
+export function usableOdds(history: SnapshotOddsEntry[]): SnapshotOddsEntry[] {
+  return history
+    .filter(
+      ({ moneyline: { home, draw, away } }) =>
+        isDecimalPrice(home) && isDecimalPrice(away) && (draw === null || isDecimalPrice(draw)),
+    )
+    .map((entry) =>
+      entry.totals && !isUsableTotals(entry.totals) ? { ...entry, totals: null } : entry,
+    );
+}
+
 /** Raw implied probability of a decimal price, margin still included. */
 function impliedProbability(decimal: number): number {
-  if (!Number.isFinite(decimal) || decimal <= 1) {
+  if (!isDecimalPrice(decimal)) {
     throw new Error(`Decimal odds must be greater than 1, got ${decimal}`);
   }
   return 1 / decimal;

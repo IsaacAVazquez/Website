@@ -52,9 +52,9 @@ There are no live `/api/fantasy-pros-*`, `/api/data-manager`, or `/api/scheduled
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `RESEND_CONTACTS_API_KEY` | yes for `/api/newsletter/subscribe`, unless `RESEND_API_KEY` is set | Contact-management key the route reads first. With neither key set, the route logs an error and answers 503 |
-| `RESEND_API_KEY` | fallback for `/api/newsletter/subscribe` | Used to create newsletter contacts when `RESEND_CONTACTS_API_KEY` is unset |
-| `RESEND_NEWSLETTER_SEGMENT_ID` | recommended for `/api/newsletter/subscribe` | Resend segment that receives public newsletter signups; when omitted, signups are created as unsegmented contacts |
+| `RESEND_CONTACTS_API_KEY` | yes for the newsletter routes | Resend key with Full access. It sends the confirmation email, creates the contact, and is what the confirmation link's encryption key is derived from |
+| `RESEND_FROM_EMAIL` | yes for the newsletter routes | Bare sender address on a domain verified in the same Resend account. With this or the key missing, both routes log an error and answer 503 |
+| `RESEND_NEWSLETTER_SEGMENT_ID` | recommended for `/api/newsletter/confirm` | Resend segment that confirmed signups join; when omitted, they are created as unsegmented contacts |
 
 ---
 
@@ -82,6 +82,7 @@ Without this token, the Premier League and La Liga routes still work from the ch
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `FINNHUB_API_KEY` | yes for live quotes | Sent as the `X-Finnhub-Token` header by `src/lib/finnhub.ts`, which backs `/api/investments/quotes` |
+| `FINNHUB_CALLS_PER_MINUTE` | no | Finnhub calls the whole site may make in a minute, 50 when unset. The budget is in `src/lib/investmentsQuoteBatch.ts` |
 | `ADZUNA_APP_ID` | optional | Adzuna app ID; `src/lib/mbaJobsServer.ts` skips external job leads unless this and `ADZUNA_APP_KEY` are set |
 | `ADZUNA_APP_KEY` | optional | Adzuna app key, paired with `ADZUNA_APP_ID` |
 | `ADZUNA_COUNTRY` | optional | Adzuna country code, default `us` |
@@ -134,7 +135,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 SITE_URL=http://localhost:3000
 ```
 
-Add `RESEND_CONTACTS_API_KEY`, or the `RESEND_API_KEY` fallback, only if you are testing newsletter signup. Add `FOOTBALL_DATA_API_TOKEN` only if you are testing `npm run update:football`, `npm run update:premier-league`, or `npm run update:la-liga`.
+Add `RESEND_CONTACTS_API_KEY` and `RESEND_FROM_EMAIL` only if you are testing newsletter signup, which sends a real email. Add `FOOTBALL_DATA_API_TOKEN` only if you are testing `npm run update:football`, `npm run update:premier-league`, or `npm run update:la-liga`.
 
 Five update scripts read `.env.local` through `tsx --env-file-if-exists`, namely `update:premier-league`, `update:la-liga`, `update:nba`, `update:spacex`, and `update:spacex-images`, and `update:football` does too because it runs the first two. The other update scripts read only the shell environment, so a key for `update:score-pools`, `update:github-trending`, or `update:bay-area-transit` has to be exported in the shell that runs it.
 

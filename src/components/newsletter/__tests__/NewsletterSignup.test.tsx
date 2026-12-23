@@ -18,12 +18,12 @@ describe("NewsletterSignup", () => {
     global.fetch = originalFetch;
   });
 
-  it("submits the source and reports a successful signup", async () => {
+  it("submits the source, points to the inbox, and counts no subscriber yet", async () => {
     global.fetch = jest.fn().mockResolvedValue({
       ok: true,
       json: async () => ({
         success: true,
-        message: "You are on the list.",
+        message: "Check your inbox.",
       }),
     }) as unknown as typeof fetch;
     const user = userEvent.setup();
@@ -35,7 +35,8 @@ describe("NewsletterSignup", () => {
     );
     await user.click(screen.getByRole("button", { name: "Join the list" }));
 
-    await screen.findByText("You are on the list.");
+    await screen.findByText("Check your inbox.");
+    expect(screen.getByRole("status")).toHaveFocus();
     expect(global.fetch).toHaveBeenCalledWith(
       "/api/newsletter/subscribe",
       expect.objectContaining({
@@ -43,9 +44,21 @@ describe("NewsletterSignup", () => {
         body: expect.stringContaining('"source":"agent_build_index"'),
       })
     );
-    expect(trackNewsletterSubscribe).toHaveBeenCalledWith({
-      signup_location: "agent_build_index",
-    });
+    expect(trackNewsletterSubscribe).not.toHaveBeenCalled();
+  });
+
+  it("disables nothing that holds focus while the request runs", async () => {
+    global.fetch = jest.fn(() => new Promise(() => {})) as unknown as typeof fetch;
+    render(<NewsletterSignup source="writing" />);
+    await userEvent.type(
+      screen.getByRole("textbox", { name: "Email address" }),
+      "reader@example.com{Enter}"
+    );
+    expect(screen.getByRole("textbox", { name: "Email address" })).toBeEnabled();
+    const button = screen.getByRole("button", { name: "Sending…" });
+    expect(button).toBeEnabled();
+    await userEvent.click(button);
+    expect(global.fetch).toHaveBeenCalledTimes(1);
   });
 
   it("keeps the form available when the endpoint rejects the signup", async () => {
@@ -71,6 +84,7 @@ describe("NewsletterSignup", () => {
       );
     });
     expect(screen.getByRole("button", { name: "Join the list" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Join the list" })).toHaveFocus();
     expect(trackNewsletterSubscribe).not.toHaveBeenCalled();
   });
 });

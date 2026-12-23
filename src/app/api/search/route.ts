@@ -1,7 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getBlogPostSearchEntries } from '@/lib/blog';
 import { caseStudiesData } from '@/constants/caseStudies';
+import { buildQueryCacheHeaders } from '@/lib/apiCacheHeaders';
 import { logger } from '@/lib/logger';
+import { getClientIp, rateLimitResponse, searchRateLimiter } from '@/lib/rateLimit';
+import { groupBy } from '@/lib/utils';
 import { classifyToolSlug, getToolCategoryLabel } from '@/constants/toolCategories';
 
 interface SearchableContent {
@@ -185,6 +188,23 @@ async function getAllSearchableContent(): Promise<SearchableContent[]> {
   return content;
 }
 
+const CORPUS_TTL_MS = 10 * 60 * 1000;
+let cachedCorpus: { content: SearchableContent[]; expiresAt: number } | null = null;
+
+/**
+ * The corpus, kept in memory in production. It expires so a scheduled post
+ * shows up on its date and a bad read does not last, and a build that found no
+ * posts is never kept. Development rebuilds it, so an edited post shows at once.
+ */
+async function getSearchCorpus(): Promise<SearchableContent[]> {
+  if (cachedCorpus && cachedCorpus.expiresAt > Date.now()) return cachedCorpus.content;
+  const content = await getAllSearchableContent();
+  if (process.env.NODE_ENV === 'production' && content.some((item) => item.type === 'post')) {
+    cachedCorpus = { content, expiresAt: Date.now() + CORPUS_TTL_MS };
+  }
+  return content;
+}
+
 // Hand-written answers for a few hidden queries. They only show when the whole
 // query matches a key after normalizing case, punctuation, and spacing, so they
 // never leak into unrelated searches. "resume" is left out on purpose because
@@ -335,11 +355,33 @@ function findHiddenAnswer(query: string): SearchableContent | undefined {
   return Object.hasOwn(HIDDEN_ANSWERS, key) ? HIDDEN_ANSWERS[key] : undefined;
 }
 
+// Every word is looked for in the whole corpus, so both are capped. The longest
+// article title was 104 characters and the wordiest 18 words on 2026-12-22, so
+// a pasted title fits. A longer query is cut and still gets results, because
+// the page reads an error as search being down.
+const MAX_QUERY_LENGTH = 200;
+const MAX_QUERY_WORDS = 24;
+
+/** How often `word` occurs in `text`, counting no further than `max`. */
+function countOccurrences(text: string, word: string, max: number): number {
+  let count = 0;
+  let index = text.indexOf(word);
+  while (index !== -1 && count < max) {
+    count += 1;
+    index = text.indexOf(word, index + word.length);
+  }
+  return count;
+}
+
 function calculateRelevanceScore(content: SearchableContent, query: string): number {
-  const queryWords = query.toLowerCase().split(/\s+/).filter(word => word.length > 0);
+  const allWords = query.toLowerCase().split(/\s+/).filter(word => word.length > 0);
   // Rejoined from the words, so a stray space around or inside the query does
   // not cost a title its exact-match bonus.
-  const queryLower = queryWords.join(' ');
+  const queryLower = allWords.join(' ');
+  // Each different word is looked for once and scored as often as it was typed.
+  const queryWords = [...groupBy(allWords, word => word)]
+    .slice(0, MAX_QUERY_WORDS)
+    .map(([word, uses]) => ({ word, uses: uses.length }));
 
   // Every query word has to appear somewhere in the item (AND), or "Josh
   // Allen" matched any page holding "allen" and "zz a" matched them all. The
@@ -347,7 +389,7 @@ function calculateRelevanceScore(content: SearchableContent, query: string): num
   const haystack = [content.title, content.excerpt, content.category, ...(content.tags ?? []), content.content]
     .join('\n')
     .toLowerCase();
-  if (!queryWords.every(word => haystack.includes(word))) return 0;
+  if (!queryWords.every(({ word }) => haystack.includes(word))) return 0;
 
   let score = 0;
 
@@ -362,8 +404,8 @@ function calculateRelevanceScore(content: SearchableContent, query: string): num
   for (const [field, weight] of fields) {
     const text = field?.toLowerCase();
     if (!text) continue;
-    for (const word of queryWords) {
-      if (text.includes(word)) score += weight;
+    for (const { word, uses } of queryWords) {
+      if (text.includes(word)) score += weight * uses;
     }
   }
 
@@ -373,11 +415,8 @@ function calculateRelevanceScore(content: SearchableContent, query: string): num
   // which silently dropped tokens with punctuation or accents (e.g. "c++",
   // ".net", "café") from the content-field score.
   const contentLower = content.content.toLowerCase();
-  queryWords.forEach(word => {
-    const occurrences = contentLower.split(word).length - 1;
-    if (occurrences > 0) {
-      score += Math.min(occurrences, 3) * 2;
-    }
+  queryWords.forEach(({ word, uses }) => {
+    score += countOccurrences(contentLower, word, 3) * 2 * uses;
   });
 
   // Boost newer content slightly. Gated on score > 0, like the project boost
@@ -458,16 +497,19 @@ function searchContent(content: SearchableContent[], query: string, type?: strin
 }
 
 export async function GET(request: NextRequest) {
+  const rate = searchRateLimiter.check(`search:${getClientIp(request)}`);
+  if (!rate.success) return rateLimitResponse(rate);
+
   try {
     const { searchParams } = new URL(request.url);
-    const query = searchParams.get('q') || '';
+    const query = (searchParams.get('q') || '').slice(0, MAX_QUERY_LENGTH);
     const type = searchParams.get('type') || 'all';
     const category = searchParams.get('category') || 'all';
     const parsedLimit = Number.parseInt(searchParams.get('limit') ?? '', 10);
     const limit = Number.isFinite(parsedLimit) ? Math.min(Math.max(parsedLimit, 1), 100) : 50;
 
     // Get all searchable content
-    const allContent = await getAllSearchableContent();
+    const allContent = await getSearchCorpus();
 
     // Perform search
     const matched = searchContent(allContent, query, type, category);
@@ -501,15 +543,11 @@ export async function GET(request: NextRequest) {
       query,
       filters: { type, category }
     }, {
-      headers: {
-        'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
-        // Without this, Netlify's edge cache keys /api/search only on Next's
-        // internal params (its default Netlify-Vary), so a single cached
-        // response was served for every q/type/category — search filtering
-        // silently no-op'd in production while working in `next dev`. Vary the
-        // edge cache on the full query string so each search is cached per-query.
-        'Netlify-Vary': 'query',
-      },
+      // Without the names, Netlify's edge cache keys /api/search only on Next's
+      // internal params (its default Netlify-Vary), so a single cached response
+      // was served for every q/type/category and search filtering silently
+      // no-op'd in production while working in `next dev`.
+      headers: buildQueryCacheHeaders('public, max-age=3600, stale-while-revalidate=86400', ['q', 'type', 'category', 'limit']),
     });
 
   } catch (error) {

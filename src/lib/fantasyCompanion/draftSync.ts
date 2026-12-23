@@ -70,10 +70,13 @@ function abbreviatedNameMatches(playerName: string, observedName: string): boole
   return playerSurname.join(" ") === observedSurname.join(" ");
 }
 
-function resolveByDraftPosition(
-  candidates: readonly Player[],
+/** The player fields a provider pick is matched on. */
+type DraftSyncPlayer = Pick<Player, "name" | "team" | "adp"> & { id?: string; position: string };
+
+function resolveByDraftPosition<T extends DraftSyncPlayer>(
+  candidates: readonly T[],
   pickNumber: number
-): Player | null {
+): T | null {
   const ranked = candidates
     .filter((player) => Number.isFinite(player.adp))
     .map((player) => ({
@@ -90,11 +93,11 @@ function resolveByDraftPosition(
   return closest.player;
 }
 
-export function findFantasyDraftSyncPlayer(
+export function findFantasyDraftSyncPlayer<T extends DraftSyncPlayer>(
   observed: FantasyDraftObservedPick,
-  players: readonly Player[],
-  excludedPlayerIds: ReadonlySet<string> = new Set()
-): Player | null {
+  players: readonly T[],
+  excludedPlayerIds: ReadonlySet<string | undefined> = new Set()
+): T | null {
   const observedName = normalizeAdpPlayerName(observed.name);
   const position = normalizePosition(observed.position);
   const team = normalizeAdpTeam(observed.team);

@@ -1,5 +1,5 @@
 import type { FantasyFormula1Asset, FantasyFormula1LineupSummary } from "@/types/fantasyFormula1";
-import { normaliseTeamColor } from "@/lib/formula1TeamColor";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { garageSlots } from "../garage";
 
 function asset(kind: "driver" | "constructor", id: string, name: string, teamColor: string | null): FantasyFormula1Asset {
@@ -106,16 +106,16 @@ describe("garageSlots", () => {
   });
 });
 
-describe("normaliseTeamColor", () => {
+describe("normalizeHexColor", () => {
   it("passes through a color that already has a leading #", () => {
-    expect(normaliseTeamColor("#F5A623")).toBe("#F5A623");
+    expect(normalizeHexColor("#F5A623")).toBe("#F5A623");
   });
 
   it("adds a leading # to a bare hex string", () => {
-    expect(normaliseTeamColor("F5A623")).toBe("#F5A623");
+    expect(normalizeHexColor("F5A623")).toBe("#F5A623");
   });
 
   it("treats null as no colour", () => {
-    expect(normaliseTeamColor(null)).toBeNull();
+    expect(normalizeHexColor(null)).toBeNull();
   });
 });

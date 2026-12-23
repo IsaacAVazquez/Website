@@ -10,6 +10,7 @@ import type {
   TransitSummary,
 } from "@/types/bayAreaTransit";
 import { slugify, toNumber } from "@/lib/utils";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { retryLinear, isTransientFetchError } from "@/lib/fetchRetry";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -231,7 +232,7 @@ function parseDepartures(etdStation: BartEtdStation): TransitDeparture[] {
         direction: (estimate.direction ?? "").trim(),
         length: toNumber(estimate.length),
         colorName: (estimate.color ?? "").trim() || "Line",
-        hexColor: estimate.hexcolor ?? "#888888",
+        hexColor: normalizeHexColor(estimate.hexcolor) ?? "#888888",
         delaySeconds: toNumber(estimate.delay),
       });
     }
@@ -386,7 +387,7 @@ export async function buildBayAreaTransitSnapshotData(
       id,
       name,
       colorName: colorName || "Line",
-      hexColor: detail.hexcolor ?? route.hexcolor ?? "#888888",
+      hexColor: normalizeHexColor(detail.hexcolor) ?? normalizeHexColor(route.hexcolor) ?? "#888888",
       // routeinfo lists the stations in running order, which is what lets the
       // map draw the line instead of only its stops.
       stationSequence: configStations.map((abbr) => abbr.toUpperCase()),
