@@ -110,7 +110,20 @@ describe('getClientIp behind Cloudflare', () => {
     expect(getClientIp(request({ ...peer, 'cf-connecting-ip': '198.51.100.77' }))).toBe('198.51.100.77');
     expect(
       getClientIp(request({ 'x-nf-client-connection-ip': '2606:4700:10::1', 'cf-connecting-ip': '2001:db8::7' }))
-    ).toBe('2001:db8::7');
+    ).toBe('2001:db8:0:0::/64');
+  });
+
+  it('puts every address in an IPv6 /64 in one bucket', () => {
+    const bucket = (ip: string) => getClientIp(request({ 'x-nf-client-connection-ip': ip }));
+    expect(bucket('2001:db8:1:2::1')).toBe('2001:db8:1:2::/64');
+    expect(bucket('2001:0DB8:0001:0002:ffff:ffff:ffff:ffff')).toBe('2001:db8:1:2::/64');
+    expect(bucket('2001:db8:1:3::1')).toBe('2001:db8:1:3::/64');
+    expect(bucket('::1')).toBe('0:0:0:0::/64');
+    expect(bucket('fe80::1%en0')).toBe('fe80:0:0:0::/64');
+  });
+
+  it('reads an IPv4 address written in IPv6 form as IPv4', () => {
+    expect(getClientIp(request({ 'x-nf-client-connection-ip': '::ffff:203.0.113.9' }))).toBe('203.0.113.9');
   });
 
   it('ignores cf-connecting-ip from a peer that is not Cloudflare', () => {

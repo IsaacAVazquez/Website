@@ -19,7 +19,7 @@ import { logger } from "./logger";
  * caller serves what it has. Strong consistency, so a read right after the
  * scheduled write sees it.
  */
-const RUNTIME_STORE = "runtime-last-good";
+export const RUNTIME_STORE = "runtime-last-good";
 const SNAPSHOT_STORE = "dashboard-snapshots";
 // The library retries five times, five seconds apart, which outlasts both a
 // page request and a scheduled run when the store is not answering.
@@ -32,7 +32,7 @@ interface BlobEnvelope<T> {
 
 // NETLIFY is set during builds only. The library reads its credentials from
 // this context, which the functions runtime and `netlify dev` both set.
-function hasNetlifyRuntime(): boolean {
+export function hasNetlifyRuntime(): boolean {
   return Boolean(
     globalThis.netlifyBlobsContext || process.env.NETLIFY_BLOBS_CONTEXT
   );
@@ -41,7 +41,7 @@ function hasNetlifyRuntime(): boolean {
 // ponytail: the library takes no abort signal, so a call that loses the race
 // keeps retrying in the background. Pass a fetch with a deadline to getStore
 // if those retries ever show up in function duration.
-function withTimeout<T>(call: Promise<T>): Promise<T> {
+export function withTimeout<T>(call: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   return Promise.race([
     call,

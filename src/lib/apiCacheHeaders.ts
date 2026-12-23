@@ -44,10 +44,13 @@ export function buildCdnCacheHeaders(
  * Netlify does not include the public query string in its default cache key
  * for Next.js route handlers. Query-dependent responses must opt in so one
  * request cannot populate the edge cache for every parameter combination.
+ *
+ * Pass the names the route reads when a miss costs something. Any other
+ * parameter then shares the cached copy instead of making a new one.
  */
-export function buildQueryCacheHeaders(cacheControl: string) {
+export function buildQueryCacheHeaders(cacheControl: string, params?: readonly string[]) {
   return {
     ...buildCdnCacheHeaders(cacheControl),
-    "Netlify-Vary": "query",
-  } as const;
+    "Netlify-Vary": params?.length ? `query=${params.join("|")}` : "query",
+  };
 }

@@ -106,6 +106,31 @@ for (const cidr of [
 }
 
 /**
+ * One bucket per IPv6 /64, because one connection holds at least that many
+ * addresses and can use a new one for every request. An IPv4 address written
+ * in IPv6 form becomes the IPv4 address.
+ *
+ * ponytail: a client holding a /48 still gets 65,536 buckets. The budgets in
+ * `sharedBudget.ts` are what cap the calls that cost something.
+ */
+function toBucketAddress(address: string): string {
+  if (isIP(address) !== 6) return address;
+  // The URL parser writes every spelling of an address the same way.
+  const canonical = new URL(`http://[${address.split("%")[0]}]`).hostname.slice(1, -1);
+  const [head, tail] = canonical.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = [...left, ...Array(8 - left.length - right.length).fill("0"), ...right];
+  if (groups.slice(0, 6).join(":") === "0:0:0:0:0:ffff") {
+    return groups
+      .slice(6)
+      .flatMap((group) => [parseInt(group, 16) >> 8, parseInt(group, 16) & 255])
+      .join(".");
+  }
+  return `${groups.slice(0, 4).join(":")}::/64`;
+}
+
+/**
  * Resolve the client IP for rate-limiting.
  *
  * Prefers `x-nf-client-connection-ip`, which Netlify sets from the real TCP
@@ -143,7 +168,7 @@ function resolveClientIp(
 }
 
 export function getClientIp(request: NextRequest): string {
-  return resolveClientIp((name) => request.headers.get(name));
+  return toBucketAddress(resolveClientIp((name) => request.headers.get(name)));
 }
 
 // Helper function to get client identifier.
