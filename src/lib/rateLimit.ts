@@ -35,8 +35,8 @@ function createRateLimiter({ interval, uniqueTokenPerInterval: limit }: RateLimi
 
 // Public market-data fan-out is materially more expensive than ordinary API
 // reads. Keep this separate so unrelated endpoints do not expand the quote
-// allowance. The source migration should add a shared edge/provider quota;
-// this is the local process guard.
+// allowance. This is the local process guard, and `investmentsQuoteBatch.ts`
+// caps provider calls across every instance.
 export const investmentsQuoteRateLimiter = createRateLimiter({
   interval: 60 * 1000,
   // Seven 25-symbol batches cover the entire 151-symbol curated universe once.
@@ -51,18 +51,27 @@ export const fantasyRateLimiter = createRateLimiter({
 // The jobs page issues one uncached fetch per company checkbox toggle plus
 // mount/focus refreshes, so a real user can legitimately burst well past a
 // handful of requests per minute. 30/min stays comfortably above that while
-// still capping abusive fan-out (each uncached request hits ~30 boards).
+// still capping a flood. Boards are cached one by one in `mbaJobsServer.ts`, so
+// a new combination of companies does not start a new scan.
 export const mbaJobsRateLimiter = createRateLimiter({
   interval: 60 * 1000,
   uniqueTokenPerInterval: 30,
 });
 
-// A tracked flight asks for its position once a minute and for both airports'
-// conditions with it. The position feed allows 500 calls a day in all, which the
-// shared CDN copy protects, so this only stops one address from walking callsigns.
+// A tracked flight asks for its position every four minutes and for both airports'
+// conditions with it. The position feed's 500 calls a day are guarded by the
+// shared budget in the live route, so this only slows down one address.
 export const flightLiveRateLimiter = createRateLimiter({
   interval: 60 * 1000,
   uniqueTokenPerInterval: 20,
+});
+
+// The header search waits 220 ms after a keystroke and /search waits 300, so
+// someone typing slowly sends a request per letter. Two a second for a whole
+// minute is past what anybody types.
+export const searchRateLimiter = createRateLimiter({
+  interval: 60 * 1000,
+  uniqueTokenPerInterval: 120,
 });
 
 // Signing up is a one-time action, so a handful of attempts an hour covers a
@@ -111,7 +120,7 @@ for (const cidr of [
  * in IPv6 form becomes the IPv4 address.
  *
  * ponytail: a client holding a /48 still gets 65,536 buckets. The budgets in
- * `sharedBudget.ts` are what cap the calls that cost something.
+ * `sharedBudget.ts` count by /48 and cap the calls that cost something.
  */
 function toBucketAddress(address: string): string {
   if (isIP(address) !== 6) return address;

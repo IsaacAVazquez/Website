@@ -1,4 +1,11 @@
-import { detectFantasyDraftProvider, getDraftTeamForPick, type FantasyCompanionDraftOrder } from "@/lib/fantasyCompanion";
+import {
+  detectFantasyDraftProvider,
+  findFantasyDraftSyncPlayer,
+  getDraftRoundForPick,
+  getDraftTeamForPick,
+  type FantasyCompanionDraftOrder,
+  type FantasyDraftObservedPick,
+} from "@/lib/fantasyCompanion";
 import { autoDraftRoomIdentity } from "./draft-tab";
 import type { DraftPickRead } from "./draft-pick-sync";
 
@@ -69,14 +76,52 @@ interface AutoDraftRuntime {
   slotContext: { teams: number; userTeam: number; draftOrder: FantasyCompanionDraftOrder } | null;
   positionLimits: AutoDraftPositionLimit[];
   roundRules: AutoDraftRoundRule[];
-  drafted: AutoDraftCandidate[];
+  /** The last verified log. Picks only accumulate, so it stays true when a later read fails. */
+  lastLog: VerifiedPickLog | null;
+  /** Queue players the last verified log does not name. */
+  remaining: AutoDraftCandidate[];
+  /** Players this controller clicked. They count only until the log can speak for them. */
+  submitted: AutoDraftCandidate[];
   pickDelayMs: number;
   turnStartedAt: number | null;
-  actedThisTurn: boolean;
+  /** The next open pick in the last verified log read while the page kept saying it is the user's turn. */
+  turnPick: number | null;
+  /** The last turn acted on. The pick is null when the log could not name it. */
+  acted: { pick: number | null; candidate: AutoDraftCandidate | null; at: number } | null;
+  /** The player list has shown an enabled draft button with nothing in the search box. */
+  listShowedOpen: boolean;
+  /** When the draft buttons went away after acting. It clears if they come back too soon to be a new turn. */
+  closedSince: number | null;
+  /** The last look at the page found an enabled draft button. */
+  pageOpen: boolean;
+  /** Failed searches for an open button are spaced further apart each time, since a chat line can last for hours. */
+  probe: { waitMs: number; nextAt: number };
   working: boolean;
   /** Bumped by every command so a tick that awaited across an arm or disarm never acts on stale intent. */
   generation: number;
 }
+
+interface VerifiedPickLog {
+  picks: FantasyDraftObservedPick[];
+  /** The first open pick. Keepers can already fill later ones. */
+  nextPick: number;
+}
+
+/** Page text can repeat for hours, so the reads it prompts are spaced like the pick sync's own polls. */
+const TURN_READ_INTERVAL_MS = 2500;
+const ENDED_READ_INTERVAL_MS = 10_000;
+/**
+ * With the log down, how long the buttons must stay gone before the turn acted
+ * on counts as over. A pick that is still settling can disable them for a few
+ * seconds, and missing a turn is better than submitting twice in one.
+ */
+const TURN_OVER_MS = 20_000;
+/**
+ * How long a click can take to reach the log. A pick made by hand can move the
+ * log on while a click is still settling, so the next pick waits until the log
+ * names the clicked player or this long has passed.
+ */
+const PICK_SETTLE_MS = 15_000;
 
 interface PageRow {
   element: HTMLElement;
@@ -175,16 +220,10 @@ function pageSaysDraftStopped(text = visiblePageText()): boolean {
   return STOPPED_PATTERNS.some((pattern) => pattern.test(text));
 }
 
-/** The page's own round header wins; the controller's pick count is the fallback. */
-export function readCurrentRound(text: string, fallback: number, rounds: number): number {
-  const parsed = Number(text.match(/\bround\s*(\d{1,2})\b/i)?.[1]);
-  return Number.isInteger(parsed) && parsed >= 1 && parsed <= rounds ? parsed : fallback;
-}
-
 export function isCandidateEligible(
   candidate: AutoDraftCandidate,
   round: number,
-  drafted: readonly AutoDraftCandidate[],
+  drafted: readonly { position?: string }[],
   positionLimits: readonly AutoDraftPositionLimit[],
   roundRules: readonly AutoDraftRoundRule[]
 ): boolean {
@@ -195,7 +234,9 @@ export function isCandidateEligible(
     // and never twice.
     return round >= rule.round && draftedCount === 0;
   }
-  if (roundRules.some((entry) => entry.round === round)) return false;
+  // From its round on, a reserved position that is still empty comes before any other player.
+  if (roundRules.some((entry) => entry.round <= round &&
+      !drafted.some((pick) => pick.position === entry.position))) return false;
   const limit = positionLimits.find((entry) => entry.position === candidate.position);
   return !limit || draftedCount < limit.maximum;
 }
@@ -262,12 +303,32 @@ export function rowMatchesCandidate(text: string, candidate: AutoDraftCandidate)
     : includesPhrase(text, position);
 }
 
+function pickMatchesCandidate(pick: FantasyDraftObservedPick, candidate: AutoDraftCandidate): boolean {
+  return rowMatchesCandidate(
+    normalizeAutoDraftName(`${pick.name} ${pick.team ?? ""} ${pick.position ?? ""}`),
+    candidate
+  );
+}
+
 function collectRows(): PageRow[] {
   return Array.from(document.querySelectorAll(ROW_SELECTORS)).flatMap((element) =>
     element instanceof HTMLElement
       ? [{ element, text: normalizeAutoDraftName(labelParts(element).join(" ")) }]
       : []
   );
+}
+
+/** The queue without the players the log names. An unclear match is left in, so the page still decides. */
+function unloggedCandidates(
+  picks: readonly FantasyDraftObservedPick[],
+  queue: readonly AutoDraftCandidate[]
+): AutoDraftCandidate[] {
+  const logged = new Set(
+    picks
+      .filter((pick) => pick.position && pick.team)
+      .map((pick) => findFantasyDraftSyncPlayer(pick, queue))
+  );
+  return queue.filter((candidate) => !logged.has(candidate));
 }
 
 function isDraftAction(element: Element): boolean {
@@ -312,6 +373,28 @@ function findDraftControl(
   if (controls.length === 0) return null;
   if (controls.length > 1) return "ambiguous";
   return controls[0];
+}
+
+/** Whether a ranked player's draft button is enabled, or null when no such button is showing. */
+function draftButtonsEnabled(queue: readonly AutoDraftCandidate[]): boolean | null {
+  let enabled: boolean | null = null;
+  const rows = collectRows();
+  for (const { element, text } of rows) {
+    const actions = (element.matches("button, [role='button']")
+      ? [element]
+      : Array.from(element.querySelectorAll("button, [role='button']"))
+    ).filter((action) => isVisible(action) && isDraftAction(action));
+    const candidate = actions.length > 0 && queue.find((entry) => rowMatchesCandidate(text, entry));
+    if (!candidate) continue;
+    if (findActionInRow(element) && findDraftControl(candidate, rows)) return true;
+    if (!actions.some(isEnabled)) enabled = false;
+  }
+  return enabled;
+}
+
+function clearSearch(): void {
+  const search = findSearchInput();
+  if (search?.value) setNativeInputValue(search, "");
 }
 
 function findConfirmationButton(candidate: AutoDraftCandidate, queue: readonly AutoDraftCandidate[]): HTMLElement | null {
@@ -360,9 +443,35 @@ function wait(milliseconds: number): Promise<void> {
 
 class UncertainPlayerError extends Error {}
 
+/**
+ * A page can show no enabled draft button because the list is filtered, only
+ * fills on a search, or opens with drafted players. The lowest ranked players are the least likely to be gone, so
+ * a few of those names settle it without walking the whole queue.
+ */
+async function pageOffersDraft(
+  queue: readonly AutoDraftCandidate[],
+  available: readonly AutoDraftCandidate[],
+  ensureActive: () => void,
+): Promise<boolean> {
+  let enabled = draftButtonsEnabled(queue) === true;
+  const search = findSearchInput();
+  if (enabled || !search) return enabled;
+  for (const text of ["", ...available.slice(-5).reverse().map((candidate) => candidate.name)]) {
+    setNativeInputValue(search, text);
+    await wait(200);
+    ensureActive();
+    enabled = draftButtonsEnabled(queue) === true;
+    if (enabled) break;
+  }
+  clearSearch();
+  return enabled;
+}
+
 async function findAvailableCandidate(
   queue: readonly AutoDraftCandidate[],
   ensureActive: () => void,
+  pageOpen: boolean,
+  logUp: boolean,
 ): Promise<{
   candidate: AutoDraftCandidate;
   row: HTMLElement;
@@ -377,22 +486,37 @@ async function findAvailableCandidate(
     ensureActive();
   }
 
+  const missed: AutoDraftCandidate[] = [];
+  const listed: AutoDraftCandidate[] = [];
   // Search each preferred player before considering a lower-ranked mounted row.
   // A virtualized or position-filtered list cannot prove that a player is gone.
   for (const candidate of queue) {
     ensureActive();
-    let control = findDraftControl(candidate, collectRows());
+    let rows = collectRows();
+    let control = findDraftControl(candidate, rows);
     if (!control && search) {
       search.focus();
       setNativeInputValue(search, candidate.name);
       await wait(200);
       ensureActive();
-      control = findDraftControl(candidate, collectRows());
+      rows = collectRows();
+      control = findDraftControl(candidate, rows);
     }
     if (control === "ambiguous") {
       throw new UncertainPlayerError(`more than one draft control matched ${candidate.name}`);
     }
-    if (control) return { candidate, ...control };
+    if (control) {
+      // The page may have opened partway down, so look at the skipped players
+      // again. If it was open at the start, the buttons can still have closed
+      // for a while. The log rules out the drafted players, so with the log up
+      // a skipped player who was still listed is worth a second look.
+      const again = !pageOpen ? missed : logUp ? listed : [];
+      return again.length > 0
+        ? findAvailableCandidate([...again, candidate], ensureActive, true, false)
+        : { candidate, ...control };
+    }
+    missed.push(candidate);
+    if (rows.some((row) => isVisible(row.element) && rowMatchesCandidate(row.text, candidate))) listed.push(candidate);
     if (!search) {
       throw new UncertainPlayerError(`the page cannot check availability for ${candidate.name}`);
     }
@@ -442,20 +566,37 @@ export function startAutoDraftController(
     slotContext: null,
     positionLimits: [],
     roundRules: [],
-    drafted: [],
+    lastLog: null,
+    remaining: [],
+    submitted: [],
     pickDelayMs: 2500,
     turnStartedAt: null,
-    actedThisTurn: false,
+    turnPick: null,
+    acted: null,
+    listShowedOpen: false,
+    closedSince: null,
+    pageOpen: false,
+    probe: { waitMs: 0, nextAt: 0 },
     working: false,
     generation: 0,
   };
   let intervalId: number | null = null;
   let lastPhase: AutoDraftPhase | null = null;
   let lastMessage = "";
+  let lastRead: { log: VerifiedPickLog | null; at: number } | null = null;
   const getHref = options.getHref ?? (() => window.location.href);
   // A slow provider read must leave the controller able to submit safely.
   // Its eventual result cannot become a baseline or confirmation afterward.
-  const readVerifiedPicks = async (): Promise<DraftPickRead | null> => {
+  const readVerifiedPicks = async (): Promise<VerifiedPickLog | null> => {
+    const log = await readPickLog();
+    if (log) {
+      runtime.lastLog = log;
+      runtime.remaining = unloggedCandidates(log.picks, runtime.queue);
+    }
+    lastRead = { log, at: Date.now() };
+    return log;
+  };
+  const readPickLog = async (): Promise<VerifiedPickLog | null> => {
     if (!options.readPicks) return null;
     const result = await Promise.race([
       options.readPicks().catch(() => null),
@@ -463,9 +604,15 @@ export function startAutoDraftController(
     ]);
     if (!result?.readSucceeded ||
         autoDraftRoomIdentity(result.roomUrl, provider) !== runtime.roomIdentity) return null;
-    const sorted = [...result.picks].sort((left, right) => left.pickNumber - right.pickNumber);
-    return sorted.every((pick, index) => pick.pickNumber === index + 1) ? result : null;
+    const taken = new Set(result.picks.map((pick) => pick.pickNumber));
+    if (taken.size !== result.picks.length) return null;
+    let nextPick = 1;
+    while (taken.has(nextPick)) nextPick += 1;
+    return { picks: result.picks, nextPick };
   };
+  /** Reuses the last read, failed or not, until it is maxAgeMs old. */
+  const readRecentPicks = async (maxAgeMs: number): Promise<VerifiedPickLog | null> =>
+    lastRead && Date.now() - lastRead.at < maxAgeMs ? lastRead.log : readVerifiedPicks();
 
   const emit = (
     phase: AutoDraftPhase,
@@ -485,65 +632,186 @@ export function startAutoDraftController(
     if (!runtime.armed) return;
     if (!checkRoom()) return;
     if (runtime.working) return;
+    // Chat lines and team names are part of this text, so it only prompts a
+    // look at the pick log. The log decides the turn, the round, and the end.
     const pageText = visiblePageText();
+    const onClock = pageSaysUserIsOnClock(pageText);
+    const stopped = pageSaysDraftStopped(pageText);
+    // Unlike the text, an enabled draft button cannot come from a chat line. It
+    // settles the turn only where the log cannot, which is while the log is
+    // down and at pick 1, when an empty log looks the same before the start.
+    const buttons = onClock ? draftButtonsEnabled(runtime.remaining) : null;
+    const slot = runtime.slotContext;
+    const logDecides = () => slot !== null && runtime.turnPick !== null && runtime.turnPick > 1 &&
+      getDraftTeamForPick(runtime.turnPick, slot.teams, slot.draftOrder) === slot.userTeam;
 
-    if (pageSaysDraftStopped(pageText)) {
-      runtime.armed = false;
-      emit("stopped", "The draft ended, so the controller disarmed itself.");
-      return;
-    }
-
-    if (!pageSaysUserIsOnClock(pageText)) {
+    if (!onClock) {
       runtime.turnStartedAt = null;
-      runtime.actedThisTurn = false;
-      emit("waiting", "Armed and waiting for your turn.");
-      return;
-    }
-
-    // The status published when the controller acted (or failed) still
-    // stands until the page moves on, so there is nothing new to say.
-    if (runtime.actedThisTurn) return;
-
-    runtime.turnStartedAt ??= Date.now();
-    if (Date.now() - runtime.turnStartedAt < runtime.pickDelayMs) {
-      emit("waiting", "Your turn was detected. Waiting for the safety delay.");
-      return;
+      runtime.turnPick = null;
+      runtime.acted = null;
+      runtime.pageOpen = false;
+      runtime.probe = { waitMs: 0, nextAt: 0 };
+      if (!stopped) {
+        emit("waiting", "Armed and waiting for your turn.");
+        return;
+      }
+    } else {
+      if (buttons === true && !runtime.pageOpen) {
+        // The buttons just opened, so unless the log already named this turn the safety delay runs from here.
+        if (!logDecides()) runtime.turnStartedAt = Date.now();
+        runtime.probe = { waitMs: 0, nextAt: 0 };
+      }
+      runtime.pageOpen = buttons === true;
+      runtime.turnStartedAt ??= Date.now();
+      if (buttons === true) {
+        if (!findSearchInput()?.value) runtime.listShowedOpen = true;
+        if (runtime.closedSince !== null && Date.now() - runtime.closedSince < TURN_OVER_MS) runtime.closedSince = null;
+      } else if (runtime.acted && (buttons === false || (runtime.listShowedOpen && !findSearchInput()?.value))) {
+        // No buttons at all counts only on a list that showed them before, since some lists fill on a search.
+        runtime.closedSince ??= Date.now();
+      }
+      // Closed buttons on an unsettled turn let the log be read early, since it may not be readable later.
+      if ((buttons !== false || logDecides()) && Date.now() - runtime.turnStartedAt < runtime.pickDelayMs) {
+        // Later delays in the same stretch belong to a pick the log has not been read for yet.
+        if (runtime.turnPick === null && lastPhase !== "error") {
+          emit("waiting", "Your turn was detected. Waiting for the safety delay.");
+        }
+        return;
+      }
     }
 
     runtime.working = true;
     const generation = runtime.generation;
     const live = runtime.live;
+    let turnPick: number | null = null;
+    let searched = false;
+    let found = false;
+    let clicked = false;
     const ensureActive = () => {
       if (runtime.generation !== generation || !runtime.armed || !checkRoom()) {
         throw new UncertainPlayerError("the armed draft room changed");
       }
-      if (!pageSaysUserIsOnClock() || pageSaysDraftStopped()) {
+      if (!pageSaysUserIsOnClock()) {
         throw new UncertainPlayerError("the provider no longer says it is your turn");
       }
     };
-    // ponytail: drafted only counts this controller's confirmed picks, so
-    // caps are loose when picks were made before arming; the page round
-    // header covers the K and DST rounds in that case.
-    const round = readCurrentRound(pageText, runtime.drafted.length + 1, runtime.rounds);
-    const eligible = runtime.queue.filter((candidate) =>
-      isCandidateEligible(candidate, round, runtime.drafted, runtime.positionLimits, runtime.roundRules)
-    );
-    emit("searching", "Checking the ranked queue for an available player.");
     try {
-      const match = await findAvailableCandidate(eligible, ensureActive);
-      ensureActive();
+      const log = await readRecentPicks(onClock ? TURN_READ_INTERVAL_MS : ENDED_READ_INTERVAL_MS);
+      if (runtime.generation !== generation || !runtime.armed || !checkRoom()) return;
 
-      if (!match) {
-        runtime.actedThisTurn = true;
-        emit(
-          "error",
-          "No ranked player could be matched with confidence. The provider autopick will take over."
-        );
+      if (stopped && log && slot && log.nextPick > slot.teams * runtime.rounds) {
+        runtime.armed = false;
+        emit("stopped", "The draft ended, so the controller disarmed itself.");
+        return;
+      }
+      if (!onClock) {
+        emit("waiting", log && slot
+          ? "Armed and waiting for your turn."
+          : "The page says the draft ended, but the pick log cannot confirm it. Still armed.");
         return;
       }
 
+      if (log) {
+        turnPick = log.nextPick;
+        if (runtime.turnPick !== turnPick) {
+          // The text was already up when the log moved, so this pick gets its own safety delay.
+          if (runtime.turnPick !== null) runtime.turnStartedAt = Date.now();
+          runtime.turnPick = turnPick;
+          runtime.probe = { waitMs: 0, nextAt: 0 };
+        }
+        const blind = runtime.acted?.pick === null ? runtime.acted.candidate : null;
+        if (blind) {
+          // The log is back. Either it holds that submission or this pick is still the same turn.
+          runtime.acted = log.picks.some((pick) => pickMatchesCandidate(pick, blind))
+            ? null
+            : { pick: turnPick, candidate: blind, at: runtime.acted?.at ?? Date.now() };
+        }
+        if (slot && getDraftTeamForPick(turnPick, slot.teams, slot.draftOrder) !== slot.userTeam) {
+          if (lastPhase !== "submitted" && lastPhase !== "confirmed") {
+            emit("waiting", `The page says it is your turn, but the pick log puts pick ${turnPick} in another draft slot. Holding.`);
+          }
+          return;
+        }
+        // The status published when the controller acted (or failed) still
+        // stands until the log moves on, so there is nothing new to say.
+        if (runtime.acted?.pick === turnPick) return;
+        const pending = live ? runtime.acted : null;
+        if (pending?.candidate && Date.now() - pending.at < PICK_SETTLE_MS &&
+            !log.picks.some((pick) => pickMatchesCandidate(pick, pending.candidate!))) return;
+      } else {
+        // With no pick number, the turn acted on is over once the draft buttons have stayed away.
+        if (runtime.acted && (runtime.closedSince === null || Date.now() - runtime.closedSince < TURN_OVER_MS)) return;
+        runtime.acted = null;
+        if (runtime.turnPick !== null) {
+          // The log was readable a moment ago, so one failed read is retried before the page text is enough.
+          runtime.turnPick = null;
+          runtime.turnStartedAt = Date.now();
+          lastRead = null;
+          return;
+        }
+      }
+      if (Date.now() - (runtime.turnStartedAt ?? 0) < runtime.pickDelayMs) {
+        emit("waiting", "Your turn was detected. Waiting for the safety delay.");
+        return;
+      }
+
+      if (!logDecides() && buttons !== true) {
+        const tooSoon = Date.now() < runtime.probe.nextAt;
+        // Nobody has been drafted at pick 1, so disabled buttons there mean the draft has not started.
+        if (buttons === false && (log || tooSoon)) {
+          emit("waiting", "The page says it is your turn, but its draft buttons are disabled. Holding.");
+          return;
+        }
+        if (tooSoon) return;
+      }
+
+      // The log names every pick before this one. When it is down, the last
+      // good read and this controller's own clicks since then stand in for it.
+      // ponytail: that count misses picks made by hand or by autopick while
+      // the log is down, which holds K and DST back, and a click the provider
+      // refused counts until the log returns.
+      const known = runtime.lastLog;
+      const own = slot && known
+        ? known.picks.filter((pick) => getDraftTeamForPick(pick.pickNumber, slot.teams, slot.draftOrder) === slot.userTeam)
+        : [];
+      if (log && slot) runtime.submitted = [];
+      const unlogged = runtime.submitted.filter((candidate) =>
+        !slot || !known?.picks.some((pick) => pickMatchesCandidate(pick, candidate))
+      );
+      const round = turnPick !== null && slot
+        ? getDraftRoundForPick(turnPick, slot.teams)
+        : own.filter((pick) => pick.pickNumber < (known?.nextPick ?? 1)).length + unlogged.length + 1;
+      const eligible = runtime.remaining.filter((candidate) =>
+        isCandidateEligible(candidate, round, [...own, ...unlogged], runtime.positionLimits, runtime.roundRules)
+      );
+      const open = await pageOffersDraft(runtime.remaining, eligible, ensureActive);
+      if (!logDecides()) {
+        if (!open) {
+          const waitMs = Math.max(runtime.probe.waitMs, runtime.pickDelayMs) * 4;
+          runtime.probe = { waitMs, nextAt: Date.now() + waitMs };
+          throw new UncertainPlayerError("no enabled draft button was found for a ranked player");
+        }
+        if (buttons !== true && runtime.probe.waitMs > 0) {
+          // An earlier look found nothing, so the turn has only just opened and gets its safety delay.
+          runtime.probe = { waitMs: 0, nextAt: 0 };
+          runtime.turnStartedAt = Date.now();
+          emit("waiting", "Your turn was detected. Waiting for the safety delay.");
+          return;
+        }
+      }
+      searched = true;
+      emit("searching", "Checking the ranked queue for an available player.");
+      const match = await findAvailableCandidate(eligible, ensureActive, open, log !== null);
+      found = match !== null;
+      ensureActive();
+
+      if (!match) {
+        throw new UncertainPlayerError("no ranked player could be matched with confidence");
+      }
+
       if (!live) {
-        runtime.actedThisTurn = true;
+        runtime.acted = { pick: turnPick, candidate: match.candidate, at: Date.now() };
+        runtime.closedSince = null;
         emit(
           "dry-run",
           `Dry run would draft ${match.candidate.name}.`,
@@ -557,18 +825,16 @@ export function startAutoDraftController(
       if (Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true']")).some(isVisible)) {
         throw new UncertainPlayerError("a dialog is already open before selecting the player");
       }
-      // Read immediately before the click. A cached/failed empty log cannot
-      // establish which pick belongs to this turn.
-      const observed = await readVerifiedPicks();
+      // Read immediately before the click unless the turn was read just now. A
+      // failed log cannot establish which pick belongs to this turn.
+      const observed = await readRecentPicks(250);
       ensureActive();
-      if (observed?.picks.some(pick =>
-        rowMatchesCandidate(normalizeAutoDraftName(`${pick.name} ${pick.team ?? ""} ${pick.position ?? ""}`), match.candidate))) {
+      if (observed && observed.nextPick !== turnPick) {
+        throw new UncertainPlayerError("the pick log moved while the player was being found");
+      }
+      if (observed?.picks.some((pick) => pickMatchesCandidate(pick, match.candidate))) {
         throw new UncertainPlayerError("the provider log already records the selected player");
       }
-      const nextPick = observed ? observed.picks.length + 1 : null;
-      const slot = runtime.slotContext;
-      const ownPick = nextPick !== null && slot &&
-        getDraftTeamForPick(nextPick, slot.teams, slot.draftOrder) === slot.userTeam;
       clickElement(match.action, ensureActive, () => {
         // A manual dialog can open during the provider read or scrolling.
         if (Array.from(document.querySelectorAll("[role='dialog'], [aria-modal='true']")).some(isVisible)) {
@@ -579,6 +845,10 @@ export function startAutoDraftController(
           throw new UncertainPlayerError("the selected player changed before it could be clicked");
         }
       });
+      clicked = true;
+      if (!runtime.submitted.includes(match.candidate)) runtime.submitted.push(match.candidate);
+      runtime.acted = { pick: turnPick, candidate: match.candidate, at: Date.now() };
+      runtime.closedSince = null;
       await wait(350);
       if (runtime.generation !== generation || !runtime.armed || !checkRoom()) return;
       const confirmation = findConfirmationButton(match.candidate, runtime.queue);
@@ -590,7 +860,6 @@ export function startAutoDraftController(
           }
         });
       }
-      runtime.actedThisTurn = true;
       emit(
         "submitted",
         `${match.candidate.name} was submitted. Waiting for the provider pick log.`,
@@ -598,14 +867,12 @@ export function startAutoDraftController(
       );
       // A button click is only a submission attempt. Count a pick once the
       // existing read-only sync reports a new matching provider pick.
-      if (ownPick) {
+      if (observed && slot) {
         for (let attempt = 0; attempt < 3; attempt += 1) {
           const synced = await readVerifiedPicks();
           if (runtime.generation !== generation || !runtime.armed || !checkRoom()) return;
-          const recorded = synced?.picks.filter(pick => pick.pickNumber === nextPick &&
-            rowMatchesCandidate(normalizeAutoDraftName(`${pick.name} ${pick.team ?? ""} ${pick.position ?? ""}`), match.candidate));
+          const recorded = synced?.picks.filter((pick) => pick.pickNumber === turnPick && pickMatchesCandidate(pick, match.candidate));
           if (recorded?.length === 1) {
-            runtime.drafted.push(match.candidate);
             emit("confirmed", `${match.candidate.name} was recorded in the provider pick log.`, match.candidate);
             return;
           }
@@ -617,7 +884,15 @@ export function startAutoDraftController(
       }
     } catch (error) {
       if (runtime.generation !== generation || !runtime.armed) return;
-      runtime.actedThisTurn = true;
+      if (!clicked) {
+        // With no pick number the prompt may have been chat, and with no player
+        // found the page may still open, so the attempt repeats after another delay.
+        if (turnPick === null || !found) runtime.turnStartedAt = Date.now();
+        else {
+          runtime.acted = { pick: turnPick, candidate: null, at: Date.now() };
+          runtime.closedSince = null;
+        }
+      }
       emit(
         "error",
         error instanceof UncertainPlayerError
@@ -627,6 +902,8 @@ export function startAutoDraftController(
             : "The controller stopped this turn after an unknown page error."
       );
     } finally {
+      // A name left in the search box would hide the buttons the next look depends on.
+      if (searched && runtime.generation === generation && runtime.armed) clearSearch();
       runtime.working = false;
     }
   };
@@ -653,7 +930,8 @@ export function startAutoDraftController(
       runtime.live = false;
       runtime.queue = [];
       runtime.turnStartedAt = null;
-      runtime.actedThisTurn = false;
+      runtime.turnPick = null;
+      runtime.acted = null;
       return emit("stopped", "Autodraft is off for this tab.");
     }
 
@@ -668,12 +946,19 @@ export function startAutoDraftController(
       runtime.live = false;
       return emit("error", "Open the matching draft room before arming autodraft.");
     }
-    if (runtime.roomIdentity !== identity) runtime.drafted = [];
+    runtime.listShowedOpen = false;
+    runtime.pageOpen = false;
+    runtime.probe = { waitMs: 0, nextAt: 0 };
+    if (runtime.roomIdentity !== identity) {
+      runtime.lastLog = null;
+      runtime.submitted = [];
+    }
     runtime.roomIdentity = identity;
 
     runtime.armed = true;
     runtime.live = command.live === true;
     runtime.queue = queue;
+    runtime.remaining = unloggedCandidates(runtime.lastLog?.picks ?? [], queue);
     runtime.rounds = Number.isInteger(command.rounds) && Number(command.rounds) > 0
       ? Number(command.rounds)
       : Number.POSITIVE_INFINITY;
@@ -687,7 +972,9 @@ export function startAutoDraftController(
     runtime.roundRules = Array.isArray(command.roundRules) ? command.roundRules : [];
     runtime.pickDelayMs = Math.max(1000, Math.min(15000, command.pickDelayMs ?? 2500));
     runtime.turnStartedAt = null;
-    runtime.actedThisTurn = false;
+    runtime.turnPick = null;
+    runtime.acted = null;
+    lastRead = null;
     return emit(
       "armed",
       runtime.live

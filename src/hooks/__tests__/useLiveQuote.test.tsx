@@ -166,6 +166,23 @@ describe("useLiveQuote", () => {
     expect(result.current.error).toMatch(/temporarily unavailable/i);
   });
 
+  it("shows the route's saved quote as saved, with its own trade time", async () => {
+    const asOf = new Date(Date.now() - 9 * 60_000).toISOString();
+    const { json } = buildQuoteResponse("AAPL", 203.1, "Apple Inc.");
+    const body = await json();
+    (global.fetch as jest.Mock).mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({ ...body, rateLimited: true, quotes: [{ ...body.quotes[0], asOf, isFallback: true }] }),
+    });
+
+    const { result } = renderHook(() => useLiveQuote("AAPL"));
+
+    await waitFor(() => expect(result.current.quote?.price).toBe(203.1));
+    expect(result.current.quote?.isFallback).toBe(true);
+    expect(result.current.lastUpdated).toBe(asOf);
+  });
+
   it("does not cache an error-valued quote over the last good quote", async () => {
     const rateLimitMessage =
       "Live price is temporarily unavailable right now. Try again in a few minutes.";

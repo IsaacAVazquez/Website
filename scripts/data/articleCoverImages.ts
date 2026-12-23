@@ -9,14 +9,14 @@
  *
  * Three strategies:
  *
- *   - `wikimedia`  Fetch a freely licensed photo from Wikimedia Commons using
- *                  `query`, save it under `public/images/writing/covers/`, and
- *                  write the four cover-image frontmatter fields (coverImage,
- *                  coverImageAlt, coverImageCredit, coverImageCreditUrl). The
- *                  builder derives credit + license from the Commons API at
- *                  fetch time, so attribution is always accurate to the file
- *                  that actually lands. `alt` is written verbatim — keep it
- *                  broad enough to stay true for any top result of `query`.
+ *   - `wikimedia`  Fetch one exact freely licensed photo from Wikimedia
+ *                  Commons, named by `title` and `sha1`, save it under
+ *                  `public/images/writing/covers/`, and write the four
+ *                  cover-image frontmatter fields (coverImage, coverImageAlt,
+ *                  coverImageCredit, coverImageCreditUrl). The builder derives
+ *                  credit + license from the Commons API at fetch time, so
+ *                  attribution is always accurate to the file that actually
+ *                  lands. `alt` is written verbatim.
  *
  *   - `editorial-card`  Deliberately keep the generated editorial card. Used for
  *                  abstract commentary (AI, PM workflows, QA, fintech product
@@ -29,20 +29,19 @@
  *                  untouched.
  *
  * To move a post from a card to a photo, change its `strategy` to `wikimedia`
- * and add a `query` + `alt`, then run `npm run update:article-images -- --only=<slug>`.
+ * and add a `title`, `sha1`, and `alt`, then run `npm run update:article-images -- --only=<slug>`.
+ * `docs/ARTICLE_IMAGE_WORKFLOW.md` says how to look up the title and hash.
  */
 
 export type ArticleCoverImageSpec =
   | {
       slug: string;
       strategy: "wikimedia";
-      /**
-       * Wikimedia Commons search in the File namespace. A pinned cover names
-       * the file with `intitle:"<file title>"`, since a loose phrase matches
-       * scanned books. The builder adds `filetype:bitmap` itself.
-       */
-      query: string;
-      /** Alt text written to frontmatter. Keep true for any top result. */
+      /** The file's exact page title on Wikimedia Commons, `File:` and extension included. */
+      title: string;
+      /** SHA-1 of the original on Commons. A file replaced since then fails the entry. */
+      sha1: string;
+      /** Alt text written to frontmatter, from what the photo shows. */
       alt: string;
     }
   | {
@@ -119,7 +118,7 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   { slug: "world-cup-2026-48-team-format-verdict", strategy: "editorial-card", reason: COVER_WRONG_SUBJECT },
   { slug: "world-cup-2026-final-spain-argentina", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
 
-  { slug: "building-a-pga-tour-dashboard", strategy: "wikimedia", query: 'intitle:"TPC Sawgrass 17"', alt: "The 17th hole at TPC Sawgrass in Ponte Vedra, Florida, photographed in 2008" },
+  { slug: "building-a-pga-tour-dashboard", strategy: "wikimedia", title: "File:TPC Sawgrass 17.jpg", sha1: "07b945a2243c6fbce8473f11c0d32e12dc5a2580", alt: "The 17th hole at TPC Sawgrass in Ponte Vedra, Florida, photographed in 2008" },
   { slug: "building-an-mlb-dashboard", strategy: "manual", note: RISO_PLATE },
   { slug: "building-an-nba-dashboard", strategy: "manual", note: RISO_PLATE },
   { slug: "building-an-nfl-dashboard", strategy: "manual", note: RISO_PLATE },
@@ -128,11 +127,11 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   // Signals & Commentary — concrete where a neutral subject exists
   // ---------------------------------------------------------------------------
   { slug: "2026-week-april-6-tariffs-trade-war-market-reaction", strategy: "manual", note: RISO_PLATE },
-  { slug: "2026-week-in-tech-agentic-ai-infrastructure-arms-race", strategy: "wikimedia", query: 'intitle:"Datacenter Server Racks"', alt: "Server racks in a data center, photographed in 2015" },
+  { slug: "2026-week-in-tech-agentic-ai-infrastructure-arms-race", strategy: "wikimedia", title: "File:Datacenter Server Racks (22370909788).jpg", sha1: "0896eefb2ef41acbd3dead171a020d8bc78d5c79", alt: "Server racks in a data center, photographed in 2015" },
   { slug: "2026-week-in-tech-ai-infra-geopolitics", strategy: "editorial-card", reason: COVER_WRONG_SUBJECT },
-  { slug: "a-history-of-horology", strategy: "wikimedia", query: 'intitle:"Pocket watch movement (AM 2004.51.45-2)"', alt: "A Waltham pocket watch movement in its display case, from the Auckland Museum collection" },
+  { slug: "a-history-of-horology", strategy: "wikimedia", title: "File:Pocket watch movement (AM 2004.51.45-2).jpg", sha1: "aa9b2da6e7e844ccfe35bdaea4611e68cbb9523d", alt: "A Waltham pocket watch movement in its display case, from the Auckland Museum collection" },
   { slug: "aws-vs-azure-vs-gcp-cloud-provider-comparison", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
-  { slug: "companies-and-watches-that-shaped-horology", strategy: "wikimedia", query: 'intitle:"Omega Speedmaster compilation pp01"', alt: "Three views of an Omega Speedmaster Professional on a white background" },
+  { slug: "companies-and-watches-that-shaped-horology", strategy: "wikimedia", title: "File:Omega Speedmaster compilation pp01.jpg", sha1: "7a888a3c0bb9faf1b0e8cec43687391facf54c44", alt: "Three views of an Omega Speedmaster Professional on a white background" },
   { slug: "is-the-ai-mega-cap-rally-a-bubble", strategy: "manual", note: RISO_PLATE },
   { slug: "reading-q1-2026-earnings-ai-capex-lens", strategy: "manual", note: RISO_PLATE },
   { slug: "spacex-ipo-case-for-going-public", strategy: "manual", note: RISO_PLATE },
@@ -147,7 +146,7 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   { slug: "building-a-travel-planner", strategy: "manual", note: RISO_PLATE },
   { slug: "building-a-wine-cellar-app", strategy: "manual", note: RISO_PLATE },
   { slug: "building-an-austin-food-map", strategy: "manual", note: RISO_PLATE },
-  { slug: "building-an-earthquake-dashboard", strategy: "wikimedia", query: 'intitle:"Seismogram at Weston Observatory"', alt: "A seismograph recording a seismogram at the Weston Observatory in Massachusetts, photographed in 2014" },
+  { slug: "building-an-earthquake-dashboard", strategy: "wikimedia", title: "File:Seismogram at Weston Observatory.JPG", sha1: "fa0ef284d7deae3ba3e09425d06c951d7b9c4f89", alt: "A seismograph recording a seismogram at the Weston Observatory in Massachusetts, photographed in 2014" },
   { slug: "building-news-pulse-dashboard", strategy: "manual", note: RISO_PLATE },
   { slug: "building-spacex-mission-control", strategy: "manual", note: RISO_PLATE },
 
@@ -279,17 +278,15 @@ export const ARTICLE_COVER_IMAGES: ArticleCoverImageSpec[] = [
   { slug: "world-cup-2026-round-of-32-recap", strategy: "editorial-card", reason: RECAP_CARD },
   // La Liga round-ups about one club or one match take a photo of that club's
   // ground. The photos are from 2014 or earlier, so each alt text says when.
-  { slug: "la-liga-2025-26-arbeloa-madrid-midseason", strategy: "wikimedia", query: 'intitle:"Estadio Santiago Bernabéu 03"', alt: "Inside the Santiago Bernabéu stadium in Madrid, photographed in 2007" },
-  { slug: "la-liga-2025-26-barcelona-clinch-title", strategy: "wikimedia", query: 'intitle:"Camp Nou, La Liga match (Ank Kumar) 08"', alt: "Camp Nou during a La Liga match between Barcelona and Athletic Bilbao in September 2014" },
-  { slug: "la-liga-2025-26-barcelona-retake-top", strategy: "wikimedia", query: 'intitle:"Camp Nou, La Liga match (Ank Kumar) 02"', alt: "Camp Nou during a La Liga match between Barcelona and Athletic Bilbao in September 2014" },
-  { slug: "la-liga-2025-26-final-day", strategy: "wikimedia", query: 'intitle:"Estadi de Montilivi 1"', alt: "Estadi de Montilivi, the home ground of Girona, photographed in 2010" },
-  { slug: "la-liga-2025-26-first-clasico", strategy: "wikimedia", query: 'intitle:"Santiago Bernabéu Stadium, 2007"', alt: "Real Madrid playing at the Santiago Bernabéu stadium in 2007" },
+  { slug: "la-liga-2025-26-arbeloa-madrid-midseason", strategy: "wikimedia", title: "File:Estadio Santiago Bernabéu 03.jpg", sha1: "420d5dc6f1e750bb67903d82ce988b12b774f4da", alt: "Inside the Santiago Bernabéu stadium in Madrid, photographed in 2007" },
+  { slug: "la-liga-2025-26-barcelona-clinch-title", strategy: "wikimedia", title: "File:Camp Nou, La Liga match (Ank Kumar) 08.jpg", sha1: "768148080919a832cc70f947c99aaad5a55086a1", alt: "Camp Nou during a La Liga match between Barcelona and Athletic Bilbao in September 2014" },
+  { slug: "la-liga-2025-26-barcelona-retake-top", strategy: "wikimedia", title: "File:Camp Nou, La Liga match (Ank Kumar) 02.jpg", sha1: "b7d43dbe913f3d02fb992a2da5042f9221789996", alt: "Camp Nou during a La Liga match between Barcelona and Athletic Bilbao in September 2014" },
+  { slug: "la-liga-2025-26-final-day", strategy: "wikimedia", title: "File:Estadi de Montilivi 1.jpg", sha1: "065a9c6eed19a7bcfff8f945ed469e2e2524f82a", alt: "Estadi de Montilivi, the home ground of Girona, photographed in 2010" },
+  { slug: "la-liga-2025-26-first-clasico", strategy: "wikimedia", title: "File:Santiago Bernabéu Stadium, 2007.jpg", sha1: "4812f9697e908297f25399626eb106276e99d17f", alt: "Real Madrid playing at the Santiago Bernabéu stadium in 2007" },
   { slug: "la-liga-2025-26-joan-garcia-zamora", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
   { slug: "la-liga-2025-26-mbappe-pichichi", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
-  { slug: "la-liga-2025-26-oviedo-relegated", strategy: "wikimedia", query: 'intitle:"Estadio Carlos Tartiere 2008"', alt: "Estadio Carlos Tartiere, the home ground of Real Oviedo, in a photo from 2013 or earlier" },
-  // This title matches two photos of the same stadium, one of its west wall
-  // dated 2006 and one uploaded in 2012, so the alt text holds for either.
-  { slug: "la-liga-2025-26-real-madrid-flying-start", strategy: "wikimedia", query: 'intitle:"Estadio Santiago Bernabéu - 02"', alt: "The Santiago Bernabéu stadium in Madrid, in a photo from 2012 or earlier" },
+  { slug: "la-liga-2025-26-oviedo-relegated", strategy: "wikimedia", title: "File:Estadio Carlos Tartiere 2008.JPG", sha1: "8dee78b6808ed2991c481c07c6e723d4fbcbebc6", alt: "Estadio Carlos Tartiere, the home ground of Real Oviedo, in a photo from 2013 or earlier" },
+  { slug: "la-liga-2025-26-real-madrid-flying-start", strategy: "wikimedia", title: "File:Estadio Santiago Bernabéu 02.jpg", sha1: "d445a58794388465c47d754659c2946830b176c3", alt: "The Santiago Bernabéu stadium in Madrid, in a photo from 2012 or earlier" },
   { slug: "la-liga-2025-26-season-preview", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
   { slug: "la-liga-2025-26-season-verdict", strategy: "editorial-card", reason: NO_PINNED_PHOTO },
   { slug: "la-liga-2025-26-supercopa-alonso-sacked", strategy: "editorial-card", reason: NO_PINNED_PHOTO },

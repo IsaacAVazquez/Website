@@ -76,13 +76,19 @@ status, which follows the DOT.
 `src/lib/flightLog/csv.ts` imports Flighty and Flightradar24 exports and this page's own.
 The Flighty and Flightradar24 layouts follow two open source importers (AirTrail and
 timelinize) and haven't been checked against a real export. A booking reference in the
-file is not saved.
+file is not saved. The page's own export goes through `escapeCsvValue`, which puts an
+apostrophe in front of text a spreadsheet would run as a formula, and importing that file
+takes the apostrophe back out.
 
 ## Live routes
 
 `/api/flights/live` asks adsb.lol (ODbL) for one callsign. That feed allows 500 calls a
-day, so the CDN shares each answer for 45 seconds and the page asks every two minutes,
-only while a plane is being heard. `/api/flights/conditions` asks the FAA for delay events
+day, so the CDN and a record in Netlify Blobs share each answer for two minutes, and the
+page asks every four minutes, only while a plane is being heard. A second tab on the same
+flight mostly finds the first one's answer, so two cost about what one does. Before each call the route
+spends from a shared budget of 450 a day (UTC), and one client can spend 200 of those,
+which follows a plane for 13 hours and 20 minutes. Once either runs out the route answers
+503, and the page says it can't tell whether the plane is in the air. `/api/flights/conditions` asks the FAA for delay events
 and the National Weather Service for the latest report at up to two airports. When either
 source fails, its half is `null` and the page says so instead of reporting no delays.
 

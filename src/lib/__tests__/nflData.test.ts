@@ -230,6 +230,21 @@ describe("buildNflSnapshot", () => {
     expect(snapshot.teamSnapshots).toEqual({});
   });
 
+  it("drops a team colour that is not a six-digit hex", async () => {
+    mockFetch({
+      teams: teamsCsv().replace("#E31837,#FFB81C", "#fff;position:fixed;inset:0,url(//x)"),
+    });
+
+    const snapshot = await buildNflSnapshot({
+      skipPlayerLeaders: true,
+      skipTeamSnapshots: true,
+    });
+
+    const byId = new Map(snapshot.teamOptions.map((team) => [team.id, team]));
+    expect(byId.get("kc")).toMatchObject({ primaryColor: null, secondaryColor: null });
+    expect(byId.get("buf")).toMatchObject({ primaryColor: "#00338D", secondaryColor: "#C60C30" });
+  });
+
   it("can skip player leaders without touching the stats endpoint", async () => {
     const spy = mockFetch();
 

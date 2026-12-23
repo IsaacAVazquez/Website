@@ -52,6 +52,7 @@ The earlier homepage and portfolio components (`ModernHero`, `FeaturedWorkSectio
 | `AIStructuredData` | AI-oriented structured data helper |
 | `AuthorBio` | Writing article author block |
 | `NewsletterSignup` | Email opt-in in `src/components/newsletter/`, rendered only on `/agent-build-index`, posting to `/api/newsletter/subscribe` |
+| `NewsletterConfirm` | Confirm button in `src/components/newsletter/`, rendered only on `/newsletter/confirm`, posting to `/api/newsletter/confirm` |
 | `ArticleEndMark` | The "-30-" button at the end of a post (`src/components/editorial/`), which says how long the reader took and names the next post |
 | `ArticlePostscript` | The "-30-" that opens a note from the build in place of `ArticleEndMark` on the posts listed in `src/lib/articlePostscripts.ts` (`src/components/discoveries/`) |
 | `ArticleCodeCopy` | Adds a Copy code button to each code block in a post and records the GA4 `code_copy` event (`src/components/analytics/`) |

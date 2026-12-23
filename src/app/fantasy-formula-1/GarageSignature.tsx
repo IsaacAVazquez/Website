@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Lock, RefreshCcw, Trash2, Unlock } from "lucide-react";
 import type { FantasyFormula1Asset, FantasyFormula1LineupSummary } from "@/types/fantasyFormula1";
-import { normaliseTeamColor } from "@/lib/formula1TeamColor";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { formatMoney, garageSlots, type GarageSlot } from "./garage";
 
 interface GarageProps {
@@ -45,7 +45,7 @@ function GarageSlotItem({
       data-locked={locked ? "true" : undefined}
       style={
         {
-          "--ff1-livery": normaliseTeamColor(asset.teamColor) ?? "var(--ff1-ink-2)",
+          "--ff1-livery": normalizeHexColor(asset.teamColor) ?? "var(--ff1-ink-2)",
         } as CSSProperties
       }
     >

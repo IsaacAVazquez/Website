@@ -13,6 +13,7 @@ import type {
   NFLTeamStanding,
 } from "@/types/nfl";
 import { HttpStatusError } from "@/lib/utils";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { isTimeoutError, retryLinear } from "@/lib/fetchRetry";
 
 const STANDINGS_URL =
@@ -183,8 +184,8 @@ async function loadTeamMeta(): Promise<Map<string, TeamMeta>> {
       shortName: nickname || abbr,
       conference,
       division,
-      primaryColor: row.team_color?.trim() || null,
-      secondaryColor: row.team_color2?.trim() || null,
+      primaryColor: normalizeHexColor(row.team_color),
+      secondaryColor: normalizeHexColor(row.team_color2),
       logo: row.team_logo_espn?.trim() || row.team_logo_wikipedia?.trim() || null,
       wordmark: row.team_wordmark?.trim() || null,
     });

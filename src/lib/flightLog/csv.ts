@@ -1,8 +1,9 @@
 // Reads a flight history exported from Flighty, Flightradar24 (my.flightradar24.com),
 // or this page, and writes this page's own export. The two outside layouts follow
 // the importers in johanohly/AirTrail and timelinize, read on 2026-12-21.
-import { csvFormatRows, csvParseRows } from "d3";
+import { csvParseRows } from "d3";
 import { isLocalDateKey } from "@/lib/date-formatters";
+import { escapeCsvValue, unguardCsvValue } from "@/lib/utils";
 import { DELAY_CAUSES } from "./history";
 import { makeFlight, type LoggedFlight } from "./log";
 import { AIRCRAFT_NAMES, parseFlightCode, type Reference } from "./reference";
@@ -21,13 +22,13 @@ const COLUMNS = [
 ] as const;
 
 export function exportCsv(flights: readonly LoggedFlight[]): string {
-  return csvFormatRows([
-    [...COLUMNS],
+  return [
+    COLUMNS,
     ...flights.map((f) => [
       f.date, `${f.carrier}${f.number ?? ""}`, f.from, f.to, f.status, f.divertedTo, f.schedDep, f.schedArr, f.schedMinutes,
       f.depDelay, f.arrDelay, f.cause, f.operator, f.tail, f.aircraft, f.built, f.seat, f.cabin, f.reason, f.notes, f.source,
-    ].map((value) => (value === null ? "" : String(value)))),
-  ]);
+    ]),
+  ].map((row) => row.map((value) => escapeCsvValue(value ?? "")).join(",")).join("\n");
 }
 
 const integer = (value: string | undefined) => (value && Number.isFinite(Number(value)) ? Math.round(Number(value)) : null);
@@ -113,11 +114,13 @@ export function importCsv(input: string, reference: Reference): ImportResult | n
         ? (["Flightradar24", fromFlightradar] as const)
         : [null, null];
   if (!format) return null;
+  // Only this page's export carries the apostrophes escapeCsvValue adds.
+  const text = format === "Flight Tracker" ? unguardCsvValue : (cell: string) => cell;
 
   const flights: LoggedFlight[] = [];
   const skipped: string[] = [];
   rows.forEach((cells, i) => {
-    const row: Row = Object.fromEntries(columns.map((column, at) => [column, (cells[at] ?? "").trim()]));
+    const row: Row = Object.fromEntries(columns.map((column, at) => [column, text(cells[at] ?? "").trim()]));
     const flight = read(row, reference);
     const problem =
       typeof flight === "string" ? flight

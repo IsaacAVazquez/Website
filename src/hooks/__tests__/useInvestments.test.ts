@@ -875,6 +875,79 @@ describe("useInvestments derived calculations", () => {
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
+  it("values a holding at the route's saved quote without calling it live", async () => {
+    const tradedAt = new Date(Date.now() - 9 * 60_000).toISOString();
+    window.localStorage.setItem(
+      "portfolio_holdings",
+      JSON.stringify([
+        { symbol: "AAPL", shares: 10, averageCost: 50 },
+        { symbol: "MSFT", shares: 1, averageCost: 50 },
+      ]),
+    );
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        allFailed: false,
+        rateLimited: true,
+        quotes: [
+          { ...validQuote("AAPL", 100), asOf: new Date().toISOString(), isFallback: true },
+          { ...validQuote("MSFT", 60), asOf: tradedAt },
+        ],
+      }),
+    });
+
+    const { result } = renderHook(() => useInvestments());
+
+    await waitFor(() => expect(result.current.enhancedHoldings[0]?.currentPrice).toBe(100));
+    expect(result.current.enhancedHoldings[0]).toMatchObject({ priceSource: "saved", dayChange: 0 });
+    expect(result.current.summary.dayChange).toBe(1);
+    expect(result.current.snapshots).toHaveLength(0);
+    expect(readStoredQuotes().map((quote) => quote.symbol)).toEqual(["MSFT"]);
+    // The stamp is the live quote's trade time, not the saved one's.
+    expect(result.current.lastUpdated?.toISOString()).toBe(tradedAt);
+    expect(result.current.error).toMatch(/AAPL/);
+  });
+
+  it("asks for the symbols that have waited longest first, so refreshes reach a whole large portfolio", async () => {
+    const symbols = Array.from({ length: 150 }, (_, index) => `T${String(index).padStart(3, "0")}`);
+    window.localStorage.setItem(
+      "portfolio_holdings",
+      JSON.stringify(symbols.map((symbol) => ({ symbol, shares: 1, averageCost: 50 }))),
+    );
+    // The route prices the first 45 symbols it is asked for in each refresh.
+    let left = 45;
+    const priced = new Set<string>();
+    global.fetch = jest.fn().mockImplementation(async (input: string) => {
+      const asked = new URL(input, "http://localhost").searchParams.get("symbols")!.split(",");
+      const quotes = asked.map((symbol) => {
+        if (left === 0) return errorQuote(symbol, "Try again in a few minutes.");
+        left -= 1;
+        priced.add(symbol);
+        return validQuote(symbol, 75);
+      });
+      return { ok: true, status: 200, json: async () => ({ allFailed: false, quotes }) };
+    });
+    const now = jest.spyOn(Date, "now");
+    const start = Date.parse(new Date().toISOString());
+    now.mockReturnValue(start);
+
+    const { result } = renderHook(() => useInvestments());
+    await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(6));
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(priced.size).toBe(45);
+
+    for (const [refresh, expected] of [[1, 90], [2, 135], [3, 150]]) {
+      left = 45;
+      now.mockReturnValue(start + refresh * 5 * 60_000);
+      act(() => result.current.refetch());
+      await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(6 * (refresh + 1)));
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+      expect(priced.size).toBe(expected);
+    }
+    now.mockRestore();
+  });
+
   it("batches portfolios larger than the 25-symbol route limit", async () => {
     const holdings = Array.from({ length: 26 }, (_, index) => ({
       symbol: `T${String(index).padStart(2, "0")}`,

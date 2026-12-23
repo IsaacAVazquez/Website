@@ -28,7 +28,7 @@ const QUOTE_CACHE_TTL_MS = 30_000;
 const MAX_QUOTE_AGE_MS = 4 * 24 * 60 * 60 * 1000;
 
 const TEMPORARY_ERROR = "Live price is temporarily unavailable. Showing the latest saved data instead.";
-const RATE_LIMITED_ERROR = "Live price is temporarily unavailable right now. Try again in a few minutes.";
+export const RATE_LIMITED_ERROR = "Live price is temporarily unavailable right now. Try again in a few minutes.";
 const NO_PRICE_ERROR = "Live price is unavailable for this symbol right now.";
 
 // Module-level rate limit tracker
@@ -292,20 +292,25 @@ async function fetchFinnhubQuoteFromProvider(
   }
 }
 
+/** The quote this process fetched within the last 30 seconds, if any. */
+export function getCachedQuote(symbol: string): StockQuote | undefined {
+  const cached = quoteCache.get(symbol.toUpperCase());
+  return cached && cached.expiresAt > Date.now() ? cached.quote : undefined;
+}
+
 /**
  * Fetch a quote with per-symbol process-local caching and in-flight
- * coalescing. This does not replace a distributed provider quota, but it
- * prevents duplicate requests for the same symbol within one server instance.
+ * coalescing, which prevents duplicate requests for the same symbol within one
+ * server instance. `investmentsQuoteBatch.ts` holds the cache and the call
+ * budget that every instance shares.
  */
 export async function fetchFinnhubQuote(
   symbol: string,
   options: { timeoutMs?: number } = {},
 ): Promise<StockQuote> {
   const upperSymbol = symbol.toUpperCase();
-  const cached = quoteCache.get(upperSymbol);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.quote;
-  }
+  const cached = getCachedQuote(upperSymbol);
+  if (cached) return cached;
 
   const inflight = quoteInflight.get(upperSymbol);
   if (inflight) return inflight;

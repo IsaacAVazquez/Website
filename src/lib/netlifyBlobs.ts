@@ -41,7 +41,7 @@ export function hasNetlifyRuntime(): boolean {
 // ponytail: the library takes no abort signal, so a call that loses the race
 // keeps retrying in the background. Pass a fetch with a deadline to getStore
 // if those retries ever show up in function duration.
-export function withTimeout<T>(call: Promise<T>): Promise<T> {
+export function withTimeout<T>(call: Promise<T>, timeoutMs = BLOB_TIMEOUT_MS): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   return Promise.race([
     call,
@@ -49,9 +49,9 @@ export function withTimeout<T>(call: Promise<T>): Promise<T> {
       timer = setTimeout(
         () =>
           reject(
-            new Error(`Netlify Blobs did not answer within ${BLOB_TIMEOUT_MS} ms.`)
+            new Error(`Netlify Blobs did not answer within ${timeoutMs} ms.`)
           ),
-        BLOB_TIMEOUT_MS
+        timeoutMs
       );
     }),
   ]).finally(() => clearTimeout(timer));

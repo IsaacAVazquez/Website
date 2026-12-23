@@ -281,9 +281,8 @@ function saveCachedQuotes(quotes: Map<string, StockQuote>): void {
   const entriesBySymbol = new Map(
     readCachedQuoteEntries()
       .filter(({ fetchedAt, quote }) =>
-        fetchedAt <= now + 60_000 &&
-        now - fetchedAt <= QUOTE_CACHE_TTL_MS &&
-        hasCurrentMarketQuote(quote)
+        // Older entries never paint again, but their age orders the next refresh.
+        fetchedAt <= now + 60_000 && hasCurrentMarketQuote(quote)
       )
       .map((entry) => [entry.quote.symbol, entry]),
   );
@@ -350,7 +349,11 @@ async function fetchQuoteBatch(
       const map = new Map<string, StockQuote>();
       for (const value of data.quotes) {
         const quote = decodeStockQuote(value);
-        if (hasCurrentMarketQuote(quote)) map.set(quote.symbol, quote);
+        // A quote the route marks as a fallback is one it saved earlier, because
+        // the provider budget is spent. It values the holding as a saved price.
+        if (hasUsableQuote(quote) && (quote.isFallback || hasCurrentMarketQuote(quote))) {
+          map.set(quote.symbol, quote);
+        }
       }
       return {
         quotes: map,
@@ -628,7 +631,14 @@ export function useInvestments(): UseInvestmentsReturn {
     setIsLoading(true);
     setError(null);
     try {
-      const symbols = currentHoldings.map((h) => h.symbol);
+      // The route prices part of a large portfolio at a time, so the symbols
+      // that have waited longest go first and every refresh moves down the list.
+      const pricedAt = new Map(
+        readCachedQuoteEntries().map(({ quote, fetchedAt }) => [quote.symbol, fetchedAt]),
+      );
+      const symbols = currentHoldings
+        .map((h) => h.symbol)
+        .sort((a, b) => (pricedAt.get(a) ?? 0) - (pricedAt.get(b) ?? 0));
       const { quotes: freshQuotes, warning } = await fetchQuotesWithStatus(symbols);
       if (isMounted.current && latestQuoteRequestId.current === requestId) {
         // Share and cost edits keep this symbol request valid, but valuation
@@ -641,11 +651,12 @@ export function useInvestments(): UseInvestmentsReturn {
           const previousQuote = previousQuotes.get(holding.symbol);
           if (hasCurrentMarketQuote(freshQuote)) {
             nextQuotes.set(holding.symbol, freshQuote);
-          } else if (hasUsableQuote(previousQuote)) {
-            nextQuotes.set(holding.symbol, {
-              ...previousQuote,
-              isFallback: true,
-            });
+          } else {
+            // The route's saved quote or this tab's, whichever traded last.
+            const [savedQuote] = [freshQuote, previousQuote]
+              .filter(hasUsableQuote)
+              .sort((a, b) => (b.asOf ?? "").localeCompare(a.asOf ?? ""));
+            if (savedQuote) nextQuotes.set(holding.symbol, { ...savedQuote, isFallback: true });
           }
         }
 
@@ -663,10 +674,10 @@ export function useInvestments(): UseInvestmentsReturn {
           .filter((holding) => !hasCurrentMarketQuote(freshQuotes.get(holding.symbol)))
           .map((holding) => holding.symbol);
         const lastGoodFallbackSymbols = fallbackSymbols.filter((symbol) =>
-          hasUsableQuote(previousQuotes.get(symbol)),
+          nextQuotes.has(symbol),
         );
         const costBasisFallbackSymbols = fallbackSymbols.filter(
-          (symbol) => !hasUsableQuote(previousQuotes.get(symbol)),
+          (symbol) => !nextQuotes.has(symbol),
         );
         const hasFallbackPrices = fallbackSymbols.length > 0;
         const fallbackWarning = formatFallbackWarning(fallbackSymbols, {
@@ -687,6 +698,7 @@ export function useInvestments(): UseInvestmentsReturn {
           // newer than it is after any other symbol succeeds.
           saveCachedQuotes(freshQuotes);
           const providerTimestamps = [...freshQuotes.values()]
+            .filter(hasCurrentMarketQuote)
             .map((quote) => quote.asOf ? Date.parse(quote.asOf) : Number.NaN)
             .filter(Number.isFinite);
           setLastUpdated(

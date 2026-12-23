@@ -105,7 +105,7 @@ test("looking up a flight shows the live position, both airports, and its past",
   await page.getByLabel("Flight number").fill("UA 1741");
   await page.getByRole("button", { name: "Look up", exact: true }).click();
   await expect(page).toHaveURL(/flight=UA1741/);
-  await expect(page.getByText(/UA 1741 is in the air at 35,000 feet/)).toBeVisible();
+  await expect(page.getByText(/UA 1741 is in the air at 35,000 feet.*That is as of \d+:\d\d [AP]M your time/)).toBeVisible();
   await expect(page.getByRole("heading", { name: "Its record" })).toBeVisible();
   await expect(page.getByText(/came in 15 or more minutes late/)).toBeVisible();
   const past = page.getByRole("region", { name: "Past flights" });

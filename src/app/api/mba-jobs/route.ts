@@ -14,9 +14,15 @@ import {
   rateLimitResponse,
 } from "@/lib/rateLimit";
 
-const SUCCESS_CACHE_HEADERS = buildQueryCacheHeaders(
-  "public, s-maxage=1800, stale-while-revalidate=3600"
-);
+// The CDN keeps an answer no longer than the server would, which is 30 minutes
+// from its oldest board, or less when it carries a failure due for a retry.
+function successCacheHeaders(expiresAt: number) {
+  const seconds = Math.max(1, Math.ceil((expiresAt - Date.now()) / 1000));
+  return buildQueryCacheHeaders(
+    `public, s-maxage=${seconds}, stale-while-revalidate=3600`,
+    ["companies", "external"]
+  );
+}
 
 function normalizeRequestedCompanyIds(request: NextRequest): string[] {
   const params = request.nextUrl.searchParams;
@@ -75,6 +81,6 @@ export async function GET(request: NextRequest) {
     headers:
       result.isError || result.isStale
         ? NO_STORE_HEADERS
-        : SUCCESS_CACHE_HEADERS,
+        : successCacheHeaders(result.expiresAt),
   });
 }

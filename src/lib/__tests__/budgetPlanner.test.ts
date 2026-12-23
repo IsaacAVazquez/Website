@@ -13,6 +13,7 @@ import {
   parseBudgetMonths,
 } from "@/lib/budgetPlanner";
 import type { BudgetMonth } from "@/types/budget";
+import { formulaCells } from "./fixtures/spreadsheetCells";
 
 describe("budgetPlanner helpers", () => {
   it("computes totals, remaining budget, and category rollups", () => {
@@ -154,6 +155,20 @@ describe("CSV export", () => {
         "Savings target,500",
       ].join("\r\n")
     );
+  });
+
+  it("guards a formula in a note and keeps a negative total numeric", () => {
+    const month: BudgetMonth = {
+      monthKey: "2026-04",
+      income: 10,
+      savingsTarget: 0,
+      categories: [{ id: "food", name: "=Food", budgetedAmount: 0 }],
+      expenses: [{ id: "a", categoryId: "food", amount: 30, date: "2026-04-02", note: "Lunch;=1+1" }],
+    };
+    const csv = buildBudgetCsv(month, calculateBudgetSummary(month));
+
+    expect(formulaCells(csv)).toEqual([]);
+    expect(csv).toContain("Remaining to spend,-20\r\n");
   });
 });
 

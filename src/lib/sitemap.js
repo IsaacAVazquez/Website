@@ -15,7 +15,7 @@ const STATIC_ROUTE_LASTMOD = {
   "/": "2026-10-21",
   "/about": "2026-10-19",
   "/accessibility": "2026-10-26",
-  "/privacy": "2026-11-16",
+  "/privacy": "2026-12-22",
   "/agent-build-index": latestIso(snapshotLastmod("src/data/githubTrendingSnapshot.json"), "2026-10-12"),
   "/ai-dev-tools": "2026-10-25",
   "/arcade": "2026-07-16",

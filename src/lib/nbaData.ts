@@ -11,6 +11,7 @@ import type {
   NbaTeamSnapshot,
 } from "@/types/nba";
 import { HttpStatusError, isFiniteNumber } from "@/lib/utils";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { readExistingTeamSnapshots } from "@/lib/existingTeamSnapshots";
 import { retryLinear, hasClientErrorStatus, isTimeoutError } from "@/lib/fetchRetry";
 import { setTimeout as delay } from "node:timers/promises";
@@ -426,7 +427,7 @@ function normalizeTeamProfile(team: EspnTeam | null | undefined, conference: Nba
   return {
     ...option,
     founded: null,
-    primaryColor: team?.color?.trim() || null,
+    primaryColor: normalizeHexColor(team?.color),
   };
 }
 

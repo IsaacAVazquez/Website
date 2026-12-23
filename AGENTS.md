@@ -23,6 +23,7 @@ Primary live routes:
 - `/about`
 - `/accessibility`
 - `/privacy`
+- `/newsletter/confirm` (reached only from the newsletter confirmation email, noindex)
 - `/portfolio` (`/portfolio/[slug]` only permanent-redirects each case study to its live tool)
 - `/dashboards`
 - `/investments`
@@ -159,14 +160,14 @@ Confirm live API routes from `src/app/api/**/route.ts`. Current routes:
 - `/api/flights/conditions` and `/api/flights/live` (FAA delays with airport weather, and a plane's position from adsb.lol, both fetched at request time with no key)
 - `/api/formula-1/meetings/[meetingId]`
 - `/api/golf/players/[playerId]`
-- `/api/investments/quotes` (calls Finnhub at request time with `FINNHUB_API_KEY`, which `.env.example` does not list; without the key every quote comes back unavailable and the page shows the latest saved data)
+- `/api/investments/quotes` (calls Finnhub at request time with `FINNHUB_API_KEY`, up to `FINNHUB_CALLS_PER_MINUTE` for the whole site; without the key every quote comes back unavailable and the page shows the latest saved data)
 - `/api/la-liga/teams/[teamId]`
 - `/api/job-search` (a 404 unless the server is `next dev` with `JOB_SEARCH_PRIVATE_SYNC=1`, which `npm run dev` sets, and the request's `Host` is loopback; reads and writes the gitignored `private/job-search/` files for the local tracker)
 - `/api/mba-jobs`
 - `/api/mlb/teams/[teamId]`
 - `/api/nba/teams/[teamId]`
 - `/api/news-pulse`
-- `/api/newsletter/subscribe` (POST only; creates a Resend contact at request time and answers 503 when neither `RESEND_CONTACTS_API_KEY` nor `RESEND_API_KEY` is set; see `docs/EMAIL_DELIVERY.md`)
+- `/api/newsletter/subscribe` (POST only; emails a confirmation link through Resend and creates no contact) and `/api/newsletter/confirm` (POST only; creates or resubscribes the Resend contact). Both answer 503 unless `RESEND_CONTACTS_API_KEY` and `RESEND_FROM_EMAIL` are set; see `docs/EMAIL_DELIVERY.md`
 - `/api/nfl/teams/[teamId]`
 - `/api/premier-league/teams/[teamId]`
 - `/api/rss`

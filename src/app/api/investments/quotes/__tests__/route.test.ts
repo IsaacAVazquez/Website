@@ -12,6 +12,11 @@ jest.mock("@/lib/finnhub", () => {
   };
 });
 
+jest.mock("@/lib/investmentsQuoteBatch", () => {
+  const actual = jest.requireActual("@/lib/investmentsQuoteBatch");
+  return { fetchQuotesWithConcurrency: jest.fn(actual.fetchQuotesWithConcurrency) };
+});
+
 import { GET } from "../route";
 import { fetchQuotesWithConcurrency } from "@/lib/investmentsQuoteBatch";
 import {
@@ -20,6 +25,7 @@ import {
   getAllowedSymbols,
 } from "@/lib/finnhub";
 import { investmentsQuoteRateLimiter } from "@/lib/rateLimit";
+import { resetSharedBudgetsForTesting, spendSharedBudget } from "@/lib/sharedBudget";
 
 const mockFetchFinnhubQuote = fetchFinnhubQuote as jest.MockedFunction<typeof fetchFinnhubQuote>;
 const mockGetAllowedSymbols = getAllowedSymbols as jest.MockedFunction<
@@ -45,6 +51,7 @@ describe("GET /api/investments/quotes", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     investmentsQuoteRateLimiter.reset();
+    resetSharedBudgetsForTesting();
     mockGetAllowedSymbols.mockResolvedValue(new Set(["AAPL", "MSFT"]));
   });
 
@@ -138,8 +145,51 @@ describe("GET /api/investments/quotes", () => {
     );
 
     expect(response.status).toBe(200);
-    expect(response.headers.get("Netlify-Vary")).toBe("query");
+    expect(response.headers.get("Netlify-Vary")).toBe("query=symbols");
     expect(response.headers.get("Cache-Control")).toContain("max-age=30");
+  });
+
+  it("answers without calling the provider once the site's minute is spent", async () => {
+    await spendSharedBudget({ name: "finnhub", limit: 50, windowMs: 60_000 }, { cost: 50 });
+
+    const response = await GET(
+      new NextRequest("https://isaacvazquez.com/api/investments/quotes?symbols=AAPL")
+    );
+    const body = await response.json();
+
+    expect(mockFetchFinnhubQuote).not.toHaveBeenCalled();
+    expect(response.status).toBe(503);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(body.rateLimited).toBe(true);
+    expect(body.quotes[0].error).toMatch(/few minutes/i);
+  });
+
+  it("counts the budget against the visitor's address", async () => {
+    mockFetchFinnhubQuote.mockResolvedValueOnce(errorQuote("AAPL", "No price."));
+    await GET(
+      new NextRequest("https://isaacvazquez.com/api/investments/quotes?symbols=AAPL", {
+        headers: { "x-nf-client-connection-ip": "203.0.113.9" },
+      })
+    );
+
+    expect(fetchQuotesWithConcurrency).toHaveBeenCalledWith(["AAPL"], undefined, "203.0.113.9");
+  });
+
+  it("lets nothing cache an answer that holds a saved quote", async () => {
+    (fetchQuotesWithConcurrency as jest.Mock).mockResolvedValueOnce({
+      quotes: [{ symbol: "AAPL", price: 203.1, name: "AAPL", isFallback: true }],
+      rateLimited: true,
+    });
+
+    const response = await GET(
+      new NextRequest("https://isaacvazquez.com/api/investments/quotes?symbols=AAPL")
+    );
+    const body = await response.json();
+
+    expect(response.status).toBe(200);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(body.rateLimited).toBe(true);
+    expect(body.quotes[0].isFallback).toBe(true);
   });
 
   it.each(["", "AAPL,,MSFT", "BAD SYMBOL"])(
@@ -224,11 +274,11 @@ describe("GET /api/investments/quotes", () => {
 
     // A frozen clock keeps a slow runner from spending the 5ms budget before every worker starts.
     jest.useFakeTimers();
-    let quotes: Awaited<ReturnType<typeof fetchQuotesWithConcurrency>>;
+    let quotes: Awaited<ReturnType<typeof fetchQuotesWithConcurrency>>["quotes"];
     try {
       const pending = fetchQuotesWithConcurrency(symbols, 5);
       await jest.advanceTimersByTimeAsync(5);
-      quotes = await pending;
+      ({ quotes } = await pending);
     } finally {
       jest.useRealTimers();
     }

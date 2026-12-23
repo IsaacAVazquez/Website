@@ -4,6 +4,7 @@ import {
   FANTASY_DRAFT_STORAGE_KEY,
   useDraftState,
 } from "../useDraftState";
+import { formulaCells } from "@/lib/__tests__/fixtures/spreadsheetCells";
 
 const SAMPLE_PLAYER = {
   id: "player-1",
@@ -110,11 +111,18 @@ describe("useDraftState", () => {
         });
       });
 
+      // A scraped name and a note that would each run as a formula.
       act(() => {
-        result.current.exportDraftResults("csv");
+        result.current.draftPlayer({ ...SAMPLE_PLAYER, id: "player-formula", name: '=HYPERLINK("https://example.com")', adp: 1 });
+      });
+
+      act(() => {
+        result.current.exportDraftResults("csv", { notes: { "player-formula": "Sleeper;=1+1" } });
       });
 
       const csvText = csvParts[0];
+      expect(csvText).toContain("'=HYPERLINK");
+      expect(formulaCells(csvText)).toEqual([]);
 
       // UTF-8 BOM so Excel on Windows reads accented names correctly.
       expect(csvText.startsWith("\uFEFF")).toBe(true);

@@ -23,7 +23,8 @@ Current API route map.
 | `/api/la-liga/teams/[teamId]` | GET | Snapshot-backed team drilldown payload for `/la-liga` |
 | `/api/mba-jobs` | GET | Live MBA-role aggregator across Greenhouse/Lever/Ashby/SmartRecruiters/direct-HTML boards for `/mba-internship-notifications` |
 | `/api/job-search` | GET, PUT | Development only, and only for a server started with `npm run dev` and a request from this machine. Reads and writes `private/job-search/pipeline.json` or `candidates.json` (`?file=`) with a revision taken from a SHA-256 of the file's bytes, so the local tracker and the job-search skills share one file. A PUT with an out-of-date revision gets 409 and the current file, and one that cannot take the shared write lock gets 503. Returns 404 in any other environment |
-| `/api/newsletter/subscribe` | POST | Creates an opted-in Resend contact from the public newsletter form with JSON object shape validation |
+| `/api/newsletter/subscribe` | POST | Emails a confirmation link from the public newsletter form and creates no contact |
+| `/api/newsletter/confirm` | POST | Creates or resubscribes the Resend contact from that link's token |
 | `/api/mlb/teams/[teamId]` | GET | Snapshot-backed MLB team drilldown payload |
 | `/api/nba/teams/[teamId]` | GET | Snapshot-backed NBA team drilldown payload |
 | `/api/news-pulse` | GET | News Pulse headlines read at request time from the RSS feeds listed in `src/lib/news-pulse-sources.ts`, with a good answer held for five minutes in the server process and a failed feed falling back to its last good headlines. The payload also carries `history`, up to seven days of when each headline was first and last seen and the titles it has carried, kept in the `news-pulse/history` blob beside the last good feeds in `news-pulse/feeds` |
@@ -49,7 +50,7 @@ Current API route map.
 - `/api/spacex/summary` and `/api/spacex/launches` read the committed SpaceX snapshot and call Launch Library at request time only when that snapshot lacks the data they serve, and `/api/spacex/launches/[id]` reads the snapshot alone
 - the league, Formula 1, golf, and World Cup `/summary` routes and `/api/investments/index` were removed on 2026-08-11; those pages read their summaries on the server, so only the drilldown routes remain. `/api/frontier-models/summary`, `/api/score-pools/summary`, and `/api/score-pools/leagues/[key]` went in the same commit, and `/api/stocks` and `/api/investments/data/[symbol]` were removed on 2026-10-02
 - `/api/fantasy-data` reads generated static snapshots; there are no live `/api/fantasy-pros-*`, `/api/data-manager`, `/api/data-metadata`, `/api/sample-data`, or `/api/scheduled-update` routes
-- `/api/mba-jobs` fetches live from public job boards across 59 tracked companies in `src/constants/mba-companies.ts` (48 actively fetched, 11 manual) at request time with a 30-minute `s-maxage` and 8s per-target timeout; the email digest route (`/api/mba-jobs/email`) was removed in PR #629, merged on 2026-10-21
+- `/api/mba-jobs` fetches live from public job boards across 59 tracked companies in `src/constants/mba-companies.ts` (48 actively fetched, 11 manual) at request time with an `s-maxage` of up to 30 minutes and 8s per-target timeout; the email digest route (`/api/mba-jobs/email`) was removed in PR #629, merged on 2026-10-21
 - there is no auth route; `/api/auth/[...nextauth]` was removed on 2026-10-02
 
 ---
@@ -62,6 +63,7 @@ Current investment routes:
 
 - batches symbol quote requests for the client portfolio experience (`src/hooks/useInvestments.ts`) and answers single-symbol live prices for `src/hooks/useLiveQuote.ts`
 - prices only the curated symbols in `public/data/investments/index.json`, with 7 requests a minute per IP, five Finnhub requests at a time, and a six-second budget per request
+- shares quotes and a per-minute budget of Finnhub calls between server instances, and serves the last shared quote, marked `isFallback`, when that budget is spent
 
 ---
 

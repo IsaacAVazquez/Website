@@ -9,20 +9,23 @@
  *   npm run update:article-images -- --dry-run    # report the plan; no network, no writes
  *
  * The plan lives in `scripts/data/articleCoverImages.ts`. For each `wikimedia`
- * entry this searches Wikimedia Commons, picks the top freely licensed
- * landscape photo, saves a scaled copy under `public/images/writing/covers/`,
- * and writes the four cover-image frontmatter fields. Credit and license are
+ * entry this asks Wikimedia Commons for the one file the plan names, checks
+ * that its SHA-1 is still the planned one, saves a scaled copy under
+ * `public/images/writing/covers/`, and writes the four cover-image frontmatter
+ * fields. It never searches, since anyone can upload a file that matches a
+ * search and the workflow pushes to main without a review. Credit and license are
  * read from the Commons API at fetch time, so attribution always matches the
  * file that actually lands. `editorial-card` and `manual` entries are left
  * alone.
  *
- * Fail-soft: a failed search or download for one post is logged and skipped;
+ * Fail-soft: a failed lookup, check, or download for one post is logged and skipped;
  * the post keeps whatever cover it already had. No source is hammered — a
  * malformed 4xx fails that post immediately rather than retrying. The run
  * still exits 1 when any planned cover failed, and the last line it prints
  * carries the failed count, so a workflow can commit what landed and then fail.
  */
 
+import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
@@ -38,7 +41,6 @@ const COVERS_DIR_SEGMENTS = ["public", "images", "writing", "covers"] as const;
 const PUBLIC_COVERS_PREFIX = "/images/writing/covers";
 const BLOG_DIR_SEGMENTS = ["content", "blog"] as const;
 const REQUEST_TIMEOUT_MS = 15_000;
-const SEARCH_RESULT_LIMIT = 20;
 const THUMB_WIDTH = 1600;
 const MIN_IMAGE_WIDTH = 800;
 // A polite, identifying UA is required by the Wikimedia API etiquette policy.
@@ -50,6 +52,8 @@ const ALLOWED_MIME: Record<string, string> = {
   "image/png": ".png",
   "image/webp": ".webp",
 };
+
+type WikimediaSpec = Extract<ArticleCoverImageSpec, { strategy: "wikimedia" }>;
 
 type Logger = Pick<Console, "log" | "warn" | "error">;
 
@@ -78,19 +82,19 @@ interface CommonsImageInfo {
   thumburl?: string;
   descriptionurl?: string;
   mime?: string;
+  sha1?: string;
   width?: number;
   height?: number;
   extmetadata?: Record<string, { value?: string } | undefined>;
 }
 
 interface CommonsPage {
-  index?: number;
-  title?: string;
   imageinfo?: CommonsImageInfo[];
 }
 
 interface SelectedImage {
   downloadUrl: string;
+  isOriginal: boolean;
   extension: string;
   credit: string;
   creditUrl: string;
@@ -182,22 +186,17 @@ async function fetchJson(
   return response.json();
 }
 
-/** Search Commons and return the best free landscape photo for `query`. */
-async function selectCommonsImage(
+/** Look up the pinned file on Commons, and fail unless it is still that exact file. */
+async function resolvePinnedImage(
   fetchImpl: typeof fetch,
-  query: string
-): Promise<SelectedImage | null> {
+  entry: WikimediaSpec
+): Promise<SelectedImage> {
   const params = new URLSearchParams({
     action: "query",
     format: "json",
-    generator: "search",
-    // Full-text search also matches the scanned books on Commons, which fill
-    // the result page and leave no photograph to pick.
-    gsrsearch: `${query} filetype:bitmap`,
-    gsrnamespace: "6",
-    gsrlimit: String(SEARCH_RESULT_LIMIT),
+    titles: entry.title,
     prop: "imageinfo",
-    iiprop: "url|extmetadata|mime|size",
+    iiprop: "url|extmetadata|mime|size|sha1",
     iiurlwidth: String(THUMB_WIDTH),
   });
   const payload = (await fetchJson(
@@ -205,30 +204,34 @@ async function selectCommonsImage(
     `${COMMONS_API}?${params.toString()}`
   )) as { query?: { pages?: Record<string, CommonsPage> } };
 
-  const pages = Object.values(payload.query?.pages ?? {}).sort(
-    (a, b) => (a.index ?? 0) - (b.index ?? 0)
-  );
-
-  const eligible = pages
-    .map((page) => page.imageinfo?.[0])
-    .filter((info): info is CommonsImageInfo => Boolean(info?.thumburl))
-    .filter((info) => Boolean(ALLOWED_MIME[info.mime ?? ""]))
-    .filter((info) => (info.width ?? 0) >= MIN_IMAGE_WIDTH)
-    .filter(isFreeLicense);
-
-  // Prefer landscape (works in the 1200x630 hero); fall back to any free hit.
-  const chosen =
-    eligible.find((info) => (info.width ?? 0) >= (info.height ?? 0)) ??
-    eligible[0];
-  if (!chosen) {
-    return null;
+  const info = Object.values(payload.query?.pages ?? {})[0]?.imageinfo?.[0];
+  if (!info?.url || !info.thumburl) {
+    throw new Error(`Commons has no "${entry.title}"`);
+  }
+  if (info.sha1 !== entry.sha1) {
+    throw new Error(
+      `"${entry.title}" is no longer the pinned file. The plan has SHA-1 ${entry.sha1} and Commons has ${info.sha1}`
+    );
+  }
+  const extension = ALLOWED_MIME[info.mime ?? ""];
+  if (!extension) {
+    throw new Error(`"${entry.title}" is ${info.mime}, not a JPEG, PNG, or WebP`);
+  }
+  if ((info.width ?? 0) < MIN_IMAGE_WIDTH) {
+    throw new Error(`"${entry.title}" is under ${MIN_IMAGE_WIDTH} pixels wide`);
+  }
+  if (!isFreeLicense(info)) {
+    throw new Error(`"${entry.title}" has no license this can identify as free`);
   }
 
   return {
-    downloadUrl: chosen.thumburl!,
-    extension: ALLOWED_MIME[chosen.mime ?? ""] ?? ".jpg",
-    credit: buildCredit(chosen),
-    creditUrl: chosen.descriptionurl ?? "",
+    downloadUrl: info.thumburl,
+    // Commons links the original here when it is too small to scale down. The
+    // two links then differ only in their tracking query.
+    isOriginal: new URL(info.thumburl).pathname === new URL(info.url).pathname,
+    extension,
+    credit: buildCredit(info),
+    creditUrl: info.descriptionurl ?? "",
   };
 }
 
@@ -309,7 +312,7 @@ async function resolveArticlePath(
 }
 
 async function processWikimediaEntry(
-  entry: Extract<ArticleCoverImageSpec, { strategy: "wikimedia" }>,
+  entry: WikimediaSpec,
   options: Required<Pick<BuildArticleCoverImagesOptions, "force" | "dryRun">> & {
     projectRoot: string;
     fetchImpl: typeof fetch;
@@ -330,18 +333,21 @@ async function processWikimediaEntry(
   }
 
   if (dryRun) {
-    logger.log(`• ${entry.slug}: would search Commons for "${entry.query}"`);
+    logger.log(`• ${entry.slug}: would fetch "${entry.title}"`);
     return "skipped";
   }
 
-  const selection = await selectCommonsImage(fetchImpl, entry.query);
-  if (!selection) {
-    throw new Error(
-      `No freely licensed image found for "${entry.query}"`
-    );
+  const selection = await resolvePinnedImage(fetchImpl, entry);
+  const buffer = await downloadImage(fetchImpl, selection.downloadUrl);
+  // A scaled copy has a hash of its own, which the API does not give, so the
+  // bytes can only be checked when they are the original.
+  if (
+    selection.isOriginal &&
+    createHash("sha1").update(buffer).digest("hex") !== entry.sha1
+  ) {
+    throw new Error(`The bytes downloaded for "${entry.title}" do not match its SHA-1`);
   }
 
-  const buffer = await downloadImage(fetchImpl, selection.downloadUrl);
   const coversDir = path.join(projectRoot, ...COVERS_DIR_SEGMENTS);
   await fs.mkdir(coversDir, { recursive: true });
 

@@ -29,7 +29,7 @@ import {
   formatSnapshotDate,
   leagueOptionLabel,
 } from "./score-pools-ui";
-import { groupBy } from "@/lib/utils";
+import { escapeCsvValue, groupBy } from "@/lib/utils";
 import "./score-pools.css";
 
 interface ScorePoolsClientProps {
@@ -174,7 +174,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
 
   const copySubmission = async () => {
     const text = submissionRows
-      .map((row) => `${row.label}\t${formatScoreline(row.score)}`)
+      .map((row) => `${escapeCsvValue(row.label)}\t${formatScoreline(row.score)}`)
       .join("\n");
     try {
       await navigator.clipboard.writeText(text);

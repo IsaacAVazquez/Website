@@ -68,7 +68,8 @@ page's only `<main>`, header, and footer.
 | `StructuredData` | `src/components/StructuredData.tsx` | JSON-LD injection |
 | `AIStructuredData` | `src/components/AIStructuredData.tsx` | AI-oriented structured data helper |
 | `AuthorBio` | `src/components/ui/AuthorBio.tsx` | Article author block in Catalog 97: square stone portrait, name at the h3 step, one paragraph, microlink contacts |
-| `NewsletterSignup` | `src/components/newsletter/NewsletterSignup.tsx` | The public email opt-in, rendered only on `/agent-build-index`. It posts to `/api/newsletter/subscribe`, which adds the address to Resend's contacts, and records the `newsletter_subscribe` event only after that route reports success |
+| `NewsletterSignup` | `src/components/newsletter/NewsletterSignup.tsx` | The public email opt-in, rendered only on `/agent-build-index`. It posts to `/api/newsletter/subscribe`, which emails a confirmation link |
+| `NewsletterConfirm` | `src/components/newsletter/NewsletterConfirm.tsx` | The button on `/newsletter/confirm`. It posts the link's token to `/api/newsletter/confirm`, which adds the address to Resend's contacts, and records the `newsletter_subscribe` event only after that route reports success |
 | `ArticleCodeCopy` | `src/components/analytics/ArticleCodeCopy.tsx` | Mounted on a post page, it adds a Copy code button to each code block in the injected article HTML and records the GA4 `code_copy` event when one is pressed |
 
 ### Back room discoveries

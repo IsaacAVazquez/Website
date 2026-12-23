@@ -22,6 +22,7 @@ Current route inventory and page ownership for the live app.
 | `/contact` | `src/app/contact/page.tsx` | Renders `Catalog97Contact` |
 | `/accessibility` | `src/app/accessibility/page.tsx` | Accessibility statement |
 | `/privacy` | `src/app/privacy/page.tsx` | What the site collects and where it goes, linked from the footer's site group after Accessibility |
+| `/newsletter/confirm` | `src/app/newsletter/confirm/page.tsx` | The page the newsletter confirmation email links to. One button posts the link's token to `/api/newsletter/confirm`, and opening the page subscribes nobody. Noindex and out of the sitemap |
 
 ### Writing
 

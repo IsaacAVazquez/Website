@@ -66,7 +66,7 @@ Owns:
 Important note:
 
 - browser-local state is central to the portfolio experience
-- the keys are `portfolio_holdings`, `portfolio_snapshots` (one entry per date, capped at 365), and `portfolio_quotes_cache` (a five-minute quote cache)
+- the keys are `portfolio_holdings`, `portfolio_snapshots` (one entry per date, capped at 365), and `portfolio_quotes_cache` (a quote cache that paints for five minutes and keeps older entries to decide which holdings the next refresh asks for first)
 - `/investments/before-you-buy` reads the saved holdings through the exported `loadHoldings` and keeps its own edited copy under `before-you-buy-portfolio-v1` (`src/lib/beforeYouBuy.ts`), so it never writes the portfolio
 
 ### `useStockData`

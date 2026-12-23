@@ -13,7 +13,8 @@ import { logger } from "./logger";
  *
  * `perClient` caps one client's share, so a single visitor cannot spend the
  * whole budget. Client ids are stored hashed, and the record is replaced when
- * the next window starts. The number of ids it holds never exceeds `limit`.
+ * the next window starts. It holds one id for each client that spent a unit, so
+ * at most `limit` of them unless units are given back.
  */
 export interface SharedBudget {
   name: string;
@@ -30,42 +31,108 @@ interface BudgetRecord {
   clients: Record<string, number>;
 }
 
-const MAX_ATTEMPTS = 4;
+interface SpendOptions {
+  cost?: number;
+  client?: string;
+  /** How long to wait for the store, 3 seconds unless set, before counting in this process instead. */
+  timeoutMs?: number;
+}
+
+const MAX_ATTEMPTS = 8;
 const localRecords = new Map<string, BudgetRecord>();
 
-/** The record after spending, or null when the budget does not cover it. */
-function spend(
+/**
+ * One client's id. An IPv6 client arrives as its /64 (see `getClientIp`) and is
+ * counted by /48 here, because one connection can hold every /64 inside it.
+ */
+function clientId(client: string): string {
+  const network = client.replace(/^((?:[^:]+:){2}[^:]+):[^:]+::\/64$/, "$1::/48");
+  return createHash("sha256").update(network).digest("hex").slice(0, 16);
+}
+
+/** What the budget grants, all of `cost` or up to it, and the record after. */
+function grant(
   budget: SharedBudget,
   record: BudgetRecord | null | undefined,
   cost: number,
-  client: string | undefined
-): BudgetRecord | null {
+  client: string | undefined,
+  partial: boolean
+): { granted: number; next: BudgetRecord } {
   const window = Math.floor(Date.now() / budget.windowMs);
   const current =
     record?.window === window ? record : { window, used: 0, clients: {} };
-  if (current.used + cost > budget.limit) return null;
-  if (!client || budget.perClient === undefined) {
-    return { ...current, used: current.used + cost };
-  }
-
-  const id = createHash("sha256").update(client).digest("hex").slice(0, 16);
-  const clientUsed = (current.clients[id] ?? 0) + cost;
-  if (clientUsed > budget.perClient) return null;
+  const id = client && budget.perClient !== undefined ? clientId(client) : null;
+  const clientUsed = id ? (current.clients[id] ?? 0) : 0;
+  const left = Math.min(
+    budget.limit - current.used,
+    id ? budget.perClient! - clientUsed : Infinity
+  );
+  const granted = cost <= left ? cost : partial ? Math.max(0, left) : 0;
   return {
-    window,
-    used: current.used + cost,
-    clients: { ...current.clients, [id]: clientUsed },
+    granted,
+    next: {
+      window,
+      used: Math.max(0, current.used + granted),
+      clients: id
+        ? { ...current.clients, [id]: Math.max(0, clientUsed + granted) }
+        : current.clients,
+    },
   };
 }
 
-function spendLocally(budget: SharedBudget, cost: number, client?: string): boolean {
-  const next = spend(budget, localRecords.get(budget.name), cost, client);
-  if (next) localRecords.set(budget.name, next);
-  return next !== null;
+async function take(
+  budget: SharedBudget,
+  { cost = 1, client, timeoutMs = 3_000 }: SpendOptions,
+  partial: boolean
+): Promise<number> {
+  const takeLocally = () => {
+    const { granted, next } = grant(budget, localRecords.get(budget.name), cost, client, partial);
+    if (granted) localRecords.set(budget.name, next);
+    return granted;
+  };
+  if (!hasNetlifyRuntime()) return takeLocally();
+
+  const key = `budget/${budget.name}`;
+  const deadline = Date.now() + timeoutMs;
+  const takeShared = async () => {
+    const store = getStore({ name: RUNTIME_STORE, consistency: "strong" });
+    for (let attempt = 0; attempt < MAX_ATTEMPTS && Date.now() < deadline; attempt += 1) {
+      const saved = await withTimeout(store.getWithMetadata(key, { type: "json" }));
+      const { granted, next } = grant(
+        budget,
+        saved?.data as BudgetRecord | undefined,
+        cost,
+        client,
+        partial
+      );
+      if (!granted) return 0;
+      const { modified, etag } = await withTimeout(
+        store.setJSON(
+          key,
+          next,
+          saved?.etag ? { onlyIfMatch: saved.etag } : { onlyIfNew: true }
+        )
+      );
+      // The library reports every refusal but a lost race as modified, with no etag.
+      if (modified && !etag) throw new Error("The store refused the write");
+      if (modified) return granted;
+      // Spread the losers out so they do not collide again on the next try.
+      await new Promise((resolve) => setTimeout(resolve, Math.random() * 40 * (attempt + 1)));
+    }
+    return 0;
+  };
+
+  try {
+    return await withTimeout(takeShared(), timeoutMs);
+  } catch (error) {
+    logger.error(`Shared budget ${budget.name} fell back to this process`, error);
+    return takeLocally();
+  }
 }
 
 /**
  * Spend `cost` units. False means the budget is spent, so do not make the call.
+ * A negative cost gives units back when a call is known to have done nothing.
  *
  * Off Netlify, and when the store does not answer, the count falls back to this
  * process's memory. A write that keeps losing to other instances is refused,
@@ -73,31 +140,17 @@ function spendLocally(budget: SharedBudget, cost: number, client?: string): bool
  */
 export async function spendSharedBudget(
   budget: SharedBudget,
-  { cost = 1, client }: { cost?: number; client?: string } = {}
+  options: SpendOptions = {}
 ): Promise<boolean> {
-  if (!hasNetlifyRuntime()) return spendLocally(budget, cost, client);
+  return (await take(budget, options, false)) !== 0;
+}
 
-  const key = `budget/${budget.name}`;
-  try {
-    const store = getStore({ name: RUNTIME_STORE, consistency: "strong" });
-    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
-      const saved = await withTimeout(store.getWithMetadata(key, { type: "json" }));
-      const next = spend(budget, saved?.data as BudgetRecord | undefined, cost, client);
-      if (!next) return false;
-      const { modified } = await withTimeout(
-        store.setJSON(
-          key,
-          next,
-          saved?.etag ? { onlyIfMatch: saved.etag } : { onlyIfNew: true }
-        )
-      );
-      if (modified) return true;
-    }
-    return false;
-  } catch (error) {
-    logger.error(`Shared budget ${budget.name} fell back to this process`, error);
-    return spendLocally(budget, cost, client);
-  }
+/** Spend up to `cost` units and return how many the budget still covered. */
+export function takeFromSharedBudget(
+  budget: SharedBudget,
+  options: SpendOptions
+): Promise<number> {
+  return take(budget, options, true);
 }
 
 export function resetSharedBudgetsForTesting(): void {

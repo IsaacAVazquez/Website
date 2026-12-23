@@ -125,10 +125,30 @@ export function groupBy<T, K>(items: Iterable<T>, key: (item: T) => K): Map<K, T
   return groups;
 }
 
-/** RFC 4180 quoting for a CSV field. */
+// The start of the text, or of a cell that a program splitting on semicolons,
+// tabs, or line breaks would make inside it, plus any spaces, quotes, and
+// control characters there. LibreOffice drops a NUL and runs what follows it.
+const CSV_CELL_START = String.raw`((?:^|[;\t\r\n])(?:[^\S\t\r\n]|["'\x00-\x08\x0E-\x1F\x7F])*)`;
+const CSV_FORMULA_TRIGGER = "(?=[=+\\-@＝＋－＠])";
+const CSV_FORMULA = new RegExp(CSV_CELL_START + CSV_FORMULA_TRIGGER, "g");
+const CSV_GUARDED_FORMULA = new RegExp(`${CSV_CELL_START}'${CSV_FORMULA_TRIGGER}`, "g");
+
+/**
+ * One field of a CSV or tab-separated export. Text that a spreadsheet would run
+ * as a formula gets an apostrophe in front of the =, +, -, or @. Quoting alone
+ * does not stop it, because a program that splits on semicolons reads a quote
+ * in the middle of its cell as an ordinary character. Numbers pass through, so
+ * hand a real number over as a number.
+ */
 export function escapeCsvValue(value: string | number): string {
-  const raw = String(value);
-  return /[",\r\n]/.test(raw) ? `"${raw.replace(/"/g, '""')}"` : raw;
+  if (typeof value === "number") return String(value);
+  const raw = value.replace(CSV_FORMULA, "$1'");
+  return /[",;\t\r\n]/.test(raw) ? `"${raw.replace(/"/g, '""')}"` : raw;
+}
+
+/** Takes the apostrophes `escapeCsvValue` added back out of a parsed field. */
+export function unguardCsvValue(value: string): string {
+  return value.replace(CSV_GUARDED_FORMULA, "$1");
 }
 
 /** US dollars, with cents only when the value has them. */

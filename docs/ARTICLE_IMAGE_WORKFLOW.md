@@ -23,9 +23,9 @@ not.
 
 The plan for all of this lives in one file, `scripts/data/articleCoverImages.ts`.
 It lists every published slug exactly once so nothing is silently skipped, and it
-assigns each one a strategy. A `wikimedia` entry carries a Commons query that
-names a file by its title, plus alt text, and the builder fetches a freely
-licensed photo for it. An `editorial-card` entry records why a post keeps the
+assigns each one a strategy. A `wikimedia` entry names one Commons file by its
+exact title and its SHA-1, plus alt text, and the builder fetches that freely
+licensed photo and no other. An `editorial-card` entry records why a post keeps the
 generated card, which is the right call for the abstract AI, PM-workflow, QA, and
 fintech-product pieces and the product and process pieces about software, where
 the only available stock photo would be generic filler that reads worse than the
@@ -44,21 +44,35 @@ managed, and the builder leaves those alone.
 ## How the builder works
 
 `npm run update:article-images` reads the plan and, for each `wikimedia` entry
-that does not already have a saved cover, searches the File namespace of
-Wikimedia Commons with the entry's query plus `filetype:bitmap`, which keeps
-scanned books out of the results. From the first 20 results it keeps the JPEG,
-PNG, and WebP files at least 800 pixels wide that are published under a license
-that clearly permits reuse (Creative Commons or public domain, never anything it
-cannot positively identify as free). It takes the first landscape one, which
-suits the 1200 by 630 hero, or the first of them when none is landscape.
-It saves a scaled copy under `public/images/writing/covers/<slug>.<ext>` and
+that does not already have a saved cover, asks the Commons API for the file with
+the entry's `title` and compares the SHA-1 Commons reports with the entry's
+`sha1`. The entry fails when Commons has no file under that title, or has a
+different file there, and the builder never searches for a substitute. Until
+2026-12-22 it took the first search result that fit, and since anyone can upload
+to Commons and the workflow pushes to `main` without a review, an upload with a
+matching title could have been published. The file also has to be a JPEG, PNG, or
+WebP at least 800 pixels wide, under a license that clearly permits reuse
+(Creative Commons or public domain, never anything it cannot positively identify
+as free). It saves the copy under `public/images/writing/covers/<slug>.<ext>` and
 writes four frontmatter fields onto the post: `coverImage`, `coverImageAlt`,
 `coverImageCredit`, and `coverImageCreditUrl`. The credit and license come
 straight from the Commons API at fetch time, so attribution always matches the
 file that actually landed rather than anything guessed in advance. The alt text
 is always the one written in the plan.
 
-The run is fail-soft. If a search finds nothing usable or a download fails, that
+The SHA-1 is the hash of the original file, and what the builder downloads is
+usually a copy Commons has scaled down, which has a hash of its own that the
+Commons API does not give and that can change when Commons makes the copy again.
+For a scaled copy the check is therefore that the original behind it is the
+pinned one, and the copy itself is taken on trust from Wikimedia over HTTPS. When
+the original is too small to scale down, Commons serves the original, and then
+the builder hashes the bytes it downloaded too and fails the entry if they
+differ. The builder asks for 1600 pixels, which Commons rounded up to 1920 as of
+2026-12-22, so an original narrower than that is served as it is. That is one of
+the 12 files pinned that day, `la-liga-2025-26-first-clasico`. The credit and license are not covered by the
+hash, since they come from the file's Commons page, which other people can edit.
+
+The run is fail-soft. If a lookup, a check, or a download fails, that
 one post is logged and skipped and keeps whatever cover it already had, so a
 single unreachable image never blocks the others. Posts that already have a saved
 cover are skipped unless you pass `--force`, which makes the whole thing safe to
@@ -100,14 +114,27 @@ add a new file to `content/blog`, add a matching entry to
 `scripts/data/articleCoverImages.ts` in the same change. If the post has a real
 subject that a photo would serve, from a sport, to a rocket, to a city, to a
 piece of hardware, find the photo on Wikimedia Commons and give the post a
-`wikimedia` entry whose query pins that file with `intitle:"<file title>"`.
-Write the alt text from what the photo shows, and keep it true for every file
-the title matches, since one title can match more than one file. Every
-`wikimedia` entry in the plan has pinned its file this way since the 2026-09-27
-cover review, because a loose phrase matched scanned books. If the post is
-abstract commentary with no natural subject, or no Commons photo fits it, give
+`wikimedia` entry with that file's `title` and `sha1`, and alt text written from
+what the photo shows. A landscape photo suits the 1200 by 630 hero. If the post
+is abstract commentary with no natural subject, or no Commons photo fits it, give
 it an `editorial-card` entry with a short reason, which is a legitimate outcome
 and keeps stock filler off the post's hero and the featured pair on `/writing`.
+
+The title is the heading of the file's page on Commons, with `File:` in front and
+the extension on the end. This prints the hash for it, along with the size, type,
+and a link to the original.
+
+```bash
+curl -sG https://commons.wikimedia.org/w/api.php \
+  -d action=query -d format=json -d formatversion=2 \
+  -d prop=imageinfo -d 'iiprop=sha1|size|mime|url' \
+  --data-urlencode 'titles=File:TPC Sawgrass 17.jpg'
+```
+
+Open the link and look at the photo before you copy the hash into the plan, since
+the hash only proves that later runs fetch the file you looked at. If a run fails
+because Commons now has a different file under the title, look at the new one the
+same way before you change the hash.
 
 Then run `npm run update:article-images -- --only=<slug>` to pull the image and
 write the frontmatter, and open the post at `/writing/<slug>` to confirm the
@@ -135,8 +162,8 @@ means editing that list in the same change.
 
 ## Overriding a specific image
 
-The automated search is a good default, not a mandate. If you want an exact
-image, do what the World Cup posts do: drop the file into
+If you want an image that is not on Commons, or a crop of one that is, do what
+the World Cup posts do. Drop the file into
 `public/images/writing/covers/` (or another folder under `public/images/writing`)
 and set `coverImage`, `coverImageAlt`, `coverImageCredit`, and
 `coverImageCreditUrl` by hand, then mark the post `manual` in the plan so the

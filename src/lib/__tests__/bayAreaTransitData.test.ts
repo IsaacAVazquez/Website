@@ -737,6 +737,27 @@ describe("buildBayAreaTransitSnapshotData", () => {
     expect(summary.heroStats.trainsTracked).toBe(1);
   });
 
+  it("drops a line or train colour that is not a six-digit hex", async () => {
+    const hexcolor = "#fff;position:fixed;inset:0";
+    const detail = JSON.parse(
+      JSON.stringify(routeDetails["1"]).replaceAll("#ffff33", hexcolor)
+    );
+    mockFetch((url) => {
+      if (url.includes("etd.aspx")) {
+        return jsonResponse(
+          realEtdAll([realStation("Embarcadero", "EMBR", [realEstimate("4", { hexcolor })])])
+        );
+      }
+      return url.includes("cmd=routeinfo&route=1&") ? jsonResponse(detail) : defaultFetcher(url);
+    });
+
+    const { summary, stationBoards } = await buildBayAreaTransitSnapshotData();
+
+    // The line falls back to the colour on BART's route list.
+    expect(summary.lines.find((l) => l.colorName === "Yellow")?.hexColor).toBe("#ffff33");
+    expect(stationBoards.embr.departures[0].hexColor).toBe("#888888");
+  });
+
   it("keeps fifteen seconds and three attempts for the scheduled build", async () => {
     jest.useFakeTimers();
     try {

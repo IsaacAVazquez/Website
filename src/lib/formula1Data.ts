@@ -10,6 +10,7 @@ import type {
   Formula1Snapshot,
 } from "@/types/formula1";
 import { HttpStatusError } from "@/lib/utils";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { isTimeoutError, withRetry } from "@/lib/fetchRetry";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -105,15 +106,6 @@ interface BuildFormula1SnapshotDataOptions {
   now?: Date;
   seasonYear?: number;
   minIntervalMs?: number;
-}
-
-function normalizeColor(rawColor: string | null | undefined): string | null {
-  const trimmed = rawColor?.trim();
-  if (!trimmed) {
-    return null;
-  }
-
-  return /^[0-9a-f]{6}$/i.test(trimmed) ? `#${trimmed.toUpperCase()}` : null;
 }
 
 function formatDuration(durationSeconds: number | null | undefined): string | null {
@@ -370,7 +362,7 @@ function toDriverDirectoryEntry(driver: OpenF1Driver, driverNumber: number): Dri
     broadcastName: driver.broadcast_name?.trim() || null,
     acronym: driver.name_acronym?.trim() || null,
     teamName: driver.team_name?.trim() || null,
-    teamColor: normalizeColor(driver.team_colour),
+    teamColor: normalizeHexColor(driver.team_colour),
     headshotUrl: driver.headshot_url?.trim() || null,
   };
 }

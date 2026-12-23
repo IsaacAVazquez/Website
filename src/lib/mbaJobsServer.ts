@@ -1,3 +1,4 @@
+import { getStore } from "@netlify/blobs";
 import { load } from "cheerio";
 import { after } from "next/server";
 import type {
@@ -10,7 +11,15 @@ import type {
 import { MBA_COMPANIES } from "@/constants/mba-companies";
 import { getPostedAtTime, matchMBAJobRole, normalizeMBAJobText } from "@/lib/mba-job-matching";
 import { mbaJobsRateLimiter } from "@/lib/rateLimit";
-import { readDurableJson, writeDurableJson } from "@/lib/netlifyBlobs";
+import { logger } from "@/lib/logger";
+import {
+  hasNetlifyRuntime,
+  readDurableJson,
+  RUNTIME_STORE,
+  withTimeout,
+  writeDurableJson,
+} from "@/lib/netlifyBlobs";
+import { spendSharedBudget } from "@/lib/sharedBudget";
 import type { DataDeliveryStatus } from "@/lib/dataRevision";
 import { recordRuntimeSurfaceHeartbeat } from "@/lib/runtimeSurfaceHeartbeat";
 
@@ -631,10 +640,16 @@ interface AdzunaResponse {
   results?: AdzunaJob[];
 }
 
-interface ExternalFetchResult {
-  jobs: MBAJob[];
-  status: MBAJobsSourceStatus;
+interface AdzunaKeys {
+  appId: string;
+  appKey: string;
 }
+
+const ADZUNA_SOURCE = {
+  companyId: "external-adzuna",
+  companyName: "Adzuna leads",
+  atsType: "external-api" as const,
+};
 
 function normalizeJobUrlForDedupe(value: string): string {
   try {
@@ -672,111 +687,74 @@ function getKnownCompanyForName(companyName: string): MBACompany | undefined {
   return MBA_COMPANIES.find((company) => normalizeMBAJobText(company.name) === normalized);
 }
 
-async function fetchAdzunaExternalLeads(): Promise<ExternalFetchResult> {
+function getAdzunaKeys(): AdzunaKeys | null {
   const appId = process.env.ADZUNA_APP_ID?.trim();
   const appKey = process.env.ADZUNA_APP_KEY?.trim();
+  return appId && appKey ? { appId, appKey } : null;
+}
+
+async function fetchAdzunaJobs({ appId, appKey }: AdzunaKeys): Promise<MBAJob[]> {
   const country = process.env.ADZUNA_COUNTRY?.trim().toLowerCase() || "us";
-  const sourceStatusBase = {
-    companyId: "external-adzuna",
-    companyName: "Adzuna leads",
-    atsType: "external-api" as const,
-  };
+  const url = new URL(
+    `https://api.adzuna.com/v1/api/jobs/${country}/search/1`
+  );
+  url.searchParams.set("app_id", appId);
+  url.searchParams.set("app_key", appKey);
+  url.searchParams.set("results_per_page", String(ADZUNA_RESULTS_PER_PAGE));
+  url.searchParams.set(
+    "what",
+    "MBA intern product marketing strategy operations finance growth"
+  );
+  url.searchParams.set("content-type", "application/json");
 
-  if (!appId || !appKey) {
-    return {
-      jobs: [],
-      status: {
-        ...sourceStatusBase,
-        status: "external-disabled",
-        jobCount: 0,
-        message: "External leads are off on this site.",
-      },
-    };
-  }
+  const data = await fetchJson<AdzunaResponse>(url.toString());
+  return (data.results ?? []).flatMap((job) => {
+    const title = job.title?.trim();
+    const companyName = job.company?.display_name?.trim() || "External company";
+    const applyUrl = job.redirect_url?.trim();
+    if (!title || !applyUrl) return [];
 
-  try {
-    const url = new URL(
-      `https://api.adzuna.com/v1/api/jobs/${country}/search/1`
-    );
-    url.searchParams.set("app_id", appId);
-    url.searchParams.set("app_key", appKey);
-    url.searchParams.set("results_per_page", String(ADZUNA_RESULTS_PER_PAGE));
-    url.searchParams.set(
-      "what",
-      "MBA intern product marketing strategy operations finance growth"
-    );
-    url.searchParams.set("content-type", "application/json");
-
-    const data = await fetchJson<AdzunaResponse>(url.toString());
-    const jobs = (data.results ?? []).flatMap((job) => {
-      const title = job.title?.trim();
-      const companyName = job.company?.display_name?.trim() || "External company";
-      const applyUrl = job.redirect_url?.trim();
-      if (!title || !applyUrl) return [];
-
-      const snippet = job.description ? normalizeJobSnippet(job.description) : null;
-      const match = matchMBAJobRole({
-        title,
-        department: job.category?.label,
-        location: job.location?.display_name,
-        snippet,
-        employmentType: [job.contract_type, job.contract_time].filter(Boolean).join(" "),
-      });
-      if (!match) return [];
-
-      const knownCompany = getKnownCompanyForName(companyName);
-      return [
-        {
-          id: `adzuna-${job.id}`,
-          companyId: knownCompany?.id ?? `external-adzuna-${job.id}`,
-          companyName,
-          title,
-          location: job.location?.display_name ?? "See posting",
-          department: job.category?.label ?? "External lead",
-          applyUrl,
-          postedAt: job.created ?? new Date().toISOString(),
-          atsType: "external-api" as const,
-          category: knownCompany?.category ?? "startup",
-          snippet: trimServedSnippet(snippet),
-          roleType: match.roleType,
-          roleFamilies: match.roleFamilies,
-          sourceName: "Adzuna",
-          sourceUrl: applyUrl,
-        },
-      ];
+    const snippet = job.description ? normalizeJobSnippet(job.description) : null;
+    const match = matchMBAJobRole({
+      title,
+      department: job.category?.label,
+      location: job.location?.display_name,
+      snippet,
+      employmentType: [job.contract_type, job.contract_time].filter(Boolean).join(" "),
     });
+    if (!match) return [];
 
-    return {
-      jobs,
-      status: {
-        ...sourceStatusBase,
-        status: "ok",
-        jobCount: jobs.length,
+    const knownCompany = getKnownCompanyForName(companyName);
+    return [
+      {
+        id: `adzuna-${job.id}`,
+        companyId: knownCompany?.id ?? `external-adzuna-${job.id}`,
+        companyName,
+        title,
+        location: job.location?.display_name ?? "See posting",
+        department: job.category?.label ?? "External lead",
+        applyUrl,
+        postedAt: job.created ?? new Date().toISOString(),
+        atsType: "external-api" as const,
+        category: knownCompany?.category ?? "startup",
+        snippet: trimServedSnippet(snippet),
+        roleType: match.roleType,
+        roleFamilies: match.roleFamilies,
+        sourceName: "Adzuna",
+        sourceUrl: applyUrl,
       },
-    };
-  } catch (error) {
-    return {
-      jobs: [],
-      status: {
-        ...sourceStatusBase,
-        status: "failed",
-        jobCount: 0,
-        message: (error as Error)?.message ?? "External leads failed.",
-      },
-    };
-  }
+    ];
+  });
 }
 
 // ---------------------------------------------------------------------------
 // Single-flight in-memory cache
 // ---------------------------------------------------------------------------
 //
-// This route fans out to ~10 external ATS sources, plus 50+ HTML scrape
-// requests for direct sources like Miro. Without coalescing, simultaneous
-// requests would multiply the upstream load by N. Single-flight caches the
-// in-flight promise per cache key so concurrent callers share the result.
-//
-// Single Netlify instance — no Redis needed.
+// Two layers. Each source (a board, or the Adzuna search) is fetched once and
+// shared by every request that names it, so the upstream load does not depend
+// on which sets of companies are asked for. The assembled answer for one set is
+// cached on top of that, and concurrent callers share its in-flight promise.
 
 const SUCCESS_TTL_MS = 30 * 60 * 1000; // 30 minutes
 const ERROR_TTL_MS = 2 * 60 * 1000; // 2 minutes
@@ -787,12 +765,16 @@ interface MBAJobsDataResult {
   isError: boolean;
   isDegraded: boolean;
   isStale?: boolean;
+  /** When the answer is due to be built again, in epoch milliseconds. */
+  expiresAt: number;
 }
 
 interface JobsCacheEntry {
   promise: Promise<MBAJobsDataResult>;
-  completedAt: number | null;
-  value: MBAJobsDataResult | null;
+  /** Settles once the answer's copies are in the store. Never rejects. */
+  saved: Promise<void>;
+  /** Null while the answer is being built. */
+  expiresAt: number | null;
 }
 
 interface LastGoodSource {
@@ -802,8 +784,15 @@ interface LastGoodSource {
 
 const jobsCache = new Map<string, JobsCacheEntry>();
 // Last good jobs per source, so a board that fails on every run cannot stop
-// the boards that answered from being saved.
+// the boards that answered from being saved. A copy under SUCCESS_TTL_MS old
+// answers for its source without a fetch.
 const lastGoodBySource = new Map<string, LastGoodSource>();
+// Fetches still running, which concurrent requests join, and failed ones, which
+// stay until their retry is due.
+const sourceAttempts = new Map<
+  string,
+  { retryAt: number; promise: Promise<LastGoodSource> }
+>();
 // The most recent non-error result per key, degraded ones included. Failed
 // refreshes and refresh deadlines both use it as a fallback.
 const lastServedJobs = new Map<string, MBAJobsDataResult>();
@@ -811,12 +800,14 @@ const MAX_CACHE_KEYS = 100;
 const LAST_GOOD_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 // A week old list with its fetched date shown is more useful than an error.
 const SERVED_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
-// Fixed keys. Only the default scan is persisted, so query strings cannot add
-// blobs to the store.
+// Fixed keys. Boards and the Adzuna search are saved per source and only the
+// default scan is saved as a list, so query strings cannot add blobs to the
+// store.
 const DURABLE_SOURCES_KEY = "mba-jobs/sources";
+const DURABLE_ADZUNA_KEY = "mba-jobs/adzuna";
 const DURABLE_SERVED_KEY = "mba-jobs-served/default";
 const DEFAULT_CACHE_KEY = buildCacheKey(getDefaultMBACompanyIds(), false);
-let durableHydrationPromise: Promise<void> | null = null;
+let savedCopiesRead: Promise<void> | null = null;
 
 function buildCacheKey(targetIds: string[], includeExternalLeads: boolean): string {
   return (
@@ -827,11 +818,26 @@ function buildCacheKey(targetIds: string[], includeExternalLeads: boolean): stri
   );
 }
 
-// Runs once per instance. A cold start has nothing in memory, so the saved
-// copies are what a failed board or a slow refresh falls back on.
-function hydrateFromDurableStore(): Promise<void> {
-  if (durableHydrationPromise) return durableHydrationPromise;
-  durableHydrationPromise = (async () => {
+function keepNewestSource(sourceId: string, source: LastGoodSource): void {
+  const current = lastGoodBySource.get(sourceId);
+  if (!current || Date.parse(source.fetchedAt) > Date.parse(current.fetchedAt)) {
+    lastGoodBySource.set(sourceId, source);
+  }
+}
+
+function keepSavedSources(
+  saved: Record<string, LastGoodSource> | null | undefined
+): void {
+  for (const [sourceId, source] of Object.entries(saved ?? {})) {
+    if (Array.isArray(source?.jobs)) keepNewestSource(sourceId, source);
+  }
+}
+
+// Brings in what other instances saved: the copies a cold start has nothing
+// without, and the boards a warm instance would otherwise fetch again. Requests
+// that need it at the same moment share one read.
+function readSavedCopies(): Promise<void> {
+  savedCopiesRead ??= (async () => {
     const [sources, served] = await Promise.all([
       readDurableJson<Record<string, LastGoodSource>>(
         DURABLE_SOURCES_KEY,
@@ -839,21 +845,21 @@ function hydrateFromDurableStore(): Promise<void> {
       ),
       readDurableJson<MBAJobsDataResult>(DURABLE_SERVED_KEY, SERVED_MAX_AGE_MS),
     ]);
-    for (const [sourceId, lastGood] of Object.entries(sources ?? {})) {
-      if (Array.isArray(lastGood?.jobs) && !lastGoodBySource.has(sourceId)) {
-        lastGoodBySource.set(sourceId, lastGood);
-      }
-    }
+    keepSavedSources(sources);
+    const current = lastServedJobs.get(DEFAULT_CACHE_KEY);
     if (
       served &&
       !served.isError &&
       Array.isArray(served.body?.jobs) &&
-      !lastServedJobs.has(DEFAULT_CACHE_KEY)
+      (!current ||
+        Date.parse(served.body.fetchedAt) > Date.parse(current.body.fetchedAt))
     ) {
       setBoundedCacheValue(lastServedJobs, DEFAULT_CACHE_KEY, served);
     }
-  })();
-  return durableHydrationPromise;
+  })().finally(() => {
+    savedCopiesRead = null;
+  });
+  return savedCopiesRead;
 }
 
 function getLastGoodSource(sourceId: string): LastGoodSource | null {
@@ -866,14 +872,15 @@ function getLastGoodSource(sourceId: string): LastGoodSource | null {
   return null;
 }
 
+// The default list is what every other set of companies falls back on, so it is
+// never the one dropped.
 function setBoundedCacheValue<T>(map: Map<string, T>, key: string, value: T): void {
   map.delete(key);
   map.set(key, value);
 
-  while (map.size > MAX_CACHE_KEYS) {
-    const oldestKey = map.keys().next().value;
-    if (typeof oldestKey !== "string") break;
-    map.delete(oldestKey);
+  for (const oldestKey of map.keys()) {
+    if (map.size <= MAX_CACHE_KEYS) break;
+    if (oldestKey !== DEFAULT_CACHE_KEY) map.delete(oldestKey);
   }
 }
 
@@ -881,71 +888,248 @@ function setBoundedCacheValue<T>(map: Map<string, T>, key: string, value: T): vo
 // refresh running to exactly 30,000 ms and being cut off before it saved
 // anything, which left the feed on its 2026-12-07 copy. A scan settles at
 // this budget instead: a board still running counts as failed for the run,
-// its last good jobs stand in, and the boards that answered are saved.
+// its last good jobs stand in, and the boards that answered are saved. The
+// budget counts from the start of the refresh, so slow store reads come out of
+// it, and the saves get SAVE_BUDGET_MS after it.
 const SCAN_BUDGET_MS = 20_000;
+const SAVE_BUDGET_MS = 6_000;
 
-function isJobsFresh(entry: JobsCacheEntry, now: number): boolean {
-  if (entry.completedAt === null || entry.value === null) {
-    return true; // in-flight
+function withinBudget<T>(work: Promise<T>, ms: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const budget = new Promise<never>((_resolve, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), ms);
+  });
+  return Promise.race([work, budget]).finally(() => clearTimeout(timer));
+}
+
+// A shared budget turned the fetch down, so nothing was asked of the source.
+class BudgetSpentError extends Error {}
+
+function getFreshSource(sourceId: string, now: number): LastGoodSource | null {
+  const lastGood = getLastGoodSource(sourceId);
+  return lastGood && now - Date.parse(lastGood.fetchedAt) < SUCCESS_TTL_MS
+    ? lastGood
+    : null;
+}
+
+function getHeldAttempt(sourceId: string, now: number) {
+  const attempt = sourceAttempts.get(sourceId);
+  return attempt && now < attempt.retryAt ? attempt : undefined;
+}
+
+function needsFetch(sourceId: string, now: number): boolean {
+  return !getFreshSource(sourceId, now) && !getHeldAttempt(sourceId, now);
+}
+
+// Ages count from `now`, the start of the refresh, so the boards of one scan
+// all expire together and not one by one.
+function fetchSource(
+  sourceId: string,
+  now: number,
+  retryAfterMs: number,
+  fetcher: () => Promise<LastGoodSource>
+): Promise<LastGoodSource> {
+  const fresh = getFreshSource(sourceId, now);
+  if (fresh) return Promise.resolve(fresh);
+  const held = getHeldAttempt(sourceId, now);
+  if (held) return held.promise;
+
+  const attempt = {
+    retryAt: now + retryAfterMs,
+    promise: withinBudget(
+      fetcher(),
+      now + SCAN_BUDGET_MS - Date.now(),
+      "did not finish inside the scan's time budget"
+    ).then(
+      (source) => {
+        keepNewestSource(sourceId, source);
+        sourceAttempts.delete(sourceId);
+        return source;
+      },
+      (error) => {
+        if (error instanceof BudgetSpentError) attempt.retryAt = now + ERROR_TTL_MS;
+        throw error;
+      }
+    ),
+  };
+  sourceAttempts.set(sourceId, attempt);
+  return attempt.promise;
+}
+
+// Board fetches the whole site may make, one unit a board. A scan of every
+// board is 48 and is good for 30 minutes, so this is six of them in 10 minutes,
+// enough for several instances that start with nothing saved. One instance that
+// retries every board every 2 minutes through an outage stays inside it too.
+const BOARD_BUDGET = { name: "mba-boards", limit: 288, windowMs: 10 * 60 * 1000 };
+const STILL_REFRESHING = "The job boards are still refreshing.";
+
+function fetchBoard(
+  company: PollableMBACompany,
+  now: number,
+  allowed: Promise<boolean>
+): Promise<LastGoodSource> {
+  const fetcher = PROVIDER_FETCHERS[company.atsType] as (
+    company: PollableMBACompany
+  ) => Promise<MBAJob[]>;
+  return fetchSource(company.id, now, ERROR_TTL_MS, async () => {
+    if (!(await allowed)) {
+      const saved = getFreshSource(company.id, now);
+      if (saved) return saved;
+      throw new BudgetSpentError(STILL_REFRESHING);
+    }
+    return { jobs: await fetcher(company), fetchedAt: new Date(now).toISOString() };
+  });
+}
+
+// Adds this instance's copies to the saved ones, board by board, keeping the
+// newer of each. The write goes through only if no other instance wrote since
+// the read, so two scans that end together cannot undo each other.
+async function saveSources(): Promise<void> {
+  if (!hasNetlifyRuntime()) return;
+  const store = getStore({ name: RUNTIME_STORE, consistency: "strong" });
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    const saved = await withTimeout(
+      store.getWithMetadata(DURABLE_SOURCES_KEY, { type: "json" })
+    );
+    keepSavedSources(saved?.data?.value);
+    const value = Object.fromEntries(
+      Array.from(lastGoodBySource.keys()).flatMap((sourceId) => {
+        const source = getLastGoodSource(sourceId);
+        return source ? [[sourceId, source]] : [];
+      })
+    );
+    const { modified, etag } = await withTimeout(
+      store.setJSON(
+        DURABLE_SOURCES_KEY,
+        { savedAt: new Date().toISOString(), value },
+        saved?.etag ? { onlyIfMatch: saved.etag } : { onlyIfNew: true }
+      )
+    );
+    // The library reports every refusal but a lost race as modified, with no etag.
+    if (modified && !etag) throw new Error("The store refused the write");
+    if (modified) return;
   }
-  // Degraded-but-successful results (some boards failed, others answered)
-  // deliberately get the success TTL: partial failures are routine at this
-  // fan-out, and the short error TTL would re-hit ~30 boards every 2 minutes
-  // whenever a single board is chronically down. Only total failures and
-  // stale fallbacks retry quickly.
-  const ttl =
-    entry.value.isError || entry.value.isStale ? ERROR_TTL_MS : SUCCESS_TTL_MS;
-  return now - entry.completedAt < ttl;
+  throw new Error("Other instances kept writing first");
+}
+
+// The Adzuna search is the same for every request and spends one of the
+// account's keyed calls, so the whole site makes one per half hour, 48 a day at
+// most, however many instances ask at once.
+const ADZUNA_BUDGET = { name: "adzuna", limit: 1, windowMs: SUCCESS_TTL_MS };
+
+function fetchAdzunaLeads(keys: AdzunaKeys, now: number): Promise<LastGoodSource> {
+  // A failure waits as long as a success does, since a retry costs a call too.
+  return fetchSource(ADZUNA_SOURCE.companyId, now, SUCCESS_TTL_MS, async () => {
+    const readSaved = async () => {
+      const saved = await readDurableJson<LastGoodSource>(
+        DURABLE_ADZUNA_KEY,
+        LAST_GOOD_MAX_AGE_MS
+      );
+      if (saved) keepSavedSources({ [ADZUNA_SOURCE.companyId]: saved });
+      return getFreshSource(ADZUNA_SOURCE.companyId, now);
+    };
+    const saved = await readSaved();
+    if (saved) return saved;
+    const allowed = await spendSharedBudget(ADZUNA_BUDGET);
+    // Another instance may have searched while this one waited.
+    const savedSince = await readSaved();
+    if (savedSince) return savedSince;
+    if (!allowed) {
+      throw new BudgetSpentError("External leads are still refreshing.");
+    }
+    const source = {
+      jobs: await fetchAdzunaJobs(keys),
+      fetchedAt: new Date(now).toISOString(),
+    };
+    await writeDurableJson(DURABLE_ADZUNA_KEY, source);
+    return source;
+  });
 }
 
 async function fetchAllJobs(
   targets: PollableMBACompany[],
-  includeExternalLeads: boolean
-): Promise<MBAJobsDataResult> {
+  includeExternalLeads: boolean,
+  now: number
+): Promise<{ result: MBAJobsDataResult; fetchedBoards: boolean }> {
   const errors: MBAJobsApiResponse["errors"] = [];
   const sourceStatuses: MBAJobsSourceStatus[] = [];
 
-  let budgetTimer: ReturnType<typeof setTimeout> | undefined;
-  const budget = new Promise<never>((_resolve, reject) => {
-    budgetTimer = setTimeout(
-      () => reject(new Error("did not finish inside the scan's time budget")),
-      SCAN_BUDGET_MS
-    );
-  });
-  budget.catch(() => {});
+  const adzunaKeys = includeExternalLeads ? getAdzunaKeys() : null;
 
-  const results = await Promise.allSettled(
-    targets.map((company) => {
-      const fetcher = PROVIDER_FETCHERS[company.atsType] as (
-        company: PollableMBACompany
-      ) => Promise<MBAJob[]>;
-      return Promise.race([fetcher(company), budget]);
-    })
+  const sources = [
+    ...targets.map((company) => ({
+      companyId: company.id,
+      companyName: company.name,
+      atsType: company.atsType,
+    })),
+    ...(adzunaKeys ? [ADZUNA_SOURCE] : []),
+  ];
+  // Read before the fetches start, which change it.
+  const neededIds = new Set(
+    targets.map((company) => company.id).filter((id) => needsFetch(id, now))
   );
-  clearTimeout(budgetTimer);
+  const allowed =
+    neededIds.size > 0
+      ? spendSharedBudget(BOARD_BUDGET, { cost: neededIds.size }).then(
+          async (granted) => {
+            // Whoever spent the budget may have saved these boards by now.
+            if (!granted) await readSavedCopies();
+            return granted;
+          }
+        )
+      : Promise.resolve(false);
+  const results = await Promise.allSettled([
+    ...targets.map((company) => fetchBoard(company, now, allowed)),
+    ...(adzunaKeys ? [fetchAdzunaLeads(adzunaKeys, now)] : []),
+  ]);
 
-  const externalResult = includeExternalLeads
-    ? await fetchAdzunaExternalLeads()
-    : null;
+  const isRefused = (result: PromiseSettledResult<LastGoodSource>) =>
+    result.status === "rejected" && result.reason instanceof BudgetSpentError;
+  // Adzuna counts only when no board was asked for.
+  const judged = targets.length > 0 ? results.slice(0, targets.length) : results;
+  const boardsRefused = targets.length > 0 && judged.some(isRefused);
+  const mostFailed =
+    judged.filter((result) => result.status === "rejected").length >
+    judged.length / 2;
+  const needsQuickRetry = boardsRefused || mostFailed;
 
-  const fetchedAt = new Date().toISOString();
-  const recoveredAt: number[] = [];
+  // A board that fails while most answer has a problem of its own, and one that
+  // is down for good should not be asked again every 2 minutes, so its failure
+  // is held as long as a good answer is.
+  if (!needsQuickRetry) {
+    for (const id of neededIds) {
+      const attempt = sourceAttempts.get(id);
+      if (attempt) attempt.retryAt = now + SUCCESS_TTL_MS;
+    }
+  }
+
+  let oldestAnswer = now;
+  let oldestStandIn = now;
+  let expiresAt = now + SUCCESS_TTL_MS;
   const jobs: MBAJob[] = [];
 
-  // A source that answered replaces its last good copy. A source that failed
-  // is still reported as failed, and its last good jobs stand in so a partial
-  // outage does not make its postings vanish.
-  const addSource = (source: MBAJobsSourceStatus, fresh: MBAJob[]) => {
-    if (source.status !== "failed") {
-      if (source.status === "ok") {
-        lastGoodBySource.set(source.companyId, { jobs: fresh, fetchedAt });
-      }
-      jobs.push(...fresh);
-      sourceStatuses.push(source);
+  // A source that failed is still reported as failed, and its last good jobs
+  // stand in so a partial outage does not make its postings vanish.
+  results.forEach((result, index) => {
+    const source = sources[index];
+    if (result.status === "fulfilled") {
+      const fetchedAt = Date.parse(result.value.fetchedAt);
+      oldestAnswer = Math.min(oldestAnswer, fetchedAt);
+      expiresAt = Math.min(expiresAt, fetchedAt + SUCCESS_TTL_MS);
+      jobs.push(...result.value.jobs);
+      sourceStatuses.push({
+        ...source,
+        status: "ok",
+        jobCount: result.value.jobs.length,
+      });
       return;
     }
 
-    const message = source.message ?? "unknown error";
+    expiresAt = Math.min(
+      expiresAt,
+      sourceAttempts.get(source.companyId)?.retryAt ?? now + ERROR_TTL_MS
+    );
+    const message = (result.reason as Error)?.message ?? "unknown error";
     errors.push({
       companyId: source.companyId,
       companyName: source.companyName,
@@ -953,41 +1137,27 @@ async function fetchAllJobs(
     });
     const lastGood = getLastGoodSource(source.companyId);
     if (!lastGood || lastGood.jobs.length === 0) {
-      sourceStatuses.push(source);
+      sourceStatuses.push({ ...source, status: "failed", jobCount: 0, message });
       return;
     }
-    recoveredAt.push(Date.parse(lastGood.fetchedAt));
+    oldestStandIn = Math.min(oldestStandIn, Date.parse(lastGood.fetchedAt));
     jobs.push(...lastGood.jobs);
     sourceStatuses.push({
       ...source,
+      status: "failed",
       jobCount: lastGood.jobs.length,
       message: `${message} (serving previously fetched roles)`,
     });
-  };
-
-  results.forEach((r, i) => {
-    const company = targets[i];
-    const source = {
-      companyId: company.id,
-      companyName: company.name,
-      atsType: company.atsType,
-    };
-    if (r.status === "fulfilled") {
-      addSource({ ...source, status: "ok", jobCount: r.value.length }, r.value);
-    } else {
-      addSource(
-        {
-          ...source,
-          status: "failed",
-          jobCount: 0,
-          message: (r.reason as Error)?.message ?? "unknown error",
-        },
-        []
-      );
-    }
   });
 
-  if (externalResult) addSource(externalResult.status, externalResult.jobs);
+  if (includeExternalLeads && !adzunaKeys) {
+    sourceStatuses.push({
+      ...ADZUNA_SOURCE,
+      status: "external-disabled",
+      jobCount: 0,
+      message: "External leads are off on this site.",
+    });
+  }
 
   const dedupedJobs = dedupeJobs(jobs);
 
@@ -1006,28 +1176,52 @@ async function fetchAllJobs(
     failedSources.length === attemptedSources.length;
 
   // An empty result is trustworthy only when at least one attempted source
-  // actually responded. If every attempted source failed, return an error so
+  // actually responded and none was turned down. Otherwise return an error so
   // clients keep their previous jobs rather than replacing them with an empty
   // outage payload.
-  const isError = dedupedJobs.length === 0 && allAttemptedSourcesFailed;
+  const isError =
+    dedupedJobs.length === 0 && (allAttemptedSourcesFailed || boardsRefused);
   const isDegraded = failedSources.length > 0 && !isError;
-  // Every source failed and the jobs all come from last good copies, so the
-  // list carries the date of the newest of those copies.
-  const isStale = allAttemptedSourcesFailed && !isError;
+  const isStale = needsQuickRetry && !isError;
 
   return {
-    body: {
-      jobs: dedupedJobs,
-      fetchedAt: isStale
-        ? new Date(Math.max(...recoveredAt)).toISOString()
-        : fetchedAt,
-      errors,
-      companiesRequested: targets.map((target) => target.id),
-      sourceStatuses,
+    result: {
+      body: {
+        jobs: dedupedJobs,
+        // One failed board has its own notice and does not date the whole list.
+        fetchedAt: new Date(
+          isStale ? Math.min(oldestAnswer, oldestStandIn) : oldestAnswer
+        ).toISOString(),
+        errors: isError && boardsRefused ? stillRefreshing().body.errors : errors,
+        companiesRequested: targets.map((target) => target.id),
+        sourceStatuses,
+      },
+      isError,
+      isDegraded,
+      isStale,
+      expiresAt,
     },
-    isError,
-    isDegraded,
-    isStale,
+    fetchedBoards:
+      (await allowed) &&
+      results.some(
+        (result, index) =>
+          result.status === "fulfilled" && neededIds.has(sources[index].companyId)
+      ),
+  };
+}
+
+function stillRefreshing(): MBAJobsDataResult {
+  return {
+    body: {
+      jobs: [],
+      fetchedAt: new Date().toISOString(),
+      errors: [{ companyId: "", companyName: "", message: STILL_REFRESHING }],
+      companiesRequested: [],
+      sourceStatuses: [],
+    },
+    isError: true,
+    isDegraded: false,
+    expiresAt: Date.now(),
   };
 }
 
@@ -1035,64 +1229,72 @@ function getOrFetchJobs(
   cacheKey: string,
   targets: PollableMBACompany[],
   includeExternalLeads: boolean
-): Promise<MBAJobsDataResult> {
+): JobsCacheEntry {
   const now = Date.now();
   const existing = jobsCache.get(cacheKey);
 
-  if (existing && isJobsFresh(existing, now)) {
-    return existing.promise;
+  if (existing && (existing.expiresAt === null || now < existing.expiresAt)) {
+    return existing;
   }
 
   const entry: JobsCacheEntry = {
-    promise: Promise.resolve<MBAJobsDataResult>({
-      body: {
-        jobs: [],
-        fetchedAt: "",
-        errors: [],
-        companiesRequested: [],
-        sourceStatuses: [],
-      },
-      isError: true,
-      isDegraded: false,
-    }),
-    completedAt: null,
-    value: null,
+    promise: Promise.resolve(stillRefreshing()),
+    saved: Promise.resolve(),
+    expiresAt: null,
   };
 
+  let saving: Promise<void> = Promise.resolve();
   entry.promise = (async () => {
-    await hydrateFromDurableStore();
+    if (targets.some((company) => needsFetch(company.id, now))) {
+      await readSavedCopies();
+    }
 
     // An instance with nothing in memory uses the default scan another
     // instance saved, while that scan is as recent as one of its own would
     // have to be. On 2026-12-15 every new instance scanned all 48 boards and
     // held its visitor for REFRESH_WAIT_MS with a 30 second old list saved,
-    // three of them in the same minute. The list keeps the age it was fetched
-    // at, so it is scanned again 30 minutes after that and not after this read.
+    // three of them in the same minute. The list keeps the expiry it was saved
+    // with, so it is scanned again 30 minutes after it was fetched and not
+    // after this read.
     const saved =
       cacheKey === DEFAULT_CACHE_KEY ? lastServedJobs.get(cacheKey) : undefined;
-    const savedAt = saved ? Date.parse(saved.body.fetchedAt) : NaN;
-    if (saved && !saved.isStale && Date.now() - savedAt < SUCCESS_TTL_MS) {
-      entry.value = saved;
-      entry.completedAt = savedAt;
+    if (saved && !saved.isStale && now < saved.expiresAt) {
+      entry.expiresAt = saved.expiresAt;
       return saved;
     }
 
-    const settle = async (
-      result: MBAJobsDataResult
-    ): Promise<MBAJobsDataResult> => {
-      if (result.isError) {
+    const settle = (
+      result: MBAJobsDataResult,
+      fetchedBoards: boolean
+    ): MBAJobsDataResult => {
+      if (result.isError || result.isStale) {
+        // The saved list stands in for the boards this answer has nothing for.
+        // A board that answered keeps its own roles, even when they are fewer.
         const saved = getSavedJobs(cacheKey, targets);
-        if (saved) {
+        const { jobs, sourceStatuses } = result.body;
+        const covered = new Set([
+          ...jobs.map((job) => job.companyId),
+          ...(sourceStatuses ?? [])
+            .filter((source) => source.status === "ok")
+            .map((source) => source.companyId),
+        ]);
+        const standIns = saved?.body.jobs.filter((job) => !covered.has(job.companyId)) ?? [];
+        if (saved && (result.isError || standIns.length > 0)) {
+          const merged = dedupeJobs([...jobs, ...standIns]).sort(
+            (a, b) => getPostedAtTime(b.postedAt) - getPostedAtTime(a.postedAt)
+          );
+          const served = merged.length > 0 ? merged : saved.body.jobs;
           result = {
-            ...saved,
+            ...result,
             body: {
-              ...saved.body,
-              errors: result.body.errors,
-              sourceStatuses: result.body.sourceStatuses?.map((source) => ({
+              ...result.body,
+              jobs: served,
+              fetchedAt: jobs.length > 0 && result.body.fetchedAt < saved.body.fetchedAt
+                ? result.body.fetchedAt
+                : saved.body.fetchedAt,
+              sourceStatuses: sourceStatuses?.map((source) => ({
                 ...source,
-                jobCount: saved.body.jobs.filter(
-                  (job) => job.companyId === source.companyId
-                ).length,
+                jobCount: served.filter((job) => job.companyId === source.companyId).length,
               })),
             },
             isError: false,
@@ -1101,6 +1303,7 @@ function getOrFetchJobs(
           };
         }
       }
+      entry.expiresAt = result.expiresAt;
       const status: DataDeliveryStatus = result.isError
         ? "unavailable"
         : result.isStale
@@ -1109,37 +1312,52 @@ function getOrFetchJobs(
             ? "degraded"
             : "fresh";
 
+      // The answer does not wait for the store. waitForRefresh keeps the
+      // function alive until these land.
+      const saves: Promise<void>[] = [];
+      if (fetchedBoards) {
+        // Caught here so its failure does not cut the other saves short.
+        saves.push(
+          saveSources().catch((error) => logger.error("Job board save dropped", error))
+        );
+      }
       if (!result.isError) {
         setBoundedCacheValue(lastServedJobs, cacheKey, result);
         // A stale result holds nothing new, and saving it again would reset
         // the age the saved copies are read against.
         if (cacheKey === DEFAULT_CACHE_KEY && !result.isStale) {
-          await Promise.all([
-            writeDurableJson(
-              DURABLE_SOURCES_KEY,
-              Object.fromEntries(lastGoodBySource)
-            ),
-            writeDurableJson(DURABLE_SERVED_KEY, result),
-          ]);
+          saves.push(writeDurableJson(DURABLE_SERVED_KEY, result));
         }
       }
-
-      entry.value = result;
-      entry.completedAt = Date.now();
       // Stamp the revision-ledger heartbeat with the served condition. A total
       // outage with no last-good (unavailable) served nothing, so it's skipped
       // and the last known-good heartbeat stands.
       if (status !== "unavailable") {
-        await recordRuntimeSurfaceHeartbeat("mba-jobs", {
-          fetchedAt: result.body.fetchedAt,
-          status,
-        });
+        saves.push(
+          recordRuntimeSurfaceHeartbeat("mba-jobs", {
+            fetchedAt: result.body.fetchedAt,
+            status,
+          })
+        );
       }
+      saving = withinBudget(
+        Promise.all(saves),
+        SAVE_BUDGET_MS,
+        "The store took too long."
+      ).then(
+        () => undefined,
+        (error) => logger.error("Job feed save dropped", error)
+      );
       return result;
     };
 
     try {
-      return await settle(await fetchAllJobs(targets, includeExternalLeads));
+      const { result, fetchedBoards } = await fetchAllJobs(
+        targets,
+        includeExternalLeads,
+        now
+      );
+      return settle(result, fetchedBoards);
     } catch (error) {
       const message = error instanceof Error ? error.message : "unknown error";
       const result: MBAJobsDataResult = {
@@ -1159,13 +1377,15 @@ function getOrFetchJobs(
         },
         isError: true,
         isDegraded: false,
+        expiresAt: Date.now() + ERROR_TTL_MS,
       };
-      return await settle(result);
+      return settle(result, false);
     }
   })();
+  entry.saved = entry.promise.then(() => saving);
 
   setBoundedCacheValue(jobsCache, cacheKey, entry);
-  return entry.promise;
+  return entry;
 }
 
 // A key this instance has not served yet is answered from the default scan's
@@ -1212,43 +1432,27 @@ const REFRESH_WAIT_MS = 5_000;
 async function waitForRefresh(
   cacheKey: string,
   targets: PollableMBACompany[],
-  refresh: Promise<MBAJobsDataResult>
+  refresh: JobsCacheEntry
 ): Promise<MBAJobsDataResult> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const deadline = new Promise<null>((resolve) => {
     timer = setTimeout(() => resolve(null), REFRESH_WAIT_MS);
   });
-  const result = await Promise.race([refresh, deadline]);
+  const result = await Promise.race([refresh.promise, deadline]);
   clearTimeout(timer);
-  if (result) return result;
 
   try {
-    // Keeps the serverless function alive until the refresh lands.
-    after(refresh);
+    // Keeps the serverless function alive until the refresh and its saves land.
+    after(refresh.saved);
   } catch {
     // after() throws outside a request scope (tests, scripts), where there is
     // no function to keep alive.
   }
+  if (result) return result;
 
   const served = getSavedJobs(cacheKey, targets);
   if (served) return { ...served, isDegraded: true, isStale: true };
-  return {
-    body: {
-      jobs: [],
-      fetchedAt: new Date().toISOString(),
-      errors: [
-        {
-          companyId: "",
-          companyName: "",
-          message: "The job boards are still refreshing.",
-        },
-      ],
-      companiesRequested: [],
-      sourceStatuses: [],
-    },
-    isError: true,
-    isDegraded: false,
-  };
+  return stillRefreshing();
 }
 
 export function getDefaultMBACompanyIds(): string[] {
@@ -1348,8 +1552,9 @@ export async function getMBAJobsData(
   Symbol.for("__mbaJobsCacheResetForTesting")
 ] = (): void => {
   jobsCache.clear();
+  sourceAttempts.clear();
   lastGoodBySource.clear();
   lastServedJobs.clear();
-  durableHydrationPromise = null;
+  savedCopiesRead = null;
   mbaJobsRateLimiter.reset();
 };

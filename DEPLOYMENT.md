@@ -97,7 +97,7 @@ Every reader of those two falls back to `https://isaacvazquez.com` when they are
 Runtime keys the deployed functions read:
 
 - `FINNHUB_API_KEY` for live quotes on `/api/investments/quotes`
-- `RESEND_CONTACTS_API_KEY`, or `RESEND_API_KEY` as its fallback, for `/api/newsletter/subscribe`
+- `RESEND_CONTACTS_API_KEY` and `RESEND_FROM_EMAIL` for the newsletter signup, which stays off without both
 
 Optional runtime keys:
 

@@ -19,6 +19,7 @@ Fast route reference for the current app.
 | `/dashboards` | `src/app/dashboards/page.tsx` | Async server page -> `Catalog97Dashboards` client with the category filter and name search |
 | `/accessibility` | `src/app/accessibility/page.tsx` | Server page |
 | `/privacy` | `src/app/privacy/page.tsx` | Server page |
+| `/newsletter/confirm` | `src/app/newsletter/confirm/page.tsx` | Server page -> `NewsletterConfirm`, noindex |
 | `/writing` | `src/app/writing/page.tsx` | Server page -> `Catalog97Writing` client with search, sorting, filters, and topic links |
 | `/writing/[slug]` | `src/app/writing/[slug]/page.tsx` | Async server page |
 | `/writing/topics/[topic]` | `src/app/writing/topics/[topic]/page.tsx` | Async server topic hub page |

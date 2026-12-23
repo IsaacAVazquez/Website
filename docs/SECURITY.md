@@ -30,14 +30,14 @@ Active secrets used by the running app and update scripts:
 |---|---|
 | `FOOTBALL_DATA_API_TOKEN` | football-data.org token used by football snapshot scripts. |
 | `FINNHUB_API_KEY` | Quote endpoint behind `/api/investments/quotes`. |
-| `RESEND_CONTACTS_API_KEY` | Contact-management key that `/api/newsletter/subscribe` reads first when it creates a newsletter contact. |
-| `RESEND_API_KEY` | Fallback key for contact creation on the public newsletter signup when `RESEND_CONTACTS_API_KEY` is unset. |
+| `RESEND_CONTACTS_API_KEY` | Full access Resend key that sends the newsletter confirmation email and creates the contact. The key that encrypts confirmation links is derived from it, so replacing it voids the links already sent. |
 | `NETLIFY_AUTH_TOKEN` | GitHub Actions secret that `publish-data.yml` uses to build and deploy production and to check the published deploy. |
 | `PRODUCTION_DATA_REVISION_URL` | Optional GitHub Actions secret that replaces the default ledger URL `publish-data.yml` polls after a deploy. Its value is a URL. |
 | `BART_API_KEY` | Optional BART key read by `src/lib/bayAreaTransitData.ts` and the transit refresh. Without it the code uses BART's published demo key. |
 | `SPACEDEVS_API_TOKEN` | Optional Launch Library 2 token for `src/lib/spacexData.ts` and the SpaceX snapshot builders. |
 | `THE_ODDS_API_KEY` / `API_FOOTBALL_KEY` | Score pools provider keys read by `scripts/buildScorePoolsSnapshot.ts`. |
-| `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` | Optional Adzuna credentials for external job leads in `src/lib/mbaJobsServer.ts`. |
+| `ADZUNA_APP_ID` / `ADZUNA_APP_KEY` | Optional Adzuna credentials for external job leads in `src/lib/mbaJobsServer.ts`. Every visitor shares one search per half hour, which `src/lib/sharedBudget.ts` enforces across server instances. |
+| `RESEND_FROM_EMAIL` | Sender of the newsletter confirmation email. The signup is off without it. |
 | `RESEND_NEWSLETTER_SEGMENT_ID` | Optional Resend segment used to keep public newsletter signups grouped separately. |
 | `GOOGLE_SITE_VERIFICATION` | Optional; surfaced in metadata for Search Console verification. |
 | `SITE_URL` / `NEXT_PUBLIC_SITE_URL` | Canonical site URL for SEO and absolute links. |
@@ -53,7 +53,7 @@ Rotation guidance:
 
 ### Public, read-only endpoints
 
-These power the live UI. Most send cache headers on success, while `/api/data-revisions` answers `no-store` because the publish check reads it. Three are rate-limited per client, namely `/api/fantasy-data`, `/api/investments/quotes`, and `/api/mba-jobs`. None of the routes below may echo a secret in an error response:
+These power the live UI. Most send cache headers on success, while `/api/data-revisions` answers `no-store` because the publish check reads it. `/api/search`, `/api/fantasy-data`, `/api/investments/quotes`, `/api/mba-jobs`, and the two `/api/flights` routes are rate-limited per client, and calls to Finnhub, Adzuna, and adsb.lol also spend a budget every server instance shares (`src/lib/sharedBudget.ts`). None of the routes below may echo a secret in an error response:
 
 - `/api/search`
 - `/api/rss`
@@ -79,7 +79,7 @@ These power the live UI. Most send cache headers on success, while `/api/data-re
 
 ### Public, side-effect endpoints
 
-- `/api/newsletter/subscribe` creates a Resend contact from the public newsletter form. It allows five attempts per client IP an hour, answers a filled `company` honeypot field with a silent success, and validates that the parsed JSON payload is a non-null, non-array object before inspecting fields, returning HTTP 400 for malformed input.
+- `/api/newsletter/subscribe` emails a confirmation link and creates no contact, and `/api/newsletter/confirm` creates one only from a valid link. Both refuse anything but JSON and any `Origin` other than the site's own. The signup allows five attempts per client IP an hour, and in a day five tries at an email per client IP, two emails per inbox, and 50 emails for the whole site, counted across function instances by `src/lib/sharedBudget.ts`, and a filled `company` honeypot field gets a silent success. `docs/EMAIL_DELIVERY.md` describes the link, the limits, and what they leave open.
 - `/api/job-search` is strictly development-only. It answers only when `NODE_ENV` is `development` and the server came from plain `npm run dev`, whose launcher binds to `localhost` and sets `JOB_SEARCH_PRIVATE_SYNC=1`, and it also requires a loopback Host header and, when one is sent, a matching Origin. It returns 404 in production and in every other case. It accesses only the gitignored `private/job-search/` directory to sync personal application and candidate state with local files, ensuring private job search data is never exposed in deployed builds.
 
 Every per-client rate limit comes from `src/lib/rateLimit.ts`, which keeps its counts in memory inside each function instance, so a limit starts over when Netlify starts a new instance and is not shared between instances.

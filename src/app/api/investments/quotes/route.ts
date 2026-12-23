@@ -15,12 +15,11 @@ import {
 import { logger } from "@/lib/logger";
 import { buildQueryCacheHeaders, NO_STORE_HEADERS } from "@/lib/apiCacheHeaders";
 
-const RATE_LIMITED_ERROR =
-  "Live price is temporarily unavailable right now. Try again in a few minutes.";
 const INVALID_SYMBOL_ERROR = "This symbol is not eligible for live pricing.";
 const MAX_SYMBOLS_PER_REQUEST = 25;
 const SUCCESS_CACHE_HEADERS = buildQueryCacheHeaders(
-  "public, max-age=30, stale-while-revalidate=60"
+  "public, max-age=30, stale-while-revalidate=60",
+  ["symbols"]
 );
 
 /**
@@ -31,8 +30,11 @@ const SUCCESS_CACHE_HEADERS = buildQueryCacheHeaders(
  *  - Dedicated per-IP limit (7 req/min) for market-data fan-out
  *  - Allowlist of curated symbols (public/data/investments/index.json)
  *  - Caps to 25 symbols per request
+ *  - Quote cache and per-minute provider budget shared by every instance;
+ *    past the budget, saved quotes marked `isFallback`
  *  - Stops provider fan-out after a six-second route budget
- *  - Caches successful responses 30s + 60s SWR; errors get no-store
+ *  - Caches successful responses 30s + 60s SWR; errors and quotes
+ *    served past the provider budget get no-store
  *
  * GET /api/investments/quotes?symbols=AAPL,MSFT
  */
@@ -96,12 +98,13 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    const validQuotes = await fetchQuotesWithConcurrency(validSymbols);
+    const { quotes: validQuotes, rateLimited } = await fetchQuotesWithConcurrency(
+      validSymbols,
+      undefined,
+      clientIp
+    );
     const failedQuotes = validQuotes.filter((quote) => quote.error);
     const allFailed = failedQuotes.length === validQuotes.length;
-    const rateLimited = failedQuotes.some(
-      (quote) => quote.error === RATE_LIMITED_ERROR
-    );
     const quotes = [...validQuotes, ...invalidQuotes];
 
     return NextResponse.json(
@@ -114,7 +117,7 @@ export async function GET(request: NextRequest) {
       {
         status: allFailed ? 503 : 200,
         headers:
-          failedQuotes.length > 0 || invalidQuotes.length > 0
+          rateLimited || failedQuotes.length > 0 || invalidQuotes.length > 0
             ? NO_STORE_HEADERS
             : SUCCESS_CACHE_HEADERS,
       }

@@ -4,6 +4,7 @@ import {
   getNbaSummarySnapshot,
   getNbaTeamSnapshot,
 } from "@/lib/nbaSnapshot";
+import { normalizeHexColor } from "@/lib/hexColor";
 import { constructMetadata, freeApplicationOffer, generateBreadcrumbStructuredData } from "@/lib/seo";
 import { NbaClient } from "./nba-client";
 import { buildTeamAliasMap, normalizeState, resolveDefaultState } from "./nba-state.core";
@@ -33,13 +34,12 @@ export default async function NbaPage({ searchParams }: NbaPageProps) {
   );
   const summary = await getNbaSummarySnapshot();
   const initialTeamSnapshot = await getNbaTeamSnapshot(initialState.team).catch(() => null);
-  // Team colours live only on the per-team snapshots (hex without "#"), not
+  // Team colours live only on the per-team snapshots (some without "#"), not
   // on the lean `summary` the client renders from, so the server builds the
   // small lookup once here.
   const teamColors: Record<string, string | null> = {};
   for (const [teamId, teamSnapshot] of Object.entries(nbaSnapshot.teamSnapshots)) {
-    const hex = teamSnapshot.team?.primaryColor ?? null;
-    teamColors[teamId] = hex ? `#${hex.replace(/^#/, "")}` : null;
+    teamColors[teamId] = normalizeHexColor(teamSnapshot.team?.primaryColor);
   }
   const breadcrumbs = [
     { name: "Home", url: "/" },

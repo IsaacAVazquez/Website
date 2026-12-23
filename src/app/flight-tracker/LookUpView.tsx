@@ -32,7 +32,7 @@ async function getJson<T>(url: string): Promise<T> {
 }
 const loadConditions = (airports: string) => getJson<{ conditions: Record<string, AirportConditions> }>(`/api/flights/conditions?airports=${airports}`);
 
-/** Asks every two minutes while the page is on screen, and keeps the last answer when one fails. */
+/** Asks every four minutes while the page is on screen, and keeps the last answer when one fails. */
 function useLivePosition(callsign: string | null) {
   const [state, setState] = useState<{ callsign: string; position: LivePosition | null; checkedAt: string | null; failed: boolean } | null>(null);
   useEffect(() => {
@@ -51,7 +51,7 @@ function useLivePosition(callsign: string | null) {
       }
     };
     void check();
-    const timer = window.setInterval(() => { if (worthAsking) void check(); }, 120_000);
+    const timer = window.setInterval(() => { if (worthAsking) void check(); }, 240_000);
     document.addEventListener("visibilitychange", check);
     return () => {
       live = false;
@@ -71,12 +71,14 @@ const isOnLeg = (plane: LivePosition, from: Airport, to: Airport) =>
 
 function LiveLine({ live, code, from, to }: { live: ReturnType<typeof useLivePosition>; code: string; from: Airport | null; to: Airport | null }) {
   if (!live) return <p>Checking whether {code} is in the air.</p>;
-  if (live.failed && !live.checkedAt) return <p>The position feed isn&apos;t answering right now, so I can&apos;t tell whether {code} is in the air. This page tries again every two minutes.</p>;
+  if (live.failed && !live.checkedAt) return <p>The position feed isn&apos;t answering right now, so I can&apos;t tell whether {code} is in the air. This page tries again every four minutes.</p>;
   const { position } = live;
   if (!position) return <p>No receiver is picking up {code} right now, so it is either not flying or out of range.</p>;
   const astray = from && to && !isOnLeg(position, from, to);
   const remaining = to && !astray ? greatCircleMiles(position, to) : null;
   const mph = position.speed === null ? null : position.speed * 1.15078;
+  // tz-local: the answer is fetched in the browser, so the server never prints this time.
+  const asOf = live.checkedAt ? new Date(live.checkedAt).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }) : null;
   // A plane climbing out is at half its cruising speed, which would double the time left.
   const steady = mph !== null && mph > 150 && ((position.altitude ?? 0) >= 18_000 || (remaining !== null && remaining < 100));
   return (
@@ -87,6 +89,7 @@ function LiveLine({ live, code, from, to }: { live: ReturnType<typeof useLivePos
       {position.altitude !== null && remaining !== null && to ? ` It has ${count(remaining, "mile")} left to ${to.city || to.name}${steady ? `, about ${duration((remaining / (mph as number)) * 60)} at this speed in a straight line` : ""}.` : ""}
       {astray ? ` It isn't near the route from ${from.code} to ${to.code}, so it is probably on another leg of the same number.` : ""}
       {position.tail ? ` The plane is ${position.tail}${position.type ? `, ${/^[AE]/.test(AIRCRAFT_NAMES[position.type] ?? position.type) ? "an" : "a"} ${AIRCRAFT_NAMES[position.type] ?? position.type}` : ""}.` : ""}
+      {asOf ? ` That is as of ${asOf} your time.` : ""}
       {live.failed ? " The last check failed, so this is the position from the one before." : ""}
     </p>
   );

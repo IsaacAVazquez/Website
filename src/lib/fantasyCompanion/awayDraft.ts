@@ -1,4 +1,5 @@
 import { countRedraftStartingSlots } from "@/lib/redraftLineup";
+import { escapeCsvValue } from "@/lib/utils";
 import type { Player, RedraftLineupSettings } from "@/types";
 import { redraftSourceRank } from "./recommendations";
 
@@ -155,7 +156,7 @@ export function formatAwayDraftPlan(plan: AwayDraftPlan): string {
   const queue = plan.queue
     .map(
       ({ player, rank }) =>
-        `${rank}\t${player.name}\t${player.position}\t${player.team}`
+        [rank, player.name, player.position, player.team].map(escapeCsvValue).join("\t")
     )
     .join("\n");
 

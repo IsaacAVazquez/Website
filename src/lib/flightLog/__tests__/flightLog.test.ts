@@ -4,6 +4,7 @@ import { packMonth, packSummary, summarize, unpackMonth, unpackSummary, type Fli
 import { decodeLog, describeDelay, fromRecord, makeFlight, mergeFlights } from "../log";
 import { parseFlightCode, type Reference } from "../reference";
 import { computeStats, greatCircleMiles, measure, scheduledMinutes } from "../stats";
+import { formulaCells } from "@/lib/__tests__/fixtures/spreadsheetCells";
 
 const airport = (code: string, city: string, country: string, lat: number, lon: number, tz: string) =>
   [code, { code, name: city, city, country, lat, lon, tz, icao: `K${code}` }] as const;
@@ -204,6 +205,30 @@ describe("imports", () => {
       makeFlight({ date: "2020-01-01", from: "HND", to: "SFO" }),
     ];
     expect(importCsv(exportCsv(log), reference)).toEqual({ format: "Flight Tracker", flights: log, skipped: [] });
+  });
+
+  it("exports no formula cells and still reads them back unchanged", () => {
+    const notes = [
+      '=HYPERLINK("https://example.com","x")', "'=already quoted", "''-twice", '"=in quotes"', '"Great" flight', "- window seat",
+      "+1 415 555 0100", "Fine;=1+1;x", 'Fine;"=1+1', "Line one\n=1+1\r\n@x", "Tab\t=1+1", "; =1+1", "＝1+1", "It's fine; 'really'",
+    ];
+    const log = notes.map((note, i) => ({
+      ...fromRecord(record({ number: i + 1, operator: "=OP", tail: "@N1" }), { name: "-Boeing;=1", built: 2012 }),
+      seat: "+12A", cabin: "=Economy", reason: "-Leisure", notes: note,
+    }));
+    const csv = exportCsv(log);
+
+    expect(formulaCells(csv)).toEqual([]);
+    // The departure delay is a number and stays one.
+    expect(csv).toContain(",335,-3,20,weather,");
+    expect(importCsv(csv, reference)).toEqual({ format: "Flight Tracker", flights: log, skipped: [] });
+  });
+
+  it("keeps an apostrophe another app's export really has", () => {
+    const flighty = importCsv(`${flightyHeader}\n2025-01-01,SAS,501,CPH,LHR,,,,,false,,,,,,,,,,,,,,,,,'=1+1\n`, reference);
+    expect(flighty?.flights[0].notes).toBe("'=1+1");
+    const radar = importCsv("Date,Flight number,From,To,Dep time,Airline,Note\n2023-07-04,UA1741,SFO,JFK,08:00:00,UA,'=1+1\n", reference);
+    expect(radar?.flights[0].notes).toBe("'=1+1");
   });
 
   it("refuses a file that is none of these", () => {

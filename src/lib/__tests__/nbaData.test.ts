@@ -733,7 +733,7 @@ describe("getNbaTeamSnapshot", () => {
     expect(snapshot.team?.id).toBe("lal");
     expect(snapshot.team?.name).toBe("Los Angeles Lakers");
     expect(snapshot.team?.conference).toBe("west");
-    expect(snapshot.team?.primaryColor).toBe("552583");
+    expect(snapshot.team?.primaryColor).toBe("#552583");
 
     // Fixtures: two finished (newest first), one upcoming.
     expect(snapshot.recentFixtures.map((f) => f.id)).toEqual(["past-2", "past-1"]);
@@ -744,6 +744,26 @@ describe("getNbaTeamSnapshot", () => {
     expect(snapshot.form.losses).toBe(1);
     expect(snapshot.form.sequence).toHaveLength(2);
     expect(typeof snapshot.generatedAt).toBe("string");
+  });
+
+  it("drops a team colour that is not a six-digit hex", async () => {
+    const team = {
+      id: "13",
+      abbreviation: "LAL",
+      displayName: "Los Angeles Lakers",
+      color: "fff;position:fixed;inset:0",
+    };
+    jest.spyOn(global, "fetch").mockImplementation(
+      routeTeamFetch({
+        schedule: { team, season: { year: 2025 }, events: [] },
+        detail: { team },
+      }) as unknown as typeof fetch
+    );
+
+    const snapshot = await getNbaTeamSnapshot("lal", "west");
+
+    expect(snapshot.team?.id).toBe("lal");
+    expect(snapshot.team?.primaryColor).toBeNull();
   });
 
   it("falls back to the schedule team when the detail feed has no team", async () => {

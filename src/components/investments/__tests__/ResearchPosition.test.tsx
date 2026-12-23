@@ -47,6 +47,12 @@ describe("ResearchPosition", () => {
     expect(metric("Day P/L").className).toContain("--c97-negative");
   });
 
+  it("does not print a flat day for a saved quote", () => {
+    render(<ResearchPosition position={position({ priceSource: "saved", dayChange: 0, dayChangePercent: 0 })} />);
+    expect(metric("Market value").textContent).toBe("$2,500");
+    expect(metric("Day P/L").textContent).toBe("No live quote");
+  });
+
   it("shows the allocation bar clamped to 0–100 with an accessible label", () => {
     const { rerender } = render(<ResearchPosition position={position()} />);
     expect(screen.getByText("23.5%")).toBeInTheDocument();

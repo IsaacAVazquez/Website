@@ -23,6 +23,7 @@ const UTILITY_ROUTES = new Set([
   "/arcade",
   "/back-room/[discovery]",
   "/changelog",
+  "/newsletter/confirm",
   "/now",
   "/portfolio/[slug]",
   "/privacy",
