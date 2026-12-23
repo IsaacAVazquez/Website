@@ -81,10 +81,6 @@ export function Catalog97Header() {
         </Link>
         <Catalog97Monet />
         <Catalog97EasterEggs />
-        {/*
-          The row gap is --c97-sp-5 so wrapped rows of `.c97-microlink` hit
-          boxes (50px tall) never overlap on a phone; see `.c97-header-nav`.
-        */}
         <nav aria-label="Main" className="c97-header-nav">
           {catalog97NavLinks.map((link) => {
             const exact = pathname === link.href;
@@ -109,6 +105,8 @@ export function Catalog97Header() {
               </Link>
             );
           })}
+        </nav>
+        <div className="c97-header-tools">
           <button
             type="button"
             aria-label="Search the site (press / or Ctrl+K)"
@@ -120,7 +118,7 @@ export function Catalog97Header() {
             Search
           </button>
           <DeferredThemeToggle />
-        </nav>
+        </div>
       </div>
       {isSearchOpen ? (
         <HeaderSearchPanel onClose={() => setIsSearchOpen(false)} />

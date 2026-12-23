@@ -145,7 +145,7 @@ Four traps come with the vocabulary. The type classes and `.c97-panel` are unlay
 
 ## Typography
 
-Fonts load through `next/font` in `src/app/layout.tsx`. Newsreader, Archivo, Anton, and Great Vibes sit behind the `--c97-font-*` tokens, and Fragment Mono behind `--c97-font-mono`. Instrument Sans still loads, because Tailwind's `font-sans` names it and the root layout sets that utility on `body`. The fantasy football routes load one more file, Archivo as a variable font with its width axis, through `next/font` in `src/app/fantasy-football/layout.tsx`, and `/arcade` loads Press Start 2P and VT323 through `next/font` in its own `page.tsx`.
+Fonts load through `next/font` in `src/app/layout.tsx`. Newsreader, Archivo, Anton, and Great Vibes sit behind the `--c97-font-*` tokens, and Fragment Mono behind `--c97-font-mono`. Tailwind's `font-sans` reads `--c97-font-body`, and the root layout sets that utility on `body`. The fantasy football routes load one more file, Archivo as a variable font with its width axis, through `next/font` in `src/app/fantasy-football/layout.tsx`, and `/arcade` loads Press Start 2P and VT323 through `next/font` in its own `page.tsx`.
 
 The fluid type tokens `--text-xs` through `--text-6xl` in `globals.css` back Tailwind's `text-*` utilities. The micro sizes `--text-3xs` (10px), `--text-2xs` (11px), and `--text-1xs` (a fixed 12px) are registered in the `@theme` block, and nothing ships an arbitrary `text-[Npx]` value. Use 10px as `text-3xs`, 11px as `text-2xs`, a fixed 12px as `text-1xs`, and a label that may scale between 12 and 14px as `text-xs`. Outside a project route the Catalog 97 type classes above come first.
 

@@ -20,6 +20,8 @@ interface Catalog97SlotProps {
   surface: Extract<Surface, "stone" | "ink-vermilion" | "ink-peach">;
   /** CSS `aspect-ratio`, e.g. `"4 / 5"` for a portrait or `"3 / 2"` for a card. */
   ratio: string;
+  /** Printed on the field itself when there is no photograph, e.g. a title. */
+  children?: ReactNode;
   /** Rendered underneath the field, in the label step. */
   caption?: ReactNode;
   /**
@@ -59,6 +61,7 @@ interface Catalog97SlotProps {
 export function Catalog97Slot({
   surface,
   ratio,
+  children,
   caption,
   src,
   alt,
@@ -70,7 +73,7 @@ export function Catalog97Slot({
   const field = (
     <div
       data-c97-surface={surface}
-      className="c97-slot"
+      className={!src && children ? "c97-slot c97-slot-titled" : "c97-slot"}
       style={{ aspectRatio: ratio }}
     >
       {src ? (
@@ -84,7 +87,10 @@ export function Catalog97Slot({
         />
       ) : (
         // No print yet, so the field prints as a flat ink with a halftone ramp.
-        <span className="c97-halftone c97-halftone-corner" aria-hidden="true" />
+        <>
+          <span className="c97-halftone c97-halftone-corner" aria-hidden="true" />
+          {children}
+        </>
       )}
     </div>
   );

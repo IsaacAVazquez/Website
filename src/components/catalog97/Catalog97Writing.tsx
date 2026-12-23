@@ -61,7 +61,8 @@ const FEATURED_SIZES =
  * exists for posts too abstract to photograph. That card is built for link
  * unfurls at a fixed 1200x630 with type baked into it, so dropping it into a
  * 3:2 field would crop the type and read as a screenshot of a share preview
- * rather than as photography. Those keep the flat field the design specifies.
+ * rather than as photography. Those print their title on the flat field, so the
+ * plate at the top of the page is never blank.
  */
 function featuredCover(post: WritingIndexPost): string | undefined {
   return post.coverImage?.startsWith("/images/") ? post.coverImage : undefined;
@@ -264,39 +265,27 @@ export function Catalog97Writing({
               gap: "var(--c97-sp-5)",
             }}
           >
-            {featured.map((post, index) => (
-              <article key={post.slug}>
-                <Catalog97Slot
-                  surface={FEATURED_FIELDS[index % FEATURED_FIELDS.length]}
-                  ratio="3 / 2"
-                  src={featuredCover(post)}
-                  alt={post.coverImageAlt ?? post.title}
-                  sizes={FEATURED_SIZES}
-                  priority={index === 0}
-                  offset
-                />
-                <p
-                  className="c97-kicker"
-                  style={{ marginTop: "var(--c97-sp-2)" }}
-                >
-                  Featured · {dayMonthYear(post.publishedAt)}
-                </p>
-                {/*
-                  --c97-fs-h2 rather than h3. The featured pair and the archive
-                  rows were both drawing at --c97-fs-h3, so the two tiers of
-                  this route were typographically identical and the whole
-                  distinction rested on the image slot and the "Featured"
-                  kicker. The band comment above says these two are the ones to
-                  hand someone first, and now the type says so too. It also puts
-                  every h2 on the route at one size, which is the same thing
-                  /portfolio settled on.
-                */}
+            {featured.map((post, index) => {
+              const cover = featuredCover(post);
+              /*
+              --c97-fs-h2 rather than h3. The featured pair and the archive
+              rows were both drawing at --c97-fs-h3, so the two tiers of
+              this route were typographically identical and the whole
+              distinction rested on the image slot and the "Featured"
+              kicker. The band comment above says these two are the ones to
+              hand someone first, and now the type says so too. It also puts
+              every h2 on the route at one size, which is the same thing
+              /portfolio settled on.
+            */
+              const title = (
                 <h2
                   className="c97-serif c97-h2"
                   style={{
-                    marginTop: "var(--c97-sp-1)",
-                    color: "var(--c97-ink-2)",
-                    maxWidth: "var(--c97-measure-tight)",
+                    position: "relative",
+                    marginTop: cover ? "var(--c97-sp-1)" : 0,
+                    color: cover ? "var(--c97-ink-2)" : "var(--c97-ink)",
+                    fontSize: cover ? undefined : "var(--c97-fs-h1)",
+                    maxWidth: cover ? "var(--c97-measure-tight)" : undefined,
                   }}
                 >
                   <Link
@@ -306,6 +295,27 @@ export function Catalog97Writing({
                     {post.title}
                   </Link>
                 </h2>
+              );
+              return (
+              <article key={post.slug}>
+                <Catalog97Slot
+                  surface={FEATURED_FIELDS[index % FEATURED_FIELDS.length]}
+                  ratio="3 / 2"
+                  src={cover}
+                  alt={post.coverImageAlt ?? post.title}
+                  sizes={FEATURED_SIZES}
+                  priority={index === 0}
+                  offset
+                >
+                  {title}
+                </Catalog97Slot>
+                <p
+                  className="c97-kicker"
+                  style={{ marginTop: "var(--c97-sp-2)" }}
+                >
+                  Featured · {dayMonthYear(post.publishedAt)}
+                </p>
+                {cover ? title : null}
                 <p
                   className="c97-prose"
                   style={{
@@ -323,7 +333,8 @@ export function Catalog97Writing({
                   <span>{post.category}</span>
                 </p>
               </article>
-            ))}
+              );
+            })}
           </div>
         </section>
       ) : null}
@@ -468,17 +479,6 @@ export function Catalog97Writing({
               className="c97-category-links"
               role="group"
               aria-label="Filter articles"
-              /*
-                Row gap sp-5, not sp-3. `.c97-microlink` hit boxes are 50px tall,
-                and sp-3 clamps to 22px on a phone, which puts wrapped rows 39px
-                apart and overlaps them. This list is the longest of the three
-                filter rows, so it wraps at every width. Keep the two axes separate.
-              */
-              style={{
-                columnGap: "var(--c97-sp-3)",
-                rowGap: "var(--c97-sp-5)",
-                flexWrap: "wrap",
-              }}
             >
               {tabs.map((tab) => {
                 const selected = tab.id === active;
@@ -499,7 +499,7 @@ export function Catalog97Writing({
                       cursor: "pointer",
                       display: "inline-flex",
                       alignItems: "baseline",
-                      gap: "var(--c97-sp-1)",
+                      gap: "var(--c97-sp-0)",
                       // Unselected buttons take the microlink's label colour
                       // and its hover.
                       color: selected ? "var(--c97-ink)" : undefined,
