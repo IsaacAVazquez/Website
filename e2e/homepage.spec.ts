@@ -41,8 +41,11 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
 
+    // Home drops out of the phone row, since the wordmark above goes there.
     const navigation = page.getByRole('navigation', { name: 'Main' })
-    await expect(navigation.getByRole('link')).toHaveText(NAV_LABELS)
+    await expect(navigation.getByRole('link')).toHaveText(
+      NAV_LABELS.filter((label) => label !== 'Home')
+    )
     await expect(navigation.getByRole('link', { name: 'Work' })).toBeVisible()
   })
 
@@ -102,11 +105,11 @@ test.describe('Homepage', () => {
     await page.setViewportSize({ width: 320, height: 844 })
     await page.goto('/')
 
-    const navigation = page.getByRole('navigation', { name: 'Main' })
-    await expect(navigation.getByRole('button', { name: /search the site/i })).toBeVisible()
-    await expect(navigation.getByRole('button', { name: /theme:/i })).toBeVisible()
+    const header = page.getByRole('banner')
+    await expect(header.getByRole('button', { name: /search the site/i })).toBeVisible()
+    await expect(header.getByRole('button', { name: /theme:/i })).toBeVisible()
 
-    const controls = navigation.locator('a, button')
+    const controls = header.locator('a, button')
     const boxes = await controls.evaluateAll((elements) =>
       elements.map((element) => {
         const rect = element.getBoundingClientRect()

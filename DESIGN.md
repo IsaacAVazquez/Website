@@ -29,13 +29,13 @@ typography:
     fontFamily: 'Anton, Impact, "Arial Narrow", sans-serif'
     fontSize: "clamp(44px, 7.4vw, 112px)"
     fontWeight: 400
-    lineHeight: 0.92
+    lineHeight: 1.04
     letterSpacing: "0.01em"
   poster-sm:
     fontFamily: 'Anton, Impact, "Arial Narrow", sans-serif'
     fontSize: "clamp(30px, 4vw, 56px)"
     fontWeight: 400
-    lineHeight: 0.92
+    lineHeight: 1.04
     letterSpacing: "0.01em"
   display:
     fontFamily: 'Newsreader, Georgia, "Times New Roman", serif'
@@ -179,7 +179,7 @@ A six-step categorical chart ramp (`--c97-chart-1` through `--c97-chart-6`) live
 
 ## Typography
 
-Catalog 97 draws on four faces. Anton sets poster type, Newsreader sets every other heading and named title, Archivo stands in for Helvetica Neue as the body face, and Fragment Mono carries readouts and code. Great Vibes, standing in for Snell Roundhand, is reserved for the single script wordmark in the footer. All five load through `next/font` in `src/app/layout.tsx`; Instrument Sans also still loads, held over from the Working Instrument, because Tailwind's `font-sans` utility names it and the root layout sets that class on `body`.
+Catalog 97 draws on four faces. Anton sets poster type, Newsreader sets every other heading and named title, Archivo stands in for Helvetica Neue as the body face, and Fragment Mono carries readouts and code. Great Vibes, standing in for Snell Roundhand, is reserved for the single script wordmark in the footer. All five load through `next/font` in `src/app/layout.tsx`, and Tailwind's `font-sans` utility reads the body face, `--c97-font-body`.
 
 The scale is nine frozen steps, plus the two print shop sizes:
 

@@ -1099,6 +1099,15 @@ body {
  * The flat Stone or Vermilion field stays painted underneath: while the image is
  * decoding, or if it fails, the band keeps its color rather than showing a gap.
  */
+/*
+ * A plate that prints its title in place of a photograph. It keeps the slot's
+ * ratio and grows past it when a long title needs the room.
+ */
+.c97-slot-titled {
+  overflow: visible;
+  padding: var(--c97-sp-3);
+}
+
 .c97-slot-img {
   object-fit: cover;
   filter: saturate(0.82) sepia(0.14) contrast(0.96) brightness(1.02);
@@ -1236,8 +1245,16 @@ a.c97-link-heading {
     display: none;
   }
 
+  /*
+   * Each button is a `.c97-microlink`, so its hit box overhangs the label by
+   * the two touch constants. Gaps of twice those set the boxes edge to edge
+   * with no overlap at any width, and the nine Dashboards filters fit on one
+   * line of the 1080px shell.
+   */
   .c97-category-links {
     display: flex;
+    flex-wrap: wrap;
+    gap: calc(2 * var(--c97-touch-y)) calc(2 * var(--c97-touch-x));
   }
 }
 
@@ -2489,7 +2506,11 @@ ol.c97-list {
   font-family: var(--c97-font-poster);
   font-weight: 400;
   text-transform: uppercase;
-  line-height: 0.92;
+  /*
+   * Anton's caps stand 0.867em tall, its comma hangs 0.115em, and the offset
+   * adds 0.035em, so anything under 1.02 prints a comma into the line below.
+   */
+  line-height: 1.04;
   letter-spacing: 0.01em;
   color: var(--c97-ink);
   text-shadow: 0.045em 0.035em 0 var(--c97-overprint);
@@ -2639,7 +2660,7 @@ ol.c97-list {
 .c97-header {
   position: relative;
   z-index: 2;
-  padding: var(--c97-sp-3) var(--c97-gutter) var(--c97-sp-4);
+  padding: var(--c97-sp-2) var(--c97-gutter) var(--c97-sp-3);
 }
 
 /*
@@ -2692,14 +2713,14 @@ ol.c97-list {
 }
 
 /*
- * Row gap --c97-sp-4 so the active link's ink block, which fills the link's
- * 44px tap area, clears the wordmark when the nav wraps under it on a phone.
+ * A link's tap area reaches --c97-touch-y above its label, and the row gap is
+ * one hairline step past that, so the nav's boxes clear the wordmark's and the
+ * search button's when the nav sits under them.
  */
 .c97-header-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--c97-sp-4) var(--c97-sp-2);
+  gap: calc(var(--c97-touch-y) + var(--c97-sp-0)) var(--c97-sp-3);
   flex-wrap: wrap;
 }
 
@@ -2904,17 +2925,78 @@ ol.c97-list {
 }
 
 /*
- * Row gap --c97-sp-5: at 390 the links wrap, and each `.c97-microlink` hit box
- * is 50px tall, so a smaller row gap overlaps the rows and mis-taps. Column gap
- * --c97-sp-3 for the same reason sideways: each hit box overhangs its label by
- * 8px a side, so anything under 16px overlaps neighbours at 320.
+ * Each link's hit box overhangs its label by --c97-touch-y above and below, so
+ * a row gap of twice that sets wrapped rows edge to edge with no overlap. The
+ * column gap has to clear --c97-touch-x on both sides the same way.
  */
-.c97-header-nav {
+.c97-header-nav,
+.c97-header-tools {
   display: flex;
   align-items: center;
   column-gap: var(--c97-sp-3);
-  row-gap: var(--c97-sp-5);
+  row-gap: calc(2 * var(--c97-touch-y));
+}
+
+.c97-header-nav {
   flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+
+/* Under 1024px the links take their own row, below the wordmark and the tools. */
+@media (max-width: 1023px) {
+  .c97-header-nav {
+    order: 1;
+    flex: 1 0 100%;
+  }
+
+  .c97-header-tools {
+    margin-inline-start: auto;
+  }
+
+  /* 9px takes the 26px wordmark to a 44px target without reaching the nav. */
+  .c97-header-brand {
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+}
+
+/*
+ * On a phone the six page links share one row. Home drops out, since the
+ * wordmark above goes there, and the labels print in sentence case at the small
+ * step, which is narrower than the 11px caps and easier to read, so the row
+ * fits from 360px up. Narrower than that, or with larger text, it wraps.
+ */
+@media (max-width: 727px) {
+  .c97-header-nav {
+    justify-content: space-between;
+    column-gap: 6px;
+  }
+
+  .c97-header-tools {
+    column-gap: var(--c97-sp-2);
+  }
+
+  .c97-header-nav .c97-header-link {
+    padding-inline: 3px;
+    margin-inline: -3px;
+  }
+
+  .c97-header-link,
+  .c97-header-util {
+    font-size: var(--c97-fs-small);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  /* The 13px label needs less padding for its 44px, and stays off the row below. */
+  .c97-header-util {
+    padding-block: 12px;
+    margin-block: -12px;
+  }
+
+  .c97-header-nav .c97-header-link[href="/"] {
+    display: none;
+  }
 }
 
 .c97-header-link {
@@ -2940,15 +3022,15 @@ ol.c97-list {
 }
 
 /*
- * The theme toggle ends the nav and is a 44px hit box around a 20px glyph, so
+ * The theme toggle ends the row and is a 44px hit box around a 20px glyph, so
  * it gives back the glyph's side inset and the icon lands on the column's
  * right edge, the way `.c97-microlink` sets text on it.
  */
-.c97-header-nav > :last-child {
+.c97-header-tools > :last-child {
   margin-inline-end: calc((20px - 44px) / 2);
 }
 
-.c97-header-nav > :last-child:hover {
+.c97-header-tools > :last-child:hover {
   background: var(--c97-overlay);
 }
 

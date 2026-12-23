@@ -60,7 +60,7 @@ A simple comparison can easily mislead. At Juno, a simple comparison made one-on
 ### Agentic AI in Plain English: What It Is and Why Product Managers Should Care
 
 - URL: https://isaacvazquez.com/writing/agentic-ai-explained-for-product-managers
-- Published: 2026-04-08
+- Published: 2026-04-10
 - Topic: Agentic AI
 - Excerpt: I use agentic AI to mean systems that take a goal, plan intermediate steps, use tools, and continue until a task is done. Those abilities change how I think about permissions, failure handling, and product evaluation.
 
@@ -146,7 +146,7 @@ If you want the pieces that sit around this framework, [Agentic AI in Plain Engl
 ### What an AI Agent Actually Costs in Production, From Someone Who Pays the Bills
 
 - URL: https://isaacvazquez.com/writing/what-an-ai-agent-actually-costs-in-production
-- Published: 2026-05-14
+- Published: 2026-06-10
 - Topic: Agentic AI
 - Excerpt: An AI agent makes repeated model calls as it works through a task, so its cost depends on the number of steps, the context carried into each call, and retries. I look at those costs per completed task, along with caching and limits on how long a run can continue.
 
@@ -178,7 +178,7 @@ For the model-selection side of that decision, [Reasoning Model Economics](/writ
 ### Context Engineering Is What Prompt Engineering Wanted to Be
 
 - URL: https://isaacvazquez.com/writing/context-engineering-replacing-prompt-engineering
-- Published: 2026-03-12
+- Published: 2026-06-10
 - Topic: Agentic AI
 - Excerpt: Context engineering is deciding what information a model sees when it answers, from retrieved documents to tool results and task history. I think selection, compression, freshness, and source authority matter more than most prompt wording changes.
 
@@ -545,7 +545,7 @@ For more on building products around financial decisions specifically, [Building
 ### Building the Pulse Dashboards as One Product System, Not a Pile of Pages
 
 - URL: https://isaacvazquez.com/writing/building-the-pulse-dashboard-family
-- Published: 2026-06-16
+- Published: 2026-06-18
 - Topic: Product Design
 - Excerpt: I built the Pulse dashboards as a single product family with a shared interaction model and domain-specific framing, so each new surface is faster to ship and easier to learn.
 
@@ -621,7 +621,7 @@ You can explore the full experience at [News Pulse Dashboard](/news-pulse). The 
 ### Building a GitHub Trending Dashboard That Is Not Just a Leaderboard
 
 - URL: https://isaacvazquez.com/writing/building-a-github-trending-dashboard
-- Published: 2026-06-11
+- Published: 2026-06-18
 - Topic: Developer Tools
 - Excerpt: I built GitHub Trending Pulse to turn GitHub Search data into a daily snapshot across languages, topics, and weekly star movement, instead of treating trending as a static list.
 
@@ -659,7 +659,7 @@ You can explore the full thing at [GitHub Trending Pulse](/github-trending-pulse
 ### Building a BART Dashboard That Answers One Question: Is a Train Coming?
 
 - URL: https://isaacvazquez.com/writing/building-a-bart-transit-dashboard
-- Published: 2026-06-15
+- Published: 2026-06-18
 - Topic: Civic Data
 - Excerpt: I built Bay Area Transit Pulse to put the line map, per-station departures, and service alerts on one screen instead of three separate apps. Here is the build.
 

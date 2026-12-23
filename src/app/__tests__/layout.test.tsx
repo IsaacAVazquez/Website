@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 jest.mock("next/font/google", () => ({
   Fragment_Mono: () => ({ variable: "font-fragment-mono" }),
-  Instrument_Sans: () => ({ variable: "font-instrument-sans" }),
   // Catalog 97 stack.
   Newsreader: () => ({ variable: "font-c97-newsreader" }),
   Archivo: () => ({ variable: "font-c97-archivo" }),

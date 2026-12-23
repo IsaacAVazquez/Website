@@ -29,22 +29,12 @@ export interface Catalog97DashboardsProps {
 }
 
 /*
- * The mosaic's field cycle, one of each riso ink plus a bone rest, so no ink
- * takes more than a quarter of the 33 tiles.
- *
- * The cycle restarts inside each category run rather than running continuously
- * across the whole index. When it ran continuously it cut across the group
- * boundaries, so two adjacent tiles from different categories often shared a
- * field while one category was painted three different ways, and colour ended
- * up as the loudest signal on the page while carrying no information at all.
- * Restarting per run means the rhythm resets exactly where the heading does.
- *
- * Each run also starts one step further into the cycle than the run above it,
- * so the eight runs do not all open on the same ink. The runs do not need a
- * shared opening colour, because the heading above each one is what marks the
- * seam.
+ * One field per category, so a tile's colour says which run it belongs to. The
+ * page's two lead inks alternate with a bone rest. Until 2026-12-22 the four
+ * fields cycled tile by tile inside each run, and colour was the loudest signal
+ * on the page while carrying no information.
  */
-const TILE_SURFACES = ["ink-blue", "ink-saffron", "bone", "ink-peach"] as const;
+const CATEGORY_SURFACES = ["ink-blue", "ink-saffron", "bone"] as const;
 
 /** The riso banner printed above each category run. Decorative, so no alt. */
 const CATEGORY_BANNERS: Record<ToolCategoryId, string> = {
@@ -134,7 +124,7 @@ export function Catalog97Dashboards({
   );
 
   /*
-   * The cycle offset is pinned to each group's position in the full list, not
+   * The field is pinned to each group's position in the full list, not
    * to its position in the filtered list, so a run keeps the same colours
    * whether you are looking at all eight or at that one on its own. Filtering
    * should change what is on screen and nothing else.
@@ -252,36 +242,6 @@ export function Catalog97Dashboards({
           className="c97-shell c97-category-links"
           role="group"
           aria-label="Filter instruments by category"
-          /*
-           * Column gap sp-3, row gap sp-5, and the row wraps. All three are
-           * load-bearing and each was measured.
-           *
-           * Single row is not reachable. Nine tabs measure 970px of buttons in
-           * the 1080px shell, so the widest gap that fits them on one line is
-           * 13px, and the spacing scale is frozen with nothing between sp-1 at
-           * 10px and sp-2 at 17px.
-           *
-           * The row gap is a tap-target constraint rather than spacing.
-           * `.c97-microlink` buys its 44px target with padding plus a negative
-           * margin, so each tab's hit box is 50px tall while the text is about
-           * 17px, and the rows have to clear 50px. This was sp-3 on both axes
-           * and verified at 1440, where sp-3 is 32px and the rows sit 67px
-           * apart. That verification never covered a phone. sp-3 clamps to 22px
-           * at 320, which put the rows 39px apart and produced eight
-           * overlapping pairs on this control. sp-5 is 40px there and holds
-           * them 57px apart.
-           *
-           * Tightening the row gap is the other direction and is also wrong.
-           * sp-2 was tried at desktop and put "Lifestyle" over both "All" and
-           * "Fintech" by 15px vertically and 62px horizontally. Do not tighten
-           * this to even up the wrap, and do not collapse the two axes back
-           * into one `gap`.
-           */
-          style={{
-            columnGap: "var(--c97-sp-3)",
-            rowGap: "var(--c97-sp-5)",
-            flexWrap: "wrap",
-          }}
         >
           {tabs.map((tab) => {
             const selected = tab.id === active;
@@ -298,7 +258,7 @@ export function Catalog97Dashboards({
                   cursor: "pointer",
                   display: "inline-flex",
                   alignItems: "baseline",
-                  gap: "var(--c97-sp-1)",
+                  gap: "var(--c97-sp-0)",
                   // Unselected buttons take the microlink's label colour and its hover.
                   color: selected ? "var(--c97-ink)" : undefined,
                   // Pressed is never colour alone; this is .c97-segmented's underline.
@@ -389,9 +349,9 @@ export function Catalog97Dashboards({
                 className="c97-mosaic"
                 style={{ marginTop: "var(--c97-sp-3)" }}
               >
-                {group.tools.map((tool, index) => {
+                {group.tools.map((tool) => {
                   const surface =
-                    TILE_SURFACES[(index + cycleOffset) % TILE_SURFACES.length];
+                    CATEGORY_SURFACES[cycleOffset % CATEGORY_SURFACES.length];
                   const summary = summaries[tool.slug];
                   const readout = cardLines[tool.href];
                   // The readout is the tile's second child, so the tile's
