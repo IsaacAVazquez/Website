@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T01:30:29.160Z",
+  "generatedAt": "2026-12-23T16:45:40.853Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-23T01:30:20.911Z"
+    "generatedAt": "2026-12-23T16:45:37.960Z"
   },
   "upcomingLaunches": [
     {
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-23T01:30:25.002Z"
+    "generatedAt": "2026-12-23T16:45:39.720Z"
   }
 }
