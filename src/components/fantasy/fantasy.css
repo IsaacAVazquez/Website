@@ -165,9 +165,8 @@ html.dark .ffb-scope {
   --c97-font-poster: var(--ffb-font);
   --c97-font-numeral: var(--ffb-font);
   --c97-font-mono: var(--ffb-font);
-  /* Tailwind's font-mono and font-sans read these two. */
+  /* Tailwind's font-mono reads this, and its font-sans reads --c97-font-body. */
   --font-fragment-mono: var(--ffb-font);
-  --font-instrument-sans: var(--ffb-font);
 }
 
 /* ==========================================================================

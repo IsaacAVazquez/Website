@@ -94,3 +94,7 @@ Still open, with the options for each in the audit document:
 - Archive header says 256 pieces while the filter and status line say 258 (G1-C-005, my call)
 - "Clear search" also resets the category and length (G1-C-006, my call)
 - Archive rows print no date (G1-C-007, my call)
+
+## Featured plates, 2026-12-22
+
+A featured post with no photograph prints its title on the plate, in Newsreader at the `--c97-fs-h1` step, and the h2 moves onto the plate with it. A post with a photograph keeps the title under the picture. Before this the two newest posts showed as blank ink fields at the top of the page, and only 50 of the 265 files in `content/blog/` had a photograph that day. The generated share card still does not go in the slot, for the reason in `featuredCover`.

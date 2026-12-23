@@ -80,3 +80,9 @@ The general sweep's pine-tile focus flag on /dashboards compares the ring agains
 ### Corrected facts in this brief
 
 The scope line said the shell supplies a wordmark band, and that band was removed on 2026-08-03 when the emblem moved into the footer, so the line was corrected. Scores are recorded per route in the route briefs.
+
+## Header, 2026-12-22
+
+The header is 119px tall from 360px to 727px, where it was 210px at 390px, and 93px at 1440px, where it was 124px. Search and the theme toggle sit in `.c97-header-tools`, outside the nav. Under 1024px they share the first row with the wordmark and the links take the second. Under 728px Home drops out, since the wordmark goes there, and the labels print in sentence case at `--c97-fs-small`, which is what lets six links share one row. At 320px Contact wraps to a second row. No two tap areas overlap at any of the eleven widths measured from 320px to 1440px.
+
+Poster type sets at a line height of 1.04 everywhere. Anton's comma hangs 0.115em below the line, so at 0.92 it printed into the line under it.

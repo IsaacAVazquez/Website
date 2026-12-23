@@ -7,7 +7,7 @@ const config: Config = {
       // Fallbacks inside the var() keep .font-sans/.font-mono resolving where
       // next/font is absent.
       fontFamily: {
-        sans: ['var(--font-instrument-sans, "Instrument Sans")', "system-ui", "sans-serif"],
+        sans: ['var(--c97-font-body, "Helvetica Neue", Helvetica, var(--font-c97-archivo), Arial, sans-serif)'],
         mono: ['var(--font-fragment-mono, "Fragment Mono")', "ui-monospace", "monospace"],
       },
       fontSize: {

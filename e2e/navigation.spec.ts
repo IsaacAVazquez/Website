@@ -81,7 +81,10 @@ test.describe('Navigation', () => {
     await page.goto('/')
 
     const mobileNav = page.getByRole('navigation', { name: 'Main' })
-    await expect(mobileNav.getByRole('link', { name: 'Home' })).toBeVisible()
+    // Home drops out of the phone row, since the wordmark goes there.
+    await expect(mobileNav.getByRole('link', { name: 'Home' })).toBeHidden()
+    await expect(page.getByRole('link', { name: 'Isaac Vazquez', exact: true })).toBeVisible()
+    await expect(mobileNav.getByRole('link', { name: 'Contact' })).toBeInViewport()
     await expect(mobileNav.getByRole('link', { name: 'Writing' })).toBeVisible()
     await clickAndWaitForURL(
       page,
