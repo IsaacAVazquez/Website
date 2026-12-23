@@ -1,8 +1,8 @@
 {
   "symbol": "PH",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 22.1957,
-      "ttmPe": 41.84,
-      "marketCap": 117014940000,
-      "psRatio": 5.22,
-      "pbRatio": 7.33,
+      "ttmPe": 42.62,
+      "marketCap": 119198520000,
+      "psRatio": 5.32,
+      "pbRatio": 7.46,
       "pegRatio": 1.76
     },
     "profitability": {
@@ -6531,15 +6531,15 @@
       ]
     },
     "wacc": {
-      "wacc": 12.07,
+      "wacc": 12.1,
       "costOfEquity": 13.780000000000001,
       "costOfDebt": 0.84,
       "taxRate": 22,
-      "beta": 1.1155,
-      "marketCap": 117014940000
+      "beta": 1.1165,
+      "marketCap": 119198520000
     },
     "beta": {
-      "beta5y": 1.1155
+      "beta5y": 1.1165
     },
     "price": [
       {
@@ -8556,7 +8556,7 @@
         "high": 953.92,
         "low": 938.19,
         "close": 946.02,
-        "volume": 442200
+        "volume": 560000
       }
     ],
     "news": [
@@ -8585,19 +8585,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
-        "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
         "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
+        "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
         "type": "STORY"
       },
       {
@@ -8705,18 +8705,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 41.84,
-        "industryAvg": 25.61
+        "value": 42.62,
+        "industryAvg": 11.37
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.22,
-        "industryAvg": 3.09
+        "value": 5.32,
+        "industryAvg": 1.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.33,
-        "industryAvg": 5.58
+        "value": 7.46,
+        "industryAvg": 1.82
       },
       {
         "metric": "ROE",

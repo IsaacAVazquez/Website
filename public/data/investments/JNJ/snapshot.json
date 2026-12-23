@@ -1,8 +1,8 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 38.55,
+      "ttmPe": 38.6,
       "pegRatio": 0.45,
-      "marketCap": 611672754980,
-      "psRatio": 6.16,
-      "pbRatio": 7.5
+      "marketCap": 612443032740,
+      "psRatio": 6.17,
+      "pbRatio": 7.51
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,15 +6077,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.01,
-      "costOfEquity": 6.43,
+      "wacc": 6.02,
+      "costOfEquity": 6.4399999999999995,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1843,
-      "marketCap": 611672754980
+      "beta": 0.1811,
+      "marketCap": 612443032740
     },
     "beta": {
-      "beta5y": 0.1843
+      "beta5y": 0.1811
     },
     "price": [
       {
@@ -8213,7 +8213,7 @@
         "totalPay": 6499931
       },
       {
-        "name": "Mr. Joseph James Wolk C.P.A.",
+        "name": "Mr. Joseph James Wolk CPA",
         "title": "Executive VP & CFO",
         "age": 58,
         "yearBorn": 1967,
@@ -8252,18 +8252,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.55,
-        "industryAvg": 28.82
+        "value": 38.6,
+        "industryAvg": 28.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.16,
-        "industryAvg": 4.92
+        "value": 6.17,
+        "industryAvg": 4.91
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.5,
-        "industryAvg": 6
+        "value": 7.51,
+        "industryAvg": 5.99
       },
       {
         "metric": "ROE",

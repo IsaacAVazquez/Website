@@ -1,8 +1,8 @@
 {
   "symbol": "MS",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,9 +40,9 @@
     },
     "fundamentals": {
       "ttmEps": 12.6077,
-      "ttmPe": 13.34,
-      "marketCap": 264426120000,
-      "psRatio": 3.53,
+      "ttmPe": 13.36,
+      "marketCap": 264724800000,
+      "psRatio": 3.54,
       "pbRatio": 2.26,
       "pegRatio": 1.62
     },
@@ -6099,14 +6099,14 @@
     },
     "wacc": {
       "wacc": 7.17,
-      "costOfEquity": 14.69,
+      "costOfEquity": 14.680000000000001,
       "costOfDebt": 3.11,
       "taxRate": 23,
-      "beta": 1.2312,
-      "marketCap": 264426120000
+      "beta": 1.2309,
+      "marketCap": 264724800000
     },
     "beta": {
-      "beta5y": 1.2312
+      "beta5y": 1.2309
     },
     "price": [
       {
@@ -8192,19 +8192,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "da76727f-9f6d-37e6-99cd-6150f46cea47",
-        "title": "Ryan Reynolds’ MNTN Shares Rise 65% After $187 Million IPO",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/ryan-reynolds-mntn-shares-rise-164200595.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7b98f630-680d-374d-aa9d-38ab2c73390f",
         "title": "Traders Wager $10 Billion on Chevron-Hess Deal Beating Exxon Case",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/traders-wager-10-billion-chevron-100001931.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "da76727f-9f6d-37e6-99cd-6150f46cea47",
+        "title": "Ryan Reynolds’ MNTN Shares Rise 65% After $187 Million IPO",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/ryan-reynolds-mntn-shares-rise-164200595.html",
         "type": "STORY"
       }
     ],
@@ -8270,18 +8270,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.34,
-        "industryAvg": 13.42
+        "value": 13.36,
+        "industryAvg": 13.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.53,
-        "industryAvg": 1.87
+        "value": 3.54,
+        "industryAvg": 3.12
       },
       {
         "metric": "P/B Ratio",
         "value": 2.26,
-        "industryAvg": 2.16
+        "industryAvg": 0.1
       },
       {
         "metric": "ROE",

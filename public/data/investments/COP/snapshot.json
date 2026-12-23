@@ -1,8 +1,8 @@
 {
   "symbol": "COP",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.1685,
-      "ttmPe": 20.6,
-      "marketCap": 152653956125,
-      "psRatio": 2.25,
-      "pbRatio": 2.31,
+      "ttmPe": 21.46,
+      "marketCap": 159021044875,
+      "psRatio": 2.35,
+      "pbRatio": 2.41,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -5791,15 +5791,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.01,
-      "costOfEquity": 6.819999999999999,
+      "wacc": 5.949999999999999,
+      "costOfEquity": 6.72,
       "costOfDebt": 1.04,
       "taxRate": 33,
-      "beta": 0.2324,
-      "marketCap": 152653956125
+      "beta": 0.2169,
+      "marketCap": 159021044875
     },
     "beta": {
-      "beta5y": 0.2324
+      "beta5y": 0.2169
     },
     "price": [
       {
@@ -7861,19 +7861,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "522e3bd7-dfb3-388a-90bf-2a5daf050d02",
-        "title": "Suncor Energy to Report Q1 Earnings: Here's What to Expect",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/suncor-energy-report-q1-earnings-101800012.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dc3a8355-96fa-385e-96a5-a14c75515cf4",
         "title": "Coterra Energy to Report Q1 Earnings: Key Metrics to Watch",
         "publisher": "Zacks",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/coterra-energy-report-q1-earnings-134800445.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "522e3bd7-dfb3-388a-90bf-2a5daf050d02",
+        "title": "Suncor Energy to Report Q1 Earnings: Here's What to Expect",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/suncor-energy-report-q1-earnings-101800012.html",
         "type": "STORY"
       },
       {
@@ -7893,11 +7893,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "a734f233-b3a7-39f9-a01b-aefeb5a637c3",
-        "title": "OPEC Shifts To Oil Price-War Stance Ahead Of Trump Saudi Visit; These Stocks Rally",
-        "publisher": "Investor's Business Daily",
+        "uuid": "164bdc7b-1cbb-3adb-b047-5a86a1dcef5c",
+        "title": "Why Frontline Stock Popped, but Exxon and ConocoPhillips Dropped",
+        "publisher": "Motley Fool",
         "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/m/a734f233-b3a7-39f9-a01b-aefeb5a637c3/opec-shifts-to-oil-price-war.html",
+        "link": "https://finance.yahoo.com/m/164bdc7b-1cbb-3adb-b047-5a86a1dcef5c/why-frontline-stock-popped%2C.html",
         "type": "STORY"
       }
     ],
@@ -7966,18 +7966,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.6,
-        "industryAvg": 10.35
+        "value": 21.46,
+        "industryAvg": 13.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.25,
-        "industryAvg": 2.07
+        "value": 2.35,
+        "industryAvg": 1.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.31,
-        "industryAvg": 1.49
+        "value": 2.41,
+        "industryAvg": 2.11
       },
       {
         "metric": "ROE",

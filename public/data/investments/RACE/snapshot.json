@@ -1,8 +1,8 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 35.05,
-      "marketCap": 67994943730,
-      "psRatio": 8.02,
-      "pbRatio": 15.35,
-      "pegRatio": 2.88
+      "ttmPe": 36.57,
+      "marketCap": 70950711755,
+      "psRatio": 8.37,
+      "pbRatio": 16.01,
+      "pegRatio": 3.01
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,15 +6236,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.51,
-      "costOfEquity": 12.1,
+      "wacc": 11.5,
+      "costOfEquity": 12.06,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.9017,
-      "marketCap": 67994943730
+      "beta": 0.8963,
+      "marketCap": 70950711755
     },
     "beta": {
-      "beta5y": 0.9017
+      "beta5y": 0.8963
     },
     "price": [
       {
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "c796803b-a3a1-3476-bacc-b8126594a359",
+        "title": "Are Consumer Discretionary Stocks Lagging  Atour Lifestyle Holdings Limited Sponsored ADR (ATAT) This Year?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-24",
+        "link": "https://finance.yahoo.com/news/consumer-discretionary-stocks-lagging-atour-134003456.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "1bd401d7-9a6f-3b96-9a23-0b650ba3477d",
         "title": "Are Basic Materials Stocks Lagging  CF Industries (CF) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
         "link": "https://finance.yahoo.com/news/basic-materials-stocks-lagging-cf-134003198.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "91855b6c-81ee-3f12-b7d7-e20a4bcd97c8",
-        "title": "Is Douglas Dynamics (PLOW) Outperforming Other Auto-Tires-Trucks Stocks This Year?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/douglas-dynamics-plow-outperforming-other-134003262.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.05,
-        "industryAvg": 29.17
+        "value": 36.57,
+        "industryAvg": 30.54
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.02,
-        "industryAvg": 1.2
+        "value": 8.37,
+        "industryAvg": 1.26
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.35,
-        "industryAvg": 2.22
+        "value": 16.01,
+        "industryAvg": 2.33
       },
       {
         "metric": "ROE",

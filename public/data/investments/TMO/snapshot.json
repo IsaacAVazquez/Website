@@ -1,8 +1,8 @@
 {
   "symbol": "TMO",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 18.9551,
-      "ttmPe": 37.58,
-      "pegRatio": 4.4,
-      "marketCap": 263404279047,
-      "psRatio": 5.56,
-      "pbRatio": 4.81
+      "ttmPe": 38.07,
+      "pegRatio": 4.46,
+      "marketCap": 266798559261,
+      "psRatio": 5.63,
+      "pbRatio": 4.87
     },
     "profitability": {
       "roe": 3.2,
@@ -5790,15 +5790,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10,
-      "costOfEquity": 11.44,
+      "wacc": 10.03,
+      "costOfEquity": 11.459999999999999,
       "costOfDebt": 1.01,
       "taxRate": 17,
-      "beta": 0.8188,
-      "marketCap": 263404279047
+      "beta": 0.8201,
+      "marketCap": 266798559261
     },
     "beta": {
-      "beta5y": 0.8188
+      "beta5y": 0.8201
     },
     "price": [
       {
@@ -7820,19 +7820,19 @@
     ],
     "news": [
       {
-        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
-        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
         "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
+        "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
         "type": "STORY"
       },
       {
@@ -7876,19 +7876,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6474059a-fb5c-368d-9798-b6635a4de69a",
-        "title": "Thermo Fisher Scientific Inc. (TMO): Among Billionaire Quants’ Two Sigma’s Stock Picks with Huge Upside Potential",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/thermo-fisher-scientific-inc-tmo-073441075.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "58ff33dd-c95d-3b8e-8100-f5eda7e8caff",
         "title": "Spotting Winners: Sotera Health Company (NASDAQ:SHC) And Research Tools & Consumables Stocks In Q1",
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/spotting-winners-sotera-health-company-033323533.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6474059a-fb5c-368d-9798-b6635a4de69a",
+        "title": "Thermo Fisher Scientific Inc. (TMO): Among Billionaire Quants’ Two Sigma’s Stock Picks with Huge Upside Potential",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/thermo-fisher-scientific-inc-tmo-073441075.html",
         "type": "STORY"
       },
       {
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.58,
-        "industryAvg": 39.91
+        "value": 38.07,
+        "industryAvg": 40.44
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.56,
-        "industryAvg": 5.33
+        "value": 5.63,
+        "industryAvg": 5.41
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.81,
-        "industryAvg": 4.68
+        "value": 4.87,
+        "industryAvg": 4.75
       },
       {
         "metric": "ROE",

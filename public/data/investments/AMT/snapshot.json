@@ -1,8 +1,8 @@
 {
   "symbol": "AMT",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.0978,
-      "ttmPe": 27.63,
-      "marketCap": 91038054360,
-      "psRatio": 8.27,
-      "pbRatio": 25.89,
+      "ttmPe": 28.05,
+      "marketCap": 92402720040,
+      "psRatio": 8.39,
+      "pbRatio": 26.28,
       "pegRatio": 0.17
     },
     "profitability": {
@@ -6462,15 +6462,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.6899999999999995,
-      "costOfEquity": 11.17,
+      "wacc": 7.8,
+      "costOfEquity": 11.27,
       "costOfDebt": 0.8099999999999999,
       "taxRate": 13,
-      "beta": 0.7848,
-      "marketCap": 91038054360
+      "beta": 0.7968,
+      "marketCap": 92402720040
     },
     "beta": {
-      "beta5y": 0.7848
+      "beta5y": 0.7968
     },
     "price": [
       {
@@ -8524,19 +8524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
-        "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "86e040fd-325a-3b5d-8f30-0b60d9da9725",
         "title": "The Zacks Analyst Blog Highlights Novo Nordisk, Honeywell International and American Tower",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-novo-130900334.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
+        "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
         "type": "STORY"
       },
       {
@@ -8564,11 +8564,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "fde3659a-77b8-363f-be17-a13c3aa95ee9",
-        "title": "American Tower Corporation (AMT) Underpinned by Strong Demand Driven by Secular Growth in Mobile Data",
-        "publisher": "Insider Monkey",
+        "uuid": "3c1cf2d5-2670-3073-8a6b-d5f6c022aeea",
+        "title": "NYSE Content Advisory: Pre-Market update + Dick's Sporting Goods to acquire Foot Locker",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-15",
-        "link": "https://finance.yahoo.com/news/american-tower-corporation-amt-underpinned-125628591.html",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500511.html",
         "type": "STORY"
       }
     ],
@@ -8633,18 +8633,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.63,
-        "industryAvg": 36.06
+        "value": 28.05,
+        "industryAvg": 36.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.27,
-        "industryAvg": 6.68
+        "value": 8.39,
+        "industryAvg": 6.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.89,
-        "industryAvg": 4.3
+        "value": 26.28,
+        "industryAvg": 4.32
       },
       {
         "metric": "ROE",

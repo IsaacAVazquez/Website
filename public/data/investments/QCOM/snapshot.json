@@ -1,8 +1,8 @@
 {
   "symbol": "QCOM",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.6978,
-      "ttmPe": 13.23,
-      "marketCap": 180106720000,
-      "psRatio": 4.18,
-      "pbRatio": 5.92,
+      "ttmPe": 13.01,
+      "marketCap": 177040800000,
+      "psRatio": 4.11,
+      "pbRatio": 5.82,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6188,15 +6188,15 @@
       ]
     },
     "wacc": {
-      "wacc": 17.19,
-      "costOfEquity": 18.58,
+      "wacc": 17.21,
+      "costOfEquity": 18.62,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 40,
-      "beta": 1.725,
-      "marketCap": 180106720000
+      "beta": 1.7324,
+      "marketCap": 177040800000
     },
     "beta": {
-      "beta5y": 1.725
+      "beta5y": 1.7324
     },
     "price": [
       {
@@ -8234,19 +8234,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "24997f10-d503-364e-97df-c293ed247214",
-        "title": "Buy These 3 Stocks That Declared Dividend Hikes Amid Market Volatility",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/buy-3-stocks-declared-dividend-124200168.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0d986859-8b62-3e6a-b14b-1ad89eb1e3c6",
         "title": "Visteon and Qualcomm partner on AI-driven cockpit system",
         "publisher": "Just Auto",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/m/0d986859-8b62-3e6a-b14b-1ad89eb1e3c6/visteon-and-qualcomm-partner.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "24997f10-d503-364e-97df-c293ed247214",
+        "title": "Buy These 3 Stocks That Declared Dividend Hikes Amid Market Volatility",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/buy-3-stocks-declared-dividend-124200168.html",
         "type": "STORY"
       },
       {
@@ -8365,18 +8365,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.23,
-        "industryAvg": 18.77
+        "value": 13.01,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.18,
-        "industryAvg": 9.19
+        "value": 4.11,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.92,
-        "industryAvg": 8.33
+        "value": 5.82,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

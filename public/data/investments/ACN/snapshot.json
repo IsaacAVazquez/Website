@@ -1,8 +1,8 @@
 {
   "symbol": "ACN",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -33,18 +33,18 @@
       "industry": "Information Technology Services",
       "sector": "Technology",
       "longBusinessSummary": "Accenture plc provides consulting and managed services in the Americas, Europe, the Middle East, Africa, and the Asia Pacific. It offers artificial intelligence and data; cloud consulting; cybersecurity consulting; digital engineering and manufacturing; ecosystem partners; emerging technology; finance and risk management consulting; infrastructure and capital projects; digital learning; supply chain consulting; technology consulting; sustainability consulting; and metaverse solutions, as well as customer services. The company also provides proprietary assets and platforms, such as GenWizard, SynOps and reinvention.AI to clients. It serves aerospace and defense, automotive, banking, capital markets, chemicals, communications and media, consumer goods and services, energy, health, high tech, industrial, insurance, life sciences, natural resources, private equity, public service, retail, software and platforms, travel, and utilities industries. Accenture plc was founded in 1951 and is based in Dublin, Ireland.",
-      "fullTimeEmployees": 814000,
+      "fullTimeEmployees": 815000,
       "website": "https://www.accenture.com",
       "shortName": "Accenture plc",
       "longName": "Accenture plc"
     },
     "fundamentals": {
-      "ttmEps": 13.5663,
-      "ttmPe": 15.77,
-      "marketCap": 127432172738,
-      "psRatio": 1.72,
-      "pbRatio": 4.04,
-      "pegRatio": 0.34
+      "ttmEps": 14.089,
+      "ttmPe": 15.52,
+      "marketCap": 129004671885,
+      "psRatio": 1.74,
+      "pbRatio": 4.09,
+      "pegRatio": 1.05
     },
     "profitability": {
       "roe": 6.279999999999999,
@@ -81,7 +81,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 46.45
+        "yoyGrowth": 14.78
       }
     ],
     "income_statement": {
@@ -6020,15 +6020,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.66,
-      "costOfEquity": 12.83,
+      "wacc": 11.600000000000001,
+      "costOfEquity": 12.75,
       "costOfDebt": 0.77,
       "taxRate": 27,
-      "beta": 0.9951,
-      "marketCap": 127432172738
+      "beta": 0.9848,
+      "marketCap": 129004671885
     },
     "beta": {
-      "beta5y": 0.9951
+      "beta5y": 0.9848
     },
     "price": [
       {
@@ -8143,17 +8143,17 @@
       },
       {
         "name": "Mr. Manish Sharma",
-        "title": "Chief Strategy & Reinvention Services Officer and CEO - Americas",
+        "title": "Chief Strategy & Reinvention Services Officer and CEO of Americas",
         "age": 57,
         "yearBorn": 1968,
-        "totalPay": 3208848
+        "totalPay": 4185736
       },
       {
         "name": "Mr. Mauro Macchi",
         "title": "Chief Executive Officer of EMEA",
-        "age": 59,
-        "yearBorn": 1966,
-        "totalPay": 2618830
+        "age": 60,
+        "yearBorn": 1965,
+        "totalPay": 4259728
       },
       {
         "name": "Mr. Tony Leraris",
@@ -8166,16 +8166,16 @@
       {
         "name": "Ms. Angie Park",
         "title": "Chief Financial Officer",
-        "age": 52,
-        "yearBorn": 1973,
-        "totalPay": 2031116
+        "age": 53,
+        "yearBorn": 1972,
+        "totalPay": 3873376
       },
       {
         "name": "Ms. Julie T. Spellman Sweet J.D.",
         "title": "CEO & Chairman",
         "age": 58,
         "yearBorn": 1967,
-        "totalPay": 6765671
+        "totalPay": 8611239
       },
       {
         "name": "Ms. Kate Hogan",
@@ -8193,18 +8193,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.77,
-        "industryAvg": 16.2
+        "value": 15.52,
+        "industryAvg": 0
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.72,
-        "industryAvg": 1.54
+        "value": 1.74,
+        "industryAvg": 0
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.04,
-        "industryAvg": 3.57
+        "value": 4.09,
+        "industryAvg": 1.27
       },
       {
         "metric": "ROE",

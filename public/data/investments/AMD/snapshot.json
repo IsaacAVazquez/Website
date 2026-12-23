@@ -1,8 +1,8 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 110.28,
-      "marketCap": 827717760000,
-      "psRatio": 18.22,
-      "pbRatio": 12.1,
-      "pegRatio": 1.19
+      "ttmPe": 109.79,
+      "marketCap": 824062080000,
+      "psRatio": 18.14,
+      "pbRatio": 12.05,
+      "pegRatio": 1.18
     },
     "profitability": {
       "roe": 3.58,
@@ -6209,15 +6209,15 @@
       ]
     },
     "wacc": {
-      "wacc": 24.959999999999997,
-      "costOfEquity": 25.230000000000004,
+      "wacc": 25.180000000000003,
+      "costOfEquity": 25.45,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.568,
-      "marketCap": 827717760000
+      "beta": 2.6026,
+      "marketCap": 824062080000
     },
     "beta": {
-      "beta5y": 2.568
+      "beta5y": 2.6026
     },
     "price": [
       {
@@ -8234,7 +8234,7 @@
         "high": 514.3,
         "low": 494.18,
         "close": 504.94,
-        "volume": 19914900
+        "volume": 19962500
       }
     ],
     "news": [
@@ -8255,19 +8255,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "38332cb6-375c-3d3f-866e-110979b991dc",
-        "title": "1 of Wall Street’s Favorite Stock to Keep an Eye On and 2 to Avoid",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-09",
-        "link": "https://finance.yahoo.com/news/1-wall-street-favorite-stock-130304939.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9eeeb70a-4a36-3460-aa56-174cd3b4e291",
         "title": "AMD downgraded, Dollar General upgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-04-09",
         "link": "https://finance.yahoo.com/news/amd-downgraded-dollar-general-upgraded-133520598.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "38332cb6-375c-3d3f-866e-110979b991dc",
+        "title": "1 of Wall Street’s Favorite Stock to Keep an Eye On and 2 to Avoid",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-09",
+        "link": "https://finance.yahoo.com/news/1-wall-street-favorite-stock-130304939.html",
         "type": "STORY"
       },
       {
@@ -8303,19 +8303,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
-        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "d7508ced-74ae-3726-bec2-6d547fe0b90b",
         "title": "AMD earnings preview, Datadog, Ferrari profits: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/amd-earnings-preview-datadog-ferrari-145641441.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "e4a8656b-f91a-33d9-aa1d-34b42cc5cd85",
+        "title": "Howard Hughes stake, Tyson Foods declines, AMD earnings preview",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/video/howard-hughes-stake-tyson-foods-161138167.html",
         "type": "VIDEO"
       }
     ],
@@ -8383,18 +8383,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 110.28,
-        "industryAvg": 18.77
+        "value": 109.79,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 18.22,
-        "industryAvg": 9.19
+        "value": 18.14,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 12.1,
-        "industryAvg": 8.33
+        "value": 12.05,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

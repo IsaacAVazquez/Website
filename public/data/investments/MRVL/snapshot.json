@@ -1,8 +1,8 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 111.33,
-      "marketCap": 155133820000,
-      "psRatio": 16.42,
-      "pbRatio": 8.37,
+      "ttmPe": 110.2,
+      "marketCap": 153562200000,
+      "psRatio": 16.25,
+      "pbRatio": 8.29,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,15 +5955,15 @@
       ]
     },
     "wacc": {
-      "wacc": 22.1,
-      "costOfEquity": 22.81,
+      "wacc": 22.35,
+      "costOfEquity": 23.080000000000002,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.2616,
-      "marketCap": 155133820000
+      "beta": 2.3011,
+      "marketCap": 153562200000
     },
     "beta": {
-      "beta5y": 2.2616
+      "beta5y": 2.3011
     },
     "price": [
       {
@@ -7980,7 +7980,7 @@
         "high": 175.68,
         "low": 170.31,
         "close": 174.9,
-        "volume": 16113600
+        "volume": 16246200
       }
     ],
     "news": [
@@ -8025,14 +8025,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
-        "title": "3 Hyped Up  Stocks with Mounting Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "33cb8296-72d4-3a60-aafa-2f53b75daa2d",
         "title": "MRVL to Post Q1 Earnings: Time to Buy, Sell or Hold the Stock?",
         "publisher": "Zacks",
@@ -8041,19 +8033,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6ed708cc-4393-3b86-93c6-18b8e7eb5389",
-        "title": "What To Expect From Marvell Technology’s (MRVL) Q1 Earnings",
+        "uuid": "64798836-3c8c-3721-802b-da343c7d8f1b",
+        "title": "3 Hyped Up  Stocks with Mounting Challenges",
         "publisher": "StockStory",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/3-hyped-stocks-mounting-challenges-043358558.html",
         "type": "STORY"
       },
       {
-        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
-        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
-        "publisher": "MT Newswires",
+        "uuid": "0ec29ba7-0bf8-37f6-973f-9f96816a4ebd",
+        "title": "Microchip Technology, Marvell Technology, onsemi, Amplitude, and Genesco Shares Are Soaring, What You Need To Know",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
+        "link": "https://finance.yahoo.com/news/microchip-technology-marvell-technology-onsemi-182802034.html",
         "type": "STORY"
       },
       {
@@ -8062,6 +8054,14 @@
         "publisher": "The Fly",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
+        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 111.33,
-        "industryAvg": 18.77
+        "value": 110.2,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.42,
-        "industryAvg": 9.19
+        "value": 16.25,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.37,
-        "industryAvg": 8.33
+        "value": 8.29,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

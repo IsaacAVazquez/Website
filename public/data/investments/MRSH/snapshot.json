@@ -1,8 +1,8 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 24.64,
-      "marketCap": 97768292715,
-      "psRatio": 3.44,
-      "pbRatio": 6.66,
-      "pegRatio": 2.13
+      "ttmPe": 24.87,
+      "marketCap": 98671573805,
+      "psRatio": 3.47,
+      "pbRatio": 6.72,
+      "pegRatio": 2.15
     },
     "profitability": {
       "roe": 5.41,
@@ -3679,14 +3679,14 @@
     },
     "wacc": {
       "wacc": 7.380000000000001,
-      "costOfEquity": 8.870000000000001,
+      "costOfEquity": 8.85,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.4928,
-      "marketCap": 97768292715
+      "beta": 0.488,
+      "marketCap": 98671573805
     },
     "beta": {
-      "beta5y": 0.4928
+      "beta5y": 0.488
     },
     "price": [
       {
@@ -5703,18 +5703,10 @@
         "high": 208.5,
         "low": 206.21,
         "close": 207.55,
-        "volume": 1403100
+        "volume": 1642800
       }
     ],
     "news": [
-      {
-        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
-        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-19",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
-        "type": "STORY"
-      },
       {
         "uuid": "cb38c028-4465-3a17-b3b6-be65defe0342",
         "title": "2 Oversold Stocks Primed to Rebound and 1 Facing Challenges",
@@ -5724,12 +5716,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
-        "title": "Davos CEO Brief for Monday, January 19, 2026",
-        "publisher": "WSJ",
-        "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
-        "type": "VIDEO"
+        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
+        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-19",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
+        "type": "STORY"
       },
       {
         "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
@@ -5738,6 +5730,14 @@
         "reportDate": "2026-01-20",
         "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-inc-mmc-221719641.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "3addf1ab-93cb-3dcd-a5cf-4f1f33c2ad13",
+        "title": "Davos CEO Brief for Monday, January 19, 2026",
+        "publisher": "WSJ",
+        "reportDate": "2026-01-20",
+        "link": "https://finance.yahoo.com/video/davos-ceo-brief-monday-january-224600583.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "ef250809-3645-32b5-9e89-0b369b45f9f7",
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.64,
-        "industryAvg": 23.71
+        "value": 24.87,
+        "industryAvg": 24.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.44,
-        "industryAvg": 3.32
+        "value": 3.47,
+        "industryAvg": 3.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.66,
-        "industryAvg": 4.22
+        "value": 6.72,
+        "industryAvg": 36.16
       },
       {
         "metric": "ROE",

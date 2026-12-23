@@ -1,8 +1,8 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 25.88,
-      "marketCap": 259165102918,
-      "psRatio": 8.4,
-      "pbRatio": 10.11,
-      "pegRatio": 0.6
+      "ttmPe": 25.18,
+      "marketCap": 252165573850,
+      "psRatio": 8.18,
+      "pbRatio": 9.84,
+      "pegRatio": 0.59
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,15 +6401,15 @@
       ]
     },
     "wacc": {
-      "wacc": 17.740000000000002,
-      "costOfEquity": 18.19,
+      "wacc": 17.75,
+      "costOfEquity": 18.21,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.6747,
-      "marketCap": 259165102918
+      "beta": 1.6804,
+      "marketCap": 252165573850
     },
     "beta": {
-      "beta5y": 1.6747
+      "beta5y": 1.6804
     },
     "price": [
       {
@@ -8426,7 +8426,7 @@
         "high": 325.37,
         "low": 309.97,
         "close": 317.75,
-        "volume": 6939000
+        "volume": 6949700
       }
     ],
     "news": [
@@ -8463,11 +8463,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
-        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
+        "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
+        "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
+        "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
         "type": "STORY"
       },
       {
@@ -8479,11 +8479,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
-        "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
-        "publisher": "GuruFocus.com",
+        "uuid": "de8eda00-fb93-3a66-9ed6-a9623991b765",
+        "title": "Applied Materials, Inc. (AMAT) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
         "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
+        "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
         "type": "STORY"
       },
       {
@@ -8580,18 +8580,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.88,
-        "industryAvg": 32.95
+        "value": 25.18,
+        "industryAvg": 9.37
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.4,
-        "industryAvg": 9.54
+        "value": 8.18,
+        "industryAvg": 1.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.11,
-        "industryAvg": 13.2
+        "value": 9.84,
+        "industryAvg": 2.01
       },
       {
         "metric": "ROE",

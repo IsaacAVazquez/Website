@@ -1,8 +1,8 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 56.64,
+      "ttmPe": 56.61,
       "pegRatio": 1.54,
-      "marketCap": 1237678000000,
+      "marketCap": 1237179164000,
       "psRatio": 14.31,
-      "pbRatio": 30.73
+      "pbRatio": 30.72
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,15 +6202,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.7700000000000005,
-      "costOfEquity": 8.03,
+      "wacc": 7.76,
+      "costOfEquity": 8.02,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.3862,
-      "marketCap": 1237678000000
+      "beta": 0.3826,
+      "marketCap": 1237179164000
     },
     "beta": {
-      "beta5y": 0.3862
+      "beta5y": 0.3826
     },
     "price": [
       {
@@ -8256,19 +8256,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
-        "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
         "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
+        "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
         "type": "STORY"
       },
       {
@@ -8296,19 +8296,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "774a1898-ee7f-3b25-b70e-2c4a539fb1dd",
+        "title": "Select Medical, Phreesia, Eli Lilly, Pfizer, and Brink's Shares Are Falling, What You Need To Know",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/select-medical-phreesia-eli-lilly-171104703.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "25da5773-f641-3465-b822-ea6b73672626",
         "title": "How to Play the Biotech Meltdown in the Age of RFK Jr. and Tariffs",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-04-11",
         "link": "https://finance.yahoo.com/m/25da5773-f641-3465-b822-ea6b73672626/how-to-play-the-biotech.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "4ac38fff-46ac-34a8-b27b-f8adbf604532",
-        "title": "The Zacks Analyst Blog Highlights Eli Lilly, American Express, Thermo Fisher, Steel Partners and Oil-Dri",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-eli-105300304.html",
         "type": "STORY"
       }
     ],
@@ -8379,18 +8379,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 56.64,
-        "industryAvg": 28.82
+        "value": 56.61,
+        "industryAvg": 28.78
       },
       {
         "metric": "P/S Ratio",
         "value": 14.31,
-        "industryAvg": 4.92
+        "industryAvg": 4.91
       },
       {
         "metric": "P/B Ratio",
-        "value": 30.73,
-        "industryAvg": 6
+        "value": 30.72,
+        "industryAvg": 5.99
       },
       {
         "metric": "ROE",

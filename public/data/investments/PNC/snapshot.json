@@ -1,8 +1,8 @@
 {
   "symbol": "PNC",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 18.803,
-      "ttmPe": 10.59,
-      "marketCap": 79087029234,
-      "psRatio": 3.14,
-      "pbRatio": 1.27,
-      "pegRatio": 0.74
+      "ttmPe": 10.65,
+      "marketCap": 79516051242,
+      "psRatio": 3.15,
+      "pbRatio": 1.28,
+      "pegRatio": 0.75
     },
     "profitability": {
       "roe": 3.16,
@@ -5767,14 +5767,14 @@
     },
     "wacc": {
       "wacc": 7.489999999999999,
-      "costOfEquity": 12.22,
+      "costOfEquity": 12.19,
       "costOfDebt": 3.51,
       "taxRate": 20,
-      "beta": 0.9173,
-      "marketCap": 79087029234
+      "beta": 0.9134,
+      "marketCap": 79516051242
     },
     "beta": {
-      "beta5y": 0.9173
+      "beta5y": 0.9134
     },
     "price": [
       {
@@ -7812,19 +7812,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "458f776f-5b18-3e37-9a8a-2eaf853cf0ed",
-        "title": "Company News for Apr 16, 2025",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/company-news-apr-16-2025-131000143.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "31a140c6-af8e-370f-825b-ea2d2f3cb98b",
         "title": "Big banks report Q1 beats, China stops taking Boeing deliveries: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/big-banks-report-q1-beats-155936913.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "458f776f-5b18-3e37-9a8a-2eaf853cf0ed",
+        "title": "Company News for Apr 16, 2025",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/company-news-apr-16-2025-131000143.html",
         "type": "STORY"
       },
       {
@@ -7942,33 +7942,33 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.59,
-        "industryAvg": 10.46
+        "value": 10.65,
+        "industryAvg": 11.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.14,
-        "industryAvg": 2.72
+        "value": 3.15,
+        "industryAvg": 4
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.27,
-        "industryAvg": 1.15
+        "value": 1.28,
+        "industryAvg": 1.7
       },
       {
         "metric": "ROE",
         "value": 3.16,
-        "industryAvg": 10.41
+        "industryAvg": 12.280000000000001
       },
       {
         "metric": "ROA",
         "value": 0.32,
-        "industryAvg": 0.86
+        "industryAvg": 1.46
       },
       {
         "metric": "Net Margin",
         "value": 30.43,
-        "industryAvg": 24.91
+        "industryAvg": 33.36
       }
     ]
   }

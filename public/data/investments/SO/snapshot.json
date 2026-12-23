@@ -1,8 +1,8 @@
 {
   "symbol": "SO",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.6029,
-      "ttmPe": 35.23,
-      "marketCap": 105488287100,
-      "psRatio": 3.38,
-      "pbRatio": 2.51,
+      "ttmPe": 35.4,
+      "marketCap": 105994446820,
+      "psRatio": 3.4,
+      "pbRatio": 2.52,
       "pegRatio": 0.68
     },
     "profitability": {
@@ -6527,15 +6527,15 @@
       ]
     },
     "wacc": {
-      "wacc": 4.46,
+      "wacc": 4.47,
       "costOfEquity": 7.000000000000001,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 19,
-      "beta": 0.2557,
-      "marketCap": 105488287100
+      "beta": 0.2518,
+      "marketCap": 105994446820
     },
     "beta": {
-      "beta5y": 0.2557
+      "beta5y": 0.2518
     },
     "price": [
       {
@@ -8589,6 +8589,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "8216137b-01d4-33b2-beb1-54973601d4be",
+        "title": "Southern Company, PowerSecure collaborate with PGA TOUR to power state-of-the-art PGA TOUR Studios",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/southern-company-powersecure-collaborate-pga-130000423.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "a2044451-b16d-3017-a34e-6f9d7ce3bf21",
         "title": "Southern Company announces offering of $1.25 billion in aggregate principal amount of Convertible Senior Notes due June 15, 2028",
         "publisher": "PR Newswire",
@@ -8613,11 +8621,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "8216137b-01d4-33b2-beb1-54973601d4be",
-        "title": "Southern Company, PowerSecure collaborate with PGA TOUR to power state-of-the-art PGA TOUR Studios",
+        "uuid": "8a6dc570-3db0-32d2-9ca4-2ef662fd0020",
+        "title": "Southern Company announces upsize and pricing of $1.45 billion in aggregate principal amount of Series 2025A 3.25% Convertible Senior Notes due June 15, 2028",
         "publisher": "PR Newswire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/southern-company-powersecure-collaborate-pga-130000423.html",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/southern-company-announces-upsize-pricing-003300450.html",
         "type": "STORY"
       },
       {
@@ -8626,14 +8634,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/southern-company-prices-1-45-085601322.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "8a6dc570-3db0-32d2-9ca4-2ef662fd0020",
-        "title": "Southern Company announces upsize and pricing of $1.45 billion in aggregate principal amount of Series 2025A 3.25% Convertible Senior Notes due June 15, 2028",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/southern-company-announces-upsize-pricing-003300450.html",
         "type": "STORY"
       }
     ],
@@ -8704,18 +8704,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.23,
-        "industryAvg": 15.44
+        "value": 35.4,
+        "industryAvg": 0.52
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.38,
-        "industryAvg": 2.17
+        "value": 3.4,
+        "industryAvg": 0.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.51,
-        "industryAvg": 1.69
+        "value": 2.52,
+        "industryAvg": 0.06
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 21.45,
-      "marketCap": 68749703520,
+      "ttmPe": 21.41,
+      "marketCap": 68646362200,
       "psRatio": 4.98,
-      "pbRatio": 5.69,
+      "pbRatio": 5.68,
       "pegRatio": 0.53
     },
     "profitability": {
@@ -6139,15 +6139,15 @@
       ]
     },
     "wacc": {
-      "wacc": 16.76,
-      "costOfEquity": 19.31,
+      "wacc": 16.84,
+      "costOfEquity": 19.41,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8172,
-      "marketCap": 68749703520
+      "beta": 1.8337,
+      "marketCap": 68646362200
     },
     "beta": {
-      "beta5y": 1.8172
+      "beta5y": 1.8337
     },
     "price": [
       {
@@ -8164,7 +8164,7 @@
         "high": 272.75,
         "low": 264.85,
         "close": 272.35,
-        "volume": 3024100
+        "volume": 4014300
       }
     ],
     "news": [
@@ -8177,14 +8177,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
-        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
-        "publisher": "Investopedia",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "56967fcf-b27d-3760-9b88-11540dff348b",
         "title": "Closing Bell Movers: NXP Semi slips 7% after earnings",
         "publisher": "TipRanks",
@@ -8193,11 +8185,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "3f316b84-40ec-31d4-989f-9b346880bf80",
-        "title": "NXP Unveils Third-Generation Imaging Radar Processors for Level 2+ to 4 Autonomous Driving",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/nxp-unveils-third-generation-imaging-070000540.html",
+        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
+        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
+        "publisher": "Investopedia",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
         "type": "STORY"
       },
       {
@@ -8209,11 +8201,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
-        "title": "3 Profitable Stocks with Mounting Challenges",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
+        "uuid": "3f316b84-40ec-31d4-989f-9b346880bf80",
+        "title": "NXP Unveils Third-Generation Imaging Radar Processors for Level 2+ to 4 Autonomous Driving",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/nxp-unveils-third-generation-imaging-070000540.html",
         "type": "STORY"
       },
       {
@@ -8225,11 +8217,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ac3b3228-ed47-3830-b732-094c326d70cf",
-        "title": "NXPI Q1 Earnings Call: Early Cycle Recovery Signals Amid Tariff Uncertainty and Leadership Transition",
+        "uuid": "d1740fcc-bb4f-35e7-a25d-a17e591fce0f",
+        "title": "3 Profitable Stocks with Mounting Challenges",
         "publisher": "StockStory",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/nxpi-q1-earnings-call-early-135931997.html",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/3-profitable-stocks-mounting-challenges-044005927.html",
         "type": "STORY"
       },
       {
@@ -8238,6 +8230,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/estimating-intrinsic-value-nxp-semiconductors-110011706.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ac3b3228-ed47-3830-b732-094c326d70cf",
+        "title": "NXPI Q1 Earnings Call: Early Cycle Recovery Signals Amid Tariff Uncertainty and Leadership Transition",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/nxpi-q1-earnings-call-early-135931997.html",
         "type": "STORY"
       },
       {
@@ -8313,18 +8313,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.45,
-        "industryAvg": 18.77
+        "value": 21.41,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
         "value": 4.98,
-        "industryAvg": 9.19
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.69,
-        "industryAvg": 8.33
+        "value": 5.68,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

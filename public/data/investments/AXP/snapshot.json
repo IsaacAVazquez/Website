@@ -1,8 +1,8 @@
 {
   "symbol": "AXP",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.7575,
-      "ttmPe": 17.02,
-      "marketCap": 202789620000,
-      "psRatio": 2.61,
-      "pbRatio": 5.66,
+      "ttmPe": 16.87,
+      "marketCap": 200984630000,
+      "psRatio": 2.59,
+      "pbRatio": 5.61,
       "pegRatio": 0.55
     },
     "profitability": {
@@ -5979,15 +5979,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.93,
-      "costOfEquity": 13.389999999999999,
+      "wacc": 10.91,
+      "costOfEquity": 13.38,
       "costOfDebt": 3.2,
       "taxRate": 18,
-      "beta": 1.0657,
-      "marketCap": 202789620000
+      "beta": 1.0651,
+      "marketCap": 200984630000
     },
     "beta": {
-      "beta5y": 1.0657
+      "beta5y": 1.0651
     },
     "price": [
       {
@@ -8004,7 +8004,7 @@
         "high": 305.72,
         "low": 299.15,
         "close": 299.53,
-        "volume": 3905000
+        "volume": 3971900
       }
     ],
     "news": [
@@ -8065,19 +8065,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
-        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d3e213e5-f786-3a18-91b3-576f61e9df0d",
         "title": "The Smartest Dividend Stocks to Buy With $1,000 Right Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/m/d3e213e5-f786-3a18-91b3-576f61e9df0d/the-smartest-dividend-stocks.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
+        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
         "type": "STORY"
       },
       {
@@ -8158,18 +8158,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.02,
-        "industryAvg": 22.91
+        "value": 16.87,
+        "industryAvg": 23.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.61,
-        "industryAvg": 5.4
+        "value": 2.59,
+        "industryAvg": 5.43
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.66,
-        "industryAvg": 5.91
+        "value": 5.61,
+        "industryAvg": 5.94
       },
       {
         "metric": "ROE",

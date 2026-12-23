@@ -1,8 +1,8 @@
 {
   "symbol": "BRK-B",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 39.7715,
-      "ttmPe": 14.25,
-      "marketCap": 1216838548180,
-      "psRatio": 2.77,
-      "pbRatio": 1.6,
+      "ttmPe": 14.53,
+      "marketCap": 1240719181860,
+      "psRatio": 2.83,
+      "pbRatio": 1.63,
       "pegRatio": 0.13
     },
     "profitability": {
@@ -4696,15 +4696,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.469999999999999,
-      "costOfEquity": 9.29,
+      "wacc": 8.48,
+      "costOfEquity": 9.28,
       "costOfDebt": 1.04,
       "taxRate": 18,
-      "beta": 0.5452,
-      "marketCap": 1216838548180
+      "beta": 0.5428,
+      "marketCap": 1240719181860
     },
     "beta": {
-      "beta5y": 0.5452
+      "beta5y": 0.5428
     },
     "price": [
       {
@@ -6758,19 +6758,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
-        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "cf658ae7-f28a-323b-b442-3e9242d8c9c9",
         "title": "The Zacks Analyst Blog Highlights Alphabet, Berkshire Hathaway, Visa and bioAffinity Technologies",
         "publisher": "Zacks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-alphabet-130500593.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       },
       {
@@ -6866,18 +6866,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.25,
-        "industryAvg": 15.31
+        "value": 14.53,
+        "industryAvg": 15.62
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.77,
-        "industryAvg": 2.63
+        "value": 2.83,
+        "industryAvg": 2.69
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.6,
-        "industryAvg": 1.59
+        "value": 1.63,
+        "industryAvg": 1.5
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 27.58,
-      "pegRatio": 1.43,
-      "marketCap": 257267140000,
-      "psRatio": 6.61,
-      "pbRatio": 17.93
+      "ttmPe": 27.26,
+      "pegRatio": 1.41,
+      "marketCap": 254340330000,
+      "psRatio": 6.54,
+      "pbRatio": 17.72
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,15 +5506,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.83,
-      "costOfEquity": 8.06,
+      "wacc": 6.8500000000000005,
+      "costOfEquity": 8.09,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.3898,
-      "marketCap": 257267140000
+      "beta": 0.3914,
+      "marketCap": 254340330000
     },
     "beta": {
-      "beta5y": 0.3898
+      "beta5y": 0.3914
     },
     "price": [
       {
@@ -7568,19 +7568,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a0707555-af10-361d-be3c-77f32d3980d7",
-        "title": "Regeneron defeats Amgen in PCSK9 case; 2 cell therapy biotechs cut staff",
-        "publisher": "BioPharma Dive",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/m/a0707555-af10-361d-be3c-77f32d3980d7/regeneron-defeats-amgen-in.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bbb82497-a426-3bce-81c3-efa6923f220d",
         "title": "Novo Nordisk Sheds 3% After Ousting CEO As Eli Lilly Rivalry Slams Stock Price",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/m/bbb82497-a426-3bce-81c3-efa6923f220d/novo-nordisk-sheds-3%25-after.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a0707555-af10-361d-be3c-77f32d3980d7",
+        "title": "Regeneron defeats Amgen in PCSK9 case; 2 cell therapy biotechs cut staff",
+        "publisher": "BioPharma Dive",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/m/a0707555-af10-361d-be3c-77f32d3980d7/regeneron-defeats-amgen-in.html",
         "type": "STORY"
       },
       {
@@ -7674,18 +7674,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.58,
-        "industryAvg": 28.82
+        "value": 27.26,
+        "industryAvg": 28.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.61,
-        "industryAvg": 4.92
+        "value": 6.54,
+        "industryAvg": 4.91
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.93,
-        "industryAvg": 6
+        "value": 17.72,
+        "industryAvg": 5.99
       },
       {
         "metric": "ROE",

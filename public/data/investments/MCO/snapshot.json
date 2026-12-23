@@ -1,8 +1,8 @@
 {
   "symbol": "MCO",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.4085,
-      "ttmPe": 28.72,
-      "marketCap": 81258305607,
-      "psRatio": 9.94,
-      "pbRatio": 24.86,
-      "pegRatio": 1.62
+      "ttmPe": 29.2,
+      "marketCap": 82615283274,
+      "psRatio": 10.1,
+      "pbRatio": 25.28,
+      "pegRatio": 1.65
     },
     "profitability": {
       "roe": 23.330000000000002,
@@ -6632,15 +6632,15 @@
       ]
     },
     "wacc": {
-      "wacc": 14.000000000000002,
-      "costOfEquity": 15.229999999999999,
+      "wacc": 13.99,
+      "costOfEquity": 15.2,
       "costOfDebt": 0.84,
       "taxRate": 24,
-      "beta": 1.2985,
-      "marketCap": 81258305607
+      "beta": 1.2973,
+      "marketCap": 82615283274
     },
     "beta": {
-      "beta5y": 1.2985
+      "beta5y": 1.2973
     },
     "price": [
       {
@@ -8670,19 +8670,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "00602142-fc32-3e95-9724-d5ca577a597c",
-        "title": "US Loses Last Top Credit Rating With Downgrade From Moody’s",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-17",
-        "link": "https://finance.yahoo.com/news/us-loses-last-top-credit-221054398.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "477e31f7-d5de-37f8-9f7b-c2a81e6cdca0",
         "title": "Wall Street Strategists React to Moody’s US Credit Rating Cut",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-17",
         "link": "https://finance.yahoo.com/news/wall-street-strategists-react-moody-220113452.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "00602142-fc32-3e95-9724-d5ca577a597c",
+        "title": "US Loses Last Top Credit Rating With Downgrade From Moody’s",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-17",
+        "link": "https://finance.yahoo.com/news/us-loses-last-top-credit-221054398.html",
         "type": "STORY"
       },
       {
@@ -8718,27 +8718,27 @@
         "type": "STORY"
       },
       {
-        "uuid": "8f015350-0197-34fb-829a-a0deb68c4a2a",
-        "title": "BofA’s Hartnett Says Buy the Dip in Treasuries as Yields Top 5%",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/bofa-hartnett-says-buy-dip-094509231.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2f0a958f-b5f6-3545-bc25-ee6da6d07ef3",
-        "title": "Stock Market Ignoring Trump’s Trade War After Wild April Ride",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/stock-market-ignoring-trump-trade-093000260.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fb74ee6b-5a4b-331d-934e-c9aa57ec7c98",
         "title": "Gold Climbs After Trump’s EU and Apple Threats Stoke Trade Fears",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/gold-heads-weekly-surge-us-014259623.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "39b810d6-2380-3bd5-af6e-82c1cf21f74f",
+        "title": "US Long-Term Borrowing Costs Surge Over Deficit Concerns",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/us-long-term-borrowing-costs-102812011.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8f015350-0197-34fb-829a-a0deb68c4a2a",
+        "title": "BofA’s Hartnett Says Buy the Dip in Treasuries as Yields Top 5%",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/bofa-hartnett-says-buy-dip-094509231.html",
         "type": "STORY"
       }
     ],
@@ -8789,7 +8789,7 @@
         "yearBorn": 1974
       },
       {
-        "name": "Ms. Noemie Clemence Heuland C.P.A.",
+        "name": "Ms. Noemie Clemence Heuland CPA",
         "title": "Senior VP & CFO",
         "age": 47,
         "yearBorn": 1978,
@@ -8803,18 +8803,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 28.72,
-        "industryAvg": 26.11
+        "value": 29.2,
+        "industryAvg": 26.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.94,
-        "industryAvg": 7.96
+        "value": 10.1,
+        "industryAvg": 8.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 24.86,
-        "industryAvg": 4.49
+        "value": 25.28,
+        "industryAvg": 4.52
       },
       {
         "metric": "ROE",

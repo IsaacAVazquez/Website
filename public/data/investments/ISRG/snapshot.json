@@ -1,8 +1,8 @@
 {
   "symbol": "ISRG",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.2651,
-      "ttmPe": 50.51,
+      "ttmPe": 52.01,
       "pegRatio": 1.77,
-      "marketCap": 144702034000,
-      "psRatio": 12.5,
-      "pbRatio": 9.05
+      "marketCap": 149003340000,
+      "psRatio": 12.87,
+      "pbRatio": 9.32
     },
     "profitability": {
       "roe": 3.06,
@@ -5242,7 +5242,7 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.3943
+      "beta5y": 1.392
     },
     "price": [
       {
@@ -7259,7 +7259,7 @@
         "high": 431.38,
         "low": 413.94,
         "close": 429.9,
-        "volume": 1978200
+        "volume": 1996700
       }
     ],
     "news": [
@@ -7304,19 +7304,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0c543466-ad8e-305f-a9de-837e5ccce4d0",
-        "title": "Q1 Earnings Highs And Lows: LeMaitre (NASDAQ:LMAT) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/q1-earnings-highs-lows-lemaitre-033104898.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e2a6e0e5-9c5e-3765-857d-f01059b77bae",
         "title": "Q1 Earnings Highlights: Teleflex (NYSE:TFX) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/q1-earnings-highlights-teleflex-nyse-033148019.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0c543466-ad8e-305f-a9de-837e5ccce4d0",
+        "title": "Q1 Earnings Highs And Lows: LeMaitre (NASDAQ:LMAT) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/q1-earnings-highs-lows-lemaitre-033104898.html",
         "type": "STORY"
       },
       {
@@ -7336,11 +7336,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ff42a39e-bc52-373b-996d-47249d04e6d3",
-        "title": "Intuitive Surgical (NASDAQ:ISRG): Strongest Q1 Results from the Surgical Equipment & Consumables - Specialty Group",
-        "publisher": "StockStory",
+        "uuid": "63b9f8af-133d-3653-91c4-a1722b33de46",
+        "title": "Intuitive Surgical, Inc. (ISRG) is Attracting Investor Attention: Here is What You Should Know",
+        "publisher": "Zacks",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/intuitive-surgical-nasdaq-isrg-strongest-033505396.html",
+        "link": "https://finance.yahoo.com/news/intuitive-surgical-inc-isrg-attracting-130009154.html",
         "type": "STORY"
       }
     ],
@@ -7407,18 +7407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 50.51,
-        "industryAvg": 39.93
+        "value": 52.01,
+        "industryAvg": 37.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.5,
-        "industryAvg": 3.21
+        "value": 12.87,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.05,
-        "industryAvg": 3.27
+        "value": 9.32,
+        "industryAvg": 3.38
       },
       {
         "metric": "ROE",

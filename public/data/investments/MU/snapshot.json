@@ -1,8 +1,8 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -32,18 +32,18 @@
       "country": "United States",
       "industry": "Semiconductors",
       "sector": "Technology",
-      "longBusinessSummary": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally. It operates through Cloud Memory Business Unit, Core Data Center Business Unit, Mobile and Client Business Unit, and Automotive and Embedded Business Unit segments. The company provides dynamic random access memory (DRAM) products, including High-Bandwidth Memory, doublie data rate, low-power DRAM, and graphics DRAM products; NAND products comprising solid state drives, managed NAND, and multi-chip packages; and NOR products. The company sells its products under the Micron brand name and private labels through its own direct sales force, sales or representative offices, as well as through distributors, retailers, and independent sales representatives. Micron Technology, Inc. was founded in 1978 and is headquartered in Boise, Idaho.",
+      "longBusinessSummary": "Micron Technology, Inc. engages in the provision of semiconductor memory and storage products in the United States, Taiwan, Mainland China, other Asia Pacific countries, Japan, Europe, and internationally. It operates through Cloud Memory Business Unit, Core Data Center Business Unit, Mobile and Client Business Unit, and Automotive and Embedded Business Unit segments. The company provides dynamic random access memory (DRAM) products, including High-Bandwidth Memory, doublie data rate, low-power DRAM, and graphics DRAM products; NAND products comprising solid state drives, managed NAND, and multi-chip packages; and NOR products. It also develops silicon carbide (SiC) solutions for advanced packaging. The company sells its products under the Micron brand name and private labels through its own direct sales force, sales or representative offices, as well as through distributors, retailers, and independent sales representatives. Micron Technology, Inc. was founded in 1978 and is headquartered in Boise, Idaho.",
       "fullTimeEmployees": 61000,
       "website": "https://www.micron.com",
       "shortName": "Micron Technology, Inc.",
       "longName": "Micron Technology, Inc."
     },
     "fundamentals": {
-      "ttmEps": 74.2111,
-      "ttmPe": 11.59,
-      "marketCap": 972445110000,
-      "psRatio": 7.3,
-      "pbRatio": 7.03,
+      "ttmEps": 110.8028,
+      "ttmPe": 7.22,
+      "marketCap": 908000000000,
+      "psRatio": 6.82,
+      "pbRatio": 6.56,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -81,7 +81,7 @@
       },
       {
         "metric": "EPS YoY",
-        "yoyGrowth": 1061.37
+        "yoyGrowth": 794.68
       }
     ],
     "income_statement": {
@@ -5964,15 +5964,15 @@
       ]
     },
     "wacc": {
-      "wacc": 23.630000000000003,
-      "costOfEquity": 23.76,
+      "wacc": 23.95,
+      "costOfEquity": 24.09,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.3825,
-      "marketCap": 972445110000
+      "beta": 2.4292,
+      "marketCap": 908000000000
     },
     "beta": {
-      "beta5y": 2.3825
+      "beta5y": 2.4292
     },
     "price": [
       {
@@ -7989,7 +7989,7 @@
         "high": 807.77,
         "low": 781.66,
         "close": 800,
-        "volume": 28538800
+        "volume": 29984200
       }
     ],
     "news": [
@@ -8042,19 +8042,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
-        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "29a5977c-32e7-3ab0-8167-d6a7447ca16d",
         "title": "Mizuho Adjusts Price Target on Micron Technology to $130 From $124, Maintains Outperform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-06-05",
         "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-micron-095539930.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
+        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
         "type": "STORY"
       },
       {
@@ -8140,18 +8140,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.59,
-        "industryAvg": 18.77
+        "value": 7.22,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.3,
-        "industryAvg": 9.19
+        "value": 6.82,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.03,
-        "industryAvg": 8.33
+        "value": 6.56,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

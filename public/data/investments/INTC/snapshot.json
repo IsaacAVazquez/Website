@@ -1,8 +1,8 @@
 {
   "symbol": "INTC",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -41,9 +41,9 @@
     "fundamentals": {
       "ttmEps": -2.3911,
       "ttmPe": 3518.87,
-      "marketCap": 311112900000,
-      "psRatio": 5.19,
-      "pbRatio": 2.71,
+      "marketCap": 314352000000,
+      "psRatio": 5.25,
+      "pbRatio": 2.74,
       "pegRatio": 28.58
     },
     "profitability": {
@@ -6198,15 +6198,15 @@
       ]
     },
     "wacc": {
-      "wacc": 20.66,
-      "costOfEquity": 23.9,
+      "wacc": 20.7,
+      "costOfEquity": 23.91,
       "costOfDebt": 0.65,
       "taxRate": 12,
-      "beta": 2.3997,
-      "marketCap": 311112900000
+      "beta": 2.4068,
+      "marketCap": 314352000000
     },
     "beta": {
-      "beta5y": 2.3997
+      "beta5y": 2.4068
     },
     "price": [
       {
@@ -8223,7 +8223,7 @@
         "high": 59.32,
         "low": 56.35,
         "close": 59.2,
-        "volume": 76046800
+        "volume": 76375700
       }
     ],
     "news": [
@@ -8369,17 +8369,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 3518.87,
-        "industryAvg": 18.77
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.19,
-        "industryAvg": 9.19
+        "value": 5.25,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.71,
-        "industryAvg": 8.33
+        "value": 2.74,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",

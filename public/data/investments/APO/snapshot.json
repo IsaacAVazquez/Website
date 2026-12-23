@@ -1,8 +1,8 @@
 {
   "symbol": "APO",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -45,9 +45,9 @@
       "ttmEps": -1.8467,
       "ttmPe": 45.01,
       "pegRatio": 0.4,
-      "marketCap": 67407112044,
-      "psRatio": 2.19,
-      "pbRatio": 4.23
+      "marketCap": 68529382574,
+      "psRatio": 2.22,
+      "pbRatio": 4.3
     },
     "profitability": {
       "roe": -7.62,
@@ -5823,14 +5823,14 @@
     },
     "wacc": {
       "wacc": 13.700000000000001,
-      "costOfEquity": 16.650000000000002,
+      "costOfEquity": 16.6,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 24,
-      "beta": 1.4788,
-      "marketCap": 67407112044
+      "beta": 1.4751,
+      "marketCap": 68529382574
     },
     "beta": {
-      "beta5y": 1.4788
+      "beta5y": 1.4751
     },
     "price": [
       {
@@ -7908,19 +7908,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "6bc6fa76-dff5-3f25-af7e-62b726704292",
-        "title": "Private Credit Has a Problem: Too Much Money",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/6bc6fa76-dff5-3f25-af7e-62b726704292/private-credit-has-a-problem%3A.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c87faa2e-0e70-3fdc-925c-d0f8aa00bd8d",
         "title": "Apollo Global Management (NYSE:APO) Secures US$975 Million in New Debt Financing",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/apollo-global-management-nyse-apo-172307417.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6bc6fa76-dff5-3f25-af7e-62b726704292",
+        "title": "Private Credit Has a Problem: Too Much Money",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/m/6bc6fa76-dff5-3f25-af7e-62b726704292/private-credit-has-a-problem%3A.html",
         "type": "STORY"
       },
       {
@@ -7998,17 +7998,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 45.01,
-        "industryAvg": 18.02
+        "industryAvg": 22.64
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.19,
-        "industryAvg": 3.18
+        "value": 2.22,
+        "industryAvg": 8.94
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.23,
-        "industryAvg": 2.62
+        "value": 4.3,
+        "industryAvg": 0.94
       },
       {
         "metric": "ROE",

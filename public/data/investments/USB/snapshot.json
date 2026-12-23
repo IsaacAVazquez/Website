@@ -1,8 +1,8 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,9 +40,9 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 10.2,
-      "marketCap": 81639200000,
-      "psRatio": 2.7,
+      "ttmPe": 10.24,
+      "marketCap": 81981960000,
+      "psRatio": 2.71,
       "pbRatio": 1.23,
       "pegRatio": 0.97
     },
@@ -5830,15 +5830,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.64,
-      "costOfEquity": 13.16,
+      "wacc": 8.63,
+      "costOfEquity": 13.13,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0368,
-      "marketCap": 81639200000
+      "beta": 1.0326,
+      "marketCap": 81981960000
     },
     "beta": {
-      "beta5y": 1.0368
+      "beta5y": 1.0326
     },
     "price": [
       {
@@ -7855,7 +7855,7 @@
         "high": 52.83,
         "low": 52.14,
         "close": 52.62,
-        "volume": 9014200
+        "volume": 12279100
       }
     ],
     "news": [
@@ -7924,19 +7924,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1c4ace91-bde0-3d00-ad69-392883db971c",
-        "title": "Oppenheimer Adjusts Price Target on U.S. Bancorp to $63 From $59, Maintains Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-15",
-        "link": "https://finance.yahoo.com/news/oppenheimer-adjusts-price-target-u-104520418.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d31b2fb1-3c25-3cf4-ab04-90ffb7d23d8d",
         "title": "TD Cowen Initiates U.S. Bancorp at Buy With $60 Price Target",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-15",
         "link": "https://finance.yahoo.com/news/td-cowen-initiates-u-bancorp-100544819.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1c4ace91-bde0-3d00-ad69-392883db971c",
+        "title": "Oppenheimer Adjusts Price Target on U.S. Bancorp to $63 From $59, Maintains Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-15",
+        "link": "https://finance.yahoo.com/news/oppenheimer-adjusts-price-target-u-104520418.html",
         "type": "STORY"
       }
     ],
@@ -8001,33 +8001,33 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.2,
-        "industryAvg": 10.46
+        "value": 10.24,
+        "industryAvg": 11.01
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.7,
-        "industryAvg": 2.72
+        "value": 2.71,
+        "industryAvg": 4
       },
       {
         "metric": "P/B Ratio",
         "value": 1.23,
-        "industryAvg": 1.15
+        "industryAvg": 1.7
       },
       {
         "metric": "ROE",
         "value": 3.1300000000000003,
-        "industryAvg": 10.41
+        "industryAvg": 12.280000000000001
       },
       {
         "metric": "ROA",
         "value": 0.29,
-        "industryAvg": 0.86
+        "industryAvg": 1.46
       },
       {
         "metric": "Net Margin",
         "value": 26.36,
-        "industryAvg": 24.91
+        "industryAvg": 33.36
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "STZ",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.1501,
-      "ttmPe": 12.17,
-      "marketCap": 23049452866,
-      "psRatio": 2.5,
-      "pbRatio": 2.68,
-      "pegRatio": 0.48
+      "ttmPe": 11.92,
+      "marketCap": 22575694405,
+      "psRatio": 2.45,
+      "pbRatio": 2.63,
+      "pegRatio": 0.47
     },
     "profitability": {
       "roe": 6.72,
@@ -6403,15 +6403,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.57,
-      "costOfEquity": 7.76,
+      "wacc": 5.56,
+      "costOfEquity": 7.79,
       "costOfDebt": 0.83,
       "taxRate": 20,
-      "beta": 0.3517,
-      "marketCap": 23049452866
+      "beta": 0.3526,
+      "marketCap": 22575694405
     },
     "beta": {
-      "beta5y": 0.3517
+      "beta5y": 0.3526
     },
     "price": [
       {
@@ -8497,19 +8497,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4dfed969-a57e-390c-b7a0-861961cd04d9",
-        "title": "NYSE Content Advisory: Pre-Market update + Warren Buffett to step down as Berkshire Hathaway CEO",
-        "publisher": "PR Newswire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500699.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
         "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
         "publisher": "Zacks",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4dfed969-a57e-390c-b7a0-861961cd04d9",
+        "title": "NYSE Content Advisory: Pre-Market update + Warren Buffett to step down as Berkshire Hathaway CEO",
+        "publisher": "PR Newswire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/nyse-content-advisory-pre-market-125500699.html",
         "type": "STORY"
       }
     ],
@@ -8577,17 +8577,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.17,
-        "industryAvg": 13.73
+        "value": 11.92,
+        "industryAvg": 13.72
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.5,
+        "value": 2.45,
         "industryAvg": 1.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.68,
+        "value": 2.63,
         "industryAvg": 1.64
       },
       {

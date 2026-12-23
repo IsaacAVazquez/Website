@@ -1,8 +1,8 @@
 {
   "symbol": "WELL",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
@@ -45,9 +45,9 @@
     "fundamentals": {
       "ttmEps": -0.5799,
       "ttmPe": 141.68,
-      "marketCap": 186256229530,
-      "psRatio": 16.08,
-      "pbRatio": 3.83,
+      "marketCap": 187068744424,
+      "psRatio": 16.15,
+      "pbRatio": 3.85,
       "pegRatio": 3.5
     },
     "profitability": {
@@ -5559,15 +5559,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.879999999999999,
-      "costOfEquity": 10.9,
+      "wacc": 9.94,
+      "costOfEquity": 10.96,
       "costOfDebt": 0.91,
       "taxRate": 2,
-      "beta": 0.7504,
-      "marketCap": 186256229530
+      "beta": 0.7562,
+      "marketCap": 187068744424
     },
     "beta": {
-      "beta5y": 0.7504
+      "beta5y": 0.7562
     },
     "price": [
       {
@@ -7637,19 +7637,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "38661467-0228-3efb-9cde-3e5a584d6535",
-        "title": "Welltower (WELL) Q1 FFO and Revenues Surpass Estimates",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/welltower-well-q1-ffo-revenues-211506976.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
         "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "38661467-0228-3efb-9cde-3e5a584d6535",
+        "title": "Welltower (WELL) Q1 FFO and Revenues Surpass Estimates",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/welltower-well-q1-ffo-revenues-211506976.html",
         "type": "STORY"
       },
       {
@@ -7732,17 +7732,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 141.68,
-        "industryAvg": 61.87
+        "industryAvg": 62.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.08,
-        "industryAvg": 9.1
+        "value": 16.15,
+        "industryAvg": 9.16
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.83,
-        "industryAvg": 2.59
+        "value": 3.85,
+        "industryAvg": 2.61
       },
       {
         "metric": "ROE",

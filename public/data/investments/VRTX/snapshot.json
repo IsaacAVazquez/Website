@@ -1,13 +1,14 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     },
     "retainedSections": [
-      "fundamentals"
+      "fundamentals",
+      "industry"
     ]
   },
   "source": "prefetched",
@@ -43,11 +44,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 33.77,
+      "ttmPe": 33.72,
       "pegRatio": 3.82,
-      "marketCap": 133089224096,
-      "psRatio": 10.28,
-      "pbRatio": 6.37
+      "marketCap": 132881335564,
+      "psRatio": 10.26,
+      "pbRatio": 6.36
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,15 +5662,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.68,
-      "costOfEquity": 6.98,
+      "wacc": 6.710000000000001,
+      "costOfEquity": 7.01,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.2538,
-      "marketCap": 133089224096
+      "beta": 0.2541,
+      "marketCap": 132881335564
     },
     "beta": {
-      "beta5y": 0.2538
+      "beta5y": 0.2541
     },
     "price": [
       {
@@ -7707,6 +7708,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
+        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
+        "type": "VIDEO"
+      },
+      {
         "uuid": "2a52960f-5f7d-319d-8850-8de18c4df34b",
         "title": "Stock Market Today: Dow Jones, S&P 500 Fall Again; Gold Stocks Rally While Palantir Tumbles (Live Coverage)",
         "publisher": "Investor's Business Daily",
@@ -7721,14 +7730,6 @@
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/m/bb8a4622-9ea5-346d-9b42-b1d653307b4a/stocks-to-watch-recap%3A.html",
         "type": "STORY"
-      },
-      {
-        "uuid": "3b5511a3-7399-3671-8696-706a32743d36",
-        "title": "Uber-Pony AI partnership, EVgo boost, Vertex earnings miss",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/video/uber-pony-ai-partnership-evgo-180833725.html",
-        "type": "VIDEO"
       },
       {
         "uuid": "f9f53c24-fd35-3af4-8128-7145d69de473",

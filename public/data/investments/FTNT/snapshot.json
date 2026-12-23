@@ -1,8 +1,8 @@
 {
   "symbol": "FTNT",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0755,
-      "ttmPe": 58.36,
-      "marketCap": 131666528000,
-      "psRatio": 16.71,
-      "pbRatio": 58.6,
-      "pegRatio": 1.53
+      "ttmPe": 63.45,
+      "marketCap": 143147368000,
+      "psRatio": 18.16,
+      "pbRatio": 63.71,
+      "pegRatio": 1.66
     },
     "profitability": {
       "roe": 33.47,
@@ -5905,15 +5905,15 @@
       ]
     },
     "wacc": {
-      "wacc": 12.27,
-      "costOfEquity": 12.31,
+      "wacc": 12.479999999999999,
+      "costOfEquity": 12.520000000000001,
       "costOfDebt": 0.6,
       "taxRate": 16,
-      "beta": 0.9287,
-      "marketCap": 131666528000
+      "beta": 0.9552,
+      "marketCap": 143147368000
     },
     "beta": {
-      "beta5y": 0.9287
+      "beta5y": 0.9552
     },
     "price": [
       {
@@ -7930,7 +7930,7 @@
         "high": 195.67,
         "low": 189.57,
         "close": 195.13,
-        "volume": 5404800
+        "volume": 5438400
       }
     ],
     "news": [
@@ -8072,18 +8072,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 58.36,
-        "industryAvg": 28.96
+        "value": 63.45,
+        "industryAvg": 79.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.71,
-        "industryAvg": 6.71
+        "value": 18.16,
+        "industryAvg": 1.44
       },
       {
         "metric": "P/B Ratio",
-        "value": 58.6,
-        "industryAvg": 7.25
+        "value": 63.71,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",

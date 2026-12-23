@@ -1,8 +1,8 @@
 {
   "symbol": "CCI",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 3.9334,
-      "ttmPe": 22.4,
-      "marketCap": 37534860000,
-      "psRatio": 9.19,
-      "pbRatio": -10.96,
+      "ttmPe": 22.87,
+      "marketCap": 38322960000,
+      "psRatio": 9.38,
+      "pbRatio": -11.19,
       "pegRatio": 0.45
     },
     "profitability": {
@@ -5862,15 +5862,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.5600000000000005,
-      "costOfEquity": 11.72,
+      "wacc": 7.66,
+      "costOfEquity": 11.799999999999999,
       "costOfDebt": 0.75,
       "taxRate": 2,
-      "beta": 0.8545,
-      "marketCap": 37534860000
+      "beta": 0.8636,
+      "marketCap": 38322960000
     },
     "beta": {
-      "beta5y": 0.8545
+      "beta5y": 0.8636
     },
     "price": [
       {
@@ -7892,19 +7892,19 @@
     ],
     "news": [
       {
-        "uuid": "67e78153-344f-391e-b3a2-7c41544ac44d",
-        "title": "KeyBanc Adjusts Price Target on Crown Castle to $122 From $120",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/keybanc-adjusts-price-target-crown-155131405.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2519fd03-a890-3a12-971a-c800687dd5c1",
         "title": "Crown Castle Inc (CCI) Q1 2025 Earnings Call Highlights: Strategic Shift Towards Pure-Play ...",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/crown-castle-inc-cci-q1-071947619.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "67e78153-344f-391e-b3a2-7c41544ac44d",
+        "title": "KeyBanc Adjusts Price Target on Crown Castle to $122 From $120",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/keybanc-adjusts-price-target-crown-155131405.html",
         "type": "STORY"
       },
       {
@@ -7916,19 +7916,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9a376742-5bed-36c3-93c5-1c5c7bfa4241",
-        "title": "RBC Raises Price Target on Crown Castle to $112 From $107",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-crown-185752092.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d9d2c464-1153-3359-9b60-77757fef2c3f",
         "title": "Crown Castle's Q1 AFFO Surpasses Estimates, Revenues Fall Y/Y",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/crown-castles-q1-affo-surpasses-175200746.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9a376742-5bed-36c3-93c5-1c5c7bfa4241",
+        "title": "RBC Raises Price Target on Crown Castle to $112 From $107",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-crown-185752092.html",
         "type": "STORY"
       },
       {
@@ -7940,19 +7940,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "49ad0c7d-bb5f-372d-994b-ecb0ab10392a",
-        "title": "Crown Castle Insider Sold Shares Worth $384,192, According to a Recent SEC Filing",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212747939.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "02136891-8322-3d3a-9f1e-ea4e3fbd298f",
         "title": "Crown Castle Insider Sold Shares Worth $850,960, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212235953.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "49ad0c7d-bb5f-372d-994b-ecb0ab10392a",
+        "title": "Crown Castle Insider Sold Shares Worth $384,192, According to a Recent SEC Filing",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212747939.html",
         "type": "STORY"
       },
       {
@@ -8035,18 +8035,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.4,
-        "industryAvg": 36.06
+        "value": 22.87,
+        "industryAvg": 36.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.19,
-        "industryAvg": 6.68
+        "value": 9.38,
+        "industryAvg": 6.74
       },
       {
         "metric": "P/B Ratio",
-        "value": -10.96,
-        "industryAvg": 4.3
+        "value": -11.19,
+        "industryAvg": 4.32
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 14.64,
-      "marketCap": 170549010000,
-      "psRatio": 5.92,
-      "pbRatio": 2.77,
+      "ttmPe": 14.8,
+      "marketCap": 172436310000,
+      "psRatio": 5.98,
+      "pbRatio": 2.8,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -6068,15 +6068,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.8999999999999995,
-      "costOfEquity": 9.54,
+      "wacc": 5.91,
+      "costOfEquity": 9.520000000000001,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5769,
-      "marketCap": 170549010000
+      "beta": 0.5728,
+      "marketCap": 172436310000
     },
     "beta": {
-      "beta5y": 0.5769
+      "beta5y": 0.5728
     },
     "price": [
       {
@@ -8098,12 +8098,12 @@
     ],
     "news": [
       {
-        "uuid": "03e55f62-1ff6-3798-8ef9-27158b99013d",
-        "title": "SunRun and Other Solar Stocks Fall on Tax Bill",
-        "publisher": "The Wall Street Journal",
+        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
+        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
+        "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/m/03e55f62-1ff6-3798-8ef9-27158b99013d/sunrun-and-other-solar-stocks.html",
-        "type": "STORY"
+        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "4150e7ba-4c41-3339-a01a-07b6567d5930",
@@ -8114,12 +8114,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "859dd69c-4623-34ec-8e42-7e8ce3600f4e",
-        "title": "Bitcoin and crypto stocks rally, solar stocks hit, IonQ surges",
-        "publisher": "Yahoo Finance Video",
+        "uuid": "03e55f62-1ff6-3798-8ef9-27158b99013d",
+        "title": "SunRun and Other Solar Stocks Fall on Tax Bill",
+        "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/video/bitcoin-crypto-stocks-rally-solar-161156560.html",
-        "type": "VIDEO"
+        "link": "https://finance.yahoo.com/m/03e55f62-1ff6-3798-8ef9-27158b99013d/sunrun-and-other-solar-stocks.html",
+        "type": "STORY"
       },
       {
         "uuid": "bbf85e9c-6c76-348e-af03-add4ed60974d",
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.64,
-        "industryAvg": 15.44
+        "value": 14.8,
+        "industryAvg": 0.52
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.92,
-        "industryAvg": 2.17
+        "value": 5.98,
+        "industryAvg": 0.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.77,
-        "industryAvg": 1.69
+        "value": 2.8,
+        "industryAvg": 0.06
       },
       {
         "metric": "ROE",

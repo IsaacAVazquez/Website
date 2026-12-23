@@ -1,8 +1,8 @@
 {
   "symbol": "TXN",
-  "lastUpdated": "2026-12-18T15:34:44.751528+00:00",
+  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-18T15:34:44.751528+00:00",
+    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
     "sections": {
       "price": "2026-12-21"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.7074,
-      "ttmPe": 37.74,
-      "marketCap": 265864320000,
-      "psRatio": 12.8,
-      "pbRatio": 13.86,
-      "pegRatio": 0.49
+      "ttmPe": 38.8,
+      "marketCap": 273313420000,
+      "psRatio": 13.16,
+      "pbRatio": 14.25,
+      "pegRatio": 0.51
     },
     "profitability": {
       "roe": 12.97,
@@ -5771,15 +5771,15 @@
       ]
     },
     "wacc": {
-      "wacc": 15.25,
-      "costOfEquity": 15.98,
+      "wacc": 15.299999999999999,
+      "costOfEquity": 16.009999999999998,
       "costOfDebt": 1.04,
       "taxRate": 14.000000000000002,
-      "beta": 1.3942,
-      "marketCap": 265864320000
+      "beta": 1.4006,
+      "marketCap": 273313420000
     },
     "beta": {
-      "beta5y": 1.3942
+      "beta5y": 1.4006
     },
     "price": [
       {
@@ -7809,14 +7809,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "18947235-499e-3176-814b-e007504ed5ce",
-        "title": "Himax (HIMX) Q1 Earnings Report Preview: What To Look For",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/himax-himx-q1-earnings-report-103324368.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2f3891c5-ce20-3ab3-bdbd-5bf03d080942",
         "title": "Sensata Technologies (ST) Q1 Earnings: What To Expect",
         "publisher": "StockStory",
@@ -7830,6 +7822,14 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/macom-mtsi-reports-earnings-tomorrow-071223901.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "18947235-499e-3176-814b-e007504ed5ce",
+        "title": "Himax (HIMX) Q1 Earnings Report Preview: What To Look For",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/himax-himx-q1-earnings-report-103324368.html",
         "type": "STORY"
       },
       {
@@ -7944,18 +7944,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.74,
-        "industryAvg": 18.77
+        "value": 38.8,
+        "industryAvg": 3.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.8,
-        "industryAvg": 9.19
+        "value": 13.16,
+        "industryAvg": 1.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.86,
-        "industryAvg": 8.33
+        "value": 14.25,
+        "industryAvg": 3.3
       },
       {
         "metric": "ROE",
