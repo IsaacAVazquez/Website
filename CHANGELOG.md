@@ -10,6 +10,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 - Update publishedAt on 64 posts and one changelog line ([#734](https://github.com/IsaacAVazquez/Website/pull/734)).
 - Shrink the header, fill blank Writing plates, one ink per dashboard category ([#740](https://github.com/IsaacAVazquez/Website/pull/740)).
 - Hold the desktop header tests to a desktop width ([#743](https://github.com/IsaacAVazquez/Website/pull/743)).
+- Close the findings from the December 22 security scan ([#741](https://github.com/IsaacAVazquez/Website/pull/741)).
 
 ---
 
