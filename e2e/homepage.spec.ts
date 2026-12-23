@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 
-// Catalog97Header renders the seven destinations in catalog97Nav.ts on every
-// viewport. The links wrap on phones instead of moving behind a menu.
+// Catalog97Header renders the seven destinations in catalog97Nav.ts. Under 728px
+// Home is hidden, since the wordmark goes there, and nothing sits behind a menu.
 const NAV_LABELS = [
   'Home',
   'Work',
@@ -30,6 +30,8 @@ test.describe('Homepage', () => {
   })
 
   test('should have functional desktop navigation', async ({ page }) => {
+    // The phone projects run this file too, and Home is hidden at their width.
+    await page.setViewportSize({ width: 1280, height: 720 })
     await page.goto('/')
 
     await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link')).toHaveText(

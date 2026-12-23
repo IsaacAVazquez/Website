@@ -12,7 +12,7 @@ test.describe('Navigation', () => {
     await page.goto('/')
 
     const mainNav = page.getByRole('navigation', { name: 'Main' })
-    await expect(mainNav.getByRole('link', { name: /^Home$/i })).toBeVisible()
+    // Home is hidden at phone widths, so homepage.spec.ts checks it at a set width.
     await expect(mainNav.getByRole('link', { name: /^Work$/i })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: /^Writing$/i })).toBeVisible()
     await expect(mainNav.getByRole('link', { name: /^Dashboards$/i })).toBeVisible()
