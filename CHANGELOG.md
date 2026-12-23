@@ -7,6 +7,7 @@ All notable changes to this repository are documented here. Format: `YYYY-MM-DD`
 ## 2026-12-23
 
 - Hide the weekly board's spread legend until its column fits it ([#739](https://github.com/IsaacAVazquez/Website/pull/739)).
+- Update publishedAt on 64 posts and one changelog line ([#734](https://github.com/IsaacAVazquez/Website/pull/734)).
 
 ---
 
