@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-24T00:29:57.865Z",
+  "generatedAt": "2026-12-24T11:42:35.834Z",
   "updatedAt": "2026-12-24",
   "sourceLabel": "ESPN",
   "sourceUrls": {
@@ -19,18 +19,18 @@
         "division": null,
         "conferenceSeed": 1,
         "position": 1,
-        "wins": 21,
+        "wins": 22,
         "losses": 8,
-        "winPercent": 0.7241379,
+        "winPercent": 0.73333335,
         "gamesBack": 0,
-        "gamesPlayed": 29,
-        "pointsFor": 113.82758,
-        "pointsAgainst": 104.51724,
-        "pointDifferential": 270,
-        "streak": "W9",
-        "homeRecord": "11-2",
+        "gamesPlayed": 30,
+        "pointsFor": 113.6,
+        "pointsAgainst": 104.5,
+        "pointDifferential": 273,
+        "streak": "W10",
+        "homeRecord": "12-2",
         "awayRecord": "10-6",
-        "lastTen": "9-1"
+        "lastTen": "10-0"
       },
       {
         "id": "mia",
@@ -42,17 +42,17 @@
         "conferenceSeed": 2,
         "position": 2,
         "wins": 20,
-        "losses": 9,
-        "winPercent": 0.6896552,
-        "gamesBack": 1,
-        "gamesPlayed": 29,
-        "pointsFor": 118.793106,
-        "pointsAgainst": 115.86207,
-        "pointDifferential": 85,
-        "streak": "W3",
-        "homeRecord": "13-3",
+        "losses": 10,
+        "winPercent": 0.6666667,
+        "gamesBack": 2,
+        "gamesPlayed": 30,
+        "pointsFor": 118.5,
+        "pointsAgainst": 116.76667,
+        "pointDifferential": 52,
+        "streak": "L1",
+        "homeRecord": "13-4",
         "awayRecord": "7-6",
-        "lastTen": "8-2"
+        "lastTen": "7-3"
       },
       {
         "id": "phi",
@@ -64,17 +64,17 @@
         "conferenceSeed": 3,
         "position": 3,
         "wins": 19,
-        "losses": 10,
-        "winPercent": 0.6551724,
-        "gamesBack": 2,
-        "gamesPlayed": 29,
-        "pointsFor": 110.72414,
-        "pointsAgainst": 111.965515,
-        "pointDifferential": -36,
-        "streak": "L1",
-        "homeRecord": "11-5",
+        "losses": 11,
+        "winPercent": 0.6333333,
+        "gamesBack": 3,
+        "gamesPlayed": 30,
+        "pointsFor": 110.26667,
+        "pointsAgainst": 112.36667,
+        "pointDifferential": -63,
+        "streak": "L2",
+        "homeRecord": "11-6",
         "awayRecord": "8-5",
-        "lastTen": "4-6"
+        "lastTen": "3-7"
       },
       {
         "id": "atl",
@@ -85,16 +85,16 @@
         "division": null,
         "conferenceSeed": 4,
         "position": 4,
-        "wins": 17,
+        "wins": 18,
         "losses": 11,
-        "winPercent": 0.60714287,
+        "winPercent": 0.62068963,
         "gamesBack": 3.5,
-        "gamesPlayed": 28,
-        "pointsFor": 113.71429,
-        "pointsAgainst": 111.78571,
-        "pointDifferential": 54,
-        "streak": "L1",
-        "homeRecord": "7-6",
+        "gamesPlayed": 29,
+        "pointsFor": 114.24138,
+        "pointsAgainst": 111.44827,
+        "pointDifferential": 81,
+        "streak": "W1",
+        "homeRecord": "8-6",
         "awayRecord": "10-5",
         "lastTen": "5-5"
       },
@@ -108,17 +108,17 @@
         "conferenceSeed": 5,
         "position": 5,
         "wins": 17,
-        "losses": 12,
-        "winPercent": 0.5862069,
-        "gamesBack": 4,
-        "gamesPlayed": 29,
-        "pointsFor": 111.586205,
-        "pointsAgainst": 107.62069,
-        "pointDifferential": 115,
-        "streak": "W1",
+        "losses": 13,
+        "winPercent": 0.56666666,
+        "gamesBack": 5,
+        "gamesPlayed": 30,
+        "pointsFor": 111.26667,
+        "pointsAgainst": 108.333336,
+        "pointDifferential": 88,
+        "streak": "L1",
         "homeRecord": "7-7",
-        "awayRecord": "10-5",
-        "lastTen": "5-5"
+        "awayRecord": "10-6",
+        "lastTen": "4-6"
       },
       {
         "id": "orl",
@@ -130,17 +130,17 @@
         "conferenceSeed": 6,
         "position": 6,
         "wins": 15,
-        "losses": 13,
-        "winPercent": 0.53571427,
-        "gamesBack": 5.5,
-        "gamesPlayed": 28,
-        "pointsFor": 109.42857,
-        "pointsAgainst": 108.53571,
-        "pointDifferential": 25,
-        "streak": "W1",
-        "homeRecord": "3-8",
+        "losses": 14,
+        "winPercent": 0.51724136,
+        "gamesBack": 6.5,
+        "gamesPlayed": 29,
+        "pointsFor": 109.586205,
+        "pointsAgainst": 109.24138,
+        "pointDifferential": 10,
+        "streak": "L1",
+        "homeRecord": "3-9",
         "awayRecord": "12-5",
-        "lastTen": "7-3"
+        "lastTen": "6-4"
       },
       {
         "id": "ny",
@@ -152,15 +152,15 @@
         "conferenceSeed": 7,
         "position": 7,
         "wins": 15,
-        "losses": 14,
-        "winPercent": 0.51724136,
-        "gamesBack": 6,
-        "gamesPlayed": 29,
-        "pointsFor": 109.034485,
-        "pointsAgainst": 106.586205,
-        "pointDifferential": 71,
-        "streak": "L2",
-        "homeRecord": "7-6",
+        "losses": 15,
+        "winPercent": 0.5,
+        "gamesBack": 7,
+        "gamesPlayed": 30,
+        "pointsFor": 109.2,
+        "pointsAgainst": 107.26667,
+        "pointDifferential": 58,
+        "streak": "L3",
+        "homeRecord": "7-7",
         "awayRecord": "8-8",
         "lastTen": "3-7"
       },
@@ -173,40 +173,18 @@
         "division": null,
         "conferenceSeed": 8,
         "position": 8,
-        "wins": 13,
+        "wins": 14,
         "losses": 17,
-        "winPercent": 0.43333334,
+        "winPercent": 0.4516129,
         "gamesBack": 8.5,
-        "gamesPlayed": 30,
-        "pointsFor": 115,
-        "pointsAgainst": 117,
-        "pointDifferential": -60,
-        "streak": "W2",
+        "gamesPlayed": 31,
+        "pointsFor": 115.32258,
+        "pointsAgainst": 116.83871,
+        "pointDifferential": -47,
+        "streak": "W3",
         "homeRecord": "9-8",
-        "awayRecord": "4-9",
-        "lastTen": "4-6"
-      },
-      {
-        "id": "tor",
-        "abbreviation": "TOR",
-        "name": "Toronto Raptors",
-        "shortName": "Raptors",
-        "conference": "east",
-        "division": null,
-        "conferenceSeed": 9,
-        "position": 9,
-        "wins": 12,
-        "losses": 17,
-        "winPercent": 0.41379312,
-        "gamesBack": 9,
-        "gamesPlayed": 29,
-        "pointsFor": 111.55173,
-        "pointsAgainst": 111.413795,
-        "pointDifferential": 4,
-        "streak": "L1",
-        "homeRecord": "7-8",
         "awayRecord": "5-9",
-        "lastTen": "4-6"
+        "lastTen": "5-5"
       },
       {
         "id": "chi",
@@ -215,19 +193,19 @@
         "shortName": "Bulls",
         "conference": "east",
         "division": null,
-        "conferenceSeed": 10,
-        "position": 10,
-        "wins": 12,
+        "conferenceSeed": 9,
+        "position": 9,
+        "wins": 13,
         "losses": 17,
-        "winPercent": 0.41379312,
+        "winPercent": 0.43333334,
         "gamesBack": 9,
-        "gamesPlayed": 29,
-        "pointsFor": 114.93104,
-        "pointsAgainst": 119.17242,
-        "pointDifferential": -123,
-        "streak": "L2",
+        "gamesPlayed": 30,
+        "pointsFor": 115.86667,
+        "pointsAgainst": 118.86667,
+        "pointDifferential": -90,
+        "streak": "W1",
         "homeRecord": "6-9",
-        "awayRecord": "6-8",
+        "awayRecord": "7-8",
         "lastTen": "5-5"
       },
       {
@@ -237,19 +215,63 @@
         "shortName": "Pacers",
         "conference": "east",
         "division": null,
+        "conferenceSeed": 10,
+        "position": 10,
+        "wins": 13,
+        "losses": 17,
+        "winPercent": 0.43333334,
+        "gamesBack": 9,
+        "gamesPlayed": 30,
+        "pointsFor": 113.76667,
+        "pointsAgainst": 112.7,
+        "pointDifferential": 32,
+        "streak": "W1",
+        "homeRecord": "6-7",
+        "awayRecord": "7-9",
+        "lastTen": "7-3"
+      },
+      {
+        "id": "tor",
+        "abbreviation": "TOR",
+        "name": "Toronto Raptors",
+        "shortName": "Raptors",
+        "conference": "east",
+        "division": null,
         "conferenceSeed": 11,
         "position": 11,
         "wins": 12,
-        "losses": 17,
-        "winPercent": 0.41379312,
-        "gamesBack": 9,
+        "losses": 18,
+        "winPercent": 0.4,
+        "gamesBack": 10,
+        "gamesPlayed": 30,
+        "pointsFor": 111.3,
+        "pointsAgainst": 112.4,
+        "pointDifferential": -33,
+        "streak": "L2",
+        "homeRecord": "7-8",
+        "awayRecord": "5-10",
+        "lastTen": "4-6"
+      },
+      {
+        "id": "cha",
+        "abbreviation": "CHA",
+        "name": "Charlotte Hornets",
+        "shortName": "Hornets",
+        "conference": "east",
+        "division": null,
+        "conferenceSeed": 12,
+        "position": 12,
+        "wins": 11,
+        "losses": 18,
+        "winPercent": 0.37931034,
+        "gamesBack": 10.5,
         "gamesPlayed": 29,
-        "pointsFor": 113.86207,
-        "pointsAgainst": 113.75862,
-        "pointDifferential": 3,
-        "streak": "L1",
-        "homeRecord": "6-7",
-        "awayRecord": "6-9",
+        "pointsFor": 104.793106,
+        "pointsAgainst": 108.655174,
+        "pointDifferential": -112,
+        "streak": "W2",
+        "homeRecord": "8-9",
+        "awayRecord": "3-9",
         "lastTen": "6-4"
       },
       {
@@ -259,18 +281,18 @@
         "shortName": "Nets",
         "conference": "east",
         "division": null,
-        "conferenceSeed": 12,
-        "position": 12,
+        "conferenceSeed": 13,
+        "position": 13,
         "wins": 11,
-        "losses": 18,
-        "winPercent": 0.37931034,
-        "gamesBack": 10,
-        "gamesPlayed": 29,
-        "pointsFor": 110.51724,
-        "pointsAgainst": 114.86207,
-        "pointDifferential": -126,
-        "streak": "W2",
-        "homeRecord": "4-10",
+        "losses": 19,
+        "winPercent": 0.36666667,
+        "gamesBack": 11,
+        "gamesPlayed": 30,
+        "pointsFor": 109.833336,
+        "pointsAgainst": 114.166664,
+        "pointDifferential": -130,
+        "streak": "L1",
+        "homeRecord": "4-11",
         "awayRecord": "7-8",
         "lastTen": "6-4"
       },
@@ -281,42 +303,20 @@
         "shortName": "Wizards",
         "conference": "east",
         "division": null,
-        "conferenceSeed": 13,
-        "position": 13,
-        "wins": 11,
-        "losses": 19,
-        "winPercent": 0.36666667,
-        "gamesBack": 10.5,
-        "gamesPlayed": 30,
-        "pointsFor": 108.8,
-        "pointsAgainst": 114.73333,
-        "pointDifferential": -178,
-        "streak": "W1",
-        "homeRecord": "6-8",
-        "awayRecord": "5-11",
-        "lastTen": "4-6"
-      },
-      {
-        "id": "cha",
-        "abbreviation": "CHA",
-        "name": "Charlotte Hornets",
-        "shortName": "Hornets",
-        "conference": "east",
-        "division": null,
         "conferenceSeed": 14,
         "position": 14,
-        "wins": 10,
-        "losses": 18,
-        "winPercent": 0.35714287,
-        "gamesBack": 10.5,
-        "gamesPlayed": 28,
-        "pointsFor": 103.92857,
-        "pointsAgainst": 108.46429,
-        "pointDifferential": -127,
-        "streak": "W1",
-        "homeRecord": "8-9",
-        "awayRecord": "2-9",
-        "lastTen": "6-4"
+        "wins": 11,
+        "losses": 20,
+        "winPercent": 0.3548387,
+        "gamesBack": 11.5,
+        "gamesPlayed": 31,
+        "pointsFor": 108.90323,
+        "pointsAgainst": 115.064514,
+        "pointDifferential": -191,
+        "streak": "L1",
+        "homeRecord": "6-9",
+        "awayRecord": "5-11",
+        "lastTen": "4-6"
       },
       {
         "id": "mil",
@@ -328,17 +328,17 @@
         "conferenceSeed": 15,
         "position": 15,
         "wins": 5,
-        "losses": 26,
-        "winPercent": 0.16129032,
-        "gamesBack": 17,
-        "gamesPlayed": 31,
-        "pointsFor": 109.6129,
-        "pointsAgainst": 120.3871,
-        "pointDifferential": -334,
-        "streak": "L8",
-        "homeRecord": "4-12",
+        "losses": 27,
+        "winPercent": 0.15625,
+        "gamesBack": 18,
+        "gamesPlayed": 32,
+        "pointsFor": 109.1875,
+        "pointsAgainst": 119.875,
+        "pointDifferential": -342,
+        "streak": "L9",
+        "homeRecord": "4-13",
         "awayRecord": "1-14",
-        "lastTen": "2-8"
+        "lastTen": "1-9"
       }
     ],
     "west": [
@@ -351,18 +351,18 @@
         "division": null,
         "conferenceSeed": 1,
         "position": 1,
-        "wins": 25,
+        "wins": 26,
         "losses": 6,
-        "winPercent": 0.8064516,
+        "winPercent": 0.8125,
         "gamesBack": 0,
-        "gamesPlayed": 31,
-        "pointsFor": 116.258064,
-        "pointsAgainst": 106.16129,
-        "pointDifferential": 313,
-        "streak": "W2",
+        "gamesPlayed": 32,
+        "pointsFor": 115.5625,
+        "pointsAgainst": 105.65625,
+        "pointDifferential": 317,
+        "streak": "W3",
         "homeRecord": "12-4",
-        "awayRecord": "13-2",
-        "lastTen": "8-2"
+        "awayRecord": "14-2",
+        "lastTen": "9-1"
       },
       {
         "id": "lal",
@@ -374,17 +374,17 @@
         "conferenceSeed": 2,
         "position": 2,
         "wins": 23,
-        "losses": 6,
-        "winPercent": 0.79310346,
-        "gamesBack": 1,
-        "gamesPlayed": 29,
-        "pointsFor": 117.37931,
-        "pointsAgainst": 111.72414,
-        "pointDifferential": 164,
-        "streak": "W5",
-        "homeRecord": "10-3",
+        "losses": 7,
+        "winPercent": 0.76666665,
+        "gamesBack": 2,
+        "gamesPlayed": 30,
+        "pointsFor": 117.13333,
+        "pointsAgainst": 112.4,
+        "pointDifferential": 142,
+        "streak": "L1",
+        "homeRecord": "10-4",
         "awayRecord": "13-3",
-        "lastTen": "8-2"
+        "lastTen": "7-3"
       },
       {
         "id": "hou",
@@ -395,17 +395,17 @@
         "division": null,
         "conferenceSeed": 3,
         "position": 3,
-        "wins": 21,
+        "wins": 22,
         "losses": 8,
-        "winPercent": 0.7241379,
+        "winPercent": 0.73333335,
         "gamesBack": 3,
-        "gamesPlayed": 29,
-        "pointsFor": 118.034485,
-        "pointsAgainst": 109.44827,
-        "pointDifferential": 249,
-        "streak": "L1",
+        "gamesPlayed": 30,
+        "pointsFor": 118.23333,
+        "pointsAgainst": 109.03333,
+        "pointDifferential": 276,
+        "streak": "W1",
         "homeRecord": "14-2",
-        "awayRecord": "7-6",
+        "awayRecord": "8-6",
         "lastTen": "7-3"
       },
       {
@@ -417,17 +417,17 @@
         "division": null,
         "conferenceSeed": 4,
         "position": 4,
-        "wins": 20,
+        "wins": 21,
         "losses": 10,
-        "winPercent": 0.6666667,
+        "winPercent": 0.67741936,
         "gamesBack": 4.5,
-        "gamesPlayed": 30,
-        "pointsFor": 115.933334,
-        "pointsAgainst": 108.86667,
-        "pointDifferential": 212,
-        "streak": "L3",
+        "gamesPlayed": 31,
+        "pointsFor": 115.548386,
+        "pointsAgainst": 108.451614,
+        "pointDifferential": 220,
+        "streak": "W1",
         "homeRecord": "10-7",
-        "awayRecord": "10-3",
+        "awayRecord": "11-3",
         "lastTen": "6-4"
       },
       {
@@ -439,18 +439,18 @@
         "division": null,
         "conferenceSeed": 5,
         "position": 5,
-        "wins": 20,
+        "wins": 21,
         "losses": 11,
-        "winPercent": 0.6451613,
+        "winPercent": 0.65625,
         "gamesBack": 5,
-        "gamesPlayed": 31,
-        "pointsFor": 114.67742,
-        "pointsAgainst": 108.90323,
-        "pointDifferential": 179,
-        "streak": "W1",
-        "homeRecord": "8-8",
+        "gamesPlayed": 32,
+        "pointsFor": 115.5,
+        "pointsAgainst": 108.75,
+        "pointDifferential": 216,
+        "streak": "W2",
+        "homeRecord": "9-8",
         "awayRecord": "12-3",
-        "lastTen": "5-5"
+        "lastTen": "6-4"
       },
       {
         "id": "dal",
@@ -461,40 +461,18 @@
         "division": null,
         "conferenceSeed": 6,
         "position": 6,
-        "wins": 17,
+        "wins": 18,
         "losses": 11,
-        "winPercent": 0.60714287,
+        "winPercent": 0.62068963,
         "gamesBack": 6.5,
-        "gamesPlayed": 28,
-        "pointsFor": 114.25,
-        "pointsAgainst": 111.89286,
-        "pointDifferential": 66,
-        "streak": "W2",
-        "homeRecord": "10-5",
-        "awayRecord": "7-6",
-        "lastTen": "6-4"
-      },
-      {
-        "id": "por",
-        "abbreviation": "POR",
-        "name": "Portland Trail Blazers",
-        "shortName": "Trail Blazers",
-        "conference": "west",
-        "division": null,
-        "conferenceSeed": 7,
-        "position": 7,
-        "wins": 17,
-        "losses": 12,
-        "winPercent": 0.5862069,
-        "gamesBack": 7,
         "gamesPlayed": 29,
-        "pointsFor": 113.17242,
-        "pointsAgainst": 110.48276,
-        "pointDifferential": 78,
-        "streak": "L1",
-        "homeRecord": "7-6",
-        "awayRecord": "10-6",
-        "lastTen": "4-6"
+        "pointsFor": 114.344826,
+        "pointsAgainst": 111.86207,
+        "pointDifferential": 72,
+        "streak": "W3",
+        "homeRecord": "10-5",
+        "awayRecord": "8-6",
+        "lastTen": "6-4"
       },
       {
         "id": "den",
@@ -503,20 +481,42 @@
         "shortName": "Nuggets",
         "conference": "west",
         "division": null,
+        "conferenceSeed": 7,
+        "position": 7,
+        "wins": 16,
+        "losses": 12,
+        "winPercent": 0.5714286,
+        "gamesBack": 8,
+        "gamesPlayed": 28,
+        "pointsFor": 116.10714,
+        "pointsAgainst": 114.85714,
+        "pointDifferential": 35,
+        "streak": "W2",
+        "homeRecord": "5-6",
+        "awayRecord": "10-6",
+        "lastTen": "5-5"
+      },
+      {
+        "id": "por",
+        "abbreviation": "POR",
+        "name": "Portland Trail Blazers",
+        "shortName": "Trail Blazers",
+        "conference": "west",
+        "division": null,
         "conferenceSeed": 8,
         "position": 8,
-        "wins": 15,
-        "losses": 12,
-        "winPercent": 0.5555556,
+        "wins": 17,
+        "losses": 13,
+        "winPercent": 0.56666666,
         "gamesBack": 8,
-        "gamesPlayed": 27,
-        "pointsFor": 115.51852,
-        "pointsAgainst": 115.03704,
-        "pointDifferential": 13,
-        "streak": "W1",
-        "homeRecord": "5-6",
-        "awayRecord": "9-6",
-        "lastTen": "4-6"
+        "gamesPlayed": 30,
+        "pointsFor": 112.86667,
+        "pointsAgainst": 110.36667,
+        "pointDifferential": 75,
+        "streak": "L2",
+        "homeRecord": "7-6",
+        "awayRecord": "10-7",
+        "lastTen": "3-7"
       },
       {
         "id": "okc",
@@ -527,18 +527,18 @@
         "division": null,
         "conferenceSeed": 9,
         "position": 9,
-        "wins": 15,
+        "wins": 16,
         "losses": 14,
-        "winPercent": 0.51724136,
+        "winPercent": 0.53333336,
         "gamesBack": 9,
-        "gamesPlayed": 29,
-        "pointsFor": 113.413795,
-        "pointsAgainst": 111.27586,
-        "pointDifferential": 62,
-        "streak": "L1",
+        "gamesPlayed": 30,
+        "pointsFor": 113.23333,
+        "pointsAgainst": 110.833336,
+        "pointDifferential": 72,
+        "streak": "W1",
         "homeRecord": "8-5",
-        "awayRecord": "7-9",
-        "lastTen": "5-5"
+        "awayRecord": "8-9",
+        "lastTen": "6-4"
       },
       {
         "id": "gs",
@@ -550,17 +550,17 @@
         "conferenceSeed": 10,
         "position": 10,
         "wins": 15,
-        "losses": 14,
-        "winPercent": 0.51724136,
-        "gamesBack": 9,
-        "gamesPlayed": 29,
-        "pointsFor": 113.37931,
-        "pointsAgainst": 113.72414,
-        "pointDifferential": -10,
-        "streak": "L1",
+        "losses": 15,
+        "winPercent": 0.5,
+        "gamesBack": 10,
+        "gamesPlayed": 30,
+        "pointsFor": 113.23333,
+        "pointsAgainst": 113.73333,
+        "pointDifferential": -15,
+        "streak": "L2",
         "homeRecord": "10-3",
-        "awayRecord": "5-11",
-        "lastTen": "5-5"
+        "awayRecord": "5-12",
+        "lastTen": "4-6"
       },
       {
         "id": "phx",
@@ -572,39 +572,17 @@
         "conferenceSeed": 11,
         "position": 11,
         "wins": 15,
-        "losses": 14,
-        "winPercent": 0.51724136,
-        "gamesBack": 9,
-        "gamesPlayed": 29,
-        "pointsFor": 113.06896,
-        "pointsAgainst": 113.68965,
-        "pointDifferential": -18,
-        "streak": "W5",
-        "homeRecord": "7-8",
+        "losses": 15,
+        "winPercent": 0.5,
+        "gamesBack": 10,
+        "gamesPlayed": 30,
+        "pointsFor": 112.03333,
+        "pointsAgainst": 113.6,
+        "pointDifferential": -47,
+        "streak": "L1",
+        "homeRecord": "7-9",
         "awayRecord": "8-6",
         "lastTen": "6-4"
-      },
-      {
-        "id": "no",
-        "abbreviation": "NO",
-        "name": "New Orleans Pelicans",
-        "shortName": "Pelicans",
-        "conference": "west",
-        "division": null,
-        "conferenceSeed": 12,
-        "position": 12,
-        "wins": 8,
-        "losses": 23,
-        "winPercent": 0.2580645,
-        "gamesBack": 17,
-        "gamesPlayed": 31,
-        "pointsFor": 112.80645,
-        "pointsAgainst": 118.96774,
-        "pointDifferential": -191,
-        "streak": "L5",
-        "homeRecord": "4-14",
-        "awayRecord": "4-9",
-        "lastTen": "2-8"
       },
       {
         "id": "utah",
@@ -613,20 +591,42 @@
         "shortName": "Jazz",
         "conference": "west",
         "division": null,
+        "conferenceSeed": 12,
+        "position": 12,
+        "wins": 8,
+        "losses": 23,
+        "winPercent": 0.2580645,
+        "gamesBack": 17.5,
+        "gamesPlayed": 31,
+        "pointsFor": 111.354836,
+        "pointsAgainst": 117.32258,
+        "pointDifferential": -185,
+        "streak": "W1",
+        "homeRecord": "3-12",
+        "awayRecord": "5-11",
+        "lastTen": "4-6"
+      },
+      {
+        "id": "no",
+        "abbreviation": "NO",
+        "name": "New Orleans Pelicans",
+        "shortName": "Pelicans",
+        "conference": "west",
+        "division": null,
         "conferenceSeed": 13,
         "position": 13,
-        "wins": 7,
-        "losses": 23,
-        "winPercent": 0.23333333,
-        "gamesBack": 17.5,
-        "gamesPlayed": 30,
-        "pointsFor": 110.833336,
-        "pointsAgainst": 117.433334,
-        "pointDifferential": -198,
-        "streak": "L5",
-        "homeRecord": "3-12",
-        "awayRecord": "4-11",
-        "lastTen": "4-6"
+        "wins": 8,
+        "losses": 24,
+        "winPercent": 0.25,
+        "gamesBack": 18,
+        "gamesPlayed": 32,
+        "pointsFor": 112.34375,
+        "pointsAgainst": 118.625,
+        "pointDifferential": -201,
+        "streak": "L6",
+        "homeRecord": "4-15",
+        "awayRecord": "4-9",
+        "lastTen": "1-9"
       },
       {
         "id": "lac",
@@ -637,18 +637,18 @@
         "division": null,
         "conferenceSeed": 14,
         "position": 14,
-        "wins": 5,
+        "wins": 6,
         "losses": 23,
-        "winPercent": 0.17857143,
+        "winPercent": 0.20689656,
         "gamesBack": 18.5,
-        "gamesPlayed": 28,
-        "pointsFor": 108.14286,
-        "pointsAgainst": 116.07143,
-        "pointDifferential": -222,
-        "streak": "L8",
-        "homeRecord": "4-9",
+        "gamesPlayed": 29,
+        "pointsFor": 108.344826,
+        "pointsAgainst": 115.82758,
+        "pointDifferential": -217,
+        "streak": "W1",
+        "homeRecord": "5-9",
         "awayRecord": "1-14",
-        "lastTen": "1-9"
+        "lastTen": "2-8"
       },
       {
         "id": "sac",
@@ -660,15 +660,15 @@
         "conferenceSeed": 15,
         "position": 15,
         "wins": 4,
-        "losses": 24,
-        "winPercent": 0.14285715,
-        "gamesBack": 19.5,
-        "gamesPlayed": 28,
-        "pointsFor": 106.64286,
-        "pointsAgainst": 118.78571,
-        "pointDifferential": -340,
-        "streak": "L2",
-        "homeRecord": "2-13",
+        "losses": 25,
+        "winPercent": 0.13793103,
+        "gamesBack": 20.5,
+        "gamesPlayed": 29,
+        "pointsFor": 106.793106,
+        "pointsAgainst": 118.72414,
+        "pointDifferential": -346,
+        "streak": "L3",
+        "homeRecord": "2-14",
         "awayRecord": "2-11",
         "lastTen": "2-8"
       }
@@ -680,90 +680,90 @@
       "name": "Luka Doncic",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 876,
-      "appearances": 24,
-      "perGame": 36.5
+      "total": 900,
+      "appearances": 25,
+      "perGame": 36
     },
     {
       "rank": 2,
       "name": "Victor Wembanyama",
       "teamId": "sa",
       "teamAbbreviation": "SA",
-      "total": 892,
-      "appearances": 28,
-      "perGame": 31.857143
+      "total": 917,
+      "appearances": 29,
+      "perGame": 31.62069
     },
     {
       "rank": 3,
       "name": "Shai Gilgeous-Alexander",
       "teamId": "okc",
       "teamAbbreviation": "OKC",
-      "total": 864,
-      "appearances": 28,
-      "perGame": 30.857143
+      "total": 884,
+      "appearances": 29,
+      "perGame": 30.48276
     },
     {
       "rank": 4,
       "name": "Jayson Tatum",
       "teamId": "bos",
       "teamAbbreviation": "BOS",
-      "total": 721,
-      "appearances": 26,
-      "perGame": 27.73077
+      "total": 747,
+      "appearances": 27,
+      "perGame": 27.666666
     },
     {
       "rank": 5,
       "name": "Giannis Antetokounmpo",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 740,
-      "appearances": 27,
-      "perGame": 27.407408
+      "total": 768,
+      "appearances": 28,
+      "perGame": 27.428572
     },
     {
       "rank": 6,
       "name": "Cooper Flagg",
       "teamId": "dal",
       "teamAbbreviation": "DAL",
-      "total": 721,
-      "appearances": 27,
-      "perGame": 26.703703
+      "total": 760,
+      "appearances": 28,
+      "perGame": 27.142857
     },
     {
       "rank": 7,
       "name": "Devin Booker",
       "teamId": "phx",
       "teamAbbreviation": "PHX",
-      "total": 769,
-      "appearances": 29,
-      "perGame": 26.51724
+      "total": 795,
+      "appearances": 30,
+      "perGame": 26.5
     },
     {
       "rank": 8,
       "name": "Jamal Murray",
       "teamId": "den",
       "teamAbbreviation": "DEN",
-      "total": 666,
-      "appearances": 26,
-      "perGame": 25.615385
+      "total": 705,
+      "appearances": 27,
+      "perGame": 26.11111
     },
     {
       "rank": 9,
-      "name": "Austin Reaves",
-      "teamId": "lal",
-      "teamAbbreviation": "LAL",
-      "total": 585,
-      "appearances": 23,
-      "perGame": 25.434782
-    },
-    {
-      "rank": 10,
       "name": "Jalen Brunson",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 710,
-      "appearances": 28,
-      "perGame": 25.357143
+      "total": 739,
+      "appearances": 29,
+      "perGame": 25.48276
+    },
+    {
+      "rank": 10,
+      "name": "Austin Reaves",
+      "teamId": "lal",
+      "teamAbbreviation": "LAL",
+      "total": 603,
+      "appearances": 24,
+      "perGame": 25.125
     }
   ],
   "rebounders": [
@@ -772,48 +772,39 @@
       "name": "Karl-Anthony Towns",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 362,
-      "appearances": 27,
-      "perGame": 13.407408
+      "total": 377,
+      "appearances": 28,
+      "perGame": 13.464286
     },
     {
       "rank": 2,
       "name": "Domantas Sabonis",
       "teamId": "sac",
       "teamAbbreviation": "SAC",
-      "total": 349,
-      "appearances": 27,
-      "perGame": 12.925926
+      "total": 356,
+      "appearances": 28,
+      "perGame": 12.714286
     },
     {
       "rank": 3,
-      "name": "Giannis Antetokounmpo",
-      "teamId": "mia",
-      "teamAbbreviation": "MIA",
-      "total": 344,
-      "appearances": 27,
-      "perGame": 12.740741
-    },
-    {
-      "rank": 4,
       "name": "Victor Wembanyama",
       "teamId": "sa",
       "teamAbbreviation": "SA",
-      "total": 351,
+      "total": 367,
+      "appearances": 29,
+      "perGame": 12.655172
+    },
+    {
+      "rank": 4,
+      "name": "Giannis Antetokounmpo",
+      "teamId": "mia",
+      "teamAbbreviation": "MIA",
+      "total": 353,
       "appearances": 28,
-      "perGame": 12.535714
+      "perGame": 12.607142
     },
     {
       "rank": 5,
-      "name": "Walker Kessler",
-      "teamId": "lal",
-      "teamAbbreviation": "LAL",
-      "total": 320,
-      "appearances": 28,
-      "perGame": 11.428572
-    },
-    {
-      "rank": 6,
       "name": "Anthony Davis",
       "teamId": "wsh",
       "teamAbbreviation": "WSH",
@@ -822,40 +813,49 @@
       "perGame": 11.307693
     },
     {
+      "rank": 6,
+      "name": "Walker Kessler",
+      "teamId": "lal",
+      "teamAbbreviation": "LAL",
+      "total": 324,
+      "appearances": 29,
+      "perGame": 11.172414
+    },
+    {
       "rank": 7,
       "name": "Isaiah Hartenstein",
       "teamId": "okc",
       "teamAbbreviation": "OKC",
-      "total": 300,
-      "appearances": 27,
-      "perGame": 11.111111
+      "total": 311,
+      "appearances": 28,
+      "perGame": 11.107142
     },
     {
       "rank": 8,
       "name": "Donovan Clingan",
       "teamId": "por",
       "teamAbbreviation": "POR",
-      "total": 316,
-      "appearances": 29,
-      "perGame": 10.896552
+      "total": 322,
+      "appearances": 30,
+      "perGame": 10.733334
     },
     {
       "rank": 9,
-      "name": "Ivica Zubac",
-      "teamId": "ind",
-      "teamAbbreviation": "IND",
-      "total": 246,
-      "appearances": 24,
-      "perGame": 10.25
-    },
-    {
-      "rank": 10,
       "name": "Rudy Gobert",
       "teamId": "min",
       "teamAbbreviation": "MIN",
-      "total": 285,
-      "appearances": 28,
-      "perGame": 10.178572
+      "total": 303,
+      "appearances": 29,
+      "perGame": 10.448276
+    },
+    {
+      "rank": 10,
+      "name": "Ivica Zubac",
+      "teamId": "ind",
+      "teamAbbreviation": "IND",
+      "total": 254,
+      "appearances": 25,
+      "perGame": 10.16
     }
   ],
   "assistLeaders": [
@@ -864,48 +864,57 @@
       "name": "Trae Young",
       "teamId": "wsh",
       "teamAbbreviation": "WSH",
-      "total": 270,
-      "appearances": 30,
-      "perGame": 9
+      "total": 276,
+      "appearances": 31,
+      "perGame": 8.903226
     },
     {
       "rank": 2,
-      "name": "Josh Giddey",
-      "teamId": "chi",
-      "teamAbbreviation": "CHI",
-      "total": 241,
-      "appearances": 27,
-      "perGame": 8.925926
-    },
-    {
-      "rank": 3,
       "name": "Davion Mitchell",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
+      "total": 258,
+      "appearances": 29,
+      "perGame": 8.896552
+    },
+    {
+      "rank": 3,
+      "name": "Nikola Jokic",
+      "teamId": "den",
+      "teamAbbreviation": "DEN",
       "total": 249,
       "appearances": 28,
       "perGame": 8.892858
     },
     {
       "rank": 4,
-      "name": "Nikola Jokic",
-      "teamId": "den",
-      "teamAbbreviation": "DEN",
-      "total": 239,
-      "appearances": 27,
-      "perGame": 8.851851
+      "name": "Josh Giddey",
+      "teamId": "chi",
+      "teamAbbreviation": "CHI",
+      "total": 248,
+      "appearances": 28,
+      "perGame": 8.857142
     },
     {
       "rank": 5,
-      "name": "Luka Doncic",
-      "teamId": "lal",
-      "teamAbbreviation": "LAL",
-      "total": 187,
-      "appearances": 24,
-      "perGame": 7.7916665
+      "name": "Cooper Flagg",
+      "teamId": "dal",
+      "teamAbbreviation": "DAL",
+      "total": 222,
+      "appearances": 28,
+      "perGame": 7.928571
     },
     {
       "rank": 6,
+      "name": "Luka Doncic",
+      "teamId": "lal",
+      "teamAbbreviation": "LAL",
+      "total": 195,
+      "appearances": 25,
+      "perGame": 7.8
+    },
+    {
+      "rank": 7,
       "name": "Franz Wagner",
       "teamId": "orl",
       "teamAbbreviation": "ORL",
@@ -914,124 +923,37 @@
       "perGame": 7.695652
     },
     {
-      "rank": 7,
-      "name": "Cooper Flagg",
-      "teamId": "dal",
-      "teamAbbreviation": "DAL",
-      "total": 207,
-      "appearances": 27,
-      "perGame": 7.6666665
-    },
-    {
       "rank": 8,
       "name": "Andrew Nembhard",
       "teamId": "ind",
       "teamAbbreviation": "IND",
-      "total": 189,
-      "appearances": 25,
-      "perGame": 7.56
+      "total": 198,
+      "appearances": 26,
+      "perGame": 7.6153846
     },
     {
       "rank": 9,
       "name": "Alperen Sengun",
       "teamId": "hou",
       "teamAbbreviation": "HOU",
-      "total": 192,
-      "appearances": 26,
-      "perGame": 7.3846154
+      "total": 199,
+      "appearances": 27,
+      "perGame": 7.3703704
     },
     {
       "rank": 10,
-      "name": "Immanuel Quickley",
-      "teamId": "tor",
-      "teamAbbreviation": "TOR",
-      "total": 186,
-      "appearances": 26,
-      "perGame": 7.1538463
+      "name": "Darius Acuff Jr.",
+      "teamId": "sac",
+      "teamAbbreviation": "SAC",
+      "total": 211,
+      "appearances": 29,
+      "perGame": 7.275862
     }
   ],
   "recentFixtures": [
     {
-      "id": "401910171",
-      "utcDate": "2026-12-23T03:30Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "gs",
-        "name": "Golden State Warriors",
-        "shortName": "Warriors",
-        "abbreviation": "GS",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
-      },
-      "awayTeam": {
-        "id": "dal",
-        "name": "Dallas Mavericks",
-        "shortName": "Mavericks",
-        "abbreviation": "DAL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
-      },
-      "score": {
-        "winner": "AWAY_TEAM",
-        "home": 118,
-        "away": 128
-      }
-    },
-    {
-      "id": "401910170",
-      "utcDate": "2026-12-23T01:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "okc",
-        "name": "Oklahoma City Thunder",
-        "shortName": "Thunder",
-        "abbreviation": "OKC",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
-      },
-      "awayTeam": {
-        "id": "det",
-        "name": "Detroit Pistons",
-        "shortName": "Pistons",
-        "abbreviation": "DET",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
-      },
-      "score": {
-        "winner": "AWAY_TEAM",
-        "home": 117,
-        "away": 127
-      }
-    },
-    {
-      "id": "401910169",
-      "utcDate": "2026-12-23T00:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "wsh",
-        "name": "Washington Wizards",
-        "shortName": "Wizards",
-        "abbreviation": "WSH",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png"
-      },
-      "awayTeam": {
-        "id": "tor",
-        "name": "Toronto Raptors",
-        "shortName": "Raptors",
-        "abbreviation": "TOR",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 109,
-        "away": 102
-      }
-    },
-    {
-      "id": "401910168",
-      "utcDate": "2026-12-22T03:30Z",
+      "id": "401910186",
+      "utcDate": "2026-12-24T03:30Z",
       "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
@@ -1043,21 +965,21 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png"
       },
       "awayTeam": {
-        "id": "den",
-        "name": "Denver Nuggets",
-        "shortName": "Nuggets",
-        "abbreviation": "DEN",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+        "id": "gs",
+        "name": "Golden State Warriors",
+        "shortName": "Warriors",
+        "abbreviation": "GS",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
       },
       "score": {
-        "winner": "AWAY_TEAM",
-        "home": 88,
-        "away": 126
+        "winner": "HOME_TEAM",
+        "home": 114,
+        "away": 109
       }
     },
     {
-      "id": "401910167",
-      "utcDate": "2026-12-22T03:00Z",
+      "id": "401910184",
+      "utcDate": "2026-12-24T03:00Z",
       "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
@@ -1069,6 +991,58 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png"
       },
       "awayTeam": {
+        "id": "den",
+        "name": "Denver Nuggets",
+        "shortName": "Nuggets",
+        "abbreviation": "DEN",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 110,
+        "away": 132
+      }
+    },
+    {
+      "id": "401910185",
+      "utcDate": "2026-12-24T03:00Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "sac",
+        "name": "Sacramento Kings",
+        "shortName": "Kings",
+        "abbreviation": "SAC",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png"
+      },
+      "awayTeam": {
+        "id": "dal",
+        "name": "Dallas Mavericks",
+        "shortName": "Mavericks",
+        "abbreviation": "DAL",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
+      },
+      "score": {
+        "winner": "AWAY_TEAM",
+        "home": 111,
+        "away": 117
+      }
+    },
+    {
+      "id": "401910183",
+      "utcDate": "2026-12-24T02:00Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "phx",
+        "name": "Phoenix Suns",
+        "shortName": "Suns",
+        "abbreviation": "PHX",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+      },
+      "awayTeam": {
         "id": "ind",
         "name": "Indiana Pacers",
         "shortName": "Pacers",
@@ -1076,40 +1050,66 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
       },
       "score": {
-        "winner": "HOME_TEAM",
-        "home": 109,
-        "away": 108
+        "winner": "AWAY_TEAM",
+        "home": 82,
+        "away": 111
       }
     },
     {
-      "id": "401910164",
-      "utcDate": "2026-12-22T01:00Z",
+      "id": "401910180",
+      "utcDate": "2026-12-24T01:00Z",
       "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
+        "id": "mem",
+        "name": "Memphis Grizzlies",
+        "shortName": "Grizzlies",
+        "abbreviation": "MEM",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
+      },
+      "awayTeam": {
+        "id": "tor",
+        "name": "Toronto Raptors",
+        "shortName": "Raptors",
+        "abbreviation": "TOR",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+      },
+      "score": {
+        "winner": "HOME_TEAM",
+        "home": 141,
+        "away": 104
+      }
+    },
+    {
+      "id": "401910181",
+      "utcDate": "2026-12-24T01:00Z",
+      "status": "FINISHED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "mil",
+        "name": "Milwaukee Bucks",
+        "shortName": "Bucks",
+        "abbreviation": "MIL",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
+      },
+      "awayTeam": {
         "id": "min",
         "name": "Minnesota Timberwolves",
         "shortName": "Timberwolves",
         "abbreviation": "MIN",
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
       },
-      "awayTeam": {
-        "id": "phx",
-        "name": "Phoenix Suns",
-        "shortName": "Suns",
-        "abbreviation": "PHX",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
-      },
       "score": {
         "winner": "AWAY_TEAM",
-        "home": 113,
-        "away": 119
+        "home": 96,
+        "away": 104
       }
     },
     {
-      "id": "401910165",
-      "utcDate": "2026-12-22T01:00Z",
+      "id": "401910182",
+      "utcDate": "2026-12-24T01:00Z",
       "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
@@ -1121,180 +1121,22 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
       },
       "awayTeam": {
-        "id": "mem",
-        "name": "Memphis Grizzlies",
-        "shortName": "Grizzlies",
-        "abbreviation": "MEM",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
+        "id": "okc",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "abbreviation": "OKC",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
       },
       "score": {
         "winner": "AWAY_TEAM",
-        "home": 90,
-        "away": 102
-      }
-    },
-    {
-      "id": "401910166",
-      "utcDate": "2026-12-22T01:00Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "sa",
-        "name": "San Antonio Spurs",
-        "shortName": "Spurs",
-        "abbreviation": "SA",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
-      },
-      "awayTeam": {
-        "id": "mil",
-        "name": "Milwaukee Bucks",
-        "shortName": "Bucks",
-        "abbreviation": "MIL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 118,
-        "away": 103
-      }
-    },
-    {
-      "id": "401910162",
-      "utcDate": "2026-12-22T00:30Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "bkn",
-        "name": "Brooklyn Nets",
-        "shortName": "Nets",
-        "abbreviation": "BKN",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
-      },
-      "awayTeam": {
-        "id": "por",
-        "name": "Portland Trail Blazers",
-        "shortName": "Trail Blazers",
-        "abbreviation": "POR",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 112,
-        "away": 95
-      }
-    },
-    {
-      "id": "401910163",
-      "utcDate": "2026-12-22T00:30Z",
-      "status": "FINISHED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "mia",
-        "name": "Miami Heat",
-        "shortName": "Heat",
-        "abbreviation": "MIA",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
-      },
-      "awayTeam": {
-        "id": "chi",
-        "name": "Chicago Bulls",
-        "shortName": "Bulls",
-        "abbreviation": "CHI",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 128,
-        "away": 122
-      }
-    }
-  ],
-  "upcomingFixtures": [
-    {
-      "id": "401910172",
-      "utcDate": "2026-12-24T00:00Z",
-      "status": "STATUS_IN_PROGRESS",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "atl",
-        "name": "Atlanta Hawks",
-        "shortName": "Hawks",
-        "abbreviation": "ATL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
-      },
-      "awayTeam": {
-        "id": "det",
-        "name": "Detroit Pistons",
-        "shortName": "Pistons",
-        "abbreviation": "DET",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
-      },
-      "score": {
-        "winner": null,
-        "home": 32,
-        "away": 29
-      }
-    },
-    {
-      "id": "401910173",
-      "utcDate": "2026-12-24T00:00Z",
-      "status": "STATUS_IN_PROGRESS",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "orl",
-        "name": "Orlando Magic",
-        "shortName": "Magic",
-        "abbreviation": "ORL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
-      },
-      "awayTeam": {
-        "id": "cha",
-        "name": "Charlotte Hornets",
-        "shortName": "Hornets",
-        "abbreviation": "CHA",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
-      },
-      "score": {
-        "winner": null,
-        "home": 25,
-        "away": 25
-      }
-    },
-    {
-      "id": "401910174",
-      "utcDate": "2026-12-24T00:00Z",
-      "status": "STATUS_IN_PROGRESS",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "wsh",
-        "name": "Washington Wizards",
-        "shortName": "Wizards",
-        "abbreviation": "WSH",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png"
-      },
-      "awayTeam": {
-        "id": "cle",
-        "name": "Cleveland Cavaliers",
-        "shortName": "Cavaliers",
-        "abbreviation": "CLE",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
-      },
-      "score": {
-        "winner": null,
-        "home": 17,
-        "away": 31
+        "home": 98,
+        "away": 108
       }
     },
     {
       "id": "401910175",
       "utcDate": "2026-12-24T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1312,15 +1154,15 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
       },
       "score": {
-        "winner": null,
-        "home": 0,
-        "away": 0
+        "winner": "HOME_TEAM",
+        "home": 107,
+        "away": 104
       }
     },
     {
       "id": "401910176",
       "utcDate": "2026-12-24T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1338,15 +1180,15 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
       },
       "score": {
-        "winner": null,
-        "home": 0,
-        "away": 0
+        "winner": "AWAY_TEAM",
+        "home": 90,
+        "away": 94
       }
     },
     {
       "id": "401910177",
       "utcDate": "2026-12-24T00:30Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "FINISHED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1364,14 +1206,16 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
       },
       "score": {
-        "winner": null,
-        "home": 0,
-        "away": 0
+        "winner": "AWAY_TEAM",
+        "home": 110,
+        "away": 143
       }
-    },
+    }
+  ],
+  "upcomingFixtures": [
     {
-      "id": "401910178",
-      "utcDate": "2026-12-24T00:30Z",
+      "id": "401909097",
+      "utcDate": "2026-12-25T17:00Z",
       "status": "STATUS_SCHEDULED",
       "matchday": null,
       "stage": "Regular Season",
@@ -1383,11 +1227,11 @@
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
       },
       "awayTeam": {
-        "id": "utah",
-        "name": "Utah Jazz",
-        "shortName": "Jazz",
-        "abbreviation": "UTAH",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
+        "id": "sa",
+        "name": "San Antonio Spurs",
+        "shortName": "Spurs",
+        "abbreviation": "SA",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
       },
       "score": {
         "winner": null,
@@ -1396,24 +1240,76 @@
       }
     },
     {
-      "id": "401910179",
-      "utcDate": "2026-12-24T00:30Z",
+      "id": "401909098",
+      "utcDate": "2026-12-25T19:30Z",
       "status": "STATUS_SCHEDULED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
+        "id": "bos",
+        "name": "Boston Celtics",
+        "shortName": "Celtics",
+        "abbreviation": "BOS",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png"
+      },
+      "awayTeam": {
+        "id": "mia",
+        "name": "Miami Heat",
+        "shortName": "Heat",
+        "abbreviation": "MIA",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401909099",
+      "utcDate": "2026-12-25T22:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "lal",
+        "name": "Los Angeles Lakers",
+        "shortName": "Lakers",
+        "abbreviation": "LAL",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png"
+      },
+      "awayTeam": {
         "id": "phi",
         "name": "Philadelphia 76ers",
         "shortName": "76ers",
         "abbreviation": "PHI",
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
       },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401909100",
+      "utcDate": "2026-12-26T01:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "min",
+        "name": "Minnesota Timberwolves",
+        "shortName": "Timberwolves",
+        "abbreviation": "MIN",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
+      },
       "awayTeam": {
-        "id": "hou",
-        "name": "Houston Rockets",
-        "shortName": "Rockets",
-        "abbreviation": "HOU",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
+        "id": "okc",
+        "name": "Oklahoma City Thunder",
+        "shortName": "Thunder",
+        "abbreviation": "OKC",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
       },
       "score": {
         "winner": null,
@@ -1422,17 +1318,147 @@
       }
     },
     {
-      "id": "401910180",
-      "utcDate": "2026-12-24T01:00Z",
+      "id": "401909101",
+      "utcDate": "2026-12-26T03:30Z",
       "status": "STATUS_SCHEDULED",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
-        "id": "mem",
-        "name": "Memphis Grizzlies",
-        "shortName": "Grizzlies",
-        "abbreviation": "MEM",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
+        "id": "gs",
+        "name": "Golden State Warriors",
+        "shortName": "Warriors",
+        "abbreviation": "GS",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
+      },
+      "awayTeam": {
+        "id": "den",
+        "name": "Denver Nuggets",
+        "shortName": "Nuggets",
+        "abbreviation": "DEN",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910187",
+      "utcDate": "2026-12-26T18:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "wsh",
+        "name": "Washington Wizards",
+        "shortName": "Wizards",
+        "abbreviation": "WSH",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png"
+      },
+      "awayTeam": {
+        "id": "por",
+        "name": "Portland Trail Blazers",
+        "shortName": "Trail Blazers",
+        "abbreviation": "POR",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910188",
+      "utcDate": "2026-12-26T20:30Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "atl",
+        "name": "Atlanta Hawks",
+        "shortName": "Hawks",
+        "abbreviation": "ATL",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
+      },
+      "awayTeam": {
+        "id": "cha",
+        "name": "Charlotte Hornets",
+        "shortName": "Hornets",
+        "abbreviation": "CHA",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910189",
+      "utcDate": "2026-12-26T22:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "utah",
+        "name": "Utah Jazz",
+        "shortName": "Jazz",
+        "abbreviation": "UTAH",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
+      },
+      "awayTeam": {
+        "id": "ind",
+        "name": "Indiana Pacers",
+        "shortName": "Pacers",
+        "abbreviation": "IND",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910190",
+      "utcDate": "2026-12-26T23:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "bkn",
+        "name": "Brooklyn Nets",
+        "shortName": "Nets",
+        "abbreviation": "BKN",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
+      },
+      "awayTeam": {
+        "id": "no",
+        "name": "New Orleans Pelicans",
+        "shortName": "Pelicans",
+        "abbreviation": "NO",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
+      },
+      "score": {
+        "winner": null,
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "401910191",
+      "utcDate": "2026-12-27T00:00Z",
+      "status": "STATUS_SCHEDULED",
+      "matchday": null,
+      "stage": "Regular Season",
+      "homeTeam": {
+        "id": "orl",
+        "name": "Orlando Magic",
+        "shortName": "Magic",
+        "abbreviation": "ORL",
+        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png"
       },
       "awayTeam": {
         "id": "tor",
@@ -1440,32 +1466,6 @@
         "shortName": "Raptors",
         "abbreviation": "TOR",
         "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
-      },
-      "score": {
-        "winner": null,
-        "home": 0,
-        "away": 0
-      }
-    },
-    {
-      "id": "401910181",
-      "utcDate": "2026-12-24T01:00Z",
-      "status": "STATUS_SCHEDULED",
-      "matchday": null,
-      "stage": "Regular Season",
-      "homeTeam": {
-        "id": "mil",
-        "name": "Milwaukee Bucks",
-        "shortName": "Bucks",
-        "abbreviation": "MIL",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
-      },
-      "awayTeam": {
-        "id": "min",
-        "name": "Minnesota Timberwolves",
-        "shortName": "Timberwolves",
-        "abbreviation": "MIN",
-        "crest": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
       },
       "score": {
         "winner": null,
@@ -1792,6 +1792,32 @@
       },
       "recentFixtures": [
         {
+          "id": "401910179",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "phi",
+            "name": "Philadelphia 76ers",
+            "shortName": "76ers",
+            "abbreviation": "PHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+          },
+          "awayTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 97,
+            "away": 124
+          }
+        },
+        {
           "id": "401910159",
           "utcDate": "2026-12-22T00:00Z",
           "status": "FINISHED",
@@ -1894,61 +1920,9 @@
             "home": 100,
             "away": 118
           }
-        },
-        {
-          "id": "401938680",
-          "utcDate": "2026-12-11T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phi",
-            "name": "Philadelphia 76ers",
-            "shortName": "76ers",
-            "abbreviation": "PHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
-          },
-          "awayTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 93,
-            "away": 110
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910179",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phi",
-            "name": "Philadelphia 76ers",
-            "shortName": "76ers",
-            "abbreviation": "PHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
-          },
-          "awayTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909099",
           "utcDate": "2026-12-25T22:00Z",
@@ -2052,22 +2026,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910238",
+          "utcDate": "2027-01-02T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mil",
+            "name": "Milwaukee Bucks",
+            "shortName": "Bucks",
+            "abbreviation": "MIL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+          },
+          "awayTeam": {
+            "id": "phi",
+            "name": "Philadelphia 76ers",
+            "shortName": "76ers",
+            "abbreviation": "PHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "wins": 1,
         "losses": 4,
-        "pointsFor": 501,
-        "pointsAgainst": 576
+        "pointsFor": 505,
+        "pointsAgainst": 590
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "mil": {
       "team": {
@@ -2083,6 +2083,32 @@
         "primaryColor": "#00471b"
       },
       "recentFixtures": [
+        {
+          "id": "401910181",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mil",
+            "name": "Milwaukee Bucks",
+            "shortName": "Bucks",
+            "abbreviation": "MIL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+          },
+          "awayTeam": {
+            "id": "min",
+            "name": "Minnesota Timberwolves",
+            "shortName": "Timberwolves",
+            "abbreviation": "MIN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 96,
+            "away": 104
+          }
+        },
         {
           "id": "401910166",
           "utcDate": "2026-12-22T01:00Z",
@@ -2186,61 +2212,9 @@
             "home": 122,
             "away": 111
           }
-        },
-        {
-          "id": "401910109",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "dal",
-            "name": "Dallas Mavericks",
-            "shortName": "Mavericks",
-            "abbreviation": "DAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
-          },
-          "awayTeam": {
-            "id": "mil",
-            "name": "Milwaukee Bucks",
-            "shortName": "Bucks",
-            "abbreviation": "MIL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 119,
-            "away": 104
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910181",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mil",
-            "name": "Milwaukee Bucks",
-            "shortName": "Bucks",
-            "abbreviation": "MIL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
-          },
-          "awayTeam": {
-            "id": "min",
-            "name": "Minnesota Timberwolves",
-            "shortName": "Timberwolves",
-            "abbreviation": "MIN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910199",
           "utcDate": "2026-12-27T23:00Z",
@@ -2344,6 +2318,32 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910252",
+          "utcDate": "2027-01-03T22:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mil",
+            "name": "Milwaukee Bucks",
+            "shortName": "Bucks",
+            "abbreviation": "MIL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+          },
+          "awayTeam": {
+            "id": "cha",
+            "name": "Charlotte Hornets",
+            "shortName": "Hornets",
+            "abbreviation": "CHA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -2356,10 +2356,10 @@
         ],
         "wins": 0,
         "losses": 5,
-        "pointsFor": 532,
-        "pointsAgainst": 594
+        "pointsFor": 524,
+        "pointsAgainst": 579
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "chi": {
       "team": {
@@ -2375,6 +2375,32 @@
         "primaryColor": "#ce1141"
       },
       "recentFixtures": [
+        {
+          "id": "401910177",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mia",
+            "name": "Miami Heat",
+            "shortName": "Heat",
+            "abbreviation": "MIA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+          },
+          "awayTeam": {
+            "id": "chi",
+            "name": "Chicago Bulls",
+            "shortName": "Bulls",
+            "abbreviation": "CHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 110,
+            "away": 143
+          }
+        },
         {
           "id": "401910163",
           "utcDate": "2026-12-22T00:30Z",
@@ -2478,61 +2504,9 @@
             "home": 131,
             "away": 96
           }
-        },
-        {
-          "id": "401910108",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "chi",
-            "name": "Chicago Bulls",
-            "shortName": "Bulls",
-            "abbreviation": "CHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
-          },
-          "awayTeam": {
-            "id": "mia",
-            "name": "Miami Heat",
-            "shortName": "Heat",
-            "abbreviation": "MIA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 120,
-            "away": 125
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910177",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mia",
-            "name": "Miami Heat",
-            "shortName": "Heat",
-            "abbreviation": "MIA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
-          },
-          "awayTeam": {
-            "id": "chi",
-            "name": "Chicago Bulls",
-            "shortName": "Bulls",
-            "abbreviation": "CHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910192",
           "utcDate": "2026-12-27T01:00Z",
@@ -2636,22 +2610,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910259",
+          "utcDate": "2027-01-05T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "ind",
+            "name": "Indiana Pacers",
+            "shortName": "Pacers",
+            "abbreviation": "IND",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+          },
+          "awayTeam": {
+            "id": "chi",
+            "name": "Chicago Bulls",
+            "shortName": "Bulls",
+            "abbreviation": "CHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "W",
           "L",
           "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
-        "wins": 2,
-        "losses": 3,
-        "pointsFor": 591,
-        "pointsAgainst": 584
+        "wins": 3,
+        "losses": 2,
+        "pointsFor": 614,
+        "pointsAgainst": 569
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "cle": {
       "team": {
@@ -2667,6 +2667,32 @@
         "primaryColor": "#860038"
       },
       "recentFixtures": [
+        {
+          "id": "401910174",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "wsh",
+            "name": "Washington Wizards",
+            "shortName": "Wizards",
+            "abbreviation": "WSH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "name": "Cleveland Cavaliers",
+            "shortName": "Cavaliers",
+            "abbreviation": "CLE",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 112,
+            "away": 125
+          }
+        },
         {
           "id": "401910160",
           "utcDate": "2026-12-22T00:00Z",
@@ -2770,61 +2796,9 @@
             "home": 112,
             "away": 130
           }
-        },
-        {
-          "id": "401910115",
-          "utcDate": "2026-12-16T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "cle",
-            "name": "Cleveland Cavaliers",
-            "shortName": "Cavaliers",
-            "abbreviation": "CLE",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
-          },
-          "awayTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 113,
-            "away": 117
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910174",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "wsh",
-            "name": "Washington Wizards",
-            "shortName": "Wizards",
-            "abbreviation": "WSH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
-          },
-          "awayTeam": {
-            "id": "cle",
-            "name": "Cleveland Cavaliers",
-            "shortName": "Cavaliers",
-            "abbreviation": "CLE",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910196",
           "utcDate": "2026-12-27T23:00Z",
@@ -2928,22 +2902,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910256",
+          "utcDate": "2027-01-04T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "name": "Cleveland Cavaliers",
+            "shortName": "Cavaliers",
+            "abbreviation": "CLE",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
           "W",
-          "L",
           "W",
-          "L"
+          "L",
+          "W"
         ],
-        "wins": 3,
-        "losses": 2,
-        "pointsFor": 578,
-        "pointsAgainst": 562
+        "wins": 4,
+        "losses": 1,
+        "pointsFor": 590,
+        "pointsAgainst": 557
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "bos": {
       "team": {
@@ -2959,6 +2959,32 @@
         "primaryColor": "#008348"
       },
       "recentFixtures": [
+        {
+          "id": "401910175",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "bos",
+            "name": "Boston Celtics",
+            "shortName": "Celtics",
+            "abbreviation": "BOS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+          },
+          "awayTeam": {
+            "id": "por",
+            "name": "Portland Trail Blazers",
+            "shortName": "Trail Blazers",
+            "abbreviation": "POR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 107,
+            "away": 104
+          }
+        },
         {
           "id": "401910156",
           "utcDate": "2026-12-21T01:00Z",
@@ -3062,61 +3088,9 @@
             "home": 134,
             "away": 103
           }
-        },
-        {
-          "id": "401910098",
-          "utcDate": "2026-12-13T20:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bkn",
-            "name": "Brooklyn Nets",
-            "shortName": "Nets",
-            "abbreviation": "BKN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-          },
-          "awayTeam": {
-            "id": "bos",
-            "name": "Boston Celtics",
-            "shortName": "Celtics",
-            "abbreviation": "BOS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 105,
-            "away": 115
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910175",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bos",
-            "name": "Boston Celtics",
-            "shortName": "Celtics",
-            "abbreviation": "BOS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
-          },
-          "awayTeam": {
-            "id": "por",
-            "name": "Portland Trail Blazers",
-            "shortName": "Trail Blazers",
-            "abbreviation": "POR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909098",
           "utcDate": "2026-12-25T19:30Z",
@@ -3220,6 +3194,32 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910250",
+          "utcDate": "2027-01-03T03:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "por",
+            "name": "Portland Trail Blazers",
+            "shortName": "Trail Blazers",
+            "abbreviation": "POR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+          },
+          "awayTeam": {
+            "id": "bos",
+            "name": "Boston Celtics",
+            "shortName": "Celtics",
+            "abbreviation": "BOS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -3232,10 +3232,10 @@
         ],
         "wins": 5,
         "losses": 0,
-        "pointsFor": 630,
-        "pointsAgainst": 566
+        "pointsFor": 622,
+        "pointsAgainst": 565
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "lac": {
       "team": {
@@ -3251,6 +3251,32 @@
         "primaryColor": "#12173f"
       },
       "recentFixtures": [
+        {
+          "id": "401910186",
+          "utcDate": "2026-12-24T03:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "awayTeam": {
+            "id": "gs",
+            "name": "Golden State Warriors",
+            "shortName": "Warriors",
+            "abbreviation": "GS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 114,
+            "away": 109
+          }
+        },
         {
           "id": "401910168",
           "utcDate": "2026-12-22T03:30Z",
@@ -3354,61 +3380,9 @@
             "home": 109,
             "away": 86
           }
-        },
-        {
-          "id": "401910102",
-          "utcDate": "2026-12-14T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "awayTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 111,
-            "away": 106
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910186",
-          "utcDate": "2026-12-24T03:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "awayTeam": {
-            "id": "gs",
-            "name": "Golden State Warriors",
-            "shortName": "Warriors",
-            "abbreviation": "GS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910194",
           "utcDate": "2026-12-27T03:30Z",
@@ -3512,22 +3486,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910237",
+          "utcDate": "2027-01-02T00:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "tor",
+            "name": "Toronto Raptors",
+            "shortName": "Raptors",
+            "abbreviation": "TOR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+          },
+          "awayTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
-        "wins": 0,
-        "losses": 5,
-        "pointsFor": 510,
-        "pointsAgainst": 595
+        "wins": 1,
+        "losses": 4,
+        "pointsFor": 518,
+        "pointsAgainst": 593
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "mem": {
       "team": {
@@ -3543,6 +3543,32 @@
         "primaryColor": "#5d76a9"
       },
       "recentFixtures": [
+        {
+          "id": "401910180",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mem",
+            "name": "Memphis Grizzlies",
+            "shortName": "Grizzlies",
+            "abbreviation": "MEM",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+          },
+          "awayTeam": {
+            "id": "tor",
+            "name": "Toronto Raptors",
+            "shortName": "Raptors",
+            "abbreviation": "TOR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 141,
+            "away": 104
+          }
+        },
         {
           "id": "401910165",
           "utcDate": "2026-12-22T01:00Z",
@@ -3646,61 +3672,9 @@
             "home": 113,
             "away": 106
           }
-        },
-        {
-          "id": "401910110",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mem",
-            "name": "Memphis Grizzlies",
-            "shortName": "Grizzlies",
-            "abbreviation": "MEM",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
-          },
-          "awayTeam": {
-            "id": "gs",
-            "name": "Golden State Warriors",
-            "shortName": "Warriors",
-            "abbreviation": "GS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 135,
-            "away": 129
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910180",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mem",
-            "name": "Memphis Grizzlies",
-            "shortName": "Grizzlies",
-            "abbreviation": "MEM",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
-          },
-          "awayTeam": {
-            "id": "tor",
-            "name": "Toronto Raptors",
-            "shortName": "Raptors",
-            "abbreviation": "TOR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910194",
           "utcDate": "2026-12-27T03:30Z",
@@ -3804,22 +3778,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910269",
+          "utcDate": "2027-01-06T00:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mia",
+            "name": "Miami Heat",
+            "shortName": "Heat",
+            "abbreviation": "MIA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+          },
+          "awayTeam": {
+            "id": "mem",
+            "name": "Memphis Grizzlies",
+            "shortName": "Grizzlies",
+            "abbreviation": "MEM",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "wins": 3,
         "losses": 2,
-        "pointsFor": 550,
-        "pointsAgainst": 561
+        "pointsFor": 556,
+        "pointsAgainst": 536
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "atl": {
       "team": {
@@ -3835,6 +3835,32 @@
         "primaryColor": "#c8102e"
       },
       "recentFixtures": [
+        {
+          "id": "401910172",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "atl",
+            "name": "Atlanta Hawks",
+            "shortName": "Hawks",
+            "abbreviation": "ATL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+          },
+          "awayTeam": {
+            "id": "det",
+            "name": "Detroit Pistons",
+            "shortName": "Pistons",
+            "abbreviation": "DET",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 129,
+            "away": 102
+          }
+        },
         {
           "id": "401910154",
           "utcDate": "2026-12-21T00:00Z",
@@ -3938,61 +3964,9 @@
             "home": 124,
             "away": 106
           }
-        },
-        {
-          "id": "401910097",
-          "utcDate": "2026-12-13T03:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "por",
-            "name": "Portland Trail Blazers",
-            "shortName": "Trail Blazers",
-            "abbreviation": "POR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
-          },
-          "awayTeam": {
-            "id": "atl",
-            "name": "Atlanta Hawks",
-            "shortName": "Hawks",
-            "abbreviation": "ATL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 114,
-            "away": 121
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910172",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "atl",
-            "name": "Atlanta Hawks",
-            "shortName": "Hawks",
-            "abbreviation": "ATL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
-          },
-          "awayTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910188",
           "utcDate": "2026-12-26T20:30Z",
@@ -4096,22 +4070,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910245",
+          "utcDate": "2027-01-03T00:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "atl",
+            "name": "Atlanta Hawks",
+            "shortName": "Hawks",
+            "abbreviation": "ATL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+          },
+          "awayTeam": {
+            "id": "dal",
+            "name": "Dallas Mavericks",
+            "shortName": "Mavericks",
+            "abbreviation": "DAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
-          "W"
+          "L"
         ],
         "wins": 3,
         "losses": 2,
-        "pointsFor": 558,
-        "pointsAgainst": 564
+        "pointsFor": 566,
+        "pointsAgainst": 552
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "mia": {
       "team": {
@@ -4127,6 +4127,32 @@
         "primaryColor": "#98002e"
       },
       "recentFixtures": [
+        {
+          "id": "401910177",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mia",
+            "name": "Miami Heat",
+            "shortName": "Heat",
+            "abbreviation": "MIA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+          },
+          "awayTeam": {
+            "id": "chi",
+            "name": "Chicago Bulls",
+            "shortName": "Bulls",
+            "abbreviation": "CHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 110,
+            "away": 143
+          }
+        },
         {
           "id": "401910163",
           "utcDate": "2026-12-22T00:30Z",
@@ -4230,61 +4256,9 @@
             "home": 113,
             "away": 106
           }
-        },
-        {
-          "id": "401910108",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "chi",
-            "name": "Chicago Bulls",
-            "shortName": "Bulls",
-            "abbreviation": "CHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
-          },
-          "awayTeam": {
-            "id": "mia",
-            "name": "Miami Heat",
-            "shortName": "Heat",
-            "abbreviation": "MIA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 120,
-            "away": 125
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910177",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mia",
-            "name": "Miami Heat",
-            "shortName": "Heat",
-            "abbreviation": "MIA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
-          },
-          "awayTeam": {
-            "id": "chi",
-            "name": "Chicago Bulls",
-            "shortName": "Bulls",
-            "abbreviation": "CHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909098",
           "utcDate": "2026-12-25T19:30Z",
@@ -4388,22 +4362,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910244",
+          "utcDate": "2027-01-03T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "no",
+            "name": "New Orleans Pelicans",
+            "shortName": "Pelicans",
+            "abbreviation": "NO",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+          },
+          "awayTeam": {
+            "id": "mia",
+            "name": "Miami Heat",
+            "shortName": "Heat",
+            "abbreviation": "MIA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
-          "W",
-          "W",
           "L",
-          "W"
+          "W",
+          "W",
+          "W",
+          "L"
         ],
-        "wins": 4,
-        "losses": 1,
-        "pointsFor": 595,
-        "pointsAgainst": 568
+        "wins": 3,
+        "losses": 2,
+        "pointsFor": 580,
+        "pointsAgainst": 591
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "cha": {
       "team": {
@@ -4419,6 +4419,32 @@
         "primaryColor": "#008ca8"
       },
       "recentFixtures": [
+        {
+          "id": "401910173",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "orl",
+            "name": "Orlando Magic",
+            "shortName": "Magic",
+            "abbreviation": "ORL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+          },
+          "awayTeam": {
+            "id": "cha",
+            "name": "Charlotte Hornets",
+            "shortName": "Hornets",
+            "abbreviation": "CHA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 114,
+            "away": 129
+          }
+        },
         {
           "id": "401910159",
           "utcDate": "2026-12-22T00:00Z",
@@ -4522,61 +4548,9 @@
             "home": 109,
             "away": 86
           }
-        },
-        {
-          "id": "401910104",
-          "utcDate": "2026-12-15T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "cha",
-            "name": "Charlotte Hornets",
-            "shortName": "Hornets",
-            "abbreviation": "CHA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
-          },
-          "awayTeam": {
-            "id": "tor",
-            "name": "Toronto Raptors",
-            "shortName": "Raptors",
-            "abbreviation": "TOR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 110,
-            "away": 99
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910173",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "orl",
-            "name": "Orlando Magic",
-            "shortName": "Magic",
-            "abbreviation": "ORL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
-          },
-          "awayTeam": {
-            "id": "cha",
-            "name": "Charlotte Hornets",
-            "shortName": "Hornets",
-            "abbreviation": "CHA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910188",
           "utcDate": "2026-12-26T20:30Z",
@@ -4680,22 +4654,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910241",
+          "utcDate": "2027-01-02T18:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "cha",
+            "name": "Charlotte Hornets",
+            "shortName": "Hornets",
+            "abbreviation": "CHA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "name": "Cleveland Cavaliers",
+            "shortName": "Cavaliers",
+            "abbreviation": "CLE",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
-          "L",
           "W",
+          "L",
           "W",
           "W"
         ],
         "wins": 4,
         "losses": 1,
-        "pointsFor": 555,
-        "pointsAgainst": 509
+        "pointsFor": 574,
+        "pointsAgainst": 524
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "utah": {
       "team": {
@@ -4711,6 +4711,32 @@
         "primaryColor": "#4e008e"
       },
       "recentFixtures": [
+        {
+          "id": "401910178",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "ny",
+            "name": "New York Knicks",
+            "shortName": "Knicks",
+            "abbreviation": "NY",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+          },
+          "awayTeam": {
+            "id": "utah",
+            "name": "Utah Jazz",
+            "shortName": "Jazz",
+            "abbreviation": "UTAH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 114,
+            "away": 127
+          }
+        },
         {
           "id": "401910152",
           "utcDate": "2026-12-20T23:00Z",
@@ -4814,61 +4840,9 @@
             "home": 115,
             "away": 119
           }
-        },
-        {
-          "id": "401910096",
-          "utcDate": "2026-12-13T02:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "utah",
-            "name": "Utah Jazz",
-            "shortName": "Jazz",
-            "abbreviation": "UTAH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
-          },
-          "awayTeam": {
-            "id": "den",
-            "name": "Denver Nuggets",
-            "shortName": "Nuggets",
-            "abbreviation": "DEN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 123,
-            "away": 137
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910178",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "ny",
-            "name": "New York Knicks",
-            "shortName": "Knicks",
-            "abbreviation": "NY",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
-          },
-          "awayTeam": {
-            "id": "utah",
-            "name": "Utah Jazz",
-            "shortName": "Jazz",
-            "abbreviation": "UTAH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910189",
           "utcDate": "2026-12-26T22:00Z",
@@ -4972,22 +4946,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910247",
+          "utcDate": "2027-01-03T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "okc",
+            "name": "Oklahoma City Thunder",
+            "shortName": "Thunder",
+            "abbreviation": "OKC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+          },
+          "awayTeam": {
+            "id": "utah",
+            "name": "Utah Jazz",
+            "shortName": "Jazz",
+            "abbreviation": "UTAH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
+          "W",
           "L",
           "L",
           "L",
           "L"
         ],
-        "wins": 0,
-        "losses": 5,
-        "pointsFor": 578,
-        "pointsAgainst": 650
+        "wins": 1,
+        "losses": 4,
+        "pointsFor": 582,
+        "pointsAgainst": 627
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "sac": {
       "team": {
@@ -5003,6 +5003,32 @@
         "primaryColor": "#5a2d81"
       },
       "recentFixtures": [
+        {
+          "id": "401910185",
+          "utcDate": "2026-12-24T03:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "sac",
+            "name": "Sacramento Kings",
+            "shortName": "Kings",
+            "abbreviation": "SAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+          },
+          "awayTeam": {
+            "id": "dal",
+            "name": "Dallas Mavericks",
+            "shortName": "Mavericks",
+            "abbreviation": "DAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 111,
+            "away": 117
+          }
+        },
         {
           "id": "401910161",
           "utcDate": "2026-12-22T00:00Z",
@@ -5106,61 +5132,9 @@
             "home": 113,
             "away": 102
           }
-        },
-        {
-          "id": "401910103",
-          "utcDate": "2026-12-14T02:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "sac",
-            "name": "Sacramento Kings",
-            "shortName": "Kings",
-            "abbreviation": "SAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
-          },
-          "awayTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 110,
-            "away": 122
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910185",
-          "utcDate": "2026-12-24T03:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "sac",
-            "name": "Sacramento Kings",
-            "shortName": "Kings",
-            "abbreviation": "SAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
-          },
-          "awayTeam": {
-            "id": "dal",
-            "name": "Dallas Mavericks",
-            "shortName": "Mavericks",
-            "abbreviation": "DAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910200",
           "utcDate": "2026-12-27T23:00Z",
@@ -5264,22 +5238,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910258",
+          "utcDate": "2027-01-04T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "okc",
+            "name": "Oklahoma City Thunder",
+            "shortName": "Thunder",
+            "abbreviation": "OKC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+          },
+          "awayTeam": {
+            "id": "sac",
+            "name": "Sacramento Kings",
+            "shortName": "Kings",
+            "abbreviation": "SAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
           "L",
-          "W",
           "L",
+          "W",
           "L"
         ],
         "wins": 1,
         "losses": 4,
-        "pointsFor": 545,
-        "pointsAgainst": 602
+        "pointsFor": 546,
+        "pointsAgainst": 597
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "ny": {
       "team": {
@@ -5295,6 +5295,32 @@
         "primaryColor": "#1d428a"
       },
       "recentFixtures": [
+        {
+          "id": "401910178",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "ny",
+            "name": "New York Knicks",
+            "shortName": "Knicks",
+            "abbreviation": "NY",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+          },
+          "awayTeam": {
+            "id": "utah",
+            "name": "Utah Jazz",
+            "shortName": "Jazz",
+            "abbreviation": "UTAH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 114,
+            "away": 127
+          }
+        },
         {
           "id": "401910160",
           "utcDate": "2026-12-22T00:00Z",
@@ -5398,61 +5424,9 @@
             "home": 107,
             "away": 113
           }
-        },
-        {
-          "id": "401910094",
-          "utcDate": "2026-12-13T01:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mia",
-            "name": "Miami Heat",
-            "shortName": "Heat",
-            "abbreviation": "MIA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
-          },
-          "awayTeam": {
-            "id": "ny",
-            "name": "New York Knicks",
-            "shortName": "Knicks",
-            "abbreviation": "NY",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 104,
-            "away": 98
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910178",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "ny",
-            "name": "New York Knicks",
-            "shortName": "Knicks",
-            "abbreviation": "NY",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
-          },
-          "awayTeam": {
-            "id": "utah",
-            "name": "Utah Jazz",
-            "shortName": "Jazz",
-            "abbreviation": "UTAH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909097",
           "utcDate": "2026-12-25T17:00Z",
@@ -5556,22 +5530,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910242",
+          "utcDate": "2027-01-02T22:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "awayTeam": {
+            "id": "ny",
+            "name": "New York Knicks",
+            "shortName": "Knicks",
+            "abbreviation": "NY",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
           "L",
+          "L",
           "W",
-          "W",
-          "L"
+          "W"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 530,
-        "pointsAgainst": 539
+        "pointsFor": 546,
+        "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "lal": {
       "team": {
@@ -5587,6 +5587,32 @@
         "primaryColor": "#552583"
       },
       "recentFixtures": [
+        {
+          "id": "401910184",
+          "utcDate": "2026-12-24T03:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lal",
+            "name": "Los Angeles Lakers",
+            "shortName": "Lakers",
+            "abbreviation": "LAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+          },
+          "awayTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 110,
+            "away": 132
+          }
+        },
         {
           "id": "401910167",
           "utcDate": "2026-12-22T03:00Z",
@@ -5690,61 +5716,9 @@
             "home": 118,
             "away": 121
           }
-        },
-        {
-          "id": "401910114",
-          "utcDate": "2026-12-15T03:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lal",
-            "name": "Los Angeles Lakers",
-            "shortName": "Lakers",
-            "abbreviation": "LAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
-          },
-          "awayTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 111,
-            "away": 103
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910184",
-          "utcDate": "2026-12-24T03:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lal",
-            "name": "Los Angeles Lakers",
-            "shortName": "Lakers",
-            "abbreviation": "LAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
-          },
-          "awayTeam": {
-            "id": "den",
-            "name": "Denver Nuggets",
-            "shortName": "Nuggets",
-            "abbreviation": "DEN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909099",
           "utcDate": "2026-12-25T22:00Z",
@@ -5848,22 +5822,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910246",
+          "utcDate": "2027-01-03T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "chi",
+            "name": "Chicago Bulls",
+            "shortName": "Bulls",
+            "abbreviation": "CHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
+          },
+          "awayTeam": {
+            "id": "lal",
+            "name": "Los Angeles Lakers",
+            "shortName": "Lakers",
+            "abbreviation": "LAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
           "W"
         ],
-        "wins": 5,
-        "losses": 0,
-        "pointsFor": 586,
-        "pointsAgainst": 551
+        "wins": 4,
+        "losses": 1,
+        "pointsFor": 585,
+        "pointsAgainst": 580
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "orl": {
       "team": {
@@ -5879,6 +5879,32 @@
         "primaryColor": "#0150b5"
       },
       "recentFixtures": [
+        {
+          "id": "401910173",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "orl",
+            "name": "Orlando Magic",
+            "shortName": "Magic",
+            "abbreviation": "ORL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+          },
+          "awayTeam": {
+            "id": "cha",
+            "name": "Charlotte Hornets",
+            "shortName": "Hornets",
+            "abbreviation": "CHA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 114,
+            "away": 129
+          }
+        },
         {
           "id": "401910161",
           "utcDate": "2026-12-22T00:00Z",
@@ -5982,61 +6008,9 @@
             "home": 112,
             "away": 130
           }
-        },
-        {
-          "id": "401910106",
-          "utcDate": "2026-12-15T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "orl",
-            "name": "Orlando Magic",
-            "shortName": "Magic",
-            "abbreviation": "ORL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
-          },
-          "awayTeam": {
-            "id": "phi",
-            "name": "Philadelphia 76ers",
-            "shortName": "76ers",
-            "abbreviation": "PHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 133,
-            "away": 101
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910173",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "orl",
-            "name": "Orlando Magic",
-            "shortName": "Magic",
-            "abbreviation": "ORL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
-          },
-          "awayTeam": {
-            "id": "cha",
-            "name": "Charlotte Hornets",
-            "shortName": "Hornets",
-            "abbreviation": "CHA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910191",
           "utcDate": "2026-12-27T00:00Z",
@@ -6140,22 +6114,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910236",
+          "utcDate": "2027-01-02T00:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "det",
+            "name": "Detroit Pistons",
+            "shortName": "Pistons",
+            "abbreviation": "DET",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+          },
+          "awayTeam": {
+            "id": "orl",
+            "name": "Orlando Magic",
+            "shortName": "Magic",
+            "abbreviation": "ORL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
           "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
-        "wins": 3,
-        "losses": 2,
-        "pointsFor": 573,
-        "pointsAgainst": 530
+        "wins": 2,
+        "losses": 3,
+        "pointsFor": 554,
+        "pointsAgainst": 558
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "dal": {
       "team": {
@@ -6171,6 +6171,32 @@
         "primaryColor": "#0064b1"
       },
       "recentFixtures": [
+        {
+          "id": "401910185",
+          "utcDate": "2026-12-24T03:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "sac",
+            "name": "Sacramento Kings",
+            "shortName": "Kings",
+            "abbreviation": "SAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+          },
+          "awayTeam": {
+            "id": "dal",
+            "name": "Dallas Mavericks",
+            "shortName": "Mavericks",
+            "abbreviation": "DAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 111,
+            "away": 117
+          }
+        },
         {
           "id": "401910171",
           "utcDate": "2026-12-23T03:30Z",
@@ -6274,61 +6300,9 @@
             "home": 118,
             "away": 124
           }
-        },
-        {
-          "id": "401910109",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "dal",
-            "name": "Dallas Mavericks",
-            "shortName": "Mavericks",
-            "abbreviation": "DAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
-          },
-          "awayTeam": {
-            "id": "mil",
-            "name": "Milwaukee Bucks",
-            "shortName": "Bucks",
-            "abbreviation": "MIL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 119,
-            "away": 104
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910185",
-          "utcDate": "2026-12-24T03:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "sac",
-            "name": "Sacramento Kings",
-            "shortName": "Kings",
-            "abbreviation": "SAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
-          },
-          "awayTeam": {
-            "id": "dal",
-            "name": "Dallas Mavericks",
-            "shortName": "Mavericks",
-            "abbreviation": "DAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910193",
           "utcDate": "2026-12-27T01:00Z",
@@ -6432,22 +6406,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910261",
+          "utcDate": "2027-01-05T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "no",
+            "name": "New Orleans Pelicans",
+            "shortName": "Pelicans",
+            "abbreviation": "NO",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+          },
+          "awayTeam": {
+            "id": "dal",
+            "name": "Dallas Mavericks",
+            "shortName": "Mavericks",
+            "abbreviation": "DAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "wins": 4,
         "losses": 1,
-        "pointsFor": 607,
-        "pointsAgainst": 558
+        "pointsFor": 605,
+        "pointsAgainst": 565
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "bkn": {
       "team": {
@@ -6463,6 +6463,32 @@
         "primaryColor": "#000000"
       },
       "recentFixtures": [
+        {
+          "id": "401910176",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "bkn",
+            "name": "Brooklyn Nets",
+            "shortName": "Nets",
+            "abbreviation": "BKN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+          },
+          "awayTeam": {
+            "id": "sa",
+            "name": "San Antonio Spurs",
+            "shortName": "Spurs",
+            "abbreviation": "SA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 90,
+            "away": 94
+          }
+        },
         {
           "id": "401910162",
           "utcDate": "2026-12-22T00:30Z",
@@ -6566,61 +6592,9 @@
             "home": 118,
             "away": 124
           }
-        },
-        {
-          "id": "401910105",
-          "utcDate": "2026-12-15T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "awayTeam": {
-            "id": "bkn",
-            "name": "Brooklyn Nets",
-            "shortName": "Nets",
-            "abbreviation": "BKN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 106,
-            "away": 108
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910176",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bkn",
-            "name": "Brooklyn Nets",
-            "shortName": "Nets",
-            "abbreviation": "BKN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-          },
-          "awayTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910190",
           "utcDate": "2026-12-26T23:00Z",
@@ -6724,22 +6698,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910248",
+          "utcDate": "2027-01-03T01:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "gs",
+            "name": "Golden State Warriors",
+            "shortName": "Warriors",
+            "abbreviation": "GS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+          },
+          "awayTeam": {
+            "id": "bkn",
+            "name": "Brooklyn Nets",
+            "shortName": "Nets",
+            "abbreviation": "BKN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "L",
           "W",
           "W",
           "L",
-          "L",
-          "W"
+          "L"
         ],
-        "wins": 3,
-        "losses": 2,
-        "pointsFor": 540,
-        "pointsAgainst": 528
+        "wins": 2,
+        "losses": 3,
+        "pointsFor": 522,
+        "pointsAgainst": 516
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "den": {
       "team": {
@@ -6755,6 +6755,32 @@
         "primaryColor": "#0e2240"
       },
       "recentFixtures": [
+        {
+          "id": "401910184",
+          "utcDate": "2026-12-24T03:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lal",
+            "name": "Los Angeles Lakers",
+            "shortName": "Lakers",
+            "abbreviation": "LAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+          },
+          "awayTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 110,
+            "away": 132
+          }
+        },
         {
           "id": "401910168",
           "utcDate": "2026-12-22T03:30Z",
@@ -6858,61 +6884,9 @@
             "home": 111,
             "away": 120
           }
-        },
-        {
-          "id": "401910096",
-          "utcDate": "2026-12-13T02:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "utah",
-            "name": "Utah Jazz",
-            "shortName": "Jazz",
-            "abbreviation": "UTAH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
-          },
-          "awayTeam": {
-            "id": "den",
-            "name": "Denver Nuggets",
-            "shortName": "Nuggets",
-            "abbreviation": "DEN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 123,
-            "away": 137
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910184",
-          "utcDate": "2026-12-24T03:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lal",
-            "name": "Los Angeles Lakers",
-            "shortName": "Lakers",
-            "abbreviation": "LAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
-          },
-          "awayTeam": {
-            "id": "den",
-            "name": "Denver Nuggets",
-            "shortName": "Nuggets",
-            "abbreviation": "DEN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909101",
           "utcDate": "2026-12-26T03:30Z",
@@ -7016,22 +6990,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910242",
+          "utcDate": "2027-01-02T22:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "awayTeam": {
+            "id": "ny",
+            "name": "New York Knicks",
+            "shortName": "Knicks",
+            "abbreviation": "NY",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
           "W"
         ],
         "wins": 3,
         "losses": 2,
-        "pointsFor": 604,
-        "pointsAgainst": 558
+        "pointsFor": 599,
+        "pointsAgainst": 545
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "ind": {
       "team": {
@@ -7047,6 +7047,32 @@
         "primaryColor": "#0c2340"
       },
       "recentFixtures": [
+        {
+          "id": "401910183",
+          "utcDate": "2026-12-24T02:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "phx",
+            "name": "Phoenix Suns",
+            "shortName": "Suns",
+            "abbreviation": "PHX",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+          },
+          "awayTeam": {
+            "id": "ind",
+            "name": "Indiana Pacers",
+            "shortName": "Pacers",
+            "abbreviation": "IND",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 82,
+            "away": 111
+          }
+        },
         {
           "id": "401910167",
           "utcDate": "2026-12-22T03:00Z",
@@ -7150,61 +7176,9 @@
             "home": 129,
             "away": 106
           }
-        },
-        {
-          "id": "401910100",
-          "utcDate": "2026-12-13T22:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "ind",
-            "name": "Indiana Pacers",
-            "shortName": "Pacers",
-            "abbreviation": "IND",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
-          },
-          "awayTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 122,
-            "away": 108
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910183",
-          "utcDate": "2026-12-24T02:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phx",
-            "name": "Phoenix Suns",
-            "shortName": "Suns",
-            "abbreviation": "PHX",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-          },
-          "awayTeam": {
-            "id": "ind",
-            "name": "Indiana Pacers",
-            "shortName": "Pacers",
-            "abbreviation": "IND",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910189",
           "utcDate": "2026-12-26T22:00Z",
@@ -7308,22 +7282,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910243",
+          "utcDate": "2027-01-03T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "ind",
+            "name": "Indiana Pacers",
+            "shortName": "Pacers",
+            "abbreviation": "IND",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+          },
+          "awayTeam": {
+            "id": "min",
+            "name": "Minnesota Timberwolves",
+            "shortName": "Timberwolves",
+            "abbreviation": "MIN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "wins": 3,
         "losses": 2,
-        "pointsFor": 591,
-        "pointsAgainst": 555
+        "pointsFor": 580,
+        "pointsAgainst": 529
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "no": {
       "team": {
@@ -7339,6 +7339,32 @@
         "primaryColor": "#0a2240"
       },
       "recentFixtures": [
+        {
+          "id": "401910182",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "no",
+            "name": "New Orleans Pelicans",
+            "shortName": "Pelicans",
+            "abbreviation": "NO",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+          },
+          "awayTeam": {
+            "id": "okc",
+            "name": "Oklahoma City Thunder",
+            "shortName": "Thunder",
+            "abbreviation": "OKC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 98,
+            "away": 108
+          }
+        },
         {
           "id": "401910165",
           "utcDate": "2026-12-22T01:00Z",
@@ -7442,61 +7468,9 @@
             "home": 113,
             "away": 114
           }
-        },
-        {
-          "id": "401910114",
-          "utcDate": "2026-12-15T03:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lal",
-            "name": "Los Angeles Lakers",
-            "shortName": "Lakers",
-            "abbreviation": "LAL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
-          },
-          "awayTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 111,
-            "away": 103
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910182",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "awayTeam": {
-            "id": "okc",
-            "name": "Oklahoma City Thunder",
-            "shortName": "Thunder",
-            "abbreviation": "OKC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910190",
           "utcDate": "2026-12-26T23:00Z",
@@ -7600,6 +7574,32 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910244",
+          "utcDate": "2027-01-03T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "no",
+            "name": "New Orleans Pelicans",
+            "shortName": "Pelicans",
+            "abbreviation": "NO",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+          },
+          "awayTeam": {
+            "id": "mia",
+            "name": "Miami Heat",
+            "shortName": "Heat",
+            "abbreviation": "MIA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -7612,10 +7612,10 @@
         ],
         "wins": 0,
         "losses": 5,
-        "pointsFor": 514,
-        "pointsAgainst": 559
+        "pointsFor": 509,
+        "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "det": {
       "team": {
@@ -7631,6 +7631,32 @@
         "primaryColor": "#1d428a"
       },
       "recentFixtures": [
+        {
+          "id": "401910172",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "atl",
+            "name": "Atlanta Hawks",
+            "shortName": "Hawks",
+            "abbreviation": "ATL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
+          },
+          "awayTeam": {
+            "id": "det",
+            "name": "Detroit Pistons",
+            "shortName": "Pistons",
+            "abbreviation": "DET",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 129,
+            "away": 102
+          }
+        },
         {
           "id": "401910170",
           "utcDate": "2026-12-23T01:00Z",
@@ -7734,61 +7760,9 @@
             "home": 108,
             "away": 120
           }
-        },
-        {
-          "id": "401910105",
-          "utcDate": "2026-12-15T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "awayTeam": {
-            "id": "bkn",
-            "name": "Brooklyn Nets",
-            "shortName": "Nets",
-            "abbreviation": "BKN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 106,
-            "away": 108
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910172",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "atl",
-            "name": "Atlanta Hawks",
-            "shortName": "Hawks",
-            "abbreviation": "ATL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
-          },
-          "awayTeam": {
-            "id": "det",
-            "name": "Detroit Pistons",
-            "shortName": "Pistons",
-            "abbreviation": "DET",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910192",
           "utcDate": "2026-12-27T01:00Z",
@@ -7892,22 +7866,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910251",
+          "utcDate": "2027-01-03T22:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "den",
+            "name": "Denver Nuggets",
+            "shortName": "Nuggets",
+            "abbreviation": "DEN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/den.png"
+          },
+          "awayTeam": {
+            "id": "det",
+            "name": "Detroit Pistons",
+            "shortName": "Pistons",
+            "abbreviation": "DET",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/det.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 574,
-        "pointsAgainst": 572
+        "pointsFor": 570,
+        "pointsAgainst": 593
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "tor": {
       "team": {
@@ -7923,6 +7923,32 @@
         "primaryColor": "#d91244"
       },
       "recentFixtures": [
+        {
+          "id": "401910180",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mem",
+            "name": "Memphis Grizzlies",
+            "shortName": "Grizzlies",
+            "abbreviation": "MEM",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
+          },
+          "awayTeam": {
+            "id": "tor",
+            "name": "Toronto Raptors",
+            "shortName": "Raptors",
+            "abbreviation": "TOR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 141,
+            "away": 104
+          }
+        },
         {
           "id": "401910169",
           "utcDate": "2026-12-23T00:00Z",
@@ -8026,61 +8052,9 @@
             "home": 93,
             "away": 106
           }
-        },
-        {
-          "id": "401910104",
-          "utcDate": "2026-12-15T00:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "cha",
-            "name": "Charlotte Hornets",
-            "shortName": "Hornets",
-            "abbreviation": "CHA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png"
-          },
-          "awayTeam": {
-            "id": "tor",
-            "name": "Toronto Raptors",
-            "shortName": "Raptors",
-            "abbreviation": "TOR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 110,
-            "away": 99
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910180",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mem",
-            "name": "Memphis Grizzlies",
-            "shortName": "Grizzlies",
-            "abbreviation": "MEM",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
-          },
-          "awayTeam": {
-            "id": "tor",
-            "name": "Toronto Raptors",
-            "shortName": "Raptors",
-            "abbreviation": "TOR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910191",
           "utcDate": "2026-12-27T00:00Z",
@@ -8184,22 +8158,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910254",
+          "utcDate": "2027-01-04T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "tor",
+            "name": "Toronto Raptors",
+            "shortName": "Raptors",
+            "abbreviation": "TOR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
+          },
+          "awayTeam": {
+            "id": "lal",
+            "name": "Los Angeles Lakers",
+            "shortName": "Lakers",
+            "abbreviation": "LAL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 517,
-        "pointsAgainst": 543
+        "pointsFor": 522,
+        "pointsAgainst": 574
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "hou": {
       "team": {
@@ -8215,6 +8215,32 @@
         "primaryColor": "#ce0e2d"
       },
       "recentFixtures": [
+        {
+          "id": "401910179",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "phi",
+            "name": "Philadelphia 76ers",
+            "shortName": "76ers",
+            "abbreviation": "PHI",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
+          },
+          "awayTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 97,
+            "away": 124
+          }
+        },
         {
           "id": "401910150",
           "utcDate": "2026-12-20T20:30Z",
@@ -8318,61 +8344,9 @@
             "home": 107,
             "away": 113
           }
-        },
-        {
-          "id": "401910101",
-          "utcDate": "2026-12-13T23:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "chi",
-            "name": "Chicago Bulls",
-            "shortName": "Bulls",
-            "abbreviation": "CHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png"
-          },
-          "awayTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 115,
-            "away": 107
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910179",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phi",
-            "name": "Philadelphia 76ers",
-            "shortName": "76ers",
-            "abbreviation": "PHI",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png"
-          },
-          "awayTeam": {
-            "id": "hou",
-            "name": "Houston Rockets",
-            "shortName": "Rockets",
-            "abbreviation": "HOU",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910195",
           "utcDate": "2026-12-27T20:30Z",
@@ -8476,22 +8450,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910256",
+          "utcDate": "2027-01-04T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "hou",
+            "name": "Houston Rockets",
+            "shortName": "Rockets",
+            "abbreviation": "HOU",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "name": "Cleveland Cavaliers",
+            "shortName": "Cavaliers",
+            "abbreviation": "CLE",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "W",
           "L",
           "W",
           "W",
-          "L",
           "L"
         ],
-        "wins": 2,
-        "losses": 3,
-        "pointsFor": 573,
-        "pointsAgainst": 551
+        "wins": 3,
+        "losses": 2,
+        "pointsFor": 590,
+        "pointsAgainst": 533
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "sa": {
       "team": {
@@ -8507,6 +8507,32 @@
         "primaryColor": "#000000"
       },
       "recentFixtures": [
+        {
+          "id": "401910176",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "bkn",
+            "name": "Brooklyn Nets",
+            "shortName": "Nets",
+            "abbreviation": "BKN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+          },
+          "awayTeam": {
+            "id": "sa",
+            "name": "San Antonio Spurs",
+            "shortName": "Spurs",
+            "abbreviation": "SA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 90,
+            "away": 94
+          }
+        },
         {
           "id": "401910166",
           "utcDate": "2026-12-22T01:00Z",
@@ -8610,61 +8636,9 @@
             "home": 93,
             "away": 106
           }
-        },
-        {
-          "id": "401910115",
-          "utcDate": "2026-12-16T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "cle",
-            "name": "Cleveland Cavaliers",
-            "shortName": "Cavaliers",
-            "abbreviation": "CLE",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
-          },
-          "awayTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 113,
-            "away": 117
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910176",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bkn",
-            "name": "Brooklyn Nets",
-            "shortName": "Nets",
-            "abbreviation": "BKN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
-          },
-          "awayTeam": {
-            "id": "sa",
-            "name": "San Antonio Spurs",
-            "shortName": "Spurs",
-            "abbreviation": "SA",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909097",
           "utcDate": "2026-12-25T17:00Z",
@@ -8768,22 +8742,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910235",
+          "utcDate": "2027-01-01T22:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "wsh",
+            "name": "Washington Wizards",
+            "shortName": "Wizards",
+            "abbreviation": "WSH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+          },
+          "awayTeam": {
+            "id": "sa",
+            "name": "San Antonio Spurs",
+            "shortName": "Spurs",
+            "abbreviation": "SA",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "W",
           "W",
-          "L",
           "W",
+          "L",
           "W"
         ],
         "wins": 4,
         "losses": 1,
-        "pointsFor": 557,
-        "pointsAgainst": 516
+        "pointsFor": 534,
+        "pointsAgainst": 493
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "phx": {
       "team": {
@@ -8799,6 +8799,32 @@
         "primaryColor": "#29127a"
       },
       "recentFixtures": [
+        {
+          "id": "401910183",
+          "utcDate": "2026-12-24T02:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "phx",
+            "name": "Phoenix Suns",
+            "shortName": "Suns",
+            "abbreviation": "PHX",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+          },
+          "awayTeam": {
+            "id": "ind",
+            "name": "Indiana Pacers",
+            "shortName": "Pacers",
+            "abbreviation": "IND",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 82,
+            "away": 111
+          }
+        },
         {
           "id": "401910164",
           "utcDate": "2026-12-22T01:00Z",
@@ -8902,61 +8928,9 @@
             "home": 108,
             "away": 120
           }
-        },
-        {
-          "id": "401910112",
-          "utcDate": "2026-12-15T02:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phx",
-            "name": "Phoenix Suns",
-            "shortName": "Suns",
-            "abbreviation": "PHX",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-          },
-          "awayTeam": {
-            "id": "atl",
-            "name": "Atlanta Hawks",
-            "shortName": "Hawks",
-            "abbreviation": "ATL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 124,
-            "away": 106
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910183",
-          "utcDate": "2026-12-24T02:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phx",
-            "name": "Phoenix Suns",
-            "shortName": "Suns",
-            "abbreviation": "PHX",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-          },
-          "awayTeam": {
-            "id": "ind",
-            "name": "Indiana Pacers",
-            "shortName": "Pacers",
-            "abbreviation": "IND",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910193",
           "utcDate": "2026-12-27T01:00Z",
@@ -9060,22 +9034,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910249",
+          "utcDate": "2027-01-03T02:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "phx",
+            "name": "Phoenix Suns",
+            "shortName": "Suns",
+            "abbreviation": "PHX",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
+          },
+          "awayTeam": {
+            "id": "sac",
+            "name": "Sacramento Kings",
+            "shortName": "Kings",
+            "abbreviation": "SAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
+          "L",
           "W",
           "W",
           "W",
           "W"
         ],
-        "wins": 5,
-        "losses": 0,
-        "pointsFor": 587,
-        "pointsAgainst": 536
+        "wins": 4,
+        "losses": 1,
+        "pointsFor": 545,
+        "pointsAgainst": 541
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "okc": {
       "team": {
@@ -9091,6 +9091,32 @@
         "primaryColor": "#007ac1"
       },
       "recentFixtures": [
+        {
+          "id": "401910182",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "no",
+            "name": "New Orleans Pelicans",
+            "shortName": "Pelicans",
+            "abbreviation": "NO",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
+          },
+          "awayTeam": {
+            "id": "okc",
+            "name": "Oklahoma City Thunder",
+            "shortName": "Thunder",
+            "abbreviation": "OKC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 98,
+            "away": 108
+          }
+        },
         {
           "id": "401910170",
           "utcDate": "2026-12-23T01:00Z",
@@ -9194,61 +9220,9 @@
             "home": 113,
             "away": 102
           }
-        },
-        {
-          "id": "401910099",
-          "utcDate": "2026-12-13T20:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "okc",
-            "name": "Oklahoma City Thunder",
-            "shortName": "Thunder",
-            "abbreviation": "OKC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
-          },
-          "awayTeam": {
-            "id": "tor",
-            "name": "Toronto Raptors",
-            "shortName": "Raptors",
-            "abbreviation": "TOR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 116,
-            "away": 110
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910182",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "no",
-            "name": "New Orleans Pelicans",
-            "shortName": "Pelicans",
-            "abbreviation": "NO",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/no.png"
-          },
-          "awayTeam": {
-            "id": "okc",
-            "name": "Oklahoma City Thunder",
-            "shortName": "Thunder",
-            "abbreviation": "OKC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909100",
           "utcDate": "2026-12-26T01:00Z",
@@ -9352,22 +9326,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910247",
+          "utcDate": "2027-01-03T01:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "okc",
+            "name": "Oklahoma City Thunder",
+            "shortName": "Thunder",
+            "abbreviation": "OKC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png"
+          },
+          "awayTeam": {
+            "id": "utah",
+            "name": "Utah Jazz",
+            "shortName": "Jazz",
+            "abbreviation": "UTAH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
           "W",
           "L",
           "W",
+          "L",
           "W"
         ],
         "wins": 3,
         "losses": 2,
-        "pointsFor": 575,
-        "pointsAgainst": 570
+        "pointsFor": 567,
+        "pointsAgainst": 558
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "min": {
       "team": {
@@ -9383,6 +9383,32 @@
         "primaryColor": "#266092"
       },
       "recentFixtures": [
+        {
+          "id": "401910181",
+          "utcDate": "2026-12-24T01:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "mil",
+            "name": "Milwaukee Bucks",
+            "shortName": "Bucks",
+            "abbreviation": "MIL",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
+          },
+          "awayTeam": {
+            "id": "min",
+            "name": "Minnesota Timberwolves",
+            "shortName": "Timberwolves",
+            "abbreviation": "MIN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 96,
+            "away": 104
+          }
+        },
         {
           "id": "401910164",
           "utcDate": "2026-12-22T01:00Z",
@@ -9486,61 +9512,9 @@
             "home": 115,
             "away": 119
           }
-        },
-        {
-          "id": "401910095",
-          "utcDate": "2026-12-13T02:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "phx",
-            "name": "Phoenix Suns",
-            "shortName": "Suns",
-            "abbreviation": "PHX",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png"
-          },
-          "awayTeam": {
-            "id": "min",
-            "name": "Minnesota Timberwolves",
-            "shortName": "Timberwolves",
-            "abbreviation": "MIN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 119,
-            "away": 131
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910181",
-          "utcDate": "2026-12-24T01:00Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mil",
-            "name": "Milwaukee Bucks",
-            "shortName": "Bucks",
-            "abbreviation": "MIL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png"
-          },
-          "awayTeam": {
-            "id": "min",
-            "name": "Minnesota Timberwolves",
-            "shortName": "Timberwolves",
-            "abbreviation": "MIN",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909100",
           "utcDate": "2026-12-26T01:00Z",
@@ -9644,22 +9618,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910243",
+          "utcDate": "2027-01-03T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "ind",
+            "name": "Indiana Pacers",
+            "shortName": "Pacers",
+            "abbreviation": "IND",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png"
+          },
+          "awayTeam": {
+            "id": "min",
+            "name": "Minnesota Timberwolves",
+            "shortName": "Timberwolves",
+            "abbreviation": "MIN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/min.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "L",
-          "L",
-          "L",
           "W",
+          "L",
+          "L",
+          "L",
           "W"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 597,
-        "pointsAgainst": 605
+        "pointsFor": 570,
+        "pointsAgainst": 582
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "por": {
       "team": {
@@ -9675,6 +9675,32 @@
         "primaryColor": "#e03a3e"
       },
       "recentFixtures": [
+        {
+          "id": "401910175",
+          "utcDate": "2026-12-24T00:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "bos",
+            "name": "Boston Celtics",
+            "shortName": "Celtics",
+            "abbreviation": "BOS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
+          },
+          "awayTeam": {
+            "id": "por",
+            "name": "Portland Trail Blazers",
+            "shortName": "Trail Blazers",
+            "abbreviation": "POR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 107,
+            "away": 104
+          }
+        },
         {
           "id": "401910162",
           "utcDate": "2026-12-22T00:30Z",
@@ -9778,61 +9804,9 @@
             "home": 111,
             "away": 120
           }
-        },
-        {
-          "id": "401910097",
-          "utcDate": "2026-12-13T03:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "por",
-            "name": "Portland Trail Blazers",
-            "shortName": "Trail Blazers",
-            "abbreviation": "POR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
-          },
-          "awayTeam": {
-            "id": "atl",
-            "name": "Atlanta Hawks",
-            "shortName": "Hawks",
-            "abbreviation": "ATL",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 114,
-            "away": 121
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910175",
-          "utcDate": "2026-12-24T00:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bos",
-            "name": "Boston Celtics",
-            "shortName": "Celtics",
-            "abbreviation": "BOS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
-          },
-          "awayTeam": {
-            "id": "por",
-            "name": "Portland Trail Blazers",
-            "shortName": "Trail Blazers",
-            "abbreviation": "POR",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910187",
           "utcDate": "2026-12-26T18:00Z",
@@ -9936,22 +9910,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910264",
+          "utcDate": "2027-01-05T03:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "por",
+            "name": "Portland Trail Blazers",
+            "shortName": "Trail Blazers",
+            "abbreviation": "POR",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/por.png"
+          },
+          "awayTeam": {
+            "id": "ny",
+            "name": "New York Knicks",
+            "shortName": "Knicks",
+            "abbreviation": "NY",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
-          "W",
-          "W",
           "L",
+          "W",
+          "W",
           "L"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 547,
-        "pointsAgainst": 561
+        "pointsFor": 537,
+        "pointsAgainst": 547
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "gs": {
       "team": {
@@ -9967,6 +9967,32 @@
         "primaryColor": "#fdb927"
       },
       "recentFixtures": [
+        {
+          "id": "401910186",
+          "utcDate": "2026-12-24T03:30Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "awayTeam": {
+            "id": "gs",
+            "name": "Golden State Warriors",
+            "shortName": "Warriors",
+            "abbreviation": "GS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 114,
+            "away": 109
+          }
+        },
         {
           "id": "401910171",
           "utcDate": "2026-12-23T03:30Z",
@@ -10070,61 +10096,9 @@
             "home": 129,
             "away": 106
           }
-        },
-        {
-          "id": "401910110",
-          "utcDate": "2026-12-15T01:00Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "mem",
-            "name": "Memphis Grizzlies",
-            "shortName": "Grizzlies",
-            "abbreviation": "MEM",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png"
-          },
-          "awayTeam": {
-            "id": "gs",
-            "name": "Golden State Warriors",
-            "shortName": "Warriors",
-            "abbreviation": "GS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 135,
-            "away": 129
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910186",
-          "utcDate": "2026-12-24T03:30Z",
-          "status": "STATUS_SCHEDULED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "lac",
-            "name": "LA Clippers",
-            "shortName": "Clippers",
-            "abbreviation": "LAC",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
-          },
-          "awayTeam": {
-            "id": "gs",
-            "name": "Golden State Warriors",
-            "shortName": "Warriors",
-            "abbreviation": "GS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401909101",
           "utcDate": "2026-12-26T03:30Z",
@@ -10228,22 +10202,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910248",
+          "utcDate": "2027-01-03T01:30Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "gs",
+            "name": "Golden State Warriors",
+            "shortName": "Warriors",
+            "abbreviation": "GS",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png"
+          },
+          "awayTeam": {
+            "id": "bkn",
+            "name": "Brooklyn Nets",
+            "shortName": "Nets",
+            "abbreviation": "BKN",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
           "L",
-          "W",
           "L",
+          "W",
           "L",
           "L"
         ],
         "wins": 1,
         "losses": 4,
-        "pointsFor": 581,
-        "pointsAgainst": 608
+        "pointsFor": 561,
+        "pointsAgainst": 587
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     },
     "wsh": {
       "team": {
@@ -10259,6 +10259,32 @@
         "primaryColor": "#e31837"
       },
       "recentFixtures": [
+        {
+          "id": "401910174",
+          "utcDate": "2026-12-24T00:00Z",
+          "status": "FINISHED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "wsh",
+            "name": "Washington Wizards",
+            "shortName": "Wizards",
+            "abbreviation": "WSH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "name": "Cleveland Cavaliers",
+            "shortName": "Cavaliers",
+            "abbreviation": "CLE",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 112,
+            "away": 125
+          }
+        },
         {
           "id": "401910169",
           "utcDate": "2026-12-23T00:00Z",
@@ -10362,61 +10388,9 @@
             "home": 119,
             "away": 114
           }
-        },
-        {
-          "id": "401910107",
-          "utcDate": "2026-12-15T00:30Z",
-          "status": "FINISHED",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "bos",
-            "name": "Boston Celtics",
-            "shortName": "Celtics",
-            "abbreviation": "BOS",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png"
-          },
-          "awayTeam": {
-            "id": "wsh",
-            "name": "Washington Wizards",
-            "shortName": "Wizards",
-            "abbreviation": "WSH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 134,
-            "away": 103
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "401910174",
-          "utcDate": "2026-12-24T00:00Z",
-          "status": "STATUS_IN_PROGRESS",
-          "matchday": null,
-          "stage": "Regular Season",
-          "homeTeam": {
-            "id": "wsh",
-            "name": "Washington Wizards",
-            "shortName": "Wizards",
-            "abbreviation": "WSH",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
-          },
-          "awayTeam": {
-            "id": "cle",
-            "name": "Cleveland Cavaliers",
-            "shortName": "Cavaliers",
-            "abbreviation": "CLE",
-            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "401910187",
           "utcDate": "2026-12-26T18:00Z",
@@ -10520,22 +10494,48 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "401910255",
+          "utcDate": "2027-01-04T00:00Z",
+          "status": "STATUS_SCHEDULED",
+          "matchday": null,
+          "stage": "Regular Season",
+          "homeTeam": {
+            "id": "wsh",
+            "name": "Washington Wizards",
+            "shortName": "Wizards",
+            "abbreviation": "WSH",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png"
+          },
+          "awayTeam": {
+            "id": "lac",
+            "name": "LA Clippers",
+            "shortName": "Clippers",
+            "abbreviation": "LAC",
+            "crest": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
-          "W",
           "L",
           "W",
           "L",
+          "W",
           "L"
         ],
         "wins": 2,
         "losses": 3,
-        "pointsFor": 536,
-        "pointsAgainst": 565
+        "pointsFor": 545,
+        "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-24T00:29:57.865Z"
+      "generatedAt": "2026-12-24T11:42:35.834Z"
     }
   }
 }
