@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T16:45:40.853Z",
+  "generatedAt": "2026-12-24T01:36:28.587Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -9,7 +9,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-23T20:02:00Z",
+      "dateUtc": "2026-12-24T19:47:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -23,7 +23,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "webcast": null,
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -36,7 +36,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-23T20:02:00Z",
+      "dateUtc": "2026-12-24T19:47:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -50,7 +50,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "webcast": null,
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-23T16:45:37.960Z"
+    "generatedAt": "2026-12-24T01:36:24.053Z"
   },
   "upcomingLaunches": [
     {
@@ -121,7 +121,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-23T20:02:00Z",
+      "dateUtc": "2026-12-24T19:47:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -135,7 +135,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "webcast": null,
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -1421,7 +1421,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-23T20:02:00Z",
+      "dateUtc": "2026-12-24T19:47:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1435,7 +1435,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2dKrPqEaKJeVlP",
+        "webcast": null,
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-23T16:45:39.720Z"
+    "generatedAt": "2026-12-24T01:36:28.249Z"
   }
 }
