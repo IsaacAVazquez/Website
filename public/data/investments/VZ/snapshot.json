@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 12.8,
-      "marketCap": 207996100000,
-      "psRatio": 1.49,
-      "pbRatio": 1.96,
-      "pegRatio": 1.88
+      "ttmPe": 12.98,
+      "marketCap": 210814700000,
+      "psRatio": 1.51,
+      "pbRatio": 1.99,
+      "pegRatio": 1.9
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,33 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.9600000000000004,
-      "costOfEquity": 6.83,
+      "wacc": 3.9899999999999998,
+      "costOfEquity": 6.8500000000000005,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.2308,
-      "marketCap": 207996100000
+      "beta": 0.2322,
+      "marketCap": 210814700000
     },
     "beta": {
-      "beta5y": 0.2308
+      "beta5y": 0.2322
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 40.14,
-        "high": 40.24,
-        "low": 39.81,
-        "close": 39.82,
-        "volume": 53345100
-      },
-      {
-        "date": "2025-12-22",
-        "open": 39.72,
-        "high": 40.06,
-        "low": 39.66,
-        "close": 39.98,
-        "volume": 21111600
-      },
       {
         "date": "2025-12-23",
         "open": 40,
@@ -6473,6 +6457,22 @@
         "low": 49.73,
         "close": 50.18,
         "volume": 18577300
+      },
+      {
+        "date": "2026-12-22",
+        "open": 50.34,
+        "high": 50.56,
+        "low": 50.19,
+        "close": 50.41,
+        "volume": 17621600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 50.64,
+        "high": 51.05,
+        "low": 50.53,
+        "close": 50.86,
+        "volume": 12599800
       }
     ],
     "news": [
@@ -6525,6 +6525,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
+        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
         "publisher": "Zacks",
@@ -6538,14 +6546,6 @@
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/assurant-inc-aiz-q1-2025-070737027.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
-        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
         "type": "STORY"
       },
       {
@@ -6618,18 +6618,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.8,
-        "industryAvg": 13.32
+        "value": 12.98,
+        "industryAvg": 13.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.49,
-        "industryAvg": 1.22
+        "value": 1.51,
+        "industryAvg": 1.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.96,
-        "industryAvg": 1.64
+        "value": 1.99,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",

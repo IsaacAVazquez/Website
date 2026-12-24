@@ -1,10 +1,10 @@
 {
   "symbol": "NOW",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-22"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.3877,
-      "ttmPe": 56.63,
-      "marketCap": 81569896951.41,
-      "psRatio": 5.29,
-      "pbRatio": 6.23,
+      "ttmPe": 56.86,
+      "marketCap": 81891651221.1,
+      "psRatio": 5.31,
+      "pbRatio": 6.25,
       "pegRatio": 22.53
     },
     "profitability": {
@@ -5623,25 +5623,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.959999999999999,
-      "costOfEquity": 13.120000000000001,
+      "wacc": 11.98,
+      "costOfEquity": 13.139999999999999,
       "costOfDebt": 0.96,
       "taxRate": 25,
-      "beta": 1.0315,
-      "marketCap": 81569896951.41
+      "beta": 1.0345,
+      "marketCap": 81891651221.1
     },
     "beta": {
-      "beta5y": 1.0315
+      "beta5y": 1.0345
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 152.97,
-        "high": 156.16,
-        "low": 152.54,
-        "close": 155.31,
-        "volume": 25257500
-      },
       {
         "date": "2025-12-22",
         "open": 156.86,
@@ -7649,6 +7641,14 @@
         "low": 78.43,
         "close": 78.59,
         "volume": 20361000
+      },
+      {
+        "date": "2026-12-22",
+        "open": 78.01,
+        "high": 79.05,
+        "low": 77.5,
+        "close": 78.9,
+        "volume": 15910000
       }
     ],
     "news": [
@@ -7701,14 +7701,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f38eca9-f098-3ec9-8940-f848a225631e",
-        "title": "Zoom, ServiceNow plan to integrate Zoom CX with ServiceNow CRM, ITSM",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/zoom-servicenow-plan-integrate-zoom-150553095.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0d66b766-bead-3972-a483-2318d3521577",
         "title": "Nice enters partnership with ServiceNow for customer service fulfillment",
         "publisher": "TipRanks",
@@ -7717,11 +7709,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "6307e6d8-6f83-3de1-9858-027b24361de9",
-        "title": "1 High-Flying Stock with Exciting Potential and 2 to Keep Off Your Radar",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/1-high-flying-stock-exciting-043642353.html",
+        "uuid": "9f38eca9-f098-3ec9-8940-f848a225631e",
+        "title": "Zoom, ServiceNow plan to integrate Zoom CX with ServiceNow CRM, ITSM",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/zoom-servicenow-plan-integrate-zoom-150553095.html",
         "type": "STORY"
       },
       {
@@ -7730,6 +7722,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/high-growth-tech-stocks-us-113821187.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6307e6d8-6f83-3de1-9858-027b24361de9",
+        "title": "1 High-Flying Stock with Exciting Potential and 2 to Keep Off Your Radar",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/1-high-flying-stock-exciting-043642353.html",
         "type": "STORY"
       }
     ],
@@ -7796,18 +7796,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 56.63,
-        "industryAvg": 25.77
+        "value": 56.86,
+        "industryAvg": 20.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.29,
-        "industryAvg": 4.42
+        "value": 5.31,
+        "industryAvg": 3.8
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.23,
-        "industryAvg": 4.7
+        "value": 6.25,
+        "industryAvg": 3.71
       },
       {
         "metric": "ROE",

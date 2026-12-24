@@ -1,10 +1,10 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 31.72,
-      "marketCap": 226162900000,
-      "psRatio": 2.21,
-      "pbRatio": 2.03,
+      "ttmPe": 32.74,
+      "marketCap": 233446200000,
+      "psRatio": 2.28,
+      "pbRatio": 2.09,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,33 +6484,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.01,
+      "wacc": 13.07,
       "costOfEquity": 15.540000000000001,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.3407,
-      "marketCap": 226162900000
+      "beta": 1.3402,
+      "marketCap": 233446200000
     },
     "beta": {
-      "beta5y": 1.3407
+      "beta5y": 1.3402
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 112.32,
-        "high": 113.48,
-        "low": 110.92,
-        "close": 111.24,
-        "volume": 21138400
-      },
-      {
-        "date": "2025-12-22",
-        "open": 111.41,
-        "high": 112.8,
-        "low": 111.15,
-        "close": 112.38,
-        "volume": 8803300
-      },
       {
         "date": "2025-12-23",
         "open": 112.29,
@@ -8510,6 +8494,22 @@
         "low": 128.78,
         "close": 130.73,
         "volume": 11183600
+      },
+      {
+        "date": "2026-12-22",
+        "open": 131.89,
+        "high": 132.45,
+        "low": 131.31,
+        "close": 132.15,
+        "volume": 8445500
+      },
+      {
+        "date": "2026-12-23",
+        "open": 133.48,
+        "high": 135.44,
+        "low": 133,
+        "close": 134.94,
+        "volume": 11005800
       }
     ],
     "news": [
@@ -8530,14 +8530,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "666c9e9e-97f8-3e6f-9139-9dab41a1dd62",
-        "title": "A Look Back at Media Stocks’ Q4 Earnings: Warner Bros. Discovery (NASDAQ:WBD) Vs The Rest Of The Pack",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/look-back-media-stocks-q4-090350655.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2e19c401-f4d2-3786-b01e-eaa6f4669d92",
         "title": "Media Stocks Q4 In Review: fuboTV (NYSE:FUBO) Vs Peers",
         "publisher": "StockStory",
@@ -8546,11 +8538,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
-        "title": "Tariffs on films may end up hurting industry, says Barclays",
-        "publisher": "TipRanks",
+        "uuid": "666c9e9e-97f8-3e6f-9139-9dab41a1dd62",
+        "title": "A Look Back at Media Stocks’ Q4 Earnings: Warner Bros. Discovery (NASDAQ:WBD) Vs The Rest Of The Pack",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/look-back-media-stocks-q4-090350655.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
+        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
+        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
         "type": "STORY"
       },
       {
@@ -8562,11 +8562,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0dc1ef64-366b-330a-b84e-ad03743a8224",
-        "title": "Trump Threat To Tax Foreign-Made Movies Hits Netflix; How Would It Work?",
-        "publisher": "Investor's Business Daily",
+        "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
+        "title": "Tariffs on films may end up hurting industry, says Barclays",
+        "publisher": "TipRanks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/0dc1ef64-366b-330a-b84e-ad03743a8224/trump-threat-to-tax.html",
+        "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
         "type": "STORY"
       },
       {
@@ -8655,18 +8655,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.72,
-        "industryAvg": 21.06
+        "value": 32.74,
+        "industryAvg": 20.34
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.21,
-        "industryAvg": 2.69
+        "value": 2.28,
+        "industryAvg": 2.88
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.03,
-        "industryAvg": 3.16
+        "value": 2.09,
+        "industryAvg": 3.44
       },
       {
         "metric": "ROE",

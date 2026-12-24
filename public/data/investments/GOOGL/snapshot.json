@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 14.74,
-      "marketCap": 3472932060000,
-      "psRatio": 7.37,
-      "pbRatio": 5.13,
+      "ttmPe": 15.11,
+      "marketCap": 3558129480000,
+      "psRatio": 7.55,
+      "pbRatio": 5.25,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,33 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.91,
-      "costOfEquity": 14.46,
+      "wacc": 13.889999999999999,
+      "costOfEquity": 14.42,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.2016,
-      "marketCap": 3472932060000
+      "beta": 1.1978,
+      "marketCap": 3558129480000
     },
     "beta": {
-      "beta5y": 1.2016
+      "beta5y": 1.1978
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 301.73,
-        "high": 307.25,
-        "low": 300.97,
-        "close": 307.16,
-        "volume": 59943200
-      },
-      {
-        "date": "2025-12-22",
-        "open": 309.88,
-        "high": 310.13,
-        "low": 305.3,
-        "close": 309.78,
-        "volume": 26429900
-      },
       {
         "date": "2025-12-23",
         "open": 309.63,
@@ -8124,6 +8108,22 @@
         "low": 288.48,
         "close": 290.16,
         "volume": 37831000
+      },
+      {
+        "date": "2026-12-22",
+        "open": 287.64,
+        "high": 290.17,
+        "low": 286.72,
+        "close": 289.92,
+        "volume": 22220500
+      },
+      {
+        "date": "2026-12-23",
+        "open": 289.69,
+        "high": 290.25,
+        "low": 286.89,
+        "close": 289.42,
+        "volume": 19762400
       }
     ],
     "news": [
@@ -8144,14 +8144,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
-        "title": "3 Cheap Tech Stocks to Buy Right Now",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
         "title": "Top Research Reports for Alphabet, IBM & RTX",
         "publisher": "Zacks",
@@ -8160,11 +8152,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "239097ec-365f-3453-b91e-0c08a6414799",
-        "title": "3 Top Quantum Computing Stocks to Buy in 2025",
+        "uuid": "343df9a5-0920-3bee-8ef5-51237a31223f",
+        "title": "3 Cheap Tech Stocks to Buy Right Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/m/239097ec-365f-3453-b91e-0c08a6414799/3-top-quantum-computing.html",
+        "link": "https://finance.yahoo.com/m/343df9a5-0920-3bee-8ef5-51237a31223f/3-cheap-tech-stocks-to-buy.html",
         "type": "STORY"
       },
       {
@@ -8173,6 +8165,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-06-17",
         "link": "https://finance.yahoo.com/news/streaming-surpasses-combined-cable-broadcast-140549520.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "239097ec-365f-3453-b91e-0c08a6414799",
+        "title": "3 Top Quantum Computing Stocks to Buy in 2025",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-17",
+        "link": "https://finance.yahoo.com/m/239097ec-365f-3453-b91e-0c08a6414799/3-top-quantum-computing.html",
         "type": "STORY"
       },
       {
@@ -8192,19 +8192,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "4d7fe1de-6ce8-3bad-a565-20d668edb258",
+        "title": "3 Growth Stocks to Buy and Forget About",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/m/4d7fe1de-6ce8-3bad-a565-20d668edb258/3-growth-stocks-to-buy-and.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "5aaffa19-4a82-37d7-9153-92797cff77b1",
         "title": "Down 25%, Is Now the Time to Pounce on IonQ Stock for Just $40?",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/m/5aaffa19-4a82-37d7-9153-92797cff77b1/down-25%25%2C-is-now-the-time-to.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "39f83f45-7225-377c-98bd-298bd43e5330",
-        "title": "2 Ad Tech Stocks That Could Help Make You a Fortune",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
         "type": "STORY"
       }
     ],
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.74,
-        "industryAvg": 16.12
+        "value": 15.11,
+        "industryAvg": 15.11
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.37,
-        "industryAvg": 6.88
+        "value": 7.55,
+        "industryAvg": 7.21
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.13,
-        "industryAvg": 5.01
+        "value": 5.25,
+        "industryAvg": 4.96
       },
       {
         "metric": "ROE",

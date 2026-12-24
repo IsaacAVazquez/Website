@@ -1,10 +1,10 @@
 {
   "symbol": "IBM",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 11.7248,
-      "ttmPe": 24,
-      "marketCap": 265960800000,
-      "psRatio": 3.81,
-      "pbRatio": 7.48,
+      "ttmPe": 23.89,
+      "marketCap": 264675600000,
+      "psRatio": 3.79,
+      "pbRatio": 7.45,
       "pegRatio": 0.96
     },
     "profitability": {
@@ -6771,33 +6771,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.66,
-      "costOfEquity": 10.68,
+      "wacc": 8.68,
+      "costOfEquity": 10.72,
       "costOfDebt": 0.73,
       "taxRate": 12,
-      "beta": 0.7212,
-      "marketCap": 265960800000
+      "beta": 0.7263,
+      "marketCap": 264675600000
     },
     "beta": {
-      "beta5y": 0.7212
+      "beta5y": 0.7263
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 300.35,
-        "high": 306.86,
-        "low": 299.1,
-        "close": 300.98,
-        "volume": 11031000
-      },
-      {
-        "date": "2025-12-22",
-        "open": 301.03,
-        "high": 303.18,
-        "low": 298.32,
-        "close": 302.79,
-        "volume": 2612100
-      },
       {
         "date": "2025-12-23",
         "open": 301.34,
@@ -8797,6 +8781,22 @@
         "low": 279.82,
         "close": 281.44,
         "volume": 5181100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 280,
+        "high": 284.29,
+        "low": 279.01,
+        "close": 280.76,
+        "volume": 5238400
+      },
+      {
+        "date": "2026-12-23",
+        "open": 281.5,
+        "high": 282.47,
+        "low": 278.53,
+        "close": 280.08,
+        "volume": 2901200
       }
     ],
     "news": [
@@ -8945,18 +8945,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24,
-        "industryAvg": 16.55
+        "value": 23.89,
+        "industryAvg": 16.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.81,
-        "industryAvg": 1.57
+        "value": 3.79,
+        "industryAvg": 2.06
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.48,
-        "industryAvg": 3.66
+        "value": 7.45,
+        "industryAvg": 4.05
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 18.22,
-      "marketCap": 258985974513,
-      "psRatio": 5.21,
-      "pbRatio": 8.84,
-      "pegRatio": 0.37
+      "ttmPe": 18.71,
+      "marketCap": 265884602025,
+      "psRatio": 5.35,
+      "pbRatio": 9.08,
+      "pegRatio": 0.38
     },
     "profitability": {
       "roe": 12.33,
@@ -5084,33 +5084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.75,
-      "costOfEquity": 17.669999999999998,
+      "wacc": 16.77,
+      "costOfEquity": 17.66,
       "costOfDebt": 1.22,
       "taxRate": 15,
-      "beta": 1.6113,
-      "marketCap": 258985974513
+      "beta": 1.6112,
+      "marketCap": 265884602025
     },
     "beta": {
-      "beta5y": 1.6113
+      "beta5y": 1.6112
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 93.57,
-        "high": 95.54,
-        "low": 93.45,
-        "close": 94.39,
-        "volume": 78990200
-      },
-      {
-        "date": "2025-12-22",
-        "open": 94.71,
-        "high": 94.71,
-        "low": 92.91,
-        "close": 93.23,
-        "volume": 39484800
-      },
       {
         "date": "2025-12-23",
         "open": 93.4,
@@ -7110,6 +7094,22 @@
         "low": 61.28,
         "close": 63.07,
         "volume": 46011100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 63.33,
+        "high": 64.24,
+        "low": 62.91,
+        "close": 63.2,
+        "volume": 35926700
+      },
+      {
+        "date": "2026-12-23",
+        "open": 63.48,
+        "high": 64.91,
+        "low": 63.4,
+        "close": 64.75,
+        "volume": 35078600
       }
     ],
     "news": [
@@ -7256,18 +7256,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.22,
-        "industryAvg": 21.06
+        "value": 18.71,
+        "industryAvg": 20.34
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.21,
-        "industryAvg": 2.69
+        "value": 5.35,
+        "industryAvg": 2.88
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.84,
-        "industryAvg": 3.16
+        "value": 9.08,
+        "industryAvg": 3.44
       },
       {
         "metric": "ROE",

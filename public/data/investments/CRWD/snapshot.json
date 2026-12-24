@@ -1,10 +1,10 @@
 {
   "symbol": "CRWD",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-22"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.0357,
-      "ttmPe": 7174.23,
-      "marketCap": 262227181400,
-      "psRatio": 48.6,
-      "pbRatio": 51.4,
-      "pegRatio": 66.89
+      "ttmPe": 7099.72,
+      "marketCap": 259503753700,
+      "psRatio": 48.09,
+      "pbRatio": 50.87,
+      "pegRatio": 66.19
     },
     "profitability": {
       "roe": 0.11,
@@ -6028,25 +6028,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.27,
-      "costOfEquity": 14.31,
+      "wacc": 14.26,
+      "costOfEquity": 14.299999999999999,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.1834,
-      "marketCap": 262227181400
+      "beta": 1.1822,
+      "marketCap": 259503753700
     },
     "beta": {
-      "beta5y": 1.1834
+      "beta5y": 1.1822
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 120,
-        "high": 122.3012,
-        "low": 119.6575,
-        "close": 120.32,
-        "volume": 18650800
-      },
       {
         "date": "2025-12-22",
         "open": 119.945,
@@ -8054,6 +8046,14 @@
         "low": 250.25,
         "close": 256.12,
         "volume": 9955100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 254.09,
+        "high": 256.91,
+        "low": 249.65,
+        "close": 253.46,
+        "volume": 6958300
       }
     ],
     "news": [
@@ -8114,19 +8114,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ef528610-24d6-3366-b150-fe969e479439",
-        "title": "3 Top Cybersecurity Stocks to Buy in May",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/m/ef528610-24d6-3366-b150-fe969e479439/3-top-cybersecurity-stocks-to.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "afdc966c-3c94-3ea3-9b6e-e5fa8d70f65f",
         "title": "1 S&P 500 Stock on Our Buy List and 2 to Brush Off",
         "publisher": "StockStory",
         "reportDate": "2025-05-26",
         "link": "https://finance.yahoo.com/news/1-p-500-stock-buy-043515117.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ef528610-24d6-3366-b150-fe969e479439",
+        "title": "3 Top Cybersecurity Stocks to Buy in May",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/m/ef528610-24d6-3366-b150-fe969e479439/3-top-cybersecurity-stocks-to.html",
         "type": "STORY"
       },
       {
@@ -8196,18 +8196,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7174.23,
-        "industryAvg": 30.1
+        "value": 7099.72,
+        "industryAvg": 24.31
       },
       {
         "metric": "P/S Ratio",
-        "value": 48.6,
-        "industryAvg": 7.19
+        "value": 48.09,
+        "industryAvg": 8.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 51.4,
-        "industryAvg": 7.75
+        "value": 50.87,
+        "industryAvg": 6.92
       },
       {
         "metric": "ROE",

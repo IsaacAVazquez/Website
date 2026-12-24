@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-22"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 145.12,
-      "marketCap": 498791037120,
-      "psRatio": 68.44,
-      "pbRatio": 44.42,
-      "pegRatio": 1.06
+      "ttmPe": 144.21,
+      "marketCap": 495683229750,
+      "psRatio": 68.01,
+      "pbRatio": 44.15,
+      "pegRatio": 1.05
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,25 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.18,
-      "costOfEquity": 18.19,
+      "wacc": 18.14,
+      "costOfEquity": 18.15,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6781,
-      "marketCap": 498791037120
+      "beta": 1.6723,
+      "marketCap": 495683229750
     },
     "beta": {
-      "beta5y": 1.6781
+      "beta5y": 1.6723
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 186.74,
-        "high": 195,
-        "low": 186.73,
-        "close": 193.38,
-        "volume": 76929400
-      },
       {
         "date": "2025-12-22",
         "open": 195.04,
@@ -7327,6 +7319,14 @@
         "low": 204.71,
         "close": 207.04,
         "volume": 21479900
+      },
+      {
+        "date": "2026-12-22",
+        "open": 203.96,
+        "high": 206.25,
+        "low": 202,
+        "close": 205.75,
+        "volume": 18902500
       }
     ],
     "news": [
@@ -7339,19 +7339,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "944b24c7-5dc1-3bf4-a1c9-ea3e0b527d80",
-        "title": "Palantir (PLTR) Joins Forces with Ondas to Elevate AI-Powered Autonomous Drones",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/palantir-pltr-joins-forces-ondas-151809996.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
         "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
         "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "944b24c7-5dc1-3bf4-a1c9-ea3e0b527d80",
+        "title": "Palantir (PLTR) Joins Forces with Ondas to Elevate AI-Powered Autonomous Drones",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-03-14",
+        "link": "https://finance.yahoo.com/news/palantir-pltr-joins-forces-ondas-151809996.html",
         "type": "STORY"
       },
       {
@@ -7395,20 +7395,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
-        "title": "Nebius Group Stock Earns 84 RS Rating",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5f3936c2-86dc-3310-a7c4-553590e3dde3",
         "title": "Palantir declines, Lemonade lifts guidance, Celsius Q1 miss",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/palantir-declines-lemonade-lifts-guidance-151158298.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
+        "title": "Nebius Group Stock Earns 84 RS Rating",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
+        "type": "STORY"
       }
     ],
     "officers": [
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 145.12,
-        "industryAvg": 30.1
+        "value": 144.21,
+        "industryAvg": 24.31
       },
       {
         "metric": "P/S Ratio",
-        "value": 68.44,
-        "industryAvg": 7.19
+        "value": 68.01,
+        "industryAvg": 8.67
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.42,
-        "industryAvg": 7.75
+        "value": 44.15,
+        "industryAvg": 6.92
       },
       {
         "metric": "ROE",

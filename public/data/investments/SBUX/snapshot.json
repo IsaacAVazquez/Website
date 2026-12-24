@@ -1,10 +1,10 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 46.82,
-      "marketCap": 117931944000,
-      "psRatio": 3.11,
-      "pbRatio": -15.38,
+      "ttmPe": 47.71,
+      "marketCap": 120166540000,
+      "psRatio": 3.17,
+      "pbRatio": -15.67,
       "pegRatio": 0.12
     },
     "profitability": {
@@ -6584,33 +6584,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.71,
-      "costOfEquity": 12.67,
+      "wacc": 10.72,
+      "costOfEquity": 12.65,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.974,
-      "marketCap": 117931944000
+      "beta": 0.9717,
+      "marketCap": 120166540000
     },
     "beta": {
-      "beta5y": 0.974
+      "beta5y": 0.9717
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 89.22,
-        "high": 89.26,
-        "low": 88.25,
-        "close": 88.33,
-        "volume": 16986700
-      },
-      {
-        "date": "2025-12-22",
-        "open": 88.16,
-        "high": 88.62,
-        "low": 86.04,
-        "close": 86.17,
-        "volume": 7161600
-      },
       {
         "date": "2025-12-23",
         "open": 86.02,
@@ -8610,6 +8594,22 @@
         "low": 103.03,
         "close": 103.44,
         "volume": 6555100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 104.36,
+        "high": 104.96,
+        "low": 103.01,
+        "close": 104.72,
+        "volume": 6439600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 104.81,
+        "high": 105.75,
+        "low": 104.55,
+        "close": 105.4,
+        "volume": 3613400
       }
     ],
     "news": [
@@ -8670,19 +8670,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
-        "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
         "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
         "publisher": "Zacks",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/why-yum-yum-down-3-153112989.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
+        "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
         "type": "STORY"
       },
       {
@@ -8757,18 +8757,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 46.82,
-        "industryAvg": 23.32
+        "value": 47.71,
+        "industryAvg": 24.41
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.11,
-        "industryAvg": 3.03
+        "value": 3.17,
+        "industryAvg": 3.33
       },
       {
         "metric": "P/B Ratio",
-        "value": -15.38,
-        "industryAvg": 5.78
+        "value": -15.67,
+        "industryAvg": 9.35
       },
       {
         "metric": "ROE",

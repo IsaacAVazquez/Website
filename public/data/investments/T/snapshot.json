@@ -1,10 +1,10 @@
 {
   "symbol": "T",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.8546,
-      "ttmPe": 12.71,
-      "marketCap": 159367136086,
-      "psRatio": 1.24,
-      "pbRatio": 1.49,
+      "ttmPe": 13.04,
+      "marketCap": 163491614364,
+      "psRatio": 1.27,
+      "pbRatio": 1.53,
       "pegRatio": 1.17
     },
     "profitability": {
@@ -6549,33 +6549,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.5900000000000003,
+      "wacc": 3.63,
       "costOfEquity": 6.859999999999999,
       "costOfDebt": 1.11,
       "taxRate": 40,
-      "beta": 0.2348,
-      "marketCap": 159367136086
+      "beta": 0.234,
+      "marketCap": 163491614364
     },
     "beta": {
-      "beta5y": 0.2348
+      "beta5y": 0.234
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 24.21,
-        "high": 24.28,
-        "low": 24.02,
-        "close": 24.15,
-        "volume": 89822300
-      },
-      {
-        "date": "2025-12-22",
-        "open": 24.15,
-        "high": 24.45,
-        "low": 24.09,
-        "close": 24.3,
-        "volume": 29049300
-      },
       {
         "date": "2025-12-23",
         "open": 24.28,
@@ -8575,6 +8559,22 @@
         "low": 23.5,
         "close": 23.57,
         "volume": 37617100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 23.8,
+        "high": 24,
+        "low": 23.69,
+        "close": 23.95,
+        "volume": 34647000
+      },
+      {
+        "date": "2026-12-23",
+        "open": 24.08,
+        "high": 24.28,
+        "low": 24,
+        "close": 24.18,
+        "volume": 27870700
       }
     ],
     "news": [
@@ -8643,19 +8643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
-        "title": "Charter is in talks to combine with rival Cox Communications",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "52572ff0-8db9-302d-b5b4-509603ed432f",
         "title": "Wireless, Cable and Satellite Stocks Q1 Earnings Review: Comcast (NASDAQ:CMCSA) Shines",
         "publisher": "StockStory",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/wireless-cable-satellite-stocks-q1-033338038.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
+        "title": "Charter is in talks to combine with rival Cox Communications",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
         "type": "STORY"
       }
     ],
@@ -8725,18 +8725,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.71,
-        "industryAvg": 13.32
+        "value": 13.04,
+        "industryAvg": 13.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.24,
-        "industryAvg": 1.22
+        "value": 1.27,
+        "industryAvg": 1.23
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.49,
-        "industryAvg": 1.64
+        "value": 1.53,
+        "industryAvg": 1.61
       },
       {
         "metric": "ROE",

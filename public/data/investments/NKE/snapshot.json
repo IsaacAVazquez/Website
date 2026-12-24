@@ -1,10 +1,10 @@
 {
   "symbol": "NKE",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.9167,
-      "ttmPe": 16.9,
-      "marketCap": 48034370000,
-      "psRatio": 1.05,
-      "pbRatio": 3.16,
+      "ttmPe": 17.22,
+      "marketCap": 48953830000,
+      "psRatio": 1.07,
+      "pbRatio": 3.22,
       "pegRatio": 0.05
     },
     "profitability": {
@@ -5597,25 +5597,9 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.0472
+      "beta5y": 1.0441
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 59.2,
-        "high": 60.38,
-        "low": 58.22,
-        "close": 58.71,
-        "volume": 108652700
-      },
-      {
-        "date": "2025-12-22",
-        "open": 58.99,
-        "high": 59.08,
-        "low": 57.14,
-        "close": 57.22,
-        "volume": 38695900
-      },
       {
         "date": "2025-12-23",
         "open": 57.18,
@@ -7615,6 +7599,22 @@
         "low": 31.33,
         "close": 32.39,
         "volume": 37557100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 32.39,
+        "high": 32.75,
+        "low": 31.97,
+        "close": 32.62,
+        "volume": 26221100
+      },
+      {
+        "date": "2026-12-23",
+        "open": 32.69,
+        "high": 33.01,
+        "low": 32.32,
+        "close": 33.01,
+        "volume": 16980000
       }
     ],
     "news": [
@@ -7643,19 +7643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c65b5284-c937-30fd-b168-79a09c7c4e99",
-        "title": "Brunswick (BC) Q1 Earnings: What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-23",
-        "link": "https://finance.yahoo.com/news/brunswick-bc-q1-earnings-expect-120216579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9297adde-72dc-3939-90ef-da9acee1ded6",
         "title": "Strategic Education (STRA) Reports Earnings Tomorrow: What To Expect",
         "publisher": "StockStory",
         "reportDate": "2025-04-23",
         "link": "https://finance.yahoo.com/news/strategic-education-stra-reports-earnings-120152882.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c65b5284-c937-30fd-b168-79a09c7c4e99",
+        "title": "Brunswick (BC) Q1 Earnings: What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-23",
+        "link": "https://finance.yahoo.com/news/brunswick-bc-q1-earnings-expect-120216579.html",
         "type": "STORY"
       },
       {
@@ -7761,18 +7761,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.9,
-        "industryAvg": 13.73
+        "value": 17.22,
+        "industryAvg": 13.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.05,
-        "industryAvg": 1.18
+        "value": 1.07,
+        "industryAvg": 1.09
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.16,
-        "industryAvg": 2.95
+        "value": 3.22,
+        "industryAvg": 3.21
       },
       {
         "metric": "ROE",

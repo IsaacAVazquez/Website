@@ -1,10 +1,10 @@
 {
   "symbol": "PEP",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.9572,
-      "ttmPe": 17.51,
+      "ttmPe": 17.56,
       "pegRatio": 1,
-      "marketCap": 190100680000,
+      "marketCap": 190550800000,
       "psRatio": 1.94,
-      "pbRatio": 8.53
+      "pbRatio": 8.55
     },
     "profitability": {
       "roe": 13.73,
@@ -6068,33 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.779999999999999,
-      "costOfEquity": 7.249999999999999,
+      "wacc": 5.800000000000001,
+      "costOfEquity": 7.28,
       "costOfDebt": 0.47000000000000003,
       "taxRate": 21,
-      "beta": 0.2881,
-      "marketCap": 190100680000
+      "beta": 0.2871,
+      "marketCap": 190550800000
     },
     "beta": {
-      "beta5y": 0.2881
+      "beta5y": 0.2871
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 149.15,
-        "high": 149.89,
-        "low": 147.9,
-        "close": 148.16,
-        "volume": 17543500
-      },
-      {
-        "date": "2025-12-22",
-        "open": 147.53,
-        "high": 148.98,
-        "low": 146.41,
-        "close": 147.05,
-        "volume": 8818700
-      },
       {
         "date": "2025-12-23",
         "open": 147.19,
@@ -8094,6 +8078,22 @@
         "low": 136.51,
         "close": 136.83,
         "volume": 9685700
+      },
+      {
+        "date": "2026-12-22",
+        "open": 139.04,
+        "high": 139.28,
+        "low": 137.82,
+        "close": 139.21,
+        "volume": 5651900
+      },
+      {
+        "date": "2026-12-23",
+        "open": 139.82,
+        "high": 140.16,
+        "low": 139.24,
+        "close": 139.7,
+        "volume": 4966700
       }
     ],
     "news": [
@@ -8130,19 +8130,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "65b85794-20ef-394d-962f-903aa52a43b9",
-        "title": "Got 10 Years and $1,000? 3 Dividend Stocks That Are High-Yield Bargains.",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/m/65b85794-20ef-394d-962f-903aa52a43b9/got-10-years-and-%241%2C000%3F-3.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fa4bc551-7638-3921-8570-d3b32d9ac253",
         "title": "HHS, FDA to phase out petroleum-based synthetic dyes in foods",
         "publisher": "TipRanks",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/m/fa4bc551-7638-3921-8570-d3b32d9ac253/hhs%2C-fda-to-phase-out.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "65b85794-20ef-394d-962f-903aa52a43b9",
+        "title": "Got 10 Years and $1,000? 3 Dividend Stocks That Are High-Yield Bargains.",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/m/65b85794-20ef-394d-962f-903aa52a43b9/got-10-years-and-%241%2C000%3F-3.html",
         "type": "STORY"
       },
       {
@@ -8242,18 +8242,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.51,
-        "industryAvg": 23.48
+        "value": 17.56,
+        "industryAvg": 23.72
       },
       {
         "metric": "P/S Ratio",
         "value": 1.94,
-        "industryAvg": 3.2
+        "industryAvg": 3.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.53,
-        "industryAvg": 6.25
+        "value": 8.55,
+        "industryAvg": 6.31
       },
       {
         "metric": "ROE",

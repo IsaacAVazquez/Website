@@ -1,10 +1,10 @@
 {
   "symbol": "INTU",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.5043,
-      "ttmPe": 15.79,
-      "marketCap": 73140414970,
-      "psRatio": 3.34,
-      "pbRatio": 4.01,
+      "ttmPe": 15.94,
+      "marketCap": 73809729000,
+      "psRatio": 3.37,
+      "pbRatio": 4.05,
       "pegRatio": 0.25
     },
     "profitability": {
@@ -6818,33 +6818,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.48,
-      "costOfEquity": 12.620000000000001,
+      "wacc": 11.5,
+      "costOfEquity": 12.629999999999999,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 28.000000000000004,
-      "beta": 0.9681,
-      "marketCap": 73140414970
+      "beta": 0.9692,
+      "marketCap": 73809729000
     },
     "beta": {
-      "beta5y": 0.9681
+      "beta5y": 0.9692
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 667.8,
-        "high": 675.6,
-        "low": 665.44,
-        "close": 671.3,
-        "volume": 4555500
-      },
-      {
-        "date": "2025-12-22",
-        "open": 675.22,
-        "high": 679.26,
-        "low": 671,
-        "close": 675.21,
-        "volume": 1184300
-      },
       {
         "date": "2025-12-23",
         "open": 671.64,
@@ -8844,6 +8828,22 @@
         "low": 275.57,
         "close": 276.47,
         "volume": 4816700
+      },
+      {
+        "date": "2026-12-22",
+        "open": 279.27,
+        "high": 283.46,
+        "low": 275.41,
+        "close": 278.02,
+        "volume": 4045500
+      },
+      {
+        "date": "2026-12-23",
+        "open": 278.91,
+        "high": 280.27,
+        "low": 275.01,
+        "close": 279,
+        "volume": 2670500
       }
     ],
     "news": [
@@ -8880,11 +8880,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
-        "title": "Morning Movers: Apple slips following President Trump tariff threat",
-        "publisher": "TipRanks",
+        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
+        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
+        "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
+        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
         "type": "STORY"
       },
       {
@@ -8896,20 +8896,20 @@
         "type": "STORY"
       },
       {
+        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
+        "title": "Morning Movers: Apple slips following President Trump tariff threat",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "99a5b781-cc62-3939-ae81-f87ab95339fa",
         "title": "Nuclear rally, Deckers Outdoor, Intuit gains: Trending Tickers",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/video/nuclear-rally-deckers-outdoor-intuit-195330148.html",
         "type": "VIDEO"
-      },
-      {
-        "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
-        "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/m/c3246dd1-b5ee-35cf-a98e-0a19e0048374/stocks-to-watch%3A-apple%2C-booz.html",
-        "type": "STORY"
       },
       {
         "uuid": "3024a26e-773e-3ff1-9165-4dedc0d118e5",
@@ -8994,18 +8994,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.79,
-        "industryAvg": 25.77
+        "value": 15.94,
+        "industryAvg": 20.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.34,
-        "industryAvg": 4.42
+        "value": 3.37,
+        "industryAvg": 3.8
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.01,
-        "industryAvg": 4.7
+        "value": 4.05,
+        "industryAvg": 3.71
       },
       {
         "metric": "ROE",

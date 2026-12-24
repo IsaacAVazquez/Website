@@ -1,10 +1,10 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.26,
-      "pegRatio": 31.64,
-      "marketCap": 404991864000,
-      "psRatio": 4.61,
-      "pbRatio": 7.35
+      "ttmPe": 26.39,
+      "pegRatio": 31.8,
+      "marketCap": 406967094000,
+      "psRatio": 4.63,
+      "pbRatio": 7.39
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,33 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.74,
-      "costOfEquity": 7.340000000000001,
+      "wacc": 6.78,
+      "costOfEquity": 7.380000000000001,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.2992,
-      "marketCap": 404991864000
+      "beta": 0.2999,
+      "marketCap": 406967094000
     },
     "beta": {
-      "beta5y": 0.2992
+      "beta5y": 0.2999
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 145.51,
-        "high": 146.05,
-        "low": 143.94,
-        "close": 144.46,
-        "volume": 19345600
-      },
-      {
-        "date": "2025-12-22",
-        "open": 143.71,
-        "high": 144.4,
-        "low": 142.42,
-        "close": 142.69,
-        "volume": 11731400
-      },
       {
         "date": "2025-12-23",
         "open": 142.49,
@@ -7981,23 +7965,39 @@
         "low": 172.4,
         "close": 173.06,
         "volume": 6635300
+      },
+      {
+        "date": "2026-12-22",
+        "open": 174.88,
+        "high": 175.01,
+        "low": 173.58,
+        "close": 173.94,
+        "volume": 7188800
+      },
+      {
+        "date": "2026-12-23",
+        "open": 174.88,
+        "high": 175.66,
+        "low": 174.79,
+        "close": 175.13,
+        "volume": 6759300
       }
     ],
     "news": [
-      {
-        "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
-        "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-10",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
-        "type": "STORY"
-      },
       {
         "uuid": "230d8f44-bb97-3380-9102-9e5461a617f1",
         "title": "The Zacks Analyst Blog Highlights Procter & Gamble, Novo Nordisk, PepsiCo, Genie Energy and Canterbury Park",
         "publisher": "Zacks",
         "reportDate": "2025-04-10",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-procter-090000606.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ef3a2b57-ad61-3a74-86c1-ac21c5e68268",
+        "title": "Top Analyst Reports for Procter & Gamble, Novo Nordisk & PepsiCo",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-10",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-procter-gamble-205100046.html",
         "type": "STORY"
       },
       {
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.26,
-        "industryAvg": 26.1
+        "value": 26.39,
+        "industryAvg": 25.96
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.61,
-        "industryAvg": 3.35
+        "value": 4.63,
+        "industryAvg": 3.47
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.35,
-        "industryAvg": 6.97
+        "value": 7.39,
+        "industryAvg": 7.19
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-22"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.04,
+      "ttmPe": 18.59,
       "pegRatio": 7.61,
-      "marketCap": 33268990820,
-      "psRatio": 3.5,
-      "pbRatio": 10.07
+      "marketCap": 34275385040,
+      "psRatio": 3.6,
+      "pbRatio": 10.38
     },
     "profitability": {
       "roe": 18.32,
@@ -6195,25 +6195,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.870000000000001,
-      "costOfEquity": 9.91,
+      "wacc": 7.91,
+      "costOfEquity": 9.9,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.6251,
-      "marketCap": 33268990820
+      "beta": 0.622,
+      "marketCap": 34275385040
     },
     "beta": {
-      "beta5y": 0.6251
+      "beta5y": 0.622
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 122.65,
-        "high": 124.5,
-        "low": 122.18,
-        "close": 122.24,
-        "volume": 11297500
-      },
       {
         "date": "2025-12-22",
         "open": 121.99,
@@ -8221,6 +8213,14 @@
         "low": 80.09,
         "close": 81.68,
         "volume": 4491000
+      },
+      {
+        "date": "2026-12-22",
+        "open": 82.61,
+        "high": 83.71,
+        "low": 82.36,
+        "close": 82.76,
+        "volume": 4417300
       }
     ],
     "news": [
@@ -8249,11 +8249,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
-        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
-        "publisher": "Zacks",
+        "uuid": "33b88da3-053c-3f00-8490-f6db6222238d",
+        "title": "Zoetis Declares Third Quarter 2025 Dividend",
+        "publisher": "Business Wire",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "link": "https://finance.yahoo.com/news/zoetis-declares-third-quarter-2025-201500766.html",
         "type": "STORY"
       },
       {
@@ -8265,11 +8265,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "33b88da3-053c-3f00-8490-f6db6222238d",
-        "title": "Zoetis Declares Third Quarter 2025 Dividend",
-        "publisher": "Business Wire",
+        "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
+        "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
+        "publisher": "Zacks",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/zoetis-declares-third-quarter-2025-201500766.html",
+        "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "87bc08fc-4245-34c6-8dbb-7c847ba5d004",
+        "title": "Zoetis (NYSE:ZTS) Declares US$0.50 Dividend Per Share For Q3 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/zoetis-nyse-zts-declares-us-174943464.html",
         "type": "STORY"
       },
       {
@@ -8286,14 +8294,6 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/m/431d6a12-91cb-376f-9c18-10c590035393/2-dividend-stocks-to-buy-with.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "87bc08fc-4245-34c6-8dbb-7c847ba5d004",
-        "title": "Zoetis (NYSE:ZTS) Declares US$0.50 Dividend Per Share For Q3 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/zoetis-nyse-zts-declares-us-174943464.html",
         "type": "STORY"
       },
       {
@@ -8371,18 +8371,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.04,
-        "industryAvg": 37.23
+        "value": 18.59,
+        "industryAvg": 58.43
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.5,
-        "industryAvg": 2.4
+        "value": 3.6,
+        "industryAvg": 2.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.07,
-        "industryAvg": 2.43
+        "value": 10.38,
+        "industryAvg": 2.18
       },
       {
         "metric": "ROE",

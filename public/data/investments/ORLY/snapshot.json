@@ -1,10 +1,10 @@
 {
   "symbol": "ORLY",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.2605,
-      "ttmPe": 26.57,
-      "marketCap": 69711193800,
-      "psRatio": 3.67,
-      "pbRatio": -33.31,
-      "pegRatio": 1.95
+      "ttmPe": 27.19,
+      "marketCap": 71328454875,
+      "psRatio": 3.76,
+      "pbRatio": -34.09,
+      "pegRatio": 1.99
     },
     "profitability": {
       "roe": -40,
@@ -5209,32 +5209,16 @@
     },
     "wacc": {
       "wacc": 7.920000000000001,
-      "costOfEquity": 9,
+      "costOfEquity": 8.97,
       "costOfDebt": 0.79,
       "taxRate": 23,
-      "beta": 0.5069,
-      "marketCap": 69711193800
+      "beta": 0.5028,
+      "marketCap": 71328454875
     },
     "beta": {
-      "beta5y": 0.5069
+      "beta5y": 0.5028
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 91.85,
-        "high": 92.14,
-        "low": 90.63,
-        "close": 91,
-        "volume": 15349900
-      },
-      {
-        "date": "2025-12-22",
-        "open": 91,
-        "high": 91.86,
-        "low": 90.85,
-        "close": 91.75,
-        "volume": 4135300
-      },
       {
         "date": "2025-12-23",
         "open": 91.86,
@@ -7234,6 +7218,22 @@
         "low": 85.92,
         "close": 86.64,
         "volume": 4278800
+      },
+      {
+        "date": "2026-12-22",
+        "open": 87.96,
+        "high": 88.3,
+        "low": 87.04,
+        "close": 88.13,
+        "volume": 4294900
+      },
+      {
+        "date": "2026-12-23",
+        "open": 88.41,
+        "high": 88.77,
+        "low": 88.09,
+        "close": 88.65,
+        "volume": 5683500
       }
     ],
     "news": [
@@ -7390,18 +7390,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.57,
-        "industryAvg": 15.96
+        "value": 27.19,
+        "industryAvg": 17.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.67,
-        "industryAvg": 0.82
+        "value": 3.76,
+        "industryAvg": 0.79
       },
       {
         "metric": "P/B Ratio",
-        "value": -33.31,
-        "industryAvg": 1.48
+        "value": -34.09,
+        "industryAvg": 1.36
       },
       {
         "metric": "ROE",

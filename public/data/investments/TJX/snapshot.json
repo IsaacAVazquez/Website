@@ -1,10 +1,10 @@
 {
   "symbol": "TJX",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-23"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.5174,
-      "ttmPe": 24.71,
-      "marketCap": 150122192541,
-      "psRatio": 2.41,
-      "pbRatio": 14.09,
-      "pegRatio": 2.86
+      "ttmPe": 25.18,
+      "marketCap": 152996240238,
+      "psRatio": 2.45,
+      "pbRatio": 14.36,
+      "pegRatio": 2.91
     },
     "profitability": {
       "roe": 14.44,
@@ -5545,33 +5545,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.649999999999999,
-      "costOfEquity": 9.47,
+      "wacc": 8.66,
+      "costOfEquity": 9.46,
       "costOfDebt": 0.13,
       "taxRate": 25,
-      "beta": 0.5667,
-      "marketCap": 150122192541
+      "beta": 0.5651,
+      "marketCap": 152996240238
     },
     "beta": {
-      "beta5y": 0.5667
+      "beta5y": 0.5651
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 155.14,
-        "high": 155.43,
-        "low": 154.15,
-        "close": 154.6,
-        "volume": 9330800
-      },
-      {
-        "date": "2025-12-22",
-        "open": 154.52,
-        "high": 156.63,
-        "low": 154.15,
-        "close": 156.58,
-        "volume": 3603000
-      },
       {
         "date": "2025-12-23",
         "open": 156.88,
@@ -7571,6 +7555,22 @@
         "low": 136.23,
         "close": 136.33,
         "volume": 5760900
+      },
+      {
+        "date": "2026-12-22",
+        "open": 137.86,
+        "high": 138.37,
+        "low": 136.19,
+        "close": 137.51,
+        "volume": 4909600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 138.34,
+        "high": 139.19,
+        "low": 137.33,
+        "close": 138.94,
+        "volume": 3656800
       }
     ],
     "news": [
@@ -7720,18 +7720,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.71,
-        "industryAvg": 21.54
+        "value": 25.18,
+        "industryAvg": 19.48
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.41,
-        "industryAvg": 2.19
+        "value": 2.45,
+        "industryAvg": 1.81
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.09,
-        "industryAvg": 7.58
+        "value": 14.36,
+        "industryAvg": 7.16
       },
       {
         "metric": "ROE",
