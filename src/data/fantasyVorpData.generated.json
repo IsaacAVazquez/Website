@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T21:59:18.939Z",
+  "generatedAt": "2026-12-24T22:02:14.267Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-23T21:59:19.811Z",
+        "accessedAt": "2026-12-24T22:02:14.889Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -4915,7 +4915,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-23T21:59:20.507Z",
+        "accessedAt": "2026-12-24T22:02:15.510Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -10277,7 +10277,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-23T21:59:21.149Z",
+        "accessedAt": "2026-12-24T22:02:16.434Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -15639,7 +15639,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 546,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-23T21:59:22.167Z",
+        "accessedAt": "2026-12-24T22:02:17.249Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -20778,7 +20778,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 521,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-23T21:59:23.066Z",
+        "accessedAt": "2026-12-24T22:02:17.643Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -26338,7 +26338,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 543,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-23T21:59:23.425Z",
+        "accessedAt": "2026-12-24T22:02:18.261Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -31718,7 +31718,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 545,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-23T21:59:24.027Z",
+        "accessedAt": "2026-12-24T22:02:18.830Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -36992,7 +36992,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 535,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-23T21:59:24.912Z",
+        "accessedAt": "2026-12-24T22:02:19.459Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -42291,7 +42291,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 528,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-23T21:59:25.607Z",
+        "accessedAt": "2026-12-24T22:02:20.286Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -47779,7 +47779,7 @@
           {
             "playerId": "fp-24181",
             "name": "John FitzPatrick",
-            "team": "FA",
+            "team": "KC",
             "position": "TE",
             "positionRank": 118,
             "rank": 542,
