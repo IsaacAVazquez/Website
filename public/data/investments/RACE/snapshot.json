@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-22"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 36.57,
-      "marketCap": 70950711755,
-      "psRatio": 8.37,
-      "pbRatio": 16.01,
-      "pegRatio": 3.01
+      "ttmPe": 37.66,
+      "marketCap": 73059218085,
+      "psRatio": 8.62,
+      "pbRatio": 16.49,
+      "pegRatio": 3.1
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,33 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.5,
+      "wacc": 11.51,
       "costOfEquity": 12.06,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8963,
-      "marketCap": 70950711755
+      "beta": 0.8969,
+      "marketCap": 73059218085
     },
     "beta": {
-      "beta5y": 0.8963
+      "beta5y": 0.8969
     },
     "price": [
-      {
-        "date": "2025-12-22",
-        "open": 377.7,
-        "high": 379.64,
-        "low": 375.125,
-        "close": 375.25,
-        "volume": 529100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 376.96,
-        "high": 379.71,
-        "low": 375.3,
-        "close": 375.91,
-        "volume": 441300
-      },
       {
         "date": "2025-12-24",
         "open": 375.06,
@@ -8262,6 +8246,22 @@
         "low": 406.375,
         "close": 409.68,
         "volume": 386600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 410.23,
+        "high": 414.535,
+        "low": 410.17,
+        "close": 413.4,
+        "volume": 264800
+      },
+      {
+        "date": "2026-12-24",
+        "open": 413.97,
+        "high": 417.6,
+        "low": 412.85,
+        "close": 416.49,
+        "volume": 139800
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c796803b-a3a1-3476-bacc-b8126594a359",
-        "title": "Are Consumer Discretionary Stocks Lagging  Atour Lifestyle Holdings Limited Sponsored ADR (ATAT) This Year?",
+        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
+        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/consumer-discretionary-stocks-lagging-atour-134003456.html",
+        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
         "type": "STORY"
       },
       {
-        "uuid": "1bd401d7-9a6f-3b96-9a23-0b650ba3477d",
-        "title": "Are Basic Materials Stocks Lagging  CF Industries (CF) This Year?",
+        "uuid": "bad8b102-1dfc-3b76-9374-02a496d137e8",
+        "title": "Are Aerospace Stocks Lagging  CurtissWright (CW) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/basic-materials-stocks-lagging-cf-134003198.html",
+        "link": "https://finance.yahoo.com/news/aerospace-stocks-lagging-curtisswright-cw-134004780.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.57,
-        "industryAvg": 30.54
+        "value": 37.66,
+        "industryAvg": 30.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.37,
-        "industryAvg": 1.26
+        "value": 8.62,
+        "industryAvg": 1.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.01,
-        "industryAvg": 2.33
+        "value": 16.49,
+        "industryAvg": 2.36
       },
       {
         "metric": "ROE",

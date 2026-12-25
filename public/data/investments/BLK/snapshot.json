@@ -1,10 +1,10 @@
 {
   "symbol": "BLK",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 42.7592,
-      "ttmPe": 26.14,
-      "marketCap": 181307160000,
-      "psRatio": 6.35,
-      "pbRatio": 3.12,
-      "pegRatio": 0.82
+      "ttmPe": 26.71,
+      "marketCap": 185237266000,
+      "psRatio": 6.49,
+      "pbRatio": 3.19,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 2.87,
@@ -5659,25 +5659,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.6,
-      "costOfEquity": 15.75,
+      "wacc": 14.59,
+      "costOfEquity": 15.72,
       "costOfDebt": 0.89,
       "taxRate": 27,
-      "beta": 1.367,
-      "marketCap": 181307160000
+      "beta": 1.3638,
+      "marketCap": 185237266000
     },
     "beta": {
-      "beta5y": 1.367
+      "beta5y": 1.3638
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 1085.55,
-        "high": 1091.74,
-        "low": 1083.4,
-        "close": 1086.55,
-        "volume": 265400
-      },
       {
         "date": "2025-12-24",
         "open": 1089.8199,
@@ -7685,6 +7677,14 @@
         "low": 1114.76,
         "close": 1129.72,
         "volume": 335900
+      },
+      {
+        "date": "2026-12-24",
+        "open": 1138.72,
+        "high": 1145.95,
+        "low": 1130.6,
+        "close": 1142.03,
+        "volume": 197200
       }
     ],
     "news": [
@@ -7808,7 +7808,7 @@
       },
       {
         "name": "Mr. Raj Rao",
-        "title": "President, COO of Global Infrastructure Partners, Founding Partner & Senior MD"
+        "title": "Founding Partner & Senior MD"
       },
       {
         "name": "Mr. Robert Lawrence Goldstein",
@@ -7834,18 +7834,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.14,
-        "industryAvg": 22.64
+        "value": 26.71,
+        "industryAvg": 18.48
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.35,
-        "industryAvg": 8.94
+        "value": 6.49,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.12,
-        "industryAvg": 0.94
+        "value": 3.19,
+        "industryAvg": 2.69
       },
       {
         "metric": "ROE",

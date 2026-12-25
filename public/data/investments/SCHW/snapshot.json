@@ -1,10 +1,10 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 16.04,
-      "marketCap": 162512329568,
-      "psRatio": 6.01,
-      "pbRatio": 3.16,
+      "ttmPe": 16.3,
+      "marketCap": 165104508368,
+      "psRatio": 6.1,
+      "pbRatio": 3.21,
       "pegRatio": 0.56
     },
     "profitability": {
@@ -6240,25 +6240,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.84,
-      "costOfEquity": 10.58,
+      "wacc": 8.870000000000001,
+      "costOfEquity": 10.59,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7082,
-      "marketCap": 162512329568
+      "beta": 0.7086,
+      "marketCap": 165104508368
     },
     "beta": {
-      "beta5y": 0.7082
+      "beta5y": 0.7086
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 101.52,
-        "high": 102.05,
-        "low": 100.9,
-        "close": 101.18,
-        "volume": 5727400
-      },
       {
         "date": "2025-12-24",
         "open": 101.35,
@@ -8266,9 +8258,25 @@
         "low": 94.89,
         "close": 95.33,
         "volume": 7031600
+      },
+      {
+        "date": "2026-12-24",
+        "open": 96.13,
+        "high": 96.14,
+        "low": 95.16,
+        "close": 95.54,
+        "volume": 2515500
       }
     ],
     "news": [
+      {
+        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
+        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
+        "type": "STORY"
+      },
       {
         "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
         "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
@@ -8283,14 +8291,6 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/m/f279374e-b88f-36fd-804a-55cef6678dcd/tariffs%2C-trump%2C-and-turmoil.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
-        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
         "type": "STORY"
       },
       {
@@ -8334,19 +8334,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
+        "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "b7e7da70-9197-39d9-9e3e-55b23b78ca26",
         "title": "TD Bank Up 0.3% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/td-bank-0-3-u-102912943.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "06d1444e-b766-3a02-a4ab-bbb55bbbc47c",
-        "title": "Update On TD Bank; Up 0.6% in U.S. Premarket Following Q2 Adjusted Earnings Beat",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/td-bank-0-6-u-121826487.html",
         "type": "STORY"
       }
     ],
@@ -8411,18 +8411,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.04,
-        "industryAvg": 13.47
+        "value": 16.3,
+        "industryAvg": 13.57
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.01,
-        "industryAvg": 3.12
+        "value": 6.1,
+        "industryAvg": 1.89
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.16,
-        "industryAvg": 0.1
+        "value": 3.21,
+        "industryAvg": 2.18
       },
       {
         "metric": "ROE",

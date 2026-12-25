@@ -1,10 +1,10 @@
 {
   "symbol": "BRK-B",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 39.7715,
-      "ttmPe": 14.53,
-      "marketCap": 1240719181860,
-      "psRatio": 2.83,
-      "pbRatio": 1.63,
-      "pegRatio": 0.13
+      "ttmPe": 14.78,
+      "marketCap": 1262409325760,
+      "psRatio": 2.88,
+      "pbRatio": 1.66,
+      "pegRatio": 0.14
     },
     "profitability": {
       "roe": 2.93,
@@ -4696,25 +4696,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.48,
-      "costOfEquity": 9.28,
+      "wacc": 8.5,
+      "costOfEquity": 9.29,
       "costOfDebt": 1.04,
       "taxRate": 18,
-      "beta": 0.5428,
-      "marketCap": 1240719181860
+      "beta": 0.5429,
+      "marketCap": 1262409325760
     },
     "beta": {
-      "beta5y": 0.5428
+      "beta5y": 0.5429
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 500.48,
-        "high": 502.33,
-        "low": 498.16,
-        "close": 500.51,
-        "volume": 3680800
-      },
       {
         "date": "2025-12-24",
         "open": 500.29,
@@ -6722,23 +6714,31 @@
         "low": 584.87,
         "close": 585.42,
         "volume": 3194400
+      },
+      {
+        "date": "2026-12-24",
+        "open": 586.8,
+        "high": 588.5,
+        "low": 585.76,
+        "close": 587.84,
+        "volume": 1252000
       }
     ],
     "news": [
-      {
-        "uuid": "e639ac18-fd5d-3ca1-8153-f24518c68b25",
-        "title": "Q1 Earnings Season Scorecard and Analyst Reports for NVIDIA, Alphabet & Berkshire Hathaway",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-23",
-        "link": "https://finance.yahoo.com/news/q1-earnings-season-scorecard-analyst-174200345.html",
-        "type": "STORY"
-      },
       {
         "uuid": "8643fa56-7879-3ab3-9ce8-e818efe35e7a",
         "title": "The Zacks Analyst Blog Highlights NVIDIA, Alphabet, Berkshire Hathaway, BK Technologies and Aware",
         "publisher": "Zacks",
         "reportDate": "2025-04-23",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-131400052.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e639ac18-fd5d-3ca1-8153-f24518c68b25",
+        "title": "Q1 Earnings Season Scorecard and Analyst Reports for NVIDIA, Alphabet & Berkshire Hathaway",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-23",
+        "link": "https://finance.yahoo.com/news/q1-earnings-season-scorecard-analyst-174200345.html",
         "type": "STORY"
       },
       {
@@ -6758,6 +6758,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
+        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
+        "publisher": "Yahoo Finance",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "cf658ae7-f28a-323b-b442-3e9242d8c9c9",
         "title": "The Zacks Analyst Blog Highlights Alphabet, Berkshire Hathaway, Visa and bioAffinity Technologies",
         "publisher": "Zacks",
@@ -6771,14 +6779,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
-        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
-        "publisher": "Yahoo Finance",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
         "type": "STORY"
       },
       {
@@ -6866,28 +6866,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.53,
-        "industryAvg": 15.62
+        "value": 14.78,
+        "industryAvg": 15.88
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.83,
-        "industryAvg": 2.69
+        "value": 2.88,
+        "industryAvg": 2.73
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.63,
-        "industryAvg": 1.5
+        "value": 1.66,
+        "industryAvg": 1.65
       },
       {
         "metric": "ROE",
         "value": 2.93,
-        "industryAvg": 10.99
+        "industryAvg": 11.07
       },
       {
         "metric": "ROA",
         "value": 1.72,
-        "industryAvg": 4.4799999999999995
+        "industryAvg": 4.34
       },
       {
         "metric": "Gross Margin",

@@ -1,10 +1,10 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 21.41,
-      "marketCap": 68646362200,
-      "psRatio": 4.98,
-      "pbRatio": 5.68,
-      "pegRatio": 0.53
+      "ttmPe": 21.03,
+      "marketCap": 67428951040,
+      "psRatio": 4.89,
+      "pbRatio": 5.58,
+      "pegRatio": 0.52
     },
     "profitability": {
       "roe": 7.53,
@@ -6139,25 +6139,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.84,
-      "costOfEquity": 19.41,
+      "wacc": 16.830000000000002,
+      "costOfEquity": 19.439999999999998,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8337,
-      "marketCap": 68646362200
+      "beta": 1.8397,
+      "marketCap": 67428951040
     },
     "beta": {
-      "beta5y": 1.8337
+      "beta5y": 1.8397
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 226.67,
-        "high": 227.9,
-        "low": 224.5,
-        "close": 225.98,
-        "volume": 1871300
-      },
       {
         "date": "2025-12-24",
         "open": 226.47,
@@ -8165,6 +8157,14 @@
         "low": 260,
         "close": 269.74,
         "volume": 2132200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 269.52,
+        "high": 270.3,
+        "low": 264.76,
+        "close": 267.52,
+        "volume": 1563900
       }
     ],
     "news": [
@@ -8193,19 +8193,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1cccdaf0-90b3-3e43-85e1-78e2bfdf80cd",
-        "title": "NXP Unveils Next-Gen Radar Chip To Boost Autonomous Driving Systems",
-        "publisher": "Benzinga",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/nxp-unveils-next-gen-radar-150939114.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3f316b84-40ec-31d4-989f-9b346880bf80",
         "title": "NXP Unveils Third-Generation Imaging Radar Processors for Level 2+ to 4 Autonomous Driving",
         "publisher": "GlobeNewswire",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/nxp-unveils-third-generation-imaging-070000540.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1cccdaf0-90b3-3e43-85e1-78e2bfdf80cd",
+        "title": "NXP Unveils Next-Gen Radar Chip To Boost Autonomous Driving Systems",
+        "publisher": "Benzinga",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/nxp-unveils-next-gen-radar-150939114.html",
         "type": "STORY"
       },
       {
@@ -8313,18 +8313,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.41,
-        "industryAvg": 3.59
+        "value": 21.03,
+        "industryAvg": 18.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.98,
-        "industryAvg": 1.67
+        "value": 4.89,
+        "industryAvg": 9.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.68,
-        "industryAvg": 3.3
+        "value": 5.58,
+        "industryAvg": 8.25
       },
       {
         "metric": "ROE",

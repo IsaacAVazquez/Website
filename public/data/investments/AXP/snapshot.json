@@ -1,10 +1,10 @@
 {
   "symbol": "AXP",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.7575,
-      "ttmPe": 16.87,
-      "marketCap": 200984630000,
-      "psRatio": 2.59,
-      "pbRatio": 5.61,
-      "pegRatio": 0.55
+      "ttmPe": 17.27,
+      "marketCap": 205768860000,
+      "psRatio": 2.65,
+      "pbRatio": 5.75,
+      "pegRatio": 0.56
     },
     "profitability": {
       "roe": 10.41,
@@ -5979,25 +5979,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.91,
-      "costOfEquity": 13.38,
+      "wacc": 10.92,
+      "costOfEquity": 13.34,
       "costOfDebt": 3.2,
       "taxRate": 18,
-      "beta": 1.0651,
-      "marketCap": 200984630000
+      "beta": 1.0598,
+      "marketCap": 205768860000
     },
     "beta": {
-      "beta5y": 1.0651
+      "beta5y": 1.0598
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 380.75,
-        "high": 384.55,
-        "low": 380.1,
-        "close": 382.19,
-        "volume": 1768200
-      },
       {
         "date": "2025-12-24",
         "open": 382.19,
@@ -8005,6 +7997,14 @@
         "low": 300.39,
         "close": 302.54,
         "volume": 3058800
+      },
+      {
+        "date": "2026-12-24",
+        "open": 304.4,
+        "high": 307.12,
+        "low": 302.55,
+        "close": 306.66,
+        "volume": 1095600
       }
     ],
     "news": [
@@ -8049,19 +8049,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0672dd26-9686-35f8-a29e-b98a620ba84b",
-        "title": "West Japan Railway and a.k.a. Brands have been highlighted as Zacks Bull and Bear of the Day",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/news/west-japan-railway-k-brands-122200264.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5cb5d8a8-80a8-36da-b95e-575adcad8fb8",
         "title": "Stock Market Turmoil: Buy These 3 Dividend Stocks for Less Than $1,000 Right Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/m/5cb5d8a8-80a8-36da-b95e-575adcad8fb8/stock-market-turmoil%3A-buy.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0672dd26-9686-35f8-a29e-b98a620ba84b",
+        "title": "West Japan Railway and a.k.a. Brands have been highlighted as Zacks Bull and Bear of the Day",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/news/west-japan-railway-k-brands-122200264.html",
         "type": "STORY"
       },
       {
@@ -8158,18 +8158,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.87,
-        "industryAvg": 23.03
+        "value": 17.27,
+        "industryAvg": 23.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.59,
-        "industryAvg": 5.43
+        "value": 2.65,
+        "industryAvg": 5.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.61,
-        "industryAvg": 5.94
+        "value": 5.75,
+        "industryAvg": 6.14
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-23"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 25.73,
-      "marketCap": 112745060561,
-      "psRatio": 16.17,
-      "pbRatio": 4.24,
-      "pegRatio": 1.59
+      "ttmPe": 26.4,
+      "marketCap": 115673177076,
+      "psRatio": 16.59,
+      "pbRatio": 4.36,
+      "pegRatio": 1.63
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,25 +5611,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.22,
-      "costOfEquity": 6.38,
+      "wacc": 6.23,
+      "costOfEquity": 6.39,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1736,
-      "marketCap": 112745060561
+      "beta": 0.1723,
+      "marketCap": 115673177076
     },
     "beta": {
-      "beta5y": 0.1736
+      "beta5y": 0.1723
     },
     "price": [
-      {
-        "date": "2025-12-23",
-        "open": 272.53,
-        "high": 275.81,
-        "low": 271.01,
-        "close": 275.53,
-        "volume": 766100
-      },
       {
         "date": "2025-12-24",
         "open": 274.99,
@@ -7637,6 +7629,14 @@
         "low": 317.79,
         "close": 319.65,
         "volume": 1255800
+      },
+      {
+        "date": "2026-12-24",
+        "open": 319.65,
+        "high": 322.23,
+        "low": 319,
+        "close": 321.96,
+        "volume": 420500
       }
     ],
     "news": [
@@ -7657,19 +7657,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
-        "title": "XRP futures bag $19M on launch day",
-        "publisher": "TheStreet",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
         "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
         "publisher": "CoinDesk",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/m/3d0293bd-a346-3599-9053-cd40e908fe56/cme%27s-xrp-futures-have-pulled.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
+        "title": "XRP futures bag $19M on launch day",
+        "publisher": "TheStreet",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
         "type": "STORY"
       },
       {
@@ -7697,19 +7697,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "31cac532-4fb9-34d3-a594-e266bef346bf",
-        "title": "CME (CME) Up 7.1% Since Last Earnings Report: Can It Continue?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3983830b-3586-3549-9334-10a4699a62b7",
         "title": "CME Group vs. Intercontinental: Which Exchange Stock is a Better Buy?",
         "publisher": "Zacks",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/cme-group-vs-intercontinental-exchange-180600366.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "31cac532-4fb9-34d3-a594-e266bef346bf",
+        "title": "CME (CME) Up 7.1% Since Last Earnings Report: Can It Continue?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/news/cme-cme-7-1-since-153050961.html",
         "type": "STORY"
       },
       {
@@ -7787,18 +7787,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.73,
-        "industryAvg": 26.25
+        "value": 26.4,
+        "industryAvg": 26.78
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.17,
-        "industryAvg": 8.02
+        "value": 16.59,
+        "industryAvg": 8.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.24,
-        "industryAvg": 4.52
+        "value": 4.36,
+        "industryAvg": 4.62
       },
       {
         "metric": "ROE",
