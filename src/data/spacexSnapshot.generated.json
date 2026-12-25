@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T01:29:32.096Z",
+  "generatedAt": "2026-12-25T16:42:49.947Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -23,7 +23,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -50,7 +50,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-25T01:29:29.496Z"
+    "generatedAt": "2026-12-25T16:42:45.671Z"
   },
   "upcomingLaunches": [
     {
@@ -135,7 +135,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -1435,7 +1435,7 @@
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
+        "webcast": "https://x.com/i/broadcasts/2LPEklXbaRzaPX",
         "article": "https://www.spacex.com/launches/sl-15-21",
         "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
@@ -2175,9 +2175,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "125",
-          "serial": "B1082",
-          "flight": 28,
+          "id": "199",
+          "serial": "B1097",
+          "flight": 16,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -2349,9 +2349,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "199",
-          "serial": "B1097",
-          "flight": 16,
+          "id": "125",
+          "serial": "B1082",
+          "flight": 28,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-25T01:29:31.775Z"
+    "generatedAt": "2026-12-25T16:42:49.619Z"
   }
 }
