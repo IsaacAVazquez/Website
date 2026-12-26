@@ -65,7 +65,12 @@ import { MuseumTripPlanner } from "./MuseumTripPlanner";
 import { MUSEUM_EXHIBITIONS_CHECKED_AT } from "@/data/museumSnapshot";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useScrollSafeSlider } from "@/hooks/useScrollSafeSlider";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useClientNow } from "@/hooks/useClientNow";
+import { isSecondPress } from "@/lib/doublePress";
 
 interface Props {
   initialState: MuseumRouteState;
@@ -75,7 +80,7 @@ interface Props {
 // The width from which the title and the strip of last visits fit one row of
 // the shell (see .mlog-head .mlog-strip-wrap). It reads the viewport, so a
 // scrollbar that takes room can still wrap the strip for a few pixels past it.
-const STRIP_BESIDE_TITLE = "(min-width: 1173px)";
+const STRIP_BESIDE_TITLE = "(min-width: 73.3125em)";
 
 function subscribeToStripRoom(onChange: () => void): () => void {
   const media = window.matchMedia(STRIP_BESIDE_TITLE);
@@ -235,13 +240,21 @@ function QuickActions({
   const [armedId, setArmedId] = useState<string | null>(null);
   if (armedId && !visit) setArmedId(null);
   const armed = armedId === museum.id;
+  // The question hands focus to Keep it, so a second Enter can't remove the visit.
+  const keepRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (armed) keepRef.current?.focus();
+  }, [armed]);
   return (
     <div className="flex flex-wrap items-center" style={{ gap: "var(--c97-sp-1)" }} role="group" aria-label={`Actions for ${museum.name}`}>
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation();
-          if (!isVisited) onLogQuickVisit();
+          // The second half of a double click or a double tap. Safari has taken focus off Keep it by
+          // then, so it goes back.
+          if (isSecondPress(e)) keepRef.current?.focus();
+          else if (!isVisited) onLogQuickVisit();
           else if (!armed) setArmedId(museum.id);
           else {
             setArmedId(null);
@@ -269,6 +282,7 @@ function QuickActions({
       </button>
       {armed ? (
         <button
+          ref={keepRef}
           type="button"
           onClick={(e) => {
             e.stopPropagation();
@@ -546,7 +560,7 @@ function JournalView({
   );
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]" style={{ gap: "var(--c97-sp-4)" }}>
+    <div className="grid lg:grid-cols-[minmax(0,1.7fr)_minmax(17.5rem,1fr)]" style={{ gap: "var(--c97-sp-4)" }}>
       <section>
         <p className="c97-kicker">Reviews</p>
         <h3 className="c97-serif c97-h2" style={{ marginTop: "var(--c97-sp-1)" }}>
@@ -726,9 +740,11 @@ interface ListsViewProps {
   toggleLiked: (museumId: string) => void;
   logQuickVisit: (museum: Museum) => void;
   removeVisit: (museumId: string) => void;
+  headingRef: RefObject<HTMLHeadingElement | null>;
 }
 
 function ListsView({
+  headingRef,
   snapshot,
   museumById,
   today,
@@ -761,7 +777,7 @@ function ListsView({
           <p className="c97-kicker">
             Exhibition catalogue · {museums.length} {museums.length === 1 ? "museum" : "museums"}
           </p>
-          <h3 className="c97-serif c97-h2" style={{ marginTop: "var(--c97-sp-1)" }}>
+          <h3 ref={headingRef} tabIndex={-1} className="c97-serif c97-h2" style={{ marginTop: "var(--c97-sp-1)" }}>
             {selectedList.title}
           </h3>
           <p className="c97-prose" style={{ marginTop: "var(--c97-sp-2)" }}>
@@ -912,6 +928,8 @@ interface MuseumDetailViewProps {
   onClearVisit: () => void;
   onOpenList: (slug: string) => void;
   headingRef: RefObject<HTMLHeadingElement | null>;
+  rateDraft: RateDraft;
+  onRateDraft: (draft: RateDraft) => void;
 }
 
 function MuseumDetailView({
@@ -928,12 +946,11 @@ function MuseumDetailView({
   onLogVisit,
   onClearVisit,
   onOpenList,
+  rateDraft,
+  onRateDraft,
 }: MuseumDetailViewProps) {
   const activityRef = useRef<HTMLHeadingElement>(null);
   const pendingActivityFocus = useRef(false);
-  // Remove visit takes a second press, held as the museum's id like the card's Visited button.
-  const [armedRemove, setArmedRemove] = useState<string | null>(null);
-  if (armedRemove && !visit) setArmedRemove(null);
   useEffect(() => {
     if (!pendingActivityFocus.current) return;
     pendingActivityFocus.current = false;
@@ -1063,71 +1080,45 @@ function MuseumDetailView({
             <p>Visited on {formatDate(visit.date)}</p>
             {visit.rating !== undefined && <RatingPill rating={visit.rating} />}
             {visit.note && <p className="mlog-small mlog-italic">&ldquo;{visit.note}&rdquo;</p>}
-            {visit.rating === undefined && (
+          </>
+        ) : null}
+        {visit?.rating === undefined ? (
+          <p className="mlog-small">
+            {visit ? "You have not rated this visit." : "No visit logged yet."}{" "}
+            <span className="mlog-activity-help">
+              {visit
+                ? "Move the slider to your rating and save it."
+                : "Use the buttons above to mark this one done without a rating, save it for later, or like it. To log it with a rating, move the slider here to your own and save."}
+            </span>
+          </p>
+        ) : null}
+        {/* In one place with or without a visit, so what's typed on it stays when the visit is logged
+            from the button above or in another tab. */}
+        <RateAndLogForm
+          visit={visit}
+          draft={rateDraft}
+          onDraft={onRateDraft}
+          onSubmit={(rating, note) => {
+            pendingActivityFocus.current = true;
+            onLogVisit({ museumId: museum.id, date: toLocalDateKey(), ...visit, rating, note: note || visit?.note });
+          }}
+        />
+        {visit ? (
+          <ConfirmRemove
+            name={`to ${museum.name}`}
+            label="Remove visit"
+            icon={
               <>
-                <p className="mlog-small">
-                  You have not rated this visit.{" "}
-                  <span className="mlog-activity-help">Move the slider to your rating and save it.</span>
-                </p>
-                <RateAndLogForm
-                  logged
-                  onSubmit={(rating, note) => {
-                    pendingActivityFocus.current = true;
-                    onLogVisit({ ...visit, rating, note: note || visit.note });
-                  }}
-                />
+                <Trash2 size={12} aria-hidden="true" /> Remove visit
               </>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                if (armedRemove !== museum.id) {
-                  setArmedRemove(museum.id);
-                  return;
-                }
-                setArmedRemove(null);
-                pendingActivityFocus.current = true;
-                onClearVisit();
-              }}
-              className="mlog-action mlog-chip-start"
-            >
-              <Trash2 size={12} aria-hidden="true" /> {armedRemove === museum.id ? "Confirm remove visit" : "Remove visit"}
-            </button>
-            {armedRemove === museum.id ? (
-              <button
-                type="button"
-                onClick={(e) => {
-                  setArmedRemove(null);
-                  (e.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-                }}
-                className="mlog-action mlog-chip-start"
-              >
-                Keep it
-              </button>
-            ) : null}
-          </>
-        ) : (
-          <>
-            <p className="mlog-small">
-              No visit logged yet.{" "}
-              <span className="mlog-activity-help">
-                Use the buttons above to mark this one done without a rating, save it for later, or like it. To log it
-                with a rating, move the slider here to your own and save.
-              </span>
-            </p>
-            <RateAndLogForm
-              onSubmit={(rating, note) => {
-                pendingActivityFocus.current = true;
-                onLogVisit({
-                  museumId: museum.id,
-                  date: toLocalDateKey(),
-                  rating,
-                  note: note || undefined,
-                });
-              }}
-            />
-          </>
-        )}
+            }
+            className="mlog-action mlog-chip-start"
+            onConfirm={() => {
+              pendingActivityFocus.current = true;
+              onClearVisit();
+            }}
+          />
+        ) : null}
       </section>
 
       {visitLogEntries.length > 0 && (
@@ -1165,25 +1156,39 @@ function MuseumDetailView({
   );
 }
 
+interface RateDraft {
+  /** None until the reader moves the slider, so nobody else's number (the curator's, say) ever saves as theirs. */
+  rating: number | null;
+  /** Null until the reader types one. */
+  note: string | null;
+}
+const NO_RATE_DRAFT: RateDraft = { rating: null, note: null };
+
 function RateAndLogForm({
-  logged = false,
+  visit,
+  draft: { rating, note },
+  onDraft,
   onSubmit,
 }: {
-  /** The visit already exists and only its rating is missing. */
-  logged?: boolean;
+  visit?: UserVisit;
+  /** Kept by the page, so it's still here after another museum has been open. */
+  draft: RateDraft;
+  onDraft: (draft: RateDraft) => void;
   onSubmit: (rating: number, note: string) => void;
 }) {
-  // No rating until the reader moves the slider, so nobody else's number
-  // (the curator's, say) ever saves as theirs.
-  const [rating, setRating] = useState<number | null>(null);
-  const [note, setNote] = useState("");
+  const setRating = (next: number | null) => onDraft({ rating: next, note });
+  const ratingTouch = useScrollSafeSlider(rating, setRating);
+  // A rated visit needs no form, unless another tab rated it while a note was being typed here.
+  if (visit?.rating !== undefined && note === null) return null;
   return (
     <form
       onSubmit={(e) => {
         e.preventDefault();
-        if (rating !== null) onSubmit(rating, note.trim());
+        if (rating === null) return;
+        onSubmit(rating, (note ?? "").trim());
+        onDraft(NO_RATE_DRAFT);
       }}
-      aria-label={logged ? "Rate this museum visit" : "Rate and log this museum visit"}
+      aria-label={visit ? "Rate this museum visit" : "Rate and log this museum visit"}
       className="mlog-rate-form"
     >
       <div className="flex items-center" style={{ gap: "var(--c97-sp-1)" }}>
@@ -1194,6 +1199,7 @@ function RateAndLogForm({
           step={1}
           value={rating === null ? 0 : rating * 2}
           onChange={(e) => setRating(Number(e.target.value) / 2)}
+          {...ratingTouch}
           aria-label="Your rating, 0 to 5 stars"
           className="c97-range"
           style={{ flex: 1 }}
@@ -1206,15 +1212,15 @@ function RateAndLogForm({
         </span>
       </div>
       <textarea
-        value={note}
-        onChange={(e) => setNote(e.target.value)}
+        value={note ?? ""}
+        onChange={(e) => onDraft({ rating, note: e.target.value })}
         placeholder="Optional note (private to your browser)"
         aria-label="Visit note"
         rows={2}
         className="c97-field"
       />
       <button type="submit" className="c97-btn" disabled={rating === null} style={{ alignSelf: "flex-start" }}>
-        <Check size={16} aria-hidden="true" style={{ marginRight: "var(--c97-sp-0)", display: "inline" }} /> {logged ? "Save rating" : "Log visit"}
+        <Check size={16} aria-hidden="true" style={{ marginRight: "var(--c97-sp-0)", display: "inline" }} /> {visit ? "Save rating" : "Log visit"}
       </button>
     </form>
   );
@@ -1244,10 +1250,11 @@ export function MuseumLogClient({ snapshot }: Props) {
     navigate({ ...routeState, view, museum: null, list: view === "lists" ? routeState.list : null });
   }
 
-  // Opening a museum or going back moves focus and the view to the new state,
+  // Opening a museum or a list, or going back, moves focus and the view to the new state,
   // but only after a click, never on a cold load of ?view=museum.
-  const pendingFocus = useRef<"detail" | "catalog" | null>(null);
+  const pendingFocus = useRef<"detail" | "list" | "catalog" | null>(null);
   const detailHeadingRef = useRef<HTMLHeadingElement>(null);
+  const listHeadingRef = useRef<HTMLHeadingElement>(null);
   const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -1257,6 +1264,7 @@ export function MuseumLogClient({ snapshot }: Props) {
   }
 
   function handleOpenList(slug: string) {
+    pendingFocus.current = "list";
     navigate({ ...routeState, view: "lists", list: slug, museum: null });
   }
 
@@ -1268,6 +1276,7 @@ export function MuseumLogClient({ snapshot }: Props) {
   }
 
   function handleSelectList(slug: string | null) {
+    pendingFocus.current = slug ? "list" : "catalog";
     navigate({ ...routeState, view: "lists", list: slug });
   }
 
@@ -1276,6 +1285,8 @@ export function MuseumLogClient({ snapshot }: Props) {
   }
 
   // ─── Local user state ──────────────────────────────────────────────────────
+  /** What's typed on each museum's form and not saved yet, by museum id. */
+  const [rateDrafts, setRateDrafts] = useState<Record<string, RateDraft>>({});
   const {
     state: userState,
     hydrated,
@@ -1337,9 +1348,23 @@ export function MuseumLogClient({ snapshot }: Props) {
     [snapshot.museums, today],
   );
 
+  // The status line says each save and removal, since the button that made it can sit far from the log.
+  const [status, say] = useStatusLine();
+
+  function saveVisit(visit: UserVisit) {
+    const { name } = museumById[visit.museumId];
+    say(findVisit(visit.museumId) ? `Added your rating of ${name}.` : `Logged your visit to ${name}.`);
+    logVisit(visit);
+  }
+
+  function clearVisit(museumId: string) {
+    say(`Removed your visit to ${museumById[museumId].name}.`);
+    removeVisit(museumId);
+  }
+
   // A quick visit records the date only. The reader's rating comes from the detail form.
   function logQuickVisit(museum: Museum) {
-    logVisit({ museumId: museum.id, date: toLocalDateKey() });
+    saveVisit({ museumId: museum.id, date: toLocalDateKey() });
   }
 
   // ─── Filter (search) state, UI-only and not deep-linked ──────────────────
@@ -1390,13 +1415,14 @@ export function MuseumLogClient({ snapshot }: Props) {
   const selectedMuseumId = selectedMuseum?.id;
   useEffect(() => {
     const target = pendingFocus.current;
-    const heading = target === "detail" ? detailHeadingRef.current : target === "catalog" ? catalogHeadingRef.current : null;
+    if (!target) return;
+    const heading = { detail: detailHeadingRef, list: listHeadingRef, catalog: catalogHeadingRef }[target].current;
     if (!heading) return;
     pendingFocus.current = null;
     heading.focus({ preventScroll: true });
     heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     // The view is a dependency for the way back from a museum the catalog does not hold, where no museum id changes.
-  }, [selectedMuseumId, routeState.view, reduceMotion]);
+  }, [selectedMuseumId, routeState.view, routeState.list, reduceMotion]);
 
   // Active tab, since the detail view treats Discover as active.
   const activeView: MuseumView = routeState.view === "museum" ? "discover" : routeState.view;
@@ -1479,12 +1505,13 @@ export function MuseumLogClient({ snapshot }: Props) {
           </p>
         </div>
 
-        {persistenceStatus === "memory-only" ? (
-          <p className="mlog-meta" role="status">
-            Museum log changes are available in this tab, but browser storage is unavailable, so they may not remain
-            after you close it.
-          </p>
-        ) : null}
+        <p className="sr-only" role="status">
+          {status}
+        </p>
+        <StorageNotice status={persistenceStatus} className="mlog-meta">
+          Museum log changes are available in this tab, but browser storage is unavailable, so they may not remain
+          after you close it.
+        </StorageNotice>
 
         <MuseumTripPlanner museums={snapshot.museums} onOpenMuseum={handleOpenMuseum} />
 
@@ -1512,10 +1539,12 @@ export function MuseumLogClient({ snapshot }: Props) {
                   onBack={handleBackFromMuseum}
                   onToggleWatchlist={() => toggleWatchlist(selectedMuseum.id)}
                   onToggleLiked={() => toggleLiked(selectedMuseum.id)}
-                  onLogVisit={logVisit}
-                  onClearVisit={() => removeVisit(selectedMuseum.id)}
+                  onLogVisit={saveVisit}
+                  onClearVisit={() => clearVisit(selectedMuseum.id)}
                   onOpenList={handleOpenList}
                   headingRef={detailHeadingRef}
+                  rateDraft={rateDrafts[selectedMuseum.id] ?? NO_RATE_DRAFT}
+                  onRateDraft={(draft) => setRateDrafts((drafts) => ({ ...drafts, [selectedMuseum.id]: draft }))}
                 />
               </section>
             ) : routeState.view === "museum" ? (
@@ -1545,7 +1574,7 @@ export function MuseumLogClient({ snapshot }: Props) {
                 toggleWatchlist={toggleWatchlist}
                 toggleLiked={toggleLiked}
                 logQuickVisit={logQuickVisit}
-                removeVisit={removeVisit}
+                removeVisit={clearVisit}
               />
             )}
 
@@ -1567,7 +1596,8 @@ export function MuseumLogClient({ snapshot }: Props) {
                 toggleWatchlist={toggleWatchlist}
                 toggleLiked={toggleLiked}
                 logQuickVisit={logQuickVisit}
-                removeVisit={removeVisit}
+                removeVisit={clearVisit}
+                headingRef={listHeadingRef}
               />
             )}
 
@@ -1636,7 +1666,7 @@ export function MuseumLogClient({ snapshot }: Props) {
 
             <p className="mlog-small mlog-row-wrap mlog-storage">
               <HelpCircle size={14} aria-hidden="true" />
-              Visits, watchlist, and likes live only in your browser, with no login or cloud sync behind them.
+              Visits, watchlist, and likes live only in {persistenceStatus === "memory-only" ? "this tab" : "your browser"}, with no login or cloud sync behind them.
             </p>
           </aside>
         </div>

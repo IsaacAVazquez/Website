@@ -9,7 +9,7 @@ export const metadata = constructMetadata({
   title: "Blackjack Trainer",
   description: DESCRIPTION,
   canonicalUrl: "/blackjack-trainer",
-  dateModified: "2026-11-10",
+  dateModified: "2026-12-25",
 });
 
 export default function BlackjackTrainerPage() {

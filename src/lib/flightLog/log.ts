@@ -152,3 +152,9 @@ export function describeDelay(minutes: number | null): string {
   if (minutes === 0) return "On time";
   return `${duration(minutes)} ${minutes > 0 ? "late" : "early"}`;
 }
+
+/** What the slowest tenth were like, from the delay that nine arrivals in ten came in at or under. */
+export function describeSlowest(p90: number): string {
+  if (p90 > 0) return `one in ten was more than ${describeDelay(p90).toLowerCase()}`;
+  return `nine in ten were ${p90 < 0 ? `at least ${describeDelay(p90).toLowerCase()}` : "on time or early"}`;
+}

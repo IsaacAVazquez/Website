@@ -46,6 +46,14 @@ describe("RecipeMealPlan", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
     expect(status()).toHaveTextContent("Meal added to the plan.");
     expect(screen.getByText(`${TODAY} · ${RECIPE.title}`)).toBeVisible();
+    // A second meal has to change the line too, or a screen reader stays quiet.
+    const first = status().textContent;
+    fireEvent.click(screen.getByRole("button", { name: "Add meal" }));
+    expect(status()).toHaveTextContent("Meal added to the plan.");
+    expect(status().textContent).not.toBe(first);
+    const second = screen.getAllByRole("button", { name: /^Remove meal/ })[1]!;
+    fireEvent.click(second);
+    fireEvent.click(second);
 
     // The pantry's flour and the recipe's staples stay off the list.
     const list = document.querySelector(".rf-shopping") as HTMLElement;
@@ -59,10 +67,18 @@ describe("RecipeMealPlan", () => {
       expect.stringContaining(`buttermilk\n  1 3/4 cups buttermilk (${RECIPE.title})`),
     );
 
-    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${RECIPE.title} on ${TODAY}` }));
-    fireEvent.click(screen.getByRole("button", { name: `Confirm remove, ${RECIPE.title} on ${TODAY}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal ${RECIPE.title} on ${TODAY}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove meal ${RECIPE.title} on ${TODAY}` }));
     expect(screen.getByText("No meals planned for this week.")).toBeVisible();
     expect(screen.getByText("Add a meal to build your shopping list.")).toBeVisible();
+  });
+
+  it("adds one meal on a double click", () => {
+    render(<Harness />);
+    const add = screen.getByRole("button", { name: "Add meal" });
+    fireEvent.click(add, { detail: 1 });
+    fireEvent.click(add, { detail: 2 });
+    expect(screen.getAllByText(`${TODAY} · ${RECIPE.title}`)).toHaveLength(1);
   });
 
   it("asks before removing a meal, says which one went, and keeps focus in the plan", async () => {
@@ -74,17 +90,19 @@ describe("RecipeMealPlan", () => {
     const first = `${RECIPE.title} on ${TODAY}`;
 
     // The name starts with the visible words, and the first press only arms the removal.
-    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${first}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal ${first}` }));
+    // The second half of a double click lands on the confirm button, and it only asks.
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove meal ${first}` }), { detail: 2 });
     expect(screen.getByText(`${TODAY} · ${RECIPE.title}`)).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: "Keep it" }));
-    expect(screen.getByRole("button", { name: `Remove meal, ${first}` })).toHaveFocus();
+    expect(screen.getByRole("button", { name: `Remove meal ${first}` })).toHaveFocus();
 
-    fireEvent.click(screen.getByRole("button", { name: `Remove meal, ${first}` }));
-    fireEvent.click(screen.getByRole("button", { name: `Confirm remove, ${first}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Remove meal ${first}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove meal ${first}` }));
     expect(screen.queryByText(`${TODAY} · ${RECIPE.title}`)).toBeNull();
     expect(status()).toHaveTextContent(`Removed ${first}.`);
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: `Remove meal, ${RECIPE.title} on 2026-11-11` })).toHaveFocus(),
+      expect(screen.getByRole("button", { name: `Remove meal ${RECIPE.title} on 2026-11-11` })).toHaveFocus(),
     );
 
     // The last meal hands focus to the plan heading.

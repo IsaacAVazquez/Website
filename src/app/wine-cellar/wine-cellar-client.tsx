@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, useMemo, useRef, useState } from "react";
 import { Plus, Search, Star, X } from "lucide-react";
 import {
   DEFAULT_WINE_FILTERS,
@@ -11,8 +11,15 @@ import {
   type WineDraft,
   type WineSortKey,
 } from "@/lib/wineCellar";
+import { useClientNow } from "@/hooks/useClientNow";
 import { useWineCellar } from "@/hooks/useWineCellar";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { useScrollSafeSlider } from "@/hooks/useScrollSafeSlider";
+import { mergeTyping, useSharedForm } from "@/hooks/useSharedForm";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ignoreSecondPress, isSecondPress } from "@/lib/doublePress";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
 import { formatShortUtcDate } from "@/lib/date-formatters";
 import type { WineEntry, WineType } from "@/types/wine";
@@ -36,10 +43,7 @@ interface WineFormDraft {
   tastedOn: string;
 }
 
-// `tastedOn` defaults to "today," which depends on the visitor's own clock
-// and zone, so a caller rendering this during SSR or the initial hydration
-// pass must pass "" instead of the real default (see the mount effect below).
-function createEmptyFormDraft(tastedOn: string = getTodayIsoDate()): WineFormDraft {
+function createEmptyFormDraft(tastedOn: string): WineFormDraft {
   return {
     name: "",
     producer: "",
@@ -249,6 +253,9 @@ function WineRack({ rows }: { rows: WineRackRow[] }) {
   );
 }
 
+// The form logs a new tasting, edits a saved one, or opens a bottle from the shelf, whose id carries this mark.
+const SHELF = "shelf:";
+
 export function WineCellarClient() {
   const {
     entries,
@@ -264,29 +271,34 @@ export function WineCellarClient() {
   } = useWineCellar();
   const reduceMotion = useReducedMotion();
   const persistenceStatus = useLocalStoragePersistenceStatus(WINE_CELLAR_STORAGE_KEY);
-  const [editingId, setEditingId] = useState<string | null>(null);
-  const [openingId, setOpeningId] = useState<string | null>(null);
-  const [openingError, setOpeningError] = useState("");
-  const [formDraft, setFormDraft] = useState<WineFormDraft>(() => createEmptyFormDraft(""));
+  const [status, say] = useStatusLine();
+  const [formError, setFormError] = useState("");
   const [nameMissing, setNameMissing] = useState(false);
-  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const nameInputRef = useRef<HTMLInputElement>(null);
   const logHeadingRef = useRef<HTMLHeadingElement>(null);
+  const formHeadingRef = useRef<HTMLHeadingElement>(null);
+  // The visitor's own day, which can differ from the server's, so it's only known once the page has mounted.
+  const today = useClientNow() === null ? "" : getTodayIsoDate();
+  const form = useSharedForm({
+    noun: "tasting",
+    blank: () => createEmptyFormDraft(today),
+    say,
+    headingRef: formHeadingRef,
+  });
+  const formDraft = form.draft;
+  if (today && !form.recordId && !form.opened.tastedOn) form.rebase({ tastedOn: today });
+  const openingId = form.recordId.startsWith(SHELF) ? form.recordId.slice(SHELF.length) : "";
+  const editingId = openingId ? "" : form.recordId;
+  const ratingTouch = useScrollSafeSlider(formDraft.rating, (rating) => form.patch({ rating }));
 
-  // Fill "today" in after mount: the server's UTC calendar day and the
-  // visitor's local one can disagree, so the initial render leaves the field
-  // blank and only the client sets it, once, to its own local today.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time default fill after mount
-    setFormDraft((current) => (current.tastedOn ? current : { ...current, tastedOn: getTodayIsoDate() }));
-  }, []);
-
-  function resetForm() {
-    setEditingId(null);
-    setOpeningId(null);
-    setOpeningError("");
+  function clearErrors() {
+    setFormError("");
     setNameMissing(false);
-    setFormDraft(createEmptyFormDraft());
+  }
+
+  function closeForm(message?: string) {
+    clearErrors();
+    return form.close(message);
   }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -297,55 +309,61 @@ export function WineCellarClient() {
       return;
     }
     const wineDraft = formDraftToWineDraft(formDraft);
-    if (openingId) {
+    // Once the form has said the bottle is gone, pressing Add again logs a separate tasting.
+    if (openingId && !formError) {
       if (!openInventoryBottle(openingId, wineDraft)) {
-        setOpeningError("This bottle is no longer on the shelf. Cancel this opening or log it as a separate tasting.");
+        setFormError("This bottle is no longer on the shelf. Cancel this opening or log it as a separate tasting.");
+        formHeadingRef.current?.focus();
         return;
       }
+      closeForm(`Added ${wineDraft.name} to the log and took one bottle off the shelf.`);
     } else if (editingId) {
-      updateEntry(editingId, wineDraft);
+      const latest = findEntry(editingId);
+      if (!latest) {
+        // Another tab deleted it. The typing stays, and the button now adds it as a new tasting.
+        setFormError(
+          "This tasting is no longer in the log, so the edit wasn’t saved. What you typed is still here to add as a new one.",
+        );
+        form.detach();
+        return;
+      }
+      updateEntry(editingId, formDraftToWineDraft(mergeTyping(form, entryToFormDraft(latest))));
+      closeForm(`Updated ${wineDraft.name}.`);
     } else {
       addEntry(wineDraft);
+      closeForm(`Added ${wineDraft.name} to the log.`);
     }
-    resetForm();
   }
 
-  function handleEdit(id: string) {
-    const entry = findEntry(id);
-    if (!entry) return;
-    setEditingId(id);
-    setOpeningId(null);
-    setOpeningError("");
-    setNameMissing(false);
-    setFormDraft(entryToFormDraft(entry));
+  function openInForm(recordId: string, draft: WineFormDraft) {
+    clearErrors();
+    form.open(recordId, draft);
+    showForm();
+  }
+
+  function showForm() {
     nameInputRef.current?.focus({ preventScroll: true });
     document
       .getElementById("add-tasting")
       ?.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
   }
 
-  // A first press arms Delete and a second one deletes, since a tasting note cannot be rebuilt.
-  function handleDelete(id: string, button: HTMLElement) {
-    if (confirmingDelete !== id) {
-      setConfirmingDelete(id);
-      return;
-    }
-    // Focus goes to the next line's first button, else the previous line's, else the log heading.
-    const line = button.closest("li");
-    const next = (line?.nextElementSibling ?? line?.previousElementSibling)?.querySelector("button");
+  function handleEdit(id: string) {
+    const entry = findEntry(id);
+    if (entry) openInForm(id, entryToFormDraft(entry));
+  }
+
+  function handleDelete(id: string) {
+    if (editingId === id) clearErrors();
+    form.forget(id, `Deleted ${findEntry(id)?.name} from the log.`);
     removeEntry(id);
-    setConfirmingDelete(null);
-    if (editingId === id) resetForm();
-    requestAnimationFrame(() => (next?.isConnected ? next : logHeadingRef.current)?.focus());
   }
 
   function beginOpening(bottle: InventoryBottle) {
-    setOpeningId(bottle.id);
-    setEditingId(null);
-    setOpeningError("");
-    setFormDraft(entryToFormDraft({ ...bottle, rating: 4, notes: "", tastedOn: getTodayIsoDate(), createdAt: "" }));
-    nameInputRef.current?.focus({ preventScroll: true });
-    document.getElementById("add-tasting")?.scrollIntoView?.({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    openInForm(
+      SHELF + bottle.id,
+      entryToFormDraft({ ...bottle, rating: 4, notes: "", tastedOn: getTodayIsoDate(), createdAt: "" }),
+    );
   }
 
   const hasEntries = entries.length > 0;
@@ -389,7 +407,11 @@ export function WineCellarClient() {
           ) : null}
         </header>
 
-        <WineInventory onOpen={beginOpening} />
+        <p className="sr-only" role="status">
+          {status}
+        </p>
+
+        <WineInventory onOpen={beginOpening} say={say} />
         <div className="wc-book">
           <div className="wc-list-col">
             <div className="wc-list-head">
@@ -486,7 +508,15 @@ export function WineCellarClient() {
                   </span>
                 </div>
                 {filtersAreActive ? (
-                  <button type="button" onClick={resetFilters} className="c97-btn-ghost wc-reset">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetFilters();
+                      // The button goes with the filters, so the log's heading takes its focus.
+                      logHeadingRef.current?.focus();
+                    }}
+                    className="c97-btn-ghost wc-reset"
+                  >
                     Reset filters
                   </button>
                 ) : null}
@@ -526,26 +556,13 @@ export function WineCellarClient() {
                             >
                               Edit
                             </button>
-                            <button
-                              type="button"
-                              aria-label={`${confirmingDelete === entry.id ? "Confirm delete" : "Delete"} ${entry.name}`}
-                              onClick={(event) => handleDelete(entry.id, event.currentTarget)}
+                            <ConfirmRemove
+                              name={entry.name}
+                              label="Delete"
                               className="c97-btn-ghost"
-                            >
-                              {confirmingDelete === entry.id ? "Confirm delete" : "Delete"}
-                            </button>
-                            {confirmingDelete === entry.id ? (
-                              <button
-                                type="button"
-                                onClick={(event) => {
-                                  setConfirmingDelete(null);
-                                  (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-                                }}
-                                className="c97-btn-ghost"
-                              >
-                                Keep it
-                              </button>
-                            ) : null}
+                              emptyFocusRef={logHeadingRef}
+                              onConfirm={() => handleDelete(entry.id)}
+                            />
                           </p>
                         }
                       />
@@ -562,10 +579,20 @@ export function WineCellarClient() {
             className={`wc-form-col${hasEntries ? "" : " order-first"}`}
           >
             <div id="add-tasting">
-              <h2>{formHeading}</h2>
-              {openingId && <p className="wc-note">Saving this tasting opens one bottle from your shelf.</p>}
-              {openingError && <p role="alert" className="wc-error">{openingError}</p>}
+              <h2 ref={formHeadingRef} tabIndex={-1}>
+                {formHeading}
+              </h2>
+              {openingId && !formError ? (
+                <p className="wc-note">Saving this tasting opens one bottle from your shelf.</p>
+              ) : null}
+              {form.heldLine ? <p className="wc-note">{form.heldLine}</p> : null}
               <form onSubmit={handleSubmit} className="wc-form">
+                {/* Under the heading, which takes the focus then, so it's in view. */}
+                {formError ? (
+                  <p role="alert" className="wc-error wc-wide">
+                    {formError}
+                  </p>
+                ) : null}
                 <label className="wc-field wc-wide">
                   <span className="wc-label">Wine name</span>
                   <input
@@ -575,7 +602,7 @@ export function WineCellarClient() {
                     value={formDraft.name}
                     onChange={(event) => {
                       setNameMissing(false);
-                      setFormDraft((current) => ({ ...current, name: event.target.value }));
+                      form.patch({ name: event.target.value });
                     }}
                     onInvalid={(event) => {
                       // Swap the browser's bubble for the inline message below.
@@ -599,7 +626,7 @@ export function WineCellarClient() {
                   <input
                     type="text"
                     value={formDraft.producer}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, producer: event.target.value }))}
+                    onChange={(event) => form.patch({ producer: event.target.value })}
                     placeholder="e.g. Biondi-Santi"
                     className="c97-field"
                   />
@@ -612,23 +639,23 @@ export function WineCellarClient() {
                     max="2100"
                     step="1"
                     value={formDraft.vintage}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, vintage: event.target.value }))}
+                    onChange={(event) => form.patch({ vintage: event.target.value })}
                     placeholder="e.g. 2018"
                     className="c97-field"
                   />
                 </label>
                 {/* A vintage past this year gets a line (docs/EASTER_EGGS.md). The draft is empty on the server, so the clock is only read after a keystroke. */}
-                {(parseNumberInput(formDraft.vintage) ?? 0) > new Date().getFullYear() ? (
-                  <p className="wc-note wc-wide" role="status" style={{ marginTop: 0 }}>
-                    A bottle from the future. I&apos;d open it before the paradox does.
-                  </p>
-                ) : null}
+                <p className="wc-note wc-wide c97-status" role="status" style={{ marginTop: 0 }}>
+                  {(parseNumberInput(formDraft.vintage) ?? 0) > new Date().getFullYear()
+                    ? "A bottle from the future. I'd open it before the paradox does."
+                    : ""}
+                </p>
                 <label className="wc-field">
                   <span className="wc-label">Region</span>
                   <input
                     type="text"
                     value={formDraft.region}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, region: event.target.value }))}
+                    onChange={(event) => form.patch({ region: event.target.value })}
                     placeholder="e.g. Tuscany"
                     className="c97-field"
                   />
@@ -638,7 +665,7 @@ export function WineCellarClient() {
                   <input
                     type="text"
                     value={formDraft.varietal}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, varietal: event.target.value }))}
+                    onChange={(event) => form.patch({ varietal: event.target.value })}
                     placeholder="e.g. Sangiovese"
                     className="c97-field"
                   />
@@ -648,9 +675,7 @@ export function WineCellarClient() {
                   <select
                     aria-label="Wine type"
                     value={formDraft.type}
-                    onChange={(event) =>
-                      setFormDraft((current) => ({ ...current, type: event.target.value as WineType }))
-                    }
+                    onChange={(event) => form.patch({ type: event.target.value as WineType })}
                     className="c97-field"
                   >
                     {WINE_TYPES.map((type) => (
@@ -665,7 +690,7 @@ export function WineCellarClient() {
                   <input
                     type="date"
                     value={formDraft.tastedOn}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, tastedOn: event.target.value }))}
+                    onChange={(event) => form.patch({ tastedOn: event.target.value })}
                     className="c97-field"
                   />
                 </label>
@@ -676,7 +701,7 @@ export function WineCellarClient() {
                     min="0"
                     step="0.01"
                     value={formDraft.price}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, price: event.target.value }))}
+                    onChange={(event) => form.patch({ price: event.target.value })}
                     placeholder="e.g. 120"
                     className="c97-field"
                   />
@@ -696,7 +721,8 @@ export function WineCellarClient() {
                     max="5"
                     step="0.5"
                     value={formDraft.rating}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, rating: event.target.value }))}
+                    onChange={(event) => form.patch({ rating: event.target.value })}
+                    {...ratingTouch}
                     className="c97-range"
                   />
                 </label>
@@ -706,34 +732,42 @@ export function WineCellarClient() {
                     rows={2}
                     maxLength={1000}
                     value={formDraft.notes}
-                    onChange={(event) => setFormDraft((current) => ({ ...current, notes: event.target.value }))}
+                    onChange={(event) => form.patch({ notes: event.target.value })}
                     placeholder="e.g. cherry, leather, dried herbs"
                     className="c97-field"
                   />
                 </label>
                 <p className="wc-submit wc-wide">
-                  <button type="submit" className="c97-btn wc-add">
+                  <button type="submit" onClick={ignoreSecondPress} className="c97-btn wc-add">
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     {editingId ? "Save tasting" : "Add tasting"}
                   </button>
-                  {editingId || openingId ? (
-                    <button type="button" onClick={resetForm} className="c97-btn-ghost">
+                  {form.canCancel ? (
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        if (isSecondPress(event)) return;
+                        // Cancel can go with the edit, so focus moves to the button beside it.
+                        const save = event.currentTarget.previousElementSibling as HTMLElement | null;
+                        if (!closeForm()) save?.focus();
+                      }}
+                      className="c97-btn-ghost"
+                    >
                       <X className="h-3.5 w-3.5" aria-hidden="true" />
                       Cancel
                     </button>
                   ) : null}
                 </p>
               </form>
-              {persistenceStatus === "memory-only" ? (
-                <p className="wc-note" role="status">
-                  Your cellar is available in this tab, but browser storage is unavailable, so entries may not
-                  remain after you close it.
-                </p>
-              ) : (
+              {persistenceStatus === "memory-only" ? null : (
                 <p className="wc-note">
                   Your bottles are saved in this browser only, with no account or server behind them.
                 </p>
               )}
+              <StorageNotice status={persistenceStatus} className="wc-note">
+                Your cellar is available in this tab, but browser storage is unavailable, so entries may not remain
+                after you close it.
+              </StorageNotice>
             </div>
           </aside>
         </div>

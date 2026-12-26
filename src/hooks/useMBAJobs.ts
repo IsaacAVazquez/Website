@@ -13,8 +13,15 @@ import type {
   MBAJobsFetchError,
   MBAJobsSourceStatus,
 } from "@/types/mba-jobs";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
-import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
+import {
+  useLocalStoragePersistenceStatus,
+  useLocalStorageString,
+} from "@/hooks/useLocalStorageString";
+import {
+  readBrowserStorageString,
+  writeBrowserStorageJson,
+  type PersistenceStatus,
+} from "@/lib/browserStorage";
 import { MBA_COMPANIES } from "@/constants/mba-companies";
 
 // ---------------------------------------------------------------------------
@@ -125,6 +132,8 @@ interface UseMBAJobsResult {
   seenIds: Set<string>;
   watchedCompanyIds: Set<string>;
   notificationPermission: NotificationPermission | "unsupported";
+  /** Whether the seen roles and the watched companies outlast this page. */
+  storageStatus: PersistenceStatus;
   newJobCount: number;
   markJobSeen: (id: string) => void;
   markAllSeen: () => void;
@@ -181,6 +190,9 @@ export function useMBAJobs(options: UseMBAJobsOptions = {}): UseMBAJobsResult {
   useEffect(() => {
     externalLeadsRef.current = externalLeadsEnabled;
   }, [externalLeadsEnabled]);
+
+  const seenStatus = useLocalStoragePersistenceStatus(SEEN_IDS_KEY);
+  const watchedStatus = useLocalStoragePersistenceStatus(WATCHED_KEY);
 
   // ── Notification permission ────────────────────────────────────────────
   // Always start "unsupported" on both server and first client render so
@@ -405,8 +417,9 @@ export function useMBAJobs(options: UseMBAJobsOptions = {}): UseMBAJobsResult {
   const feed = hasFetched ? jobs : null;
 
   function markJobSeen(id: string) {
-    // Cards call this on every hover and focus, so a seen id writes nothing.
-    if (seenIds.has(id)) return;
+    // Cards call this on every hover and focus, so a seen id writes nothing,
+    // unless the browser refused the last write and the list is still unsaved.
+    if (seenIds.has(id) && seenStatus === "persistent") return;
     const next = new Set(Array.from(seenIds).concat(id));
     saveSeenIds(next, feed);
   }
@@ -452,6 +465,7 @@ export function useMBAJobs(options: UseMBAJobsOptions = {}): UseMBAJobsResult {
     seenIds,
     watchedCompanyIds,
     notificationPermission,
+    storageStatus: seenStatus === "persistent" ? watchedStatus : seenStatus,
     newJobCount,
     markJobSeen,
     markAllSeen,

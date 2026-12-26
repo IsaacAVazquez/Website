@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { TRAVEL_PLANNER_STORAGE_KEY, parseTrips } from "@/lib/travelPlanner";
 import type { Museum } from "@/types/museum";
@@ -219,12 +220,10 @@ export function MuseumTripPlanner({
           <p role="status" className="mlog-meta">
             {message}
           </p>
-          {persistence === "memory-only" && (
-            <p role="status" className="mlog-meta">
-              Trip changes last only while this tab is open because browser
-              storage is unavailable.
-            </p>
-          )}
+          <StorageNotice status={persistence} className="mlog-meta">
+            Trip changes last only while this tab is open because browser
+            storage is unavailable.
+          </StorageNotice>
         </div>
       )}
     </section>

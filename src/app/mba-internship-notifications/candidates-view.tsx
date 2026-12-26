@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, type MouseEvent } from "react";
 import { ExternalLink } from "lucide-react";
 import { MBA_CANDIDATE_TRIAGE } from "@/lib/mba-applications";
+import { focusAddedCard, passFocus } from "./card-focus";
 import type { MBACandidateTriage, MBAJobCandidate } from "@/types/mba-jobs";
 
 /**
@@ -33,6 +34,10 @@ export default function CandidatesView({
 }) {
   const [triage, setTriage] = useState<MBACandidateTriage>("sourced");
   const [limit, setLimit] = useState(CANDIDATE_PAGE_SIZE);
+  const pressedTriageRef = useRef<HTMLButtonElement | null>(null);
+  // Every decision takes the card off this list, and its buttons go with it.
+  const leaveList = (event: MouseEvent<HTMLButtonElement>) =>
+    passFocus(event.currentTarget.closest("article"), pressedTriageRef.current);
 
   const counts = useMemo(() => {
     const next: Record<MBACandidateTriage, number> = { sourced: 0, reviewed: 0, dismissed: 0 };
@@ -57,6 +62,7 @@ export default function CandidatesView({
             <button
               type="button"
               key={option}
+              ref={triage === option ? pressedTriageRef : undefined}
               aria-pressed={triage === option}
               onClick={() => {
                 setTriage(option);
@@ -94,7 +100,7 @@ export default function CandidatesView({
                   <strong>{candidate.job.companyName}</strong>
                   {candidate.job.sourceName ? ` · via ${candidate.job.sourceName}` : ""}
                 </p>
-                <h3 className="mba-job-title">{candidate.job.title}</h3>
+                <h3 className="mba-job-title" tabIndex={-1}>{candidate.job.title}</h3>
                 <p className="mba-job-meta">{candidate.job.location}</p>
                 {candidate.fit && (
                   <div className="mba-tags flex-wrap">
@@ -112,15 +118,36 @@ export default function CandidatesView({
                   <p className="mba-snippet line-clamp-3">{candidate.fit.rationale}</p>
                 )}
                 <div className="mba-actions">
-                  <button type="button" onClick={() => onPromote(candidate)} className="c97-btn">
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      leaveList(event);
+                      onPromote(candidate);
+                    }}
+                    className="c97-btn"
+                  >
                     Save to pipeline
                   </button>
                   {candidate.triage === "dismissed" ? (
-                    <button type="button" onClick={() => onRestore(candidate.id)} className="c97-btn-ghost">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        leaveList(event);
+                        onRestore(candidate.id);
+                      }}
+                      className="c97-btn-ghost"
+                    >
                       Restore
                     </button>
                   ) : (
-                    <button type="button" onClick={() => onDismiss(candidate.id)} className="c97-btn-ghost">
+                    <button
+                      type="button"
+                      onClick={(event) => {
+                        leaveList(event);
+                        onDismiss(candidate.id);
+                      }}
+                      className="c97-btn-ghost"
+                    >
                       Dismiss
                     </button>
                   )}
@@ -145,7 +172,12 @@ export default function CandidatesView({
               <button
                 type="button"
                 className="c97-btn"
-                onClick={() => setLimit((current) => current + CANDIDATE_PAGE_SIZE)}
+                onClick={(event) => {
+                  if (limit + CANDIDATE_PAGE_SIZE >= visible.length) {
+                    focusAddedCard(event.currentTarget.closest("section"), limit);
+                  }
+                  setLimit(limit + CANDIDATE_PAGE_SIZE);
+                }}
               >
                 Show more ({limit} of {visible.length} shown)
               </button>

@@ -52,10 +52,19 @@ export function describeSky(codes: unknown, cover: unknown): string {
 
 const minutes = (value: unknown) => (isFiniteNumber(Number(value)) && value !== null && value !== "" ? `${Math.round(Number(value))} minutes` : null);
 
+/** The FAA's own causes for a delay, apart from the weather, which it names after "WX". */
+const CAUSES: Record<string, string> = {
+  vol: "traffic volume", volume: "traffic volume", wx: "weather", eq: "an equipment outage", rwy: "a runway closure or change",
+};
+
 /** The FAA's event for one airport as sentences. Skips closures that only bar private planes. */
 export function describeEvents(event: unknown): string[] {
   if (!isRecord(event)) return [];
-  const because = (value: unknown) => (typeof value === "string" && value ? ` because of ${value.toLowerCase()}` : "");
+  // A reason can come with its center and a code in front, as in "ZDC / WX:Wind".
+  const because = (value: unknown) => {
+    const cause = typeof value === "string" ? value.slice(value.lastIndexOf(":") + 1).trim().toLowerCase() : "";
+    return cause ? ` because of ${CAUSES[cause] ?? cause}` : "";
+  };
   const { groundStop, groundDelay, arrivalDelay, departureDelay, airportClosure } = event;
   return [
     isRecord(groundStop) && `Ground stop${because(groundStop.impactingCondition)}. Flights headed here are held at their departure airports.`,

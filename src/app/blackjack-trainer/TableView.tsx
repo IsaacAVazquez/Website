@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { cardValue, createShoe, handTotal, isNatural, type Card } from "@/lib/blackjack/cards";
 import {
   formatUnits,
@@ -22,6 +22,7 @@ import {
 } from "@/lib/blackjack/round";
 import { ACTION_LABEL, type PlayerAction } from "@/lib/blackjack/strategy";
 import { payoutLabel, type TableRules } from "@/lib/blackjack/tableRules";
+import { isSecondPress } from "@/lib/doublePress";
 import { PlayingCard } from "./PlayingCard";
 
 interface Verdict {
@@ -91,14 +92,11 @@ export function TableView({
   rules,
   update,
   shuffleShoe = createShoe,
-  active = true,
 }: {
   rules: TableRules;
   update: (updater: (current: BlackjackProgress) => BlackjackProgress) => void;
   /** Injected by tests to deal a known shoe. */
   shuffleShoe?: (decks: number) => Card[];
-  /** False while another view is open, so the shortcut keys stay quiet there. */
-  active?: boolean;
 }) {
   const [round, setRound] = useState<RoundState | null>(null);
   const [verdict, setVerdict] = useState<Verdict | null>(null);
@@ -112,7 +110,9 @@ export function TableView({
   const best = current ? bestAction(current) : null;
 
   // Dealing and settling swap or disable the buttons in the action row, so when
-  // focus was in the row it moves to the first one that can be pressed.
+  // focus was in the row it moves to the first one that can be pressed. A press
+  // that never took focus leaves it on the table, where the keys are heard.
+  const tableRef = useRef<HTMLDivElement>(null);
   const actionsRef = useRef<HTMLDivElement>(null);
   const focusWasInRow = useRef(false);
   const noteFocus = () => {
@@ -120,7 +120,12 @@ export function TableView({
   };
   useEffect(() => {
     const row = actionsRef.current;
-    if (!focusWasInRow.current || !row) return;
+    const table = tableRef.current;
+    if (!round || !row || !table) return;
+    if (!focusWasInRow.current) {
+      if (!table.contains(document.activeElement)) table.focus({ preventScroll: true });
+      return;
+    }
     focusWasInRow.current = false;
     if (!row.contains(document.activeElement) || document.activeElement?.matches(":disabled")) {
       row.querySelector<HTMLElement>("button:not(:disabled)")?.focus();
@@ -168,33 +173,29 @@ export function TableView({
     setHintShown(false);
   }
 
-  // Resubscribed on every render so the handler always sees the round in play.
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent) {
-      if (!active || event.metaKey || event.ctrlKey || event.altKey) return;
-      const target = event.target;
-      if (target instanceof HTMLElement && /^(INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) return;
-      const key = event.key.toUpperCase();
-      if (key === "N" && !playing) {
-        event.preventDefault();
-        deal();
-        return;
-      }
-      if (!playing) return;
-      if (key === "?") {
-        event.preventDefault();
-        setHintShown((shown) => !shown);
-        return;
-      }
-      const match = ACTION_KEYS.find((entry) => entry.key === key);
-      if (match && allowed.includes(match.action)) {
-        event.preventDefault();
-        act(match.action);
-      }
+  // Heard on the table alone, so a letter typed or spoken anywhere else on the page plays nothing.
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    // A held key plays once, so a slow press can't play on past a card nobody has read.
+    if (event.repeat) return;
+    const key = event.key.toUpperCase();
+    if (key === "N" && !playing) {
+      event.preventDefault();
+      deal();
+      return;
     }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  });
+    if (!playing) return;
+    if (key === "?") {
+      event.preventDefault();
+      setHintShown((shown) => !shown);
+      return;
+    }
+    const match = ACTION_KEYS.find((entry) => entry.key === key);
+    if (match && allowed.includes(match.action)) {
+      event.preventDefault();
+      act(match.action);
+    }
+  }
 
   const dealerCards = current?.dealer ?? [];
   const dealerReadout = !current
@@ -205,7 +206,14 @@ export function TableView({
   const settledUnits = current && !playing ? roundUnits(current) : 0;
 
   return (
-    <div className="bj-table">
+    <div
+      ref={tableRef}
+      className="bj-table"
+      role="group"
+      aria-label="Blackjack table"
+      tabIndex={-1}
+      onKeyDown={onKeyDown}
+    >
       <section className="bj-seat" aria-label="Dealer">
         <p className="bj-seat-label">
           Dealer
@@ -309,13 +317,26 @@ export function TableView({
               type="button"
               className="c97-btn-ghost bj-ghost"
               aria-pressed={hintShown}
+              aria-keyshortcuts="?"
               onClick={() => setHintShown((shown) => !shown)}
             >
               {hintShown ? "Hide the play" : "Show the play"}
+              {/* The button's underline runs into a flex item but not into an inline block inside one. */}
+              <span aria-hidden="true">
+                <span className="bj-key">?</span>
+              </span>
             </button>
           </>
         ) : (
-          <button type="button" className="c97-btn" aria-keyshortcuts="N" onClick={deal}>
+          <button
+            type="button"
+            className="c97-btn"
+            aria-keyshortcuts="N"
+            onClick={(event) => {
+              // A quick run of presses on the last play ends here, before its result has been read.
+              if (!isSecondPress(event)) deal();
+            }}
+          >
             {current ? "Deal next hand" : "Deal a hand"}
             <span className="bj-key" aria-hidden="true">
               N
@@ -329,6 +350,10 @@ export function TableView({
           ? "No decisions graded yet this visit."
           : `${session.correct} of ${session.decisions} ${session.decisions === 1 ? "decision" : "decisions"} correct this visit, net ${formatUnits(session.units)} ${Math.abs(session.units) === 1 ? "unit" : "units"}.`}
         {current ? ` ${current.shoe.length} cards left in the shoe.` : ""}
+      </p>
+      <p className="bj-session bj-keys">
+        The letters and the ? on the buttons are keys too. They work once you click the table or tab into it, and an
+        outline shows they&apos;re on.
       </p>
     </div>
   );

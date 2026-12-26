@@ -34,6 +34,10 @@ describe("mba-jobs.css against the frame's rules", () => {
     expect(field).not.toMatch(/background:/);
   });
 
+  it("edges a field in an ink that shows, since an empty one is the same colour as its card", () => {
+    expect(block(".mba-root .c97-field {")).toMatch(/border:\s*1px solid var\(--mba-ink-2\)/);
+  });
+
   it("prints a pressed ghost toggle in ink", () => {
     expect(block('.mba-root .c97-btn-ghost[aria-pressed="true"] {')).toMatch(
       /[^-]color:\s*var\(--mba-ink\)/
@@ -43,6 +47,19 @@ describe("mba-jobs.css against the frame's rules", () => {
   it("draws the view switch's focus ring inside the group that clips it", () => {
     expect(block(".mba-root .mba-switch > button:focus-visible {")).toMatch(
       /outline-offset:\s*-\d+px/
+    );
+  });
+
+  it("wraps a filter tag, whose words were typed", () => {
+    const tag = block(".mba-results-head .c97-chip {");
+    expect(tag).toMatch(/white-space:\s*normal/);
+    expect(tag).toMatch(/overflow-wrap:\s*anywhere/);
+  });
+
+  it("prints the fills that carry pale type, which paper drops by default", () => {
+    const print = mediaBlocks().find(({ query }) => query === "print");
+    expect(print?.body).toMatch(
+      /\.c97-btn,\s*\.mba-avatar,\s*\.mba-switch > button\[aria-pressed="true"\] \{[^}]*\sprint-color-adjust:\s*exact/
     );
   });
 
@@ -56,7 +73,7 @@ describe("mba-jobs.css pinned blocks", () => {
 
   it("pins the search bar only from the width where it is one row", () => {
     const pinned = mediaBlocks().filter(({ body }) => pinsSearchBar.test(body));
-    expect(pinned.map(({ query }) => query)).toEqual(["screen and (min-width: 768px)"]);
+    expect(pinned.map(({ query }) => query)).toEqual(["screen and (min-width: 48em)"]);
     // The three-track row and the pin arrive together.
     expect(block(".mba-searchbar {", pinned[0].body)).toMatch(/grid-template-columns:[^;]+auto;/);
   });

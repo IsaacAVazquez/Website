@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { formatDateKey, getUpcomingInterviews } from "@/lib/mba-application-insights";
 import type { MBATrackedApplication } from "@/types/mba-jobs";
 
@@ -9,7 +9,7 @@ export default function UpcomingInterviews({ applications, todayKey, onEdit }: {
   todayKey: string | null;
   onEdit: (application: MBATrackedApplication) => void;
 }) {
-  const [message, setMessage] = useState("");
+  const [message, say] = useStatusLine();
   const interviews = todayKey ? getUpcomingInterviews(applications, todayKey) : [];
   return (
     <section className="mba-rail-section" aria-labelledby="upcoming-interviews-heading">
@@ -35,9 +35,9 @@ export default function UpcomingInterviews({ applications, todayKey, onEdit }: {
                     const prepPath = `${application.materialsDir}/prep.md`;
                     try {
                       await navigator.clipboard.writeText(prepPath);
-                      setMessage(`Copied ${prepPath}`);
+                      say(`Copied ${prepPath}`);
                     } catch {
-                      setMessage(`Copy this preparation path: ${prepPath}`);
+                      say(`Copy this preparation path: ${prepPath}`);
                     }
                   }}>Copy preparation path</button>
                 )}
@@ -46,7 +46,7 @@ export default function UpcomingInterviews({ applications, todayKey, onEdit }: {
           ))}
         </ul>
       )}
-      {message && <p className="mba-small" role="status">{message}</p>}
+      <p className="mba-small mba-live" role="status">{message}</p>
     </section>
   );
 }

@@ -24,7 +24,7 @@ export interface TableRules {
 export const TABLE_RULES: readonly TableRules[] = [
   {
     id: "s17-3to2",
-    label: "6 decks, dealer stands on soft 17",
+    label: "6 decks, stands on soft 17",
     summary: "Blackjack pays 3 to 2, double after split, late surrender.",
     decks: 6,
     dealerHitsSoft17: false,
@@ -35,7 +35,7 @@ export const TABLE_RULES: readonly TableRules[] = [
   },
   {
     id: "h17-3to2",
-    label: "6 decks, dealer hits soft 17",
+    label: "6 decks, hits soft 17",
     summary: "Blackjack pays 3 to 2, double after split, late surrender.",
     decks: 6,
     dealerHitsSoft17: true,
@@ -57,7 +57,7 @@ export const TABLE_RULES: readonly TableRules[] = [
   },
   {
     id: "s17-8deck",
-    label: "8 decks, dealer stands on soft 17",
+    label: "8 decks, stands on soft 17",
     summary: "Blackjack pays 3 to 2, double after split, late surrender.",
     decks: 8,
     dealerHitsSoft17: false,

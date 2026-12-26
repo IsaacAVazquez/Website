@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { formatLongUtcDate } from "@/lib/date-formatters";
 import { TRAVEL_PLANNER_STORAGE_KEY, parseTrips } from "@/lib/travelPlanner";
@@ -161,12 +162,10 @@ export function FoodPersonal({
         </p>
       )}
       <p role="status">{message}</p>
-      {status === "memory-only" && (
-        <p role="status">
-          Trip changes last only while this tab is open because browser storage
-          is unavailable.
-        </p>
-      )}
+      <StorageNotice status={status}>
+        Trip changes last only while this tab is open because browser storage
+        is unavailable.
+      </StorageNotice>
     </section>
   );
 }

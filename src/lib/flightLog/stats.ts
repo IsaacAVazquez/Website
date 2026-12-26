@@ -1,4 +1,5 @@
 import { geoDistance } from "d3";
+import { toLocalDateKey } from "@/lib/date-formatters";
 import type { DelayCause } from "./history";
 import type { LoggedFlight } from "./log";
 import type { Airport, Reference } from "./reference";
@@ -33,6 +34,18 @@ function toInstant(date: string, clock: string, zone: string, addDays = 0): numb
   const wall = Date.UTC(year, month - 1, day + addDays, hour, minute);
   const guess = wall - zoneOffset(wall, zone);
   return wall - zoneOffset(guess, zone);
+}
+
+/**
+ * Whether a flight's scheduled departure has passed, on the clock at its airport. One with no
+ * time, or from an airport with no time zone on file, counts from the start of its day here.
+ */
+export function hasLeft(flight: Pick<LoggedFlight, "date" | "from" | "schedDep">, airports: Reference["airports"], now: number): boolean {
+  const zone = airports.get(flight.from)?.tz;
+  if (!flight.schedDep || !zone) return flight.date <= toLocalDateKey(new Date(now));
+  // Working out a zone is slow over a long log, and none is a day off UTC, so only a flight this close needs its own.
+  const utc = Date.parse(`${flight.date}T${flight.schedDep}Z`);
+  return Math.abs(utc - now) > 86_400_000 ? utc < now : toInstant(flight.date, flight.schedDep, zone) <= now;
 }
 
 /**
@@ -97,7 +110,7 @@ function tally(entries: Iterable<{ key: string; label: string }>): Tally[] {
 }
 
 export interface LogStats {
-  /** Flights that left, meaning flown or diverted, up to today. */
+  /** Flights that have left, meaning flown or diverted. */
   taken: Measured[];
   upcoming: LoggedFlight[];
   cancelled: LoggedFlight[];
@@ -144,9 +157,9 @@ const countryName = (code: string) => {
 const extreme = <T,>(items: readonly T[], value: (item: T) => number, sign: 1 | -1): T | null =>
   items.reduce<T | null>((best, item) => (best === null || sign * (value(item) - value(best)) > 0 ? item : best), null);
 
-export function computeStats(flights: readonly LoggedFlight[], reference: Reference, today: string): LogStats {
+export function computeStats(flights: readonly LoggedFlight[], reference: Reference, now: number): LogStats {
   const { airports, airlines } = reference;
-  const past = flights.filter((flight) => flight.date <= today);
+  const past = flights.filter((flight) => hasLeft(flight, airports, now));
   const taken = past.filter((flight) => flight.status !== "cancelled").map((flight) => measure(flight, airports));
   const flown = taken.map((entry) => entry.flight);
   const place = (code: string) => airports.get(code)?.city || airports.get(code)?.name || code;
@@ -166,7 +179,7 @@ export function computeStats(flights: readonly LoggedFlight[], reference: Refere
 
   return {
     taken,
-    upcoming: flights.filter((flight) => flight.date > today).sort((a, b) => a.date.localeCompare(b.date)),
+    upcoming: flights.filter((flight) => !hasLeft(flight, airports, now)).sort((a, b) => a.date.localeCompare(b.date)),
     cancelled: past.filter((flight) => flight.status === "cancelled"),
     diverted: flown.filter((flight) => flight.status === "diverted").length,
     miles: taken.reduce((sum, entry) => sum + (entry.miles ?? 0), 0),

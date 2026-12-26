@@ -28,7 +28,7 @@ export const metadata: Metadata = constructMetadata({
   description:
     "Reactor is a neon synthwave reflex game in Isaac Vazquez's portfolio, a style experiment where you light the live cell, dodge decoys, and keep the combo alive.",
   canonicalUrl: "/arcade",
-  dateModified: "2026-07-16",
+  dateModified: "2026-12-25",
 });
 
 export default function ArcadePage() {
@@ -52,7 +52,7 @@ export default function ArcadePage() {
           description:
             "Reactor is a neon reflex game inside Isaac Vazquez's portfolio, built as a deliberate visual and interaction experiment.",
           url: "https://isaacvazquez.com/arcade",
-          dateModified: "2026-07-16",
+          dateModified: "2026-12-25",
         }}
       />
       <div className={`${pressStart.variable} ${vt323.variable}`}>

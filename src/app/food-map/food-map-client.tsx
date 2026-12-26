@@ -1,6 +1,7 @@
 "use client";
 
 import { Search } from "lucide-react";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { FoodPersonal } from "./RestaurantRecord";
 import { FOOD_RECORDS_KEY, parseFoodRecords, EMPTY_FOOD_RECORD, type FoodRecord } from "./foodPersonal";
@@ -23,8 +24,8 @@ import {
   getCuisinesForCity,
   getFoodMapCity,
   getFoodMapCuisine,
-  getFoodMapCurator,
   getPlaceAccent,
+  getPlaceCuratorNames,
   mapsLink,
   type FoodMapCityId,
   type FoodMapCuisine,
@@ -128,7 +129,7 @@ function CuratorStamps({
             className="fm-stamp"
             style={{ ["--fm-accent" as string]: curator.accent }}
           >
-            <span className="fm-stamp-dot" aria-hidden="true" />
+            <span className="fm-mark" aria-hidden="true">{curator.initial}</span>
             {curator.name}
           </button>
         );
@@ -205,6 +206,7 @@ function PlaceTicket({
         <span>{locale}</span>
         {place.price ? <span className="c97-chip">{place.price}</span> : null}
       </span>
+      <span className="fm-ticket-curators">{getPlaceCuratorNames(place)}</span>
     </button>
   );
 }
@@ -223,11 +225,7 @@ function CuratorPassport() {
           style={{ ["--fm-accent" as string]: curator.accent }}
         >
           <p className="fm-passport-name">
-            <span
-              aria-hidden="true"
-              className="fm-stamp-dot"
-              style={{ ["--fm-accent" as string]: curator.accent }}
-            />
+            <span className="fm-mark" aria-hidden="true">{curator.initial}</span>
             {curator.name}
           </p>
           <p className="fm-passport-blurb">{curator.blurb}</p>
@@ -256,7 +254,6 @@ function PlaceDossier({
   const locale = place.neighborhood
     ? `${place.neighborhood}, ${city.name}`
     : city.name;
-  const curatorNames = place.curators.map((id) => getFoodMapCurator(id).name);
 
   return (
     <div className="fm-dossier" style={{ ["--fm-accent" as string]: accent }}>
@@ -279,7 +276,7 @@ function PlaceDossier({
           </div>
           <div className="fm-dossier-row">
             <p className="fm-dossier-row-label">Recommended by</p>
-            <p className="fm-dossier-row-val">{curatorNames.join(" · ")}</p>
+            <p className="fm-dossier-row-val">{getPlaceCuratorNames(place)}</p>
           </div>
         </div>
 
@@ -408,6 +405,7 @@ function FoodMapWorkbench({
   }
 
   function handleResetFilters() {
+    if (!hasFilters) return;
     setSearchQuery("");
     setPersonalFilter("all");
     onCommit(resetFoodMapFilters(routeState));
@@ -436,7 +434,7 @@ function FoodMapWorkbench({
           <CityTabs state={routeState} counts={cityCounts} onSelect={handleSelectCity} />
         </div>
         <div className="project-workflow-actions"><label>Restaurant collection <select className="c97-field" value={personalFilter} onChange={event => setPersonalFilter(event.target.value)}><option value="all">All restaurants</option><option value="saved">Saved restaurants</option><option value="visited">Visited restaurants</option></select></label></div>
-        {personal.status === "memory-only" && <p role="status">Restaurant saves and notes last only while this tab is open because browser storage is unavailable.</p>}
+        <StorageNotice status={personal.status}>Restaurant saves and notes last only while this tab is open because browser storage is unavailable.</StorageNotice>
 
         <p className="fm-status c97-tabular" role="status" aria-live="polite">
           <span className="fm-status-dot" aria-hidden="true" />
@@ -460,7 +458,13 @@ function FoodMapWorkbench({
             <div className="fm-fieldset" role="group" aria-label="Cuisine">
               <CuisinePills cuisines={cityCuisines} state={routeState} onToggle={handleToggleCuisine} />
             </div>
-            <button type="button" onClick={handleResetFilters} disabled={!hasFilters} className="c97-btn-ghost fm-reset">
+            <button
+              type="button"
+              onClick={handleResetFilters}
+              // A real disabled attribute would drop the focus of whoever just pressed it.
+              aria-disabled={!hasFilters || undefined}
+              className="c97-btn-ghost fm-reset"
+            >
               Reset
             </button>
           </div>
@@ -497,7 +501,15 @@ function FoodMapWorkbench({
                   The list intentionally stays short, so a few filters can rule it out entirely. Loosen one and it comes
                   back.
                 </p>
-                <button type="button" onClick={handleResetFilters} className="c97-btn-ghost">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleResetFilters();
+                    // The button goes with the empty state, so the list's heading takes its focus.
+                    indexHeadingRef.current?.focus();
+                  }}
+                  className="c97-btn-ghost"
+                >
                   Reset filters
                 </button>
               </div>
@@ -523,8 +535,8 @@ function FoodMapWorkbench({
               <>
                 <h2 className="fm-rail-title">The curators</h2>
                 <p className="fm-rail-lede">
-                  Pins are colored by who recommends them. Tap a pin or a stop to see what to order and why it earns the
-                  spot.
+                  Pins are colored by who recommends them and carry the same curator&apos;s initial. A stop with two
+                  curators shows the first. Tap a pin or a stop to see what to order and why it earns the spot.
                 </p>
                 <CuratorPassport />
               </>

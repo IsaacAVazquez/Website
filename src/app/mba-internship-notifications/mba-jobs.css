@@ -130,11 +130,18 @@
   opacity: 0.6;
 }
 
+/* Refresh while it runs, and All on and All off, keep their focus, so the dashed edge says they are
+   off and nothing dims their ring. */
+.mba-root .c97-btn-ghost[aria-disabled="true"] {
+  border: 1px dashed var(--mba-ink-2);
+  cursor: default;
+}
+
 /* The colour only, never the background shorthand, which would clear the arrow the frame draws on a select. */
 .mba-root .c97-field {
   min-height: 44px;
   border-radius: var(--mba-radius);
-  border: 1px solid var(--mba-rule-strong);
+  border: 1px solid var(--mba-ink-2);
   background-color: var(--mba-card);
   font-size: 0.9375rem;
 }
@@ -147,6 +154,25 @@
   letter-spacing: 0;
   text-transform: none;
   color: var(--mba-ink);
+}
+
+/* ---- Storage notice ------------------------------------------------------- */
+/* What the browser refused to save can be any card on the page, so the notice
+   pins to the foot of the window and stays in sight. Empty, it takes no room. */
+.mba-page > .c97-status:not(:empty) {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--c97-z-sticky);
+  padding: var(--c97-sp-1) var(--c97-sp-2);
+  background: var(--mba-card);
+  border: 1px solid var(--mba-rule-strong);
+  border-radius: var(--mba-radius);
+  font-size: 0.875rem;
+}
+
+/* A control that takes focus under the notice scrolls out from behind it. */
+.mba-page:has(> .c97-status:not(:empty)) :is(a, button, input, select, summary, h3) {
+  scroll-margin-bottom: 5.5rem;
 }
 
 /* ---- Title bar ------------------------------------------------------------ */
@@ -257,6 +283,11 @@
   color: var(--mba-ink-2);
 }
 
+.mba-error {
+  font-size: 0.8125rem;
+  color: var(--mba-negative);
+}
+
 .mba-note {
   display: inline-flex;
   align-items: center;
@@ -266,7 +297,7 @@
   color: var(--mba-ink-2);
 }
 
-@media screen and (max-width: 720px) {
+@media screen and (max-width: 45em) {
   .mba-switch {
     display: flex;
     width: 100%;
@@ -294,7 +325,7 @@
 
 /* From 768px the bar is one row, and it stays in reach while the list scrolls
    under it. Below that it stacks to three rows, which is too tall to pin. */
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .mba-searchbar {
     grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
     align-items: center;
@@ -383,7 +414,7 @@
   cursor: pointer;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .mba-refine-toggle {
     display: none;
   }
@@ -413,7 +444,7 @@
   border-bottom: 1px solid var(--mba-rule);
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 56.25em) {
   .mba-refine-row {
     grid-template-columns: 10rem minmax(0, 1fr);
     align-items: start;
@@ -503,12 +534,25 @@
 .mba-count-line {
   font-size: 0.875rem;
   color: var(--mba-ink-2);
+  overflow-wrap: anywhere;
+}
+
+/* Still in the page while it has nothing to say, and out of the layout so it adds no gap. */
+.mba-count-line:empty,
+.mba-live:empty {
+  position: absolute;
 }
 
 .mba-tags {
   display: flex;
   align-items: center;
   gap: var(--c97-sp-1);
+}
+
+/* These tags print what was typed in the search and location fields. */
+.mba-results-head .c97-chip {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .mba-swatch {
@@ -527,7 +571,7 @@
   gap: var(--c97-sp-2);
 }
 
-@media screen and (min-width: 1000px) {
+@media screen and (min-width: 62.5em) {
   .mba-jobs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -592,6 +636,7 @@
 .mba-job-meta {
   font-size: 0.8125rem;
   color: var(--mba-ink-2);
+  overflow-wrap: anywhere;
 }
 
 .mba-snippet {
@@ -663,7 +708,7 @@
   gap: var(--c97-sp-3);
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 56.25em) {
   .mba-sources-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -689,7 +734,7 @@
   padding-top: var(--c97-sp-1);
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .mba-groups {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -701,7 +746,7 @@
   gap: var(--c97-sp-0);
 }
 
-@media screen and (min-width: 520px) {
+@media screen and (min-width: 32.5em) {
   .mba-group-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -752,13 +797,13 @@
   gap: 0 var(--c97-sp-3);
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (min-width: 43.75em) {
   .mba-manual {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .mba-manual {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -830,7 +875,7 @@
   min-width: 0;
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .mba-pipeline-layout {
     grid-template-columns: minmax(0, 1fr) 19rem;
     align-items: start;
@@ -882,6 +927,7 @@
   gap: var(--c97-sp-1);
   font-size: 0.8125rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .mba-board-wrap {
@@ -889,6 +935,8 @@
   flex-direction: column;
   gap: var(--c97-sp-2);
   min-width: 0;
+  /* Tab never stops here, and a ring would go round the whole board. */
+  outline: none;
 }
 
 /* The funnel is the strip of heads over the board. */
@@ -949,7 +997,7 @@
   scroll-snap-type: x proximity;
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 40em) {
   .mba-board {
     grid-auto-columns: 85%;
   }
@@ -995,9 +1043,16 @@
   border-top: 1px solid var(--mba-rule);
 }
 
+/* Focus that follows a card to its new column brings the card's title into view with it. */
 .mba-card-controls > .c97-field {
   width: auto;
   flex: 1 1 100%;
+  scroll-margin-top: 11rem;
+}
+
+/* Confirm delete, which is the button before Keep it. */
+.mba-root .mba-card-controls > button:has(+ [data-keep]) {
+  color: var(--mba-negative);
 }
 
 /* ---- Dialog --------------------------------------------------------------- */
@@ -1013,12 +1068,20 @@
     display: none;
   }
   .mba-searchbar,
-  .mba-rail {
+  .mba-rail,
+  .mba-page > .c97-status:not(:empty) {
     position: static;
   }
   .mba-board {
     grid-auto-flow: row;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     overflow: visible;
+  }
+  /* Paper drops fills by default, which left the pale type of these three on white. */
+  .mba-root .c97-btn,
+  .mba-avatar,
+  .mba-switch > button[aria-pressed="true"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

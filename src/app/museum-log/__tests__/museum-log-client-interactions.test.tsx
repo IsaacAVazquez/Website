@@ -191,7 +191,7 @@ describe("MuseumLogClient interactions", () => {
     // The liked review for a museum outside the catalog is skipped.
     expect(within(panel).getByRole("button", { name: /Atlas Art Museum/ })).toBeInTheDocument();
     expect(within(panel).queryByRole("button", { name: /Ghost/ })).toBeNull();
-    expect(screen.queryByRole("status")).toBeNull();
+    for (const region of screen.getAllByRole("status")) expect(region).toBeEmptyDOMElement();
   });
 
   it("sorts and filters the catalog, and narrows it with search", () => {
@@ -257,10 +257,38 @@ describe("MuseumLogClient interactions", () => {
     expect(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" })).toHaveFocus();
     expect(stored().visited).toHaveLength(1);
     fireEvent.click(within(actions()).getByRole("button", { name: "Mark Atlas Art Museum as not visited" }));
-    fireEvent.click(within(actions()).getByRole("button", { name: "Confirm remove visit to Atlas Art Museum" }));
+    const confirm = within(actions()).getByRole("button", { name: "Confirm remove visit to Atlas Art Museum" });
+    // The second half of a double click lands on the confirm words, and it only asks.
+    fireEvent.click(confirm, { detail: 2 });
+    expect(stored().visited).toHaveLength(1);
+    fireEvent.click(confirm);
     expect(stored().visited).toEqual([]);
     expect(visited()).toHaveTextContent("You’ve visited 0 of the 3.");
     expect(lastVisits()).toBeNull();
+  });
+
+  it("hands focus to Keep it when a visit is about to go, so a second Enter keeps the visit", () => {
+    const visit = { museumId: "atlas", date: "2026-03-01", rating: 4, note: "Quiet rooms" };
+    seed({ visited: [visit] });
+    renderClient();
+    const actions = within(screen.getByRole("group", { name: "Actions for Atlas Art Museum" }));
+
+    actions.getByRole("button", { name: "Mark Atlas Art Museum as not visited" }).focus();
+    // Every press of Enter lands on whichever button holds focus by then.
+    for (let press = 0; press < 5; press += 1) fireEvent.click(document.activeElement as Element);
+    expect(stored().visited).toEqual([visit]);
+    expect(actions.getByRole("button", { name: "Keep it" })).toHaveFocus();
+  });
+
+  it("doesn't ask about removing a visit on the second half of the double click that logged it", () => {
+    renderClient();
+    const actions = within(screen.getByRole("group", { name: "Actions for Atlas Art Museum" }));
+    const button = actions.getByRole("button", { name: "Log visit to Atlas Art Museum" });
+    fireEvent.click(button, { detail: 1 });
+    fireEvent.click(button, { detail: 2 });
+    expect(stored().visited).toHaveLength(1);
+    expect(button).toHaveTextContent("Visited");
+    expect(actions.queryByRole("button", { name: "Keep it" })).toBeNull();
   });
 
   it("puts liked museums in the side panel instead of the curator's picks", () => {
@@ -330,7 +358,7 @@ describe("MuseumLogClient interactions", () => {
     jest.spyOn(window, "matchMedia").mockImplementation(
       (query) =>
         ({
-          matches: query === "(min-width: 1173px)",
+          matches: query === "(min-width: 73.3125em)",
           media: query,
           addEventListener: jest.fn(),
           removeEventListener: jest.fn(),
@@ -363,10 +391,13 @@ describe("MuseumLogClient interactions", () => {
       throw new DOMException("Quota exceeded", "QuotaExceededError");
     });
     renderClient();
+    const regions = screen.getAllByRole("status");
 
     fireEvent.click(screen.getByRole("button", { name: "Log visit to Beacon Science Center" }));
-    expect(screen.getByRole("status")).toHaveTextContent(/browser storage is unavailable/);
+    // The region was in the page before its words were, so the warning is read out.
+    expect(regions).toContain(screen.getByText(/browser storage is unavailable/).closest("[role=status]"));
     expect(visited()).toHaveTextContent("You’ve visited 1 of the 3.");
+    expect(sidePanel()).toHaveTextContent("live only in this tab");
   });
 
   it("lists curator reviews and the stamped diary, newest first, skipping unknown museums", () => {
@@ -495,10 +526,12 @@ describe("MuseumLogClient interactions", () => {
     expect(within(detail).getByText("· you")).toBeInTheDocument();
     expect(within(detail).getByText("Your activity")).toHaveFocus();
 
-    fireEvent.click(within(detail).getByRole("button", { name: "Remove visit" }));
+    fireEvent.click(within(detail).getByRole("button", { name: "Remove visit to Beacon Science Center" }));
+    const confirm = within(detail).getByRole("button", { name: "Confirm remove visit to Beacon Science Center" });
+    fireEvent.click(confirm, { detail: 2 });
     expect(stored().visited).toHaveLength(1);
     expect(within(detail).getByText("“Kids loved it”")).toBeInTheDocument();
-    fireEvent.click(within(detail).getByRole("button", { name: "Confirm remove visit" }));
+    fireEvent.click(confirm);
     expect(stored().visited).toEqual([]);
     expect(within(detail).getByRole("form", { name: "Rate and log this museum visit" })).toBeInTheDocument();
     expect(within(detail).getByText("Your activity")).toHaveFocus();
@@ -532,6 +565,53 @@ describe("MuseumLogClient interactions", () => {
     fireEvent.click(within(detail).getByRole("button", { name: "Save Corvid History House to watchlist" }));
     fireEvent.click(within(detail).getByRole("button", { name: "Like" }));
     expect(stored()).toEqual(expect.objectContaining({ watchlist: ["corvid"], liked: ["corvid"] }));
+  });
+
+  it("keeps a note typed for a museum when the button above the form logs the visit", () => {
+    currentSearchParams = new URLSearchParams("museum=beacon-science");
+    renderClient();
+    const detail = within(screen.getByRole("region", { name: "Beacon Science Center detail" }));
+    fireEvent.change(detail.getByRole("textbox", { name: "Visit note" }), { target: { value: "Kids loved it" } });
+    fireEvent.click(detail.getByRole("button", { name: "Log visit to Beacon Science Center" }));
+
+    expect(detail.getByRole("textbox", { name: "Visit note" })).toHaveValue("Kids loved it");
+    fireEvent.change(detail.getByRole("slider"), { target: { value: "8" } });
+    fireEvent.click(detail.getByRole("button", { name: "Save rating" }));
+    expect(stored().visited).toEqual([{ museumId: "beacon", date: toLocalDateKey(), rating: 4, note: "Kids loved it" }]);
+    expect(detail.queryByRole("form")).toBeNull();
+  });
+
+  it("keeps what was typed for one museum while another is open", () => {
+    currentSearchParams = new URLSearchParams("museum=beacon-science");
+    const { settle } = renderFollowingPushes();
+    const open = (slug: string) => {
+      currentSearchParams = new URLSearchParams({ museum: slug });
+      settle();
+    };
+    const note = () => screen.getByRole("textbox", { name: "Visit note" });
+    fireEvent.change(note(), { target: { value: "Kids loved it" } });
+    fireEvent.change(screen.getByRole("slider"), { target: { value: "8" } });
+    open("atlas-art");
+    expect(note()).toHaveValue("");
+    open("beacon-science");
+    expect(note()).toHaveValue("Kids loved it");
+    fireEvent.click(screen.getByRole("button", { name: "Log visit" }));
+    expect(stored().visited).toEqual([{ museumId: "beacon", date: toLocalDateKey(), rating: 4, note: "Kids loved it" }]);
+  });
+
+  it.each([undefined, 3])("keeps a note typed for a museum when another tab logs the visit, its rating %s", (rating) => {
+    currentSearchParams = new URLSearchParams("museum=beacon-science");
+    renderClient();
+    const detail = within(screen.getByRole("region", { name: "Beacon Science Center detail" }));
+    fireEvent.change(detail.getByRole("textbox", { name: "Visit note" }), { target: { value: "Kids loved it" } });
+    const payload = JSON.stringify({ visited: [{ museumId: "beacon", date: "2026-01-05", rating }], watchlist: [], liked: [] });
+    window.localStorage.setItem(STORAGE_KEY, payload);
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: STORAGE_KEY, newValue: payload }));
+    });
+
+    expect(detail.getByText(/^Visited on /)).toBeInTheDocument();
+    expect(detail.getByRole("textbox", { name: "Visit note" })).toHaveValue("Kids loved it");
   });
 
   it("restores a saved unrated visit on a return visit", () => {
@@ -581,6 +661,52 @@ describe("MuseumLogClient interactions", () => {
     expect(mockPush).toHaveBeenLastCalledWith("/museum-log", { scroll: false });
     settle();
     expect(screen.getByRole("heading", { level: 2, name: "Discover" })).toHaveFocus();
+  });
+
+  it("moves focus to a list's heading on open, and to the Lists heading on the way back", () => {
+    currentSearchParams = new URLSearchParams("museum=atlas-art");
+    const { settle } = renderFollowingPushes();
+    fireEvent.click(screen.getByRole("button", { name: "East Coast weekend · 3 museums" }));
+    settle();
+    const heading = screen.getByRole("heading", { level: 3, name: "East Coast weekend" });
+    expect(heading).toHaveFocus();
+    expect(scrollIntoView.mock.contexts.at(-1)).toBe(heading);
+
+    fireEvent.click(screen.getByRole("button", { name: "← All catalogues" }));
+    settle();
+    expect(screen.getByRole("heading", { level: 2, name: "Lists" })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: /East Coast weekend/ }));
+    settle();
+    expect(screen.getByRole("heading", { level: 3, name: "East Coast weekend" })).toHaveFocus();
+  });
+
+  it("says each logged, rated, and removed visit in the status line", () => {
+    currentSearchParams = new URLSearchParams("museum=beacon-science");
+    renderClient();
+    const status = document.querySelector('.sr-only[role="status"]') as HTMLElement;
+    const detail = within(screen.getByRole("region", { name: "Beacon Science Center detail" }));
+
+    fireEvent.click(detail.getByRole("button", { name: "Log visit to Beacon Science Center" }));
+    expect(status).toHaveTextContent("Logged your visit to Beacon Science Center.");
+    fireEvent.change(detail.getByRole("slider"), { target: { value: "8" } });
+    fireEvent.click(detail.getByRole("button", { name: "Save rating" }));
+    expect(status).toHaveTextContent("Added your rating of Beacon Science Center.");
+    fireEvent.click(detail.getByRole("button", { name: "Remove visit to Beacon Science Center" }));
+    fireEvent.click(detail.getByRole("button", { name: "Confirm remove visit to Beacon Science Center" }));
+    expect(status).toHaveTextContent("Removed your visit to Beacon Science Center.");
+  });
+
+  it("goes back to Not rated when a touch on the slider turns out to be a page scroll", () => {
+    currentSearchParams = new URLSearchParams("museum=beacon-science");
+    renderClient();
+    const slider = screen.getByRole("slider", { name: "Your rating, 0 to 5 stars" });
+    fireEvent.pointerDown(slider);
+    fireEvent.change(slider, { target: { value: "3" } });
+    expect(screen.getByRole("button", { name: "Log visit" })).toBeEnabled();
+    fireEvent.pointerCancel(slider);
+    expect(screen.getByText("Not rated")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Log visit" })).toBeDisabled();
   });
 
   it("does not steal focus on a cold load of a museum link", () => {

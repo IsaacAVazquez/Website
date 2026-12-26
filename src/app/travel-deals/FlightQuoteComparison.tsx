@@ -1,13 +1,19 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useSharedForm } from "@/hooks/useSharedForm";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ignoreSecondPress, isSecondPress } from "@/lib/doublePress";
 import {
   FLIGHT_QUOTES_KEY,
   parseFlightQuotes,
   flightQuoteCost,
   type FlightQuote,
 } from "@/lib/flightQuotes";
+import { getBrowserStorageStatusSnapshot } from "@/lib/browserStorage";
 import { prefixedId } from "@/lib/utils";
 import "@/components/project-workflows.css";
 
@@ -33,20 +39,25 @@ const EMPTY = {
 };
 export function FlightQuoteComparison() {
   const store = useBrowserRecord(FLIGHT_QUOTES_KEY, parseFlightQuotes);
-  const [draft, setDraft] = useState(EMPTY);
   const [valuation, setValuation] = useState(1.4);
-  const [message, setMessage] = useState("");
-  // The quote whose Remove is armed. A second press removes it, "Keep it" disarms.
-  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
+  const [message, say] = useStatusLine();
+  const formRef = useRef<HTMLFormElement>(null);
+  const form = useSharedForm({
+    noun: "quote",
+    blank: () => EMPTY,
+    say,
+    headingRef: formRef,
+  });
+  const { draft } = form;
   const emptyRef = useRef<HTMLParagraphElement>(null);
   const patch = (key: keyof typeof EMPTY, value: string | number) =>
-    setDraft((current) => ({ ...current, [key]: value }));
+    form.patch({ [key]: value });
   function save() {
     const quote = parseFlightQuotes(
       JSON.stringify([{ ...draft, id: prefixedId("flight") }]),
     )[0];
     if (!quote) {
-      setMessage(
+      say(
         "Enter a route, valid travel dates, and nonnegative costs. A points booking needs a points amount.",
       );
       return;
@@ -57,12 +68,15 @@ export function FlightQuoteComparison() {
       saved = true;
       return [...latest, quote];
     });
-    setMessage(
-      saved
-        ? `Saved ${quote.label}.`
-        : "The limit is 30 quotes. Remove one to save another.",
+    if (!saved) {
+      say("The limit is 30 quotes. Remove one to save another.");
+      return;
+    }
+    // The next quote is often for the same trip, so only the name clears.
+    form.close(
+      `${getBrowserStorageStatusSnapshot(FLIGHT_QUOTES_KEY) === "memory-only" ? "Added" : "Saved"} ${quote.label}.`,
+      { ...draft, label: "" },
     );
-    if (saved) setDraft((current) => ({ ...current, label: "" }));
   }
   return (
     <details className="project-workflow">
@@ -73,6 +87,9 @@ export function FlightQuoteComparison() {
         is counted once.
       </p>
       <form
+        ref={formRef}
+        tabIndex={-1}
+        aria-label="Flight quote"
         onSubmit={(event) => {
           event.preventDefault();
           save();
@@ -81,17 +98,18 @@ export function FlightQuoteComparison() {
         <div className="project-workflow-fields">
           {(
             [
-              ["label", "Quote name or airline"],
+              ["label", "Quote name or airline", "Delta nonstop"],
               ["origin", "Origin airport or city"],
               ["destination", "Destination airport or city"],
             ] as const
-          ).map(([key, label]) => (
+          ).map(([key, label, placeholder]) => (
             <label key={key}>
               {label}
               <input
                 required
                 className="c97-field"
                 maxLength={100}
+                placeholder={placeholder}
                 value={draft[key]}
                 onChange={(event) => patch(key, event.target.value)}
               />
@@ -216,11 +234,22 @@ export function FlightQuoteComparison() {
         </div>
         <button
           className="c97-btn"
-          disabled={store.value.length >= 30}
           type="submit"
+          onClick={ignoreSecondPress}
         >
           Save flight quote
         </button>
+        {form.heldLine ? (
+          <button
+            className="c97-btn-ghost"
+            type="button"
+            onClick={(event) => {
+              if (!isSecondPress(event)) form.close();
+            }}
+          >
+            Cancel copy
+          </button>
+        ) : null}
       </form>
       <div className="project-workflow-fields">
         <label>
@@ -258,7 +287,9 @@ export function FlightQuoteComparison() {
           aria-label="Flight quote comparison"
         >
           <table>
-            <caption>Saved flight options, totals for the whole party</caption>
+            <caption>
+              {store.status === "memory-only" ? "Flight" : "Saved flight"} options, totals for the whole party
+            </caption>
             <thead>
               <tr>
                 <th scope="col">Quote</th>
@@ -303,56 +334,31 @@ export function FlightQuoteComparison() {
                       <button
                         className="c97-btn-ghost"
                         type="button"
-                        onClick={() => {
-                          setDraft(quote);
-                          setMessage(
+                        onClick={() =>
+                          // Each copy is a quote of its own, so pressing Copy again starts another.
+                          form.open(
+                            prefixedId("copy"),
+                            quote,
                             `Loaded ${quote.label}. Saving creates another quote.`,
-                          );
-                        }}
+                          )
+                        }
                       >
                         Copy {quote.label}
                       </button>
-                      <button
+                      <ConfirmRemove
+                        name={quote.label}
+                        printName
                         className="c97-btn-ghost"
-                        type="button"
-                        onClick={(event) => {
-                          if (confirmingRemove !== quote.id) {
-                            setConfirmingRemove(quote.id);
-                            return;
-                          }
-                          // Focus goes to the next row's first button, else the previous row's, else the empty note.
-                          const row = event.currentTarget.closest("tr");
-                          const next = (
-                            row?.nextElementSibling ?? row?.previousElementSibling
-                          )?.querySelector("button");
+                        onConfirm={() => {
                           store.update((latest) =>
                             latest.filter((item) => item.id !== quote.id),
                           );
-                          setConfirmingRemove(null);
-                          setMessage(`Removed ${quote.label}.`);
-                          requestAnimationFrame(() =>
-                            (next?.isConnected ? next : emptyRef.current)?.focus(),
-                          );
+                          say(`Removed ${quote.label}.`);
+                          // The empty note takes the table's place, so it can only take focus once it's there.
+                          if (store.value.length === 1)
+                            requestAnimationFrame(() => emptyRef.current?.focus());
                         }}
-                      >
-                        {confirmingRemove === quote.id ? "Confirm remove" : "Remove"}{" "}
-                        {quote.label}
-                      </button>
-                      {confirmingRemove === quote.id ? (
-                        <button
-                          className="c97-btn-ghost"
-                          type="button"
-                          onClick={(event) => {
-                            setConfirmingRemove(null);
-                            (
-                              event.currentTarget
-                                .previousElementSibling as HTMLElement | null
-                            )?.focus();
-                          }}
-                        >
-                          Keep it
-                        </button>
-                      ) : null}
+                      />
                     </td>
                   </tr>
                 );
@@ -362,12 +368,9 @@ export function FlightQuoteComparison() {
         </div>
       )}
       <p role="status">{message}</p>
-      {store.status === "memory-only" && (
-        <p role="status">
-          Browser storage is unavailable. Quotes last only while this tab is
-          open.
-        </p>
-      )}
+      <StorageNotice status={store.status} className="">
+        Browser storage is unavailable. Quotes last only while this tab is open.
+      </StorageNotice>
     </details>
   );
 }

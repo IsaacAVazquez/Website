@@ -30,7 +30,7 @@ describe("WineInventory quantity field", () => {
     ["-3", 0],
     ["", 0],
   ])("keeps the bottle when %p is typed", (typed, stored) => {
-    render(<WineInventory onOpen={() => {}} />);
+    render(<WineInventory onOpen={() => {}} say={() => {}} />);
     fireEvent.change(screen.getByLabelText("Quantity of Barolo"), { target: { value: typed } });
     const saved = JSON.parse(localStorage.getItem(WINE_INVENTORY_KEY) ?? "[]");
     expect(saved).toHaveLength(1);

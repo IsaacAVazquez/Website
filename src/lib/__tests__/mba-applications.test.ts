@@ -79,6 +79,18 @@ describe("mba applications storage helpers", () => {
     expect(application?.jobSnapshot.applyUrl).toBe("");
   });
 
+  it("keeps an address typed without its scheme, and still drops text that is no address", () => {
+    const save = (applyUrl: string) =>
+      createManualMBAApplication({ companyName: "Acme", title: "Manager", location: "", department: "", applyUrl })
+        ?.jobSnapshot.applyUrl;
+
+    expect(save("jobs.example.com/role?id=4")).toBe("https://jobs.example.com/role?id=4");
+    expect(save("example.com:8080")).toBe("https://example.com:8080/");
+    for (const text of ["ask Sam", "n/a", "sam@example.com", "ftp://example.com", "javascript:alert(1)", "a.b:alert(1)"]) {
+      expect(save(text)).toBe("");
+    }
+  });
+
   it("keeps the line breaks typed into notes and collapses the spaces around them", () => {
     const application = createManualMBAApplication({
       companyName: "Acme",
@@ -140,6 +152,29 @@ describe("mba applications storage helpers", () => {
 
     expect(merged).toHaveLength(1);
     expect(merged[0].status).toBe("interviewing");
+  });
+
+  it("keeps every role added by hand, since another one can share its company, title, office, and address", () => {
+    const role = (title: string, location = "") =>
+      createManualMBAApplication({
+        companyName: "Acme",
+        title,
+        location,
+        department: "",
+        applyUrl: "https://example.com/careers",
+      })!;
+    const merged = mergeMBAApplications(
+      [role("Product Intern"), role("Analyst", "Austin")],
+      [role("Strategy Intern"), role("Product Intern"), role("Analyst", "New York"), role("Analyst", "Austin")],
+    );
+    expect(merged.map(({ jobSnapshot }) => [jobSnapshot.title, jobSnapshot.location].join(", ")).sort()).toEqual([
+      "Analyst, Austin",
+      "Analyst, Austin",
+      "Analyst, New York",
+      "Product Intern, Unknown",
+      "Product Intern, Unknown",
+      "Strategy Intern, Unknown",
+    ]);
   });
 
   it("exports spreadsheet-safe CSV", () => {

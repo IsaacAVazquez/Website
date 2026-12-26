@@ -67,14 +67,14 @@
 }
 
 /* The passport stamp, now a small mark at the end of the title row. A true circle, so 50% radius is allowed.
-   132px is the ring the second line needs, 105px wide at the label size, to sit inside it. */
+   8.25rem is the ring the second line needs, 105px wide at the label size, to sit inside it. */
 .fm-stamp-badge {
   flex: 0 0 auto;
   display: grid;
   place-items: center;
   align-content: center;
-  width: 132px;
-  height: 132px;
+  width: 8.25rem;
+  height: 8.25rem;
   border-radius: 50%;
   border: 2px solid var(--c97-ink);
   color: var(--c97-ink);
@@ -96,7 +96,7 @@
   letter-spacing: 0.02em;
   margin-top: 2px;
 }
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .fm-stamp-badge { display: none; }
 }
 
@@ -118,7 +118,9 @@
 @media print {
   .fm-citybar { position: static; }
   /* A browser leaves backgrounds off paper by default, which would print the
-     chosen city and a pressed cuisine in paper-coloured type on white. */
+     chosen city, a pressed cuisine, and a curator's initial in paper-coloured
+     type on white. */
+  .fm-mark,
   .fm-tab[aria-checked="true"],
   .fm-pill[aria-pressed="true"] {
     -webkit-print-color-adjust: exact;
@@ -138,7 +140,7 @@
   scrollbar-width: thin;
 }
 /* Paper has no sideways scroll, so it wraps as well. */
-@media print, screen and (min-width: 1200px) {
+@media print, screen and (min-width: 75em) {
   .fm-tabs { flex-wrap: wrap; overflow-x: visible; }
 }
 
@@ -216,6 +218,30 @@
 .fm-fieldset { display: flex; flex-wrap: wrap; gap: var(--c97-sp-1); }
 .fm-chiprow { display: flex; flex-wrap: wrap; gap: var(--c97-sp-1); }
 .fm-reset { margin-inline-start: auto; }
+/* With nothing to reset it looks as a disabled ghost button does. */
+.fm-filters .fm-reset[aria-disabled="true"] {
+  border: 1px dashed var(--c97-ink-2);
+  color: var(--c97-ink-2);
+  cursor: not-allowed;
+}
+
+/* A curator's initial in their colour, the same mark on the pins, the filter,
+   and the curator cards. The tenth of ink takes the letter past 4.5:1 on every
+   curator's colour in light, and in dark it only adds to it. */
+.fm-mark {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fm-accent) 90%, var(--c97-ink));
+  color: var(--c97-surface);
+  font-family: var(--c97-font-body);
+  font-size: var(--c97-fs-small);
+  font-weight: 700;
+  line-height: 1;
+}
 
 /* Curator = passport-stamp toggle. --fm-accent paints a small mark, never the label text. */
 .fm-stamp {
@@ -232,12 +258,6 @@
   cursor: pointer;
 }
 .fm-stamp:hover:not([aria-pressed="true"]) { border-color: var(--c97-ink-2); }
-.fm-stamp-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--fm-accent);
-}
 .fm-stamp[aria-pressed="true"] {
   border-color: var(--c97-ink);
   box-shadow: inset 0px -3px 0px var(--fm-accent);
@@ -327,26 +347,39 @@
   line-height: 44px;
 }
 
-/* The 44px hit box Leaflet sizes from the icon, with the dot centred in it.
+/* TransitMap.tsx does the same on the transit map: a coarse pointer has no
+   one-finger drag, so the page says what moves the map. */
+.fm-touch-note { display: none; }
+@media screen and (pointer: coarse) {
+  .fm-touch-note {
+    display: block;
+    padding-bottom: var(--c97-sp-1);
+    font-size: var(--c97-fs-small);
+    color: var(--c97-ink-2);
+  }
+}
+
+/* The 44px hit box Leaflet sizes from the icon, with the mark centred in it.
    Scoped under .fm so it outranks the `display: block` Leaflet's runtime
    stylesheet puts on every marker icon. */
 .fm-pin-el { background: transparent; border: 0; }
 .fm .fm-pin-el { display: grid; place-items: center; }
 /* A bone edge inside a black ring, so a pin separates from light and dark
    tiles alike and from a neighbouring pin of the same curator colour. */
-.fm-pin-dot {
-  display: block;
-  border-radius: 50%;
+.fm-pin-el .fm-mark {
   border: 2px solid var(--c97-print-bone);
   outline: 1.5px solid var(--c97-print-black);
 }
-.fm-pin-active .fm-pin-dot {
-  outline: 3px solid var(--c97-print-black);
+.fm-pin-active .fm-mark {
+  width: 2rem;
+  height: 2rem;
+  font-size: var(--c97-fs-body);
+  outline-width: 3px;
 }
 
 /* On one column, a direct path past the filters and the map to the list. */
 .fm-jump { display: none; }
-@media screen and (max-width: 1000px) {
+@media screen and (max-width: 62.5em) {
   .fm-jump { display: block; }
 }
 
@@ -358,11 +391,15 @@
   display: grid;
   gap: var(--c97-sp-4);
   margin-top: var(--c97-sp-2);
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 22.5rem);
   align-items: start;
 }
-@media print, screen and (max-width: 1000px) {
+@media print, screen and (max-width: 62.5em) {
   .fm-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  .fm-grid { display: block; }
+  .fm-grid > * + * { margin-top: var(--c97-sp-4); }
 }
 .fm-col { display: flex; flex-direction: column; gap: var(--c97-sp-3); min-width: 0; }
 
@@ -373,22 +410,29 @@
   flex-direction: column;
   gap: var(--c97-sp-2);
 }
-@media print, screen and (max-width: 1000px) {
+@media print, screen and (max-width: 62.5em) {
   .fm-rail { position: static; }
 }
 
-/* The city bar stays stuck over all of this, so the rail and the two headings
-   the page scrolls to stop short of it. The bar is one row of tabs, 62 to 66px
-   and up to 11px more where its scrollbar takes room, and two rows, 120px,
-   once they wrap. */
-.fm-index-head h2,
-.fm-dossier-name {
-  scroll-margin-top: 5rem;
+/* The city bar stays stuck over all of this, so the rail stops short of it, and
+   so does whatever the page scrolls to, from the two headings to the control a
+   Tab lands on. The bar is one row of tabs, 62 to 66px and up to 11px more
+   where its scrollbar takes room, and two rows, 120px, once they wrap.
+   Firefox leaves a stop where it is while any of it shows under that space, so
+   a stop asks for its own height on top, up to 192px. That is a margin on the
+   stop because padding on the page also shortens Page Down, and a short window
+   has no room for it. The tabs give the padding back, or an arrow key on the
+   stuck bar would scroll the page. */
+html:has(.fm-citybar) { scroll-padding-top: 5rem; }
+.fm-ticket { scroll-margin-top: 12rem; }
+.fm-tab { scroll-margin-top: -5rem; }
+@media screen and (max-height: 30em) {
+  .fm-ticket { scroll-margin-top: 0; }
 }
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 75em) {
   .fm-rail { top: 8.5rem; }
-  .fm-index-head h2,
-  .fm-dossier-name { scroll-margin-top: 8.5rem; }
+  html:has(.fm-citybar) { scroll-padding-top: 8.5rem; }
+  .fm-tab { scroll-margin-top: -8.5rem; }
 }
 
 .fm-index-head {
@@ -438,7 +482,7 @@
   gap: var(--c97-sp-2);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-@media print, screen and (max-width: 620px) {
+@media print, screen and (max-width: 38.75em) {
   .fm-index { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -494,6 +538,12 @@
   display: flex;
   align-items: center;
   gap: var(--c97-sp-2);
+  font-size: var(--c97-fs-small);
+  color: var(--c97-ink-2);
+}
+.fm-ticket-curators {
+  display: block;
+  margin-top: var(--c97-sp-1);
   font-size: var(--c97-fs-small);
   color: var(--c97-ink-2);
 }

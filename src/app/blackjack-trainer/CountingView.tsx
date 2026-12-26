@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { createShoe, type Card } from "@/lib/blackjack/cards";
 import {
   COUNTING_SYSTEMS,
@@ -10,6 +11,7 @@ import {
   type CountingSystem,
 } from "@/lib/blackjack/counting";
 import { recordCountCheck, type BlackjackProgress } from "@/lib/blackjack/progress";
+import { isSecondPress } from "@/lib/doublePress";
 import { PlayingCard } from "./PlayingCard";
 
 const PACES: readonly { id: string; label: string; ms: number | null }[] = [
@@ -38,9 +40,15 @@ export function CountingView({
   const [deck, setDeck] = useState<Card[] | null>(null);
   /** Cards shown so far, the current one included. */
   const [shown, setShown] = useState(0);
-  const [guess, setGuess] = useState(0);
+  // The field keeps what was typed, since the minus of -5 arrives before there is a number to hold.
+  const [typed, setTyped] = useState("0");
+  const guess = Math.max(-52, Math.min(52, Math.round(Number(typed))));
+  const pressing = useRef(false);
   const [check, setCheck] = useState<Check | null>(null);
   const [tally, setTally] = useState({ checks: 0, correct: 0 });
+  // Start counting and the last Next card leave the page with their own press, so each hands focus on.
+  const subtractRef = useRef<HTMLButtonElement>(null);
+  const checkRef = useRef<HTMLButtonElement>(null);
 
   const pace = PACES.find((entry) => entry.id === paceId) ?? PACES[0];
   const running = deck !== null && shown < deck.length;
@@ -50,7 +58,7 @@ export function CountingView({
   function start() {
     setDeck(shuffleDeck());
     setShown(1);
-    setGuess(0);
+    setTyped("0");
     setCheck(null);
     setTally({ checks: 0, correct: 0 });
   }
@@ -63,6 +71,7 @@ export function CountingView({
 
   function next() {
     if (!deck) return;
+    if (shown + 1 >= deck.length) checkRef.current?.focus();
     setShown((count) => Math.min(count + 1, deck.length));
   }
 
@@ -78,7 +87,7 @@ export function CountingView({
     setTally((current) => ({ checks: current.checks + 1, correct: current.correct + (correct ? 1 : 0) }));
     update((progress) => recordCountCheck(progress, correct));
     // The drill carries on from the true count, so one slip does not fail every later check.
-    setGuess(actual);
+    setTyped(String(actual));
   }
 
   useEffect(() => {
@@ -154,10 +163,11 @@ export function CountingView({
                 <label htmlFor={`${ids}-guess`}>Your running count</label>
                 <div className="bj-guess-row">
                   <button
+                    ref={subtractRef}
                     type="button"
                     className="c97-btn bj-step"
                     aria-label="Subtract one"
-                    onClick={() => setGuess((value) => value - 1)}
+                    onClick={() => setTyped(String(Math.max(-52, guess - 1)))}
                   >
                     −
                   </button>
@@ -165,28 +175,40 @@ export function CountingView({
                     id={`${ids}-guess`}
                     className="c97-field bj-guess-input"
                     type="number"
-                    inputMode="numeric"
                     step={1}
                     min={-52}
                     max={52}
-                    value={guess}
-                    onChange={(event) => {
-                      const value = Number(event.target.value);
-                      setGuess(Number.isFinite(value) ? Math.max(-52, Math.min(52, Math.round(value))) : 0);
+                    value={typed}
+                    // Typing replaces the count, since a caret left after the 0 is where a minus can't go. A press
+                    // selects when it ends, because Safari's engine clears a selection made as the mouse goes down.
+                    onMouseDown={() => {
+                      pressing.current = true;
+                    }}
+                    onFocus={(event) => {
+                      if (!pressing.current) event.currentTarget.select();
+                    }}
+                    onClick={(event) => {
+                      pressing.current = false;
+                      event.currentTarget.select();
+                    }}
+                    onChange={(event) => setTyped(event.target.value)}
+                    onBlur={() => {
+                      pressing.current = false;
+                      setTyped(String(guess));
                     }}
                   />
                   <button
                     type="button"
                     className="c97-btn bj-step"
                     aria-label="Add one"
-                    onClick={() => setGuess((value) => value + 1)}
+                    onClick={() => setTyped(String(Math.min(52, guess + 1)))}
                   >
                     +
                   </button>
                 </div>
               </div>
               <div className="bj-actions">
-                <button type="button" className="c97-btn" onClick={checkCount}>
+                <button ref={checkRef} type="button" className="c97-btn" onClick={checkCount}>
                   Check count
                 </button>
                 {pace.ms === null && running ? (
@@ -194,14 +216,28 @@ export function CountingView({
                     Next card
                   </button>
                 ) : null}
-                <button type="button" className="c97-btn-ghost bj-ghost" onClick={start}>
+                <button
+                  type="button"
+                  className="c97-btn-ghost bj-ghost"
+                  // It takes the last Next card's place, so a quick run of presses there would wipe the deck.
+                  onClick={(event) => {
+                    if (!isSecondPress(event)) start();
+                  }}
+                >
                   Start over
                 </button>
               </div>
             </>
           ) : (
             <div className="bj-actions">
-              <button type="button" className="c97-btn" onClick={start}>
+              <button
+                type="button"
+                className="c97-btn"
+                onClick={() => {
+                  flushSync(start);
+                  subtractRef.current?.focus();
+                }}
+              >
                 Start counting
               </button>
             </div>

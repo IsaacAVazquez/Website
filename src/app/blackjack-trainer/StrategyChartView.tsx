@@ -52,7 +52,7 @@ export function StrategyChartView({ rules }: { rules: TableRules }) {
   return (
     <div className="bj-chart-view">
       <p className="bj-note">
-        This is the chart for {rules.label.toLowerCase()}, read across from your hand to the dealer&apos;s
+        This is the chart for the “{rules.label}” table, read across from your hand to the dealer&apos;s
         upcard. The table grades against the same chart, so a play that changes with the rules changes
         in both places.
       </p>

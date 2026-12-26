@@ -1,9 +1,9 @@
 import { describeEvents, describeSky } from "../live";
 import { exportCsv, importCsv } from "../csv";
 import { packMonth, packSummary, summarize, unpackMonth, unpackSummary, type FlightRecord } from "../history";
-import { decodeLog, describeDelay, fromRecord, makeFlight, mergeFlights } from "../log";
+import { decodeLog, describeDelay, describeSlowest, fromRecord, makeFlight, mergeFlights } from "../log";
 import { parseFlightCode, type Reference } from "../reference";
-import { computeStats, greatCircleMiles, measure, scheduledMinutes } from "../stats";
+import { computeStats, greatCircleMiles, hasLeft, measure, scheduledMinutes } from "../stats";
 import { formulaCells } from "@/lib/__tests__/fixtures/spreadsheetCells";
 
 const airport = (code: string, city: string, country: string, lat: number, lon: number, tz: string) =>
@@ -119,7 +119,33 @@ describe("measuring", () => {
   });
 });
 
+describe("hasLeft", () => {
+  it.each([
+    ["SFO", "2026-12-24", "09:59", true], ["SFO", "2026-12-24", "10:00", true], ["SFO", "2026-12-24", "23:55", false],
+    ["JFK", "2026-12-24", "12:59", true], ["JFK", "2026-12-24", "13:01", false],
+    ["HND", "2026-12-25", "02:30", true], ["HND", "2026-12-25", "03:30", false],
+    ["SFO", "2026-12-20", "23:55", true], ["SFO", "2026-12-28", "00:05", false],
+  ])("reads the clock at %s for %s %s", (from, date, schedDep, left) => {
+    // 10:00 AM in San Francisco, 1:00 PM in New York, and 3:00 AM the next day in Tokyo.
+    expect(hasLeft({ from, date, schedDep }, reference.airports, Date.parse("2026-12-24T18:00:00Z"))).toBe(left);
+  });
+
+  it("goes by the day with no departure time or no time zone", () => {
+    const noon = new Date(2026, 11, 24, 12).getTime();
+    const left = (from: string, date: string, schedDep: string | null) => hasLeft({ from, date, schedDep }, reference.airports, noon);
+    expect([left("SFO", "2026-12-24", null), left("SFO", "2026-12-25", null)]).toEqual([true, false]);
+    expect([left("ZZZ", "2026-12-24", "23:55"), left("ZZZ", "2026-12-25", "00:05")]).toEqual([true, false]);
+  });
+
+  it("holds a flight out of the totals until it leaves", () => {
+    const tonight = makeFlight({ date: "2026-12-24", from: "SFO", to: "JFK", schedDep: "23:55" });
+    expect(computeStats([tonight], reference, Date.parse("2026-12-24T18:00:00Z"))).toMatchObject({ taken: [], miles: 0, upcoming: [tonight] });
+    expect(computeStats([tonight], reference, Date.parse("2026-12-25T07:55:00Z"))).toMatchObject({ taken: [{ flight: tonight }], upcoming: [] });
+  });
+});
+
 describe("computeStats", () => {
+  const now = Date.parse("2026-12-21T20:00:00Z");
   const flights = [
     fromRecord(record(), { name: "Boeing 737-900", built: 2012 }),
     fromRecord(record({ date: "2026-10-09", from: "JFK", to: "SFO", number: 200, arrDelay: -15, cause: null }), { name: "Boeing 737-900", built: 2012 }),
@@ -127,7 +153,7 @@ describe("computeStats", () => {
     fromRecord(record({ date: "2026-10-13", status: "diverted", divertedTo: "ORD", arrDelay: 240 }), null),
     makeFlight({ date: "2027-01-02", from: "SFO", to: "HND" }),
   ];
-  const stats = computeStats(flights, reference, "2026-12-21");
+  const stats = computeStats(flights, reference, now);
 
   it("leaves cancelled and future flights out of the totals", () => {
     expect(stats.taken).toHaveLength(3);
@@ -138,7 +164,7 @@ describe("computeStats", () => {
   it("follows a diverted flight to the airports it touched", () => {
     const visits = (arrDelay: number | null) => {
       const flight = fromRecord(record({ status: "diverted", divertedTo: "ORD", arrDelay }), null);
-      const { airports, miles } = computeStats([flight], reference, "2026-12-21");
+      const { airports, miles } = computeStats([flight], reference, now);
       return { codes: airports.map((a) => a.key).sort(), miles };
     };
     const [went, stayed] = [visits(240), visits(null)];
@@ -158,10 +184,16 @@ describe("computeStats", () => {
     expect(stats.oldestPlane?.age).toBe(14);
   });
   it("handles an empty log", () => {
-    expect(computeStats([], reference, "2026-12-21")).toMatchObject({ miles: 0, minutes: 0, worst: null, longest: null, years: [] });
+    expect(computeStats([], reference, now)).toMatchObject({ miles: 0, minutes: 0, worst: null, longest: null, years: [] });
   });
   it("describes delays in words", () => {
     expect([describeDelay(75), describeDelay(-4), describeDelay(0), describeDelay(null)]).toEqual(["1 h 15 min late", "4 min early", "On time", "No arrival time"]);
+  });
+  it.each([
+    [-4, "nine in ten were at least 4 min early"], [0, "nine in ten were on time or early"],
+    [1, "one in ten was more than 1 min late"], [45, "one in ten was more than 45 min late"],
+  ])("says what the slowest arrivals were like at %i", (p90, words) => {
+    expect(describeSlowest(p90)).toBe(words);
   });
 });
 
@@ -250,5 +282,10 @@ describe("live conditions in words", () => {
       .toEqual(["Ground delay program because of snow or ice, averaging 112 minutes for arriving flights."]);
     expect(describeEvents({ groundStop: null, departureDelay: { reason: "", averageDelay: null } })).toEqual(["Departures are delayed."]);
     expect(describeEvents(undefined)).toEqual([]);
+  });
+
+  it("prints the cause without the FAA's codes", () => {
+    expect(describeEvents({ arrivalDelay: { reason: "ZDC / WX:Wind", averageDelay: "75" } })).toEqual(["Arrivals are delayed 75 minutes on average because of wind."]);
+    expect(describeEvents({ departureDelay: { reason: "TM Initiatives:ESP:VOL", averageDelay: null } })).toEqual(["Departures are delayed because of traffic volume."]);
   });
 });

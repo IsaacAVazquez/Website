@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
 import type { FlightRecord, FlightSummary } from "@/lib/flightLog/history";
 import type { AirportConditions, LivePosition } from "@/lib/flightLog/live";
-import { describeDelay, duration, flightCode, fromRecord, type LoggedFlight } from "@/lib/flightLog/log";
+import { describeDelay, describeSlowest, duration, flightCode, fromRecord, type LoggedFlight } from "@/lib/flightLog/log";
 import {
   AIRCRAFT_NAMES, COVERAGE, loadAircraft, loadMonth, loadRoute, loadSummaries, parseFlightCode,
   type Airport, type FlightCode, type Reference,
@@ -127,13 +127,15 @@ function HistoryBars({ records }: { records: FlightRecord[] }) {
   const height = 160;
   const y = (minutes: number) => ((TOP - Math.max(BOTTOM, Math.min(TOP, minutes))) / (TOP - BOTTOM)) * height;
   const shown = active ?? records[records.length - 1];
+  // Lifting a finger counts as leaving, so a touched day stays up until the next touch.
+  const onPointerLeave = (event: PointerEvent) => { if (event.pointerType !== "touch") setActive(null); };
   return (
     <figure className="ft-bars">
       <figcaption>
         <strong>{dayText(shown.date)}</strong> {shown.status === "flown" ? describeDelay(shown.arrDelay) : outcome(fromRecord(shown, null))}
       </figcaption>
       <div className="ft-bars-plot">
-        <svg viewBox={`0 0 ${records.length} ${height}`} preserveAspectRatio="none" height={height} role="img" aria-label={`Arrival delay on ${records.length} scheduled days. The table below lists them.`} onPointerLeave={() => setActive(null)}>
+        <svg viewBox={`0 0 ${records.length} ${height}`} preserveAspectRatio="none" height={height} role="img" aria-label={`Arrival delay on ${records.length} scheduled days. The table below lists them.`} onPointerLeave={onPointerLeave}>
           {[0, 60, 120].map((minutes) => <line key={minutes} x1="0" x2={records.length} y1={y(minutes)} y2={y(minutes)} className="ft-bars-rule" data-zero={minutes === 0 || undefined} />)}
           {records.map((record, i) => {
             const flown = record.status === "flown" && record.arrDelay !== null;
@@ -162,47 +164,87 @@ function HistoryBars({ records }: { records: FlightRecord[] }) {
   );
 }
 
-function PastFlights({ code, summary, logged, onAdd }: {
-  code: FlightCode; summary: FlightSummary; logged: ReadonlySet<string>; onAdd: (flight: LoggedFlight) => void;
-}) {
+interface PastFlightsProps {
+  code: FlightCode;
+  summary: FlightSummary;
+  logged: ReadonlySet<string>;
+  onAdd: (flight: LoggedFlight) => void;
+  /** Goes up each time the visitor asks again. */
+  attempt: number;
+  onRetry: () => void;
+  onSay: (line: string) => void;
+}
+
+function PastFlights({ code, summary, logged, onAdd, attempt, onRetry, onSay }: PastFlightsProps) {
   const [depth, setDepth] = useState(DEPTHS[0]);
   const [all, setAll] = useState(false);
+  const [shown, setShown] = useState<{ records: FlightRecord[]; months: number } | null>(null);
+  const table = useRef<HTMLDivElement>(null);
   const months = COVERAGE.months.slice(-depth);
-  const history = useLoad(`${code.carrier}${code.number}|${months.join(",")}`, loadHistory);
-  // The longer range keeps the shorter one on screen while it loads.
-  const last = useRef<FlightRecord[] | null>(null);
-  useEffect(() => { if (history.value) last.current = history.value; }, [history.value]);
-  const records = history.value?.filter((record) => record.from === summary.from && record.to === summary.to) ?? null;
-  const deeper = DEPTHS.find((value) => value > depth && COVERAGE.months.length > depth);
+  const history = useLoad(`${code.carrier}${code.number}|${months.join(",")}`, loadHistory, attempt);
+  // The shorter range stays on screen until the longer one is here.
+  if (history.value && history.value !== shown?.records) setShown({ records: history.value, months: months.length });
+  const records = shown?.records.filter((record) => record.from === summary.from && record.to === summary.to) ?? null;
 
-  if (history.failed) return <p className="ft-problem">The day by day record didn&apos;t load. Check your connection and look the flight up again.</p>;
-  if (!records) return <p>Loading {months.length} months of flights.</p>;
-  if (!records.length) return <p>It wasn&apos;t scheduled in the last {months.length} months of records.</p>;
-  const newest = [...records].reverse();
+  const none = shown && !records?.length ? `It wasn't scheduled in the last ${shown.months} months of records.` : null;
+  const line = history.loading ? `Loading ${months.length} months of flights.`
+    : history.failed ? "The day by day record didn't load. Check your connection and try again."
+      : none ?? `Loaded ${months.length} months of flights.`;
+  useEffect(() => onSay(line), [line, onSay]);
+
+  const deeper = DEPTHS.find((value) => value > depth && COVERAGE.months.length > depth);
+  const more = history.loading ? `Loading ${months.length} months` : history.failed ? "Try again" : deeper ? `Show ${Math.min(deeper, COVERAGE.months.length)} months` : null;
+  // The longest range takes the button away, so its focus moves on to the table it filled.
+  useLayoutEffect(() => {
+    if (!more && document.activeElement === document.body) table.current?.focus({ preventScroll: true });
+  }, [more]);
+
+  async function addToLog(record: FlightRecord, button: HTMLButtonElement) {
+    const plane = await loadAircraft(record.tail).catch(() => null);
+    // "In your log" takes the button's place, so the cell that says it takes the focus.
+    if (document.activeElement === button) button.closest("td")?.focus();
+    onAdd(fromRecord(record, plane));
+  }
+
+  if (!records && !history.failed) return <p>{line}</p>;
+  const newest = [...(records ?? [])].reverse();
   return (
     <>
-      <HistoryBars records={records} />
-      {deeper ? <button type="button" className="ft-button ft-button-quiet" onClick={() => setDepth(deeper)}>Show {Math.min(deeper, COVERAGE.months.length)} months</button> : null}
-      <div className="ft-scroll" tabIndex={0} role="region" aria-label="Past flights">
-        <table className="ft-past">
-          <thead><tr><th scope="col">Date</th><th scope="col">Departed</th><th scope="col">Arrived</th><th scope="col">Outcome</th><th scope="col">Plane</th><th scope="col"><span className="sr-only">Log</span></th></tr></thead>
-          <tbody>
-            {(all ? newest : newest.slice(0, TABLE_ROWS)).map((record) => {
-              const flight = fromRecord(record, null);
-              return (
-                <tr key={`${record.date}${record.schedDep}`}>
-                  <th scope="row">{dayText(record.date)}</th>
-                  <td>{record.depDelay === null ? "" : clockText(record.schedDep, record.depDelay)}</td>
-                  <td>{record.arrDelay === null ? "" : clockText(record.schedArr, record.arrDelay)}</td>
-                  <td>{record.status === "flown" ? <Needle minutes={record.arrDelay} /> : null} {outcome(flight)}</td>
-                  <td>{record.tail ?? ""}</td>
-                  <td>{logged.has(flight.id) ? "In your log" : <button type="button" className="ft-link" aria-label={`Add ${flightCode(flight)} on ${dayText(record.date)} to your log`} onClick={() => void loadAircraft(record.tail).catch(() => null).then((plane) => onAdd(fromRecord(record, plane)))}>Add to log</button>}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      {records?.length ? <HistoryBars records={records} /> : null}
+      {more || none ? (
+        <div className="ft-more">
+          {history.failed && !history.loading ? <p className="ft-problem">{line}</p> : none ? <p>{none}</p> : null}
+          {more ? (
+            <button
+              type="button" className="ft-button ft-button-quiet" aria-disabled={history.loading || undefined}
+              onClick={() => { if (history.loading) return; if (history.failed) onRetry(); else if (deeper) setDepth(deeper); }}
+            >{more}</button>
+          ) : null}
+          {!none && shown && shown.months < months.length ? <p>Showing {shown.months} months.</p> : null}
+        </div>
+      ) : null}
+      {records?.length ? (
+        <div className="ft-scroll" ref={table} tabIndex={0} role="region" aria-label="Past flights">
+          <table className="ft-past">
+            <thead><tr><th scope="col">Date</th><th scope="col">Departed</th><th scope="col">Arrived</th><th scope="col">Outcome</th><th scope="col">Plane</th><th scope="col"><span className="sr-only">Log</span></th></tr></thead>
+            <tbody>
+              {(all ? newest : newest.slice(0, TABLE_ROWS)).map((record) => {
+                const flight = fromRecord(record, null);
+                return (
+                  <tr key={`${record.date}${record.schedDep}`}>
+                    <th scope="row">{dayText(record.date)}</th>
+                    <td>{record.depDelay === null ? "" : clockText(record.schedDep, record.depDelay)}</td>
+                    <td>{record.arrDelay === null ? "" : clockText(record.schedArr, record.arrDelay)}</td>
+                    <td>{record.status === "flown" ? <Needle minutes={record.arrDelay} /> : null} {outcome(flight)}</td>
+                    <td>{record.tail ?? ""}</td>
+                    <td tabIndex={-1}>{logged.has(flight.id) ? "In your log" : <button type="button" className="ft-link" aria-label={`Add to log, ${flightCode(flight)} on ${dayText(record.date)}`} onClick={(event) => void addToLog(record, event.currentTarget)}>Add to log</button>}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
       {newest.length > TABLE_ROWS ? <button type="button" className="ft-button ft-button-quiet" onClick={() => setAll(!all)}>{all ? `Show the last ${TABLE_ROWS}` : `Show all ${newest.length}`}</button> : null}
     </>
   );
@@ -221,16 +263,34 @@ interface LookUpViewProps {
   onFlight: (flight: string) => void;
   logged: ReadonlySet<string>;
   onAdd: (flight: LoggedFlight) => void;
+  /** What a screen reader should hear, for a status element that is on the page before this view is. */
+  onSay: (line: string) => void;
 }
 
-export function LookUpView({ reference, flight, onFlight, logged, onAdd }: LookUpViewProps) {
+export function LookUpView({ reference, flight, onFlight, logged, onAdd, onSay }: LookUpViewProps) {
   const { airports, airlines } = reference;
   const code = flight ? parseFlightCode(flight, airlines) : null;
   const key = code ? `${code.carrier}${code.number}` : null;
-  const [text, setText] = useState(code ? flightCode(code) : (flight ?? ""));
+  const name = code ? flightCode(code) : (flight ?? "");
+  const [text, setText] = useState(name);
   const [problem, setProblem] = useState<string | null>(null);
+  // Back and Forward change the flight without the form, so the field follows the address.
+  // The form's own flight is the exception, since by then the field can hold newer typing.
+  const [asked, setAsked] = useState(flight);
+  const [sent, setSent] = useState<string>();
+  if (asked !== flight) {
+    setAsked(flight);
+    setSent(undefined);
+    if (flight !== sent) {
+      setText(name);
+      setProblem(null);
+    }
+  }
   const [legIndex, setLegIndex] = useState<{ key: string | null; index: number }>({ key: null, index: 0 });
-  const profile = useLoad(key, loadProfile);
+  const [attempt, setAttempt] = useState(0);
+  const askAgain = () => setAttempt((count) => count + 1);
+  const lookUp = useRef<HTMLButtonElement>(null);
+  const profile = useLoad(key, loadProfile, attempt);
 
   const summaries = profile.value?.summaries ?? [];
   const index = legIndex.key === key ? legIndex.index : 0;
@@ -241,14 +301,31 @@ export function LookUpView({ reference, flight, onFlight, logged, onAdd }: LookU
   const caller = code ? airlines.get(summary?.operator ?? code.carrier) ?? airlines.get(code.carrier) : null;
   const live = useLivePosition(code && caller && profile.value ? `${caller.icao}${code.number}` : null);
   const pair = [from, to].filter((airport): airport is Airport => airport !== null && /^[A-Z]{4}$/.test(airport.icao));
-  const conditions = useLoad(pair.length ? pair.map((airport) => airport.icao).join(",") : null, loadConditions);
+  const conditions = useLoad(pair.length ? pair.map((airport) => airport.icao).join(",") : null, loadConditions, attempt);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     const typed = parseFlightCode(text, airlines);
     setProblem(typed ? null : "Enter an airline code and number, such as UA 1741.");
-    if (typed) onFlight(`${typed.carrier}${typed.number}`);
+    if (!typed) return;
+    const next = `${typed.carrier}${typed.number}`;
+    setText(flightCode(typed));
+    setSent(next);
+    onFlight(next);
+    // The same flight leaves the address alone, so what failed has to be asked for here.
+    if (next === key) askAgain();
   }
+
+  const heading = `${name}${from && to ? `, ${from.city || from.name} to ${to.city || to.name}` : ""}`;
+  const line = !code ? ""
+    : profile.loading ? `Looking up ${name}.`
+      : profile.failed ? "The flight records didn't load. Check your connection and try again."
+        : `${heading}.${summary ? "" : " There is no on-time record for it."}`;
+  // Effects run from the inside out, so the flight is named before PastFlights says its days are in.
+  useEffect(() => {
+    onSay(line);
+    return () => onSay("");
+  }, [line, onSay]);
 
   const airline = code ? (airlines.get(code.carrier)?.name ?? code.carrier) : "";
   return (
@@ -256,19 +333,24 @@ export function LookUpView({ reference, flight, onFlight, logged, onAdd }: LookU
       <form className="ft-form" onSubmit={submit} noValidate>
         <div className="ft-form-row" data-mode="lookup">
           <div className="ft-field"><label htmlFor="ft-lookup">Flight number</label><input id="ft-lookup" value={text} onChange={(event) => setText(event.target.value)} placeholder="UA 1741" autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={10} /></div>
-          <button type="submit" className="ft-button">Look up</button>
+          <button ref={lookUp} type="submit" className="ft-button">Look up</button>
         </div>
         <div role="status">{problem ? <p className="ft-problem">{problem}</p> : null}</div>
       </form>
 
       {!code ? <p className="ft-empty">Look up a flight to see where it is now, how often it runs late, and each day it flew. The day by day record covers US domestic flights, and a live position needs a volunteer receiver within range of the plane.</p> : null}
-      {code && profile.loading ? <p>Looking up {flightCode(code)}.</p> : null}
-      {profile.failed ? <p className="ft-problem">The flight records didn&apos;t load. Check your connection and try again.</p> : null}
+      {profile.loading ? <p>{line}</p> : null}
+      {profile.failed && !profile.loading ? (
+        <div className="ft-more">
+          <p className="ft-problem">{line}</p>
+          <button type="button" className="ft-button ft-button-quiet" onClick={() => { lookUp.current?.focus(); askAgain(); }}>Try again</button>
+        </div>
+      ) : null}
       {code && profile.value ? (
         <>
           <div className="ft-lookup-top">
             <div className="ft-lookup-facts">
-              <h2>{flightCode(code)}{from && to ? `, ${from.city || from.name} to ${to.city || to.name}` : ""}</h2>
+              <h2>{heading}</h2>
               <p>
                 {airline}{summary && summary.operator !== code.carrier ? `, flown by ${airlines.get(summary.operator)?.name ?? summary.operator}` : ""}.
                 {summary ? ` On ${dayText(summary.lastDate)} it was scheduled out at ${clockText(summary.schedDep)} and in at ${clockText(summary.schedArr)}${summary.schedMinutes ? `, ${duration(summary.schedMinutes)} gate to gate` : ""}. Check the airline for today's times.` : ""}
@@ -297,9 +379,9 @@ export function LookUpView({ reference, flight, onFlight, logged, onAdd }: LookU
               <>
                 <p>
                   {recordSentence(summary)}
-                  {summary.medianArrDelay !== null && summary.p90ArrDelay !== null ? ` Half of them were ${describeDelay(summary.medianArrDelay).toLowerCase()} or better, and one in ten was more than ${describeDelay(summary.p90ArrDelay).toLowerCase()}.` : ""}
+                  {summary.medianArrDelay !== null && summary.p90ArrDelay !== null ? ` Half of them were ${describeDelay(summary.medianArrDelay).toLowerCase()} or better, and ${describeSlowest(summary.p90ArrDelay)}.` : ""}
                 </p>
-                <PastFlights key={`${key}${summary.from}${summary.to}`} code={code} summary={summary} logged={logged} onAdd={onAdd} />
+                <PastFlights key={`${key}${summary.from}${summary.to}`} code={code} summary={summary} logged={logged} onAdd={onAdd} attempt={attempt} onRetry={askAgain} onSay={onSay} />
               </>
             ) : (
               <p>There is no on-time record for {flightCode(code)}. The DOT publishes one for US domestic flights on the {Object.keys(COVERAGE.carriers).length} largest airlines, and a number needs at least five flights in the past year to get a record here.</p>

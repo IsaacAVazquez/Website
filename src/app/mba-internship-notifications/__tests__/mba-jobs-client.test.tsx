@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MBAJobsClient } from "../mba-jobs-client";
 import { DEFAULT_MBA_JOBS_STATE } from "../mba-jobs-state";
@@ -7,6 +7,7 @@ import type { MBAJob, MBAJobCandidate, MBATrackedApplication } from "@/types/mba
 import { useMBAJobs } from "@/hooks/useMBAJobs";
 import { useMBAApplications, useMBAJobCandidates } from "@/hooks/useMBAApplications";
 import { DISPLAY_TIME_ZONE, toLocalDateKey } from "@/lib/date-formatters";
+import { MBA_APPLICATIONS_STORAGE_KEY } from "@/lib/mba-applications";
 
 // A YYYY-MM-DD key `days` from today, anchored at local noon so the calendar
 // day is stable regardless of the test machine's clock or DST.
@@ -113,6 +114,7 @@ function buildHookValue(overrides: Partial<ReturnType<typeof useMBAJobs>> = {}) 
       )
     ),
     notificationPermission: "unsupported" as const,
+    storageStatus: "persistent" as const,
     newJobCount: 1,
     markJobSeen: jest.fn(),
     markAllSeen: jest.fn(),
@@ -130,6 +132,8 @@ function buildApplicationsHookValue(
   return {
     applications: [],
     activeApplications: [],
+    unsavedIds: new Set<string>(),
+    storageStatus: "persistent" as const,
     getApplicationForJob: jest.fn(),
     trackJob: jest.fn(),
     addManualApplication: jest.fn(),
@@ -256,10 +260,23 @@ describe("MBAJobsClient", () => {
     expect(screen.getByRole("button", { name: "Copy path" })).toBeVisible();
     expect(within(screen.getByRole("list", { name: "Interview rounds" })).getByText(/Recruiter screen/)).toBeVisible();
     expect(within(screen.getByRole("list", { name: "Posting facts" })).getByText(/Base pay · \$143,000 plus equity/)).toBeVisible();
-    expect(screen.getByRole("status", { name: "" })).toHaveTextContent(
-      /Synced with private\/job-search\/pipeline\.json, last sync/
-    );
+    expect(
+      screen.getByText(/Synced with private\/job-search\/pipeline\.json, last sync/)
+    ).toHaveAttribute("role", "status");
     expect(screen.getByRole("button", { name: "By fit", pressed: false })).toBeVisible();
+  });
+
+  it("says so on the button when the browser refuses to copy a folder path", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const application = buildApplication({ materialsDir: "private/job-search/roles/stripe-pm" });
+    mockUseMBAApplications.mockReturnValue(
+      buildApplicationsHookValue({ applications: [application], activeApplications: [application] })
+    );
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    // jsdom has no clipboard, which is also what a page without permission meets.
+    fireEvent.click(screen.getByRole("button", { name: "Copy path" }));
+    expect(await screen.findByRole("button", { name: "Couldn't copy" })).toBeVisible();
   });
 
   it("shows company names in the partial-failure banner and button-styled manual links", () => {
@@ -664,15 +681,24 @@ describe("MBAJobsClient", () => {
   it("prints the server's feed size, with a separator, until the browser fetch lands", () => {
     mockUseMBAJobs.mockReturnValue(buildHookValue({ jobs: [buildJob()], hasFetched: false }));
 
-    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} initialJobCount={1870} />);
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} initialJobCount={1870} />);
 
     expect(screen.getByText("1,870")).toBeVisible();
     // Counts taken from the first page would be counts of the slice.
     expect(screen.queryByText(/matching role/)).not.toBeInTheDocument();
     expect(screen.queryByText(/new since last visit/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/before location filtering/)).not.toBeInTheDocument();
+    const places = screen.getByRole("group", { name: "Suggested locations" });
+    expect(within(places).getByRole("button", { name: "San Francisco" })).toBeVisible();
+    expect(screen.getByText("Still loading the full list, so no counts yet")).toBeVisible();
+
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ jobs: [buildJob()] }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} initialJobCount={1870} />);
+    expect(within(places).getByRole("button", { name: "San Francisco · 1" })).toBeVisible();
+    expect(screen.getByText("1 role before location filtering")).toBeVisible();
   });
 
-  it("pages a status column six cards at a time, one column per button", () => {
+  it("pages a status column six cards at a time, one column per button", async () => {
     currentSearchParams = new URLSearchParams("view=applications");
     const applications = (["saved", "applied"] as const).flatMap((status) =>
       Array.from({ length: 7 }, (_, i) =>
@@ -696,9 +722,11 @@ describe("MBAJobsClient", () => {
     // The applied column stays on its first page with its own button.
     expect(screen.getAllByRole("heading", { level: 3, name: /applied role/ })).toHaveLength(6);
     expect(screen.getByRole("button", { name: "Show more (6 of 7 applied)" })).toBeVisible();
+    // The saved column's button is gone, so the card it added has the focus.
+    await waitFor(() => expect(screen.getByRole("heading", { name: "saved role 6" })).toHaveFocus());
   });
 
-  it("pages the candidates list twelve at a time", () => {
+  it("pages the candidates list twelve at a time, and hands focus on as cards come and go", async () => {
     currentSearchParams = new URLSearchParams("view=candidates");
     const candidates = Array.from({ length: 13 }, (_, i) =>
       buildCandidate({
@@ -713,7 +741,90 @@ describe("MBAJobsClient", () => {
     const grid = screen.getByTestId("candidates-grid");
     expect(within(grid).getAllByRole("heading", { level: 3 })).toHaveLength(12);
     fireEvent.click(screen.getByRole("button", { name: "Show more (12 of 13 shown)" }));
-    expect(within(grid).getAllByRole("heading", { level: 3 })).toHaveLength(13);
+    const titles = within(grid).getAllByRole("heading", { level: 3 });
+    expect(titles).toHaveLength(13);
+    await waitFor(() => expect(titles[12]).toHaveFocus());
+
+    // A decision takes its card off the list.
+    fireEvent.click(screen.getAllByRole("button", { name: "Dismiss" })[0]);
+    expect(titles[1]).toHaveFocus();
+    fireEvent.click(screen.getAllByRole("button", { name: "Save to pipeline" })[12]);
+    expect(titles[11]).toHaveFocus();
+  });
+
+  it("hands focus on when All off, All on, Clear filters, or the last Show more goes", async () => {
+    currentSearchParams = new URLSearchParams("sort=newest");
+    const setAllCompanies = jest.fn();
+    const jobs = Array.from({ length: 14 }, (_, i) => buildJob({ id: `job-${i}`, title: `Role ${i}` }));
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ jobs, setAllCompanies }));
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Show more (12 of 14 shown)" }));
+    await waitFor(() => expect(screen.getByRole("heading", { name: "Role 12" })).toHaveFocus());
+
+    // A tap on an iPhone gives the button no focus, and focus on Sort would open its picker.
+    const sort = screen.getByLabelText("Sort");
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(sort).not.toHaveFocus();
+    fireEvent.change(sort, { target: { value: "newest" } });
+    const clear = screen.getByRole("button", { name: "Clear filters" });
+    clear.focus();
+    fireEvent.click(clear);
+    expect(clear).not.toBeInTheDocument();
+    expect(sort).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Tracked company feeds/ }));
+    const allOn = screen.getByRole("button", { name: "All on" });
+    const allOff = screen.getByRole("button", { name: "All off" });
+    fireEvent.click(allOn);
+    expect(setAllCompanies).not.toHaveBeenCalled();
+    allOff.focus();
+    fireEvent.click(allOff);
+    expect(setAllCompanies).toHaveBeenCalledWith(false);
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ jobs, setAllCompanies, watchedCompanyIds: new Set() }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(allOff).toHaveFocus();
+    expect(allOff).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(allOff);
+    expect(setAllCompanies).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps each status element in the page before its words arrive", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const writeText = jest.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const application = buildApplication({
+      interviewRounds: [{ label: "First call", date: dayKeyOffset(1), outcome: "scheduled", notes: "" }],
+      materialsDir: "demo/role",
+    });
+    const applicationsValue = buildApplicationsHookValue({ applications: [application] });
+    mockUseMBAApplications.mockReturnValue(applicationsValue);
+    mockUseMBAJobCandidates.mockReturnValue(buildCandidatesHookValue({ enabled: true }));
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const before = screen.getAllByRole("status");
+    const says = (words: RegExp) =>
+      waitFor(() => expect(before.filter((element) => words.test(element.textContent ?? ""))).toHaveLength(1));
+
+    const copy = screen.getByRole("button", { name: "Copy preparation path" });
+    fireEvent.click(copy);
+    await says(/^Copied demo\/role\/prep\.md$/);
+    // The same words again are a change too, by a space nobody sees.
+    fireEvent.click(copy);
+    await says(/^Copied demo\/role\/prep\.md\xa0$/);
+
+    fireEvent.change(screen.getByLabelText("Import applications JSON"), {
+      target: { files: [{ text: async () => "{}" }] },
+    });
+    await says(/^No valid applications were found/);
+
+    currentSearchParams = new URLSearchParams("view=candidates");
+    mockUseMBAJobs.mockReturnValue(
+      buildHookValue({ fetchErrors: [{ companyId: "stripe", companyName: "Stripe", message: "timeout" }] })
+    );
+    mockUseMBAJobCandidates.mockReturnValue(buildCandidatesHookValue({ enabled: true, error: "HTTP 500" }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    await says(/^Partial results\./);
+    await says(/^Not saved\./);
   });
 
   it("renders outbound search shortcuts and toggles external leads through URL state", () => {
@@ -755,6 +866,30 @@ describe("MBAJobsClient", () => {
     expect(trackJob).toHaveBeenCalledWith(expect.objectContaining({ id: "stripe-1" }), "applied");
   });
 
+  it("marks a role seen on a mouse's hover or keyboard focus, and only on the click of a tap", () => {
+    const markJobSeen = jest.fn();
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ markJobSeen }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const track = screen.getByRole("button", { name: "Track MBA Product Intern at Stripe" });
+    // The test DOM has no PointerEvent, so the type is set by hand.
+    const enterWith = (pointerType: string) =>
+      fireEvent(track, Object.assign(createEvent.pointerOver(track), { pointerType }));
+
+    enterWith("touch");
+    fireEvent.mouseEnter(track);
+    // The focus a press gives, which :focus-visible does not match.
+    fireEvent.focusIn(track);
+    expect(markJobSeen).not.toHaveBeenCalled();
+    fireEvent.click(track);
+    expect(markJobSeen).toHaveBeenCalledWith("stripe-1");
+
+    markJobSeen.mockClear();
+    enterWith("mouse");
+    expect(markJobSeen).toHaveBeenCalledTimes(1);
+    track.focus();
+    expect(markJobSeen).toHaveBeenCalledTimes(2);
+  });
+
   it("shows tracked application state on feed cards", () => {
     const application = buildApplication({ status: "applied" });
     mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({
@@ -768,6 +903,114 @@ describe("MBAJobsClient", () => {
     expect(screen.getByText("Applied")).toBeVisible();
     expect(screen.getByRole("button", { name: "Tracked MBA Product Intern at Stripe" })).toBeVisible();
     expect(screen.getByRole("button", { name: "Edit MBA Product Intern at Stripe" })).toBeVisible();
+  });
+
+  it("calls nothing tracked or saved on a card the browser refused to save, and says so", () => {
+    const saved = buildApplication({ id: "app-kept", jobId: "kept" });
+    const refused = buildApplication({ id: "app-refused", jobId: "refused" });
+    mockUseMBAJobs.mockReturnValue(buildHookValue({
+      jobs: [
+        buildJob({ id: "kept", title: "Kept role" }),
+        buildJob({ id: "refused", title: "Refused role" }),
+      ],
+    }));
+    const hookValue = (overrides = {}) => buildApplicationsHookValue({
+      applications: [saved, refused],
+      getApplicationForJob: jest.fn((job: MBAJob) => (job.id === "kept" ? saved : refused)),
+      ...overrides,
+    });
+    mockUseMBAApplications.mockReturnValue(hookValue());
+    const { container, rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    // The notice is in the page before its words are, so it is read out when they arrive.
+    const notice = container.querySelector(".mba-page > .c97-status")!;
+    expect(notice).toHaveAttribute("role", "status");
+    expect(notice).toBeEmptyDOMElement();
+    expect(screen.getByRole("button", { name: "Tracked Refused role at Stripe" })).toBeVisible();
+
+    mockUseMBAApplications.mockReturnValue(
+      hookValue({ unsavedIds: new Set(["app-refused"]), storageStatus: "memory-only" })
+    );
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+
+    expect(notice).toHaveTextContent("Changes will last only while this page stays open.");
+    expect(screen.getByRole("button", { name: "Kept until reload Refused role at Stripe" })).toBeVisible();
+    const chips = within(screen.getByTestId("job-card-refused-chips"));
+    expect(chips.getByText("Not saved")).toBeVisible();
+    expect(chips.queryByText("Saved")).not.toBeInTheDocument();
+    // An application the browser saved before it filled up is still tracked.
+    expect(screen.getByRole("button", { name: "Tracked Kept role at Stripe" })).toBeVisible();
+    expect(within(screen.getByTestId("job-card-kept-chips")).getByText("Saved")).toBeVisible();
+
+    currentSearchParams = new URLSearchParams("view=applications");
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(screen.getAllByText("Not saved")).toHaveLength(1);
+    expect(notice).toHaveTextContent("Browser storage is unavailable.");
+  });
+
+  it("says a search is still loading, or only partly loaded, until the full list is here", () => {
+    currentSearchParams = new URLSearchParams("q=Figma");
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ hasFetched: false }));
+
+    const markup = renderToStaticMarkup(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(markup).toContain("Still loading the full list");
+    expect(markup).toContain("the rest of the list is still loading");
+    expect(markup).not.toContain("No roles found right now.");
+
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const line = screen.getByText("Still loading the full list");
+    expect(line).toHaveAttribute("role", "status");
+    expect(screen.getByText("No match yet.")).toBeVisible();
+    expect(screen.queryByText(/before location filtering/)).not.toBeInTheDocument();
+
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ hasFetched: false, error: "HTTP 503" }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(line).toHaveTextContent("Only part of the list loaded");
+    expect(screen.getByText("No match in the roles that loaded.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ hasFetched: false, error: "HTTP 503", jobs: [] }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(line).toBeEmptyDOMElement();
+
+    mockUseMBAJobs.mockReturnValue(buildHookValue());
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(line).toHaveTextContent("0 matching roles");
+    expect(screen.getByText("No roles found right now.")).toBeVisible();
+  });
+
+  it("keeps focus through Refresh, Try again, and Mark all seen, and says each state in one element", () => {
+    const refresh = jest.fn();
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ refresh }));
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const status = screen.getByText(/^Updated /);
+    expect(status).toHaveAttribute("role", "status");
+
+    const markAll = screen.getByRole("button", { name: "Mark all seen" });
+    markAll.focus();
+    fireEvent.click(markAll);
+    const button = screen.getByRole("button", { name: "Refresh" });
+    expect(button).toHaveFocus();
+
+    fireEvent.click(button);
+    expect(refresh).toHaveBeenCalledTimes(1);
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ refresh, isLoading: true }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(status).toHaveTextContent("Loading…");
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(button);
+    expect(refresh).toHaveBeenCalledTimes(1);
+
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ refresh, error: "HTTP 503" }));
+    rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    expect(status).toHaveTextContent(/^Could not refresh\./);
+    expect(button).not.toHaveAttribute("aria-disabled");
+
+    // Try again leaves with its box while the list loads, so the list's heading takes the focus.
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(refresh).toHaveBeenCalledTimes(2);
+    expect(screen.getByRole("heading", { name: "Live roles" })).toHaveFocus();
   });
 
   it("passes external lead mode to the hook and labels external roles", () => {
@@ -1058,6 +1301,156 @@ describe("MBAJobsClient", () => {
     await waitFor(() => expect(screen.getByRole("region", { name: "Pipeline columns" })).toHaveFocus());
   });
 
+  it("follows a card to its new column, and never leaves focus on a card that is gone", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const card = (id: string, title: string) =>
+      buildApplication({ id, jobId: id, jobSnapshot: { ...buildApplication().jobSnapshot, id, title } });
+    let applications = [card("a", "Role A"), card("b", "Role B")];
+    mockUseMBAApplications.mockImplementation(() =>
+      buildApplicationsHookValue({
+        applications,
+        updateStatus: (id, status) => {
+          applications = applications.map((item) => (item.id === id ? { ...item, status } : item));
+        },
+        updateApplication: (id, updates) => {
+          applications = applications.map((item) =>
+            item.id === id ? { ...item, status: updates.status ?? item.status } : item
+          );
+          return true;
+        },
+        removeApplication: (id) => {
+          applications = applications.filter((item) => item.id !== id);
+        },
+      })
+    );
+    const { rerender } = render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const redraw = () => rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const statusOf = (title: string) => screen.getByLabelText(`Application status for ${title}`);
+
+    const select = statusOf("Role A");
+    select.focus();
+    fireEvent.change(select, { target: { value: "applied" } });
+    redraw();
+    expect(select).not.toBeInTheDocument();
+    await waitFor(() => expect(statusOf("Role A")).toHaveFocus());
+
+    // The dialog moves the card too, and the Edit button that opened it goes with the old place.
+    const editButton = screen.getByRole("button", { name: "Edit Role A" });
+    editButton.focus();
+    fireEvent.click(editButton);
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByDisplayValue("Applied"), { target: { value: "offer" } });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Save application" }));
+    redraw();
+    await waitFor(() => expect(statusOf("Role A")).toHaveFocus());
+    expect(statusOf("Role A")).toHaveValue("offer");
+
+    // The board goes with its last card, and the part of the page that held it takes the focus.
+    for (const title of ["Role A", "Role B"]) {
+      fireEvent.click(screen.getByRole("button", { name: `Delete ${title}` }));
+      expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus();
+      fireEvent.click(screen.getByRole("button", { name: `Confirm delete ${title}` }));
+      redraw();
+      await waitFor(() => expect(document.body).not.toHaveFocus());
+    }
+    expect(screen.getByText("No applications tracked yet.").closest("div")).toHaveFocus();
+  });
+
+  it("says what each pipeline action did, and does it once for a double click", () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const updateApplication = jest.fn();
+    const updateStatus = jest.fn();
+    const archiveApplication = jest.fn();
+    const card = (id: string, companyName: string, rest: Partial<MBATrackedApplication> = {}) =>
+      buildApplication({
+        id,
+        jobId: id,
+        jobSnapshot: { ...buildApplication().jobSnapshot, id, companyName, title: `${companyName} role` },
+        ...rest,
+      });
+    const applications = [
+      card("a", "Stripe"),
+      card("b", "Brex", { status: "applied", followUpDate: dayKeyOffset(-1) }),
+      card("c", "Plaid", { deadline: dayKeyOffset(2) }),
+    ];
+    mockUseMBAApplications.mockReturnValue(
+      buildApplicationsHookValue({ applications, updateApplication, updateStatus, archiveApplication })
+    );
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const statuses = screen.getAllByRole("status");
+    const press = (name: string, detail?: number) => fireEvent.click(screen.getByRole("button", { name }), { detail });
+    const says = (words: string) => expect(statuses.filter(({ textContent }) => textContent === words)).toHaveLength(1);
+
+    // Each of these takes its own row or card away, so a second press would land on the next one's.
+    for (const name of ["Mark done", "Mark applied", "Archive Stripe role"]) press(name, 2);
+    for (const action of [updateApplication, updateStatus, archiveApplication]) expect(action).not.toHaveBeenCalled();
+
+    fireEvent.change(screen.getByLabelText("Application status for Stripe role"), { target: { value: "interviewing" } });
+    says("Moved Stripe to Interviewing.");
+    press("Archive Stripe role");
+    says("Archived the Stripe application.");
+    press("Mark done");
+    says("Marked the Brex follow-up done.");
+    press("Mark applied");
+    says("Moved Plaid to Applied.");
+    press("Delete Stripe role");
+    press("Confirm delete Stripe role");
+    says("Deleted the Stripe application.");
+  });
+
+  it("keeps an edit to an application another tab deleted or changed", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    mockUseMBAApplications.mockImplementation(jest.requireActual("@/hooks/useMBAApplications").useMBAApplications);
+    const saved = () => JSON.parse(localStorage.getItem(MBA_APPLICATIONS_STORAGE_KEY)!);
+    const otherTabSaves = (newValue: string) => {
+      localStorage.setItem(MBA_APPLICATIONS_STORAGE_KEY, newValue);
+      window.dispatchEvent(new StorageEvent("storage", { key: MBA_APPLICATIONS_STORAGE_KEY, newValue }));
+    };
+    try {
+      localStorage.setItem(MBA_APPLICATIONS_STORAGE_KEY, JSON.stringify([buildApplication()]));
+      render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+      fireEvent.click(screen.getByRole("button", { name: "Edit MBA Product Intern" }));
+      const dialog = await screen.findByRole("dialog");
+      fireEvent.change(within(dialog).getByLabelText("Notes"), { target: { value: "Call back Friday." } });
+      const save = within(dialog).getByRole("button", { name: "Save application" });
+
+      act(() => otherTabSaves("[]"));
+      fireEvent.click(save);
+      expect(within(dialog).getByRole("alert")).toHaveTextContent(/no longer in the pipeline/);
+      expect(within(dialog).getByLabelText("Notes")).toHaveValue("Call back Friday.");
+      expect(saved()).toEqual([]);
+      // The board waits a frame before it takes focus, and doesn't while the dialog is open.
+      await new Promise((done) => requestAnimationFrame(done));
+      expect(within(dialog).getByRole("alert")).toHaveFocus();
+
+      fireEvent.click(save);
+      expect(dialog).not.toBeInTheDocument();
+      expect(saved()).toMatchObject([{ notes: "Call back Friday.", jobSnapshot: { companyName: "Stripe" } }]);
+      // The card that opened the dialog is gone, so the board takes the focus.
+      await waitFor(() => expect(screen.getByRole("region", { name: "Pipeline columns" })).toHaveFocus());
+
+      // What another tab saved while the dialog was open stays, beside what was changed here.
+      fireEvent.click(screen.getByRole("button", { name: "Edit MBA Product Intern" }));
+      const again = await screen.findByRole("dialog");
+      act(() => otherTabSaves(JSON.stringify([{ ...saved()[0], status: "applied", contact: "Ana" }])));
+      fireEvent.change(within(again).getByLabelText("Notes"), { target: { value: "Called back." } });
+      fireEvent.click(within(again).getByRole("button", { name: "Save application" }));
+      expect(saved()).toMatchObject([{ status: "applied", contact: "Ana", notes: "Called back." }]);
+
+      // A rationale typed here keeps the score beside it, though another tab has taken the fit off.
+      const fit = { score: 88, rationale: "Close.", scoredAt: "2026-04-14T18:30:00.000Z" };
+      act(() => otherTabSaves(JSON.stringify([{ ...saved()[0], fit }])));
+      fireEvent.click(screen.getByRole("button", { name: "Edit MBA Product Intern" }));
+      const third = await screen.findByRole("dialog");
+      act(() => otherTabSaves(JSON.stringify([{ ...saved()[0], fit: null }])));
+      fireEvent.change(within(third).getByLabelText("Fit rationale"), { target: { value: "Closer." } });
+      fireEvent.click(within(third).getByRole("button", { name: "Save application" }));
+      expect(saved()).toMatchObject([{ fit: { score: 88, rationale: "Closer." } }]);
+    } finally {
+      localStorage.clear();
+    }
+  });
+
   it("keeps the last list on screen when a refresh fails and says so above it", () => {
     const fetchedAt = new Date("2026-09-20T18:30:00.000Z");
     mockUseMBAJobs.mockReturnValue(
@@ -1073,9 +1466,13 @@ describe("MBAJobsClient", () => {
       timeZone: DISPLAY_TIME_ZONE,
       timeZoneName: "short",
     }).format(fetchedAt);
-    expect(screen.getByText(`Could not refresh. Showing the list from ${shown}`)).toBeVisible();
+    // The status line says it once, and the box under the heading adds the reason and the button.
+    const status = screen.getByText(`Could not refresh. Showing the list from ${shown}`);
+    expect(status).toBeVisible();
+    expect(status).toHaveAttribute("role", "status");
     expect(screen.queryByText(/^Updated /)).not.toBeInTheDocument();
-    expect(screen.getByRole("alert")).toHaveTextContent("Could not refresh jobs.");
+    expect(screen.getByText("Could not refresh jobs.")).toBeVisible();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByTestId("live-jobs-grid")).toHaveTextContent("MBA Product Intern");
 
     // With no list to fall back on, the page says the load failed and shows no grid.
@@ -1083,8 +1480,8 @@ describe("MBAJobsClient", () => {
       buildHookValue({ error: "Failed to fetch", jobs: [], hasFetched: false, lastFetchedAt: null })
     );
     rerender(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
-    expect(screen.getByText("Could not load jobs")).toBeVisible();
-    expect(screen.getByRole("alert")).toHaveTextContent("Could not load jobs.");
+    expect(status).toHaveTextContent("Could not load jobs");
+    expect(screen.getByText("Could not load jobs.")).toBeVisible();
     expect(screen.queryByTestId("live-jobs-grid")).not.toBeInTheDocument();
   });
 
@@ -1138,6 +1535,8 @@ describe("MBAJobsClient", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Mark done" }));
     expect(updateApplication).toHaveBeenCalledWith("app-1", { followUpDate: null });
+    // The only row goes, so its heading takes the focus.
+    expect(screen.getByRole("heading", { name: "What to chase today." })).toHaveFocus();
   });
 
   it("marks an approaching-deadline role applied straight from the attention panel", () => {

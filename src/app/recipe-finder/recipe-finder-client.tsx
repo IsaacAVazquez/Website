@@ -13,6 +13,7 @@ import { flushSync } from "react-dom";
 import { ChefHat, Plus, Search, Sparkles, Trash2, X } from "lucide-react";
 import { RECIPES } from "@/data/recipesSnapshot";
 import { useIsClient } from "@/hooks/useIsClient";
+import { isSecondPress } from "@/lib/doublePress";
 import {
   formatTotalTime,
   getIngredientCatalog,
@@ -27,6 +28,8 @@ import "./recipe-finder.css";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { parseRecipePlan, RECIPE_PLAN_KEY } from "@/lib/recipePlan";
 import { RecipeMealPlan } from "./RecipeMealPlan";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove, focusNeighbour } from "@/components/ui/ConfirmRemove";
 
 const PANTRY_STORAGE_KEY = "recipe-finder:pantry:v1";
 
@@ -116,15 +119,23 @@ export function RecipeFinderClient() {
   // The pantry is read from the shared store, which also carries another
   // tab's edits in, and the server render sees an empty shelf. Each edit
   // builds on the latest save.
-  const { value: pantry, update: updatePantry } = useBrowserRecord(PANTRY_STORAGE_KEY, parsePantry);
+  const {
+    value: pantry,
+    update: updatePantry,
+    status: pantryStatus,
+  } = useBrowserRecord(PANTRY_STORAGE_KEY, parsePantry);
   const hydrated = useIsClient();
   const [pantryDraft, setPantryDraft] = useState("");
+  // The latest last, so a slip or the second half of a double click can be taken back one at a time.
+  const [removed, setRemoved] = useState<string[]>([]);
+  const undoable = removed.filter((item) => !pantry.includes(item));
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<RecipeCategory | "all">("all");
   const [view, setView] = useState<ViewId>("all");
   const [diet, setDiet] = useState<DietTag | "all">("all");
   const [openRecipeId, setOpenRecipeId] = useState<string | null>(null);
   const pantryInputRef = useRef<HTMLInputElement>(null);
+  const countRef = useRef<HTMLParagraphElement>(null);
 
   const ingredientCatalog = useMemo(() => getIngredientCatalog(RECIPES), []);
 
@@ -192,11 +203,19 @@ export function RecipeFinderClient() {
 
   function removeIngredient(value: string) {
     updatePantry((latest) => latest.filter((item) => item !== value));
+    setRemoved([...undoable, value]);
     pantryInputRef.current?.focus();
+  }
+
+  function undoRemove() {
+    updatePantry((latest) => cleanPantryItems([...latest, ...undoable.slice(-1)]));
+    // Undo goes with the last removed item.
+    if (undoable.length === 1) pantryInputRef.current?.focus();
   }
 
   function clearPantry() {
     updatePantry(() => []);
+    setRemoved([]);
     pantryInputRef.current?.focus();
   }
 
@@ -254,6 +273,8 @@ export function RecipeFinderClient() {
               onDraftChange={setPantryDraft}
               onAdd={addIngredient}
               onRemove={removeIngredient}
+              lastRemoved={undoable.at(-1)}
+              onUndo={undoRemove}
               onClear={clearPantry}
               onSubmit={handlePantrySubmit}
               onKeyDown={handlePantryKeyDown}
@@ -261,8 +282,9 @@ export function RecipeFinderClient() {
             />
             <p className="rf-note">
               I added every recipe here by hand, which keeps the ingredient names consistent enough for the matcher to
-              work, and your pantry is saved in this browser only.
+              work{pantryStatus === "memory-only" ? "." : ", and your pantry is saved in this browser only."}
             </p>
+            <StorageNotice status={pantryStatus} className="rf-note" />
           </section>
 
           <section className="rf-results" aria-labelledby="rf-results-title">
@@ -341,6 +363,8 @@ export function RecipeFinderClient() {
             </div>
 
             <p
+              ref={countRef}
+              tabIndex={-1}
               className="rf-count"
               role="status"
               aria-label="Recipe results"
@@ -364,16 +388,17 @@ export function RecipeFinderClient() {
               />{" "}
               Saved recipes only ({plan.favorites.length})
             </label>
-            {planStatus === "memory-only" ? (
-              <p role="status">
-                Browser storage is unavailable. Your saved recipes and meals
-                only last in this tab.
-              </p>
-            ) : null}
+            <StorageNotice status={planStatus} className="">
+              Browser storage is unavailable. Your saved recipes and meals only last in this tab.
+            </StorageNotice>
             <ResultsGrid
               query={query}
               favorites={plan.favorites}
-              onSave={toggleSaved}
+              onSave={(id, card) => {
+                // Under the saved filter, unsaving a recipe takes its card and the pressed button away.
+                if (savedOnly) focusNeighbour(card, countRef.current);
+                toggleSaved(id);
+              }}
               onPlan={(id) => {
                 // Rendered first, so the select already names this recipe when focus reaches it.
                 flushSync(() => setPlannedRecipeId(id));
@@ -385,8 +410,12 @@ export function RecipeFinderClient() {
               pantry={pantry}
               pantryIsEmpty={hydrated && !hasPantry && view === "pantry"}
               onReset={() => {
-                resetFilters();
-                setSavedOnly(false);
+                // The button goes with the empty state, so the new count above the cards takes its focus.
+                flushSync(() => {
+                  resetFilters();
+                  setSavedOnly(false);
+                });
+                countRef.current?.focus();
               }}
               openRecipeId={openRecipeId}
               onToggleRecipe={(id) =>
@@ -416,6 +445,8 @@ interface PantryShelfProps {
   onDraftChange: (value: string) => void;
   onAdd: (value: string) => void;
   onRemove: (value: string) => void;
+  lastRemoved: string | undefined;
+  onUndo: () => void;
   onClear: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => void;
@@ -430,15 +461,12 @@ function PantryShelf({
   onDraftChange,
   onAdd,
   onRemove,
+  lastRemoved,
+  onUndo,
   onClear,
   onSubmit,
   onKeyDown,
 }: PantryShelfProps) {
-  // Clear is armed for the list it was pressed on, so changing the pantry disarms it.
-  const pantryKey = pantry.join("|");
-  const [armedFor, setArmedFor] = useState<string | null>(null);
-  const confirmingClear = armedFor === pantryKey;
-  const clearRef = useRef<HTMLButtonElement>(null);
   return (
     <div className="rf-shelf-body">
       <form onSubmit={onSubmit} className="rf-pantry-form">
@@ -504,36 +532,47 @@ function PantryShelf({
               </li>
             ))}
           </ul>
-          <button
-            ref={clearRef}
-            type="button"
-            onClick={() => {
-              setArmedFor(confirmingClear ? null : pantryKey);
-              if (confirmingClear) onClear();
-            }}
+          <ConfirmRemove
+            // Clear asks about the list it was pressed on, so changing the pantry drops the question.
+            key={pantry.join("|")}
+            name="the pantry"
+            label="Clear"
+            icon={
+              <>
+                <Trash2 size={14} aria-hidden="true" />
+                Clear
+              </>
+            }
+            keepLabel="Keep them"
             className="rf-quickadd rf-clear"
-          >
-            <Trash2 size={14} aria-hidden="true" />
-            {confirmingClear ? "Confirm clear" : "Clear"}
-          </button>
-          {confirmingClear ? (
-            <button
-              type="button"
-              onClick={() => {
-                setArmedFor(null);
-                clearRef.current?.focus();
-              }}
-              className="rf-quickadd rf-clear"
-            >
-              Keep them
-            </button>
-          ) : null}
+            onConfirm={onClear}
+          />
         </>
       )}
 
+      <div role="status" className="c97-status rf-undo">
+        {lastRemoved ? (
+          <>
+            Removed {lastRemoved}.
+            <button type="button" onClick={onUndo} aria-label={`Undo removing ${lastRemoved}`} className="rf-quickadd">
+              Undo
+            </button>
+          </>
+        ) : null}
+      </div>
+
       <div className="rf-quickadds" aria-label="Quick adds" role="group">
         {QUICK_PICKS.filter((pick) => !pantry.includes(pick)).map((pick) => (
-          <button key={pick} type="button" onClick={() => onAdd(pick)} className="rf-quickadd">
+          <button
+            key={pick}
+            type="button"
+            // The Undo line and the picks before this one go away with a press, so it can slide
+            // under the second half of a double click.
+            onClick={(event) => {
+              if (!isSecondPress(event)) onAdd(pick);
+            }}
+            className="rf-quickadd"
+          >
             + {pick}
           </button>
         ))}
@@ -557,7 +596,7 @@ interface ResultsGridProps {
   /** The search as typed, for the searches that aren't recipes. */
   query: string;
   favorites: string[];
-  onSave: (id: string) => void;
+  onSave: (id: string, card: Element | null) => void;
   onPlan: (id: string) => void;
   matches: RecipeMatch[];
   pantry: string[];
@@ -623,7 +662,10 @@ function ResultsGrid({
                   className="rf-plan-button"
                   aria-pressed={favorites.includes(match.recipe.id)}
                   aria-label={`${favorites.includes(match.recipe.id) ? "Saved" : "Save recipe"}: ${match.recipe.title}`}
-                  onClick={() => onSave(match.recipe.id)}
+                  onClick={(event) => {
+                    // Under the saved filter the next card can land under a second press.
+                    if (!isSecondPress(event)) onSave(match.recipe.id, event.currentTarget.closest("li"));
+                  }}
                 >
                   {favorites.includes(match.recipe.id) ? "Saved" : "Save recipe"}
                 </button>

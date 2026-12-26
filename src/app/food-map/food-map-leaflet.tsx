@@ -14,7 +14,9 @@ import {
 } from "@/lib/leaflet";
 import {
   getFoodMapCuisine,
-  getPlaceAccent,
+  getFoodMapCurator,
+  getPlaceCuratorNames,
+  type FoodMapCurator,
   type FoodMapPlace,
   type LatLng,
 } from "./food-map-data";
@@ -33,24 +35,23 @@ interface FoodMapLeafletProps {
   reduceMotion?: boolean;
 }
 
-// Each pin's box is the site's 44px touch target, with the visible dot
+// Each pin's box is the site's 44px touch target, with the visible mark
 // centred in it (food-map.css).
 const PIN_HIT = 44;
 
-// A plain circular ink dot rather than the old teardrop shape. The print
-// shop CSS system only allows a border-radius of 0 or 50%, and a teardrop
-// needs an asymmetric radius. The anchor is the dot's own center, since a
-// circle (unlike a teardrop) has no point to anchor from.
-const pinIcon = (L: LeafletStatic, color: string, active: boolean) => {
-  const size = active ? 26 : 18;
-  return L.divIcon({
+// The first curator's initial in a circle rather than the old teardrop shape.
+// The print shop CSS system only allows a border-radius of 0 or 50%, and a
+// teardrop needs an asymmetric radius. The anchor is the circle's own center,
+// since a circle (unlike a teardrop) has no point to anchor from.
+const pinIcon = (L: LeafletStatic, curator: FoodMapCurator, active: boolean) =>
+  L.divIcon({
     className: `fm-pin-el${active ? " fm-pin-active" : ""}`,
-    html: `<span class="fm-pin-dot" style="width:${size}px;height:${size}px;background:${color};"></span>`,
+    html: `<span class="fm-mark" aria-hidden="true" style="--fm-accent:${curator.accent}">${curator.initial}</span>`,
     iconSize: [PIN_HIT, PIN_HIT],
     iconAnchor: [PIN_HIT / 2, PIN_HIT / 2],
-    popupAnchor: [0, -(size / 2) - 6],
+    // 6px clear of the mark, which is 24px across and 32px once chosen.
+    popupAnchor: [0, active ? -22 : -18],
   });
-};
 
 export function FoodMapLeaflet({
   spots,
@@ -128,13 +129,13 @@ export function FoodMapLeaflet({
     markersRef.current.clear();
 
     spots.forEach((spot) => {
-      const color = getPlaceAccent(spot);
+      const curator = getFoodMapCurator(spot.curators[0]);
       const isActive = spot.id === activeSpotId;
       // Pins stay out of the Tab order, since the list of stops holds every
       // place on the map and is the keyboard path to each one.
       const marker = L.marker(spot.coords, {
-        icon: pinIcon(L, color, isActive),
-        title: spot.name,
+        icon: pinIcon(L, curator, isActive),
+        title: `${spot.name} (${getPlaceCuratorNames(spot)})`,
         keyboard: false,
       }).addTo(group);
       marker.bindPopup(
@@ -197,16 +198,19 @@ export function FoodMapLeaflet({
   }
 
   return (
-    <div style={{ position: "relative" }}>
-      <div
-        ref={containerRef}
-        className="fm-map c97-basemap"
-        role="application"
-        aria-label="Map of recommended food spots"
-      />
-      {status === "loading" && (
-        <div className="fm-map-loading">Loading map…</div>
-      )}
-    </div>
+    <>
+      <p className="fm-touch-note">Use two fingers to move the map.</p>
+      <div style={{ position: "relative" }}>
+        <div
+          ref={containerRef}
+          className="fm-map c97-basemap"
+          role="application"
+          aria-label="Map of recommended food spots"
+        />
+        {status === "loading" && (
+          <div className="fm-map-loading">Loading map…</div>
+        )}
+      </div>
+    </>
   );
 }

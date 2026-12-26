@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
+import {
+  useLocalStoragePersistenceStatus,
+  useLocalStorageString,
+} from "@/hooks/useLocalStorageString";
 import { readBrowserStorageString } from "@/lib/browserStorage";
 import {
   buildMBAApplicationsCsv,
@@ -54,10 +57,34 @@ type MBAApplicationUpdate = Partial<
   >;
 };
 
+/**
+ * The applications the browser itself holds. A refused save leaves that copy as
+ * it was, while the shared reader answers from memory.
+ */
+function readSavedApplications(): MBATrackedApplication[] {
+  try {
+    return parseMBAApplications(window.localStorage.getItem(MBA_APPLICATIONS_STORAGE_KEY));
+  } catch {
+    // Blocked storage holds nothing.
+    return [];
+  }
+}
+
+// Removed here and still in the browser's copy, because the save was refused.
+const unsavedRemovals = new Set<string>();
+
 function commitApplications(updater: (current: MBATrackedApplication[]) => MBATrackedApplication[]) {
-  const current = loadMBAApplications();
-  const next = updater(current);
-  saveMBAApplications(next);
+  const { value, persistenceStatus } = readBrowserStorageString(MBA_APPLICATIONS_STORAGE_KEY);
+  const current = parseMBAApplications(value);
+  let next = updater(current);
+  const nextIds = new Set(next.map((application) => application.id));
+  for (const { id } of current) if (!nextIds.has(id)) unsavedRemovals.add(id);
+  if (persistenceStatus === "memory-only") {
+    // Another tab can have saved since the refusal, so its applications are kept.
+    const saved = readSavedApplications().filter(({ id }) => !unsavedRemovals.has(id));
+    next = mergeMBAApplications(next, saved);
+  }
+  if (saveMBAApplications(next)) unsavedRemovals.clear();
   return next;
 }
 
@@ -77,6 +104,17 @@ export function useMBAApplications() {
     () => applications.filter(visibleApplication),
     [applications]
   );
+  const storageStatus = useLocalStoragePersistenceStatus(MBA_APPLICATIONS_STORAGE_KEY);
+  // The applications a reload would lose or take back to an earlier version.
+  const unsavedIds = useMemo(() => {
+    if (storageStatus === "persistent") return new Set<string>();
+    const saved = new Map(readSavedApplications().map(({ id, updatedAt }) => [id, updatedAt]));
+    return new Set(
+      applications
+        .filter((application) => saved.get(application.id) !== application.updatedAt)
+        .map((application) => application.id)
+    );
+  }, [applications, storageStatus]);
 
   const getApplicationForJob = useCallback(
     (job: MBAJob) => findApplicationForJob(applications, job),
@@ -148,12 +186,15 @@ export function useMBAApplications() {
     return created;
   }, []);
 
+  /** False when the application is gone, as when another tab deleted it, so nothing was saved. */
   const updateApplication = useCallback(
-    (id: string, updates: MBAApplicationUpdate) => {
+    (id: string, updates: MBAApplicationUpdate): boolean => {
+      let found = false;
       commitApplications((current) =>
         current.map((application) => {
           if (application.id !== id) return application;
 
+          found = true;
           const now = new Date();
           const timestamp = now.toISOString();
           const status = updates.status ?? application.status;
@@ -187,6 +228,7 @@ export function useMBAApplications() {
           };
         })
       );
+      return found;
     },
     []
   );
@@ -222,12 +264,7 @@ export function useMBAApplications() {
       return { imported: 0, total: applications.length };
     }
 
-    let total = applications.length;
-    commitApplications((current) => {
-      const merged = mergeMBAApplications(current, incoming);
-      total = merged.length;
-      return merged;
-    });
+    const total = commitApplications((current) => mergeMBAApplications(current, incoming)).length;
     return { imported: incoming.length, total };
   }, [applications.length]);
 
@@ -242,6 +279,8 @@ export function useMBAApplications() {
   return {
     applications,
     activeApplications,
+    unsavedIds,
+    storageStatus,
     getApplicationForJob,
     trackJob,
     addManualApplication,

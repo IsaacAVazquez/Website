@@ -79,6 +79,19 @@ function change(element: HTMLElement, value: string) {
   fireEvent.change(element, { target: { value } });
 }
 
+function saveInAnotherTab(trips: Trip[]) {
+  const payload = JSON.stringify(trips);
+  window.localStorage.setItem(TRAVEL_PLANNER_STORAGE_KEY, payload);
+  act(() => {
+    window.dispatchEvent(new StorageEvent("storage", { key: TRAVEL_PLANNER_STORAGE_KEY, newValue: payload }));
+  });
+}
+
+const titleOf = (form: HTMLFormElement) => within(form).getByRole("textbox", { name: "Title" });
+const pressIn = (form: HTMLFormElement, name: string) => fireEvent.click(within(form).getByRole("button", { name }));
+const edit = (row: string) =>
+  fireEvent.click(within(screen.getByText(row).closest("li") as HTMLElement).getByRole("button", { name: "Edit" }));
+
 describe("TravelPlannerClient", () => {
   beforeEach(() => {
     jest.useFakeTimers({ now: BASE });
@@ -378,12 +391,155 @@ describe("TravelPlannerClient", () => {
     expect(within(itinerary()).getByRole("button", { name: "Delete Lunch" })).toHaveFocus();
     expect(within(itinerary()).queryByRole("button", { name: "Keep it" })).toBeNull();
 
-    // Arming an entry disarms the stop, since one delete is armed at a time.
-    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Lunch" }));
+    // The second half of a double click lands on the confirm button, and it only asks.
     fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Arrival" }));
-    expect(within(itinerary()).queryByRole("button", { name: "Confirm delete Lunch" })).toBeNull();
-    expect(within(journal()).getByRole("button", { name: "Confirm delete journal entry Arrival" })).toHaveTextContent("Confirm delete");
+    const confirm = within(journal()).getByRole("button", { name: "Confirm delete journal entry Arrival" });
+    expect(confirm).toHaveTextContent("Confirm delete");
+    fireEvent.click(confirm, { detail: 2 });
     expect(stored()[0].journal).toHaveLength(2);
+  });
+
+  it("keeps the typing when the stop or entry being edited was deleted in another tab", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    edit("Lunch");
+    change(titleOf(stopForm()), "Long lunch");
+    edit("Arrival");
+    change(titleOf(journalForm()), "Late arrival");
+    saveInAnotherTab([
+      { ...LISBON, activities: LISBON.activities.filter((stop) => stop.id !== "act-lunch"), journal: LISBON.journal.slice(1) },
+    ]);
+
+    pressIn(stopForm(), "Save stop");
+    // Under the heading, which has the focus, so the line is on the screen.
+    expect(stopForm().firstElementChild).toBe(within(stopForm()).getByRole("alert"));
+    expect(within(stopForm()).getByRole("alert")).toHaveTextContent("This stop is no longer in the trip");
+    expect(screen.queryByText("Updated Long lunch.")).toBeNull();
+    expect(titleOf(stopForm())).toHaveValue("Long lunch");
+    // Neither a second Enter nor the second half of a double click puts it back before the line is read.
+    expect(within(itinerary()).getByText("Add stop", { selector: "p" })).toHaveFocus();
+    fireEvent.click(within(stopForm()).getByRole("button", { name: "Add stop" }), { detail: 2 });
+    expect(stored()[0].activities).toHaveLength(2);
+    pressIn(stopForm(), "Add stop");
+    expect(stored()[0].activities.map((stop) => stop.title)).toEqual(["Museum", "Walk", "Long lunch"]);
+    expect(within(stopForm()).queryByRole("alert")).toBeNull();
+
+    pressIn(journalForm(), "Save entry");
+    expect(within(journalForm()).getByRole("alert")).toHaveTextContent("This entry is no longer in the journal");
+    expect(titleOf(journalForm())).toHaveValue("Late arrival");
+    expect(within(journal()).getByText("Journal entry", { selector: "p" })).toHaveFocus();
+    pressIn(journalForm(), "Add entry");
+    expect(stored()[0].journal.map((entry) => entry.title)).toEqual(["Tram 28", "Late arrival"]);
+  });
+
+  it("keeps the form under a deleted stop's own day, and drops the typing on Cancel", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    edit("Walk");
+    change(titleOf(stopForm()), "Long walk");
+    saveInAnotherTab([{ ...LISBON, activities: LISBON.activities.slice(0, 2) }]);
+    pressIn(stopForm(), "Save stop");
+    pressIn(stopForm(), "Cancel");
+    expect(titleOf(stopForm())).toHaveValue("");
+    expect(within(stopForm()).queryByRole("alert")).toBeNull();
+    expect(within(stopForm()).getByLabelText("Date")).toHaveValue(dayKey(1));
+  });
+
+  it("keeps another tab's change to a field that wasn't touched here", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    edit("Museum");
+    change(titleOf(stopForm()), "Tile museum");
+    edit("Arrival");
+    change(titleOf(journalForm()), "Late arrival");
+    saveInAnotherTab([
+      {
+        ...LISBON,
+        activities: LISBON.activities.map((stop) => (stop.id === "act-museum" ? { ...stop, notes: "Closed Mondays" } : stop)),
+        journal: LISBON.journal.map((entry) => (entry.id === "jrn-a" ? { ...entry, body: "Longer flight." } : entry)),
+      },
+    ]);
+    pressIn(stopForm(), "Save stop");
+    pressIn(journalForm(), "Save entry");
+    expect(stored()[0].activities[0]).toMatchObject({ title: "Tile museum", notes: "Closed Mondays" });
+    expect(stored()[0].journal[0]).toMatchObject({ title: "Late arrival", body: "Longer flight." });
+  });
+
+  it("gives an unsaved stop back, under its own day, once the stop opened over it is done", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    change(titleOf(stopForm()), "Fado");
+    edit("Walk");
+    expect(titleOf(stopForm())).toHaveValue("Walk");
+    expect(within(itinerary()).getByText(/^The stop you were typing comes back/)).toBeInTheDocument();
+    // Pressing Edit on the stop that is already open keeps what was typed in it.
+    change(titleOf(stopForm()), "Long walk");
+    edit("Walk");
+    expect(titleOf(stopForm())).toHaveValue("Long walk");
+
+    // A changed edit waits its turn too, and the last one set aside comes back first.
+    edit("Museum");
+    pressIn(stopForm(), "Cancel");
+    expect(titleOf(stopForm())).toHaveValue("Long walk");
+    pressIn(stopForm(), "Save stop");
+    expect(stored()[0].activities.find((stop) => stop.id === "act-walk")?.title).toBe("Long walk");
+    expect(titleOf(stopForm())).toHaveValue("Fado");
+    expect(within(itinerary()).getByText("Add stop", { selector: "p" })).toHaveFocus();
+    expect(within(stopForm()).getByLabelText("Date")).toHaveValue(TODAY);
+    expect(within(itinerary()).queryByText(/^The stop you were typing/)).toBeNull();
+  });
+
+  it("gives a held edit back as a new stop once another trip is open", () => {
+    seed([LISBON, PORTO]);
+    render(<TravelPlannerClient />);
+    edit("Walk");
+    change(titleOf(stopForm()), "Long walk");
+    edit("Lunch");
+    change(screen.getByRole("combobox", { name: "Trip" }), "trip-porto");
+    pressIn(stopForm(), "Cancel");
+    expect(titleOf(stopForm())).toHaveValue("Long walk");
+    // It keeps its day, and the date field asks for one of Porto's before the stop can be saved.
+    const date = () => within(stopForm()).getByLabelText("Date");
+    expect(date()).toHaveValue(dayKey(1));
+    change(date(), dayKey(11));
+    pressIn(stopForm(), "Add stop");
+    expect(within(stopForm()).queryByRole("alert")).toBeNull();
+    expect(date()).toHaveValue(dayKey(10));
+    expect(stored().find((trip) => trip.id === "trip-lisbon")?.activities).toHaveLength(LISBON.activities.length);
+  });
+
+  it("gives an unsaved journal entry back once the entry opened over it is done", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    change(within(journalForm()).getByRole("textbox", { name: "Notes" }), "A page about the tiles.");
+    const title = titleOf(journalForm()) as HTMLInputElement;
+    let titleOnFocus = "";
+    title.addEventListener("focus", () => { titleOnFocus = title.value; });
+    edit("Tram 28");
+    // A screen reader reads the field as focus lands, so it holds the entry by then.
+    expect(titleOnFocus).toBe("Tram 28");
+    expect(within(journal()).getByText(/^The entry you were typing comes back/)).toBeInTheDocument();
+    pressIn(journalForm(), "Cancel");
+    expect(within(journalForm()).getByRole("textbox", { name: "Notes" })).toHaveValue("A page about the tiles.");
+    expect(within(journal()).getByText("Journal entry", { selector: "p" })).toHaveFocus();
+  });
+
+  it("moves focus to a control that stays when Cancel goes away", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    const press = (button: HTMLElement) => {
+      button.focus();
+      fireEvent.click(button);
+    };
+    edit("Lunch");
+    press(within(stopForm()).getByRole("button", { name: "Cancel" }));
+    expect(within(stopForm()).getByRole("button", { name: "Add stop" })).toHaveFocus();
+    edit("Arrival");
+    press(within(journalForm()).getByRole("button", { name: "Cancel" }));
+    expect(within(journalForm()).getByRole("button", { name: "Add entry" })).toHaveFocus();
+    fireEvent.click(within(manage()).getByRole("button", { name: "New trip" }));
+    press(within(screen.getByRole("form", { name: "Create a new trip" })).getByRole("button", { name: "Cancel" }));
+    expect(within(manage()).getByRole("button", { name: "New trip" })).toHaveFocus();
   });
 
   it("moves focus to the new trip's destination after a save and to a nearby control after a delete", () => {
@@ -482,7 +638,8 @@ describe("TravelPlannerClient", () => {
     expect(stored()).toHaveLength(2);
 
     fireEvent.click(within(manage()).getByRole("button", { name: "Delete trip" }));
-    fireEvent.click(within(manage()).getByRole("button", { name: "Confirm delete" }));
+    fireEvent.click(within(manage()).getByRole("button", { name: "Confirm delete trip" }));
+    act(() => jest.runOnlyPendingTimers());
     expect(stored().map((trip) => trip.id)).toEqual(["trip-porto"]);
     expect(within(manage()).getByRole("button", { name: "New trip" })).toHaveFocus();
     expect(within(manage()).getByText("Porto (active)")).toBeInTheDocument();
@@ -498,7 +655,7 @@ describe("TravelPlannerClient", () => {
     render(<TravelPlannerClient />);
 
     fireEvent.click(within(manage()).getByRole("button", { name: "Delete trip" }));
-    fireEvent.click(within(manage()).getByRole("button", { name: "Confirm delete" }));
+    fireEvent.click(within(manage()).getByRole("button", { name: "Confirm delete trip" }));
     act(() => frames.forEach((frame) => frame(0)));
 
     expect(stored()).toEqual([]);
@@ -572,6 +729,27 @@ describe("TravelPlannerClient", () => {
     expect(start).toHaveValue(dayKey(5));
   });
 
+  it("keeps the trip's name when the field is left blank, and saves nothing for a field that wasn't changed", () => {
+    seed([LISBON]);
+    render(<TravelPlannerClient />);
+    const details = within(manage()).getByRole("spinbutton", { name: /Budget/ }).closest(".tp-details") as HTMLElement;
+    const name = within(details).getByRole("textbox", { name: "Trip name" });
+    change(name, "   ");
+    fireEvent.blur(name);
+    expect(name).toHaveValue("Lisbon weekend");
+    expect(within(details).getByRole("status")).toHaveTextContent("A trip needs a name, so this one is still Lisbon weekend.");
+    change(name, "Lisbon in June");
+    expect(within(details).getByRole("status")).toBeEmptyDOMElement();
+    fireEvent.blur(name);
+    expect(stored()[0].name).toBe("Lisbon in June");
+
+    // Passing through a field puts no older value over what another tab saved.
+    window.localStorage.setItem(TRAVEL_PLANNER_STORAGE_KEY, JSON.stringify([{ ...LISBON, destination: "Porto" }]));
+    for (const field of within(details).getAllByRole("textbox")) fireEvent.blur(field);
+    fireEvent.blur(within(details).getByRole("spinbutton", { name: /Budget/ }));
+    expect(stored()[0].destination).toBe("Porto");
+  });
+
   it("picks up a trip saved in another tab", () => {
     render(<TravelPlannerClient />);
     expectFirstVisit();
@@ -589,13 +767,68 @@ describe("TravelPlannerClient", () => {
       throw new DOMException("Quota exceeded", "QuotaExceededError");
     });
     render(<TravelPlannerClient />);
+    const regions = screen.getAllByRole("status");
 
     const form = screen.getByRole("form", { name: "Create a new trip" });
     change(within(form).getByRole("textbox", { name: "Trip name" }), "Offline trip");
     fireEvent.click(within(form).getByRole("button", { name: "Save trip" }));
 
-    expect(screen.getByRole("status")).toHaveTextContent(/browser storage is unavailable/);
+    // The region was in the page before its words were, so the warning is read out.
+    expect(regions).toContain(screen.getByText(/browser storage is unavailable/).closest("[role=status]"));
+    expect(screen.queryByText(/saved in this browser/)).toBeNull();
     expect(within(manage()).getByText("Offline trip (active)")).toBeInTheDocument();
+  });
+
+  it("says each save and delete in one status line that is there from the start", () => {
+    render(<TravelPlannerClient />);
+    const status = document.querySelector('.sr-only[role="status"]') as HTMLElement;
+    expect(status).toBeEmptyDOMElement();
+
+    const first = screen.getByRole("form", { name: "Create a new trip" });
+    change(within(first).getByRole("textbox", { name: "Trip name" }), "Rome");
+    fireEvent.click(within(first).getByRole("button", { name: "Save trip" }));
+    expect(status).toHaveTextContent("Added Rome.");
+
+    const addStop = (title: string) => {
+      change(within(stopForm()).getByRole("textbox", { name: "Title" }), title);
+      fireEvent.click(within(stopForm()).getByRole("button", { name: /^(Add|Save) stop$/ }));
+    };
+    addStop("Colosseum");
+    expect(status).toHaveTextContent(`Added Colosseum to ${formatDayHeading(TODAY)}.`);
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Edit" }));
+    addStop("Forum");
+    expect(status).toHaveTextContent("Updated Forum.");
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Delete Forum" }));
+    fireEvent.click(within(itinerary()).getByRole("button", { name: "Confirm delete Forum" }));
+    expect(status).toHaveTextContent("Deleted Forum.");
+
+    const addEntry = (title: string) => {
+      change(within(journalForm()).getByRole("textbox", { name: "Title" }), title);
+      fireEvent.click(within(journalForm()).getByRole("button", { name: /^(Add|Save) entry$/ }));
+    };
+    addEntry("Rain");
+    expect(status).toHaveTextContent("Added an entry to the journal.");
+    fireEvent.click(within(journal()).getByRole("button", { name: "Edit" }));
+    addEntry("Sun");
+    expect(status).toHaveTextContent("Updated the journal entry.");
+    fireEvent.click(within(journal()).getByRole("button", { name: "Delete journal entry Sun" }));
+    fireEvent.click(within(journal()).getByRole("button", { name: "Confirm delete journal entry Sun" }));
+    expect(status).toHaveTextContent("Deleted the journal entry.");
+
+    fireEvent.click(within(manage()).getByRole("button", { name: "Delete trip" }));
+    fireEvent.click(within(manage()).getByRole("button", { name: "Confirm delete trip" }));
+    expect(status).toHaveTextContent("Deleted Rome.");
+    expect(stored()).toEqual([]);
+  });
+
+  it("marks a trip name of only spaces as invalid, so the browser explains the refused save", () => {
+    render(<TravelPlannerClient />);
+    const name = screen.getByRole("textbox", { name: "Trip name" });
+    change(name, "   ");
+    expect(name).toBeInvalid();
+    expect(name).toHaveAttribute("title", "Type the trip's name");
+    change(name, " Rome ");
+    expect(name).toBeValid();
   });
 
   it("prints no date in the server render, so a browser a day ahead of the server still hydrates", () => {

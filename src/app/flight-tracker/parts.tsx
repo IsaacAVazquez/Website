@@ -38,20 +38,28 @@ export function Needle({ minutes }: { minutes: number | null }) {
   );
 }
 
-/** Loads on a key and drops an answer that a newer key has replaced. */
-export function useLoad<T>(key: string | null, load: (key: string) => Promise<T>): { value: T | null; failed: boolean; loading: boolean } {
-  const [state, setState] = useState<{ key: string | null; value: T | null; failed: boolean }>({ key: null, value: null, failed: false });
+/**
+ * Loads on a key and drops an answer that a newer key has replaced. Raising `attempt` asks
+ * again for the same key, and `failed` stays true until an answer comes back.
+ */
+export function useLoad<T>(key: string | null, load: (key: string) => Promise<T>, attempt = 0): { value: T | null; failed: boolean; loading: boolean } {
+  const [state, setState] = useState<{ key: string | null; attempt: number; value: T | null; failed: boolean }>({ key: null, attempt, value: null, failed: false });
   useEffect(() => {
     if (!key) return;
     let live = true;
     load(key).then(
-      (value) => live && setState({ key, value, failed: false }),
-      () => live && setState({ key, value: null, failed: true }),
+      (value) => live && setState({ key, attempt, value, failed: false }),
+      // An answer already on the page stays when asking again fails.
+      () => live && setState((last) => (last.key === key && last.value !== null ? last : { key, attempt, value: null, failed: true })),
     );
     return () => { live = false; };
-  }, [key, load]);
+  }, [key, load, attempt]);
   const current = key !== null && state.key === key;
-  return { value: current ? state.value : null, failed: current && state.failed, loading: key !== null && !current };
+  return {
+    value: current ? state.value : null,
+    failed: current && state.failed,
+    loading: key !== null && (!current || (state.failed && state.attempt !== attempt)),
+  };
 }
 
 const optionText = (airport: Airport) => `${airport.code} ${airport.city || airport.name}`;

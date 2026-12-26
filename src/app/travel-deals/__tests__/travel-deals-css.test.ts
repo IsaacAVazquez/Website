@@ -11,6 +11,10 @@ function rule(selector: string): string {
 }
 
 describe("travel-deals.css", () => {
+  it("wraps a quote's name in the line that says it was loaded or saved", () => {
+    expect(rule('.td-root .project-workflow > [role="status"]')).toMatch(/overflow-wrap:\s*anywhere/);
+  });
+
   it("leaves the disclosure summaries as list items, so each keeps its marker", () => {
     // The triangle only draws on a list-item box, and the sheet draws no chevron in its place.
     const summary = rule(".td-disclose summary");
@@ -33,7 +37,7 @@ describe("travel-deals.css", () => {
 
   it("lets the budget table's notes give way, so the table stays inside its column on a phone", () => {
     expect(rule(".td-table td:last-child")).toMatch(/overflow-wrap:\s*anywhere/);
-    const narrow = css.slice(css.indexOf("@media screen and (max-width: 359px)"));
+    const narrow = css.slice(css.indexOf("@media screen and (max-width: 22.4375em)"));
     expect(narrow).toMatch(/\.td-root \.td-table td\s*\{\s*padding-inline:\s*var\(--c97-sp-1\)/);
   });
 });

@@ -37,7 +37,7 @@ describe("FoodMapPage", () => {
       })
     ).toBeVisible();
     expect(
-      screen.getByText(/Pins are colored by who recommends them\./i)
+      screen.getByText(/Pins are colored by who recommends them and carry the same curator's initial\./i)
     ).toBeVisible();
   });
 });

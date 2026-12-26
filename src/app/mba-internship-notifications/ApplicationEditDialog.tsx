@@ -1,9 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type InputHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
+import { flushSync } from "react-dom";
 import { X } from "lucide-react";
 import { useModal } from "@/hooks/useModal";
+import { isSecondPress } from "@/lib/doublePress";
 import {
+  cleanRelativePath,
+  cleanUrl,
+  MAX_NOTES_LENGTH,
+  MAX_TEXT_LENGTH,
   MBA_APPLICATION_PRIORITIES,
   MBA_APPLICATION_PRIORITY_LABELS,
   MBA_APPLICATION_STATUSES,
@@ -38,6 +51,13 @@ function FormField({
   );
 }
 
+/** The fields a save has to be able to read, and what to say beside the label when it can't. */
+const CHECKED_FIELDS = {
+  applyUrl: { read: cleanUrl, problem: "isn’t a web address" },
+  sourceUrl: { read: cleanUrl, problem: "isn’t a web address" },
+  materialsDir: { read: cleanRelativePath, problem: "must look like private/job-search/roles/acme" },
+};
+
 export default function ApplicationEditDialog({
   isOpen,
   application,
@@ -47,13 +67,21 @@ export default function ApplicationEditDialog({
   isOpen: boolean;
   application: MBATrackedApplication | null;
   onClose: () => void;
-  onSave: (form: ApplicationFormState, application: MBATrackedApplication | null) => void;
+  /** False when the application is gone, so the edit had nowhere to go. */
+  onSave: (form: ApplicationFormState, application: MBATrackedApplication | null) => boolean;
 }) {
   const [form, setForm] = useState<ApplicationFormState>(() =>
     getApplicationFormState(application)
   );
+  // A half-typed address isn't called wrong until its field is left or Save is pressed.
+  const [typing, setTyping] = useState<keyof typeof CHECKED_FIELDS | null>(null);
+  // Another tab deleted the application, so what's typed here is a new one.
+  const [gone, setGone] = useState(false);
+  const goneRef = useRef<HTMLParagraphElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
+  // Text selected in a field with a drag that ends out here isn't a press on the backdrop.
+  const pressedBackdrop = useRef(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -67,13 +95,66 @@ export default function ApplicationEditDialog({
 
   const canSave = form.companyName.trim() && form.title.trim();
 
+  function save(event: MouseEvent<HTMLButtonElement>) {
+    // The second half of a double click would add what the first has just said is gone.
+    if (isSecondPress(event)) return;
+    flushSync(() => setTyping(null));
+    const unread = dialogRef.current?.querySelector<HTMLElement>("[aria-invalid]");
+    if (unread) {
+      unread.focus();
+      // Focus alone can leave the words above the field out of sight.
+      unread.parentElement?.scrollIntoView?.({ block: "nearest" });
+      return;
+    }
+    if (onSave(form, gone ? null : application)) return;
+    flushSync(() => setGone(true));
+    goneRef.current?.focus();
+  }
+
+  // The problem prints on the label's own row, so it moves nothing below it unless larger text wraps it.
+  function checkedField(
+    key: keyof typeof CHECKED_FIELDS,
+    label: string,
+    input: InputHTMLAttributes<HTMLInputElement>
+  ) {
+    const { read, problem } = CHECKED_FIELDS[key];
+    const id = `application-dialog-${key}`;
+    const isBad = key !== typing && form[key].trim() !== "" && !read(form[key]);
+    return (
+      <div className="relative grid" style={{ gap: "var(--c97-sp-1)", scrollMarginTop: "var(--c97-sp-2)" }}>
+        <div className="flex flex-wrap items-center" style={{ columnGap: "0.25em" }}>
+          <label htmlFor={id} className="mba-refine-label" style={{ paddingTop: 0 }}>{label}</label>
+          <span id={`${id}-problem`} role="status" className="mba-error">
+            {isBad && <><span className="sr-only">{label} </span>{problem}</>}
+          </span>
+        </div>
+        <input
+          {...input}
+          id={id}
+          value={form[key]}
+          onChange={(event) => {
+            setTyping(key);
+            setForm((current) => ({ ...current, [key]: event.target.value }));
+          }}
+          onBlur={() => setTyping(null)}
+          aria-invalid={isBad || undefined}
+          aria-describedby={isBad ? `${id}-problem` : undefined}
+          className="c97-field"
+        />
+      </div>
+    );
+  }
+
   return (
     <div
       className="fixed inset-0 z-[var(--c97-z-modal)] flex items-center justify-center overflow-y-auto"
       style={{ padding: "var(--c97-sp-2)", background: "var(--c97-scrim)" }}
       role="presentation"
+      onMouseDown={(event) => {
+        pressedBackdrop.current = event.target === event.currentTarget;
+      }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget && pressedBackdrop.current) onClose();
       }}
     >
       <div
@@ -87,7 +168,7 @@ export default function ApplicationEditDialog({
         <div className="flex items-start justify-between" style={{ gap: "var(--c97-sp-2)" }}>
           <div>
             <h2 id="application-dialog-title" className="mba-h2">
-              {application ? "Edit application" : "Add application"}
+              {application && !gone ? "Edit application" : "Add application"}
             </h2>
           </div>
           <button
@@ -110,6 +191,7 @@ export default function ApplicationEditDialog({
                 setForm((current) => ({ ...current, companyName: event.target.value }))
               }
               required
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
             />
           </FormField>
@@ -120,6 +202,7 @@ export default function ApplicationEditDialog({
                 setForm((current) => ({ ...current, title: event.target.value }))
               }
               required
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
             />
           </FormField>
@@ -129,6 +212,7 @@ export default function ApplicationEditDialog({
               onChange={(event) =>
                 setForm((current) => ({ ...current, location: event.target.value }))
               }
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
             />
           </FormField>
@@ -138,29 +222,12 @@ export default function ApplicationEditDialog({
               onChange={(event) =>
                 setForm((current) => ({ ...current, department: event.target.value }))
               }
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
             />
           </FormField>
-          <FormField label="Application URL">
-            <input
-              value={form.applyUrl}
-              onChange={(event) =>
-                setForm((current) => ({ ...current, applyUrl: event.target.value }))
-              }
-              className="c97-field"
-              inputMode="url"
-            />
-          </FormField>
-          <FormField label="Source URL">
-            <input
-              value={form.sourceUrl}
-              onChange={(event) =>
-                setForm((current) => ({ ...current, sourceUrl: event.target.value }))
-              }
-              className="c97-field"
-              inputMode="url"
-            />
-          </FormField>
+          {checkedField("applyUrl", "Application URL", { inputMode: "url" })}
+          {checkedField("sourceUrl", "Source URL", { inputMode: "url" })}
           <FormField label="Status">
             <select
               value={form.status}
@@ -223,6 +290,7 @@ export default function ApplicationEditDialog({
               onChange={(event) =>
                 setForm((current) => ({ ...current, contact: event.target.value }))
               }
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
             />
           </FormField>
@@ -232,6 +300,7 @@ export default function ApplicationEditDialog({
               onChange={(event) =>
                 setForm((current) => ({ ...current, appliedVia: event.target.value }))
               }
+              maxLength={MAX_TEXT_LENGTH}
               className="c97-field"
               placeholder="Referral, portal, recruiter…"
             />
@@ -250,16 +319,7 @@ export default function ApplicationEditDialog({
               inputMode="numeric"
             />
           </FormField>
-          <FormField label="Materials folder">
-            <input
-              value={form.materialsDir}
-              onChange={(event) =>
-                setForm((current) => ({ ...current, materialsDir: event.target.value }))
-              }
-              className="c97-field"
-              placeholder="private/job-search/roles/…"
-            />
-          </FormField>
+          {checkedField("materialsDir", "Materials folder", { placeholder: "private/job-search/roles/…" })}
           <div className="sm:col-span-2">
             <FormField label="Fit rationale">
               <textarea
@@ -267,10 +327,17 @@ export default function ApplicationEditDialog({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, fitRationale: event.target.value }))
                 }
+                maxLength={MAX_NOTES_LENGTH}
                 rows={4}
                 className="c97-field resize-y"
               />
             </FormField>
+            {/* The page keeps a rationale only beside a score, so say so before Save drops the text. */}
+            <p className="mba-small mba-live" role="status" style={{ marginTop: "var(--c97-sp-1)" }}>
+              {form.fitRationale.trim() && !form.fitScore.trim()
+                ? "Add a fit score to keep this rationale"
+                : ""}
+            </p>
           </div>
           <div className="sm:col-span-2">
             <FormField label="Notes">
@@ -279,12 +346,25 @@ export default function ApplicationEditDialog({
                 onChange={(event) =>
                   setForm((current) => ({ ...current, notes: event.target.value }))
                 }
+                maxLength={MAX_NOTES_LENGTH}
                 className="c97-field min-h-28 resize-y"
               />
             </FormField>
           </div>
         </div>
 
+        {gone && (
+          <p
+            ref={goneRef}
+            role="alert"
+            tabIndex={-1}
+            className="mba-error"
+            style={{ marginTop: "var(--c97-sp-2)" }}
+          >
+            This application is no longer in the pipeline, so the edit wasn&rsquo;t saved. What you
+            typed is still here to add as a new one.
+          </p>
+        )}
         <div className="flex flex-wrap justify-end" style={{ marginTop: "var(--c97-sp-3)", gap: "var(--c97-sp-2)" }}>
           <button type="button" onClick={onClose} className="c97-btn-ghost">
             Cancel
@@ -296,7 +376,9 @@ export default function ApplicationEditDialog({
           )}
           <button
             type="button"
-            onClick={() => onSave(form, application)}
+            // The press leaves focus in the field, so a problem that wraps can't move Save out from under it.
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={save}
             disabled={!canSave}
             aria-describedby={canSave ? undefined : "application-dialog-hint"}
             className="c97-btn"

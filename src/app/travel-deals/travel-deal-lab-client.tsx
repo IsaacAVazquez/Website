@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useClientNow } from "@/hooks/useClientNow";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { StorageNotice } from "@/components/StorageNotice";
 import {
   DEAL_TACTICS,
   DESTINATION_REGIONS,
@@ -170,7 +171,7 @@ function RatingChip({ tone, label }: { tone: "positive" | "negative" | null; lab
 
 export function TravelDealLabClient() {
   // Each edit is applied to the latest save, so another tab's change is kept.
-  const { value: state, update: updateState } = useBrowserRecord(STORAGE_KEY, parseState);
+  const { value: state, update: updateState, status: storage } = useBrowserRecord(STORAGE_KEY, parseState);
 
   const [showAllTactics, setShowAllTactics] = useState(false);
   const quotedFare = state.quotedFare;
@@ -279,7 +280,10 @@ export function TravelDealLabClient() {
               onChange={(travelers) => updateTrip({ travelers })}
             />
 
-            <p className="td-note">Your trip, fare, and budget are saved in this browser.</p>
+            {storage === "memory-only" ? null : (
+              <p className="td-note">Your trip, fare, and budget are saved in this browser.</p>
+            )}
+            <StorageNotice status={storage} className="td-note" />
           </div>
 
           <section className="td-result" aria-label="Fare check">
