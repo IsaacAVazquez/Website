@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 33.68,
-      "marketCap": 130940040000,
-      "psRatio": 4.09,
-      "pbRatio": 6.24,
-      "pegRatio": 4.9
+      "ttmPe": 33.51,
+      "marketCap": 130256280000,
+      "psRatio": 4.07,
+      "pbRatio": 6.21,
+      "pegRatio": 4.88
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5431,40 +5431,16 @@
     },
     "wacc": {
       "wacc": 12.18,
-      "costOfEquity": 14.01,
+      "costOfEquity": 14.02,
       "costOfDebt": 0.95,
       "taxRate": 21,
-      "beta": 1.1458,
-      "marketCap": 130940040000
+      "beta": 1.1473,
+      "marketCap": 130256280000
     },
     "beta": {
-      "beta5y": 1.1458
+      "beta5y": 1.1473
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 315.68,
-        "high": 320.71,
-        "low": 315.45,
-        "close": 317.8,
-        "volume": 7357000
-      },
-      {
-        "date": "2025-12-22",
-        "open": 322.61,
-        "high": 322.77,
-        "low": 318.27,
-        "close": 320.39,
-        "volume": 2080400
-      },
-      {
-        "date": "2025-12-23",
-        "open": 319.66,
-        "high": 324.21,
-        "low": 319.2,
-        "close": 322.81,
-        "volume": 2196900
-      },
       {
         "date": "2025-12-24",
         "open": 323.42,
@@ -7456,6 +7432,30 @@
         "low": 334.94,
         "close": 337.04,
         "volume": 2022200
+      },
+      {
+        "date": "2026-12-22",
+        "open": 326.92,
+        "high": 332.32,
+        "low": 323.01,
+        "close": 329.44,
+        "volume": 2713200
+      },
+      {
+        "date": "2026-12-23",
+        "open": 330,
+        "high": 335.89,
+        "low": 327.48,
+        "close": 335.89,
+        "volume": 1719200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 335.32,
+        "high": 336.81,
+        "low": 334.12,
+        "close": 335.28,
+        "volume": 596100
       }
     ],
     "news": [
@@ -7492,19 +7492,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
-        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-03",
-        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2532544e-b84d-3cd4-8c6d-d91282a2b05a",
         "title": "Eaton Corp PLC (ETN) Q1 2025 Earnings Call Highlights: Record Revenue and Raised Growth Outlook",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/news/eaton-corp-plc-etn-q1-070710850.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
+        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-03",
+        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
         "type": "STORY"
       },
       {
@@ -7601,18 +7601,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.68,
-        "industryAvg": 26.19
+        "value": 33.51,
+        "industryAvg": 26.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.09,
-        "industryAvg": 3.17
+        "value": 4.07,
+        "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.24,
-        "industryAvg": 5.71
+        "value": 6.21,
+        "industryAvg": 5.87
       },
       {
         "metric": "ROE",

@@ -1,11 +1,14 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
-    }
+      "price": "2026-12-24"
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 10.24,
-      "marketCap": 81981960000,
-      "psRatio": 2.71,
-      "pbRatio": 1.23,
-      "pegRatio": 0.97
+      "ttmPe": 10.42,
+      "marketCap": 83446480000,
+      "psRatio": 2.76,
+      "pbRatio": 1.26,
+      "pegRatio": 0.99
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5831,40 +5834,16 @@
     },
     "wacc": {
       "wacc": 8.63,
-      "costOfEquity": 13.13,
+      "costOfEquity": 13.05,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0326,
-      "marketCap": 81981960000
+      "beta": 1.0232,
+      "marketCap": 83446480000
     },
     "beta": {
-      "beta5y": 1.0326
+      "beta5y": 1.0232
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 53.89,
-        "high": 54.25,
-        "low": 53.75,
-        "close": 54.16,
-        "volume": 24506700
-      },
-      {
-        "date": "2025-12-22",
-        "open": 54.11,
-        "high": 54.9,
-        "low": 54.05,
-        "close": 54.87,
-        "volume": 7654100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 54.91,
-        "high": 55.13,
-        "low": 54.47,
-        "close": 54.49,
-        "volume": 6205900
-      },
       {
         "date": "2025-12-24",
         "open": 54.65,
@@ -7856,6 +7835,30 @@
         "low": 52.14,
         "close": 52.62,
         "volume": 12279100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 52.77,
+        "high": 52.86,
+        "low": 52.41,
+        "close": 52.72,
+        "volume": 8567600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 52.99,
+        "high": 53.03,
+        "low": 52.63,
+        "close": 52.99,
+        "volume": 5425700
+      },
+      {
+        "date": "2026-12-24",
+        "open": 53.22,
+        "high": 53.64,
+        "low": 52.98,
+        "close": 53.56,
+        "volume": 2946600
       }
     ],
     "news": [
@@ -7876,19 +7879,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
-        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d119e81-aafb-368f-9975-7bef99a50a08",
         "title": "Bank Honored for Financial Literacy, Support to High School for Teen Moms",
         "publisher": "ACCESS Newswire",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/bank-honored-financial-literacy-support-140000123.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
+        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
         "type": "STORY"
       },
       {

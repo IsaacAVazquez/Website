@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 145.12,
-      "marketCap": 498791037120,
-      "psRatio": 68.44,
-      "pbRatio": 44.42,
-      "pegRatio": 1.06
+      "ttmPe": 145.9,
+      "marketCap": 501489288480,
+      "psRatio": 68.81,
+      "pbRatio": 44.66,
+      "pegRatio": 1.07
     },
     "profitability": {
       "roe": 10.74,
@@ -5301,41 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.18,
-      "costOfEquity": 18.19,
+      "wacc": 18.310000000000002,
+      "costOfEquity": 18.32,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6781,
-      "marketCap": 498791037120
+      "beta": 1.6964,
+      "marketCap": 501489288480
     },
     "beta": {
-      "beta5y": 1.6781
+      "beta5y": 1.6964
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 186.74,
-        "high": 195,
-        "low": 186.73,
-        "close": 193.38,
-        "volume": 76929400
-      },
-      {
-        "date": "2025-12-22",
-        "open": 195.04,
-        "high": 198.88,
-        "low": 192.43,
-        "close": 193.98,
-        "volume": 36686000
-      },
-      {
-        "date": "2025-12-23",
-        "open": 192.825,
-        "high": 195.37,
-        "low": 191.735,
-        "close": 194.13,
-        "volume": 24041000
-      },
       {
         "date": "2025-12-24",
         "open": 193.16,
@@ -7327,15 +7303,39 @@
         "low": 204.71,
         "close": 207.04,
         "volume": 21479900
+      },
+      {
+        "date": "2026-12-22",
+        "open": 203.96,
+        "high": 206.25,
+        "low": 202,
+        "close": 205.75,
+        "volume": 18902500
+      },
+      {
+        "date": "2026-12-23",
+        "open": 205.585,
+        "high": 208.53,
+        "low": 203.33,
+        "close": 207.83,
+        "volume": 18211400
+      },
+      {
+        "date": "2026-12-24",
+        "open": 207.9,
+        "high": 209.55,
+        "low": 206.94,
+        "close": 208.16,
+        "volume": 7639900
       }
     ],
     "news": [
       {
-        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
-        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
-        "publisher": "GuruFocus.com",
+        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
+        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
+        "publisher": "MT Newswires",
         "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
+        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
         "type": "STORY"
       },
       {
@@ -7347,11 +7347,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "ffe8bfcd-dec1-3b98-8125-d65c4ffa8e9b",
-        "title": "Palantir Strikes AI Partnerships With Archer Aviation, Databricks",
-        "publisher": "MT Newswires",
+        "uuid": "5af5f21a-c494-3b85-940a-105f80e91ef5",
+        "title": "AI is Taking Over Aviation--And These Two Companies Just Hit the Accelerator",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-03-14",
-        "link": "https://finance.yahoo.com/news/palantir-strikes-ai-partnerships-archer-192210992.html",
+        "link": "https://finance.yahoo.com/news/ai-taking-over-aviation-two-164103071.html",
         "type": "STORY"
       },
       {
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 145.12,
-        "industryAvg": 30.1
+        "value": 145.9,
+        "industryAvg": 30.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 68.44,
-        "industryAvg": 7.19
+        "value": 68.81,
+        "industryAvg": 7.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.42,
-        "industryAvg": 7.75
+        "value": 44.66,
+        "industryAvg": 7.66
       },
       {
         "metric": "ROE",

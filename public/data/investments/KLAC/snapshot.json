@@ -1,10 +1,10 @@
 {
   "symbol": "KLAC",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.0009,
-      "ttmPe": 36.75,
-      "marketCap": 192178780320,
-      "psRatio": 13.25,
-      "pbRatio": 29.46,
-      "pegRatio": 0.93
+      "ttmPe": 34.64,
+      "marketCap": 181147843800,
+      "psRatio": 12.49,
+      "pbRatio": 27.77,
+      "pegRatio": 0.88
     },
     "profitability": {
       "roe": 24.060000000000002,
@@ -6461,41 +6461,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.21,
-      "costOfEquity": 16.68,
+      "wacc": 16.150000000000002,
+      "costOfEquity": 16.650000000000002,
       "costOfDebt": 1.13,
       "taxRate": 15,
-      "beta": 1.4849,
-      "marketCap": 192178780320
+      "beta": 1.4832,
+      "marketCap": 181147843800
     },
     "beta": {
-      "beta5y": 1.4849
+      "beta5y": 1.4832
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 124.001,
-        "high": 126.357,
-        "low": 123.961,
-        "close": 124.567,
-        "volume": 21561000
-      },
-      {
-        "date": "2025-12-22",
-        "open": 127.637,
-        "high": 127.8,
-        "low": 124.989,
-        "close": 126.566,
-        "volume": 6045000
-      },
-      {
-        "date": "2025-12-23",
-        "open": 125.901,
-        "high": 127.209,
-        "low": 125.754,
-        "close": 126.875,
-        "volume": 6007000
-      },
       {
         "date": "2025-12-24",
         "open": 126.938,
@@ -8487,6 +8463,30 @@
         "low": 143.64,
         "close": 147.04,
         "volume": 9163900
+      },
+      {
+        "date": "2026-12-22",
+        "open": 139.09,
+        "high": 139.47,
+        "low": 135.5,
+        "close": 138.4,
+        "volume": 11260100
+      },
+      {
+        "date": "2026-12-23",
+        "open": 136,
+        "high": 141.26,
+        "low": 135.12,
+        "close": 140.57,
+        "volume": 5607300
+      },
+      {
+        "date": "2026-12-24",
+        "open": 139.43,
+        "high": 140.86,
+        "low": 137.18,
+        "close": 138.6,
+        "volume": 3437300
       }
     ],
     "news": [
@@ -8563,11 +8563,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5eeeacf1-26d3-3d4d-a281-9c0a18bbbb13",
-        "title": "KLA Corporation (NASDAQ:KLAC) Posts Better-Than-Expected Sales In Q1, Provides Encouraging Quarterly Revenue Guidance",
-        "publisher": "StockStory",
+        "uuid": "7d244f54-1547-3e57-9402-fe0b6840571f",
+        "title": "KLA Corporation Reports Fiscal 2025 Third Quarter Results; Announces an Increase in the Dividend Level to $1.90 Per Share and a $5 billion Increase in Share Repurchase Authorization",
+        "publisher": "PR Newswire",
         "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/kla-corporation-nasdaq-klac-posts-202749386.html",
+        "link": "https://finance.yahoo.com/news/kla-corporation-reports-fiscal-2025-200500861.html",
         "type": "STORY"
       }
     ],
@@ -8637,18 +8637,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.75,
-        "industryAvg": 9.37
+        "value": 34.64,
+        "industryAvg": 31.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.25,
-        "industryAvg": 1.46
+        "value": 12.49,
+        "industryAvg": 9.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 29.46,
-        "industryAvg": 2.01
+        "value": 27.77,
+        "industryAvg": 13.1
       },
       {
         "metric": "ROE",

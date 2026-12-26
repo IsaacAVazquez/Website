@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 110.8028,
-      "ttmPe": 7.22,
-      "marketCap": 908000000000,
-      "psRatio": 6.82,
-      "pbRatio": 6.56,
+      "ttmPe": 6.86,
+      "marketCap": 862815650000,
+      "psRatio": 6.48,
+      "pbRatio": 6.24,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,41 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.95,
-      "costOfEquity": 24.09,
+      "wacc": 24.01,
+      "costOfEquity": 24.15,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.4292,
-      "marketCap": 908000000000
+      "beta": 2.4411,
+      "marketCap": 862815650000
     },
     "beta": {
-      "beta5y": 2.4292
+      "beta5y": 2.4411
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 251.75,
-        "high": 268.38,
-        "low": 251.75,
-        "close": 265.92,
-        "volume": 62312100
-      },
-      {
-        "date": "2025-12-22",
-        "open": 277.15,
-        "high": 279.99,
-        "low": 268.29,
-        "close": 276.59,
-        "volume": 30961900
-      },
-      {
-        "date": "2025-12-23",
-        "open": 275.92,
-        "high": 281.86,
-        "low": 272.32,
-        "close": 276.27,
-        "volume": 20767600
-      },
       {
         "date": "2025-12-24",
         "open": 278,
@@ -7990,6 +7966,30 @@
         "low": 781.66,
         "close": 800,
         "volume": 29984200
+      },
+      {
+        "date": "2026-12-22",
+        "open": 758.28,
+        "high": 777.4,
+        "low": 747.85,
+        "close": 773.92,
+        "volume": 29367900
+      },
+      {
+        "date": "2026-12-23",
+        "open": 760.97,
+        "high": 778.65,
+        "low": 755.5,
+        "close": 771.03,
+        "volume": 23589100
+      },
+      {
+        "date": "2026-12-24",
+        "open": 765.02,
+        "high": 783.35,
+        "low": 755.28,
+        "close": 760.19,
+        "volume": 15601300
       }
     ],
     "news": [
@@ -8026,19 +8026,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
-        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-06-03",
-        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
         "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
         "publisher": "Zacks",
         "reportDate": "2025-06-03",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-nvidia-103900131.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
+        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-06-03",
+        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
         "type": "STORY"
       },
       {
@@ -8066,11 +8066,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "b4a81ac4-d05c-3f12-9400-520f57e38b19",
-        "title": "Why Micron (MU) is a Top Momentum Stock for the Long-Term",
-        "publisher": "Zacks",
+        "uuid": "afe5011f-cf74-3c69-8069-3feb8d628358",
+        "title": "Micron Technology: Smart Investment or Risky Bet in 2025?",
+        "publisher": "Motley Fool",
         "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/why-micron-mu-top-momentum-135009027.html",
+        "link": "https://finance.yahoo.com/m/afe5011f-cf74-3c69-8069-3feb8d628358/micron-technology%3A-smart.html",
         "type": "STORY"
       }
     ],
@@ -8140,18 +8140,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7.22,
-        "industryAvg": 3.59
+        "value": 6.86,
+        "industryAvg": 18.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.82,
-        "industryAvg": 1.67
+        "value": 6.48,
+        "industryAvg": 9.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.56,
-        "industryAvg": 3.3
+        "value": 6.24,
+        "industryAvg": 8.25
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "SLB",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0536,
-      "ttmPe": 22.28,
-      "marketCap": 67541760000,
-      "psRatio": 1.83,
-      "pbRatio": 2.59,
+      "ttmPe": 22.9,
+      "marketCap": 69416280000,
+      "psRatio": 1.88,
+      "pbRatio": 2.66,
       "pegRatio": 74.83
     },
     "profitability": {
@@ -6211,40 +6211,16 @@
     },
     "wacc": {
       "wacc": 9.8,
-      "costOfEquity": 11.51,
+      "costOfEquity": 11.459999999999999,
       "costOfDebt": 1.04,
       "taxRate": 23,
-      "beta": 0.8271,
-      "marketCap": 67541760000
+      "beta": 0.8194,
+      "marketCap": 69416280000
     },
     "beta": {
-      "beta5y": 0.8271
+      "beta5y": 0.8194
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 38.25,
-        "high": 38.49,
-        "low": 37.98,
-        "close": 38.08,
-        "volume": 22594300
-      },
-      {
-        "date": "2025-12-22",
-        "open": 38.45,
-        "high": 38.87,
-        "low": 38.16,
-        "close": 38.33,
-        "volume": 8495800
-      },
-      {
-        "date": "2025-12-23",
-        "open": 38.49,
-        "high": 38.9,
-        "low": 37.93,
-        "close": 38.2,
-        "volume": 7930300
-      },
       {
         "date": "2025-12-24",
         "open": 38.17,
@@ -8236,6 +8212,30 @@
         "low": 44.84,
         "close": 45.76,
         "volume": 10326600
+      },
+      {
+        "date": "2026-12-22",
+        "open": 46.16,
+        "high": 46.55,
+        "low": 45.96,
+        "close": 46.27,
+        "volume": 8065000
+      },
+      {
+        "date": "2026-12-23",
+        "open": 45.85,
+        "high": 46.5,
+        "low": 45.6,
+        "close": 46.38,
+        "volume": 8671000
+      },
+      {
+        "date": "2026-12-24",
+        "open": 46.2,
+        "high": 47.22,
+        "low": 46.2,
+        "close": 47.03,
+        "volume": 3078800
       }
     ],
     "news": [
@@ -8256,19 +8256,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d7aa2e46-6844-32d4-9e99-1b31a3887eed",
-        "title": "Schlumberger Ltd (SLB) Q1 2025 Earnings Call Highlights: Navigating Challenges with Digital ...",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-04-26",
-        "link": "https://finance.yahoo.com/news/schlumberger-ltd-slb-q1-2025-070452790.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5c32b6d6-4385-3f59-a62f-a5ea8f9b7abc",
         "title": "Why Schlumberger Stock Slumped on Friday",
         "publisher": "Motley Fool",
         "reportDate": "2025-04-26",
         "link": "https://finance.yahoo.com/m/5c32b6d6-4385-3f59-a62f-a5ea8f9b7abc/why-schlumberger-stock.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d7aa2e46-6844-32d4-9e99-1b31a3887eed",
+        "title": "Schlumberger Ltd (SLB) Q1 2025 Earnings Call Highlights: Navigating Challenges with Digital ...",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-04-26",
+        "link": "https://finance.yahoo.com/news/schlumberger-ltd-slb-q1-2025-070452790.html",
         "type": "STORY"
       },
       {
@@ -8296,6 +8296,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "3f5455fd-c3ed-36f7-96d4-3d92d3a83551",
+        "title": "SLB OneSubsea and Subsea7 Awarded EPCI Contract for bp's Ginger Project",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/slb-onesubsea-subsea7-awarded-epci-122700119.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "884696e5-33d7-3d20-8d0c-205e0348294d",
         "title": "Is Schlumberger Limited (SLB) the Most Undervalued Energy Stock to Buy According to Hedge Funds?",
         "publisher": "Insider Monkey",
@@ -8309,14 +8317,6 @@
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/schlumberger-limited-slb-best-falling-220831710.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "3f5455fd-c3ed-36f7-96d4-3d92d3a83551",
-        "title": "SLB OneSubsea and Subsea7 Awarded EPCI Contract for bp's Ginger Project",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/slb-onesubsea-subsea7-awarded-epci-122700119.html",
         "type": "STORY"
       }
     ],
@@ -8386,18 +8386,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.28,
-        "industryAvg": 18.36
+        "value": 22.9,
+        "industryAvg": 18.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.83,
-        "industryAvg": 1.6
+        "value": 1.88,
+        "industryAvg": 1.63
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.59,
-        "industryAvg": 2.3
+        "value": 2.66,
+        "industryAvg": 2.36
       },
       {
         "metric": "ROE",

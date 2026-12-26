@@ -1,10 +1,10 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 22.76,
-      "marketCap": 326904880000,
-      "psRatio": 1.91,
-      "pbRatio": 18.03,
-      "pegRatio": 8.16
+      "ttmPe": 23.1,
+      "marketCap": 331735200000,
+      "psRatio": 1.94,
+      "pbRatio": 18.29,
+      "pegRatio": 8.28
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,41 +5592,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.27,
-      "costOfEquity": 12.08,
+      "wacc": 10.25,
+      "costOfEquity": 12.030000000000001,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.8991,
-      "marketCap": 326904880000
+      "beta": 0.8924,
+      "marketCap": 331735200000
     },
     "beta": {
-      "beta5y": 0.8991
+      "beta5y": 0.8924
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 354.11,
-        "high": 354.11,
-        "low": 344.92,
-        "close": 345,
-        "volume": 12825600
-      },
-      {
-        "date": "2025-12-22",
-        "open": 345.31,
-        "high": 347.9,
-        "low": 343.7,
-        "close": 346.39,
-        "volume": 3523700
-      },
-      {
-        "date": "2025-12-23",
-        "open": 344,
-        "high": 347.5,
-        "low": 341.94,
-        "close": 344.97,
-        "volume": 3873400
-      },
       {
         "date": "2025-12-24",
         "open": 344.34,
@@ -7618,6 +7594,30 @@
         "low": 327.07,
         "close": 327.56,
         "volume": 3626300
+      },
+      {
+        "date": "2026-12-22",
+        "open": 329.98,
+        "high": 331.14,
+        "low": 327.1,
+        "close": 330.44,
+        "volume": 2740400
+      },
+      {
+        "date": "2026-12-23",
+        "open": 332.17,
+        "high": 332.54,
+        "low": 329.77,
+        "close": 331.41,
+        "volume": 2340200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 331.77,
+        "high": 333.23,
+        "low": 330.63,
+        "close": 332.4,
+        "volume": 1090900
       }
     ],
     "news": [
@@ -7686,20 +7686,20 @@
         "type": "STORY"
       },
       {
+        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
+        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
+        "type": "VIDEO"
+      },
+      {
         "uuid": "6de80f5d-3e1e-354a-a33e-7414775e46a2",
         "title": "Jefferies Adjusts Home Depot Price Target to $456 From $461",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/jefferies-adjusts-home-depot-price-155048144.html",
         "type": "STORY"
-      },
-      {
-        "uuid": "908df7b4-4364-3a10-95b0-0287015bc746",
-        "title": "Home Depot & Lowe's, Elon Musk, D-Wave unveils Advantage2",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
-        "type": "VIDEO"
       }
     ],
     "officers": [
@@ -7767,18 +7767,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.76,
-        "industryAvg": 21.33
+        "value": 23.1,
+        "industryAvg": 21.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.91,
-        "industryAvg": 1.69
+        "value": 1.94,
+        "industryAvg": 1.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.03,
-        "industryAvg": 15.53
+        "value": 18.29,
+        "industryAvg": 15.76
       },
       {
         "metric": "ROE",

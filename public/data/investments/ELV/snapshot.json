@@ -1,10 +1,10 @@
 {
   "symbol": "ELV",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.4569,
-      "ttmPe": 15.81,
-      "pegRatio": 0.88,
-      "marketCap": 80132872981,
-      "psRatio": 0.4,
-      "pbRatio": 1.79
+      "ttmPe": 16.52,
+      "pegRatio": 0.92,
+      "marketCap": 83750619667,
+      "psRatio": 0.41,
+      "pbRatio": 1.87
     },
     "profitability": {
       "roe": 3.05,
@@ -5210,41 +5210,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.31,
-      "costOfEquity": 9.78,
+      "wacc": 7.37,
+      "costOfEquity": 9.76,
       "costOfDebt": 1.16,
       "taxRate": 25,
-      "beta": 0.6083,
-      "marketCap": 80132872981
+      "beta": 0.6029,
+      "marketCap": 83750619667
     },
     "beta": {
-      "beta5y": 0.6083
+      "beta5y": 0.6029
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 337.65,
-        "high": 346.61,
-        "low": 337.61,
-        "close": 340.69,
-        "volume": 4158300
-      },
-      {
-        "date": "2025-12-22",
-        "open": 340.69,
-        "high": 346,
-        "low": 339,
-        "close": 344.27,
-        "volume": 1354700
-      },
-      {
-        "date": "2025-12-23",
-        "open": 342.73,
-        "high": 345.33,
-        "low": 341.72,
-        "close": 343.22,
-        "volume": 806400
-      },
       {
         "date": "2025-12-24",
         "open": 344.4,
@@ -7236,6 +7212,30 @@
         "low": 371.24,
         "close": 378.87,
         "volume": 1413500
+      },
+      {
+        "date": "2026-12-22",
+        "open": 382.27,
+        "high": 385.51,
+        "low": 378.12,
+        "close": 380.95,
+        "volume": 1833100
+      },
+      {
+        "date": "2026-12-23",
+        "open": 383.2,
+        "high": 386.18,
+        "low": 382.13,
+        "close": 383.4,
+        "volume": 1659200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 384.76,
+        "high": 390.14,
+        "low": 383,
+        "close": 387.53,
+        "volume": 498900
       }
     ],
     "news": [
@@ -7248,20 +7248,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
-        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
-        "publisher": "The Wall Street Journal",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
         "title": "3 things we've learned from healthcare earnings",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
+        "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
+        "publisher": "The Wall Street Journal",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
+        "type": "STORY"
       },
       {
         "uuid": "695e3470-e670-3ba0-83e2-e8388efd09b2",
@@ -7384,18 +7384,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.81,
-        "industryAvg": 15.8
+        "value": 16.52,
+        "industryAvg": 16.1
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.4,
+        "value": 0.41,
         "industryAvg": 0.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.79,
-        "industryAvg": 2.13
+        "value": 1.87,
+        "industryAvg": 2.17
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "TSM",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5375,
-      "ttmPe": 23.04,
-      "marketCap": 1856965150960,
-      "psRatio": 11.97,
-      "pbRatio": 8.46,
-      "pegRatio": 0.4
+      "ttmPe": 22.4,
+      "marketCap": 1805463464140,
+      "psRatio": 11.64,
+      "pbRatio": 8.22,
+      "pegRatio": 0.39
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -7175,41 +7175,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.21,
-      "costOfEquity": 16.5,
+      "wacc": 16.17,
+      "costOfEquity": 16.46,
       "costOfDebt": 0.3,
       "taxRate": 16,
-      "beta": 1.4623,
-      "marketCap": 1856965150960
+      "beta": 1.4588,
+      "marketCap": 1805463464140
     },
     "beta": {
-      "beta5y": 1.4623
+      "beta5y": 1.4588
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 286.38,
-        "high": 292.17,
-        "low": 286.38,
-        "close": 288.95,
-        "volume": 12735800
-      },
-      {
-        "date": "2025-12-22",
-        "open": 294.67,
-        "high": 295.01,
-        "low": 291.21,
-        "close": 293.28,
-        "volume": 6091100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 293.4,
-        "high": 297.91,
-        "low": 292.2,
-        "close": 296.95,
-        "volume": 6802300
-      },
       {
         "date": "2025-12-24",
         "open": 297.74,
@@ -9201,6 +9177,30 @@
         "low": 353.84,
         "close": 358.04,
         "volume": 10674100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 342.89,
+        "high": 347.19,
+        "low": 341.33,
+        "close": 347.09,
+        "volume": 10499300
+      },
+      {
+        "date": "2026-12-23",
+        "open": 339.53,
+        "high": 350.35,
+        "low": 338.97,
+        "close": 349.85,
+        "volume": 8176500
+      },
+      {
+        "date": "2026-12-24",
+        "open": 349.85,
+        "high": 352.81,
+        "low": 346.88,
+        "close": 348.11,
+        "volume": 4008900
       }
     ],
     "news": [
@@ -9261,19 +9261,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
-        "title": "5 Brilliant Stocks to Buy in June",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-01",
-        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5104baf1-a7b2-3c68-af66-0a502166bcb2",
         "title": "TSMC Stock Maintains High-Conviction AI Play Status With $220 Price Target",
         "publisher": "TipRanks",
         "reportDate": "2025-06-01",
         "link": "https://finance.yahoo.com/news/tsmc-stock-maintains-high-conviction-183500555.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
+        "title": "5 Brilliant Stocks to Buy in June",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-06-01",
+        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
         "type": "STORY"
       },
       {
@@ -9332,18 +9332,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.04,
-        "industryAvg": 18.83
+        "value": 22.4,
+        "industryAvg": 18.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.97,
-        "industryAvg": 9.22
+        "value": 11.64,
+        "industryAvg": 9.01
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.46,
-        "industryAvg": 8.39
+        "value": 8.22,
+        "industryAvg": 8.17
       },
       {
         "metric": "ROE",

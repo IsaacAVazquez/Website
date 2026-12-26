@@ -1,10 +1,10 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 15.17,
-      "marketCap": 3410039340000,
-      "psRatio": 11.26,
-      "pbRatio": 14.89,
+      "ttmPe": 15.24,
+      "marketCap": 3424769010000,
+      "psRatio": 11.3,
+      "pbRatio": 14.96,
       "pegRatio": 0.14
     },
     "profitability": {
@@ -5937,41 +5937,17 @@
       ]
     },
     "wacc": {
-      "wacc": 23.47,
-      "costOfEquity": 23.73,
+      "wacc": 23.3,
+      "costOfEquity": 23.56,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.3762,
-      "marketCap": 3410039340000
+      "beta": 2.3649,
+      "marketCap": 3424769010000
     },
     "beta": {
-      "beta5y": 2.3762
+      "beta5y": 2.3649
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 176.67,
-        "high": 181.45,
-        "low": 176.34,
-        "close": 180.99,
-        "volume": 324925900
-      },
-      {
-        "date": "2025-12-22",
-        "open": 183.92,
-        "high": 184.16,
-        "low": 182.35,
-        "close": 183.69,
-        "volume": 129064400
-      },
-      {
-        "date": "2025-12-23",
-        "open": 182.97,
-        "high": 189.33,
-        "low": 182.9,
-        "close": 189.21,
-        "volume": 174873600
-      },
       {
         "date": "2025-12-24",
         "open": 187.94,
@@ -7963,6 +7939,30 @@
         "low": 140.19,
         "close": 141.44,
         "volume": 239648200
+      },
+      {
+        "date": "2026-12-22",
+        "open": 134.9,
+        "high": 136.45,
+        "low": 133.89,
+        "close": 134.93,
+        "volume": 206874000
+      },
+      {
+        "date": "2026-12-23",
+        "open": 133.91,
+        "high": 141.33,
+        "low": 133.61,
+        "close": 140.81,
+        "volume": 200314100
+      },
+      {
+        "date": "2026-12-24",
+        "open": 140.02,
+        "high": 143.57,
+        "low": 139.88,
+        "close": 141.83,
+        "volume": 116821500
       }
     ],
     "news": [
@@ -8015,19 +8015,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
-        "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-03-24",
-        "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9603d02d-962a-36da-ac81-d16892a33a25",
         "title": "Lumentum Stock, Coherent Upgraded On View Nvidia Threat Overblown",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-03-24",
         "link": "https://finance.yahoo.com/m/9603d02d-962a-36da-ac81-d16892a33a25/lumentum-stock%2C-coherent.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c9222ce-74c7-3222-a9d9-ab586c63ce81",
+        "title": "Nvidia’s Support Boosts Stereotaxis (STXS) in Advancing Robotic Surgery",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-03-24",
+        "link": "https://finance.yahoo.com/news/nvidia-support-boosts-stereotaxis-stxs-213924601.html",
         "type": "STORY"
       },
       {
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.17,
-        "industryAvg": 19.16
+        "value": 15.24,
+        "industryAvg": 18.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.26,
-        "industryAvg": 9.39
+        "value": 11.3,
+        "industryAvg": 9.01
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.89,
-        "industryAvg": 8.41
+        "value": 14.96,
+        "industryAvg": 8.17
       },
       {
         "metric": "ROE",

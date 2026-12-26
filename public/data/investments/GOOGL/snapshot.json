@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 14.74,
-      "marketCap": 3472932060000,
-      "psRatio": 7.37,
-      "pbRatio": 5.13,
+      "ttmPe": 15.29,
+      "marketCap": 3601035540000,
+      "psRatio": 7.64,
+      "pbRatio": 5.31,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,41 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.91,
-      "costOfEquity": 14.46,
+      "wacc": 13.88,
+      "costOfEquity": 14.399999999999999,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.2016,
-      "marketCap": 3472932060000
+      "beta": 1.196,
+      "marketCap": 3601035540000
     },
     "beta": {
-      "beta5y": 1.2016
+      "beta5y": 1.196
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 301.73,
-        "high": 307.25,
-        "low": 300.97,
-        "close": 307.16,
-        "volume": 59943200
-      },
-      {
-        "date": "2025-12-22",
-        "open": 309.88,
-        "high": 310.13,
-        "low": 305.3,
-        "close": 309.78,
-        "volume": 26429900
-      },
-      {
-        "date": "2025-12-23",
-        "open": 309.63,
-        "high": 314.94,
-        "low": 309.32,
-        "close": 314.35,
-        "volume": 25478700
-      },
       {
         "date": "2025-12-24",
         "open": 314.77,
@@ -8124,6 +8100,30 @@
         "low": 288.48,
         "close": 290.16,
         "volume": 37831000
+      },
+      {
+        "date": "2026-12-22",
+        "open": 287.64,
+        "high": 290.17,
+        "low": 286.72,
+        "close": 289.92,
+        "volume": 22220500
+      },
+      {
+        "date": "2026-12-23",
+        "open": 289.69,
+        "high": 290.25,
+        "low": 286.89,
+        "close": 289.42,
+        "volume": 19862500
+      },
+      {
+        "date": "2026-12-24",
+        "open": 291.5,
+        "high": 293.52,
+        "low": 290.9,
+        "close": 292.91,
+        "volume": 13247100
       }
     ],
     "news": [
@@ -8152,11 +8152,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
-        "title": "Top Research Reports for Alphabet, IBM & RTX",
-        "publisher": "Zacks",
+        "uuid": "1f65352e-e780-3b0a-9802-fdd0d6359ce8",
+        "title": "Streaming Surpasses Combined Cable, Broadcast Viewing for First Time in May, Nielsen Reports",
+        "publisher": "MT Newswires",
         "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
+        "link": "https://finance.yahoo.com/news/streaming-surpasses-combined-cable-broadcast-140549520.html",
         "type": "STORY"
       },
       {
@@ -8168,19 +8168,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "1f65352e-e780-3b0a-9802-fdd0d6359ce8",
-        "title": "Streaming Surpasses Combined Cable, Broadcast Viewing for First Time in May, Nielsen Reports",
-        "publisher": "MT Newswires",
+        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
+        "title": "Top Research Reports for Alphabet, IBM & RTX",
+        "publisher": "Zacks",
         "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/news/streaming-surpasses-combined-cable-broadcast-140549520.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
-        "title": "Sector Update: Consumer",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-18",
-        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
+        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
         "type": "STORY"
       },
       {
@@ -8192,11 +8184,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5aaffa19-4a82-37d7-9153-92797cff77b1",
-        "title": "Down 25%, Is Now the Time to Pounce on IonQ Stock for Just $40?",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/5aaffa19-4a82-37d7-9153-92797cff77b1/down-25%25%2C-is-now-the-time-to.html",
+        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
+        "title": "Sector Update: Consumer",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-18",
+        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
         "type": "STORY"
       },
       {
@@ -8205,6 +8197,14 @@
         "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "58844064-6ec3-3b70-b13a-3eee7607b6b5",
+        "title": "Adobe vs. Apple: Which AI-Driven Tech Stock is a Better Buy Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/news/adobe-vs-apple-ai-driven-172200197.html",
         "type": "STORY"
       }
     ],
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.74,
-        "industryAvg": 16.12
+        "value": 15.29,
+        "industryAvg": 16.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.37,
-        "industryAvg": 6.88
+        "value": 7.64,
+        "industryAvg": 7.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.13,
-        "industryAvg": 5.01
+        "value": 5.31,
+        "industryAvg": 5.15
       },
       {
         "metric": "ROE",

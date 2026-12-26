@@ -1,10 +1,10 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 9.7,
+      "ttmPe": 9.98,
       "pegRatio": 0.13,
-      "marketCap": 128782863465,
-      "psRatio": 2.55,
-      "pbRatio": 3.9
+      "marketCap": 132530247385,
+      "psRatio": 2.62,
+      "pbRatio": 4.02
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6360,40 +6360,16 @@
     },
     "wacc": {
       "wacc": 9.13,
-      "costOfEquity": 10.43,
+      "costOfEquity": 10.39,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6913,
-      "marketCap": 128782863465
+      "beta": 0.6836,
+      "marketCap": 132530247385
     },
     "beta": {
-      "beta5y": 0.6913
+      "beta5y": 0.6836
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 48.11,
-        "high": 48.8,
-        "low": 47.98,
-        "close": 48.09,
-        "volume": 10927100
-      },
-      {
-        "date": "2025-12-22",
-        "open": 47.75,
-        "high": 48.22,
-        "low": 47.59,
-        "close": 48.1,
-        "volume": 16059100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 52.67,
-        "high": 53.2,
-        "low": 51.04,
-        "close": 51.61,
-        "volume": 67564800
-      },
       {
         "date": "2025-12-24",
         "open": 52.85,
@@ -8385,6 +8361,30 @@
         "low": 38.13,
         "close": 38.14,
         "volume": 13774100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 38.6,
+        "high": 39.1,
+        "low": 38.57,
+        "close": 38.77,
+        "volume": 10725400
+      },
+      {
+        "date": "2026-12-23",
+        "open": 39.12,
+        "high": 39.44,
+        "low": 39,
+        "close": 39.28,
+        "volume": 6914100
+      },
+      {
+        "date": "2026-12-24",
+        "open": 39.3,
+        "high": 39.74,
+        "low": 39.24,
+        "close": 39.61,
+        "volume": 3862000
       }
     ],
     "news": [
@@ -8429,19 +8429,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
-        "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
-        "publisher": "Pharmaceutical Technology",
-        "reportDate": "2025-03-29",
-        "link": "https://finance.yahoo.com/m/5f09b787-e949-3a08-babf-84e7425b5e17/novo-nordisk-strikes-%241bn.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "37f312c0-b1a2-341e-8db3-6e35681e8002",
         "title": "Novo Nordisk Inks Its Second Big Obesity Deal In A Week — And It's Not For A GLP-1",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-03-29",
         "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
+        "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
+        "publisher": "Pharmaceutical Technology",
+        "reportDate": "2025-03-29",
+        "link": "https://finance.yahoo.com/m/5f09b787-e949-3a08-babf-84e7425b5e17/novo-nordisk-strikes-%241bn.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.7,
-        "industryAvg": 28.82
+        "value": 9.98,
+        "industryAvg": 29.45
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.55,
-        "industryAvg": 4.92
+        "value": 2.62,
+        "industryAvg": 5.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.9,
-        "industryAvg": 6
+        "value": 4.02,
+        "industryAvg": 6.14
       },
       {
         "metric": "ROE",

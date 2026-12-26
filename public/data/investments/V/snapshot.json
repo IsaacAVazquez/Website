@@ -1,10 +1,10 @@
 {
   "symbol": "V",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.0196,
-      "ttmPe": 36,
-      "marketCap": 828909283980,
-      "psRatio": 18.06,
-      "pbRatio": 22.95,
-      "pegRatio": 2.54
+      "ttmPe": 37.22,
+      "marketCap": 857088751434,
+      "psRatio": 18.67,
+      "pbRatio": 23.73,
+      "pegRatio": 2.63
     },
     "profitability": {
       "roe": 16.3,
@@ -5785,41 +5785,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.59,
-      "costOfEquity": 10.85,
+      "wacc": 10.61,
+      "costOfEquity": 10.86,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 18,
-      "beta": 0.7428,
-      "marketCap": 828909283980
+      "beta": 0.7435,
+      "marketCap": 857088751434
     },
     "beta": {
-      "beta5y": 0.7428
+      "beta5y": 0.7435
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 346.05,
-        "high": 349.91,
-        "low": 346.05,
-        "close": 349.25,
-        "volume": 18623900
-      },
-      {
-        "date": "2025-12-22",
-        "open": 350,
-        "high": 353.44,
-        "low": 349.59,
-        "close": 352.09,
-        "volume": 5043500
-      },
-      {
-        "date": "2025-12-23",
-        "open": 352,
-        "high": 356.38,
-        "low": 352,
-        "close": 353.38,
-        "volume": 3703200
-      },
       {
         "date": "2025-12-24",
         "open": 353.38,
@@ -7811,6 +7787,30 @@
         "low": 426.91,
         "close": 432.7,
         "volume": 4795700
+      },
+      {
+        "date": "2026-12-22",
+        "open": 436.27,
+        "high": 439.45,
+        "low": 435.5,
+        "close": 438.72,
+        "volume": 4219900
+      },
+      {
+        "date": "2026-12-23",
+        "open": 440.65,
+        "high": 441.78,
+        "low": 440,
+        "close": 440.76,
+        "volume": 3797000
+      },
+      {
+        "date": "2026-12-24",
+        "open": 442.53,
+        "high": 447.54,
+        "low": 442.02,
+        "close": 447.41,
+        "volume": 1999900
       }
     ],
     "news": [
@@ -7831,19 +7831,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
-        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
         "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
         "publisher": "Zacks",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
+        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
         "type": "STORY"
       },
       {
@@ -7963,18 +7963,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36,
-        "industryAvg": 23.03
+        "value": 37.22,
+        "industryAvg": 23.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 18.06,
-        "industryAvg": 5.43
+        "value": 18.67,
+        "industryAvg": 5.6
       },
       {
         "metric": "P/B Ratio",
-        "value": 22.95,
-        "industryAvg": 5.94
+        "value": 23.73,
+        "industryAvg": 6.14
       },
       {
         "metric": "ROE",

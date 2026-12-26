@@ -1,10 +1,10 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 25.18,
-      "marketCap": 252165573850,
-      "psRatio": 8.18,
-      "pbRatio": 9.84,
-      "pegRatio": 0.59
+      "ttmPe": 23.58,
+      "marketCap": 236111098448,
+      "psRatio": 7.66,
+      "pbRatio": 9.21,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,41 +6401,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.75,
-      "costOfEquity": 18.21,
+      "wacc": 17.66,
+      "costOfEquity": 18.15,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.6804,
-      "marketCap": 252165573850
+      "beta": 1.6746,
+      "marketCap": 236111098448
     },
     "beta": {
-      "beta5y": 1.6804
+      "beta5y": 1.6746
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 255.71,
-        "high": 261.32,
-        "low": 253.58,
-        "close": 256.41,
-        "volume": 25749700
-      },
-      {
-        "date": "2025-12-22",
-        "open": 262.83,
-        "high": 262.83,
-        "low": 257.6,
-        "close": 259.01,
-        "volume": 4182000
-      },
-      {
-        "date": "2025-12-23",
-        "open": 258.16,
-        "high": 260.45,
-        "low": 257.88,
-        "close": 260.23,
-        "volume": 3791500
-      },
       {
         "date": "2025-12-24",
         "open": 260.23,
@@ -8427,6 +8403,30 @@
         "low": 309.97,
         "close": 317.75,
         "volume": 6949700
+      },
+      {
+        "date": "2026-12-22",
+        "open": 297.68,
+        "high": 301.32,
+        "low": 292.58,
+        "close": 299.95,
+        "volume": 6760400
+      },
+      {
+        "date": "2026-12-23",
+        "open": 295.9,
+        "high": 303.74,
+        "low": 290.6,
+        "close": 302.12,
+        "volume": 5497800
+      },
+      {
+        "date": "2026-12-24",
+        "open": 301.2,
+        "high": 302.48,
+        "low": 294.43,
+        "close": 297.52,
+        "volume": 2477700
       }
     ],
     "news": [
@@ -8463,6 +8463,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "95cba8df-03e1-3b99-afa3-2caa223b106b",
+        "title": "3 Cash-Heavy Stocks with Exciting Potential",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
         "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
         "publisher": "GuruFocus.com",
@@ -8484,14 +8492,6 @@
         "publisher": "Zacks",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/applied-materials-inc-amat-attracting-130014413.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "95cba8df-03e1-3b99-afa3-2caa223b106b",
-        "title": "3 Cash-Heavy Stocks with Exciting Potential",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/3-cash-heavy-stocks-exciting-044323186.html",
         "type": "STORY"
       },
       {
@@ -8580,18 +8580,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.18,
-        "industryAvg": 9.37
+        "value": 23.58,
+        "industryAvg": 31.27
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.18,
-        "industryAvg": 1.46
+        "value": 7.66,
+        "industryAvg": 9.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.84,
-        "industryAvg": 2.01
+        "value": 9.21,
+        "industryAvg": 13.1
       },
       {
         "metric": "ROE",

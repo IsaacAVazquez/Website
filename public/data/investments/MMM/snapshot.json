@@ -1,10 +1,10 @@
 {
   "symbol": "MMM",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 6.7093,
-      "ttmPe": 27.61,
-      "marketCap": 95713823808,
-      "psRatio": 3.79,
-      "pbRatio": 23.19,
+      "ttmPe": 27.87,
+      "marketCap": 96623267904,
+      "psRatio": 3.83,
+      "pbRatio": 23.41,
       "pegRatio": 0.4
     },
     "profitability": {
@@ -6486,41 +6486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.879999999999999,
-      "costOfEquity": 12.389999999999999,
+      "wacc": 10.870000000000001,
+      "costOfEquity": 12.370000000000001,
       "costOfDebt": 1.4500000000000002,
       "taxRate": 16,
-      "beta": 0.9384,
-      "marketCap": 95713823808
+      "beta": 0.9361,
+      "marketCap": 96623267904
     },
     "beta": {
-      "beta5y": 0.9384
+      "beta5y": 0.9361
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 161.68,
-        "high": 163.94,
-        "low": 161.68,
-        "close": 161.96,
-        "volume": 3715700
-      },
-      {
-        "date": "2025-12-22",
-        "open": 162.18,
-        "high": 162.64,
-        "low": 159.07,
-        "close": 160,
-        "volume": 2334600
-      },
-      {
-        "date": "2025-12-23",
-        "open": 159.98,
-        "high": 160.49,
-        "low": 158.45,
-        "close": 160.15,
-        "volume": 1828900
-      },
       {
         "date": "2025-12-24",
         "open": 160.11,
@@ -8512,6 +8488,30 @@
         "low": 183.84,
         "close": 185.23,
         "volume": 2872900
+      },
+      {
+        "date": "2026-12-22",
+        "open": 186.11,
+        "high": 186.38,
+        "low": 184.26,
+        "close": 184.85,
+        "volume": 1615100
+      },
+      {
+        "date": "2026-12-23",
+        "open": 185.45,
+        "high": 185.71,
+        "low": 184.24,
+        "close": 185.48,
+        "volume": 1673300
+      },
+      {
+        "date": "2026-12-24",
+        "open": 185.77,
+        "high": 187.6,
+        "low": 185.33,
+        "close": 186.99,
+        "volume": 846600
       }
     ],
     "news": [
@@ -8524,19 +8524,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0d0d4523-46ca-314f-bd26-a36814c66eee",
-        "title": "Rogers, Enviri, 3M, Gates Industrial Corporation, and Helios Stocks Trade Up, What You Need To Know",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-13",
-        "link": "https://finance.yahoo.com/news/rogers-enviri-3m-gates-industrial-180105331.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6d9a7253-8ac5-33a7-9b81-df1ab5bd86af",
         "title": "3M Co: A company with a sound balance sheet, and mixed shareholder distributions.",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-13",
         "link": "https://finance.yahoo.com/news/3m-co-company-sound-balance-114624844.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0d0d4523-46ca-314f-bd26-a36814c66eee",
+        "title": "Rogers, Enviri, 3M, Gates Industrial Corporation, and Helios Stocks Trade Up, What You Need To Know",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-13",
+        "link": "https://finance.yahoo.com/news/rogers-enviri-3m-gates-industrial-180105331.html",
         "type": "STORY"
       },
       {
@@ -8658,18 +8658,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.61,
-        "industryAvg": 12.8
+        "value": 27.87,
+        "industryAvg": 19.93
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.79,
-        "industryAvg": 0.43
+        "value": 3.83,
+        "industryAvg": 1.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.19,
-        "industryAvg": 2.14
+        "value": 23.41,
+        "industryAvg": 2.66
       },
       {
         "metric": "ROE",

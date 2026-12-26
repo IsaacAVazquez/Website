@@ -1,14 +1,11 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
-    },
-    "retainedSections": [
-      "info"
-    ]
+      "price": "2026-12-24"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -35,18 +32,18 @@
       "country": "United States",
       "industry": "Software-Infrastructure",
       "sector": "Technology",
-      "longBusinessSummary": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates through Design Automation and Design IP segments. The company offers Digital and Custom IC Design solution that provides digital design implementation solutions; Verification solution that offers virtual prototyping, static and formal verification, simulation, emulation, field programmable gate array (FPGA)-based prototyping, and debug solutions; FPGA design products that are programmed to perform specific functions; synopsys technology computer-aided design (TCAD), mask synthesis, and manufacturing analytic solutions; and AI-driven EDA solutions. It also provides pre-verified and silicon-proven IP solutions, logic libraries and embedded memories, security IP solutions, IP Offerings for the automotive market, SOC infrastructure IP, data path and building block IP, and mathematical and floating-point components. Synopsys, Inc. has a strategic collaboration with Arm Holdings plc for development of AGI CPU that provides solutions across its full-stack design portfolio including EDA, interface IP, and hardware-assisted verification (HAV). It has a strategic partnership with OpenAI to revolutionize the design of semiconductors. Synopsys, Inc. has a strategic agreement with Amazon to accelerate Amazon's custom silicon innovation and advance the development of complex AI-powered products and cloud infrastructure. The company was incorporated in 1986 and is headquartered in Sunnyvale, California.",
-      "fullTimeEmployees": 28000,
+      "longBusinessSummary": "Synopsys, Inc. provides design IP solutions in the semiconductor and electronics industries. It operates through Design Automation and Design IP segments. The company offers Digital and Custom IC Design solutions that provides digital design implementation solutions; Verification solutions that offers virtual prototyping, static and formal verification, simulation, emulation, field programmable gate array (FPGA)-based prototyping, and debug solutions; FPGA design products that are programmed to perform specific functions; synopsys technology computer-aided design (TCAD), mask synthesis, and manufacturing analytic solutions; and AI-driven EDA solutions. It also provides Multiphysics Analysis solutions, including Multiphysics Fusion, which integrates silicon design automation; Totem-SC, a voltage drop and electromigration multiphysics sign-off solution; RedHawk-SC Electrothermal, a multiphysics simulation platform; PathFinder-SC, which identifies and isolates the root causes of design issues; Exalto, an extraction software solution; and VeloceRF, an inductive device synthesis and modeling tool. In addition, it offers pre-verified and silicon-proven IP solutions, logic libraries and embedded memories, security IP solutions, IP offerings for the automotive market, SOC infrastructure IP, data path and building block IP, and mathematical and floating-point components. Synopsys, Inc. has a strategic collaboration with Arm Holdings plc for development of AGI CPU that provides solutions across its full-stack design portfolio including EDA, interface IP, and hardware-assisted verification (HAV). It has a strategic partnership with OpenAI to revolutionize the design of semiconductors. Synopsys, Inc. has a strategic agreement with Amazon to accelerate Amazon's custom silicon innovation and advance the development of complex AI-powered products and cloud infrastructure. The company was incorporated in 1986 and is headquartered in Sunnyvale, California.",
+      "fullTimeEmployees": 24800,
       "website": "https://www.synopsys.com",
       "shortName": "Synopsys, Inc.",
       "longName": "Synopsys, Inc."
     },
     "fundamentals": {
       "ttmEps": 4.1108,
-      "ttmPe": 116.98,
-      "marketCap": 91619662000,
-      "psRatio": 9.73,
-      "pbRatio": 2.94,
+      "ttmPe": 103.56,
+      "marketCap": 81112208250,
+      "psRatio": 8.61,
+      "pbRatio": 2.6,
       "pegRatio": 0.93
     },
     "profitability": {
@@ -6285,41 +6282,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.85,
-      "costOfEquity": 14.249999999999998,
+      "wacc": 12.8,
+      "costOfEquity": 14.38,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1748,
-      "marketCap": 91619662000
+      "beta": 1.1926,
+      "marketCap": 81112208250
     },
     "beta": {
-      "beta5y": 1.1748
+      "beta5y": 1.1926
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 460.77,
-        "high": 469.58,
-        "low": 459.61,
-        "close": 463.73,
-        "volume": 3951800
-      },
-      {
-        "date": "2025-12-22",
-        "open": 468.25,
-        "high": 483.91,
-        "low": 467.82,
-        "close": 481.24,
-        "volume": 2065800
-      },
-      {
-        "date": "2025-12-23",
-        "open": 477.52,
-        "high": 478.19,
-        "low": 469.88,
-        "close": 475.47,
-        "volume": 1318700
-      },
       {
         "date": "2025-12-24",
         "open": 473.68,
@@ -8311,6 +8284,30 @@
         "low": 472.07,
         "close": 472.57,
         "volume": 1351500
+      },
+      {
+        "date": "2026-12-22",
+        "open": 463.85,
+        "high": 465.22,
+        "low": 419.82,
+        "close": 422.1,
+        "volume": 3012100
+      },
+      {
+        "date": "2026-12-23",
+        "open": 420.02,
+        "high": 425.9,
+        "low": 416.03,
+        "close": 422.41,
+        "volume": 2012100
+      },
+      {
+        "date": "2026-12-24",
+        "open": 421.65,
+        "high": 428.95,
+        "low": 419.17,
+        "close": 425.73,
+        "volume": 908800
       }
     ],
     "news": [
@@ -8347,19 +8344,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
-        "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
+        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
+        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
-        "title": "US Tightens China Chip Curbs by Targeting Design Software",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
+        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
         "type": "STORY"
       },
       {
@@ -8371,6 +8360,22 @@
         "type": "STORY"
       },
       {
+        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
+        "title": "US Tightens China Chip Curbs by Targeting Design Software",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
+        "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
         "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
         "publisher": "Investing.com",
@@ -8379,19 +8384,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "018e0c72-aa04-3842-9a45-03fbadc39148",
-        "title": "FTC to Require Synopsys, Ansys to Divest Assets to Resolve Merger Concerns",
-        "publisher": "MT Newswires",
+        "uuid": "9c46ac3e-a0bd-3c36-abfa-7e5382addab8",
+        "title": "Trump Blocks Chip Design Software Firms From Selling In China",
+        "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-102101449.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9d8cf0c1-0787-3365-9274-7ce14e18b6aa",
-        "title": "FTC will Require Synopsys and ANSYS to Divest Assets to Resolve Merger Concerns",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/ftc-require-synopsys-ansys-divest-011750043.html",
+        "link": "https://finance.yahoo.com/m/9c46ac3e-a0bd-3c36-abfa-7e5382addab8/trump-blocks-chip-design.html",
         "type": "STORY"
       }
     ],
@@ -8456,18 +8453,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 116.98,
-        "industryAvg": 29.74
+        "value": 103.56,
+        "industryAvg": 30.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.73,
+        "value": 8.61,
         "industryAvg": 7.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.94,
-        "industryAvg": 7.65
+        "value": 2.6,
+        "industryAvg": 7.66
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 31.09,
-      "marketCap": 66640824527.69,
-      "psRatio": 3.44,
-      "pbRatio": 15.35,
+      "ttmPe": 31.34,
+      "marketCap": 67196429604,
+      "psRatio": 3.47,
+      "pbRatio": 15.48,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -5319,41 +5319,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.690000000000001,
-      "costOfEquity": 12.2,
+      "wacc": 11.68,
+      "costOfEquity": 12.19,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9145,
-      "marketCap": 66640824527.69
+      "beta": 0.9127,
+      "marketCap": 67196429604
     },
     "beta": {
-      "beta5y": 0.9145
+      "beta5y": 0.9127
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 1022.11,
-        "high": 1030,
-        "low": 1010.12,
-        "close": 1025.02,
-        "volume": 891800
-      },
-      {
-        "date": "2025-12-22",
-        "open": 1025,
-        "high": 1035.3101,
-        "low": 1021.46,
-        "close": 1034.87,
-        "volume": 228700
-      },
-      {
-        "date": "2025-12-23",
-        "open": 1034.8,
-        "high": 1035.22,
-        "low": 1021.33,
-        "close": 1023.9,
-        "volume": 265400
-      },
       {
         "date": "2025-12-24",
         "open": 1021.79,
@@ -7345,6 +7321,30 @@
         "low": 1412.47,
         "close": 1421.3101,
         "volume": 246500
+      },
+      {
+        "date": "2026-12-22",
+        "open": 1426.96,
+        "high": 1434.5699,
+        "low": 1406.77,
+        "close": 1411.36,
+        "volume": 177900
+      },
+      {
+        "date": "2026-12-23",
+        "open": 1417.5,
+        "high": 1429.09,
+        "low": 1411.36,
+        "close": 1426.35,
+        "volume": 398500
+      },
+      {
+        "date": "2026-12-24",
+        "open": 1424.03,
+        "high": 1438.83,
+        "low": 1420.65,
+        "close": 1433.16,
+        "volume": 73000
       }
     ],
     "news": [
@@ -7389,19 +7389,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e70770cb-4bce-39f8-bf9d-63bbef571d8e",
-        "title": "Is W.W. Grainger, Inc. (NYSE:GWW) Worth US$1.0k Based On Its Intrinsic Value?",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/w-w-grainger-inc-nyse-110018632.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
         "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
         "publisher": "StockStory",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e70770cb-4bce-39f8-bf9d-63bbef571d8e",
+        "title": "Is W.W. Grainger, Inc. (NYSE:GWW) Worth US$1.0k Based On Its Intrinsic Value?",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/w-w-grainger-inc-nyse-110018632.html",
         "type": "STORY"
       },
       {
@@ -7413,19 +7413,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8c50dfea-f9d2-302f-b7a7-3a4fd659354a",
-        "title": "W.W. Grainger, Inc. (GWW): Among Benjamin Graham Stocks for Defensive Investors",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/w-w-grainger-inc-gww-083523334.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "df7e4f5c-67ef-3c4d-ad6d-6cd45c2fd6f1",
         "title": "SIEGY vs. GWW: Which Stock Is the Better Value Option?",
         "publisher": "Zacks",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/siegy-vs-gww-stock-better-154012764.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8c50dfea-f9d2-302f-b7a7-3a4fd659354a",
+        "title": "W.W. Grainger, Inc. (GWW): Among Benjamin Graham Stocks for Defensive Investors",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/w-w-grainger-inc-gww-083523334.html",
         "type": "STORY"
       }
     ],
@@ -7497,18 +7497,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.09,
-        "industryAvg": 26.01
+        "value": 31.34,
+        "industryAvg": 26.23
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.44,
-        "industryAvg": 1.67
+        "value": 3.47,
+        "industryAvg": 1.66
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.35,
-        "industryAvg": 4.76
+        "value": 15.48,
+        "industryAvg": 4.83
       },
       {
         "metric": "ROE",

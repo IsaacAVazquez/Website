@@ -1,14 +1,11 @@
 {
   "symbol": "TSLA",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-24"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9091,
-      "ttmPe": 432.66,
-      "marketCap": 1554833490000,
-      "psRatio": 15.01,
-      "pbRatio": 17.41,
+      "ttmPe": 432.87,
+      "marketCap": 1555584560000,
+      "psRatio": 15.02,
+      "pbRatio": 17.42,
       "pegRatio": 23.5
     },
     "profitability": {
@@ -6211,41 +6208,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.42,
-      "costOfEquity": 18.61,
+      "wacc": 18.33,
+      "costOfEquity": 18.52,
       "costOfDebt": 0.5499999999999999,
       "taxRate": 16,
-      "beta": 1.7269,
-      "marketCap": 1554833490000
+      "beta": 1.721,
+      "marketCap": 1555584560000
     },
     "beta": {
-      "beta5y": 1.7269
+      "beta5y": 1.721
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 488.12,
-        "high": 490.49,
-        "low": 474.72,
-        "close": 481.2,
-        "volume": 103305400
-      },
-      {
-        "date": "2025-12-22",
-        "open": 489.88,
-        "high": 498.83,
-        "low": 485.33,
-        "close": 488.73,
-        "volume": 86916100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 489.4,
-        "high": 491.97,
-        "low": 482.84,
-        "close": 485.56,
-        "volume": 58223600
-      },
       {
         "date": "2025-12-24",
         "open": 488.48,
@@ -8237,6 +8210,30 @@
         "low": 391.31,
         "close": 391.54,
         "volume": 27114600
+      },
+      {
+        "date": "2026-12-22",
+        "open": 387.29,
+        "high": 393.13,
+        "low": 382.68,
+        "close": 392.16,
+        "volume": 18430300
+      },
+      {
+        "date": "2026-12-23",
+        "open": 391.64,
+        "high": 394.99,
+        "low": 385.16,
+        "close": 394.02,
+        "volume": 20909500
+      },
+      {
+        "date": "2026-12-24",
+        "open": 399.25,
+        "high": 399.5,
+        "low": 393,
+        "close": 393.52,
+        "volume": 13762900
       }
     ],
     "news": [
@@ -8273,19 +8270,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0f7139d3-271d-3e22-b37b-14abca6b8855",
-        "title": "These Stocks Moved the Most Today: Nvidia, Tesla, Rivian, Accenture, Carvana, D-Wave Quantum, and More",
-        "publisher": "Barrons.com",
-        "reportDate": "2025-03-21",
-        "link": "https://finance.yahoo.com/m/0f7139d3-271d-3e22-b37b-14abca6b8855/these-stocks-moved-the-most.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "08501801-66ee-3113-a401-9e991895ffc1",
         "title": "Autodesk in proxy fight, General Mills reports mixed Q3: Morning Buzz",
         "publisher": "TipRanks",
         "reportDate": "2025-03-21",
         "link": "https://finance.yahoo.com/news/autodesk-proxy-fight-general-mills-160527898.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0f7139d3-271d-3e22-b37b-14abca6b8855",
+        "title": "These Stocks Moved the Most Today: Nvidia, Tesla, Rivian, Accenture, Carvana, D-Wave Quantum, and More",
+        "publisher": "Barrons.com",
+        "reportDate": "2025-03-21",
+        "link": "https://finance.yahoo.com/m/0f7139d3-271d-3e22-b37b-14abca6b8855/these-stocks-moved-the-most.html",
         "type": "STORY"
       },
       {
@@ -8297,19 +8294,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
-        "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
-        "publisher": "Yahoo Finance",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
         "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
         "publisher": "Zacks",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
+        "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
+        "publisher": "Yahoo Finance",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
         "type": "STORY"
       },
       {
@@ -8377,18 +8374,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 399.91,
-        "industryAvg": 28.47
+        "value": 432.87,
+        "industryAvg": 30.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.88,
-        "industryAvg": 1.18
+        "value": 15.02,
+        "industryAvg": 1.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.1,
-        "industryAvg": 2.17
+        "value": 17.42,
+        "industryAvg": 2.35
       },
       {
         "metric": "ROE",

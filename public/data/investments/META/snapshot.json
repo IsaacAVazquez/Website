@@ -1,10 +1,10 @@
 {
   "symbol": "META",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 29.3266,
-      "ttmPe": 24.29,
-      "marketCap": 1821219676598,
-      "psRatio": 7.54,
-      "pbRatio": 6.69,
-      "pegRatio": 0.09
+      "ttmPe": 25.13,
+      "marketCap": 1883668651557,
+      "psRatio": 7.8,
+      "pbRatio": 6.92,
+      "pegRatio": 0.1
     },
     "profitability": {
       "roe": 3.6999999999999997,
@@ -5806,41 +5806,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.83,
-      "costOfEquity": 14.66,
+      "wacc": 13.98,
+      "costOfEquity": 14.790000000000001,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 24,
-      "beta": 1.2266,
-      "marketCap": 1821219676598
+      "beta": 1.2449,
+      "marketCap": 1883668651557
     },
     "beta": {
-      "beta5y": 1.2266
+      "beta5y": 1.2449
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 666.42,
-        "high": 671,
-        "low": 658.18,
-        "close": 658.77,
-        "volume": 49977100
-      },
-      {
-        "date": "2025-12-22",
-        "open": 661.65,
-        "high": 673.58,
-        "low": 656.65,
-        "close": 661.5,
-        "volume": 15659400
-      },
-      {
-        "date": "2025-12-23",
-        "open": 660.05,
-        "high": 666,
-        "low": 658.25,
-        "close": 664.94,
-        "volume": 8486800
-      },
       {
         "date": "2025-12-24",
         "open": 662.53,
@@ -7832,6 +7808,30 @@
         "low": 721.45,
         "close": 722.49,
         "volume": 14087800
+      },
+      {
+        "date": "2026-12-22",
+        "open": 729.97,
+        "high": 735.86,
+        "low": 725.08,
+        "close": 732.04,
+        "volume": 11998200
+      },
+      {
+        "date": "2026-12-23",
+        "open": 735.03,
+        "high": 737,
+        "low": 722.76,
+        "close": 730.22,
+        "volume": 8122100
+      },
+      {
+        "date": "2026-12-24",
+        "open": 731.77,
+        "high": 744.64,
+        "low": 729.51,
+        "close": 736.89,
+        "volume": 5385100
       }
     ],
     "news": [
@@ -7868,19 +7868,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b443ff0-85a6-3c59-b7be-44fe4724309f",
-        "title": "Closing Bell Movers: GameStop gains 7% on earnings, bitcoin announcement",
-        "publisher": "TipRanks",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/closing-bell-movers-gamestop-gains-000022309.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "124a6d52-1c44-41a7-a9cd-0c3fa0be6445",
         "title": "Delaware passes law designed to stop more Elon Musks from leaving state",
         "publisher": "Yahoo Finance",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/delaware-passes-law-designed-to-stop-more-elon-musks-from-leaving-state-164403802.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b443ff0-85a6-3c59-b7be-44fe4724309f",
+        "title": "Closing Bell Movers: GameStop gains 7% on earnings, bitcoin announcement",
+        "publisher": "TipRanks",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/closing-bell-movers-gamestop-gains-000022309.html",
         "type": "STORY"
       },
       {
@@ -7985,18 +7985,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.29,
-        "industryAvg": 16.12
+        "value": 25.13,
+        "industryAvg": 16.69
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.54,
-        "industryAvg": 6.88
+        "value": 7.8,
+        "industryAvg": 7.08
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.69,
-        "industryAvg": 5.01
+        "value": 6.92,
+        "industryAvg": 5.15
       },
       {
         "metric": "ROE",

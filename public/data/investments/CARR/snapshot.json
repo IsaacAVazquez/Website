@@ -1,10 +1,10 @@
 {
   "symbol": "CARR",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 0.9451,
-      "ttmPe": 52.34,
-      "marketCap": 40814041167,
-      "psRatio": 1.79,
-      "pbRatio": 4.06,
+      "ttmPe": 53.94,
+      "marketCap": 42059830578,
+      "psRatio": 1.85,
+      "pbRatio": 4.18,
       "pegRatio": 1.14
     },
     "profitability": {
@@ -6228,41 +6228,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12,
-      "costOfEquity": 15.32,
+      "wacc": 12.030000000000001,
+      "costOfEquity": 15.260000000000002,
       "costOfDebt": 0.98,
       "taxRate": 40,
-      "beta": 1.3126,
-      "marketCap": 40814041167
+      "beta": 1.3046,
+      "marketCap": 42059830578
     },
     "beta": {
-      "beta5y": 1.3126
+      "beta5y": 1.3046
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 53.05,
-        "high": 53.81,
-        "low": 52.73,
-        "close": 53.77,
-        "volume": 12875300
-      },
-      {
-        "date": "2025-12-22",
-        "open": 53.98,
-        "high": 54.125,
-        "low": 52.97,
-        "close": 53.2,
-        "volume": 5929900
-      },
-      {
-        "date": "2025-12-23",
-        "open": 53.23,
-        "high": 53.64,
-        "low": 52.88,
-        "close": 53.34,
-        "volume": 4527900
-      },
       {
         "date": "2025-12-24",
         "open": 53.57,
@@ -8254,6 +8230,30 @@
         "low": 48.82,
         "close": 49.47,
         "volume": 9719000
+      },
+      {
+        "date": "2026-12-22",
+        "open": 49.3,
+        "high": 49.895,
+        "low": 49,
+        "close": 49.87,
+        "volume": 7508600
+      },
+      {
+        "date": "2026-12-23",
+        "open": 50,
+        "high": 50.635,
+        "low": 49.77,
+        "close": 50.56,
+        "volume": 7467600
+      },
+      {
+        "date": "2026-12-24",
+        "open": 50.61,
+        "high": 51.295,
+        "low": 50.385,
+        "close": 50.98,
+        "volume": 2439800
       }
     ],
     "news": [
@@ -8407,18 +8407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 52.34,
-        "industryAvg": 27.07
+        "value": 53.94,
+        "industryAvg": 27.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.79,
-        "industryAvg": 2.12
+        "value": 1.85,
+        "industryAvg": 2.13
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.06,
-        "industryAvg": 3.7
+        "value": 4.18,
+        "industryAvg": 3.72
       },
       {
         "metric": "ROE",

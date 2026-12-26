@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 24.59,
-      "marketCap": 227097143100,
-      "psRatio": 5.09,
-      "pbRatio": 4.36,
-      "pegRatio": 2.19
+      "ttmPe": 25.07,
+      "marketCap": 231477639820,
+      "psRatio": 5.19,
+      "pbRatio": 4.45,
+      "pegRatio": 2.23
     },
     "profitability": {
       "roe": 4.96,
@@ -6276,41 +6276,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.04,
-      "costOfEquity": 13.62,
+      "wacc": 13.03,
+      "costOfEquity": 13.600000000000001,
       "costOfDebt": 2.71,
       "taxRate": 24,
-      "beta": 1.0954,
-      "marketCap": 227097143100
+      "beta": 1.0927,
+      "marketCap": 231477639820
     },
     "beta": {
-      "beta5y": 1.0954
+      "beta5y": 1.0927
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 243.58,
-        "high": 245.5,
-        "low": 242.86,
-        "close": 244.33,
-        "volume": 1567400
-      },
-      {
-        "date": "2025-12-22",
-        "open": 245.92,
-        "high": 246.46,
-        "low": 244.22,
-        "close": 245.3,
-        "volume": 1153200
-      },
-      {
-        "date": "2025-12-23",
-        "open": 245.98,
-        "high": 246.25,
-        "low": 244.12,
-        "close": 244.96,
-        "volume": 869600
-      },
       {
         "date": "2025-12-24",
         "open": 246.35,
@@ -8302,6 +8278,30 @@
         "low": 200.85,
         "close": 201.15,
         "volume": 1316600
+      },
+      {
+        "date": "2026-12-22",
+        "open": 201.69,
+        "high": 202.81,
+        "low": 199.9,
+        "close": 201.36,
+        "volume": 1311300
+      },
+      {
+        "date": "2026-12-23",
+        "open": 203.13,
+        "high": 203.33,
+        "low": 202.13,
+        "close": 202.52,
+        "volume": 1093200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 203.03,
+        "high": 205.05,
+        "low": 202.95,
+        "close": 205.03,
+        "volume": 362100
       }
     ],
     "news": [
@@ -8346,6 +8346,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
+        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
         "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
         "publisher": "Bloomberg",
@@ -8370,19 +8378,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
-        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "07739d8e-52a4-3a1d-aded-54246d8f3c40",
-        "title": "Nebius' Q1 Loss Widens Y/Y, Revenues Rise on Strong Core AI Growth",
-        "publisher": "Zacks",
+        "uuid": "dc7431e9-96a0-3d51-92a5-36d5bd27848d",
+        "title": "SAP SE (SAP) Earns Bullish Call From Wells Fargo, Cited as ‘Defensive Horizontal Story’",
+        "publisher": "Insider Monkey",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/nebius-q1-loss-widens-y-140200681.html",
+        "link": "https://finance.yahoo.com/news/sap-se-sap-earns-bullish-040315005.html",
         "type": "STORY"
       }
     ],
@@ -8461,18 +8461,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.59,
-        "industryAvg": 25.77
+        "value": 25.07,
+        "industryAvg": 25.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.09,
-        "industryAvg": 4.42
+        "value": 5.19,
+        "industryAvg": 4.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.36,
-        "industryAvg": 4.7
+        "value": 4.45,
+        "industryAvg": 4.62
       },
       {
         "metric": "ROE",

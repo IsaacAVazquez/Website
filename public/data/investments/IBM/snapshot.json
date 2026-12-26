@@ -1,10 +1,10 @@
 {
   "symbol": "IBM",
-  "lastUpdated": "2026-12-22T16:25:53.481670+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-22T16:25:53.481670+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.7248,
-      "ttmPe": 24,
-      "marketCap": 265960800000,
-      "psRatio": 3.81,
-      "pbRatio": 7.48,
-      "pegRatio": 0.96
+      "ttmPe": 24.27,
+      "marketCap": 268880850000,
+      "psRatio": 3.85,
+      "pbRatio": 7.57,
+      "pegRatio": 0.97
     },
     "profitability": {
       "roe": 6.260000000000001,
@@ -6771,41 +6771,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.66,
-      "costOfEquity": 10.68,
+      "wacc": 8.77,
+      "costOfEquity": 10.8,
       "costOfDebt": 0.73,
       "taxRate": 12,
-      "beta": 0.7212,
-      "marketCap": 265960800000
+      "beta": 0.7351,
+      "marketCap": 268880850000
     },
     "beta": {
-      "beta5y": 0.7212
+      "beta5y": 0.7351
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 300.35,
-        "high": 306.86,
-        "low": 299.1,
-        "close": 300.98,
-        "volume": 11031000
-      },
-      {
-        "date": "2025-12-22",
-        "open": 301.03,
-        "high": 303.18,
-        "low": 298.32,
-        "close": 302.79,
-        "volume": 2612100
-      },
-      {
-        "date": "2025-12-23",
-        "open": 301.34,
-        "high": 305.13,
-        "low": 300.65,
-        "close": 303.78,
-        "volume": 2923000
-      },
       {
         "date": "2025-12-24",
         "open": 303.76,
@@ -8797,6 +8773,30 @@
         "low": 279.82,
         "close": 281.44,
         "volume": 5181100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 280,
+        "high": 284.29,
+        "low": 279.01,
+        "close": 280.76,
+        "volume": 5238400
+      },
+      {
+        "date": "2026-12-23",
+        "open": 281.5,
+        "high": 282.47,
+        "low": 278.53,
+        "close": 280.08,
+        "volume": 2901200
+      },
+      {
+        "date": "2026-12-24",
+        "open": 281.59,
+        "high": 285.78,
+        "low": 280.99,
+        "close": 284.53,
+        "volume": 1722500
       }
     ],
     "news": [
@@ -8849,19 +8849,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4108daec-5933-31f7-9e1f-5d8cb6c5e76b",
-        "title": "Rigetti vs. IBM: Which Quantum Computing Stock Has Better Prospects?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/rigetti-vs-ibm-quantum-computing-161500616.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6dd67bf6-faa3-387e-93bc-b081fa3a14da",
         "title": "Herbalife and Abercrombie and Fitch have been highlighted as Zacks Bull and Bear of the Day",
         "publisher": "Zacks",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/herbalife-abercrombie-fitch-highlighted-zacks-133500305.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4108daec-5933-31f7-9e1f-5d8cb6c5e76b",
+        "title": "Rigetti vs. IBM: Which Quantum Computing Stock Has Better Prospects?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/rigetti-vs-ibm-quantum-computing-161500616.html",
         "type": "STORY"
       },
       {
@@ -8945,18 +8945,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24,
-        "industryAvg": 16.55
+        "value": 24.27,
+        "industryAvg": 16.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.81,
-        "industryAvg": 1.57
+        "value": 3.85,
+        "industryAvg": 1.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.48,
-        "industryAvg": 3.66
+        "value": 7.57,
+        "industryAvg": 3.7
       },
       {
         "metric": "ROE",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T12:44:46.709Z",
+  "generatedAt": "2026-12-26T11:58:48.008Z",
   "sourceAsOf": "2026-12-14",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -2665,49 +2665,6 @@
             {
               "name": "Roger Marshall",
               "support": 41
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "senate-ky",
-      "state": "Kentucky",
-      "stateAbbr": "KY",
-      "office": "Senate",
-      "year": 2026,
-      "candidates": [
-        {
-          "name": "Andy Barr",
-          "support": 49
-        },
-        {
-          "name": "Charles Booker",
-          "support": 40
-        }
-      ],
-      "margin": 9,
-      "pollCount": 1,
-      "lastPolled": "2026-08-27",
-      "polls": [
-        {
-          "id": "us-202glo9caf4905",
-          "pollster": "Global Strategy Group",
-          "sponsor": "Charles Booker",
-          "startDate": "2026-08-24",
-          "endDate": "2026-08-27",
-          "sampleSize": 600,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Andy Barr",
-              "support": 49
-            },
-            {
-              "name": "Charles Booker",
-              "support": 40
             }
           ]
         }
@@ -5916,49 +5873,6 @@
             {
               "name": "Brian Bengs",
               "support": 47
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "senate-tn",
-      "state": "Tennessee",
-      "stateAbbr": "TN",
-      "office": "Senate",
-      "year": 2026,
-      "candidates": [
-        {
-          "name": "Bill Hagerty",
-          "support": 51
-        },
-        {
-          "name": "Marquita Bradshaw",
-          "support": 31
-        }
-      ],
-      "margin": 20,
-      "pollCount": 1,
-      "lastPolled": "2026-08-26",
-      "polls": [
-        {
-          "id": "us-202tara610e9e2",
-          "pollster": "Targoz Market Research",
-          "sponsor": "Beacon Center of Tennessee",
-          "startDate": "2026-08-15",
-          "endDate": "2026-08-26",
-          "sampleSize": 1157,
-          "sampleType": "RV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Bill Hagerty",
-              "support": 51
-            },
-            {
-              "name": "Marquita Bradshaw",
-              "support": 31
             }
           ]
         }
@@ -11672,15 +11586,15 @@
       "candidates": [
         {
           "name": "Marsha Blackburn",
-          "support": 45
+          "support": 44.5
         },
         {
           "name": "Jerri Green",
-          "support": 33.7
+          "support": 34
         }
       ],
-      "margin": 11.3,
-      "pollCount": 3,
+      "margin": 10.5,
+      "pollCount": 2,
       "lastPolled": "2026-10-16",
       "polls": [
         {
@@ -11729,31 +11643,6 @@
             {
               "name": "Jerri Green",
               "support": 36
-            }
-          ]
-        },
-        {
-          "id": "gov202tar2b53cae7",
-          "pollster": "Targoz Market Research",
-          "sponsor": "Beacon Center of Tennessee",
-          "startDate": "2026-08-15",
-          "endDate": "2026-08-26",
-          "sampleSize": 1149,
-          "sampleType": "RV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Marsha Blackburn",
-              "support": 46
-            },
-            {
-              "name": "Jerri Green",
-              "support": 33
-            },
-            {
-              "name": "Independent",
-              "support": 8
             }
           ]
         }

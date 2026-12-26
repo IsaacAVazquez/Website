@@ -1,10 +1,10 @@
 {
   "symbol": "MRVL",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.5871,
-      "ttmPe": 110.2,
-      "marketCap": 153562200000,
-      "psRatio": 16.25,
-      "pbRatio": 8.29,
+      "ttmPe": 101.2,
+      "marketCap": 141015580000,
+      "psRatio": 14.92,
+      "pbRatio": 7.61,
       "pegRatio": 1.31
     },
     "profitability": {
@@ -5955,41 +5955,17 @@
       ]
     },
     "wacc": {
-      "wacc": 22.35,
-      "costOfEquity": 23.080000000000002,
+      "wacc": 22.41,
+      "costOfEquity": 23.200000000000003,
       "costOfDebt": 1.54,
       "taxRate": 19,
-      "beta": 2.3011,
-      "marketCap": 153562200000
+      "beta": 2.3195,
+      "marketCap": 141015580000
     },
     "beta": {
-      "beta5y": 2.3011
+      "beta5y": 2.3195
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 84.05,
-        "high": 86.22,
-        "low": 83.7,
-        "close": 84.09,
-        "volume": 21722200
-      },
-      {
-        "date": "2025-12-22",
-        "open": 86.58,
-        "high": 87.35,
-        "low": 84.45,
-        "close": 84.8,
-        "volume": 9871000
-      },
-      {
-        "date": "2025-12-23",
-        "open": 84.4,
-        "high": 88.05,
-        "low": 84.29,
-        "close": 87.68,
-        "volume": 12334100
-      },
       {
         "date": "2025-12-24",
         "open": 87.25,
@@ -7981,6 +7957,30 @@
         "low": 170.31,
         "close": 174.9,
         "volume": 16246200
+      },
+      {
+        "date": "2026-12-22",
+        "open": 164.35,
+        "high": 164.62,
+        "low": 157.47,
+        "close": 161.53,
+        "volume": 25506700
+      },
+      {
+        "date": "2026-12-23",
+        "open": 158,
+        "high": 164.87,
+        "low": 157.13,
+        "close": 164.58,
+        "volume": 12218400
+      },
+      {
+        "date": "2026-12-24",
+        "open": 162.62,
+        "high": 164.01,
+        "low": 159.33,
+        "close": 160.61,
+        "volume": 7486100
       }
     ],
     "news": [
@@ -8049,19 +8049,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "6ed708cc-4393-3b86-93c6-18b8e7eb5389",
+        "title": "What To Expect From Marvell Technology’s (MRVL) Q1 Earnings",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/expect-marvell-technology-mrvl-q1-070050529.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "fac7e9c9-3a42-306d-9540-0d8c745c0113",
         "title": "Broadcom, Arista Networks initiated: Wall Street's top analyst calls",
         "publisher": "The Fly",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/broadcom-arista-networks-initiated-wall-133658404.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "d01b4011-8890-32da-be30-3bc4b30bc942",
-        "title": "Marvell Technology, Semtech, Ambarella Set to Report Results Amid Mixed AI Signals, Morgan Stanley Says",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/marvell-technology-semtech-ambarella-set-160329608.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 110.2,
-        "industryAvg": 3.59
+        "value": 101.2,
+        "industryAvg": 18.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.25,
-        "industryAvg": 1.67
+        "value": 14.92,
+        "industryAvg": 9.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.29,
-        "industryAvg": 3.3
+        "value": 7.61,
+        "industryAvg": 8.25
       },
       {
         "metric": "ROE",

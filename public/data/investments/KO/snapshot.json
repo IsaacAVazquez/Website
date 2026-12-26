@@ -1,10 +1,10 @@
 {
   "symbol": "KO",
-  "lastUpdated": "2026-12-19T14:50:26.938151+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-19T14:50:26.938151+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
-      "price": "2026-12-21"
+      "price": "2026-12-24"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.3915,
-      "ttmPe": 27.53,
-      "pegRatio": 3.26,
-      "marketCap": 401720760000,
-      "psRatio": 7.87,
-      "pbRatio": 10.75
+      "ttmPe": 27.74,
+      "pegRatio": 3.28,
+      "marketCap": 404689140000,
+      "psRatio": 7.93,
+      "pbRatio": 10.83
     },
     "profitability": {
       "roe": 10.91,
@@ -6299,41 +6299,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.279999999999999,
-      "costOfEquity": 6.859999999999999,
+      "wacc": 6.3,
+      "costOfEquity": 6.87,
       "costOfDebt": 0.8500000000000001,
       "taxRate": 16,
-      "beta": 0.2389,
-      "marketCap": 401720760000
+      "beta": 0.2343,
+      "marketCap": 404689140000
     },
     "beta": {
-      "beta5y": 0.2389
+      "beta5y": 0.2343
     },
     "price": [
-      {
-        "date": "2025-12-19",
-        "open": 70.06,
-        "high": 70.77,
-        "low": 70.03,
-        "close": 70.06,
-        "volume": 36911100
-      },
-      {
-        "date": "2025-12-22",
-        "open": 69.93,
-        "high": 70.22,
-        "low": 69.66,
-        "close": 70.21,
-        "volume": 12828500
-      },
-      {
-        "date": "2025-12-23",
-        "open": 70.2,
-        "high": 70.26,
-        "low": 69.69,
-        "close": 69.87,
-        "volume": 9471000
-      },
       {
         "date": "2025-12-24",
         "open": 69.9,
@@ -8325,6 +8301,30 @@
         "low": 92.14,
         "close": 92.78,
         "volume": 16611100
+      },
+      {
+        "date": "2026-12-22",
+        "open": 94.09,
+        "high": 94.09,
+        "low": 92.79,
+        "close": 93.28,
+        "volume": 15550700
+      },
+      {
+        "date": "2026-12-23",
+        "open": 93.55,
+        "high": 93.9,
+        "low": 93.4,
+        "close": 93.59,
+        "volume": 10082400
+      },
+      {
+        "date": "2026-12-24",
+        "open": 93.61,
+        "high": 94.18,
+        "low": 93.59,
+        "close": 94.07,
+        "volume": 7077100
       }
     ],
     "news": [
@@ -8385,19 +8385,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
-        "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "51f1a256-8110-3900-a4ff-8424a1cdb869",
         "title": "Here Are All the Dividend Kings Beating the S&P 500 in 2025 -- and the 2 That Are the Best Stocks to Buy Now",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/m/51f1a256-8110-3900-a4ff-8424a1cdb869/here-are-all-the-dividend.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "dc689217-74aa-3d3e-897b-7803cef00137",
+        "title": "Take the Zacks Approach to Beat the Markets: ADMA Biologics, Limbach, Quest Diagnostics in Focus",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/zacks-approach-beat-markets-adma-122500943.html",
         "type": "STORY"
       },
       {
@@ -8475,18 +8475,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.53,
-        "industryAvg": 23.48
+        "value": 27.74,
+        "industryAvg": 24.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.87,
-        "industryAvg": 3.2
+        "value": 7.93,
+        "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.75,
-        "industryAvg": 6.25
+        "value": 10.83,
+        "industryAvg": 6.37
       },
       {
         "metric": "ROE",
