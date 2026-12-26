@@ -68,3 +68,7 @@ Still open, with the options for each in the audit document:
 
 - The shelf section pushes the cellar book below the fold (7b-C-007, my call)
 - The cork button's name does not include its visible text (7b-C-008, my call)
+
+Settled on 2026-12-24 by the site audit fixes. One visually hidden status line, on the page from the start, says each tasting and bottle added, updated, moved, opened, or removed. "Bought a bottle" takes its row off the wishlist, so focus goes to the next row. The rating goes back to what it was when a touch on the slider turns out to be a page scroll. A region's strip in the rack is as wide as its six cells whatever the region is called.
+
+Updated on 2026-12-24 after a review of those fixes. Pressing Edit or Open bottle while the form holds unsaved typing puts that typing aside and says so over the form, and it comes back once the open one is saved or canceled. Typing set aside lasts only as long as the page stays open. When another tab has deleted the tasting being edited, Save says so under the form's heading, keeps the typing, and becomes Add. The same line says when an opened bottle has left the shelf, and pressing Add tasting again logs a separate tasting. A double click on Delete or Remove only asks. Reset filters goes with the filters, so focus moves to the Tasting log heading, and Cancel hands it to Add tasting, or to the form's heading when typing comes back. A region, name, or producer that is one long word wraps on a phone, in the summary line and on the shelf.

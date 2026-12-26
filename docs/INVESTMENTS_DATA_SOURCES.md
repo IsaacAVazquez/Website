@@ -1,6 +1,6 @@
 # Investments Data Sources
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-25
 
 This is the source, provenance, and public-display ledger for `/investments`.
 Code licensing and market-data display rights are separate questions. A package
@@ -10,10 +10,10 @@ being open source does not grant redistribution rights for the data it fetches.
 
 | Data | Current source | Runtime | Retention | Public-display status | Decision |
 | --- | --- | --- | --- | --- | --- |
-| Company profiles, statements, ratios, history, beta, and news | `defeatbeta-api==0.0.61`; its published dataset card lists Yahoo Finance, Nasdaq, Treasury, YCharts, StockAnalysis, and other public endpoints | Snapshot build only | Compact snapshots are committed; raw responses are builder inputs | Not yet verified for every upstream source | Temporary. Reject delayed prices, preserve source dates, and replace fundamentals with SEC data plus a licensed market feed. |
+| Company profiles, statements, ratios, history, beta, and news | `defeatbeta-api==0.0.61`; its published dataset card lists Yahoo Finance, Nasdaq, Treasury, YCharts, StockAnalysis, and other public endpoints | Snapshot build only | Compact snapshots and their `prices.json` copies are committed; raw responses are builder inputs | Not yet verified for every upstream source | Temporary. Reject delayed prices, preserve source dates, and replace fundamentals with SEC data plus a licensed market feed. |
 | Market quotes | Finnhub quote API | Request time through `/api/investments/quotes` | 30-second server cache in each process and a one-minute cache in a Netlify Blobs record every instance shares, which also keeps the last quote for each symbol for up to ten minutes. A fully priced response also carries a 30-second browser and Netlify CDN cache with 60 seconds of stale-while-revalidate, and the portfolio reuses the quotes it saved in `localStorage` for up to five minutes | Written public-display approval has not been recorded | Temporary. Preserve provider trade time and do not describe API response time as market freshness. |
 | Filings | SEC EDGAR links only | User follows an external link | None | SEC public data, subject to fair-access policy | Expand into the primary statements and filing-provenance source. |
-| User holdings | Browser `localStorage` | Client only | User-controlled browser storage | Symbols are validated (`isValidSymbol` in `src/lib/investmentSymbol.ts`) and sent to the quote endpoint; shares, cost basis, notes, and portfolio history stay local; tooltips render via text nodes. Before You Buy keeps its own draft under `before-you-buy-portfolio-v1` and reads only the committed snapshot files, so its symbols never reach the quote endpoint | Keep portfolio details local unless a deliberate account/sync product decision changes the privacy model. |
+| User holdings | Browser `localStorage` | Client only | User-controlled browser storage | Symbols are validated (`isValidSymbol` in `src/lib/investmentSymbol.ts`) and sent to the quote endpoint; shares, cost basis, notes, and portfolio history stay local; tooltips render via text nodes. Before You Buy keeps its own draft under `before-you-buy-portfolio-v1` and reads only the committed index and `prices.json` files, so its symbols never reach the quote endpoint | Keep portfolio details local unless a deliberate account/sync product decision changes the privacy model. |
 
 **Release gate:** Finnhub's published self-serve market-data plans are labeled
 for personal use. Written permission for public quote display or redistribution

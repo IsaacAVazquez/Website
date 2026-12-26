@@ -3,10 +3,10 @@
 Technical reference for the retirement projection engine in
 `src/lib/retirement/`. The engine is **pure and framework-free** (no React, no
 DOM, no fetch) so it is unit-testable and could run server-side. The UI never
-does math. Its hook, `useRetirementPlan`, calls `projectCore()` and
-`computeLevers()`, and the components render the result.
+does math. Its hook, `useRetirementPlan`, calls `projectCore()` itself and
+`computeLevers()` in a Web Worker, and the components render the result.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-24
 
 Surfaced as the `#retirement` band inside the investments dashboard
 (`InvestmentsDashboard.tsx`), backed by browser-local state. Output is
@@ -27,8 +27,8 @@ projectCore(input: RetirementPlanInput, referenceYear?): RetirementCore  // = Re
   Monte Carlo + target number + verdict. The UI calls this synchronously so the
   verdict gauge and chart paint immediately.
 - **`project`** = `projectCore` **plus** `computeLevers(...)`. The lever
-  sensitivity analysis is heavier (many extra simulations), so the UI computes it
-  **off the critical path** and fills the levers panel in after first paint.
+  sensitivity analysis is heavier (up to 27 extra Monte Carlo passes), so the UI runs it
+  off the main thread and fills the levers panel in when the answer arrives.
   Only the engine tests call `project()`, since the hook runs `projectCore` and
   `computeLevers` separately.
 
@@ -71,6 +71,7 @@ server render and the browser agree on it.
 | `tax.ts` | Account-aware withdrawals (`withdrawForYear`), effective tax by account type, RMD divisors + start age |
 | `socialSecurity.ts` | Claim-age benefit factor (`socialSecurityClaimFactor`), `FULL_RETIREMENT_AGE`, and `otherIncomeRealAtAge` (Social Security, pension, and part-time income at an age, in today's dollars). `projection.ts` applies the COLA |
 | `levers.ts` | The four sensitivity dials and their "how far to reach target" solving |
+| `levers.worker.ts` | The Web Worker that runs `computeLevers` for the hook. A message is the function's arguments, and the reply is what it returns |
 | `defaults.ts` | `createDefaultPlan`, `DEFAULT_TAX_RATES`, `DEFAULT_SAFE_WITHDRAWAL_RATE`, `FIXED_PERCENT_SPEND_FLOOR` |
 | `persistence.ts` | `decodeRetirementPlan`, which repairs a stored plan field by field, clamping each number to a range, falling back to `createDefaultPlan()` values, and keeping the retirement age above the current age and the horizon above the retirement age |
 | `format.ts` | `formatCurrency`, `formatCompactCurrency`, `formatPercent`, `formatScenarioCount` |
@@ -175,8 +176,10 @@ planner.
 - **UI:** the components in `src/components/investments/retirement/` are
   `RetirementPlanner` (shell),
   `RetirementInputs` / `RetirementFields` (progressive-disclosure inputs),
-  `RetirementVerdict` (headline gauge), `RetirementProjectionChart` (D3
-  confidence-band chart), `RetirementLevers`, `RetirementAssumptions` (the
+  `RetirementVerdict` (headline gauge, whose sentence a screen reader hears when
+  an edit changes it), `RetirementProjectionChart` (D3
+  confidence-band chart, with the same percentiles for every age in a visually
+  hidden table), `RetirementLevers`, `RetirementAssumptions` (the
   read-only record of every assumption with the CMA source and date, while the
   values are edited in the form's Assumptions section), and
   `RetirementDisclaimer`. `RetirementScenarios`, which `RetirementPlanner`
@@ -184,11 +187,13 @@ planner.
   localStorage key `retirement-scenarios-v1` (`src/lib/retirement/scenarios.ts`,
   up to 20 plans) and compares up to four of them in `RetirementScenarioTable`,
   each run through `projectCore`.
-- **Headline vs. levers:** the verdict + chart use `projectCore` synchronously;
-  the levers panel runs `computeLevers` off the critical path and fills in after
-  paint. The hook recomputes 200 ms after the last edit, and `RetirementPlanner`
-  holds the projection back until the section comes within 600px of the
-  viewport. A print runs it either way.
+- The verdict and the chart use `projectCore` synchronously,
+  and the levers panel fills in when `levers.worker.ts` answers. Each search gets
+  its own worker, and an edit ends it, so an old answer never lands on a new
+  plan. A print runs `computeLevers` directly, and so does the hook in a browser
+  without workers or when the worker fails. The hook recomputes 200 ms after the
+  last edit, and `RetirementPlanner` holds the projection back until its inputs
+  or results are on screen. A print runs it either way.
 
 ---
 
@@ -236,11 +241,12 @@ editing the engine or its UI.
 everything is seeded and framework-free, assertions are exact — add cases when
 changing projection math, tax/RMD logic, withdrawal strategies, or the lever
 solver. The engine should never need DOM or network mocks. `format.test.ts`
-beside it pins `formatCompactCurrency`,
+beside it pins `formatCompactCurrency`, and `levers.worker.test.ts` holds the
+worker's answer to what `computeLevers` returns.
 `src/hooks/__tests__/useRetirementPlan.test.tsx` covers persistence, the repair
-of malformed stored plans, the viewport gate, and printing, and
-`src/components/investments/retirement/__tests__/` covers the inputs, the
-planner shell, and the chart. `e2e/investments.spec.ts` prints the projection
+of malformed stored plans, the viewport gate, the hand-off to the worker, and
+printing, and `src/components/investments/retirement/__tests__/` covers the
+inputs, the planner shell, the assumptions record, and the chart. `e2e/investments.spec.ts` prints the projection
 without scrolling to it, keeps the disclaimers and assumptions on the printed
 page, and holds the chart's labels inside the drawing across plan lengths and
 viewports.

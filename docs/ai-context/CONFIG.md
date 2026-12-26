@@ -2,7 +2,7 @@
 
 Current config-file reference.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -57,7 +57,7 @@ If you update routes or package behavior, this file is one of the first places t
 Facts:
 
 - dark mode is class-based
-- `font-sans` and `font-mono` map to the Instrument Sans and Fragment Mono variables from `layout.tsx`; Catalog 97 components use the `--c97-font-*` tokens instead
+- `font-sans` reads `--c97-font-body` and `font-mono` reads the Fragment Mono variable from `layout.tsx`; Catalog 97 components use the `--c97-font-*` tokens
 - font sizes map to the fluid `--text-*` scale in `globals.css`, and the radius and shadow scales compile to `0` and `none`; colours are not mapped, since components read the `--c97-*` tokens
 - 44px touch helpers are defined here
 

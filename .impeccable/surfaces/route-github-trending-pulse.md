@@ -58,3 +58,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Saving a repository pushes the list down under the pointer (6a-C-014, my call)
+
+Settled on 2026-12-24 by the site audit fixes. The light theme's green is `#187a34`, so Save clears 4.5:1 on a hovered row, and the bars and keys share it. The row header is named by the repository alone, because its cell also holds the description and the Save button. Removing from the shortlist still takes one press, since a shortlist holds no typed notes, and a hidden status line says what was saved or removed. In a forced palette the bars and keys take the palette's text colour and the strip keeps its language colours.

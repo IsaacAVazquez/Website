@@ -2,7 +2,7 @@
 
 Current API route inventory for the app.
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-25
 
 ---
 
@@ -43,7 +43,7 @@ Current API route inventory for the app.
 
 | Route | Methods | Notes |
 |------|---------|-------|
-| `/api/bay-area-transit/summary` | GET | BART catalog plus request-time advisories, elevator status, and the count of trains in the departures feed, with snapshot fallback. The departure boards themselves come from the station route |
+| `/api/bay-area-transit/summary` | GET | BART catalog plus request-time advisories, elevator status, and a count of the departures on every station board (`trainsTracked`, where one train counts once per board), with snapshot fallback. The departure boards themselves come from the station route |
 | `/api/bay-area-transit/stations/[stationId]` | GET | Request-time station board with snapshot fallback, keyed by lowercased BART abbreviation |
 | `/api/earthquake-pulse/summary` | GET | Request-time USGS earthquake summary with checked-in last-good fallback |
 
@@ -94,7 +94,7 @@ The live pattern is:
 
 - `/api/investments/quotes`
 
-The research index and the per-symbol snapshots have no API route. The investments page reads the index from `public/data/investments/` on the server, and the browser fetches `/data/investments/index.json` and `/data/investments/<SYMBOL>/snapshot.json` as static files.
+The research index and the per-symbol snapshots have no API route. The investments page reads the index from `public/data/investments/` on the server, and the browser fetches `/data/investments/index.json`, `/data/investments/<SYMBOL>/snapshot.json`, and, for Before You Buy, `/data/investments/<SYMBOL>/prices.json` as static files.
 
 The sports, transit, and earthquake routes are separate from the investments surface:
 

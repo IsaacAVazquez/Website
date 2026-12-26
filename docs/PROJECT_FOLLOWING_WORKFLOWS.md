@@ -19,7 +19,7 @@ I added these six workflows on October 25, 2026. Each one extends its existing r
 | Followed companies                     | `startup-followed-companies-v1` | 20 companies                                            |
 | Company notes and sourced rounds       | `startup-company-research-v1`   | 20 companies, 4,000 note characters, and 30 rounds each |
 | Followed launches                      | `spacex-followed-launches-v1`   | 20 launches                                             |
-| Launch observations                    | `spacex-launch-readings-v1`     | Two source readings per launch, 80 total                |
+| Launch observations                    | `spacex-launch-readings-v2`     | Two source readings per launch, 80 total                |
 | Followed golfers                       | `golf-followed-players-v1`      | 20 players                                              |
 | Followed races                         | `polling-followed-races-v1`     | 20 races                                                |
 | Race observations                      | `polling-race-readings-v1`      | Two source readings per race, 80 total                  |
@@ -27,7 +27,7 @@ I added these six workflows on October 25, 2026. Each one extends its existing r
 
 Restored records pass through bounded validators. Edits read the latest saved records through `useBrowserRecord`, and that adapter now keeps its update function stable and skips unchanged writes. This lets the observation effects record a new source snapshot once without creating a write loop. A newer source reading cannot be replaced by an older one. Failed durable saves remain in memory and show a notice.
 
-Company note saves preserve rounds added in another tab. A form opened before another tab deletes that research cannot recreate it. Removing a followed item keeps its research or observations, and an item missing from the source stays followed with an unavailable label.
+Company note saves preserve rounds added in another tab. When another tab has deleted that research, the first save is refused and says so, and the next press saves what was typed as a new record. Removing a followed item keeps its research or observations, and an item missing from the source stays followed with an unavailable label. Deleting a tool shortlist, a funding round, or a company's research takes a second press to confirm.
 
 ## Comparison facts and limits
 
@@ -37,7 +37,7 @@ The sources are the provider links beside each entry, including [Cursor pricing]
 
 Startup timelines combine the catalog's latest round with the visitor's own dated source links. No additional public funding facts are invented. The catalog keeps its own as-of date and unverified disclosure. An undisclosed amount stays separate from zero.
 
-The launch tracker combines the cards and details loaded with the page. It labels that source snapshot and asks the visitor to reload for newer tracker data. Calendar export uses stable launch identifiers, UTC times, escaped text, and UTF-8 line folding. It omits uncertain, stale, past, and no-earlier-than times. The file is a download and does not subscribe to schedule changes.
+The launch tracker combines the cards and details loaded with the page. It labels that source snapshot and asks the visitor to reload for newer tracker data. Calendar export uses stable launch identifiers, UTC times, escaped text, and UTF-8 line folding. It omits uncertain, stale, and past times. The file is a download and does not subscribe to schedule changes.
 
 Golf compares published round strokes and shows unreported rounds explicitly. A round in progress may be partial, so the board keeps the through and status fields beside the scores. Polling compares the same named pair within the same election year, including a reversal in who leads, and reports percentage-point changes in the current leader's margin. New poll identifiers can include source corrections.
 

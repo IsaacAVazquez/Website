@@ -13,7 +13,7 @@ Written on 2026-10-12 in stage 2 of the project sovereign design (archetype Boar
 
 ## What the page is
 
-The playoff picture as it would stand if the season ended today, the same genre as NBA with seven seeds and one line. The status strip leads with "If the season ended today", or with "Regular season over" from the end of week 18 through the playoffs, and prints the source, season, "through week N of 18" or "week 1 in progress", and the snapshot date, with a second line saying the seeds come from each team's division and conference rank in the snapshot. That line makes no claim about whether the feed publishes seeds, and the committed snapshot of 2026-10-12 carries one on 14 of the 32 teams. The board is a toolbar (Both conferences, AFC, NFC, Playoff field) over AFC and NFC ladders, side by side from 1100px, all sixteen teams each, the In band (seeds one to seven) and the Out band (a dash for the seed, in tiebreak order), with "Playoff line, N games clear" on the dashed line. Columns are seed, team (a chip in team colour and the name), W-L, and point differential, and from 640px win percentage, points for, and points against. The division grid follows as the second screen, eight ruled lists striped in each team's primary and secondary colours with the leader marked "Leads", every row a button into the drawer. Then the Schedule and Stat leaders tabs and one source line.
+The playoff picture as it would stand if the season ended today, the same genre as NBA with seven seeds and one line. The status strip leads with "If the season ended today", or with "Regular season over" from the end of week 18 through the playoffs, and prints the source, season, "through week N of 18" or "week 1 in progress", and the snapshot date, with a second line saying the seeds come from each team's division and conference rank in the snapshot. That line makes no claim about whether the feed publishes seeds, and the committed snapshot of 2026-10-12 carries one on 14 of the 32 teams. The board is a toolbar (Both conferences, AFC, NFC, Playoff field) over AFC and NFC ladders, side by side from 1180px, all sixteen teams each, the In band (seeds one to seven) and the Out band (a dash for the seed, in tiebreak order), with "Playoff line, N games clear" on the dashed line. Columns are seed, team (a chip in team colour and the name), W-L, and point differential, and from 640px win percentage, points for, and points against. The division grid follows as the second screen, eight ruled lists striped in each team's primary and secondary colours with the leader marked "Leads", every row a button into the drawer. Then the Schedule and Stat leaders tabs and one source line.
 
 ## Decisions
 
@@ -43,3 +43,7 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - 'Playoff line, tied at the line' reads as a stutter (5a-C-005, my call)
+
+## Site audit, 2026-12-24
+
+The toolbar pins only on a screen at least 480px tall, since it covered 16% of a phone held sideways. The team's cell is the header of its row, the source line and the notes stop at 62ch, and a drawer whose request failed has a Try again button. The crests load from ESPN at three times their drawn size through `crestUrl`, which took the page's crests from 1,414 KB to 82 KB.

@@ -9,7 +9,7 @@ architecture or the per-workflow prose:
 - Per-workflow detail: `CRON_SETUP.md` and the **Automation surfaces**
   section of `../AGENTS.md`. Each script's header comment says what it does.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 The `update:*` commands write committed TypeScript or JSON artifacts. A failed
 or empty fetch keeps the previous snapshot, and every scheduled snapshot refresh
@@ -32,7 +32,7 @@ timeout, and a response served from the committed artifact carries the
 | Fantasy football (redraft) | `update:fantasy:redraft` | `buildFantasyPositionData.ts` → `buildFantasyAdpData.ts` → `buildFantasyGameLogData.ts` → `buildFantasyVorpData.ts` → `buildFantasySnapshots.ts` | FantasyPros cheatsheets and VORP pages + FF Calculator ADP + nflverse weekly player stats | `public/data/fantasy/{ppr,half_ppr,standard}.json`, `src/data/fantasy{PositionData,AdpData,GameLogData,VorpData}.generated.json`, `src/data/fantasySnapshotRevision.generated.ts`, `src/data/fantasyRankHistory.generated.json` (rolling 17-day ECR/ADP history behind the 7 and 14-day movement stamps) | `update-fantasy.yml` | daily 17:17 UTC July through December and January 1 through 12; Wednesdays 17:17 UTC January through June; Sundays 11:47 UTC in January and September through December |
 | Fantasy football (best ball) | `update:fantasy:best-ball` | `buildBestBallSnapshot.ts` | FantasyPros best ball + Superflex consensus, Underdog ADP via Hayden Winks, ESPN schedule | `public/data/fantasy/best-ball.json` | `update-fantasy.yml` | same job, separate lane and commit; rejected output is restored before either draft lane commits |
 | Fantasy football (weekly) | `update:fantasy:weekly` | `buildFantasyWeeklySnapshot.ts` | FantasyPros weekly FLEX and QB consensus, plus the rest-of-season overall board the trade calculator reads | `public/data/fantasy/weekly.json` | `update-fantasy.yml` | same job, builds and commits first; the builder writes nothing before Week 1 or from seven days after Week 18 opens |
-| Investments | `update:investments` | `fetch_investments_data.py` (needs `.venv`) → `buildInvestmentsSnapshots.ts` | `defeatbeta-api` (Python) | `public/data/investments/index.json` + `{SYMBOL}/snapshot.json` | `update-investments.yml` | Tuesday through Saturday 08:30 UTC |
+| Investments | `update:investments` | `fetch_investments_data.py` (needs `.venv`) → `buildInvestmentsSnapshots.ts` | `defeatbeta-api` (Python) | `public/data/investments/index.json` + `{SYMBOL}/snapshot.json` and `{SYMBOL}/prices.json` | `update-investments.yml` | Tuesday through Saturday 08:30 UTC |
 | Football (both) | `update:football` | runs `update:premier-league`, waits 30 seconds for the rate-limit window, then runs `update:la-liga` | football-data.org *(token)* | `src/data/premierLeagueSnapshot.json` + `laLigaSnapshot.json` | none *(a local run of both league builds, manual ~weekly)* | manual |
 | Premier League | `update:premier-league` | `buildPremierLeagueSnapshot.ts` | football-data.org *(token)* | `src/data/premierLeagueSnapshot.json` | `update-premier-league.yml` | every 4h, August through May |
 | La Liga | `update:la-liga` | `updateLaLigaSnapshot.ts` | football-data.org *(token)* | `src/data/laLigaSnapshot.json` | `update-la-liga.yml` | every 4h, August through May |
@@ -65,9 +65,13 @@ timeout, and a response served from the committed artifact carries the
 that order. The workflow runs them as separate steps, weekly first, and commits
 each lane on its own.
 
+`prices.json` holds the dates, closes, sector, and short name out of the snapshot beside it, for Before
+You Buy. With no raw files on disk, `npx tsx scripts/buildInvestmentsSnapshots.ts` writes it again for
+every symbol from the committed snapshots, without a network request.
+
 Investment raw provider responses under `data/investments-raw/` are transient
 builder inputs. The directory is gitignored and no files under it are tracked.
-The workflow commits only the compact public snapshots, which keeps the raw files
+The workflow commits only the index, the compact snapshots, and the `prices.json` files, which keeps the raw files
 out of automated commits, and a failed symbol keeps its prior snapshot and
 original freshness metadata. A non-empty price array is not enough to promote a
 symbol, since its latest source date must also be within seven calendar days of

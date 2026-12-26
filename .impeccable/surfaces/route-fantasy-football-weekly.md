@@ -87,10 +87,10 @@ which 7a88f4bac added on 2026-08-30 so a preseason visit does not request a file
 Since 2026-09-25 (1aa84da0d) `page.tsx` also reads the committed file on the server through
 `loadFantasyWeeklySeed` and hands the client the requested scoring format's board, so the first
 rows are in the HTML before the bundle runs and the client's fetch fills in the other formats.
-Until hydration the source stamp prints in UTC with "UTC" after it, and after hydration
-`formatUpdatedAt` prints it in Pacific time with the zone. `e2e/fantasy-football.spec.ts`
-("ships the weekly board's first rows in the HTML") pins the rows, and `weekly-client.test.tsx`
-pins the UTC stamp. The waiver page seeds its rows the same way.
+Since 2026-12-24 `formatUpdatedAt` prints the source stamp in Pacific time with the zone from
+the server on, so it never changes at hydration. `e2e/fantasy-football.spec.ts` ("ships the
+weekly board's first rows in the HTML") pins the rows, and `weekly-client.test.tsx` pins the
+stamp. The waiver page seeds its rows the same way.
 
 ## Deliberately deferred
 
@@ -195,3 +195,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Tier cliffs and breaks are computed from out-of-order source averages, so tier heads print drops that do not exist (3b-C-001, needs its own change)
+
+Settled on 2026-12-24 by the site audit fixes. The spread's key shows wherever the plot does, from 768px up, on a line of its own where the column is too narrow for it, so the 1280px in the tiers section above is out of date. "Load more" moves focus to the first player it added. Removing a saved player takes two presses, and the note over the board and the method under it take the kit's 62ch measure.

@@ -81,7 +81,7 @@
     "RouteErrorBoundary": "src/components/RouteErrorBoundary.tsx",
     "ProjectWorkspace": "src/components/ProjectWorkspace.tsx",
     "FollowPicker": "src/components/ProjectWorkspace.tsx",
-    "StorageNotice": "src/components/ProjectWorkspace.tsx",
+    "StorageNotice": "src/components/StorageNotice.tsx",
     "InstrumentTape": "src/components/editorial/InstrumentTape.tsx",
     "CrestAvatar": "src/components/football/CrestAvatar.tsx",
     "ClubDrawer": "src/components/football/ClubDrawer.tsx",

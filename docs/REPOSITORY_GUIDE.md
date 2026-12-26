@@ -2,7 +2,7 @@
 
 The full list of surfaces, routes, commands, and settings for this repo. It was the body of the root `README.md` until 2026-12-22, when the README was cut down to an introduction.
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-25
 
 ---
 
@@ -32,7 +32,7 @@ The site is portfolio-first. `Writing` is live and promoted in the global header
 | UI | React 19, Tailwind CSS v4 |
 | Charts | D3 |
 | Maps | Leaflet, loaded at a pinned version from unpkg.com by `src/lib/leaflet.ts` for `/bay-area-transit` and `/food-map` |
-| Theme | `next-themes` |
+| Theme | `src/lib/theme.ts`, the saved light or dark choice, or the system's when none is saved |
 | Content | `gray-matter`, `remark`, `remark-gfm`, `remark-rehype`, `rehype-sanitize`, `rehype-stringify` |
 | Data | Version-controlled snapshots for repeatable builds, request-time USGS and BART overlays, and Netlify Blobs for runtime last-good caches and for the polling and frontier model snapshots that two scheduled functions in `netlify/functions/` refresh. |
 | Email | Resend (newsletter confirmation email and contacts) |

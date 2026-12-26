@@ -57,3 +57,5 @@ Still open, with the options for each in the audit document:
 - Column sort is not kept in the URL (6b-C-004, my call)
 - Disclosure sentence gets uneven line spacing on phone (6b-C-005, my call)
 - Workload table loses the model name when scrolled on phone (6b-C-006, my call)
+
+Settled on 2026-12-24 by the site audit fixes. Workload costs print two decimals from a dollar up and as many as four below it. Removing a saved comparison asks first. The provider's link sits after the open row's list, because a list of terms can only hold terms and their values.

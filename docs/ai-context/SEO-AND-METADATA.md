@@ -2,7 +2,7 @@
 
 Current metadata and structured-data reference.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -56,7 +56,7 @@ A route folder with its own `opengraph-image.tsx` passes that card to `construct
 
 ### Writing
 
-- the writing index emits a `BreadcrumbList` and an `ItemList` with one entry per published post
+- the writing index emits a `BreadcrumbList` and an `ItemList` with the title and address of each published post
 - article pages generate route-specific metadata from post frontmatter, with a per-post Open Graph card at `/writing/<slug>/opengraph-image`, plus `Breadcrumb` and `Article` structured data
 - `/writing/topics/[topic]` builds its metadata from `BLOG_TOPIC_PAGES` in `src/lib/blog-config.ts` and emits a `BreadcrumbList` and an `ItemList` of the topic's posts
 - the portfolio index emits a `BreadcrumbList` and an `ItemList` of its lead projects (`WORK_LEAD_COUNT`); `/portfolio/[slug]` is a redirect stub that permanent-redirects each case study to its live tool (404 otherwise), so no case study page renders metadata or structured data

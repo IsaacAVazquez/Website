@@ -77,3 +77,7 @@ Still open, with the options for each in the audit document:
 
 - Archive table repository links are 17px tall on phone and scroll out of view (6b-C-009, fixed in part)
 - Archive prints the same snapshot in another zone and format, with unexplained gaps (6b-C-010, my call)
+
+## Site audit, 2026-12-24
+
+The site audit fixes settled two things here. The signup button arrives disabled and turns on once the page's scripts have run, because a form sent before then put the address in the page's URL, and a disabled submit button stops Enter in the field too. The archive's Rank column gave up its 7rem minimum, so on a 390px phone the Rank change column shows at the table's right edge.

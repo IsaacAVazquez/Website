@@ -2,7 +2,7 @@
 
 Operational context for agents working in this repo. Start here, then read `CLAUDE.md` for deeper implementation context.
 
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-25
 
 ---
 
@@ -216,7 +216,7 @@ npm run dev
 
 ### Fantasy surface
 
-The eight fantasy routes are one product on a kit of their own. `src/app/fantasy-football/layout.tsx` wraps them in the kit's root (`ffb-root`), loads the product's typeface, and renders the product bar that links the eight tools. The kit is `src/components/fantasy/fantasy.css`, with `--ffb-*` tokens and `ffb-` classes inside `@layer components`. Each page or family of shared parts has an unlayered area sheet (`fantasy-<area>.css`) in `src/components/fantasy/` beside the kit, with a class prefix of its own, and `src/app/fantasy-football/__tests__/print-shop-rules.test.ts` fails a selector that starts on anything but that prefix or `.ffb-root`. A draft room imports the scorebug, the last picks, the roster, and the pick grid from `src/components/fantasy/DraftRoomParts.tsx` and does not copy their markup. All eight routes are in `WIDE_TOOL_ROUTES` (`src/constants/catalog97Nav.ts`), beside `/bay-area-transit`, `/investments`, and `/score-pools`. Read `docs/FANTASY_FOOTBALL_KIT.md` before writing markup for one of these pages. The spec is `docs/superpowers/specs/2026-10-13-fantasy-football-redesign-design.md`.
+The eight fantasy routes are one product on a kit of their own. `src/app/fantasy-football/layout.tsx` wraps them in the kit's root (`ffb-root`), loads the product's typeface, and renders the product bar that links the eight tools. The kit is `src/components/fantasy/fantasy.css`, with `--ffb-*` tokens and `ffb-` classes inside `@layer components`. Each page or family of shared parts has an unlayered area sheet (`fantasy-<area>.css`) in `src/components/fantasy/` beside the kit, with a class prefix of its own, and `src/app/fantasy-football/__tests__/print-shop-rules.test.ts` fails a selector that starts on anything but that prefix or `.ffb-root`. A draft room imports the scorebug, the last picks, the roster, and the pick grid from `src/components/fantasy/DraftRoomParts.tsx` and does not copy their markup. All eight routes are in `WIDE_TOOL_ROUTES` (`src/constants/catalog97Nav.ts`), beside `/bay-area-transit`, `/flight-tracker`, `/investments`, and `/score-pools`. Read `docs/FANTASY_FOOTBALL_KIT.md` before writing markup for one of these pages. The spec is `docs/superpowers/specs/2026-10-13-fantasy-football-redesign-design.md`.
 
 The fantasy-football surface keeps redraft and best ball separate. `/fantasy-football` and `/fantasy-football/draft-tracker` use the scoring-specific redraft snapshots through `useFantasySnapshot`. `/fantasy-football/best-ball` and `/fantasy-football/best-ball/draft-tracker` use `public/data/fantasy/best-ball.json` through `useBestBallSnapshot`, with contest rules and recommendations from `src/lib/bestBall/`. The best ball snapshot combines best ball consensus rankings, a separate half PPR Superflex consensus board that orders the Superflex contest, current Underdog ADP, bye weeks, and Week 17 opponents. Best ball draft state uses its own season-and-contest storage keys and does not read or overwrite the redraft draft state.
 
@@ -290,8 +290,9 @@ Inputs and outputs:
 - raw fetch output: `data/investments-raw/{SYMBOL}/*.json` (script-only, never deployed)
 - index file: `public/data/investments/index.json`
 - compacted snapshot output: `public/data/investments/{SYMBOL}/snapshot.json`
+- closing prices for Before You Buy: `public/data/investments/{SYMBOL}/prices.json`
 
-Only the index and compacted snapshots under `public/` ship with deploys and are committed by the refresh workflow. Raw per-section files stay in the `data/investments-raw/` workspace as transient builder inputs. That directory is gitignored and has no tracked files, and the refresh workflow's narrowed `public/data/investments` pathspec keeps raw files out of automated commits. When a symbol fetch fails, the builder keeps its committed snapshot and original freshness metadata.
+Only the index, the compacted snapshots, and the `prices.json` files under `public/` ship with deploys and are committed by the refresh workflow. Raw per-section files stay in the `data/investments-raw/` workspace as transient builder inputs. That directory is gitignored and has no tracked files, and the refresh workflow's narrowed `public/data/investments` pathspec keeps raw files out of automated commits. When a symbol fetch fails, the builder keeps its committed snapshot and original freshness metadata.
 
 Since 2026-07-20 the refresh rejects a symbol when its latest market date is more than seven calendar days old (`MAX_PRICE_AGE_DAYS` overrides the seven), even if the provider returned a non-empty price array. The index records per-symbol `priceAsOf` plus aggregate `priceHealth`, and the UI reports recent and delayed histories separately from snapshot build time. The legacy EPS-based DCF and its Buy/Hold/Sell output are disabled until a statement-backed model replaces them. Current provider, licensing, and migration decisions live in `docs/INVESTMENTS_DATA_SOURCES.md`.
 

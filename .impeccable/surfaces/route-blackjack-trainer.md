@@ -39,7 +39,7 @@ Left out of the port, and not to be restored without a source or a reason. The n
 
 `src/app/blackjack-trainer/__tests__/blackjack-trainer-client.test.tsx` holds the h1 "Blackjack Trainer", the tabs "Table", "Strategy chart", "Counting drill", and "Progress", the buttons "Deal a hand", "Deal next hand", "Hit", "Stand", "Double", "Split", "Surrender", "Show the play", "Check count", "Next card", "Start counting", "Reset progress", and "Clear the record", the label "Table rules", the verdict and result sentences, and the storage key.
 
-The shortcut keys are H, S, D, P, R for the five actions, N to deal, and ? for the play.
+The shortcut keys are H, S, D, P, R for the five actions, N to deal, and ? for the play, and each button prints its key. Since 2026-12-24 they work only while focus is on the table.
 
 ## Verified state, 2026-11-10
 
@@ -60,3 +60,7 @@ Still open, with the options for each in the audit document:
 - On phone the Progress tab wraps alone onto a second row (7b-C-010, my call)
 
 Fixed on December 15, after the pull requests it waited on merged. The running line says "1 decision" and "1 unit" (7b-C-011). Focus stays in the table's action row across a deal and a settle, and the status region speaks the player's total and the dealer's card while a hand is in play (7b-C-009).
+
+## Site audit fixes, 2026-12-24
+
+The table is a focusable group that hears its own letter keys, so words typed or spoken elsewhere on the page play nothing. A gold outline shows whenever the keys are on, after a mouse press too, and one line under the buttons says so. The count field in the drill keeps what was typed, so -5 reads as -5, and it asks for no number pad because the count goes below zero. On paper the page takes dark inks on white from either theme, with the table's green as the second ink. Start counting and the last Next card leave the page with their own press, so they hand focus to Subtract one and to Check count. Asking to clear the record moves focus to Keep it, and the second half of a double press keeps the record. On the table, a held key plays once, and the second half of a double click on Deal or on the last play does nothing, so neither plays a hand nobody has read or deals over a result. The table rules are short enough that the chosen one fits its menu at 16px on a 320px screen.

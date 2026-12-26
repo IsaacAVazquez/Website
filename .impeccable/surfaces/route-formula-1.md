@@ -52,3 +52,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Off-season page never names the champion (5a-C-012, my call)
+
+On 2026-12-24 the site audit fixes settled two things here. The weekend detail is one `article` from a failed load to the finished one, so it can hold focus while Try again runs, and its loader skips a weekend with a stored error until that button, or picking the weekend again, drops it. The driver or team name is the row header in the standings table, and the hanging indent moved to that cell with it.

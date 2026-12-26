@@ -9,6 +9,8 @@ related_targets: ["src/app/earthquake-pulse/earthquake-client.tsx","src/app/eart
 
 Checked against the code on 2026-11-02.
 
+Updated on 2026-12-24 by the site audit fixes. Remove place asks first through `ConfirmRemove`, keyed on the place so picking another one drops the question, and the panel then says the place was removed and moves focus to the picker, or to Place name when none is left. Every button and link in the log's panel carries a 4rem scroll margin from 640px, where the toolbar sticks, since Firefox left rows wholly under it when tabbing backward. The magnitude and region bars on the Regions tab take the text colour in a contrast theme, which repaints their own colour.
+
 Written on 2026-10-12 by the project sovereign stage 2 (`docs/superpowers/specs/2026-10-11-project-sovereign-design.md`, archetype Board, group G5).
 
 ## What the page is

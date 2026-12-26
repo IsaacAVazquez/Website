@@ -7,7 +7,7 @@ related_targets: ["src/app/fintech-tools/offer-comparison/page.tsx"]
 
 # /fintech-tools/offer-comparison surface brief
 
-This brief was opened by the December 10, 2026 design audit, and it holds only that audit's record so far. Nothing on this page has been settled as cut or not to be restored.
+This brief was opened by the December 10, 2026 design audit, and it holds that audit's record and the site audit fixes of 2026-12-24.
 
 ## Design audit, 2026-12-10
 
@@ -30,3 +30,5 @@ Still open, with the options for each in the audit document:
 
 - The answer is never on screen while the offers are being edited (G4-A-037, my call)
 - The breakdown table orders and aligns differently from the inputs and the year table (G4-A-040, my call)
+
+Settled on 2026-12-24 by the site audit fixes. Removing an offer takes two presses, and a new offer takes a letter no other offer is printed under. Stock price change can be negative, so it asks for no decimal keypad, which has no minus key on an iPhone. In a contrast theme every bar and swatch paints in the text colour, since each bar sits in its own offer's column, and every cell you can edit has an edge. Asking to reset moves focus to Cancel, and the second half of a double press keeps the offers. At a larger text size on a phone each label sits over its cell, so the words stay whole.

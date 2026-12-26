@@ -28,7 +28,7 @@ The wrapper is `{ "schema": "mba-applications-export", "version": 1, "exportedAt
 | `status` | `saved`, `applied`, `interviewing`, `offer`, `rejected`, `archived` | Pipeline stage |
 | `priority` | `low`, `medium`, `high` | Defaults to `medium`. The page's Save to pipeline button on a candidate leaves it as it is and copies the candidate's fit, and the sourcing skill sets it from the fit score when it promotes |
 | `notes`, `contact` | string | Free text, 2,000 characters for notes and 220 for contact |
-| `sourceUrl` | string | An http or https URL, which falls back to the posting's apply URL when it is missing or invalid |
+| `sourceUrl` | string | An http or https URL. An address with no scheme, such as `jobs.example.com/role`, is read as https, and a missing or invalid one falls back to the posting's apply URL |
 | `followUpDate`, `deadline` | `YYYY-MM-DD` or null | Drive the attention list, which leaves out archived records and counts a deadline only while the status is `saved`. A date that is not on the calendar, such as February 30, reads as null |
 | `createdAt`, `updatedAt`, `appliedAt`, `archivedAt` | ISO, and only `appliedAt` and `archivedAt` can be null | Timestamps |
 | `fit` | `{ score, rationale, scoredAt }` or null | Score is an integer 0 to 100 |

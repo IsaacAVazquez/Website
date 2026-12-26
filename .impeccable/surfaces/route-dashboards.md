@@ -111,3 +111,7 @@ Fixed on that branch:
 ## Colour and filters, 2026-12-22
 
 A tile's field now names its category. Each run prints in one field, with blue, saffron, and bone taken in turn, so the page keeps to two lead inks and peach is gone from the mosaic. The tile by tile cycle it replaces carried no information. The nine filters fit on one line of the 1080px shell from about 1280px up, because the gap between a label and its count dropped to `--c97-sp-0`. The gaps between buttons are twice the two touch constants, set once on `.c97-category-links`, so wrapped rows sit edge to edge without overlapping. That supersedes the older note that one row was not reachable.
+
+## Site audit, 2026-12-24
+
+The category and the search text are kept in the address, and each change replaces the history entry, so Back leaves the page. The server never reads the address, so every tool stays in the first HTML.

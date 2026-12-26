@@ -60,3 +60,7 @@ Still open, with the options for each in the audit document:
 
 - The control that reveals 70 of 100 posts reads as row metadata (G2-C-005, my call)
 - Rows are 225px tall at 1440 because the excerpt is held to a narrow column (G2-C-006, my call)
+
+## Site audit, 2026-12-24
+
+Whether the fold is open is kept in the address, so Back returns to the piece that was opened. Every row is in the first HTML either way.

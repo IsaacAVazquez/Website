@@ -109,3 +109,5 @@ Verified on 2026-12-10 in Chromium, on a production build of the branch with its
 WebKit and Gecko, a print on paper, a screen reader, and touch devices were not checked.
 
 Fixed on December 15, after the pull requests it waited on merged. The volume range message prints "$1,000 and $500,000" (G4-A-048). The verdict's second sentence names the priciest processor as "the most expensive option here" and no longer calls the difference a saving (G4-A-049, the least-change option, open to Isaac). The visible verdict is a plain paragraph, and a screen-reader-only status repeats the winner and its fee 600ms after the last change (G4-B-027).
+
+Settled on 2026-12-24 by the site audit fixes. A page scroll that starts on a slider puts the slider back (`useScrollSafeSlider`). In a contrast theme the bars, the ticket mark, and the track's outline take the text colour, and the breakeven mark takes the link colour so the two marks still differ. The payment channel dropdown sets a height, because desktop Safari ignores its minimum.

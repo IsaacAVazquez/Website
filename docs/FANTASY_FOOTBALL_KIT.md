@@ -1,6 +1,6 @@
 # The fantasy football kit
 
-Last updated 2026-11-24.
+Last updated 2026-12-25.
 
 This is the reference for `src/components/fantasy/fantasy.css`, the stylesheet all eight fantasy football pages draw with, and for the shared parts built on it. Read it before you write markup for one of those pages.
 
@@ -20,7 +20,7 @@ In the samples below `ffb-xx-` stands for your area sheet's prefix.
 
 ## What the layout and the shared parts give you
 
-`src/app/fantasy-football/layout.tsx` wraps every fantasy route in `<div class="ffb-root …" data-tooltip-scope="ffb-scope">` and renders the product bar above the route. It imports the kit and loads Archivo as a variable font with its width axis. You do not render the product bar, the root, or the font. A Jest test renders your client alone, so neither the bar nor the root is in those renders.
+`src/app/fantasy-football/layout.tsx` wraps every fantasy route in `<div class="ffb-root …" data-tooltip-scope="ffb-scope">` and renders the product bar above the route. It imports the kit and loads Archivo as a variable font with its width axis. Until Archivo arrives the browser draws Arial at normal width, and two `@font-face` rules at the head of the kit's type roles give that stand-in the condensed widths, so a title keeps its lines when the typeface comes in. You do not render the product bar, the root, or the font. A Jest test renders your client alone, so neither the bar nor the root is in those renders.
 
 All eight routes are in `WIDE_TOOL_ROUTES`, so `c97-shell c97-frame` (`SHELL_CLASS`) is the 1376px column on every page, and the site header and footer widen with it.
 
@@ -34,15 +34,12 @@ These shared parts draw with the kit.
 | `SeasonalScopeNote` | `div[role=note].ffb-notice.ffb-notice-warn` |
 | `PositionFilterBar` | `div[role=radiogroup].ffb-seg.ffb-seg-pos` of `button[role=radio].ffb-seg-btn.ffb-pos-*`. The class comes from `positionClass` of the option's `position`, or of its `value` when it has none, in capitals either way, so `flex` in any case takes the flex thirds and a value that is not a position (`ALL`) takes no position class. On a phone the row scrolls sideways and keeps the checked button in view |
 | `FantasyLoadingState` | The loading skeleton in all eight `loading.tsx` files, with the same `role="status"` and "Loading …" name |
-| `MetricTooltip` | `src/components/investments/MetricTooltip.tsx`. Reads `data-tooltip-scope` above its trigger and puts that value on the element it portals as a class, so a fantasy tooltip takes the kit's colours and type. Its trigger carries `data-metric-trigger`, `text` for a label you pass as children with `focusable` and `chip` for the "?" mark, and the kit fits both to the label they sit in (see Help triggers). Escape closes the bubble and leaves focus on the trigger, Enter or Space brings it back, and an Escape with no bubble open is not stopped, so the drawer around the trigger closes on the second press |
+| `MetricTooltip` | `src/components/investments/MetricTooltip.tsx`. Reads `data-tooltip-scope` above its trigger and puts that value on the element it portals as a class, so a fantasy tooltip takes the kit's colours and type. Its trigger carries `data-metric-trigger`, `text` for a label you pass as children with `focusable` and `chip` for the "?" mark, and the kit fits both to the label they sit in (see Help triggers). The bubble opens above its trigger, or on the side that covers the least of the other terms when there is no room above or a term is there. The pointer can rest on the bubble, and cross the gap to it, without closing it. Escape closes an open bubble and nothing behind it, wherever focus is, and leaves focus there. Enter or Space on the trigger brings it back. An Escape with no bubble open is not stopped, so the drawer around the trigger closes on the second press |
 | `positionClass(position)` | `src/components/fantasy/positionClass.ts`. Returns `ffb-pos-qb` and the rest for the six positions, and an empty string for anything else. Use it for every chip, sticker, slot, and cell |
 | `useFirstRowCount(listRef, itemCount)` | `src/components/fantasy/useFirstRowCount.ts`. How many children of a list sit on its first row, for hiding the stickers `ffb-picks-list` clips when they are buttons |
 | `scrollChildIntoViewX(scroller, child, margin, align)` | `src/components/fantasy/scrollChildIntoViewX.ts`. Moves a sideways scroller without moving the page. `align` is `"nearest"` by default, and `"start"` puts a child that is not fully in view at the left edge |
 
 `src/lib/fantasyUtils.ts` exports one presentation constant, `SHELL_CLASS` (`"c97-shell c97-frame"`). Markup writes kit classes itself (`ffb-chip ffb-pos-wr`). The one helper that hands out a class name is `positionClass`, and none hands out a colour.
-
-The site header opens its search on "/". It leaves the key alone when a page has already claimed it with `preventDefault`, and when a dialog with `aria-modal="true"` is open, so a page that takes "/" for its own search calls `preventDefault` and does not need `stopPropagation`.
-
 
 ## The rules
 
@@ -74,7 +71,7 @@ Each of these faults turned up on more than one page while the pages were being 
 
 Read this once, because it explains every surprise you could have.
 
-Tokens, the Catalog 97 bridge, the type roles, a short list of frame exceptions, the forced colours block, and the print block are unlayered. So are the 44px sizes that the token and those exceptions take on a phone and for a touch pointer, the narrow type of the pick grid's tight, long, and phone cells and of a compact roster's names, and the rules that hide `ffb-tray-narrow` from 1200px and lengthen the footer under a tray. Every other component rule is inside `@layer components`.
+Tokens, the Catalog 97 bridge, the type roles, a short list of frame exceptions, the forced colours block, and the print block are unlayered. So are the 44px sizes that the token and those exceptions take on a phone and for a touch pointer, the narrow type of the pick grid's tight and long cells, of every made cell in a room below 1200px, and of a compact roster's names, the rules that hide `ffb-tray-narrow` from 1200px and lengthen the footer under a tray, and the scroll margin that stops a focused control clear of a tray. Every other component rule is inside `@layer components`.
 
 What that means for you:
 
@@ -134,7 +131,7 @@ All on `.ffb-root` and `.ffb-scope`, with dark values under `html.dark`.
 
 A position class sets two properties for whatever is inside it: `.ffb-pos-qb`, `.ffb-pos-rb`, `.ffb-pos-wr`, `.ffb-pos-te`, `.ffb-pos-k`, `.ffb-pos-dst` each set `--ffb-pos` (the fill) and `--ffb-pos-ink`. `.ffb-pos-flex` is only for a switch button and a roster slot.
 
-Inside `.ffb-root` the bridge points these Catalog 97 tokens at kit values (surface to board, ink to ink, ink-2 and label to muted, accent and action to ink, accent-soft and panel to sunk, rule to rule, field to raised, scrim to the kit's scrim, overlay to ink at 8%, overprint to transparent, positive, negative, and warning to the three status inks, chart-up and chart-down to the good and bad inks, the body, display, poster, numeral, and mono faces to Archivo, and Tailwind's `font-mono` and `font-sans` to Archivo too). The rest of the Catalog 97 palette (the six chart series, `--c97-plate`, and the riso and party inks among them) and its script face keep their Catalog 97 values inside the root. No fantasy markup writes a Catalog 97 class other than the frame's `c97-shell c97-frame`, or an inline `--c97-*` colour, any more. The redeclaration is there for the shared parts that still read those tokens inside the root, which are `MetricTooltip` (its "?" mark and its bubble) and the frame's own focus ring and placeholder colour. The kit restyles no Catalog 97 class, apart from running the site footer (`.c97-footer`) 80px longer while a tray's spacer shows (see Overlays). `--c97-sp-*` and `--c97-z-*` are untouched and stay available.
+Inside `.ffb-root` the bridge points these Catalog 97 tokens at kit values (surface to board, ink to ink, ink-2 and label to muted, accent and action to ink, accent-soft and panel to sunk, rule to rule, field to raised, scrim to the kit's scrim, overlay to ink at 8%, overprint to transparent, positive, negative, and warning to the three status inks, the body, display, poster, numeral, and mono faces to Archivo, and Tailwind's `font-mono` and `font-sans` to Archivo too). The rest of the Catalog 97 palette (the six chart series, `--c97-plate`, and the riso and party inks among them) and its script face keep their Catalog 97 values inside the root. No fantasy markup writes a Catalog 97 class other than the frame's `c97-shell c97-frame`, or an inline `--c97-*` colour, any more. The redeclaration is there for the shared parts that still read those tokens inside the root, which are `MetricTooltip` (its "?" mark and its bubble) and the frame's own focus ring and placeholder colour. The kit restyles no Catalog 97 class, apart from running the site footer (`.c97-footer`) 80px longer while a tray's spacer shows (see Overlays) and giving the links in the build note and the footer a bottom scroll margin on a page with a tray. `--c97-sp-*` and `--c97-z-*` are untouched and stay available.
 
 Contrast, computed from the tokens. The lowest text pair in light is RB ink on sunk at 4.61:1, muted on sunk is 5.50:1, the edge is 3.59:1 at its lowest (light, on sunk), and on-fill text on the fills runs 6.46 to 9.79:1.
 
@@ -157,9 +154,11 @@ The scale, in px: 10 (round labels), 10.5 (scorebug labels, grid numbers, slot m
 
 Spacing is the 4px step, `--ffb-s1` to `--ffb-s7`. Sections sit `--ffb-s7` apart (`ffb-stack-page`), blocks `--ffb-s4` to `--ffb-s6`, and things inside a block `--ffb-s2` to `--ffb-s3`. `--c97-sp-*` still works where you keep it.
 
-There are two breakpoints. Below 768px (Tailwind's `md`) is the phone layout, where controls are 44px, a board row is two lines, the scorebug is two rows, and the drawer and the modal come up from the bottom. Below 1200px the rail drops under the list, and in a split layout the rail's lead block moves above it.
+There are two breakpoints. Below 768px (Tailwind's `md`) is the phone layout, where controls are 44px, a board row is two lines, the scorebug is two rows, and the drawer and the modal come up from the bottom. Below 1200px the rail drops under the list, and in a split layout the rail's lead block moves above it. The sheets write every width in `em` (48em and 75em for these two), so the layout follows the text size set in the browser, and the px figures here are the widths at 16px.
 
 Controls are also 44px for a touch pointer at any width (`(pointer: coarse)`), which is an iPad or a touch laptop. `--ffb-control` is 44px there, and the controls that do not read the token (a switch button, the star, the search's clear button, a tab, a neighbour row, the Log button's height, a row's name button, the product bar's links, a help trigger, and every link the kit sizes) take their 44px on the same condition. Only sizes follow the pointer. The phone's layouts stay below 768px.
+
+Two rules read the screen's height. On a screen under 480px tall, which is a phone on its side, a room's scorebug and the trays stay pinned, and every other `ffb-sticky` bar and every tier head scrolls with the page. Pinned together they took up to 63% of a screen 390px tall. The scroll margins on a row still count the full stack there, so a row that takes focus stops a little lower than it has to. The best ball room's scorebug, which is two rows on a phone, takes one row on such a screen from 496px wide, because its two rows and the bottom bar covered half of a screen 375px tall.
 
 The pages add these content-driven breakpoints in their own sheets, each because one thing stopped fitting. Reuse one of these before adding another. None of them moves the rail.
 
@@ -167,10 +166,14 @@ The pages add these content-driven breakpoints in their own sheets, each because
 | --- | --- | --- |
 | below 360px | redraft | The scorebug's clock drops its small note |
 | below 360px | rankings | The count takes a line of its own under the two rows of controls |
+| below 352px | weekly | The matchup and the range take a line of their own |
 | below 340px | best ball room | A phone row drops its bye, which the drawer still carries |
-| below 360px | best ball board | The count takes a line of its own, and a phone row drops the Week 17 opponent |
+| below 360px | best ball board | The count takes a line of its own, and so does a phone row's Week 17 opponent |
+| below 376px | the kit's `ffb-tier-head` | A tier's head can run to a second line, and its box grows with it |
 | 375px and under | the kit's `ffb-board-tight` | A room's phone row sets its second line at 11px |
 | below 420px | trade | The verdict strip holds its two-line height, so it never changes height with the verdict |
+| 432px and under | waivers | The dates in the page head hold three lines, since the waiver list names both of its sources |
+| from 496px to 767px, on a screen under 480px tall | best ball room | The scorebug takes one row |
 | from 480px | redraft | The setup screen's optional fields go to two columns |
 | from 640px | redraft, mock draft | The setup screen's fields go to three columns, with the custom lineup in the redraft room and the three lineup plates in the mock draft |
 | 768px to 1199px | best ball board | The rail sits above the board at full width, so its notices take a second column beside the contest |
@@ -179,12 +182,13 @@ The pages add these content-driven breakpoints in their own sheets, each because
 | below 1024px | mock draft | The scorebug takes its short forms and drops its pool cell |
 | from 1024px | redraft, mock draft, best ball room | The setup screen takes a second column (the start block beside the form in the two redraft-style rooms, the contest's details beside the slot picker in the best ball room). None is an `ffb-work` layout, so the 1200px rule does not apply to them |
 | from 1200px | mock draft | The recap's four facts read two by two |
-| below 1280px | rankings, weekly | The spread column's head drops its legend, and on the rankings board a scale of more than eight labels prints every other one |
+| from 1200px to 1256px | weekly | The spread's key takes a second line, short of the average's head |
+| below 1280px | rankings | A scale of more than eight labels prints every other one |
 | below 1280px | redraft | The scorebug drops its pool cell |
 | from 1280px | redraft | The custom lineup goes to six columns |
 | below 1440px | redraft | The scorebug takes its short forms. The kit's own switch is at 1300px, and this room's six cells and three buttons need more room than that |
 
-The redraft decision panel lays its rows out from its own width with two container queries, at 544px and 1100px, so it has no screen breakpoint. These are the widths in the area sheets on 2026-11-02. Tailwind's `lg` is 1024px and `xl` is 1280px, so anything you show or hide together with the rail takes `min-[1200px]:` or `max-[1200px]:`. Tailwind compiles `max-[1199px]:` to a width below 1199px, so at exactly 1199px it and `min-[1200px]:` would both be off, and `max-[1200px]:` meets `min-[1200px]:` at 1200. Both are plain width queries, so on paper they follow the page's width and the narrow half prints. To hide something below 1200px on screen only, write a rule in your area sheet under `@media screen and (max-width: 1199.98px)`.
+The redraft decision panel lays its rows out from its own width with two container queries, at 544px and 1100px, so it has no screen breakpoint. These are the widths in the area sheets on 2026-12-25. Tailwind's `lg` is 1024px and `xl` is 1280px, so anything you show or hide together with the rail takes `min-[75rem]:` or `max-[75rem]:`. Tailwind compiles `max-[74.9375rem]:` to a width below 1199px, so at exactly 1199px it and `min-[75rem]:` would both be off, and `max-[75rem]:` meets `min-[75rem]:` at 1200. Both are plain width queries, so on paper they follow the page's width and the narrow half prints. To hide something below 1200px on screen only, write a rule in your area sheet under `@media screen and (max-width: 74.99875em)`.
 
 ## Helpers
 
@@ -192,7 +196,7 @@ The redraft decision panel lays its rows out from its own width with two contain
 | --- | --- |
 | `ffb-vh` | Visually hidden, still read. Tailwind's `sr-only` is fine too, and some tests pin it |
 | `ffb-vh-desk` | Visually hidden from 768px and printed on a phone, for a word the desktop's column head already says (the "Bye" before a row's bye week). It is still read at every width |
-| `ffb-skip` | A link or button that lets a keyboard past a long list. It is out of sight until it takes focus, and it does not print. Put `ffb-btn` on the same element |
+| `ffb-skip` | A link or button that lets a keyboard past a long list. It is out of sight until it takes focus, then it lies over the top of the list and moves nothing, and it does not print. Put `ffb-btn` on the same element |
 | `ffb-noprint` | Left off paper, for a control or a note that does nothing there |
 | `ffb-only-phone`, `ffb-not-phone` | Hidden from 768px up, and hidden below 768px. Each only hides, so where it does not apply the element keeps the display its own class gives it (`ffb-iconbtn ffb-only-phone` is still an inline grid on a phone). They beat every component class and utility, and they follow the page's width on paper |
 | `ffb-muted`, `ffb-good`, `ffb-bad`, `ffb-warn` | Text colour |
@@ -207,7 +211,7 @@ The redraft decision panel lays its rows out from its own width with two contain
 | `ffb-dotlist` | A wrapping line of short items joined by dots. The dot is drawn after each item but the last, so a wrapped line never starts with one, and it is left out of the accessible text. Put a real space between the items in the markup |
 | `ffb-cluster` | A wrapping row of small things, centred |
 | `ffb-columns` | Equal columns that fall to one. Set `--ffb-col-min` (default 280px) inline or in your sheet |
-| `ffb-sticky` | Pins to the top of the page on the surface colour, at `--c97-z-sticky`. It paints 4px past each side, which is how far a queued rank's highlighter runs, so nothing slides past it. A second bar under the first reads `--ffb-sticky-top`, which you set from the measured height of the first. A pinned wrapper that holds a scorebug directly gets 4px of block padding, the room the live cell needs to stand proud. `ffb-bug-pin` stacks a pinned bar one above the others, which is the scorebug section the room parts render. The live cell draws its focus ring inside itself in the ink that reads on the highlighter |
+| `ffb-sticky` | Pins to the top of the page on the surface colour, at `--c97-z-sticky`. It paints 4px past each side, which is how far a queued rank's highlighter runs, so nothing slides past it. A second bar under the first reads `--ffb-sticky-top`, which you set from the measured height of the first. A pinned wrapper that holds a scorebug directly gets 4px of block padding, the room the live cell needs to stand proud. `ffb-bug-pin` stacks a pinned bar one above the others, which is the scorebug section the room parts render, and it is the one bar that stays pinned on a screen under 480px tall. The live cell draws its focus ring inside itself in the ink that reads on the highlighter |
 | `ffb-sticky-ruled` | With `ffb-sticky`, for a pinned block that holds the column heads. It ends on the 2px ink rule a table head ends on. Put `ffb-board-ruled` on the board (see The board) |
 
 `--ffb-col-min`, `--ffb-choice-min`, and `--ffb-stat-min` are registered so they do not inherit, which lets a grid inside a grid keep its own minimum. Each takes a length or a percentage, so `--ffb-choice-min: 100%` gives one column and `--ffb-choice-min: 30%` three.
@@ -218,7 +222,7 @@ The samples in this file put a real space between adjacent inline parts (a tier'
 
 ### Product bar
 
-Rendered by the layout. `nav.ffb-bar[aria-label="Fantasy football"]` holds `span.ffb-bar-name` and `ul.ffb-bar-links` of `a.ffb-bar-link`, with `li.ffb-bar-gap` starting the second and third group. The current link has `aria-current="page"`. Do not render a second one, and do not link to sibling tools from a kicker or a breadcrumb. The bar is the navigation. Below 1200px the list scrolls sideways. When the page loads, the current link comes in whole. On a phone, where the list snaps each link's start to its left edge, it comes in behind as many of the links before it as fit, so its neighbours stay in view, and the name tab sets its two words one over the other. From 768px a current link that is not whole goes to the list's left edge. A link that keyboard focus lands on goes to the left edge too, since a browser scrolls by itself only for a link that is wholly out of view. A pointer press does not move the list, because the press would then land on the link that slid under it. While more links sit past the right edge the bar carries `data-more="end"`, and from 768px the kit closes that end with a plate and an arrow. On a phone the cut word at the edge says it.
+Rendered by the layout. `nav.ffb-bar[aria-label="Fantasy football"]` holds `span.ffb-bar-name` and `ul.ffb-bar-links` of `a.ffb-bar-link`, with `li.ffb-bar-gap` starting the second and third group. The current link has `aria-current="page"`. Do not render a second one, and do not link to sibling tools from a kicker or a breadcrumb. The bar is the navigation. Its links are `Catalog97FrameLink`, so a page is fetched ahead only after a hover, a focus, or a touch. Below 1200px the list scrolls sideways. When the page loads, the current link comes in whole. On a phone, where the list snaps each link's start to its left edge, it comes in behind as many of the links before it as fit, so its neighbours stay in view, and the name tab sets its two words one over the other. From 768px a current link that is not whole goes to the list's left edge. A link that keyboard focus lands on goes to the left edge too, since a browser scrolls by itself only for a link that is wholly out of view. A pointer press does not move the list, because the press would then land on the link that slid under it. While more links sit past the right edge the bar carries `data-more="end"`, and from 768px the kit closes that end with a plate and an arrow. On a phone the cut word at the edge says it.
 
 ### Page head
 
@@ -279,7 +283,7 @@ A rail that is also a named section of the page takes the `ffb-h2` head on the 2
 
 `ffb-work-split` changes the order below 1200px, so the section marked `ffb-rail-lead` moves above the list and the rest of the rail follows the list, side by side where two sections fit. It does that with `display: contents` on the rail, so below 1200px the rail is not a box. Put the landmark role on the sections inside if you need one, and check it with a screen reader. A roster in the lead block takes its compact form there (see Position and picks), which at 1024 by 768 and at 768 by 1024 leaves the first board row on the first screen.
 
-The list keeps growing as someone scrolls, so whatever follows it below 1200px can only be reached if the list stops extending by itself there. So a page with a split layout ends its list on `ffb-more-row` with a Load more button below 1200px, and puts a skip link to the rail before the list. The redraft room does both. `DraftBoard.tsx` extends its window by itself only from 1200px, and "Skip the board" is an `ffb-btn ffb-skip` link before the board that shows when it takes focus. All three rooms have one.
+The list keeps growing as someone scrolls, so whatever follows it below 1200px can only be reached if the list stops extending by itself there. So a page with a split layout ends its list on `ffb-more-row` with a Load more button below 1200px, and puts a skip link to the rail before the list. The redraft room does both. `DraftBoard.tsx` extends its window by itself only from 1200px, and not while the keyboard's focus is on Load more or past it, where new rows would push that focus off the screen (`keyboardIsAtOrPast`, which the rankings board uses too), and "Skip the board" is an `ffb-btn ffb-skip` link before the board that shows when it takes focus. All three rooms have one.
 
 ## Controls
 
@@ -336,7 +340,7 @@ A destructive step asks once, in place:
 </div>
 ```
 
-`ffb-log` is the row action of a room (Log, Draft), 56 by 30px on a desktop and 52 by 44px on a phone. `ffb-more` is the full-width "Load more" under a board.
+`ffb-log` is the row action of a room (Log, Draft), 56 by 30px on a desktop, and on a phone 44px tall and 3.25rem wide (52px), so its label keeps its room when the text is larger. `ffb-more` is the full-width "Load more" under a board.
 
 `ffb-iconbtn` is a square icon button at the control height (close, undo, remove), and `ffb-iconbtn-edge` gives it an outline. Give it an `aria-label`. With `aria-pressed="true"` or the class `ffb-is-on` it is an ink fill, for a button that shows something is in force (the phone's search button while a query filters the board). `aria-expanded` does not fill it, since a button that opens a panel is not "on".
 
@@ -420,7 +424,7 @@ Put the trigger's label in `ffb-with-help` to keep the two on one line. A phone'
 A board is a list of ruled rows on one column template. You set the template once as `--ffb-cols` on `.ffb-board` in your area sheet, and every `ffb-colhead` and `ffb-row` inside uses it.
 
 ```css
-.ffb-xx-board { --ffb-cols: 30px 46px minmax(150px, 0.8fr) 36px 26px 52px 56px 48px 48px minmax(220px, 1.5fr) 44px 36px; }
+.ffb-xx-board { --ffb-cols: 1.875rem 2.875rem minmax(9.375rem, 0.8fr) 2.25rem 1.625rem 3.25rem 3.5rem 3rem 3rem minmax(13.75rem, 1.5fr) 2.75rem 2.25rem; }
 ```
 
 ```html
@@ -457,7 +461,7 @@ A board is a list of ruled rows on one column template. You set the template onc
 
 Cells, in order: `ffb-c-rank`, the chip, `ffb-c-name`, `ffb-c-team`, `ffb-c-bye`, then any number of `ffb-c-num`, the spread, and the actions. `ffb-c-num.ffb-is-strong` is a number that carries a judgement (a real gap against ADP, a move), and `ffb-is-flat` is one that carries none or is only a reference. `ffb-is-good` puts a number in the good ink, for a gap that reads as value at this pick. A signed number prints its sign in every case, and a negative prints the minus sign (U+2212), never a hyphen. `formatPickDelta` and `withMinusSign` in `src/lib/fantasyUtils.ts` do that. The one exception is a gap against ADP inside two picks either way, which prints `±` because it reads as level, as `formatGapAtPick` in the mock draft and `describeDelta` in the draft tracker's board do.
 
-Opening the player. Either put `button.ffb-row-open` first in the row, which covers the whole row while the star, the Log button, an `ffb-btn` or `ffb-iconbtn`, links, and anything marked `data-ffb-above` stay above it, or make the name the button (`button.ffb-c-name`). On a phone the name button covers both lines of the row so it is a 44px target.
+Opening the player. Either put `button.ffb-row-open` first in the row, which covers the whole row while the star, the Log button, an `ffb-btn` or `ffb-iconbtn`, links, and anything marked `data-ffb-above` stay above it, or make the name the button (`button.ffb-c-name`). On a phone the name button covers both lines of the row so it is a 44px target. Under 20em, where a long name takes a second line, it covers the name's own row and no more, and a room's row puts its labelled number on a third line and its star over the Log button.
 
 States of a row: `ffb-is-queued` (a highlighter sticker behind the rank, used with the pressed star) and `ffb-is-active` (the row the keyboard is on, a 2px ink outline). A hovered row takes the sunk surface.
 
@@ -472,7 +476,7 @@ The phone row. Below 768px the kit replaces the template: a row is two lines, th
 | `ffb-c-num ffb-m-meta` | Line two, after the bye, muted (a room's ADP) |
 | `ffb-m-show` on a column head | Kept. The last kept head moves right |
 
-The board's action columns on a phone are set by a modifier on `.ffb-board`: none for a single star (44px), `ffb-board-log` for a single Log or Draft button (52px), `ffb-board-star-log` for both, and `ffb-board-plain` for no action. `ffb-board-room` sets 44px rows on a desktop, since each row carries a button. `ffb-board-tight` is a room's phone row with one more thing on its second line (a number with its label). It takes 8px from the Log button's column, 2px from each gap, and 4px from the chip, and at 375px and under the second line sets at 11px. The redraft room and the best ball room use it. `ffb-board-open` is for a board whose rows open the player from anywhere. Every cell sits above the opener, so a hover title fires and a name can be selected, and the row's own click still opens the player. The rankings board and the best ball board use it.
+The board's action columns on a phone are set by a modifier on `.ffb-board`: none for a single star (44px), `ffb-board-log` for a single Log or Draft button (3.25rem), `ffb-board-star-log` for both, and `ffb-board-plain` for no action. `ffb-board-room` sets 44px rows on a desktop, since each row carries a button. `ffb-board-tight` is a room's phone row with one more thing on its second line (a number with its label). It sets the Log button's column at 2.75rem, takes 2px from each gap and 4px from the chip, and at 375px and under the second line sets at 11px. The redraft room and the best ball room use it. `ffb-board-open` is for a board whose rows open the player from anywhere. Every cell sits above the opener, so a hover title fires and a name can be selected, and the row's own click still opens the player. The rankings board and the best ball board use it.
 
 A row outside `.ffb-board` keeps its own `--ffb-cols` on a phone. Two such rows are in the kit.
 
@@ -513,9 +517,9 @@ The two kinds of phone list put the chip in different places on purpose. A board
 
 The rankings board swaps the sideways position switch for a native `select` on a phone. That is a pinned exception, since `e2e/fantasy-football.spec.ts` finds the select, and no other page should copy it.
 
-A control in a row that takes keyboard focus is scrolled clear of what is pinned over the list. Every `a`, `button`, `select`, and `input` inside `ffb-row`, a kit table's body row, and `ffb-more-row`, and `ffb-more` itself, carries `scroll-margin-top: var(--ffb-pinned-top, 152px)` and `scroll-margin-bottom: var(--ffb-pinned-bottom, 96px)`. The fallbacks clear the tallest pinned stack measured on the pages (147px, the redraft room's scorebug and board bar) and the 74px compare tray. A page that measures its bars can set `--ffb-pinned-top` to the height of everything pinned over its list, on the list or any wrapper, and `--ffb-pinned-bottom` to the tray's height while the tray shows. `--ffb-sticky-top` is a different thing, the offset a second bar pins at. Both margins are zero inside `ffb-sticky`, an overlay, the tray, and a sticky rail, because a margin on a control that is itself pinned would scroll the page every time it took focus. A room's controls between its scorebug and its board, a last-picks sticker that is a button and every control in an `ffb-strip`, are scrolled clear of the scorebug alone, `--ffb-sticky-top` plus 8px, which falls back to the scorebug's height (68px, and 112px on a phone).
+A control in a row that takes keyboard focus is scrolled clear of what is pinned over the list. Every `a`, `button`, `select`, and `input` inside `ffb-row`, a kit table's body row, and `ffb-more-row`, `ffb-more` itself, and every link in an `ffb-method` note carry `scroll-margin-top: var(--ffb-pinned-top, 152px)` and `scroll-margin-bottom: var(--ffb-pinned-bottom, 96px)`. The fallbacks clear the tallest pinned stack measured on the pages (147px, the redraft room's scorebug and board bar) and the 74px compare tray. A page that measures its bars can set `--ffb-pinned-top` to the height of everything pinned over its list, on the list or any wrapper, and `--ffb-pinned-bottom` to the tray's height while the tray shows. `--ffb-sticky-top` is a different thing, the offset a second bar pins at. Both margins are zero inside `ffb-sticky`, an overlay, and the tray, because a margin on a control that is itself pinned would scroll the page every time it took focus. A sticky rail keeps the scorebug's height as its top margin, since the end of the page carries the rail up under the scorebug, and it pins 8px below that, so the page does not move while it is pinned. The controls in a room's board bar are the one exception, and they sit exactly as far down as their margin asks for, so taking focus does not move the page. In a room, every other control after the scorebug, and the pick grid's box, which Chrome and Firefox stop on when it scrolls, is scrolled clear of the scorebug alone, `--ffb-sticky-top` plus 8px, which falls back to its usual height (90px, the redraft room's on a tablet, and 112px on a phone). A tray covers the foot of the whole page, so on a page with an `ffb-tray` the kit gives every control the bottom margin too, in the build note and the footer as well as in the tool.
 
-The rankings board sets `--ffb-pinned-top` on `.ffb-rk-board` in its sheet, from the height of its toolbar block, which `fantasy-football-client.tsx` measures and writes as `--ffb-rk-bar`, plus the pinned tier head, and it keeps the kit's 152px as the floor. The redraft room does the same from 768px, where its board bar is measured as `--ffb-dt-bar` and takes a second row near 1200px (173px with the scorebug, against the kit's 152px). The best ball board sets it from its own measured toolbar block. The mock draft writes the variable inline from its two measured bars, and the best ball room sets it on a phone. From 1200px the best ball room's stack is 149px, inside the fallback, so it sets nothing there. The compare tray shows only on the best ball board, and the best ball room draws its bottom bar below 1200px as an `ffb-tray`. The page that draws a tray is the one to set `--ffb-pinned-bottom`, on the wrapper of its board, while the tray shows. Neither page sets it on 2026-11-02, so both take the 96px fallback.
+The rankings board sets `--ffb-pinned-top` on `.ffb-rk-board` in its sheet, from the height of its toolbar block, which `fantasy-football-client.tsx` measures and writes as `--ffb-rk-bar`, plus the pinned tier head, and it keeps the kit's 152px as the floor. The redraft room does the same from 768px, where its board bar is measured as `--ffb-dt-bar` and takes a second row near 1200px (173px with the scorebug, against the kit's 152px), and on a phone from the scorebug alone. The best ball board sets it from its own measured toolbar block. The mock draft writes the variable inline from its two measured bars, and the best ball room sets it on a phone from the scorebug and from 768px from the scorebug and its bar, whose column heads grow with the text (162px in all at the default size). The compare tray shows only on the best ball board, and the best ball room draws its bottom bar below 1200px as an `ffb-tray`. The page that draws a tray is the one to set `--ffb-pinned-bottom`, on the wrapper of its board, while the tray shows. Neither page sets it on 2026-11-02, so both take the 96px fallback.
 
 ### A pinned head on the ink rule
 
@@ -571,6 +575,8 @@ The guides behind it are evenly spaced. `--ffb-rounds` (default 10) sets how man
   <span class="ffb-h-rounds"><span>R1</span>…<span>R10</span></span>
 </span>
 ```
+
+The legend shows wherever the plot does. It sits at the right of the label, and where the column is under about 270px it takes a line of its own below it.
 
 The marks take the position's ink from the `ffb-pos-*` class on the plot, or plain ink without one. In a row the plot is a block that fills its cell.
 
@@ -643,7 +649,7 @@ Label over value, in columns:
 </dl>
 ```
 
-Set `--ffb-stat-min` for the column width (default 88px). `ffb-stats ffb-stats-2` is two fixed columns, for four figures that read best as two by two, where auto-fit would leave three and one.
+Set `--ffb-stat-min` for the column width (88px by default, or 4rem where a larger text size makes that wider). `ffb-stats ffb-stats-2` is two fixed columns, for four figures that read best as two by two, where auto-fit would leave three and one.
 
 `dl.ffb-pairs` is small label and value pairs on one wrapping line, each pair in a `div`.
 
@@ -683,7 +689,7 @@ A sticker with a remove button inside it (a pinned player in the compare tray) i
 </span>
 ```
 
-Last picks is one row of whole stickers, newest first. The older ones are clipped, so nothing is cut in half. On a phone it scrolls sideways off the right edge. `ffb-picks-head` holds the heading with `ffb-picks-note` under it, a short note that says what a sticker does when it is a button, and on a phone the two share a line. Inside the list a `button.ffb-sticker` fills its `li` and takes an outline in the on-fill ink under the pointer. Where the stickers are buttons, a clipped one still takes focus where nobody sees it, so count the first row with `useFirstRowCount(listRef, picks.length)` and set `visibility: hidden` on the items past that count, as `DraftLastPicks` does. Where the stickers are plain and the list scrolls sideways, give the list `tabindex="0"` and name it from its heading, since Safari does not let a keyboard into a scroller with nothing focusable in it.
+Last picks is one row of whole stickers, newest first. The older ones are clipped, so nothing is cut in half. On a phone it scrolls sideways off the right edge. `ffb-picks-head` holds the heading with `ffb-picks-note` under it, a short note that says what a sticker does when it is a button, and on a phone the two share a line. Inside the list a `button.ffb-sticker` fills its `li` and takes an outline in the on-fill ink under the pointer. Where the stickers are buttons, a clipped one still takes focus where nobody sees it, so count the first row with `useFirstRowCount(listRef, picks.length)` and set `visibility: hidden` on the items past that count, as `DraftLastPicks` does. Where the stickers are plain and the list scrolls sideways, give the list `tabindex="0"` and name it from its heading, since Safari does not let a keyboard into a scroller with nothing focusable in it. Where the stickers are buttons, give it `tabindex="-1"`, since Firefox stops on any sideways scroller, and this one would have no name and nothing to press.
 
 ```html
 <div class="ffb-picks"><h2 class="ffb-h3">Last picks</h2> <ol class="ffb-picks-list">…stickers…</ol></div>
@@ -731,7 +737,7 @@ The pick grid is rounds down and slots across. Set `--ffb-teams` and `--ffb-my-s
   <span class="ffb-tally-item"><span class="ffb-chip ffb-chip-sm ffb-pos-wr">WR</span>9</span>…</p>
 ```
 
-A four-character label ("WR10") needs 29px at the grid's size. On a phone every made cell sets at 10px on the face's narrowest width, which needs 20px. Add `ffb-grid-tight` to the grid for the same labels in a 14 or 16 team room at any width, but not to a grid at the page's width, whose cells have room. A five-character label ("DST10") needs 32px, more than a rail's cell from 1024px, so mark that made cell `ffb-cell-long` and it takes the narrow form at any team count. Wrap the grid in `ffb-gridwrap` where it can be wider than its column (16 teams in a rail or on a phone), which scrolls it sideways at 24px a column.
+A four-character label ("WR10") needs 29px at the grid's size. Below 1200px every made cell sets at 10px on the face's narrowest width, which needs 20px, except in a grid at the page's width, which takes that form only on a phone. Add `ffb-grid-tight` to the grid for the same labels in a 14 or 16 team room at any width, but not to a grid at the page's width, whose cells have room. A five-character label ("DST10") needs 32px, more than a rail's cell from 1200px, so mark that made cell `ffb-cell-long` and it takes the narrow form at any team count. Wrap the grid in `ffb-gridwrap` where it can be wider than its column (16 teams in a rail or on a phone), which scrolls it sideways at 1.5rem a column, 24px at the usual text size, so larger text scrolls the grid and cuts no label. `DraftPickGrid` names that box and gives it a Tab stop only while it scrolls, through `useOverflowX`.
 
 The direction mark is drawn by the CSS and is hidden from assistive tech, so say the direction in words where the grid is described (a caption, or the round label's accessible name). A `button.ffb-cell` is fine where a cell opens the pick.
 
@@ -803,7 +809,7 @@ Draft signals, a turn replay, and position runs are a title line and a muted not
 
 ### Freshness line
 
-`p.ffb-fresh`, muted, 12.5px, parts joined by a dot. Each part is a `span.ffb-fresh-part` that holds its label and its dot, so from 768px the line breaks only between parts. A part that carries a status takes `ffb-warn` or `ffb-bad` on its label and still says so in words ("ADP stale"). `FreshnessParts` draws it, from a part's `tone` of `warning` or `negative`. It prints once per page.
+`p.ffb-fresh`, muted, 12.5px, parts joined by a dot. Each part is a `span.ffb-fresh-part` that holds its label and its dot, so from 768px the line breaks only between parts. A part that carries a status takes `ffb-warn` or `ffb-bad` on its label and still says so in words ("ADP stale"). `FreshnessParts` draws it, from a part's `tone` of `warning` or `negative`. It prints once per page. Below 768px it holds two lines in a page head, so nothing under it moves when the typeface or the data changes how it wraps.
 
 ### Notice
 
@@ -825,6 +831,8 @@ Text with a 3px key rule at its left edge, on the board, with no border and no f
 | `ffb-notice-held` | dashed edge | Something the page is holding back: a withheld verdict, a paused read |
 
 Keep the role the page already uses (`note`, `status`, `alert`), since tests read it. Protected text goes in the notice word for word. Do not stack three notices over the tool. One status prints once.
+
+A notice that the published file decides belongs in the first paint, since one that arrives with the board pushes the page down. The trade calculator and the best ball board read its facts from the committed file in `page.tsx` and pass them to the client as `published`. Both pages are cached at the CDN, so their server render reads no clock, and the last refresh stands in for today until the page hydrates. When there is nothing to say, nothing is passed and no room is held.
 
 ### Badge, count, meter
 
@@ -862,7 +870,7 @@ A draft room is built from `src/components/fantasy/DraftRoomParts.tsx`. A room i
 | --- | --- | --- |
 | `DraftScorebug` | The pinned `section.ffb-sticky` holding the `ffb-bug` bar. Its children are the cells | `label` is the section's accessible name. The section carries `ffb-bug-pin`, which stacks it one above every other pinned bar, so a room's board bar, pinned or a flex item at the same level and later in the page, never covers Undo, Redo, or New room. The bar prints no status sentence of its own, since a room announces its state in one element it keeps mounted (see below). `actions` are the `ffb-bug-btn` buttons at the bar's far end. `sectionRef` is the element a room measures to pin its board bar and its rail. `className` goes on the bar |
 | `DraftScorebugCell` | One `ffb-bug-seg`, a label over a value | `label` is a node, so a room can pass a long form and a short form. `live` paints the on-the-clock cell in the highlighter and holds its width, so a long team name ends in an ellipsis and the bar keeps one height. Put the full name in `title`. `note` is a small second line under the value (the pick just logged). The value is the children. Any other `div` attribute lands on the cell, so a room can give it a `ref` and `tabIndex` to focus it, a `role`, or a class |
-| `DraftLastPicks` | `ffb-picks`, with the picks as stickers, newest first. It renders nothing while there are no picks | `picks` and `userTeam`. `heading` is "Last picks" unless you pass another, and it is always an `h3`. With `onUndoToPick` each sticker is a button that undoes back to that pick, a note beside the heading says so, and the stickers that fell out of the first row are hidden so none takes focus unseen. Without it the list takes focus itself, named by its heading, so a keyboard can scroll it |
+| `DraftLastPicks` | `ffb-picks`, with the picks as stickers, newest first. It renders nothing while there are no picks | `picks` and `userTeam`. `heading` is "Last picks" unless you pass another, and it is always an `h3`. With `onUndoToPick` each sticker is a button that undoes back to that pick, its name opens with the words it prints and ends on the action and the player's full name, a note beside the heading says so, and the stickers that fell out of the first row are hidden so none takes focus unseen. Without it the list takes focus itself, named by its heading, so a keyboard can scroll it |
 | `DraftRoster` | The rail's lead block, `section.ffb-rail-lead`, with the roster as `ffb-slots` and the bench | `assignment` is the lineup's `slots` and `bench`. `picked` and `rounds` print as "3 of 15 picked". The bench is left out while the draft has no room for one (a mock shorter than the lineup) and nothing is on it |
 | `DraftPickGrid` | The pick grid, rounds down and slots across, growing to the current round, with the tally and an "All picks" disclosure that lists every pick by round for a touch screen, a keyboard, and paper | `picks`, `totalTeams`, `userTeam`, `rounds`, `currentPick`, `currentRound`, and `isComplete`. `slotForPick` is the room's draft order, the slot that makes a given overall pick, and the grid reads each round's direction from it. `heading` ("Pick grid" unless you pass another) and `headingLevel` (2 or 3) name the grid and place it in the page's outline. `sectionHead` draws the head a section of the page takes, for a grid that is a section and not a rail block. `names` is the grid at the page's width, which never takes the tight type and prints each player's name in its cell from 1200px, so pass it only where the grid has the page's width. `picksOpen` renders "All picks" open, and its round headings sit one level below the grid's own. A made cell with a five-character label is marked `ffb-cell-long`. The mock draft's recap passes all five |
 
@@ -890,9 +898,9 @@ The markup below is `position: fixed` inside the route root, as the drawer, the 
 | --- | --- |
 | `ffb-overlay` | The fixed layer, at `--c97-z-drawer`, with its content at the right. `ffb-overlay-modal` centres it at `--c97-z-modal`, and `ffb-overlay-sheet` puts it at the bottom at `--c97-z-sheet` |
 | `ffb-scrim` | The dimmed backdrop, a button |
-| `ffb-drawer` | The right-hand panel, 26rem wide with a 2px ink edge. On a phone it is a bottom sheet up to 88dvh |
+| `ffb-drawer` | The right-hand panel, 26rem wide with a 2px ink edge. Its head and body keep clear of a camera cutout at the right edge of a phone held sideways. On a phone held upright it is a bottom sheet up to 88dvh |
 | `ffb-modal` | A centred panel up to 44rem. On a phone it comes up from the bottom |
-| `ffb-sheet` | A bottom sheet at every width |
+| `ffb-sheet` | A bottom sheet at every width. Its head and body keep clear of a camera cutout at either side of a phone held sideways, as every panel's do below 768px |
 | `ffb-panel-head`, `ffb-panel-body` | The sticky head, and the padded body with a 24px gap between sections. The body is one column that cannot be wider than the panel, whatever its widest block wants |
 | `ffb-tray`, `ffb-tray-row`, `ffb-tray-space` | The compare tray pinned to the bottom at `--c97-z-tray`, its row (put `c97-shell c97-frame` on the same element), and the 80px of room it needs at the end of the page. The row does not wrap, or it would outgrow that room, so give its list `flex: 1 1 0; min-width: 0` and let that part shrink. `ffb-tray-narrow` on the tray and on its spacer is a tray that shows only below 1200px (a room's bottom bar, where the rail is not beside the list). While a page shows a tray's spacer, the kit runs the site's footer 80px longer in its own colour, so the footer's last lines clear the tray at the end of the page |
 | `ffb-toast` | A message at the bottom centre at `--c97-z-toast`, ink with board text in both themes |
@@ -902,7 +910,7 @@ Panels are the raised surface and set `--ffb-surface` to it, so a sticky head or
 
 The open site search sits at `--c97-z-tray` plus one. Keep sticky bars at `--c97-z-sticky` and the overlays on their tokens, and nothing covers it.
 
-A tooltip is `MetricTooltip`. Its bubble is portalled outside the root with the `ffb-scope` class, which gives it the kit's ink, board, and type.
+A tooltip is `MetricTooltip`. Its bubble is portalled outside the root with the `ffb-scope` class, which gives it the kit's ink, board, and type. The class goes on before the bubble is measured, since the type decides how tall it is and so where it sits.
 
 ### Drawer parts
 
@@ -930,7 +938,7 @@ Empty, with one action:
 </div>
 ```
 
-An error is `ffb-notice ffb-notice-bad` with `role="alert"` and a retry in `ffb-notice-actions`. A disabled control has a dashed edge and muted text, and never a faded one.
+An error is `ffb-notice ffb-notice-bad` with `role="alert"` and a retry in `ffb-notice-actions`. The retry is `RetryButton` (`src/components/RetryButton.tsx`) with `ffb-btn` as its class, except on the rankings board, the best ball board, and the mock draft, which move focus themselves. A disabled control has a dashed edge and muted text, and never a faded one.
 
 ## Prose
 
@@ -939,14 +947,14 @@ An error is `ffb-notice ffb-notice-bad` with `role="alert"` and a retry in `ffb-
 | `ffb-prose` | Running text at 15px with a 68ch measure and 12px between paragraphs |
 | `ffb-faq` | Questions and answers in columns. Each child is a block of `h3.ffb-h4` and `p` |
 | `ffb-notes`, `ffb-note`, `ffb-note-num` | Field notes: a list of short entries on rules, each with an optional number, an `ffb-h4` title, and a paragraph |
-| `ffb-method` | The method footnote under a board, 12.5px and muted. `ffb-method-ruled` puts it on a 1px rule with 12px above the text. The rule runs the width of the column and the sentence keeps the method's 96ch measure |
+| `ffb-method` | The method footnote under a board, 12.5px and muted, with a 62ch measure. `ffb-method-ruled` puts it on a 1px rule with 12px above the text. The rule runs the width of the column and the sentence keeps the method's measure |
 | `ffb-footlinks` | The last line of a page, with one sentence at the left and a `nav` of `ffb-link` at the right, on a rule |
 
 A page's last line is its source or method sentence on that rule, as `<p class="ffb-method ffb-method-ruled">`. The product bar replaced the foot's link lists, so `ffb-footlinks` is for a page that still has a real link to put beside the sentence, and nothing follows either one. The mock draft's room and recap are the exception, with the page's lead as a plain `ffb-method` line under the ruled one, in `ffb-mk-foot`. Set the space above the line in your own sheet, since it depends on what the line follows.
 
 ## Print
 
-On paper the board prints its light palette whatever the theme. Position fills print (chips, stickers, slots, cells, the spread). The highlighter does not, and what was highlighted keeps a 2px ink outline or an underline. The scorebug drops its ink fill and prints ink text between its two rules. The product bar, toolbars, stars, toggles, Log buttons, "Load more", the scorebug's actions, icon buttons, search, the tray, the toast, the head's aside, and a notice's actions are left off, sticky things are static, and the rail drops under the list. The root keeps 24px of padding at its foot, so the site's next band does not sit on the page's last line. A scrolling rail prints whole. Paper is narrower than 1200px, so a split layout prints its lead block above the list, with a roster in its compact form.
+On paper the board prints its light palette whatever the theme. Position fills print (chips, stickers, slots, cells, the spread and its legend). The highlighter does not, and what was highlighted keeps a 2px ink outline or an underline. The scorebug drops its ink fill and prints ink text between its two rules. The product bar, toolbars, stars, toggles, Log buttons, "Load more", the scorebug's actions, icon buttons, search, the tray, the toast, the head's aside, and a notice's actions are left off, sticky things are static, and the rail drops under the list. The root keeps 24px of padding at its foot, so the site's next band does not sit on the page's last line. A scrolling rail prints whole. Paper is narrower than 1200px, so a split layout prints its lead block above the list, with a roster in its compact form.
 
 The kit's breakpoints follow the paper's width. A portrait Letter or A4 page is under 768px wide, so it prints the phone layout and the `ffb-only-phone` half of a pair, and a page turned on its side prints the desktop half. Tailwind's `md` variants never apply on paper (see the cascade), so a pair that has to print right switches with the kit's helpers. A closed `details` prints closed unless it carries `ffb-details-print`.
 
@@ -954,7 +962,7 @@ A control or a note that does nothing on paper takes `ffb-noprint`. Anything mor
 
 ## Forced colours
 
-Windows high contrast paints its own colours over every background. The kit has one block for it. The spread's three marks and its legend take the text colour, a queued star is filled in the text colour, and a pressed, checked, or selected `ffb-seg-btn`, `ffb-tab`, `ffb-toggle`, `ffb-iconbtn`, and a checked or pressed `ffb-choice` take the system's selection pair (`Highlight` and `HighlightText`). That rule also sets `forced-color-adjust: none`, because the browser otherwise paints a plate in the page colour behind the label and the label disappears into it. If your sheet draws a state or a mark with a fill alone, give it the same treatment under `@media (forced-colors: active)`, which the trade calculator's active search option still needs.
+Windows high contrast paints its own colours over every background and drops every shadow. The kit has one block for it. The spread's three marks and its legend take the text colour, a queued star is filled in the text colour, the search box and an `ffb-affix` field take a border in place of the shadow that draws their edge, and a pressed, checked, or selected `ffb-seg-btn`, `ffb-tab`, `ffb-toggle`, `ffb-iconbtn`, a checked or pressed `ffb-choice`, and the product bar's link to the current page take the system's selection pair (`Highlight` and `HighlightText`). That rule also sets `forced-color-adjust: none`, because the browser otherwise paints a plate in the page colour behind the label and the label disappears into it. If your sheet draws a state or a mark with a fill alone, give it the same treatment under `@media (forced-colors: active)`, as `fantasy-trade.css` does for the active search option.
 
 ## How a page is put together
 

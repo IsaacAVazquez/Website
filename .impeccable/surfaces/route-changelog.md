@@ -15,5 +15,4 @@ The December 10, 2026 audit scored this page 20/28 on Nielsen's heuristics befor
 
 Still open, with the options for each in the audit document:
 
-- The running log stops at September 24, 2026 (G2-C-010, my call)
 - Each entry's category word repeats its first tag chip (G2-C-011, my call)

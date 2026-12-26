@@ -44,3 +44,7 @@ Still open, with the options for each in the audit document:
 
 - Phone team table hides adoption status and resolved share (6b-C-016, my call)
 - View and intake answers are not kept in the URL (6b-C-017, my call)
+
+## Site audit, 2026-12-24
+
+The site audit fixes settled four things here. When Back or Continue leads to a step where that button is disabled, focus moves to the step's chosen answer, or to its first one when nothing is chosen. Removing a saved team takes two presses. The edge of a field clears 3:1 in both themes. The model boundary note, the seed data note, and the text in Your teams hold to 62ch, so the boundary note runs three lines on a desktop where it had run one.

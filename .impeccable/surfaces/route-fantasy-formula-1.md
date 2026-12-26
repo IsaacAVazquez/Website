@@ -50,3 +50,5 @@ Fixed on that branch:
 - Off-season builder never says what race the team is for (5a-C-013)
 - Notebook price fields drop keystrokes silently; record button disabled with no reason (5a-C-014)
 - Reset wipes a saved, locked team with one press and no undo (5a-C-015)
+
+On 2026-12-24 the site audit fixes settled three things here. Reset asks first for any team with a pick in it, as "Clear the team?" or "Clear the team and its locks?", and an empty garage has nothing to ask about. The notice that browser storage is unavailable prints between the garage and the lineup cards, because the notebook's own notice sits in a section that starts closed. A slot's Remove moves focus to the next pick's lock, to the one before it at the end of the garage, or to Reset once the garage is empty.

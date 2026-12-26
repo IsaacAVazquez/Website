@@ -63,3 +63,7 @@ Still open, with the options for each in the audit document:
 
 - Saved bets table hides score, verdict, and actions off screen on phone (6b-C-012, my call)
 - Matrix shows five unlabelled circles and no scale (6b-C-013, my call)
+
+## Site audit, 2026-12-24
+
+The site audit fixes settled five things here. Reset to preset goes unavailable through `aria-disabled`, because a real `disabled` attribute dropped the focus of whoever had just pressed it. Removing a saved bet takes two presses. A slider puts its value back when a touch on it turns into a scroll (`useScrollSafeSlider`). In a contrast theme the ledger's bars take the theme's text colour, and the matrix keeps the page's own colours and ground, which is the shared rule for a drawing with words in it. The saved bets table keeps each column label on one line, so it scrolls sideways in a window under about 900px.

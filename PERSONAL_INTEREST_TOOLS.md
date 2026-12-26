@@ -7,7 +7,7 @@ server, no API, and no snapshot pipeline, and the state lives in the user's brow
 This doc captures the shared pattern and the per-tool specifics so the next one
 is easy to add.
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-24
 
 ---
 
@@ -79,6 +79,27 @@ parser, rereading the latest save before each edit.
 `useMuseumLog` uses `useState` and `useEffect`, subscribes to the shared browser
 storage helper, and applies each edit to the latest validated save. It also
 receives changes from other tabs and other hook instances in the same tab.
+
+The travel planner, the wine cellar, and the museum log each have one visually
+hidden `role="status"` line that is on the page from the start and says in a
+short sentence each record added, moved, or deleted and each edit saved from a
+form. A trip's own fields, a bottle's count, and the museum log's watchlist and
+like buttons save as they change, and the line says nothing about those.
+`src/hooks/useStatusLine.ts` holds its text and still changes it when the same sentence comes twice in a row, because a
+screen reader only reads a change. When the browser refuses a write, a page in
+this group stops saying that the data is saved and says how long the change
+lasts.
+
+The travel planner, the wine cellar, and the flight quotes on `/travel-deals`
+each have one form for adding and editing, which `src/hooks/useSharedForm.ts`
+holds. Opening another record while that form
+holds unsaved typing sets the typing aside, and it comes back once the open
+record is saved or canceled. It is kept in memory only, so it goes when the page
+closes. When another tab has deleted the stop, journal entry, tasting, or quote being
+edited, saving says so and keeps the typing, and the button adds it as a new one.
+Deletes on these pages ask first, most of them through `ConfirmRemove`. The exceptions are a
+single pantry item in the recipe finder and a single flight in the flight
+tracker, which each go in one press and can be put back with Undo.
 
 ---
 

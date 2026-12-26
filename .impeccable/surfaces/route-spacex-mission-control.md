@@ -9,6 +9,8 @@ related_targets: ["src/app/spacex-mission-control/spacex-mission-control-client.
 
 Checked against the code on 2026-11-02.
 
+Updated on 2026-12-24 by the site audit fixes. A flight number prints only for a launch dated to the day, since Launch Library gives the ones dated to a month or a quarter a shared number, and a payload count prints only where the text says what this launch carries. `readFlightNumber` and `readPayloadCount` in `src/lib/spacexSnapshot.ts` do both, for the builder and for the committed file as it is read. The cadence bars are a 50% ink mix and keep their fill in a contrast theme, and the drawer keeps its text clear of a phone's camera cutout and of its own close button. Long names wrap on the cards and in the drawer. The launch tracker reads `hasExactTime` for whether a followed launch has an exact time, and leaves `net` out, since every launch with a date carries it.
+
 Written on 2026-10-12 by the project sovereign stage 2 (`docs/superpowers/specs/2026-10-11-project-sovereign-design.md`, archetype Board, group G5).
 
 ## What the page is
@@ -46,8 +48,11 @@ Fixed on that branch:
 - Back does not close the mission drawer and reopens missions already closed (6b-C-018)
 - Mission card names leave out their visible text (6b-C-019)
 
+Fixed on 2026-12-24:
+
+- Card pad and location are cut off on every card (6b-C-020)
+
 Still open, with the options for each in the audit document:
 
-- Card pad and location are cut off on every card (6b-C-020, my call)
 - Empty launch tracker sits between the masthead and the manifest (6b-C-021, my call)
 - Console band and print sheet paint 27 hex values outside the route palette (6b-C-022, my call)

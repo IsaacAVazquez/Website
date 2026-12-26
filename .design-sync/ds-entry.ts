@@ -23,7 +23,8 @@ export { SegmentedTabs } from "../src/components/football/SegmentedTabs";
 // Page states and saved-record panels
 export { RouteLoadingState } from "../src/components/RouteLoadingState";
 export { RouteErrorBoundary } from "../src/components/RouteErrorBoundary";
-export { ProjectWorkspace, FollowPicker, StorageNotice } from "../src/components/ProjectWorkspace";
+export { ProjectWorkspace, FollowPicker } from "../src/components/ProjectWorkspace";
+export { StorageNotice } from "../src/components/StorageNotice";
 
 // Data parts the sports dashboards share
 export { InstrumentTape } from "../src/components/editorial/InstrumentTape";

@@ -210,3 +210,5 @@ Still open, with the options for each in the audit document:
 - Changing scoring hides the built trade without saying so (3b-C-008, my call)
 - The two lean verdicts are not mirrors (3b-C-009, my call)
 - On a phone the first search box sits more than a screen down (3b-C-011, my call)
+
+Settled on 2026-12-24 by the site audit fixes. The season note is in the server's HTML, written from the committed weekly file, because it pushed the whole page down when it came in with the boards. The page is cached at the CDN and reads no clock, so the last refresh stands in for today until it hydrates. The source line in the head names nothing until both boards are in, and in season it keeps the height of two lines until then. In the player search the arrow keys scroll the active option into view, and only a pointer that really moves can pick another one.
