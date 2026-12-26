@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:25:34.083Z",
+  "generatedAt": "2026-12-26T15:47:36.307Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -9,7 +9,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T20:00:00Z",
+      "dateUtc": "2026-12-26T20:07:45Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -36,7 +36,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T20:00:00Z",
+      "dateUtc": "2026-12-26T20:07:45Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-26T01:25:33.210Z"
+    "generatedAt": "2026-12-26T15:47:31.498Z"
   },
   "upcomingLaunches": [
     {
@@ -121,7 +121,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T20:00:00Z",
+      "dateUtc": "2026-12-26T20:07:45Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -198,7 +198,7 @@
     {
       "id": "5276b922-e440-466b-9b19-5851a2d67e75",
       "name": "SDA Tranche 2 Transport Layer F",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -225,7 +225,7 @@
     {
       "id": "542a51bb-2351-48b9-98c5-9db130fb4c29",
       "name": "SDA Tranche 2 Transport Layer C",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Classified mission launched by the Space Development Agency (SDA) for Tranche 2 Transport Layer.",
@@ -252,7 +252,7 @@
     {
       "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
       "name": "NROL-195",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
@@ -279,7 +279,7 @@
     {
       "id": "602dd99f-c8da-43cb-b984-424ce57a50de",
       "name": "Amazon Leo (LF-06)",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -306,7 +306,7 @@
     {
       "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
       "name": "Amazon Leo (LF-05)",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -331,36 +331,9 @@
       }
     },
     {
-      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
-      "name": "Griffin Mission One",
-      "flightNumber": 770,
-      "upcoming": true,
-      "success": null,
-      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon Heavy",
-      "launchpadName": "Launch Complex 39A",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
-      "payloadCount": null,
-      "coreCount": 3,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
-        "presskit": null
-      }
-    },
-    {
       "id": "de3d5d91-f115-4a86-b923-203a91a08735",
       "name": "Axiom Space Mission 5",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "This is a Crew Dragon flight for a private company Axiom Space. The mission will carry a professionally trained commander alongside three private astronauts to and from the International Space Station for a month.",
@@ -387,7 +360,7 @@
     {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
       "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 770,
+      "flightNumber": 769,
       "upcoming": true,
       "success": null,
       "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
@@ -489,6 +462,33 @@
         "webcast": null,
         "article": null,
         "wikipedia": "",
+        "presskit": null
+      }
+    },
+    {
+      "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
+      "name": "Griffin Mission One",
+      "flightNumber": 773,
+      "upcoming": true,
+      "success": null,
+      "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
+      "dateUtc": "2027-02-28T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Falcon Heavy",
+      "launchpadName": "Launch Complex 39A",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/c62ac3115cf4d061.jpg",
+      "payloadCount": null,
+      "coreCount": 3,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": null,
+        "wikipedia": "https://en.wikipedia.org/wiki/Voyager_Technologies",
         "presskit": null
       }
     },
@@ -1421,7 +1421,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T20:00:00Z",
+      "dateUtc": "2026-12-26T20:07:45Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1604,14 +1604,122 @@
         }
       ]
     },
+    "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
+      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
+      "name": "Starlink Group 30-1 (Starship Flight 17)",
+      "flightNumber": 769,
+      "upcoming": true,
+      "success": null,
+      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
+      "dateUtc": "2027-01-31T00:00:00Z",
+      "datePrecision": "month",
+      "tbd": true,
+      "net": true,
+      "rocketName": "Starship V3",
+      "launchpadName": "Launch Complex 39A Starship Pad",
+      "launchpadLocation": "Kennedy Space Center, FL, USA",
+      "patchImage": "/data/spacex/images/c044d36407569003.png",
+      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": false,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": null,
+        "article": "https://www.spacex.com/vehicles/starship/",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
+        "presskit": null
+      },
+      "staticFireDateUtc": null,
+      "window": 0,
+      "failures": [],
+      "rocket": {
+        "id": "522",
+        "name": "Starship V3",
+        "type": "V3",
+        "active": true,
+        "costPerLaunch": null,
+        "successRatePct": 100,
+        "firstFlight": "2026-05-22",
+        "company": "SpaceX",
+        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
+        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
+        "heightMeters": 124.4,
+        "diameterMeters": 9,
+        "massKg": 5250000,
+        "image": null,
+        "flickrImages": [
+          "/data/spacex/images/56003ef67adca6f6.jpg",
+          "/data/spacex/images/60c7d400e27d7eb3.jpg"
+        ]
+      },
+      "launchpad": {
+        "id": "203",
+        "name": "Launch Complex 39A Starship Pad",
+        "fullName": "Launch Complex 39A Starship Pad",
+        "locality": "Kennedy Space Center, FL, USA",
+        "region": null,
+        "timezone": "America/New_York",
+        "status": null,
+        "details": "",
+        "image": "/data/spacex/images/d4fa662e76527b8f.png"
+      },
+      "crew": [],
+      "payloads": [
+        {
+          "id": "7915",
+          "name": "Starlink Group 30-1 (Starship Flight 17)",
+          "type": "Communications",
+          "customers": [
+            "SpaceX"
+          ],
+          "manufacturers": [
+            "SpaceX"
+          ],
+          "nationalities": [
+            "USA"
+          ],
+          "orbit": "Low Earth Orbit",
+          "regime": "LEO",
+          "massKg": null,
+          "massLbs": null
+        }
+      ],
+      "capsules": [
+        {
+          "id": "640",
+          "serial": "S44",
+          "status": "Active",
+          "type": "Reuseable Upper Stage",
+          "reuseCount": 0,
+          "waterLandings": null,
+          "landLandings": null,
+          "lastUpdate": null
+        }
+      ],
+      "cores": [
+        {
+          "id": "264",
+          "serial": "Booster 24",
+          "flight": 1,
+          "reused": false,
+          "landingAttempt": null,
+          "landingSuccess": null,
+          "landingType": null,
+          "landpadName": null,
+          "landpadLocation": null
+        }
+      ],
+      "timeline": []
+    },
     "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67": {
       "id": "d3bd7fb2-fac6-49fc-ae52-cee07d2fde67",
       "name": "Griffin Mission One",
-      "flightNumber": 770,
+      "flightNumber": 773,
       "upcoming": true,
       "success": null,
       "details": "Demonstration flight of the Astrobotic Griffin lander and its engines, initially contracted for the NASA VIPER (Volatiles Investigating Polar Exploration Rover) mission. The vacated payload spot will now host the FLIP (FLEX Lunar Innovation Platform) lunar rover from Astrolab.",
-      "dateUtc": "2027-01-31T00:00:00Z",
+      "dateUtc": "2027-02-28T00:00:00Z",
       "datePrecision": "month",
       "tbd": true,
       "net": true,
@@ -1717,114 +1825,6 @@
           "landingSuccess": null,
           "landingType": "Return to Launch Site",
           "landpadName": "Unknown",
-          "landpadLocation": null
-        }
-      ],
-      "timeline": []
-    },
-    "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
-      "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
-      "name": "Starlink Group 30-1 (Starship Flight 17)",
-      "flightNumber": 770,
-      "upcoming": true,
-      "success": null,
-      "details": "17th test flight of the two-stage Starship launch vehicle and 6th flight of Starship V3. 4th Starship flight to deploy Starlink satellites (Starlink Group 30-1) into Low Earth Orbit. Currently planned to be the first ever Starship launch from Cape Canaveral, Florida.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Starship V3",
-      "launchpadName": "Launch Complex 39A Starship Pad",
-      "launchpadLocation": "Kennedy Space Center, FL, USA",
-      "patchImage": "/data/spacex/images/c044d36407569003.png",
-      "vehicleImage": "/data/spacex/images/56003ef67adca6f6.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": "https://www.spacex.com/vehicles/starship/",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship",
-        "presskit": null
-      },
-      "staticFireDateUtc": null,
-      "window": 0,
-      "failures": [],
-      "rocket": {
-        "id": "522",
-        "name": "Starship V3",
-        "type": "V3",
-        "active": true,
-        "costPerLaunch": null,
-        "successRatePct": 100,
-        "firstFlight": "2026-05-22",
-        "company": "SpaceX",
-        "description": "Third development version of the Starship reusable two-stage super heavy-lift launch vehicle.",
-        "wikipedia": "https://en.wikipedia.org/wiki/SpaceX_Starship#Block_3",
-        "heightMeters": 124.4,
-        "diameterMeters": 9,
-        "massKg": 5250000,
-        "image": null,
-        "flickrImages": [
-          "/data/spacex/images/56003ef67adca6f6.jpg",
-          "/data/spacex/images/60c7d400e27d7eb3.jpg"
-        ]
-      },
-      "launchpad": {
-        "id": "203",
-        "name": "Launch Complex 39A Starship Pad",
-        "fullName": "Launch Complex 39A Starship Pad",
-        "locality": "Kennedy Space Center, FL, USA",
-        "region": null,
-        "timezone": "America/New_York",
-        "status": null,
-        "details": "",
-        "image": "/data/spacex/images/d4fa662e76527b8f.png"
-      },
-      "crew": [],
-      "payloads": [
-        {
-          "id": "7915",
-          "name": "Starlink Group 30-1 (Starship Flight 17)",
-          "type": "Communications",
-          "customers": [
-            "SpaceX"
-          ],
-          "manufacturers": [
-            "SpaceX"
-          ],
-          "nationalities": [
-            "USA"
-          ],
-          "orbit": "Low Earth Orbit",
-          "regime": "LEO",
-          "massKg": null,
-          "massLbs": null
-        }
-      ],
-      "capsules": [
-        {
-          "id": "640",
-          "serial": "S44",
-          "status": "Active",
-          "type": "Reuseable Upper Stage",
-          "reuseCount": 0,
-          "waterLandings": null,
-          "landLandings": null,
-          "lastUpdate": null
-        }
-      ],
-      "cores": [
-        {
-          "id": "264",
-          "serial": "Booster 24",
-          "flight": 1,
-          "reused": false,
-          "landingAttempt": null,
-          "landingSuccess": null,
-          "landingType": null,
-          "landpadName": null,
           "landpadLocation": null
         }
       ],
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-26T01:25:33.979Z"
+    "generatedAt": "2026-12-26T15:47:35.907Z"
   }
 }
