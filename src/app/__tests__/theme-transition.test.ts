@@ -37,7 +37,7 @@ describe("theme transition", () => {
 
     expect(enclosingBlocks(globals, index)).toEqual([
       "@layer base",
-      ":where(*:not(svg):not(path))",
+      ":where(*:not(svg):not(path):not(html):not(body))",
     ]);
   });
 });

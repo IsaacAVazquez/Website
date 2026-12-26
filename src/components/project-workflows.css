@@ -22,10 +22,11 @@
 }
 .project-workflow p {
   margin-block: var(--c97-sp-1);
+  overflow-wrap: anywhere;
 }
 .project-workflow-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   gap: var(--c97-sp-2);
   margin-block: var(--c97-sp-2);
 }
@@ -82,6 +83,50 @@
   vertical-align: top;
   min-width: 100px;
   overflow-wrap: anywhere;
+}
+/* These row heads are the page's own words, so they stay whole. The last column
+   gives up its outer padding for them, and the table scrolls no sooner. */
+.project-workflow [aria-label="Assumption sensitivity"] th {
+  overflow-wrap: normal;
+}
+.project-workflow [aria-label="Assumption sensitivity"] :is(th, td):last-child {
+  min-width: 92px;
+  padding-inline-end: 0;
+}
+/* A figure in a saved scenario and an airline's name in a saved quote break only
+   where the text would. The three net worth columns hold the widest figures, so
+   those stay on one line. */
+@media screen {
+  .project-workflow [aria-label="Scenario comparison"] td,
+  .project-workflow [aria-label="Flight quote comparison"] tbody th { overflow-wrap: break-word; }
+  /* A pasted address would stretch the column, so past this width it wraps. */
+  .project-workflow [aria-label="Flight quote comparison"] tbody th { max-width: 10rem; }
+  .project-workflow [aria-label="Scenario comparison"] td:nth-child(n + 5) { white-space: nowrap; }
+}
+/* The columns that hold a long word or figure take a wider floor, and the ones
+   beside them a narrower one, so no table gets much wider. In px like the floor
+   above, apart from the quotes, whose floors grow with the text on a larger
+   screen. A phone set to larger text keeps the even floors, since the words
+   outgrow these there. */
+@media screen and (min-width: 20em) {
+  .project-workflow [aria-label="Scenario comparison"] :is(th, td):nth-child(2) { min-width: 110px; }
+  .project-workflow [aria-label="Scenario comparison"] :is(th, td):nth-child(4) { min-width: 80px; }
+  .project-workflow [aria-label="Scenario comparison"] :is(th, td):last-child { min-width: 110px; }
+  .project-workflow [aria-label="Standings changes"] :is(th, td) { min-width: 78px; }
+  .project-workflow [aria-label="Standings changes"] :is(th, td):nth-child(2) { min-width: 106px; }
+  .project-workflow [aria-label="Standings changes"] tbody th { min-width: 136px; }
+  .project-workflow [aria-label="Flight quote comparison"] :is(th, td) { min-width: 6.25rem; }
+  .project-workflow [aria-label="Flight quote comparison"] :is(th, td):nth-child(3) { min-width: 5.125rem; }
+  .project-workflow [aria-label="Flight quote comparison"] :is(th, td):nth-child(2) { min-width: 7.125rem; }
+  .project-workflow [aria-label="Flight quote comparison"] :is(th, td):nth-child(6) { min-width: 7.625rem; }
+}
+/* A larger text size on a phone, as in catalog97.css. Column heads and figures stay whole, a row's
+   name gets a floor that grows with the text, and the table scrolls. */
+@media screen and (max-width: 19.99em) {
+  .project-workflow :is(thead th, td) { overflow-wrap: break-word; }
+  .project-workflow tbody th { min-width: 6.25em; }
+  .project-workflow [aria-label="Standings changes"] tbody th { min-width: 8.5em; }
+  .project-workflow td :is(.c97-btn, .c97-btn-ghost) { overflow-wrap: break-word; }
 }
 .project-workflow small {
   display: block;

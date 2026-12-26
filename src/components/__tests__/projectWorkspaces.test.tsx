@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { ToolComparison } from "@/app/ai-dev-tools/ToolComparison";
 import { CompanyResearch } from "@/app/tech-startup-tracker/StartupResearchWorkspace";
 import { FollowedRaces } from "@/app/polling-aggregator/FollowedRaces";
+import { FollowPicker } from "@/components/ProjectWorkspace";
 import { techStartupSnapshot } from "@/data/techStartupSnapshot";
 import {
   resetBrowserStorageMemory,
@@ -104,7 +106,7 @@ it("does not recreate research deleted while a note form is open", () => {
   });
   fireEvent.click(screen.getByRole("button", { name: "Save notes" }));
   expect(JSON.parse(localStorage.getItem(COMPANY_RESEARCH_KEY)!)).toEqual([]);
-  expect(screen.getByRole("status")).toHaveTextContent("record was deleted");
+  expect(screen.getByText(/^Another tab deleted your research/)).toHaveAttribute("role", "status");
 });
 
 it("compares a followed race by candidate identity across source snapshots", () => {
@@ -152,4 +154,41 @@ it("compares a followed race by candidate identity across source snapshots", () 
       /B's margin changed \+4.0 percentage points/,
     ),
   ).toBeVisible();
+});
+
+it("offers nothing more at the limit and keeps the picker in reach of the keyboard", () => {
+  const options = Array.from({ length: 21 }, (_, i) => ({ id: `p${i}`, name: `Player ${i}` }));
+  render(<FollowPicker label="Follow a player" options={options} ids={options.slice(0, 20).map((o) => o.id)} onToggle={jest.fn()} />);
+  const select = screen.getByRole<HTMLSelectElement>("combobox", { name: "Follow a player" });
+  expect(select).toBeEnabled();
+  expect(Array.from(select.options).map((option) => option.text)).toEqual(["Limit of 20 reached"]);
+});
+
+it("says what was followed or unfollowed and keeps focus in the list", () => {
+  function Picker() {
+    const [ids, setIds] = useState<string[]>([]);
+    return (
+      <FollowPicker
+        label="Follow a player"
+        options={[
+          { id: "a", name: "Ana" },
+          { id: "b", name: "Bo" },
+        ]}
+        ids={ids}
+        onToggle={(id) =>
+          setIds((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]))
+        }
+      />
+    );
+  }
+  render(<Picker />);
+  const select = screen.getByRole("combobox", { name: "Follow a player" });
+  fireEvent.change(select, { target: { value: "a" } });
+  expect(screen.getByRole("status")).toHaveTextContent("Following Ana.");
+  fireEvent.change(select, { target: { value: "b" } });
+  fireEvent.click(screen.getByRole("button", { name: "Unfollow Ana" }));
+  expect(screen.getByRole("status")).toHaveTextContent("Unfollowed Ana.");
+  expect(screen.getByRole("button", { name: "Unfollow Bo" })).toHaveFocus();
+  fireEvent.click(screen.getByRole("button", { name: "Unfollow Bo" }));
+  expect(select).toHaveFocus();
 });

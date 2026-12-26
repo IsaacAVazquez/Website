@@ -15,7 +15,7 @@ jest.mock("@/components/ui/DeferredThemeToggle", () => ({
 
 jest.mock("@/components/search/HeaderSearchPanel", () => ({
   HeaderSearchPanel: ({ onClose }: { onClose: () => void }) => (
-    <div role="dialog" aria-label="Site search">
+    <div role="dialog" aria-modal="true" aria-label="Site search">
       <button type="button" onClick={onClose}>
         Close search
       </button>
@@ -26,6 +26,7 @@ jest.mock("@/components/search/HeaderSearchPanel", () => ({
 describe("Catalog97Header utilities", () => {
   beforeEach(() => {
     mockUsePathname.mockReturnValue("/");
+    window.scrollTo = jest.fn();
   });
 
   it("keeps site search and theme controls available on Catalog routes", () => {
@@ -56,40 +57,15 @@ describe("Catalog97Header utilities", () => {
     expect(header).not.toHaveAttribute("data-search-open");
   });
 
-  it("leaves slash alone when the page has already handled it", () => {
+  // A key pressed by itself can come from voice input or a brushed keyboard (WCAG 2.1.4).
+  it.each(["/", "k"])("does nothing on %s pressed by itself", (key) => {
     render(<Catalog97Header />);
 
-    // A page's own listener runs first and claims the key, as the redraft board does for its search.
-    const claim = (event: KeyboardEvent) => event.preventDefault();
-    document.addEventListener("keydown", claim);
-    fireEvent.keyDown(document.body, { key: "/" });
-    document.removeEventListener("keydown", claim);
+    const press = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+    fireEvent(document.body, press);
 
+    expect(press.defaultPrevented).toBe(false);
     expect(screen.queryByRole("dialog", { name: "Site search" })).not.toBeInTheDocument();
-
-    // The same key with nobody claiming it still opens the site search.
-    fireEvent.keyDown(document.body, { key: "/" });
-    expect(screen.getByRole("dialog", { name: "Site search" })).toBeVisible();
-  });
-
-  it("leaves slash alone while a modal dialog is open, and takes it again once the dialog has gone", () => {
-    render(<Catalog97Header />);
-
-    // A page's drawer, open over the page. Search on top of it would take focus out of the dialog.
-    const drawer = document.createElement("div");
-    drawer.setAttribute("role", "dialog");
-    drawer.setAttribute("aria-modal", "true");
-    document.body.appendChild(drawer);
-
-    const slash = new KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true });
-    fireEvent(drawer, slash);
-
-    expect(slash.defaultPrevented).toBe(false);
-    expect(screen.queryByRole("dialog", { name: "Site search" })).not.toBeInTheDocument();
-
-    drawer.remove();
-    fireEvent.keyDown(document.body, { key: "/" });
-    expect(screen.getByRole("dialog", { name: "Site search" })).toBeVisible();
   });
 
   it("opens search from Cmd+K and Ctrl+K, inside an input too", () => {
@@ -109,6 +85,52 @@ describe("Catalog97Header utilities", () => {
     expect(screen.getByRole("dialog", { name: "Site search" })).toBeVisible();
   });
 
+  it("goes back down the page to where search was opened once it closes", () => {
+    const scrolledTo = (value: number) => Object.defineProperty(window, "scrollY", { value, configurable: true });
+    render(<Catalog97Header />);
+    scrolledTo(3000);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    // The panel hangs at the top of the page, so the browser is up there when the shortcut is pressed again.
+    scrolledTo(0);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 3000, behavior: "instant" });
+  });
+
+  it("stays put once the page is scrolled past the panel, or on from where search was opened", () => {
+    const scrolledTo = (value: number) => Object.defineProperty(window, "scrollY", { value, configurable: true });
+    render(<Catalog97Header />);
+    scrolledTo(0);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    scrolledTo(1500);
+    screen.getByRole("dialog").getBoundingClientRect = () => ({ bottom: -900 }) as DOMRect;
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 1500, behavior: "instant" });
+    scrolledTo(3000);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "instant" });
+    scrolledTo(1500);
+    screen.getByRole("dialog").getBoundingClientRect = () => ({ bottom: -900 }) as DOMRect;
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 1500, behavior: "instant" });
+    scrolledTo(0);
+    fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+    scrolledTo(120);
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 120, behavior: "instant" });
+  });
+
+  it("brings its button into view before it notes the place, since the page can still be gliding up to it", () => {
+    const scrolledTo = (value: number) => Object.defineProperty(window, "scrollY", { value, configurable: true });
+    render(<Catalog97Header />);
+    scrolledTo(2600);
+    const search = screen.getByRole("button", { name: /search the site/i });
+    search.scrollIntoView = () => scrolledTo(0);
+    fireEvent.click(search);
+    fireEvent.click(screen.getByRole("button", { name: "Close search" }));
+    expect(window.scrollTo).toHaveBeenLastCalledWith({ top: 0, behavior: "instant" });
+  });
+
   it("leaves Ctrl+K alone while a page's modal dialog is open", () => {
     render(<Catalog97Header />);
 
@@ -123,33 +145,5 @@ describe("Catalog97Header utilities", () => {
 
     expect(controlK.defaultPrevented).toBe(false);
     expect(screen.queryByRole("dialog", { name: "Site search" })).not.toBeInTheDocument();
-  });
-
-  it("opens search from slash without swallowing slash inside an input", () => {
-    render(<Catalog97Header />);
-
-    const slash = new KeyboardEvent("keydown", {
-      key: "/",
-      bubbles: true,
-      cancelable: true,
-    });
-    fireEvent(window, slash);
-
-    expect(slash.defaultPrevented).toBe(true);
-    expect(
-      screen.getByRole("dialog", { name: "Site search" }),
-    ).toBeVisible();
-
-    const input = document.createElement("input");
-    document.body.appendChild(input);
-    const typingSlash = new KeyboardEvent("keydown", {
-      key: "/",
-      bubbles: true,
-      cancelable: true,
-    });
-    fireEvent(input, typingSlash);
-
-    expect(typingSlash.defaultPrevented).toBe(false);
-    input.remove();
   });
 });

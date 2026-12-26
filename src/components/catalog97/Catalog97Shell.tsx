@@ -1,13 +1,15 @@
-import Link from "next/link";
 import { DISPLAY_TIME_ZONE } from "@/lib/date-formatters";
 import { profile } from "@/lib/profile";
+import { Catalog97FrameLink } from "./Catalog97FrameLink";
 import { Catalog97Header } from "./Catalog97Header";
 import { VisitLedger } from "@/components/discoveries/VisitLedger";
 
 // getFullYear() reads the local clock, so a server rendering in UTC and a
 // visitor's browser west or east of it can disagree on the year for hours
 // around the New Year, breaking hydration on every route's footer. Pinning
-// the year to DISPLAY_TIME_ZONE keeps server and client in step.
+// the year to DISPLAY_TIME_ZONE keeps server and client in step. On January 1
+// the HTML can still be last year's build, so the year's element also accepts a
+// mismatch, and the footer keeps the old year until the next publish.
 const FOOTER_YEAR_FORMATTER = new Intl.DateTimeFormat("en-US", {
   year: "numeric",
   timeZone: DISPLAY_TIME_ZONE,
@@ -125,15 +127,15 @@ function Catalog97Footer() {
         <div className="c97-footer-tiles">
           <div className="c97-footer-colophon">
             <Catalog97Wordmark />
-            <p className="c97-footer-copy">
+            <p className="c97-footer-copy" suppressHydrationWarning>
               &copy; {FOOTER_YEAR_FORMATTER.format(new Date())} Isaac Vazquez
             </p>
-            <Link href="/back-room/receipt" prefetch={false} className="c97-footer-link">
+            <Catalog97FrameLink href="/back-room/receipt" className="c97-footer-link">
               Print receipt
-            </Link>
-            <Link href="/back-room/registration" prefetch={false} className="c97-footer-link" aria-label="Printer registration mark">
+            </Catalog97FrameLink>
+            <Catalog97FrameLink href="/back-room/registration" className="c97-footer-link" aria-label="Printer registration mark">
               <span aria-hidden="true">⊕</span>
-            </Link>
+            </Catalog97FrameLink>
           </div>
           {footerGroups.map(({ name, links, surface }) => (
             <nav
@@ -147,7 +149,7 @@ function Catalog97Footer() {
                 {name}
               </p>
               {links.map((link) => (
-                <Link
+                <Catalog97FrameLink
                   key={link.href}
                   href={link.href}
                   className="c97-footer-link"
@@ -156,7 +158,7 @@ function Catalog97Footer() {
                     : {})}
                 >
                   {link.label}
-                </Link>
+                </Catalog97FrameLink>
               ))}
             </nav>
           ))}

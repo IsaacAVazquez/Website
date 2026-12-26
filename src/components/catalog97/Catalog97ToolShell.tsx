@@ -1,10 +1,20 @@
 import dynamic from "next/dynamic";
+import { isDashboardRoute } from "@/constants/catalog97Nav";
 import { Catalog97Shell } from "./Catalog97Shell";
 
 const ProjectBuildNote = dynamic(
-  () => import("@/components/ProjectBuildNote").then((mod) => mod.ProjectBuildNote),
+  () =>
+    import("@/components/ProjectBuildNote").then(
+      (mod) => mod.ProjectBuildNote,
+      // The page works without its note, so a lost file leaves it out.
+      () => () => null,
+    ),
   { loading: () => null },
 );
+
+/** The tools, plus the two that /dashboards doesn't list. */
+const needsScripts = (route: string) =>
+  isDashboardRoute(route) || route === "/arcade" || route.startsWith("/score-pools");
 
 interface Catalog97ToolShellProps {
   children: React.ReactNode;
@@ -31,6 +41,15 @@ export function Catalog97ToolShell({
   return (
     <Catalog97Shell wide={wide}>
       <div data-c97-surface="paper">
+        <noscript>
+          {needsScripts(route) ? (
+            <div className="c97-shell c97-frame" style={{ paddingBlock: "var(--c97-sp-3)" }}>
+              <p className="c97-prose">
+                This page needs JavaScript to work. Turn it on in your browser&apos;s settings, then reload.
+              </p>
+            </div>
+          ) : null}
+        </noscript>
         {children}
         {buildNoteHref ? <ProjectBuildNote href={buildNoteHref} route={route} /> : null}
       </div>

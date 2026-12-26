@@ -133,8 +133,8 @@ export function loadLeaflet(): Promise<LeafletStatic> {
 // OpenStreetMap's standard tiles: free, no API key, attribution required.
 // CARTO's basemaps started answering every request with an "API KEY
 // REQUIRED" watermark in September 2026. The warm paper and dark field-map
-// looks now come from a CSS filter on the tile pane (food-map.css), so one
-// tile URL serves both themes.
+// looks now come from a CSS filter on the tile pane (.c97-basemap in
+// catalog97.css), so one tile URL serves both themes.
 const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 

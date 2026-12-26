@@ -17,7 +17,7 @@
  * and without this directive the config (darkMode: "class", min-h/min-w-touch,
  * the fluid text-* scale, the zeroed radius and shadow scales) is silently
  * ignored: `dark:` utilities compile to a prefers-color-scheme media query
- * instead of following the next-themes `.dark` class, and `min-h-touch`
+ * instead of following the `.dark` class on `<html>`, and `min-h-touch`
  * never emits.
  */
 @config "../../tailwind.config.ts";
@@ -205,8 +205,11 @@
    * and every single-class transition in catalog97.css, so those never ran.
    * A component that transitions something else, such as transform, lists its
    * colour properties too if it wants them to fade when the theme changes.
+   *
+   * The html and body elements are left out. Both are there before the script
+   * that sets the theme, and Firefox faded a dark page in from the light ground.
    */
-  :where(*:not(svg):not(path)) {
+  :where(*:not(svg):not(path):not(html):not(body)) {
     transition-property: color, background-color, border-color;
     transition-duration: 150ms;
     transition-timing-function: var(--c97-ease);
@@ -286,6 +289,18 @@ select {
 input:user-invalid:not(:focus):not(:placeholder-shown),
 textarea:user-invalid:not(:focus):not(:placeholder-shown) {
   border-color: var(--c97-negative);
+}
+
+/*
+ * Safari on an iPhone zooms the page when a field set under 16px takes focus,
+ * so no field is smaller than that on a phone, held upright or sideways. It
+ * needs !important because every field class sets its own size, and :where()
+ * so a field that is larger on purpose can keep its size with one of its own.
+ */
+@media (max-width: 39.9375em), (max-height: 31.25em) and (pointer: coarse) {
+  :where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+    font-size: max(16px, 1rem) !important;
+  }
 }
 
 @media print {

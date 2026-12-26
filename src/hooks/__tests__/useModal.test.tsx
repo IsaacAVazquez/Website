@@ -60,6 +60,43 @@ describe("useModal", () => {
     expect(document.activeElement).toBe(screen.getByText("selected"));
   });
 
+  // Safari focuses the nearest focusable ancestor on a click, never the button.
+  it("returns focus to the pressed button when the browser focused what holds it", () => {
+    const page = (open: boolean) => (
+      <>
+        <main tabIndex={-1}>
+          <button>opener</button>
+        </main>
+        <Panel open={open} />
+      </>
+    );
+    const { rerender } = render(page(false));
+    screen.getByRole("main").focus();
+    fireEvent.click(screen.getByText("opener"));
+    rerender(page(true));
+    expect(document.activeElement).toBe(screen.getByTestId("panel"));
+    rerender(page(false));
+    expect(document.activeElement).toBe(screen.getByText("opener"));
+  });
+
+  // A press on Close in Safari, or beside the panel in any browser, leaves focus on the page's main.
+  it("returns focus to the opener when something around it holds focus at the close", () => {
+    const page = (open: boolean) => (
+      <>
+        <main tabIndex={-1}>
+          <button>opener</button>
+        </main>
+        <Panel open={open} />
+      </>
+    );
+    const { rerender } = render(page(false));
+    screen.getByText("opener").focus();
+    rerender(page(true));
+    screen.getByRole("main").focus();
+    rerender(page(false));
+    expect(document.activeElement).toBe(screen.getByText("opener"));
+  });
+
   // The ladder chart's markers are SVG buttons, which are not HTMLElements.
   it("returns focus to an SVG opener on close", () => {
     const { rerender } = render(

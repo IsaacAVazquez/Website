@@ -97,6 +97,44 @@ it("keeps ink on --c97-field at 4.5:1 everywhere except the paper-plate sheets",
   expect(needsPlate.sort()).toEqual([...FIELD_NEEDS_PLATE].sort());
 });
 
+/*
+ * Selected text is one fixed pair on every sheet and every filled control, the
+ * paper's ink over a sheet's second ink mixed into the paper. The shares add up
+ * to 99%, since Safari's engine thins a highlight that is opaque.
+ */
+describe("selected text", () => {
+  const rule = /\n\.c97-page ::selection \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  const dark = /\.dark\) \.c97-page ::selection \{([^}]*)\}/.exec(css)?.[1] ?? "";
+  const [ink, paper] = [...rule.matchAll(/(\d+)%/g)].map((m) => Number(m[1]));
+  const riso = Object.fromEntries([...css.matchAll(/--c97-riso-([a-z]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
+  const overprints = [...new Set([...css.matchAll(/--c97-overprint:\s*var\(--c97-riso-([a-z]+)\)/g)].map((m) => m[1]))];
+  const papers = [...css.matchAll(/--c97-paper-base:\s*(#[0-9a-f]{6})/gi)].map((m) => m[1]);
+  const mix = (a: string, b: string) =>
+    `#${[1, 3, 5]
+      .map((i) => (parseInt(a.slice(i, i + 2), 16) * ink + parseInt(b.slice(i, i + 2), 16) * paper) / (ink + paper))
+      .map((c) => Math.round(c).toString(16).padStart(2, "0"))
+      .join("")}`;
+
+  it("clears 4.5:1 on every second ink in both themes", () => {
+    expect(ink + paper).toBe(99);
+    expect(overprints.length).toBeGreaterThan(2);
+    [rule, dark].forEach((body, theme) => {
+      const text = /[^-]color:\s*(#[0-9a-f]{6})/i.exec(body)?.[1] ?? "";
+      for (const name of overprints) {
+        const ratio = contrast(text, mix(riso[name], papers[theme]));
+        expect({ theme, name, clears: ratio >= 4.5 }).toEqual({ theme, name, clears: true });
+      }
+    });
+  });
+
+  it("shows what is under it on a heading and a picture", () => {
+    const [selectors, body] = /\n([^{}]*\.c97-page img::selection) \{([^}]*)\}/.exec(css)?.slice(1) ?? ["", ""];
+    expect(selectors).toMatch(/:where\(h1, h2, \.c97-poster, \.c97-poster-sm\) \*::selection/);
+    expect(body).toMatch(/\d+%, transparent\)/);
+    expect(body).toMatch(/[^-]color: currentColor/);
+  });
+});
+
 it("paints panels with the panel token", () => {
   const start = css.indexOf(".c97-panel {");
   expect(css.slice(start, css.indexOf("}", start))).toMatch(/background:\s*var\(--c97-panel\)/);

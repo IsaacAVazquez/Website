@@ -12,6 +12,7 @@ jest.mock("next/font/google", () => ({
 
 jest.mock("@/components/Providers", () => ({
   Providers: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  ThemeScript: () => <script data-theme-script="" />,
 }));
 
 jest.mock("@/components/ConditionalLayout", () => ({
@@ -36,6 +37,18 @@ describe("RootLayout", () => {
     expect(html).not.toContain("gtag/js");
     expect(html).not.toContain("contentsquare");
     expect(html).not.toContain("t.contentsquare.net");
+  });
+
+  // A browser can paint what it has read of a page, so the theme has to be on before the body arrives.
+  it("sets the theme from the head", () => {
+    const html = renderToStaticMarkup(
+      <RootLayout>
+        <div>Page content</div>
+      </RootLayout>
+    );
+
+    expect(html.indexOf("data-theme-script")).toBeGreaterThan(-1);
+    expect(html.indexOf("data-theme-script")).toBeLessThan(html.indexOf("</head>"));
   });
 
   // Impeccable's live mode injects a localhost:8400 script between

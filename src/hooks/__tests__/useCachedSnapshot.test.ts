@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { useCachedSnapshot } from "../useCachedSnapshot";
 
 type Snapshot = { name: string };
@@ -56,5 +56,19 @@ describe("useCachedSnapshot", () => {
     );
     await waitFor(() => expect(result.current.error).toBe("Unable"));
     expect(result.current.isLoading).toBe(false);
+  });
+
+  it("prints the fallback instead of the browser's words, and asks again on retry", async () => {
+    fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    fetchMock.mockReturnValueOnce(respond(200, { name: "Celtics" }));
+    const { result } = renderHook(() =>
+      useCachedSnapshot<Snapshot>("/api/nba/teams", "bos", { id: null, snapshot: null }, "Unable")
+    );
+    await waitFor(() => expect(result.current.error).toBe("Unable"));
+    act(() => result.current.retry());
+    expect(result.current.error).toBeNull();
+    expect(result.current.isLoading).toBe(true);
+    await waitFor(() => expect(result.current.snapshot).toEqual({ name: "Celtics" }));
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

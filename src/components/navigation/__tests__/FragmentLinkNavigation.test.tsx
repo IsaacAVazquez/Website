@@ -50,6 +50,17 @@ describe("FragmentLinkNavigation", () => {
     expect(window.location.hash).toBe("#research-section");
   });
 
+  // Next.js ignores a Back to an entry that has no state, so the other page stayed on screen.
+  it("gives the entry it makes the router's state", () => {
+    const state = { __NA: true };
+    window.history.replaceState(state, "", CURRENT);
+
+    click(renderLink());
+
+    expect(window.location.hash).toBe("#research-section");
+    expect(window.history.state).toEqual(state);
+  });
+
   it.each([
     ["a command click", { metaKey: true }],
     ["a control click", { ctrlKey: true }],

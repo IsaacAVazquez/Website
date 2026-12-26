@@ -96,6 +96,8 @@ describe("tool hooks with unavailable browser storage", () => {
       jobs.result.current.setAllCompanies(false);
     });
     expect(applications.result.current.applications).toHaveLength(1);
+    expect(applications.result.current.unsavedIds.size).toBe(1);
+    expect(jobs.result.current.storageStatus).toBe("memory-only");
     expect(jobs.result.current.seenIds.has(job.id)).toBe(true);
     expect(jobs.result.current.watchedCompanyIds.size).toBe(0);
     const id = applications.result.current.applications[0].id;

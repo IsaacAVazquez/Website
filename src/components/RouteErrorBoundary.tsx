@@ -26,7 +26,9 @@ export function RouteErrorBoundary({ error, reset, surfaceName }: Props) {
   return (
     <section className="c97-band c97-band-tall" data-c97-surface="paper">
       <div className="c97-shell">
+        {/* An alert, since it takes the place of a page that was already open. */}
         <div
+          role="alert"
           style={{
             display: "grid",
             gap: "var(--c97-sp-3)",
@@ -47,7 +49,12 @@ export function RouteErrorBoundary({ error, reset, surfaceName }: Props) {
             </p>
           ) : null}
           <div>
-            <button type="button" onClick={reset} className="c97-btn">
+            {/* React keeps a script import that failed, so drawing the page again never asks for the file again. A reload does. */}
+            <button
+              type="button"
+              onClick={() => (error.name === "ChunkLoadError" ? window.location.reload() : reset())}
+              className="c97-btn"
+            >
               Try again
             </button>
             <Link href="/" className="c97-btn-ghost">

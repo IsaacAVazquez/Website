@@ -1,6 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { focusNeighbour } from "@/components/ui/ConfirmRemove";
 import "./project-workspace.css";
 
 export function ProjectWorkspace({
@@ -34,21 +35,29 @@ export function FollowPicker({
   onToggle: (id: string) => void;
   label: string;
 }) {
+  const selectRef = useRef<HTMLSelectElement>(null);
+  const [message, setMessage] = useState("");
+  const nameOf = (id: string) => options.find((item) => item.id === id)?.name;
+  const isFull = ids.length >= 20;
   return (
     <div className="pw-follow">
       <label className="pw-field">
         {label}
         <select
+          ref={selectRef}
           aria-label={label}
           value=""
-          disabled={ids.length >= 20}
           onChange={(event) => {
-            if (event.target.value) onToggle(event.target.value);
+            const id = event.target.value;
+            if (!id) return;
+            onToggle(id);
+            setMessage(`Following ${nameOf(id) ?? id}.`);
           }}
         >
-          <option value="">Choose to follow</option>
+          {/* A full list offers nothing more, and the picker stays on, so it keeps its focus. */}
+          <option value="">{isFull ? "Limit of 20 reached" : "Choose to follow"}</option>
           {options
-            .filter((item) => !ids.includes(item.id))
+            .filter((item) => !isFull && !ids.includes(item.id))
             .map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
@@ -56,7 +65,7 @@ export function FollowPicker({
             ))}
         </select>
       </label>
-      {ids.length >= 20 ? (
+      {isFull ? (
         <p className="pw-note">The limit is 20. Remove an item to make room.</p>
       ) : null}
       {ids.length ? (
@@ -64,13 +73,16 @@ export function FollowPicker({
           {ids.map((id) => (
             <li key={id}>
               <span>
-                {options.find((item) => item.id === id)?.name ??
-                  `${id} (unavailable in this snapshot)`}
+                {nameOf(id) ?? `${id} (unavailable in this snapshot)`}
               </span>
               <button
                 type="button"
-                onClick={() => onToggle(id)}
-                aria-label={`Unfollow ${options.find((item) => item.id === id)?.name ?? id}`}
+                onClick={(event) => {
+                  focusNeighbour(event.currentTarget.closest("li"), selectRef.current);
+                  onToggle(id);
+                  setMessage(`Unfollowed ${nameOf(id) ?? id}.`);
+                }}
+                aria-label={`Unfollow ${nameOf(id) ?? id}`}
               >
                 Unfollow
               </button>
@@ -82,15 +94,9 @@ export function FollowPicker({
           Nothing followed yet. Choose an item above to keep it here.
         </p>
       )}
+      <p role="status" className="sr-only">
+        {message}
+      </p>
     </div>
   );
-}
-
-export function StorageNotice({ status }: { status: string }) {
-  return status === "memory-only" ? (
-    <p role="status" className="pw-note">
-      Browser storage is unavailable. Changes will last only while this page
-      stays open.
-    </p>
-  ) : null;
 }

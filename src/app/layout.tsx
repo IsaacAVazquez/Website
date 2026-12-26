@@ -10,7 +10,7 @@ import {
 import { cn } from "@/lib/cn";
 import { constructMetadata } from "@/lib/seo";
 import { ConditionalLayout } from "@/components/ConditionalLayout";
-import { Providers } from "@/components/Providers";
+import { Providers, ThemeScript } from "@/components/Providers";
 
 // Fragment Mono (400 only) carries readouts, kickers, and micro-labels. It
 // preloads because mono chips sit above the fold on the tool routes, and it
@@ -79,6 +79,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // For a visitor whose scripts are off. src/lib/theme.ts puts a tag of its own
+  // ahead of these two, since a saved theme can differ from the system's.
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f1ebdf" },
     { media: "(prefers-color-scheme: dark)", color: "#14100c" },
@@ -100,6 +102,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <ThemeScript />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />

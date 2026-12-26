@@ -13,7 +13,12 @@ interface DeferredThemeToggleProps {
 const placeholder = <span aria-hidden="true" className="inline-block h-11 w-11 shrink-0" />;
 
 const LazyThemeToggle = dynamic<DeferredThemeToggleProps>(
-  () => import("@/components/ui/ThemeToggle").then((module) => module.ThemeToggle),
+  () =>
+    import("@/components/ui/ThemeToggle").then(
+      (module) => module.ThemeToggle,
+      // The page works without its toggle, so a lost file leaves the space empty.
+      () => () => placeholder,
+    ),
   { ssr: false, loading: () => placeholder }
 );
 
