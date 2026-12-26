@@ -85,6 +85,7 @@ interface TransitHeroStats {
   stationCount: number;
   activeAdvisories: number;
   elevatorOutages: number;
+  /** Departures on every station board added up. One train is on many boards, so it is not a count of trains. */
   trainsTracked: number;
 }
 

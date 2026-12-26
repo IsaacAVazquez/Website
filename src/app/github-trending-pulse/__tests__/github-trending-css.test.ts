@@ -50,10 +50,18 @@ describe("github-trending-pulse.css", () => {
     }
   });
 
+  it("keeps the Save text at 4.5:1 or better on a hovered row in both themes", () => {
+    expect(css).toMatch(/\.gt-save \{[^}]*color: var\(--gt-add\)/);
+    for (const selector of [".gt-root", ".dark .gt-root"]) {
+      const block = rule(selector);
+      expect(contrast(token(block, "--gt-add"), token(block, "--gt-raise"))).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
   it("sticks the toolbar only in a window tall enough to spare the room", () => {
     const sticky = mediaBlockWith("position: sticky");
-    expect(sticky.query).toMatch(/min-width:\s*768px/);
-    expect(sticky.query).toMatch(/min-height:\s*600px/);
+    expect(sticky.query).toMatch(/min-width:\s*48em/);
+    expect(sticky.query).toMatch(/min-height:\s*37\.5em/);
     expect(rule(".gt-toolbar", sticky.body)).toMatch(/z-index:\s*var\(--c97-z-sticky\)/);
   });
 

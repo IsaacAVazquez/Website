@@ -74,7 +74,7 @@ export function WeeklyEditions({ editions }: { editions: AgentEdition[] }) {
                     return (
                       <tr key={repo.id}>
                         <td>{repo.rank}</td>
-                        <th scope="row">
+                        <th scope="row" aria-label={repo.fullName}>
                           <a
                             href={`https://github.com/${repo.fullName}`}
                             target="_blank"

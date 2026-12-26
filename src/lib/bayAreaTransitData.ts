@@ -10,6 +10,7 @@ import type {
   TransitSummary,
 } from "@/types/bayAreaTransit";
 import { slugify, toNumber } from "@/lib/utils";
+import { transitLineColor } from "@/lib/bayAreaTransitLineColors";
 import { normalizeHexColor } from "@/lib/hexColor";
 import { retryLinear, isTransientFetchError } from "@/lib/fetchRetry";
 import { setTimeout as delay } from "node:timers/promises";
@@ -195,7 +196,11 @@ export function countElevatorOutages(elevator: TransitElevatorStatus[]): number 
   }, 0);
 }
 
-function countTrains(boards: Record<string, TransitStationBoard>): number {
+/**
+ * The departures on every station board added up. One train is on the board of
+ * each station ahead of it, so this is several times the number of trains.
+ */
+function countDepartures(boards: Record<string, TransitStationBoard>): number {
   return Object.values(boards).reduce(
     (total, board) => total + board.departures.length,
     0
@@ -232,7 +237,7 @@ function parseDepartures(etdStation: BartEtdStation): TransitDeparture[] {
         direction: (estimate.direction ?? "").trim(),
         length: toNumber(estimate.length),
         colorName: (estimate.color ?? "").trim() || "Line",
-        hexColor: normalizeHexColor(estimate.hexcolor) ?? "#888888",
+        hexColor: transitLineColor(estimate.color ?? "", estimate.hexcolor),
         delaySeconds: toNumber(estimate.delay),
       });
     }
@@ -387,7 +392,7 @@ export async function buildBayAreaTransitSnapshotData(
       id,
       name,
       colorName: colorName || "Line",
-      hexColor: normalizeHexColor(detail.hexcolor) ?? normalizeHexColor(route.hexcolor) ?? "#888888",
+      hexColor: transitLineColor(colorName, normalizeHexColor(detail.hexcolor) ?? route.hexcolor),
       // routeinfo lists the stations in running order, which is what lets the
       // map draw the line instead of only its stops.
       stationSequence: configStations.map((abbr) => abbr.toUpperCase()),
@@ -462,7 +467,7 @@ export async function buildBayAreaTransitSnapshotData(
   const departuresStatus: TransitSectionStatus = departuresDegraded
     ? "stale-fallback"
     : "fresh";
-  const trainsTracked = countTrains(stationBoards);
+  const trainsTracked = countDepartures(stationBoards);
   const defaultStation = pickDefaultStation(
     stationBoards,
     stations[0]?.id ?? null
@@ -548,7 +553,7 @@ export async function buildBayAreaTransitLiveSnapshotData(
     const parsed = parseBoards(departuresResult.value.root, generatedAt);
     stationBoards = parsed.boards;
     feedTime = parsed.feedTime;
-    trainsTracked = countTrains(parsed.boards);
+    trainsTracked = countDepartures(parsed.boards);
   }
 
   const defaultStation = pickDefaultStation(

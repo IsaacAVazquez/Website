@@ -37,7 +37,7 @@ export function MissionCadenceStrip({ cadence }: MissionCadenceStripProps) {
   };
 
   return (
-    <div className="sx-cadence max-[760px]:hidden print:hidden">
+    <div className="sx-cadence max-[47.5rem]:hidden print:hidden">
       <div
         role="img"
         aria-label={`Launches per month, ${cadence.rangeLabel}, counted through ${through}`}
@@ -53,7 +53,7 @@ export function MissionCadenceStrip({ cadence }: MissionCadenceStripProps) {
                 background:
                   index === lastIndex
                     ? "var(--c97-accent)"
-                    : "color-mix(in srgb, var(--c97-ink) 20%, var(--c97-surface))",
+                    : "color-mix(in srgb, var(--c97-ink) 50%, var(--c97-surface))",
               }}
             />
           ))}

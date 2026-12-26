@@ -17,7 +17,8 @@ export interface MissionLinkSet {
 export interface MissionLaunchCard {
   id: string;
   name: string;
-  flightNumber: number;
+  /** Null until the launch is dated to the day. */
+  flightNumber: number | null;
   upcoming: boolean;
   success: boolean | null;
   details: string | null;

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { Radar } from "lucide-react";
 import type { MissionControlStatus, MissionLaunchCard } from "@/types/spacex";
+import { RetryButton } from "@/components/RetryButton";
 import { MissionCard } from "./MissionCard";
 import { deriveVehicleFamily, type MissionVehicleFamily } from "@/lib/spacexVehicleFamily";
 
@@ -101,9 +102,7 @@ export function MissionLaunchBoard({
         <div role="alert" className="sx-empty">
           <p className="sx-strong">Mission board unavailable</p>
           <p>{error}</p>
-          <button type="button" onClick={onRetry} className="sx-button-ghost">
-            Retry board
-          </button>
+          <RetryButton className="sx-button-ghost" onRetry={onRetry}>Retry board</RetryButton>
         </div>
       ) : null}
 

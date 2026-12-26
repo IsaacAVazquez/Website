@@ -98,4 +98,10 @@ describe("MissionLaunchBoard", () => {
     // The name runs in the order the card prints, from status to "Preview".
     expect(card).toHaveAccessibleName(/^Upcoming Flight #1 · Falcon 9 Block 5 Mission a Launchpad .* Preview$/);
   });
+
+  it("leaves the flight number off a launch that has none", () => {
+    render(board([{ ...makeLaunch("a", "Falcon 9 Block 5", true), flightNumber: null }], "upcoming"));
+
+    expect(screen.getByTestId("mission-card-a")).toHaveAccessibleName(/^Upcoming Falcon 9 Block 5 Mission a /);
+  });
 });

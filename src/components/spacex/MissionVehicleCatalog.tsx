@@ -95,14 +95,14 @@ export function MissionVehicleCatalog({ launchDetails }: MissionVehicleCatalogPr
   ];
 
   return (
-    <div className="grid lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start" style={{ gap: "var(--c97-sp-2)" }}>
+    <div className="grid lg:grid-cols-[minmax(0,1fr)_16.25rem] lg:items-start" style={{ gap: "var(--c97-sp-2)" }}>
       <div className="flex flex-col" style={{ gap: "var(--c97-sp-2)" }}>
         {rockets.map((rocket) => (
           <article
             key={rocket.name}
             className="sx-spec"
           >
-            <div className="flex items-center border-b border-[var(--c97-rule)]" style={{ gap: "var(--c97-sp-2)", paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-2)" }}>
+            <div className="flex items-center border-b border-[var(--c97-rule)] max-[19.99em]:flex-wrap" style={{ gap: "var(--c97-sp-2)", paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-2)" }}>
               <span className="inline-flex h-10 min-w-[44px] shrink-0 items-center justify-center font-mono text-sm text-[var(--c97-ink)]">
                 {rocket.type ?? "—"}
               </span>

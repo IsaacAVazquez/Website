@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useSharedForm } from "@/hooks/useSharedForm";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ignoreSecondPress, isSecondPress } from "@/lib/doublePress";
 import { prefixedId } from "@/lib/utils";
 import {
   DEFAULT_TEAM_INTAKE,
@@ -41,10 +47,12 @@ export function UserTeams() {
     update,
     status,
   } = useBrowserRecord(TEAM_RECORDS_KEY, parseTeamRecords);
-  const [draft, setDraft] = useState(blank);
-  const [original, setOriginal] = useState<TeamRecord | undefined>();
   const [activeId, setActiveId] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, say] = useStatusLine();
+  const formRef = useRef<HTMLFormElement>(null);
+  const form = useSharedForm({ noun: "team", blank, say, headingRef: formRef });
+  const { draft } = form;
+  const nameRef = useRef<HTMLInputElement>(null);
   const active = teams.find((team) => team.id === activeId);
   const plan = active ? generateOnboardingPlan(active.intake) : [];
   const recommendation = active ? recommendToolchains(active.intake) : null;
@@ -57,10 +65,7 @@ export function UserTeams() {
     field: K,
     value: TeamIntake[K],
   ) {
-    setDraft((previous) => ({
-      ...previous,
-      intake: { ...previous.intake, [field]: value },
-    }));
+    form.patch({ intake: { ...draft.intake, [field]: value } });
   }
   return (
     <div className="ea-user-teams">
@@ -69,9 +74,9 @@ export function UserTeams() {
           Your teams
         </h2>
         <p>
-          These records are saved in this browser and kept separate from the
-          example program. Enter the team&apos;s own question counts and
-          adoption status.
+          These records are {status === "memory-only" ? "" : "saved in this browser and "}
+          kept separate from the example program. Enter the team&apos;s own
+          question counts and adoption status.
         </p>
         <p>
           {teams.length} {teams.length === 1 ? "team" : "teams"} ·{" "}
@@ -81,82 +86,80 @@ export function UserTeams() {
             ? `${Math.round((resolved / total) * 100)}% of ${total} questions resolved without escalation`
             : "No questions recorded"}
         </p>
-        {status === "memory-only" ? (
-          <p role="status">
-            Browser storage is unavailable. These edits only last in this tab.
-          </p>
-        ) : null}
+        <StorageNotice status={status} />
         <form
+          ref={formRef}
+          tabIndex={-1}
+          aria-label="Team record"
           className="ea-record-form"
           onSubmit={(event) => {
             event.preventDefault();
             const next = {
               ...draft,
-              id: draft.id || prefixedId("team"),
+              id: form.recordId || prefixedId("team"),
               name: draft.name.trim(),
             };
             const validated = parseTeamRecords(JSON.stringify([next]))[0];
             if (!validated) {
-              setMessage(
-                "Check the team name and question counts before saving.",
-              );
+              say("Check the team name and question counts before saving.");
               return;
             }
-            if (!draft.id && teams.length >= 50) {
-              setMessage(
-                "There is room for 50 teams. Remove a team before adding another.",
-              );
-              return;
-            }
-            const saved = update((latest) =>
-              saveTeamRecord(latest, validated, original),
-            ).find((team) => team.id === validated.id);
-            if (!saved && !draft.id) {
-              // Another tab filled the last slot; keep what was typed.
-              setMessage(
-                "There is room for 50 teams. Remove a team before adding another.",
-              );
+            // Another tab can fill the last slot, so a new team also checks the save that came back.
+            const saved =
+              form.recordId || teams.length < 50
+                ? update((latest) =>
+                    saveTeamRecord(
+                      latest,
+                      validated,
+                      form.recordId ? form.opened : undefined,
+                    ),
+                  ).find((team) => team.id === validated.id)
+                : undefined;
+            if (!saved && form.recordId) {
+              // The form says so itself, and an older line under it would say the opposite.
+              say("");
+              form.detach();
+              // On a phone the form is taller than the screen, so focus alone can land below the line that says so.
+              formRef.current?.firstElementChild?.scrollIntoView?.({ block: "nearest" });
               return;
             }
             if (!saved) {
-              setDraft(blank());
-              setOriginal(undefined);
-              setMessage(
-                "This team was removed in another tab. Start a new record to add it again.",
+              say(
+                "There is room for 50 teams. Remove a team before adding another.",
               );
               return;
             }
+            const line = `${form.recordId ? "Updated" : "Added"} ${saved.name}. Intake changes reset its onboarding checklist.`;
             // A new team's form clears once it is saved, so the next team typed
-            // in is added beside it rather than saved over it. An edit stays loaded.
-            if (draft.id) {
-              setDraft(saved);
-              setOriginal(saved);
+            // in is added beside it rather than saved over it. An edit stays
+            // loaded, unless another team's typing is waiting for the form.
+            if (form.recordId && !form.heldLine) {
+              form.rebase(saved);
+              say(line);
             } else {
-              // A reset also clears the submit's user-invalid state, so the
-              // emptied name field does not paint as an error.
-              event.currentTarget.reset();
-              setDraft(blank());
-              setOriginal(undefined);
+              form.close(line);
             }
             setActiveId(saved.id);
-            setMessage(
-              `Saved ${saved.name}. Intake changes reset its onboarding checklist.`,
-            );
           }}
         >
+          {/* First in the form, which takes the focus then. */}
+          {form.gone ? (
+            <p role="alert" className="ea-alert">
+              This team was removed in another tab, so the edit wasn&rsquo;t saved. What you typed is still here to add as
+              a new one.
+            </p>
+          ) : null}
+          {form.heldLine ? <p>{form.heldLine}</p> : null}
           <label>
             Team name
             <input
+              ref={nameRef}
               className="c97-field"
               required
               maxLength={80}
+              placeholder="Payments support"
               value={draft.name}
-              onChange={(event) =>
-                setDraft((previous) => ({
-                  ...previous,
-                  name: event.target.value,
-                }))
-              }
+              onChange={(event) => form.patch({ name: event.target.value })}
             />
           </label>
           <label>
@@ -257,11 +260,10 @@ export function UserTeams() {
               className="c97-field"
               value={draft.standardStatus}
               onChange={(event) =>
-                setDraft((previous) => ({
-                  ...previous,
+                form.patch({
                   standardStatus: event.target
                     .value as TeamRecord["standardStatus"],
-                }))
+                })
               }
             >
               {["standard", "partial", "drift"].map((value) => (
@@ -284,13 +286,7 @@ export function UserTeams() {
                   step={1}
                   value={draft[field]}
                   onChange={(event) =>
-                    setDraft((previous) => ({
-                      ...previous,
-                      [field]:
-                        event.target.value === ""
-                          ? 0
-                          : Number(event.target.value),
-                    }))
+                    form.patch({ [field]: Number(event.target.value) })
                   }
                 />
               </label>
@@ -329,22 +325,29 @@ export function UserTeams() {
             Has a quality engineer
           </label>
           <div className="ea-record-actions">
-            <button className="c97-btn" type="submit">
-              {draft.id ? "Save team changes" : "Save team"}
-            </button>
             <button
-              className="c97-btn-ghost"
-              type="button"
-              onClick={() => {
-                setDraft(blank());
-                setOriginal(undefined);
-              }}
+              className="c97-btn"
+              type="submit"
+              onClick={ignoreSecondPress}
             >
-              New team
+              {form.recordId ? "Save team changes" : "Save team"}
             </button>
+            {form.canCancel ? (
+              <button
+                className="c97-btn-ghost"
+                type="button"
+                onClick={(event) => {
+                  if (isSecondPress(event)) return;
+                  if (!form.close()) nameRef.current?.focus();
+                }}
+              >
+                {form.typed || form.heldLine ? "Cancel" : "New team"}
+              </button>
+            ) : null}
           </div>
         </form>
-        <p role="status">{message}</p>
+        {/* The form already prints the line about typing that was set aside. */}
+        <p role="status" className={message.trim() === form.heldLine ? "sr-only" : undefined}>{message}</p>
         {teams.length ? (
           <div
             className="ea-table-scroll"
@@ -377,29 +380,26 @@ export function UserTeams() {
                         className="c97-btn-ghost"
                         type="button"
                         onClick={() => {
-                          setDraft(team);
-                          setOriginal(team);
+                          // flushSync so the name is this team's before focus goes to it.
+                          flushSync(() => form.open(team.id, team));
+                          nameRef.current?.focus();
                           setActiveId(team.id);
                         }}
                       >
                         Edit {team.name}
                       </button>
-                      <button
+                      <ConfirmRemove
+                        name={team.name}
+                        printName
                         className="c97-btn-ghost"
-                        type="button"
-                        onClick={() => {
+                        emptyFocusRef={nameRef}
+                        onConfirm={() => {
                           update((latest) =>
                             latest.filter((entry) => entry.id !== team.id),
                           );
-                          if (draft.id === team.id) {
-                            setDraft(blank());
-                            setOriginal(undefined);
-                          }
-                          setMessage(`Removed ${team.name}.`);
+                          form.forget(team.id, `Removed ${team.name}.`);
                         }}
-                      >
-                        Remove {team.name}
-                      </button>
+                      />
                     </td>
                   </tr>
                 ))}

@@ -20,6 +20,33 @@ const EMPTY_SPACEX_SNAPSHOT: MissionControlSnapshot = {
 
 let snapshotOverride: MissionControlSnapshot | null = null;
 
+/**
+ * Launch Library gives launches dated only to a month or a quarter one shared
+ * number, so a number is kept only for a launch dated to the day.
+ */
+export function readFlightNumber(count: number | null, datePrecision: string): number | null {
+  return datePrecision === "hour" || datePrecision === "day" ? count || null : null;
+}
+
+// Digits also sit beside "satellites" in a name ("Block 1 satellites"), in part
+// of a launch ("also carries 2 satellites"), in a company's plans ("hopes to
+// deploy 648 satellites"), and in a constellation's size, so a number counts only
+// after "batch of" or a verb that says what this launch does.
+const PAYLOAD_COUNT_PATTERNS = [
+  /\bbatch of (\d+)\b(?!,\d)/i,
+  /(?<!\b(?:also|to) )\b(?:carr(?:y|ies|ying)|deliver(?:s|ing)?|deploy(?:s|ing)?|features?) (\d+) (?:[a-z][\w-]* ){0,2}satellites\b/i,
+  /\bthe (\d+) satellites include\b/i,
+];
+
+/** Null when the text gives no count, so "dozens of satellites" never prints as one payload. */
+export function readPayloadCount(description: string | null | undefined): number | null {
+  for (const pattern of PAYLOAD_COUNT_PATTERNS) {
+    const match = pattern.exec(description ?? "");
+    if (match) return Number(match[1]) || null;
+  }
+  return null;
+}
+
 function isLaunchCardArray(value: unknown): value is MissionLaunchCard[] {
   return Array.isArray(value);
 }
@@ -34,17 +61,36 @@ function normalizeSnapshot(value: unknown): MissionControlSnapshot {
   }
 
   const snapshot = value as Partial<MissionControlSnapshot>;
+  const launchDetails = isLaunchDetailRecord(snapshot.launchDetails) ? snapshot.launchDetails : {};
+  // The builder reads both values this way too, and a saved file can be older
+  // than the builder. A crewed launch counts its crew, which only its detail holds.
+  const reread = <T extends MissionLaunchCard>(launch: T): T => ({
+    ...launch,
+    flightNumber: readFlightNumber(launch.flightNumber, launch.datePrecision),
+    payloadCount: launchDetails[launch.id]?.crew.length
+      ? launch.payloadCount
+      : readPayloadCount(launch.details),
+  });
+  const rereadAll = (launches: unknown) => (isLaunchCardArray(launches) ? launches.map(reread) : []);
+  const summary = snapshot.summary;
 
   return {
     generatedAt: typeof snapshot.generatedAt === "string" ? snapshot.generatedAt : null,
     sourceLabel: typeof snapshot.sourceLabel === "string" ? snapshot.sourceLabel : null,
     summary:
-      snapshot.summary && typeof snapshot.summary === "object"
-        ? (snapshot.summary as MissionControlSummary)
+      summary && typeof summary === "object"
+        ? {
+            ...summary,
+            heroLaunch: summary.heroLaunch && reread(summary.heroLaunch),
+            nextLaunch: summary.nextLaunch && reread(summary.nextLaunch),
+            fallbackLaunch: summary.fallbackLaunch && reread(summary.fallbackLaunch),
+          }
         : null,
-    upcomingLaunches: isLaunchCardArray(snapshot.upcomingLaunches) ? snapshot.upcomingLaunches : [],
-    pastLaunches: isLaunchCardArray(snapshot.pastLaunches) ? snapshot.pastLaunches : [],
-    launchDetails: isLaunchDetailRecord(snapshot.launchDetails) ? snapshot.launchDetails : {},
+    upcomingLaunches: rereadAll(snapshot.upcomingLaunches),
+    pastLaunches: rereadAll(snapshot.pastLaunches),
+    launchDetails: Object.fromEntries(
+      Object.entries(launchDetails).map(([id, detail]) => [id, reread(detail)])
+    ),
     cadence:
       snapshot.cadence && typeof snapshot.cadence === "object"
         ? (snapshot.cadence as MissionControlCadence)
@@ -98,8 +144,10 @@ function createCardDetailFallback(card: MissionLaunchCard): MissionLaunchDetail 
   };
 }
 
+const committedSnapshot = normalizeSnapshot(generatedSnapshot);
+
 export function getSpaceXSnapshot(): MissionControlSnapshot {
-  return snapshotOverride ?? normalizeSnapshot(generatedSnapshot);
+  return snapshotOverride ?? committedSnapshot;
 }
 
 export function getSpaceXSnapshotSummary(): MissionControlSummary | null {

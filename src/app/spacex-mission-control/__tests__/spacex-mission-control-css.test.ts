@@ -67,6 +67,19 @@ describe("spacex-mission-control.css", () => {
     expect(unfilled).toEqual([".sx-button", '.sx-switch button[aria-pressed="true"]']);
   });
 
+  it("keeps the monthly bars in a contrast theme, which repaints every other fill", () => {
+    const kept: Record<string, string> = {};
+    sheet.walkAtRules("media", (media) => {
+      if (media.params !== "(forced-colors: active)") return;
+      media.walkRules(".sx-cadence", (rule) => {
+        rule.walkDecls((decl) => {
+          kept[decl.prop] = decl.value;
+        });
+      });
+    });
+    expect(kept).toMatchObject({ "forced-color-adjust": "none", "--c97-ink": "CanvasText", "--c97-accent": "CanvasText" });
+  });
+
   it("gives a card room above itself in the query that makes the board tools sticky", () => {
     let sticky = "";
     let room = "";

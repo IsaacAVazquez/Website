@@ -222,9 +222,9 @@
   gap: var(--c97-sp-3);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .sx-mast {
-    grid-template-columns: minmax(0, 1fr) 240px;
+    grid-template-columns: minmax(0, 1fr) 15rem;
     align-items: start;
   }
 }
@@ -308,7 +308,7 @@
 /* On a phone the photo would push the manifest a screen down, and the
  * masthead already names the rocket, so it shows from 640px. Paper leaves it
  * off too, since its captions are light type set over the picture. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .sx-mast-photo {
     display: none;
   }
@@ -358,6 +358,18 @@
 
 .sx-cadence {
   min-width: 12rem;
+}
+
+/* A contrast theme repaints every fill in the page colour, which took the bars away. */
+@media (forced-colors: active) {
+  .sx-cadence {
+    forced-color-adjust: none;
+    --c97-ink: CanvasText;
+    --c97-ink-2: CanvasText;
+    --c97-accent: CanvasText;
+    /* The other bars are half ink and half this, which holds 3 to 1 on a cream or a black theme. */
+    --c97-surface: color-mix(in srgb, CanvasText 20%, Canvas);
+  }
 }
 
 .sx-toolbar {
@@ -419,7 +431,7 @@
   background: var(--sx-paper);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .sx-board-tools {
     position: sticky;
     top: 0;
@@ -503,13 +515,13 @@
   gap: var(--c97-sp-2);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .sx-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 1280px) {
+@media screen and (min-width: 80em) {
   .sx-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -576,9 +588,17 @@
   padding: var(--c97-sp-2);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .sx-spec-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 13.99em) {
+  .sx-card-meta,
+  .sx-spec-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

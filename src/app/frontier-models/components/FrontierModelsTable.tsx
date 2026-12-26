@@ -201,8 +201,8 @@ function FrontierRow({ model, isExpanded, onToggle }: FrontierRowProps) {
           role="button" on a <tr> broke table semantics and nested the docs
           link inside an interactive element. */}
       <tr onClick={onToggle} className="cursor-pointer">
-        <td>
-          <div className="flex flex-col" style={{ overflowWrap: "anywhere" }}>
+        <th scope="row">
+          <div className="flex flex-col" style={{ overflowWrap: "break-word" }}>
             <span
               className="text-2xs font-semibold uppercase tracking-[0.18em]"
               style={{ color: "var(--c97-ink-2)" }}
@@ -229,7 +229,7 @@ function FrontierRow({ model, isExpanded, onToggle }: FrontierRowProps) {
               {reasoningBadge ? <span className="hidden md:inline">{reasoningBadge}</span> : null}
             </span>
           </div>
-        </td>
+        </th>
         <td style={{ color: "var(--c97-ink-2)" }} className={WIDE_ONLY_CELL}>
           {formatReleaseDate(model.releaseDate)}
         </td>
@@ -275,51 +275,53 @@ function FrontierRow({ model, isExpanded, onToggle }: FrontierRowProps) {
               <p className="text-sm leading-7" style={{ color: "var(--c97-ink)", margin: "0" }}>
                 {model.editorialNote}
               </p>
-              <dl
-                className="grid grid-cols-2 text-sm"
-                style={{ rowGap: "var(--c97-sp-1)", columnGap: "var(--c97-sp-2)", color: "var(--c97-ink-2)" }}
-              >
-                <div className="col-span-2 md:hidden">
-                  <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
-                    Released
-                  </dt>
-                  <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
-                    {formatReleaseDate(model.releaseDate)}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
-                    Max output
-                  </dt>
-                  <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
-                    {model.maxOutputTokens === null
-                      ? "Not published"
-                      : `${formatTokenCount(model.maxOutputTokens)} tokens`}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
-                    Knowledge cutoff
-                  </dt>
-                  <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
-                    {model.knowledgeCutoff ?? "Not published"}
-                  </dd>
-                </div>
-                <div className="col-span-2">
-                  <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
-                    Modalities
-                  </dt>
-                  <dd className="flex flex-wrap" style={{ margin: "0", marginTop: "var(--c97-sp-0)", gap: "var(--c97-sp-0)" }}>
-                    {model.modalities.map((modality) => (
-                      <InfoChip
-                        key={modality}
-                        label={FRONTIER_MODALITY_LABELS[modality]}
-                      />
-                    ))}
-                  </dd>
-                </div>
-                {model.docsUrl ? (
+              <div className="flex flex-col text-sm" style={{ gap: "var(--c97-sp-1)" }}>
+                <dl
+                  className="grid grid-cols-2"
+                  style={{ rowGap: "var(--c97-sp-1)", columnGap: "var(--c97-sp-2)", color: "var(--c97-ink-2)" }}
+                >
+                  <div className="col-span-2 md:hidden">
+                    <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
+                      Released
+                    </dt>
+                    <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
+                      {formatReleaseDate(model.releaseDate)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
+                      Max output
+                    </dt>
+                    <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
+                      {model.maxOutputTokens === null
+                        ? "Not published"
+                        : `${formatTokenCount(model.maxOutputTokens)} tokens`}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
+                      Knowledge cutoff
+                    </dt>
+                    <dd className="c97-mono" style={{ color: "var(--c97-ink)", margin: "0" }}>
+                      {model.knowledgeCutoff ?? "Not published"}
+                    </dd>
+                  </div>
                   <div className="col-span-2">
+                    <dt className="text-2xs font-semibold uppercase tracking-[0.14em]">
+                      Modalities
+                    </dt>
+                    <dd className="flex flex-wrap" style={{ margin: "0", marginTop: "var(--c97-sp-0)", gap: "var(--c97-sp-0)" }}>
+                      {model.modalities.map((modality) => (
+                        <InfoChip
+                          key={modality}
+                          label={FRONTIER_MODALITY_LABELS[modality]}
+                        />
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+                {model.docsUrl ? (
+                  <div>
                     <a
                       href={model.docsUrl}
                       target="_blank"
@@ -332,7 +334,7 @@ function FrontierRow({ model, isExpanded, onToggle }: FrontierRowProps) {
                     </a>
                   </div>
                 ) : null}
-              </dl>
+              </div>
             </div>
           </td>
         </tr>

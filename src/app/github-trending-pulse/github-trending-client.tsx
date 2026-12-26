@@ -3,6 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState, type FocusEvent } from "react";
+import { flushSync } from "react-dom";
 import { relativeAge } from "@/lib/utils";
 import { useClientNow } from "@/hooks/useClientNow";
 import {
@@ -32,6 +33,7 @@ import "./github-trending-pulse.css";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useKeepPressedInView } from "@/components/football/useKeepPressedInView";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { REPO_SHORTLIST_KEY, REPO_SHORTLIST_LIMIT, parseRepoShortlist, toggleRepoShortlist } from "./repoShortlist";
 import { RepositoryShortlist } from "./RepositoryShortlist";
 
@@ -174,8 +176,11 @@ export function GitHubTrendingClient({ snapshot }: GitHubTrendingClientProps) {
   const segments = getSegments(snapshot, resolvedState.kind);
   const shortlist = useBrowserRecord(REPO_SHORTLIST_KEY, parseRepoShortlist);
   const savedIds = shortlist.value;
+  const [shortlistMessage, setShortlistMessage] = useStatusLine();
   function toggleSaved(id: number) {
-    shortlist.update((latest) => toggleRepoShortlist(latest, id));
+    const saved = shortlist.update((latest) => toggleRepoShortlist(latest, id)).includes(id);
+    const name = snapshot.repositories.find((repo) => repo.id === id)?.fullName ?? "a repository";
+    setShortlistMessage(saved ? `Saved ${name} to your shortlist.` : `Removed ${name} from your shortlist.`);
   }
   const segmentLookup = buildSegmentLookup(snapshot);
   const filteredRepos = sortGitHubTrendingRepositories(
@@ -299,6 +304,7 @@ export function GitHubTrendingClient({ snapshot }: GitHubTrendingClientProps) {
           </div>
 
           <RepositoryShortlist repositories={snapshot.repositories} ids={savedIds} onRemove={toggleSaved} windowDays={snapshot.windowDays} persistence={shortlist.status} />
+          <p role="status" className="sr-only">{shortlistMessage}</p>
           <LanguageStrip repos={filteredRepos} windowDays={snapshot.windowDays} />
 
           {filteredRepos.length === 0 ? (
@@ -495,7 +501,16 @@ function RepositoryTable({
         </table>
       </div>
       {unfolded ? null : (
-        <button type="button" className="gt-more" onClick={() => setShowAll(true)}>
+        <button
+          type="button"
+          className="gt-more"
+          onClick={(event) => {
+            // The button goes with its press, so focus moves to the first repository it added.
+            const list = event.currentTarget.parentElement;
+            flushSync(() => setShowAll(true));
+            list?.querySelectorAll<HTMLElement>(".gt-name")[TABLE_LIMIT]?.focus();
+          }}
+        >
           Show all {repositories.length} repositories
         </button>
       )}
@@ -527,6 +542,7 @@ function StarBar({ status, share, className }: { status: string; share: number; 
 
 function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, onToggle, saved, saveDisabled, onToggleSaved }: RepoRowProps) {
   const detailId = `github-trending-row-${repo.id}`;
+  const nameId = `github-trending-name-${repo.id}`;
 
   return (
     <>
@@ -534,11 +550,14 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
           is a real button on the name. role="button" on a <tr> broke table
           semantics and nested the Repo link inside an interactive element. */}
       <tr className="gt-row" data-open={isExpanded || undefined} onClick={onToggle}>
-        <td>
+        {/* Named by the repository alone, so a screen reader doesn't repeat the description and the
+            Save button before every figure in the row. */}
+        <th scope="row" aria-labelledby={nameId}>
           <div className="gt-repo">
           <span className="gt-rank">{rank}</span>
           <div className="gt-repo-text">
             <button
+              id={nameId}
               type="button"
               aria-expanded={isExpanded}
               aria-controls={isExpanded ? detailId : undefined}
@@ -558,7 +577,7 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
             <StarBar status={repo.weeklyStarsStatus} share={share} className="gt-track--inline" />
           </div>
           </div>
-        </td>
+        </th>
         <td data-align="end" className="gt-delta">
           <span className="gt-delta-value">{formatDelta(repo)}</span>
           <span className="gt-delta-status">{statusLabel(repo, windowDays)}</span>
@@ -576,6 +595,7 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
             href={repo.url}
             target="_blank"
             rel="noreferrer"
+            aria-label={`Repo ${repo.fullName}`}
             onClick={(event) => event.stopPropagation()}
             className="gt-link"
           >
@@ -647,7 +667,7 @@ function RepoRow({ repo, rank, share, isExpanded, matchedSegments, windowDays, o
                 <div className="gt-narrow">
                   <dt>Link</dt>
                   <dd>
-                    <a href={repo.url} target="_blank" rel="noreferrer" className="gt-link">
+                    <a href={repo.url} target="_blank" rel="noreferrer" aria-label={`Repo ${repo.fullName}`} className="gt-link">
                       Repo
                       <ExternalLink aria-hidden="true" size={14} />
                     </a>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Activity, ArrowUpRight, Rocket } from "lucide-react";
 import type { MissionControlSummary } from "@/types/spacex";
+import { RetryButton } from "@/components/RetryButton";
 import { MissionVehiclePhoto } from "./MissionVehiclePhoto";
 import { formatMissionScheduleLabel } from "./formatters";
 import { crossedScheduledT0 } from "./liftoff";
@@ -193,9 +194,7 @@ export function MissionControlHero({
               "The local SpaceX API layer could not retrieve an upcoming mission summary. Retry to check whether the upstream feed has recovered."}
           </p>
           <div className="sx-mast-actions">
-            <button type="button" onClick={onRetry} className="sx-button-ghost">
-              Retry live data
-            </button>
+            <RetryButton className="sx-button-ghost" onRetry={onRetry}>Retry live data</RetryButton>
           </div>
         </div>
       </section>
@@ -233,8 +232,8 @@ export function MissionControlHero({
             ? "Latest completed mission"
             : scheduleLapsed
               ? "Scheduled mission"
-              : "Next mission"}{" "}
-          · Flight #{heroLaunch.flightNumber}
+              : "Next mission"}
+          {heroLaunch.flightNumber === null ? "" : ` · Flight #${heroLaunch.flightNumber}`}
         </p>
         <h2 className="sx-mast-name">{heroLaunch.name}</h2>
 
@@ -293,8 +292,8 @@ export function MissionControlHero({
         className="sx-mast-photo"
         label="Vehicle view"
         dataTestId="mission-hero-visual"
-        // The 240px column from 768px up, and the full column under it.
-        sizes="(min-width: 768px) 240px, 90vw"
+        // The 240px column from 48em up, and the full column under it.
+        sizes="(min-width: 48em) 240px, 90vw"
       />
     </section>
   );

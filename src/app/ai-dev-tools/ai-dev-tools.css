@@ -114,7 +114,8 @@
   min-width: 0;
   min-height: 44px;
   padding-inline: var(--c97-sp-1);
-  border: 1px solid var(--adt-rule-strong);
+  /* The edge is what shows where the field is, so it clears 3:1. The dropdowns beside it match. */
+  border: 1px solid var(--adt-ink-2);
   border-radius: 6px;
   background: var(--adt-bg);
   color: var(--adt-ink-2);
@@ -155,7 +156,7 @@
   min-height: 44px;
   max-width: 100%;
   padding-left: var(--c97-sp-1);
-  border: 1px solid var(--adt-rule-strong);
+  border: 1px solid var(--adt-ink-2);
   border-radius: 6px;
   background: var(--adt-bg);
 }
@@ -181,8 +182,15 @@
   color: var(--adt-ink-2);
 }
 
+/* A larger text size on a phone, as in catalog97.css. The label keeps its word whole, and its menu wraps under it. */
+@media screen and (max-width: 19.99em) {
+  .adt-select { flex-wrap: wrap; }
+  .adt-select-label { overflow-wrap: break-word; }
+}
+
+/* A height and no minimum, since desktop Safari ignores a select's minimum once its border is gone. */
 .adt-select select {
-  min-height: 44px;
+  height: max(44px, 2.75rem);
   min-width: 0;
   max-width: 14rem;
   padding-inline: var(--c97-sp-0) var(--c97-sp-1);
@@ -399,6 +407,7 @@
 .adt-stars {
   font-family: var(--c97-font-mono);
   font-size: 0.9375rem;
+  overflow-wrap: break-word;
 }
 
 .adt-meter {
@@ -422,7 +431,34 @@
   background: var(--adt-rule);
 }
 
-@media screen and (min-width: 640px) and (max-width: 899px) {
+/* A forced palette drops these fills. The star bar takes its text colour, and the dot, which tells
+ * three ages apart by colour, keeps its own inside a ring. The open row is filled with the selection
+ * colour, so there both take the ink that goes with it, and the track clears out of the way. */
+@media (forced-colors: active) {
+  .adt-meter > span {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  .adt-dot {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+
+  .adt-row[aria-pressed="true"] .adt-meter {
+    background: none;
+  }
+
+  .adt-row[aria-pressed="true"] .adt-meter > span {
+    background: HighlightText;
+  }
+
+  .adt-row[aria-pressed="true"] .adt-dot {
+    outline-color: HighlightText;
+  }
+}
+
+@media screen and (min-width: 40em) and (max-width: 56.1875em) {
   .adt-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -439,7 +475,7 @@
   }
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 56.25em) {
   .adt-list-head,
   .adt-row {
     grid-template-columns: minmax(13rem, 1.3fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) 7rem;
@@ -473,7 +509,7 @@
   }
 }
 
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .adt-cell--stars {
     flex-direction: row;
     align-items: center;
@@ -539,13 +575,15 @@
   max-height: 88dvh;
   overflow-y: auto;
   padding: var(--c97-sp-3);
+  /* The drawer sits on the right edge, where a phone held sideways has its camera. */
+  padding-right: max(var(--c97-sp-3), env(safe-area-inset-right));
   border-top: 1px solid var(--adt-rule-strong);
   background: var(--adt-bg);
   color: var(--adt-ink);
   outline: none;
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .adt-drawer-layer {
     align-items: stretch;
     justify-content: flex-end;

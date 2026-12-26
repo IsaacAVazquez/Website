@@ -19,7 +19,7 @@ const line = (
   name: "",
   ...fields,
 });
-const lines = [line({ id: "y", colorName: "Yellow", hexColor: "#ffe800" })];
+const lines = [line({ id: "y", colorName: "Yellow", hexColor: "#ffff33" })];
 /** One train four minutes out on a board read just now, so nothing ages it. */
 const board = (delay: number): TransitStationBoard => {
   const read = servedBoard([4], new Date().toISOString());
@@ -274,20 +274,53 @@ describe("an empty platform board", () => {
     expect(screen.queryByText(/no trains are scheduled/i)).not.toBeInTheDocument();
   });
 
-  it("keeps the snapshot wording when every train on an old board has left", () => {
+  it("says the trains have left, and not that there are none, when a loaded board has run out", () => {
     jest.useFakeTimers({ now: minutesAfterRead(129) });
     renderSignature({ stationBoard: servedBoard([null, 7, 47], READ_AT) });
 
     expect(
-      screen.getByText("No upcoming departures in this snapshot for EMBR station.")
+      screen.getByText("Every train on this board has already left. The page asks BART again every minute.")
     ).toBeInTheDocument();
+    expect(screen.queryByText(/no upcoming departures/i)).toBeNull();
+  });
+
+  it("has the status element on the page before the feed goes stale", () => {
+    const { container, rerender } = renderSignature();
+    const status = Array.from(container.querySelectorAll('p[role="status"]')).at(-1) as HTMLElement;
+    expect(status).toBeEmptyDOMElement();
+    expect(status).not.toHaveClass("c97-transit-board-status");
+    rerender(signature({ departuresStatus: "stale-fallback" }));
+    expect(status).toHaveTextContent(/^BART did not answer, so these times come from the last good snapshot/);
+    expect(status).toHaveClass("c97-transit-board-status");
+  });
+
+  it("claims nothing about an empty board while its times load, or after they failed to", () => {
+    jest.useFakeTimers({ now: minutesAfterRead(129) });
+    const stationBoard = servedBoard([null, 7, 47], READ_AT);
+    const claim = /no upcoming|no trains|already left/i;
+    const { rerender } = renderSignature({ stationBoard, isLoading: true });
+    const status = screen.getByText("Loading departures…");
+    expect(status).toHaveAttribute("role", "status");
+    expect(screen.queryByText(claim)).toBeNull();
+
+    rerender(signature({ stationBoard, error: "The latest departures couldn't be loaded." }));
+    expect(status).toHaveTextContent("The latest departures couldn't be loaded.");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+    expect(screen.queryByText(claim)).toBeNull();
+  });
+
+  it("sends the same first HTML for a board with no trains saved, which says it is loading", () => {
+    const html = renderToString(signature({ stationBoard: servedBoard([], READ_AT), isLoading: true }));
+    expect(html).toContain("Loading departures…");
+    expect(html).not.toMatch(/no upcoming|no trains/i);
   });
 });
 
 describe("the drawn map's lines", () => {
   const sequenced = [
-    line({ id: "y", colorName: "Yellow", hexColor: "#ffe800", stationSequence: ["EMBR", "MONT"] }),
-    line({ id: "r", colorName: "Red", hexColor: "#ff0000", stationSequence: ["MONT", "EMBR"] }),
+    // BART's route feed has sent a line another line's colour, as here.
+    line({ id: "y", colorName: "Yellow", hexColor: "#339933", stationSequence: ["EMBR", "MONT"] }),
+    line({ id: "r", colorName: "Red", hexColor: "#ffff33", stationSequence: ["MONT", "EMBR"] }),
   ];
   const stroke = (container: HTMLElement, hex: string) =>
     container.querySelector(`svg[role="img"] line[stroke="${hex}"]`)!;
@@ -295,11 +328,22 @@ describe("the drawn map's lines", () => {
   it("sets lines that share track side by side over one ink casing", () => {
     const { container } = renderSignature({ lines: sequenced });
     expect(container.querySelectorAll("line.c97-transit-casing")).toHaveLength(1);
-    const yellow = stroke(container, "#ffe800");
+    const yellow = stroke(container, "#ffff33");
     const red = stroke(container, "#ff0000");
     expect(yellow).toBeInTheDocument();
     expect(red).toBeInTheDocument();
     expect(yellow.getAttribute("x1")).not.toBe(red.getAttribute("x1"));
+  });
+
+  it("prints a line's own colour in the key, the station list, and the board when the feed sent the wrong one", () => {
+    const stationBoard = servedBoard([5], new Date().toISOString());
+    stationBoard.departures[0].hexColor = "#ff0000";
+    const { container } = renderSignature({ lines: sequenced, stationBoard });
+    const yellow = { background: "#ffff33" };
+    expect(container.querySelector(".c97-transit-departure-bar")).toHaveStyle(yellow);
+    expect(screen.getByRole("button", { name: "Yellow" }).querySelector("[style]")).toHaveStyle(yellow);
+    fireEvent.click(screen.getByRole("button", { name: /show all/i }));
+    expect(screen.getAllByRole("img", { name: "Yellow line" })[0]).toHaveStyle(yellow);
   });
 
   it("dims the other lines when a line button is pressed, and undoes it on a second press", () => {
@@ -308,7 +352,7 @@ describe("the drawn map's lines", () => {
     fireEvent.click(yellow);
     expect(yellow).toHaveAttribute("aria-pressed", "true");
     expect(stroke(container, "#ff0000")).toHaveAttribute("opacity", "0.2");
-    expect(stroke(container, "#ffe800")).toHaveAttribute("opacity", "1");
+    expect(stroke(container, "#ffff33")).toHaveAttribute("opacity", "1");
     fireEvent.click(yellow);
     fireEvent.mouseLeave(yellow);
     expect(stroke(container, "#ff0000")).toHaveAttribute("opacity", "1");
@@ -322,6 +366,15 @@ describe("the drawn map's lines", () => {
 });
 
 describe("the board's rows", () => {
+  it("give a long name a place to break after its slash and leave its text whole", () => {
+    const stationBoard = servedBoard([5], new Date().toISOString());
+    stationBoard.departures[0].destination = "Dublin/Pleasanton";
+    const { container } = renderSignature({ stationBoard });
+    const name = container.querySelector(".c97-transit-departure-dest")!;
+    expect(name.innerHTML).toBe("Dublin/<wbr>Pleasanton");
+    expect(name).toHaveTextContent(/^Dublin\/Pleasanton$/);
+  });
+
   it("print the line, platform, and car count under the destination", () => {
     renderSignature({ stationBoard: servedBoard([5], new Date().toISOString()) });
     expect(screen.getByText("Yellow line · Platform 2 · 8 cars")).toBeInTheDocument();
@@ -357,7 +410,7 @@ describe("the board's rows", () => {
 
 it("names a line button by its route as well as its colour", () => {
   renderSignature({
-    lines: [line({ id: "y", colorName: "Yellow", hexColor: "#ffe800", name: "Antioch to SFO/Millbrae" })],
+    lines: [line({ id: "y", colorName: "Yellow", hexColor: "#ffff33", name: "Antioch to SFO/Millbrae" })],
   });
   expect(
     screen.getByRole("button", { name: "Yellow line, Antioch to SFO/Millbrae" })

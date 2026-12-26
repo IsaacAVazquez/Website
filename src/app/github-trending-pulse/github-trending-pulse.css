@@ -28,7 +28,7 @@
   --gt-ink-2: #565e66;
   --gt-rule: rgba(29, 34, 39, 0.12);
   --gt-rule-strong: rgba(29, 34, 39, 0.32);
-  --gt-add: #1a7f37;
+  --gt-add: #187a34;
   --gt-focus: #0b5cd5;
   --gt-other: #8c959f;
   --gt-warn: #8a5300;
@@ -106,6 +106,7 @@
 }
 
 .gt-status {
+  max-inline-size: 62ch;
   font-family: var(--c97-font-mono);
   font-size: 0.75rem;
   line-height: 1.6;
@@ -137,7 +138,7 @@
 /* The switches stay in reach while the list scrolls under them, in a window
  * tall enough to spare the room. On a landscape phone or a zoomed laptop the
  * wrapped bar would take about half the screen. */
-@media screen and (min-width: 768px) and (min-height: 600px) {
+@media screen and (min-width: 48em) and (min-height: 37.5em) {
   .gt-toolbar {
     position: sticky;
     top: 0;
@@ -171,6 +172,7 @@
 }
 
 .gt-label {
+  flex: none;
   font-family: var(--c97-font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.08em;
@@ -220,7 +222,7 @@
 }
 
 /* On a phone the segment switch scrolls sideways in one row, the way the genre does it. */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 47.9375em) {
   /* The scroll box clips, so it carries 5px of room on every side for the 2px
    * focus ring at its 3px offset, and a matching negative margin keeps the
    * first button on the page's edge. */
@@ -293,6 +295,7 @@
 }
 
 .gt-caption {
+  max-inline-size: 62ch;
   font-size: 0.8125rem;
   color: var(--gt-ink-2);
 }
@@ -354,6 +357,22 @@
   box-shadow: inset 0 0 0 1.5px var(--gt-add);
 }
 
+/* A forced palette drops fills, stripes, and inset outlines. The bars and their keys take its text
+ * colour, and the strip, which tells languages apart by colour, keeps its own inside that outline. */
+@media (forced-colors: active) {
+  .gt-bar,
+  .gt-key,
+  .gt-strip-swatch {
+    forced-color-adjust: none;
+    --gt-add: CanvasText;
+    --gt-ink-2: CanvasText;
+  }
+
+  .gt-strip-segment {
+    border-right-color: Canvas;
+  }
+}
+
 /* The list */
 
 /* A sort moves the rows and keeps their nodes, so scroll anchoring would
@@ -390,10 +409,21 @@
   white-space: nowrap;
 }
 
-.gt-table td {
+.gt-table td,
+.gt-table .gt-row > th {
   padding: var(--c97-sp-1);
   border-bottom: 1px solid var(--gt-rule);
   vertical-align: top;
+}
+
+/* The repository names its row, so its cell is a header that prints like the cells beside it. */
+.gt-table .gt-row > th {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  color: inherit;
+  white-space: inherit;
 }
 
 .gt-table [data-align="end"] {
@@ -410,7 +440,7 @@
   background: var(--gt-raise);
 }
 
-.gt-row[data-open] > td {
+.gt-row[data-open] > :is(td, th) {
   border-bottom-color: transparent;
 }
 
@@ -587,6 +617,13 @@
   gap: var(--c97-sp-1) var(--c97-sp-3);
 }
 
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 19.99em) {
+  .gt-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .gt-facts dt {
   font-family: var(--c97-font-mono);
   font-size: 0.6875rem;
@@ -619,7 +656,7 @@
 /* Columns by width. A phone keeps the repository and the gain, with the bar
  * under the name; 640px adds the bar column; 1024px adds stars, language,
  * pushed, and the link, which the open row carries until then. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .gt-col-bar {
     display: none;
   }
@@ -635,13 +672,13 @@
   }
 }
 
-@media screen and (max-width: 1023px) {
+@media screen and (max-width: 63.9375em) {
   .gt-wide {
     display: none;
   }
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .gt-narrow {
     display: none;
   }
@@ -690,7 +727,7 @@
   }
 }
 
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .gt-name {
     font-size: 0.875rem;
   }

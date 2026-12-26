@@ -12,7 +12,7 @@ function money(value: number | null) {
         style: "currency",
         currency: "USD",
         minimumFractionDigits: 2,
-        maximumFractionDigits: 4,
+        maximumFractionDigits: value < 1 ? 4 : 2,
       });
 }
 
@@ -25,7 +25,7 @@ export function FrontierWorkloadResults({
   models: FrontierModel[];
   modelIds: string[];
   input: FrontierWorkloadInput;
-  onRemove: (id: string) => void;
+  onRemove: (id: string, button: HTMLElement) => void;
 }) {
   return (
     <div
@@ -51,12 +51,12 @@ export function FrontierWorkloadResults({
             if (!model)
               return (
                 <tr key={id}>
-                  <th scope="row">
+                  <th scope="row" aria-label={id}>
                     {id}
                     <button
                       className="frm-workload-link"
                       type="button"
-                      onClick={() => onRemove(id)}
+                      onClick={(event) => onRemove(id, event.currentTarget)}
                       aria-label={`Remove model ${id}`}
                     >
                       Remove
@@ -72,7 +72,7 @@ export function FrontierWorkloadResults({
             const issues = [...result.unmet, ...result.unconfirmed];
             return (
               <tr key={id}>
-                <th scope="row">
+                <th scope="row" aria-label={`${model.providerLabel} ${model.name}`}>
                   <span className="frm-workload-model">
                     {model.providerLabel} {model.name}
                   </span>
@@ -90,7 +90,7 @@ export function FrontierWorkloadResults({
                   <button
                     className="frm-workload-link"
                     type="button"
-                    onClick={() => onRemove(id)}
+                    onClick={(event) => onRemove(id, event.currentTarget)}
                     aria-label={`Remove model ${model.name}`}
                   >
                     Remove

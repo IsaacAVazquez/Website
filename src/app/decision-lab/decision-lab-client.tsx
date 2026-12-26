@@ -4,6 +4,7 @@ import { Link as LinkIcon, RefreshCw } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useKeepPressedInView } from "@/components/football/useKeepPressedInView";
+import { useScrollSafeSlider } from "@/hooks/useScrollSafeSlider";
 import {
   DECISION_PRESETS,
   evaluateDecision,
@@ -311,6 +312,7 @@ function MetricSlider({
   const inputId = `decision-lab-${label.toLowerCase()}`;
   const delta = value - baseValue;
   const deltaLabel = delta === 0 ? "Preset" : `${delta > 0 ? "+" : ""}${delta} vs preset`;
+  const scrollSafe = useScrollSafeSlider(value, onChange);
 
   return (
     <div className="dl-slider">
@@ -329,6 +331,7 @@ function MetricSlider({
         step={1}
         value={value}
         onChange={(event) => onChange(Number.parseInt(event.target.value, 10))}
+        {...scrollSafe}
         aria-describedby={`${inputId}-helper`}
         className="dl-range"
       />
@@ -399,6 +402,7 @@ function DecisionLabWorkbench({ routeState }: { routeState: DecisionLabState }) 
   }
 
   function handleResetToPreset() {
+    if (!hasPresetOverride) return;
     commitState({
       preset: draftState.preset,
       impact: activePreset.impact,
@@ -457,7 +461,8 @@ function DecisionLabWorkbench({ routeState }: { routeState: DecisionLabState }) 
               )}
             </p>
             <div className="dl-tools">
-              <button type="button" onClick={handleResetToPreset} disabled={!hasPresetOverride} className="dl-link">
+              {/* A real disabled attribute would drop the focus of whoever just pressed it. */}
+              <button type="button" onClick={handleResetToPreset} aria-disabled={!hasPresetOverride || undefined} className="dl-link">
                 <RefreshCw size={14} aria-hidden="true" />
                 Reset to preset
               </button>

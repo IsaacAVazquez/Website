@@ -95,7 +95,8 @@ describe("EnablementAssistantClient", () => {
 
     fireEvent.click(within(header).getByRole("button", { name: "Onboard a team" }));
     expect(screen.getByText("Team view · 3 intake steps")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Start with the team that needs help" })).toBeInTheDocument();
+    // That button went with the dashboard, so focus is on the heading of the view it opened.
+    expect(screen.getByRole("heading", { name: "Start with the team that needs help" })).toHaveFocus();
     expect(scrollIntoView).toHaveBeenLastCalledWith({ behavior: "smooth" });
 
     const tabs = screen.getByRole("group", { name: "Enablement workspace views" });
@@ -327,6 +328,28 @@ describe("EnablementAssistantClient", () => {
 
     expect(rows[0]).toHaveTextContent("Starting score");
     expect(Math.min(100, Math.max(0, total))).toBe(primary.score);
+  });
+
+  it("moves focus to the step's first answer when the pressed button is disabled there", () => {
+    openTeamView();
+    next().focus();
+    fireEvent.click(next());
+    expect(next()).toHaveFocus();
+
+    back().focus();
+    fireEvent.click(back());
+    expect(back()).toBeDisabled();
+    expect(screen.getByRole("radio", { name: "Web application" })).toHaveFocus();
+
+    fireEvent.click(next());
+    for (const layer of ["Unit", "Integration", "End to end", "Accessibility"]) {
+      fireEvent.click(screen.getByRole("checkbox", { name: new RegExp(`^${layer}`) }));
+    }
+    fireEvent.click(back());
+    next().focus();
+    fireEvent.click(next());
+    expect(next()).toBeDisabled();
+    expect(screen.getByRole("checkbox", { name: /^Unit/ })).toHaveFocus();
   });
 
   it("will not build a recommendation with no test layer selected", () => {

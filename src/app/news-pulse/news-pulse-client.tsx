@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ChevronDown, CircleAlert } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -132,6 +133,7 @@ export function NewsPulseClient({ initialFeed }: NewsPulseClientProps) {
   const [fetchedAt, setFetchedAt] = useState(initialFeed?.fetchedAt ?? "");
   const [history, setHistory] = useState(() => parseNewsHistory(initialFeed?.history));
   const [reloadKey, setReloadKey] = useState(0);
+  const nameplateRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     // The server already read the feed cache this request would read, and the
@@ -194,6 +196,12 @@ export function NewsPulseClient({ initialFeed }: NewsPulseClientProps) {
     };
   }, [hasUsableInitialFeed, reloadKey]);
 
+  // A retry that works takes Try again off the page, so the focus it had goes to the page's name.
+  useEffect(() => {
+    if (reloadKey === 0 || loading || error || document.activeElement !== document.body) return;
+    nameplateRef.current?.focus({ preventScroll: true });
+  }, [reloadKey, loading, error]);
+
   const filteredArticles = useMemo(
     () =>
       routeState.source === "all"
@@ -225,7 +233,7 @@ export function NewsPulseClient({ initialFeed }: NewsPulseClientProps) {
     <div className="np-root" data-testid="news-pulse-shell">
       <div className="c97-shell c97-frame np-page">
         <header className="np-masthead">
-          <h1 className="np-nameplate">News Pulse</h1>
+          <h1 ref={nameplateRef} tabIndex={-1} className="np-nameplate">News Pulse</h1>
           <p className="np-standfirst">
             What {trackedSourceCount} newsrooms are leading with right now, which stories cross
             outlet lines, and how the headlines read, pulled from their RSS feeds.
@@ -240,35 +248,46 @@ export function NewsPulseClient({ initialFeed }: NewsPulseClientProps) {
           </p>
         </header>
 
-        {feedErrors.length > 0 && !loading && !error ? (
-          <div role="status" aria-live="polite" className="np-feed-errors">
-            <CircleAlert className="np-feed-errors-icon" aria-hidden="true" />
-            <div>
-              <p className="np-strong">
-                {staleNotice ?? "Some feeds did not come through on this refresh."}
+        {/* In the page before its words are, so a screen reader hears each change of them. */}
+        <div role="status" className="np-live">
+          {loading || error ? (
+            <div className="np-state">
+              <p className="np-kicker">
+                {loading ? "Refreshing live feeds" : "I could not load the feeds."}
               </p>
-              <p className="np-muted">{feedErrors.join("; ")}</p>
+              <p>
+                {loading
+                  ? "I am pulling the latest RSS headlines now so the front page, the headlines, and the tone table can rebuild."
+                  : error}
+              </p>
+              {/* It stays while a retry loads, so the press that sent it keeps its focus. */}
+              {error || reloadKey > 0 ? (
+                <button
+                  type="button"
+                  aria-disabled={loading || undefined}
+                  onClick={() => {
+                    if (!loading) setReloadKey((k) => k + 1);
+                  }}
+                  className="np-button"
+                >
+                  Try again
+                </button>
+              ) : null}
             </div>
-          </div>
-        ) : null}
+          ) : feedErrors.length > 0 ? (
+            <div className="np-feed-errors">
+              <CircleAlert className="np-feed-errors-icon" aria-hidden="true" />
+              <div>
+                <p className="np-strong">
+                  {staleNotice ?? "Some feeds did not come through on this refresh."}
+                </p>
+                <p className="np-muted">{feedErrors.join("; ")}</p>
+              </div>
+            </div>
+          ) : null}
+        </div>
 
-        {loading ? (
-          <div role="status" className="np-state">
-            <p className="np-kicker">Refreshing live feeds</p>
-            <p>
-              I am pulling the latest RSS headlines now so the front page, the headlines, and the
-              tone table can rebuild.
-            </p>
-          </div>
-        ) : error ? (
-          <div role="alert" className="np-state">
-            <p className="np-kicker">I could not load the feeds.</p>
-            <p>{error}</p>
-            <button type="button" onClick={() => setReloadKey((k) => k + 1)} className="np-button">
-              Try again
-            </button>
-          </div>
-        ) : (
+        {loading || error ? null : (
           <>
             <NewsFrontPage clusters={storyClusters} topics={topicClusters} outlets={sourceIds} />
             <NewsHistory history={history} fetchedAt={fetchedAt} />
@@ -311,6 +330,7 @@ function groupByOutlet(articles: NewsArticle[]): { source: NewsFeedId; items: Ne
 
 function HeadlinesView({ articles }: { articles: NewsArticle[] }) {
   const now = useClientNow();
+  const gridRef = useRef<HTMLDivElement>(null);
   const [visibleCount, setVisibleCount] = useState(HEADLINES_PAGE_SIZE);
   // Reset when the underlying article set changes (source filter, refresh).
   useEffect(() => {
@@ -336,7 +356,11 @@ function HeadlinesView({ articles }: { articles: NewsArticle[] }) {
 
   return (
     <>
-      <div data-testid="news-headlines-grid" className="np-columns">
+      <div
+        ref={gridRef}
+        data-testid="news-headlines-grid"
+        className="np-columns"
+      >
         {columns.map(({ source, items }) => (
           <div key={source} className="np-column">
             <p className="np-column-head">
@@ -367,7 +391,16 @@ function HeadlinesView({ articles }: { articles: NewsArticle[] }) {
           </p>
           <button
             type="button"
-            onClick={() => setVisibleCount((current) => current + HEADLINES_PAGE_SIZE)}
+            onClick={({ currentTarget, detail }) => {
+              const before = new Set(gridRef.current?.querySelectorAll("a"));
+              flushSync(() => setVisibleCount((current) => current + HEADLINES_PAGE_SIZE));
+              if (currentTarget.isConnected) return;
+              // The last press takes the button away, so focus moves to the first headline it added.
+              // Each outlet's column grows, so that can be far up, and only the keyboard scrolls there.
+              const first = Array.from(gridRef.current?.querySelectorAll("a") ?? []).find((link) => !before.has(link));
+              first?.focus({ preventScroll: true });
+              if (detail === 0) first?.scrollIntoView?.({ block: "center" });
+            }}
             className="np-button"
           >
             Show more

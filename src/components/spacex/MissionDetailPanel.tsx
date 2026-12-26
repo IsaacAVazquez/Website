@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { AlertTriangle, ExternalLink, MapPin, Orbit, Rocket, Users } from "lucide-react";
 import type { MissionLaunchDetail, MissionControlPanel } from "@/types/spacex";
+import { RetryButton } from "@/components/RetryButton";
 import { useTablistKeyboard } from "@/hooks/useTablistKeyboard";
 import { MissionVehiclePhoto } from "./MissionVehiclePhoto";
 import { formatCurrencyCompact, formatInteger } from "./formatters";
@@ -17,6 +18,7 @@ interface MissionDetailPanelProps {
   activePanel: MissionControlPanel;
   isLoading: boolean;
   error: string | null;
+  onRetry: () => void;
   onPanelChange: (panel: MissionControlPanel) => void;
 }
 
@@ -60,6 +62,7 @@ export function MissionDetailPanel({
   activePanel,
   isLoading,
   error,
+  onRetry,
   onPanelChange,
 }: MissionDetailPanelProps) {
   const idBase = useId();
@@ -121,7 +124,8 @@ export function MissionDetailPanel({
               <p className="text-sm font-semibold text-[var(--c97-ink)]">
                 Mission detail unavailable
               </p>
-              <p className="text-sm leading-6 text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-0)" }}>{error}</p>
+              <p className="text-sm leading-6 text-[var(--c97-ink-2)]" style={{ marginBlock: "var(--c97-sp-0) var(--c97-sp-1)" }}>{error}</p>
+              <RetryButton className="sx-button-ghost" onRetry={onRetry} />
             </div>
           </div>
         </div>
@@ -214,9 +218,9 @@ export function MissionDetailPanel({
             className="h-[220px] min-h-[220px]"
             label="Vehicle photo"
             dataTestId="mission-vehicle-photo"
-            // The drawer stops at 30rem, where the frame measured 439px, and
-            // on a 375px screen it measured 334px.
-            sizes="(min-width: 480px) 440px, 90vw"
+            // The drawer stops at 30rem, so the frame is near 27.5rem on a wide
+            // screen and near 90vw on a phone.
+            sizes="(min-width: 30em) 27.5rem, 90vw"
           />
 
           <div className="sx-sect">

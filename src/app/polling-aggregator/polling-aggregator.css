@@ -31,14 +31,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.dark .pa-root {
-  --pa-paper: #131518;
-  --pa-raise: #1d2024;
-  --pa-ink: #eceef1;
-  --pa-ink-2: #a5abb4;
-  --pa-rule: rgba(236, 238, 241, 0.12);
-  --pa-rule-strong: rgba(236, 238, 241, 0.3);
-  --pa-select: rgba(236, 238, 241, 0.07);
+/* The dark palette is for a screen. Paper is white in both themes, and a browser darkens a page's
+   text for it but not the labels in a drawing. */
+@media screen {
+  .dark .pa-root {
+    --pa-paper: #131518;
+    --pa-raise: #1d2024;
+    --pa-ink: #eceef1;
+    --pa-ink-2: #a5abb4;
+    --pa-rule: rgba(236, 238, 241, 0.12);
+    --pa-rule-strong: rgba(236, 238, 241, 0.3);
+    --pa-select: rgba(236, 238, 241, 0.07);
+  }
 }
 
 /* What the frame leaks: the base layer's heading face, paragraph measure, and list padding. */
@@ -98,7 +102,7 @@
   border-block: 1px solid var(--pa-rule-strong);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .pa-national {
     grid-template-columns: minmax(0, 1fr) 19rem;
   }
@@ -130,7 +134,7 @@
  * measured), so this is tuned to clear it with a small margin. At that larger
  * size every x-axis month label would collide with its neighbour, so every
  * other one is dropped; the visible ones still span the full trend window. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .pa-chart-text {
     font-size: 25px;
   }
@@ -230,6 +234,11 @@
   color: var(--pa-ink-2);
 }
 
+/* The source line and the notes under the followed races, at a line a reader can follow back. */
+.pa-root :is(.pa-source, .pw-note) {
+  max-inline-size: 62ch;
+}
+
 .pa-source a {
   color: var(--pa-ink);
   text-decoration: underline;
@@ -249,7 +258,7 @@
   border-bottom: 1px solid var(--pa-rule-strong);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .pa-toolbar {
     position: sticky;
     top: 0;
@@ -270,7 +279,8 @@
 
 .pa-tabs {
   display: flex;
-  gap: var(--c97-sp-3);
+  flex-wrap: wrap;
+  gap: 0 var(--c97-sp-3);
 }
 
 .pa-tabs button {
@@ -302,9 +312,9 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .pa-races {
-    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+    grid-template-columns: minmax(0, 1.5fr) minmax(17.5rem, 1fr);
     align-items: start;
   }
 
@@ -333,13 +343,16 @@
   overflow-x: auto;
 }
 
+/* A phone set to larger text lets a line break between letters, which would take a column
+ * down to one of them, so a name here stays whole and the table scrolls. */
 .pa-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.875rem;
+  overflow-wrap: break-word;
 }
 
-.pa-table th {
+.pa-table thead th {
   padding: var(--c97-sp-1) var(--c97-sp-1);
   border-bottom: 1px solid var(--pa-rule-strong);
   font-size: 0.6875rem;
@@ -351,10 +364,16 @@
   color: var(--pa-ink-2);
 }
 
-.pa-table td {
+.pa-table tbody :is(th, td) {
   padding: var(--c97-sp-1) var(--c97-sp-1);
   border-bottom: 1px solid var(--pa-rule);
   vertical-align: middle;
+}
+
+/* The state or the pollster names its row, and prints like the other cells. */
+.pa-table tbody th {
+  font-weight: inherit;
+  text-align: left;
 }
 
 .pa-table [data-align="end"] {
@@ -431,13 +450,13 @@
 }
 
 /* Paper takes the narrow table, since a sheet cannot scroll a wide one sideways. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .pa-hide-sm {
     display: none;
   }
 }
 
-@media print, screen and (max-width: 767px) {
+@media print, screen and (max-width: 47.9375em) {
   .pa-hide-md {
     display: none;
   }
@@ -493,7 +512,7 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .pa-poll-tables {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -503,9 +522,32 @@
   margin-bottom: var(--c97-sp-1);
 }
 
+/* Colour is what tells the two parties and the two lines apart, so a contrast theme leaves these their own. */
+@media (forced-colors: active) {
+  .pa-legend-line,
+  .pa-ballot-bar > span,
+  .pa-swatch {
+    forced-color-adjust: none;
+  }
+
+  /* The site's theme and the contrast theme can differ, so a dark fill can sit on a dark page. */
+  .pa-ballot-bar,
+  .pa-swatch {
+    outline: 1px solid CanvasText;
+  }
+}
+
 @media print {
   .pa-toolbar {
     position: static;
+  }
+
+  .pa-races {
+    display: block;
+  }
+
+  .pa-races > * + * {
+    margin-top: var(--c97-sp-4);
   }
 
   /* Paper drops background fills by default, and these fills are the chart's keys and the ballot bar itself. */

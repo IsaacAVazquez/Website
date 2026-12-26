@@ -117,6 +117,40 @@ describe("extractTopics", () => {
     const topics = extractTopics(articles).map((topic) => topic.topic);
     expect(topics).not.toContain("live");
   });
+
+  it("matches the spellings of a word and prints the one the headlines use most", () => {
+    const articles: NewsArticle[] = [
+      makeTopicArticle(1, "Christmas ceasefire agreed on housing tariff", "atlantic"),
+      makeTopicArticle(2, "Christmas storms delay housing tariffs", "guardian"),
+      makeTopicArticle(3, "A quieter Christmas for housing as tariffs bite", "bbc"),
+    ];
+
+    expect(extractTopics(articles).map(({ topic, count }) => [topic, count])).toEqual([
+      ["christmas", 3],
+      ["housing", 3],
+      ["tariffs", 3],
+    ]);
+  });
+
+  it("keeps an accented name whole and leaves out contractions and filler in any form", () => {
+    const outlets: NewsArticle["source"][] = ["atlantic", "guardian", "bbc"];
+    const articles = outlets.map((source, index) =>
+      makeTopicArticle(index, "Morning briefing: Mbappé didn't sign, and the clubs themselves haven’t said why", source),
+    );
+
+    expect(extractTopics(articles).map(({ topic }) => topic)).toEqual(["mbappé", "sign", "clubs"]);
+  });
+
+  it("drops the link a feed ends its summary with, and keeps a story about reading", () => {
+    const outlets: NewsArticle["source"][] = ["atlantic", "guardian", "bbc"];
+    const topics = (title: string, description: string) =>
+      extractTopics(outlets.map((source, index) => ({ ...makeTopicArticle(index, title, source), description }))).map(
+        ({ topic }) => topic,
+      );
+
+    expect(topics("Gaza", "Aid arrives. Continue reading...")).toEqual(["gaza", "arrives"]);
+    expect(topics("Reading sessions in Gaza", "Children continue reading at home.")).toContain("reading");
+  });
 });
 
 describe("clusterArticlesByStory", () => {

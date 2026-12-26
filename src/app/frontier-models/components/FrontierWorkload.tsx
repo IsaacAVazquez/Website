@@ -1,6 +1,8 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { focusNeighbour } from "@/components/ui/ConfirmRemove";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import {
   DEFAULT_FRONTIER_WORKLOAD,
   FRONTIER_MODEL_LIMIT,
@@ -51,6 +53,9 @@ export function FrontierWorkload({
     reasoning: false,
   });
   const [modelIds, setModelIds] = useState<string[]>([]);
+  const isFull = modelIds.length >= FRONTIER_MODEL_LIMIT;
+  const [message, setMessage] = useStatusLine();
+  const pickerRef = useRef<HTMLSelectElement>(null);
   const input = decodeFrontierWorkload({
     monthlyRequests: draft.monthlyRequests.trim()
       ? Number(draft.monthlyRequests)
@@ -108,12 +113,11 @@ export function FrontierWorkload({
         token counts per request, including any billed reasoning tokens in the
         output.
       </p>
-      {!input ? (
-        <p id={errorId} className="frm-warn" role="status">
-          Enter whole numbers from 0 to 1,000,000,000 requests and 0 to
-          10,000,000 tokens per request.
-        </p>
-      ) : null}
+      <p id={errorId} className="frm-warn c97-status" role="status">
+        {input
+          ? ""
+          : "Enter whole numbers from 0 to 1,000,000,000 requests and 0 to 10,000,000 tokens per request."}
+      </p>
       <fieldset className="frm-workload-requirements">
         <legend>Listed capabilities required</legend>
         <span className="frm-workload-note">Text is always checked.</span>
@@ -142,9 +146,9 @@ export function FrontierWorkload({
       <div className="frm-workload-field frm-workload-picker">
         <label htmlFor={`${headingId}-model`}>Add a model</label>
         <select
+          ref={pickerRef}
           id={`${headingId}-model`}
           value=""
-          disabled={modelIds.length >= FRONTIER_MODEL_LIMIT}
           onChange={(event) => {
             const id = event.target.value;
             if (models.some((model) => model.id === id))
@@ -153,15 +157,14 @@ export function FrontierWorkload({
                   ? current
                   : [...current, id],
               );
+            setMessage("");
           }}
         >
           <option value="">
-            {modelIds.length >= FRONTIER_MODEL_LIMIT
-              ? "Four models selected"
-              : "Choose a model to compare"}
+            {isFull ? "Four models selected" : "Choose a model to compare"}
           </option>
           {models
-            .filter((model) => !modelIds.includes(model.id))
+            .filter((model) => !isFull && !modelIds.includes(model.id))
             .map((model) => (
               <option key={model.id} value={model.id}>
                 {model.providerLabel} {model.name}
@@ -169,7 +172,7 @@ export function FrontierWorkload({
             ))}
         </select>
       </div>
-      {modelIds.length >= FRONTIER_MODEL_LIMIT ? (
+      {isFull ? (
         <p className="frm-workload-note">Remove a model to add another.</p>
       ) : null}
       {modelIds.length === 0 ? (
@@ -181,11 +184,18 @@ export function FrontierWorkload({
           models={models}
           modelIds={modelIds}
           input={input}
-          onRemove={(id) =>
-            setModelIds((current) => current.filter((value) => value !== id))
-          }
+          onRemove={(id, button) => {
+            focusNeighbour(button.closest("tr"), pickerRef.current);
+            setModelIds((current) => current.filter((value) => value !== id));
+            setMessage(
+              `Removed ${models.find((model) => model.id === id)?.name ?? id} from the comparison.`,
+            );
+          }}
         />
       ) : null}
+      <p role="status" className="sr-only">
+        {message}
+      </p>
       <p className="frm-workload-note">
         Prices come from the dataset on this page, built{" "}
         {formatLongUtcDate(snapshotGeneratedAt)}, with curated facts as of{" "}
@@ -210,6 +220,7 @@ export function FrontierWorkload({
             reasoning: comparison.input.reasoning,
           });
           setModelIds(comparison.modelIds);
+          setMessage("");
         }}
       />
     </section>

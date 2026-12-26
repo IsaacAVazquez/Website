@@ -270,10 +270,10 @@ function DistributionBars({ summary }: { summary: EarthquakeSummary }) {
               style={{ background: "var(--c97-field)" }}
             >
               <span
-                className="absolute inset-y-0 left-0"
+                className="eq-bar absolute inset-y-0 left-0"
                 style={{
                   width: `${Math.max(widthPct, bucket.count > 0 ? 6 : 0)}%`,
-                  background: magnitudeColor(anchorMag),
+                  ["--eq-bar" as string]: magnitudeColor(anchorMag),
                   opacity: 0.85,
                 }}
               />
@@ -333,10 +333,10 @@ function RegionList({
                 style={{ background: "var(--c97-field)" }}
               >
                 <span
-                  className="absolute inset-y-0 left-0"
+                  className="eq-bar absolute inset-y-0 left-0"
                   style={{
                     width: `${Math.max(widthPct, 6)}%`,
-                    background: magnitudeColor(region.maxMagnitude),
+                    ["--eq-bar" as string]: magnitudeColor(region.maxMagnitude),
                     opacity: 0.8,
                   }}
                 />

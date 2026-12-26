@@ -395,6 +395,7 @@ interface StartupRowProps {
 
 function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onToggle }: StartupRowProps) {
   const detailId = `tech-startup-row-${startup.id}`;
+  const nameId = `tech-startup-name-${startup.id}`;
 
   return (
     <>
@@ -403,7 +404,9 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
           role="button" on a <tr> breaks table semantics and nests the Visit
           link inside an interactive element. */}
       <tr onClick={onToggle} style={{ cursor: "pointer" }}>
-        <td>
+        {/* Named by the company alone, so a screen reader doesn't repeat the description and the
+            chips before every figure in the row. */}
+        <th scope="row" aria-labelledby={nameId}>
           <div className="flex" style={{ gap: "var(--c97-sp-1)" }}>
             <span
               className="c97-mono"
@@ -414,6 +417,7 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
             <div className="min-w-0">
               <p style={{ marginBottom: "var(--c97-sp-0)" }}>
                 <button
+                  id={nameId}
                   type="button"
                   aria-expanded={isExpanded}
                   aria-controls={isExpanded ? detailId : undefined}
@@ -437,7 +441,7 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
               </div>
             </div>
           </div>
-        </td>
+        </th>
         <td data-align="end">
           <span className="c97-mono" style={{ fontWeight: 600 }}>
             {formatUsdCompact(startup.valuation)}
@@ -461,6 +465,7 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
             href={startup.website}
             target="_blank"
             rel="noreferrer"
+            aria-label={`Visit ${startup.name}`}
             onClick={(event) => event.stopPropagation()}
             className="inline-flex min-h-[44px] items-center"
             style={{ gap: "var(--c97-sp-1)", color: "var(--c97-ink)" }}
@@ -474,7 +479,7 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
         <tr id={detailId}>
           <td colSpan={5}>
             <div
-              className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)]"
+              className="grid lg:grid-cols-[minmax(0,1.35fr)_minmax(16.25rem,0.65fr)]"
               style={{ gap: "var(--c97-sp-2)", padding: "var(--c97-sp-3) 0" }}
             >
               <div className="flex flex-col" style={{ gap: "var(--c97-sp-2)" }}>
@@ -593,6 +598,7 @@ function StartupRow({ startup, rank, isExpanded, sectorLabel, stageLabel, onTogg
                       href={startup.website}
                       target="_blank"
                       rel="noreferrer"
+                      aria-label={`Visit ${startup.name}`}
                       className="c97-link inline-flex min-h-[44px] items-center"
                       style={{ gap: "var(--c97-sp-1)" }}
                     >

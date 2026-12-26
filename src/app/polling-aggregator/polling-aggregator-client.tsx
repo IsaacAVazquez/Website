@@ -133,25 +133,28 @@ function TrendChart({ snapshot }: { snapshot: PollingSnapshot }) {
         <span>Monthly averages, {formatMonthYear(first.date)} to {formatMonthYear(last.date)}</span>
       </figcaption>
 
-      <table className="sr-only">
-        <caption>Approval trend data points</caption>
-        <thead>
-          <tr>
-            <th scope="col">Date</th>
-            <th scope="col">Approve</th>
-            <th scope="col">Disapprove</th>
-          </tr>
-        </thead>
-        <tbody>
-          {trend.map((d) => (
-            <tr key={d.date}>
-              <th scope="row">{formatMonthYear(d.date)}</th>
-              <td>{d.approve.toFixed(1)}%</td>
-              <td>{d.disapprove.toFixed(1)}%</td>
+      {/* The class is on a div because a table keeps its full size under it, and Firefox still paints the caption. */}
+      <div className="sr-only">
+        <table>
+          <caption>Approval trend data points</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Approve</th>
+              <th scope="col">Disapprove</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {trend.map((d) => (
+              <tr key={d.date}>
+                <th scope="row">{formatMonthYear(d.date)}</th>
+                <td>{d.approve.toFixed(1)}%</td>
+                <td>{d.disapprove.toFixed(1)}%</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }
@@ -197,7 +200,8 @@ function RaceRow({
     // reader control is the button in the first cell. role="button" on a <tr>
     // broke table semantics and nested that button inside another one.
     <tr className="pa-race-row" data-selected={isSelected || undefined} onClick={onClick}>
-      <td>
+      {/* Named by the state alone, so a screen reader doesn't repeat the button's words before every figure. */}
+      <th scope="row" aria-label={race.state}>
         <button
           type="button"
           className="pa-race-button"
@@ -209,7 +213,7 @@ function RaceRow({
           <span className="pa-state-abbr">{race.stateAbbr}</span>
           <span className="pa-strong">{race.state}</span>
         </button>
-      </td>
+      </th>
       <td>
         <span className="pa-strong pa-block">{leader.name}</span>
         <span className="pa-muted pa-small pa-block">
@@ -339,12 +343,12 @@ function PollsTable<T extends PollLike>({
             const delta = left - right;
             return (
               <tr key={poll.id}>
-                <td>
+                <th scope="row">
                   <span className="pa-strong pa-block">{poll.pollster}</span>
                   {config.showSponsor && poll.sponsor ? (
                     <span className="pa-muted pa-small pa-block">{poll.sponsor}</span>
                   ) : null}
-                </td>
+                </th>
                 <td className="pa-muted">{formatDate(poll.endDate)}</td>
                 <td className="pa-muted pa-hide-sm">
                   {poll.sampleSize.toLocaleString("en-US")} {poll.sampleType}

@@ -31,14 +31,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.dark .dl {
-  --dl-paper: #10141c;
-  --dl-ink: #e5e9f0;
-  --dl-ink-2: #a3adbd;
-  --dl-rule: #2e3747;
-  --dl-field: #1b2230;
-  --dl-input: #9bb4ff;
-  --dl-stamp: #ff7a6b;
+/* The dark palette is for a screen. Paper is white in both themes, and a browser darkens a page's
+   text for it but not the labels in a drawing. */
+@media screen {
+  .dark .dl {
+    --dl-paper: #10141c;
+    --dl-ink: #e5e9f0;
+    --dl-ink-2: #a3adbd;
+    --dl-rule: #2e3747;
+    --dl-field: #1b2230;
+    --dl-input: #9bb4ff;
+    --dl-stamp: #ff7a6b;
+  }
 }
 
 .dl :where(p, ol, li, figure) {
@@ -112,7 +116,7 @@
 
 /* On a phone the six presets stay one row that scrolls sideways, so they do
  * not stack five rows deep above the sliders. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   /* The scroll box clips, so it carries 5px of room on every side for the
    * 2px focus ring at its 3px offset, and a matching negative margin keeps the
    * first chip on the page's edge. */
@@ -176,11 +180,11 @@
   cursor: pointer;
 }
 
-.dl-link:hover:not(:disabled) {
+.dl-link:hover:not([aria-disabled="true"]) {
   text-decoration-thickness: 2px;
 }
 
-.dl-link:disabled {
+.dl-link[aria-disabled="true"] {
   color: var(--dl-ink-2);
   text-decoration: none;
   cursor: not-allowed;
@@ -210,7 +214,7 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .dl-sheet {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
@@ -241,7 +245,7 @@
 /* In one column the matrix would take the page's width, which on a tablet is
  * taller than the screen, so it keeps the width its desktop column gives it.
  * Paper keeps the full width. */
-@media screen and (max-width: 959px) {
+@media screen and (max-width: 59.9375em) {
   .dl-figure {
     max-inline-size: 30rem;
   }
@@ -345,7 +349,7 @@
 
 /* The matrix scales to about 0.6 at phone width, which took the label to 10px.
  * Screen only, since paper prints the matrix on a 740px layout. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .dl-point-label {
     font-size: 20px;
   }
@@ -448,7 +452,7 @@
 /* The bar takes a row of its own wherever the ledger is too narrow to leave
  * it a track, which is a phone and the left column just past the two-column
  * breakpoint, where the label and the arithmetic use the whole row. */
-@media screen and (max-width: 479px), screen and (min-width: 960px) and (max-width: 1039px) {
+@media screen and (max-width: 29.9375em), screen and (min-width: 60em) and (max-width: 64.9375em) {
   .dl-contribution {
     grid-template-columns: minmax(0, 1fr) auto;
   }
@@ -463,6 +467,29 @@
   }
 }
 
+/* A larger text size on a phone, as in catalog97.css. The label keeps its words whole, and the arithmetic wraps. */
+@media screen and (max-width: 19.99em) {
+  .dl-slider-head {
+    flex-wrap: wrap;
+  }
+
+  .dl-slider-delta {
+    min-width: 0;
+  }
+
+  .dl-contribution {
+    grid-template-columns: minmax(min-content, 1fr) auto;
+  }
+
+  .dl-contribution-label {
+    overflow-wrap: break-word;
+  }
+
+  .dl-contribution-math {
+    white-space: normal;
+  }
+}
+
 .dl-rationale {
   max-inline-size: 70ch;
   line-height: 1.55;
@@ -473,6 +500,13 @@
   color: var(--dl-ink-2);
   font-size: 0.8125rem;
   line-height: 1.55;
+}
+
+/* A contrast theme takes a bar's fill, so the marks take the theme's text colour. */
+@media (forced-colors: active) {
+  .dl-contribution-bar span {
+    background: CanvasText;
+  }
 }
 
 @media print {
@@ -495,6 +529,9 @@
   border-top: 1px solid var(--dl-rule);
   padding-top: var(--c97-sp-3);
 }
+.dl-saved > p {
+  max-inline-size: 62ch;
+}
 .dl-save-form {
   display: flex;
   flex-wrap: wrap;
@@ -511,25 +548,40 @@
   max-width: 100%;
   background: var(--dl-field);
   color: var(--dl-ink);
-  border: 1px solid var(--dl-rule);
+  /* An empty field has only its edge to show where it is, so the edge clears 3:1. */
+  border: 1px solid var(--dl-ink-2);
   padding: var(--c97-sp-1);
+}
+/* A link button has no padding, so two in a row need a gap. */
+.dl-compare .dl-link:has(+ .dl-link) {
+  margin-inline-end: var(--c97-sp-1);
+}
+/* Both print the name the reader typed. */
+.dl-save-form .dl-link,
+.dl-saved > [role="status"] {
+  overflow-wrap: anywhere;
 }
 .dl-compare {
   overflow-x: auto;
 }
 .dl-compare table {
   width: 100%;
-  min-width: 700px;
   border-collapse: collapse;
 }
 .dl-compare :where(th, td) {
   text-align: left;
   border-bottom: 1px solid var(--dl-rule);
   padding: var(--c97-sp-1);
-  overflow-wrap: anywhere;
 }
 .dl-compare th:first-child {
-  max-width: 180px;
+  min-width: 9rem;
+  max-width: 11.25rem;
+  /* The name the reader typed. On the other cells this broke the column labels mid-word. */
+  overflow-wrap: anywhere;
+}
+/* Load and Remove fit on one line. */
+.dl-compare td:last-child {
+  min-width: 8.25rem;
 }
 .dl-saved ul {
   padding-left: var(--c97-sp-3);

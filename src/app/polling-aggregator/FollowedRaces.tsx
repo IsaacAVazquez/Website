@@ -1,11 +1,8 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import {
-  FollowPicker,
-  ProjectWorkspace,
-  StorageNotice,
-} from "@/components/ProjectWorkspace";
+import { FollowPicker, ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import {
   observeReadings,

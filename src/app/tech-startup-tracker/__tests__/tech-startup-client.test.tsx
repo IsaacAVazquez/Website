@@ -167,6 +167,14 @@ describe("TechStartupClient", () => {
     await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
   });
 
+  it("names each row and its link by the company", () => {
+    renderClient();
+
+    expect(screen.getByRole("rowheader", { name: "Orbit" })).toBeInTheDocument();
+    expect(screen.getAllByRole("rowheader")).toHaveLength(3);
+    expect(screen.getByRole("link", { name: "Visit Orbit" })).toHaveTextContent(/^Visit$/);
+  });
+
   it("ranks by momentum by default and pushes a new sort", () => {
     renderClient();
 
@@ -345,7 +353,7 @@ describe("TechStartupClient", () => {
     const detail = document.getElementById(toggle.getAttribute("aria-controls") as string) as HTMLElement;
     expect(within(detail).getByText("Total raised").nextElementSibling).toHaveTextContent("$2B");
     expect(within(detail).getByText("Late stage")).toBeInTheDocument();
-    expect(within(detail).getByRole("link", { name: "Visit" })).toHaveAttribute(
+    expect(within(detail).getByRole("link", { name: "Visit Orbit" })).toHaveAttribute(
       "href",
       "https://orbit.example.com"
     );
@@ -372,13 +380,13 @@ describe("TechStartupClient", () => {
   describe("source freshness", () => {
     it("stays quiet for verified figures inside the review window", () => {
       renderClient();
-      expect(screen.queryByRole("status")).toBeNull();
+      expect(screen.queryByText(/^These figures are/)).toBeNull();
       expect(screen.getByText("Figures are from public reporting.")).toBeInTheDocument();
     });
 
     it("warns about unverified figures and says so in the disclaimer", () => {
       renderClient({ ...SNAPSHOT, verified: false });
-      expect(screen.getByRole("status")).toHaveTextContent("These figures are curated and unverified.");
+      expect(screen.getByText("These figures are curated and unverified.")).toHaveAttribute("role", "status");
       expect(screen.getByText(/have not been individually verified/)).toBeInTheDocument();
     });
 
@@ -400,7 +408,7 @@ describe("TechStartupClient", () => {
       ["unreadable", "not-a-date"],
     ])("warns when the as-of date is %s", (_label, asOf) => {
       renderClient({ ...SNAPSHOT, asOf });
-      expect(screen.getByRole("status")).toHaveTextContent("past their six-month review window");
+      expect(screen.getByText("These figures are past their six-month review window.")).toHaveAttribute("role", "status");
     });
 
     it("prints an unreadable as-of date as given", () => {

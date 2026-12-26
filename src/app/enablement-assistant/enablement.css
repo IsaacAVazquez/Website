@@ -123,7 +123,8 @@
 }
 
 .ea-root .c97-field {
-  border: 1px solid var(--ea-rule-strong);
+  /* An empty field has only its edge to show where it is, so the edge clears 3:1. */
+  border: 1px solid var(--ea-ink-2);
   border-radius: var(--ea-radius);
   background: var(--ea-card);
   font-size: 0.9375rem;
@@ -224,6 +225,12 @@
   margin-right: var(--c97-sp-1);
 }
 
+/* The boundary note and the seed data note, at a line a reader can follow back. */
+.ea-boundary,
+.ea-table-block > .ea-small {
+  max-inline-size: 62ch;
+}
+
 .ea-switch {
   display: inline-flex;
   border: 1px solid var(--ea-rule-strong);
@@ -268,7 +275,7 @@
   outline-color: currentColor;
 }
 
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 40em) {
   .ea-switch {
     display: flex;
     width: 100%;
@@ -324,7 +331,7 @@
   gap: var(--c97-sp-5);
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .ea-split {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     align-items: start;
@@ -345,7 +352,7 @@
   border-bottom: 1px solid var(--ea-rule);
 }
 
-@media screen and (min-width: 800px) {
+@media screen and (min-width: 50em) {
   .ea-metrics {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -451,6 +458,17 @@
   white-space: nowrap;
 }
 
+/* A larger text size on a phone, as in catalog97.css. The count goes under its question. */
+@media screen and (max-width: 19.99em) {
+  .ea-gaps > li {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+
+  .ea-gap-count {
+    grid-column: 2;
+  }
+}
+
 .ea-meter {
   display: block;
   height: 6px;
@@ -464,6 +482,13 @@
   display: block;
   height: 100%;
   background: var(--ea-blue);
+}
+
+/* A contrast theme takes the bar's fill, so it takes the theme's text colour. */
+@media (forced-colors: active) {
+  .ea-meter > span {
+    background: CanvasText;
+  }
 }
 
 /* ---- Cards: a drift record or a recommendation is the object ------------- */
@@ -563,7 +588,7 @@
   gap: var(--c97-sp-3);
 }
 
-@media screen and (min-width: 760px) {
+@media screen and (min-width: 47.5em) {
   .ea-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
@@ -600,7 +625,7 @@
   gap: var(--c97-sp-5);
 }
 
-@media screen and (min-width: 1000px) {
+@media screen and (min-width: 62.5em) {
   .ea-team {
     grid-template-columns: 21rem minmax(0, 1fr);
     align-items: start;
@@ -793,11 +818,24 @@
   display: grid;
   gap: var(--c97-sp-4);
 }
+.ea-user-teams p {
+  max-inline-size: 62ch;
+}
+/* Both print the name the reader typed. */
+.ea-user-teams :is(.ea-h2, [role="status"]) {
+  overflow-wrap: anywhere;
+}
 .ea-record-form {
   align-items: start;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.375rem), 1fr));
   gap: var(--c97-sp-2);
+  /* Tab never stops here, and a ring would go round the whole form. */
+  outline: none;
+}
+.ea-record-form > p {
+  grid-column: 1 / -1;
+  margin: 0;
 }
 .ea-record-form label:not(.ea-record-check) {
   display: grid;
@@ -835,4 +873,11 @@
 }
 .ea-switch {
   flex-wrap: wrap;
+}
+
+/* A larger text size on a phone, as in catalog97.css. A tab is at least as wide as its longest word. */
+@media screen and (max-width: 19.99em) {
+  .ea-switch > button {
+    min-width: min-content;
+  }
 }

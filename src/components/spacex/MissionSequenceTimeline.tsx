@@ -44,7 +44,7 @@ export function MissionSequenceTimeline({
           return (
             <li
               key={`${index}-${step.label}`}
-              className="relative grid grid-cols-[68px_1fr] items-baseline pb-[var(--c97-sp-2)] pl-[var(--c97-sp-2)] last:pb-0" style={{ gap: "var(--c97-sp-2)" }}
+              className="relative grid grid-cols-[4.25rem_1fr] items-baseline pb-[var(--c97-sp-2)] pl-[var(--c97-sp-2)] last:pb-0" style={{ gap: "var(--c97-sp-2)" }}
             >
               <span
                 aria-hidden="true"

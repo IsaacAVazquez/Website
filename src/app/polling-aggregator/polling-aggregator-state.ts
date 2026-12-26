@@ -48,6 +48,6 @@ export function buildPollingHref(
 /** Closest race first, then by state name, so a tie in the margin is still stable. */
 export function sortRacesByMargin(races: Race[]): Race[] {
   return [...races].sort(
-    (left, right) => left.margin - right.margin || left.state.localeCompare(right.state)
+    (left, right) => left.margin - right.margin || left.state.localeCompare(right.state, "en")
   );
 }

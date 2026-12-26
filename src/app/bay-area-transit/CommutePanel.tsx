@@ -57,14 +57,17 @@ export function CommutePanel({
         ))}
       </div>
       {value.saved.length ? (
-        <p>Saved in this browser. Choose a station to open its board.</p>
-      ) : null}
-      {memoryOnly ? (
-        <p role="status">
-          Browser storage is unavailable. These preferences only last in this
-          tab.
+        <p>
+          {memoryOnly ? null : "Saved in this browser. "}Choose a station to
+          open its board.
         </p>
       ) : null}
+      {/* On the page before its text, so a failed save is read out. */}
+      <p role="status" className={memoryOnly ? undefined : "sr-only"}>
+        {memoryOnly
+          ? "Browser storage is unavailable. These preferences only last in this tab."
+          : null}
+      </p>
       <label className="bt-commute-toggle">
         <input
           type="checkbox"
@@ -140,13 +143,11 @@ export function CommutePanel({
             </button>
           </div>
           {/* Listed in docs/EASTER_EGGS.md. */}
-          {value.from && value.from === value.to ? (
-            <p role="status">
-              Those are the same station, so you&apos;re already there. It&apos;s
-              the shortest commute on the map, and there&apos;s nothing to
-              reverse.
-            </p>
-          ) : null}
+          <p role="status">
+            {value.from && value.from === value.to
+              ? "Those are the same station, so you're already there. It's the shortest commute on the map, and there's nothing to reverse."
+              : ""}
+          </p>
           <p>
             Direction filters BART&apos;s reported North or South trains at the
             selected station. This view does not calculate a route or guarantee

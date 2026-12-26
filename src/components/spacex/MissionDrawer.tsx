@@ -9,6 +9,9 @@ import { MissionPatchEmblem } from "./MissionPatchEmblem";
 import { MissionSequenceTimeline } from "./MissionSequenceTimeline";
 import { deriveMissionCardStatus, MISSION_STATUS_ACCENT_VAR, MISSION_STATUS_LABEL } from "./missionEmblem";
 
+/** Keeps the header's words clear of the 44px close button beside them. */
+const CLOSE_ROOM = "calc(44px + var(--c97-sp-1))";
+
 interface MissionDrawerProps {
   /** The currently deep-linked launch id — the drawer is open whenever this is set. */
   launchId: string | null;
@@ -16,6 +19,7 @@ interface MissionDrawerProps {
   activePanel: MissionControlPanel;
   isLoading: boolean;
   error: string | null;
+  onRetry: () => void;
   onPanelChange: (panel: MissionControlPanel) => void;
   onClose: () => void;
 }
@@ -34,6 +38,7 @@ export function MissionDrawer({
   activePanel,
   isLoading,
   error,
+  onRetry,
   onPanelChange,
   onClose,
 }: MissionDrawerProps) {
@@ -63,7 +68,10 @@ export function MissionDrawer({
             aria-label={detail ? `${detail.name} detail` : "Mission detail"}
             tabIndex={-1}
             data-testid="mission-detail-panel"
-            className="c97-enter-slide-x relative flex h-full w-full max-w-[30rem] flex-col overflow-y-auto border-l border-[var(--c97-rule)] bg-[var(--c97-surface)] outline-none"
+            className="c97-enter-slide-x relative flex h-full w-full max-w-[calc(30rem+env(safe-area-inset-right))] flex-col overflow-y-auto border-l border-[var(--c97-rule)] bg-[var(--c97-surface)] outline-none"
+            // The drawer sits on the right edge, where a phone held sideways has its camera, so it
+            // grows by that much and keeps its text clear.
+            style={{ paddingRight: "env(safe-area-inset-right)" }}
           >
             <div className="relative border-b border-[var(--c97-rule)]" style={{ paddingInline: "var(--c97-sp-2)", paddingTop: "var(--c97-sp-3)", paddingBottom: "var(--c97-sp-2)" }}>
               <span
@@ -81,7 +89,7 @@ export function MissionDrawer({
               </button>
 
               {detail ? (
-                <div className="flex items-center" style={{ paddingRight: "var(--c97-sp-4)", gap: "var(--c97-sp-2)" }}>
+                <div className="flex items-center" style={{ paddingRight: CLOSE_ROOM, gap: "var(--c97-sp-2)" }}>
                   <div
                     className="h-[74px] w-[74px] shrink-0 overflow-hidden border border-[var(--c97-rule)]"
                     style={{ background: "var(--c97-field)" }}
@@ -90,9 +98,10 @@ export function MissionDrawer({
                   </div>
                   <div className="min-w-0">
                     <p className="font-mono text-3xs uppercase tracking-[0.1em] text-[var(--c97-ink-2)]">
-                      Flight #{detail.flightNumber} · {detail.launchpadName ?? "Pad TBD"}
+                      {detail.flightNumber === null ? "" : `Flight #${detail.flightNumber} · `}
+                      {detail.launchpadName ?? "Pad TBD"}
                     </p>
-                    <h2 className="sx-h3 truncate" style={{ marginTop: "var(--c97-sp-1)" }}>
+                    <h2 className="sx-h3 break-words" style={{ marginTop: "var(--c97-sp-1)" }}>
                       {detail.name}
                     </h2>
                     {status ? (
@@ -107,7 +116,7 @@ export function MissionDrawer({
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-[var(--c97-ink-2)]" style={{ paddingRight: "var(--c97-sp-4)" }}>
+                <p className="text-sm text-[var(--c97-ink-2)]" style={{ paddingRight: CLOSE_ROOM }}>
                   {error ? "Mission detail unavailable." : "Loading mission detail…"}
                 </p>
               )}
@@ -118,6 +127,7 @@ export function MissionDrawer({
               activePanel={activePanel}
               isLoading={isLoading}
               error={error}
+              onRetry={onRetry}
               onPanelChange={onPanelChange}
             />
 

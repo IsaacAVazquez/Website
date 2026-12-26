@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import {
-  FollowPicker,
-  ProjectWorkspace,
-  StorageNotice,
-} from "@/components/ProjectWorkspace";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { FollowPicker, ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { formatLongUtcDate } from "@/lib/date-formatters";
+import { ignoreSecondPress } from "@/lib/doublePress";
 import {
   isSourceUrl,
   parseFollowedIds,
@@ -27,6 +27,11 @@ import {
 const money = (value: number | null) =>
   value === null ? "Amount undisclosed" : formatCurrency(value);
 
+/** What is typed for a company and not saved yet. */
+type ResearchDraft = Partial<
+  Record<"notes" | "stage" | "date" | "amount" | "source", string>
+>;
+
 export function CompanyResearch({
   snapshot,
 }: {
@@ -34,7 +39,10 @@ export function CompanyResearch({
 }) {
   const followed = useBrowserRecord(FOLLOWED_COMPANIES_KEY, parseFollowedIds);
   const research = useBrowserRecord(COMPANY_RESEARCH_KEY, parseCompanyResearch);
+  const storage = followed.status === "memory-only" ? followed.status : research.status;
   const [activeId, setActiveId] = useState("");
+  // Kept here by company, since the form is built again for each one that is opened.
+  const [drafts, setDrafts] = useState<Record<string, ResearchDraft>>({});
   const companies = snapshot.startups.filter((company) =>
     followed.value.includes(company.id),
   );
@@ -44,7 +52,7 @@ export function CompanyResearch({
     <ProjectWorkspace
       id="company-research"
       title="Your company research"
-      description="Follow up to 20 companies, keep notes, and collect dated funding announcements with source links. Your research stays in this browser."
+      description={`Follow up to 20 companies, keep notes, and collect dated funding announcements with source links.${storage === "memory-only" ? "" : " Your research stays in this browser."}`}
     >
       <FollowPicker
         label="Follow a company"
@@ -75,6 +83,13 @@ export function CompanyResearch({
             company={active}
             record={research.value.find((item) => item.id === active.id)}
             update={research.update}
+            draft={drafts[active.id] ?? {}}
+            onDraft={(typed) =>
+              setDrafts((all) => ({
+                ...all,
+                [active.id]: { ...all[active.id], ...typed },
+              }))
+            }
           />
           <p className="pw-note">
             The catalog round uses the catalog&apos;s {formatLongUtcDate(snapshot.asOf)} review.
@@ -83,11 +98,7 @@ export function CompanyResearch({
           </p>
         </>
       ) : null}
-      <StorageNotice
-        status={
-          followed.status === "memory-only" ? followed.status : research.status
-        }
-      />
+      <StorageNotice status={storage} />
     </ProjectWorkspace>
   );
 }
@@ -96,20 +107,38 @@ function CompanyResearchForm({
   company,
   record,
   update,
+  draft,
+  onDraft,
 }: {
   company: TechStartup;
   record?: CompanyResearchRecord;
   update: (
     edit: (latest: CompanyResearchRecord[]) => CompanyResearchRecord[],
   ) => CompanyResearchRecord[];
+  draft: ResearchDraft;
+  onDraft: (typed: ResearchDraft) => void;
 }) {
-  const [noteDraft, setNotes] = useState<string | null>(null);
-  const notes = noteDraft ?? record?.notes ?? "";
-  const [message, setMessage] = useState("");
+  const notes = draft.notes ?? record?.notes ?? "";
+  const roundField = (name: keyof ResearchDraft) => ({
+    name,
+    value: draft[name] ?? "",
+    onChange: (event: ChangeEvent<HTMLInputElement>) =>
+      onDraft({ [name]: event.target.value }),
+  });
+  const [message, setMessage] = useStatusLine();
   const hadRecord = useRef(false);
+  const notesRef = useRef<HTMLTextAreaElement>(null);
+  const roundNameRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (record) hadRecord.current = true;
   }, [record]);
+  /** What's typed stays, and the next press saves it as a new record. */
+  function sayDeletedElsewhere() {
+    hadRecord.current = false;
+    setMessage(
+      `Another tab deleted your research for ${company.name}, so nothing was saved. What you typed is still here, and pressing the button again saves it as a new record.`,
+    );
+  }
   return (
     <>
       <form
@@ -117,10 +146,11 @@ function CompanyResearchForm({
         onSubmit={(event) => {
           event.preventDefault();
           let saved = false;
+          let gone = false;
           update((latest) => {
             const current = latest.find((item) => item.id === company.id);
-            if (hadRecord.current && !current) return latest;
-            if (!current && latest.length >= 20) return latest;
+            gone = hadRecord.current && !current;
+            if (gone || (!current && latest.length >= 20)) return latest;
             const next = {
               id: company.id,
               notes,
@@ -131,36 +161,42 @@ function CompanyResearchForm({
               ? latest.map((item) => (item.id === company.id ? next : item))
               : [...latest, next];
           });
+          if (gone) {
+            sayDeletedElsewhere();
+            return;
+          }
+          if (saved) onDraft({ notes: undefined });
           setMessage(
             saved
               ? "Notes saved."
-              : "The record was deleted in another tab or the 20-company limit was reached. Reload to start a new record, or delete an older one to make room.",
+              : "The limit is 20 companies. Delete the research for one to make room.",
           );
         }}
       >
         <label className="pw-field">
           Research notes
           <textarea
+            ref={notesRef}
             maxLength={4000}
             value={notes}
-            onChange={(event) => setNotes(event.target.value)}
+            onChange={(event) => onDraft({ notes: event.target.value })}
           />
         </label>
         <div className="pw-actions">
-          <button type="submit">Save notes</button>
-          <button
-            type="button"
-            onClick={() => {
+          <button type="submit" onClick={ignoreSecondPress}>Save notes</button>
+          <ConfirmRemove
+            label="Delete personal research"
+            name={`for ${company.name}`}
+            emptyFocusRef={notesRef}
+            onConfirm={() => {
               update((latest) =>
                 latest.filter((item) => item.id !== company.id),
               );
-              setNotes("");
+              onDraft({ notes: undefined });
               hadRecord.current = false;
               setMessage("Personal notes and rounds deleted.");
             }}
-          >
-            Delete personal research
-          </button>
+          />
         </div>
       </form>
       <h3>Funding timeline for {company.name}</h3>
@@ -200,10 +236,11 @@ function CompanyResearchForm({
                   <span className="pw-note">No source link in the catalog</span>
                 )}
                 {round.personal ? (
-                  <button
-                    type="button"
-                    aria-label={`Delete ${round.stage} round on ${round.date}`}
-                    onClick={() =>
+                  <ConfirmRemove
+                    label="Delete round"
+                    name={`${round.stage} on ${round.date}`}
+                    emptyFocusRef={roundNameRef}
+                    onConfirm={() => {
                       update((latest) =>
                         latest.map((item) =>
                           item.id === company.id
@@ -215,11 +252,10 @@ function CompanyResearchForm({
                               }
                             : item,
                         ),
-                      )
-                    }
-                  >
-                    Delete round
-                  </button>
+                      );
+                      setMessage(`Deleted ${round.stage} dated ${round.date}.`);
+                    }}
+                  />
                 ) : null}
               </div>
             </li>
@@ -255,47 +291,71 @@ function CompanyResearchForm({
             return;
           }
           let saved = false;
+          let gone = false;
           update((latest) => {
-            if (
-              hadRecord.current &&
-              !latest.some((item) => item.id === company.id)
-            )
-              return latest;
-            const next = appendResearchRound(latest, company.id, round);
+            gone = hadRecord.current && !latest.some((item) => item.id === company.id);
+            const next = gone ? latest : appendResearchRound(latest, company.id, round);
             saved = next !== latest;
             return next;
           });
+          if (gone) {
+            sayDeletedElsewhere();
+            return;
+          }
           setMessage(
             saved
               ? "Funding round saved."
               : "The limit is 30 rounds per company and 20 research records.",
           );
-          if (saved) event.currentTarget.reset();
+          if (saved) {
+            // Also clears the submit's user-invalid state, so the emptied date does not paint as an error.
+            event.currentTarget.reset();
+            onDraft({
+              stage: undefined,
+              date: undefined,
+              amount: undefined,
+              source: undefined,
+            });
+          }
         }}
       >
         <label className="pw-field">
           Round name
-          <input name="stage" maxLength={80} required placeholder="Series B" />
+          <input ref={roundNameRef} {...roundField("stage")} maxLength={80} required placeholder="Series B" />
         </label>
         <label className="pw-field">
           Announcement date
-          <input name="date" type="date" required />
+          {/* Firefox empties a whole date when a value is set while one part is missing, so this field keeps
+              its own, and only a whole date, or one cleared whole, goes to the draft. */}
+          <input
+            {...roundField("date")}
+            value={undefined}
+            defaultValue={draft.date ?? ""}
+            onChange={(event) => {
+              if (event.target.value) onDraft({ date: event.target.value });
+            }}
+            onBlur={(event) => {
+              if (!event.target.validity.badInput) onDraft({ date: event.target.value });
+            }}
+            type="date"
+            required
+          />
         </label>
         <label className="pw-field">
           Round amount in USD (blank if undisclosed)
-          <input name="amount" type="number" min={0} max={1e12} step="0.01" />
+          <input {...roundField("amount")} type="number" min={0} max={1e12} step="0.01" />
         </label>
         <label className="pw-field">
           Announcement source link
           <input
-            name="source"
+            {...roundField("source")}
             type="url"
             maxLength={1500}
             required
             placeholder="https://"
           />
         </label>
-        <button type="submit">Add funding round</button>
+        <button type="submit" onClick={ignoreSecondPress}>Add funding round</button>
       </form>
       <p role="status" className="pw-note">
         {message}

@@ -13,7 +13,8 @@ const launch = {
   hasExactTime: true,
   upcoming: true,
   tbd: false,
-  net: false,
+  // As the builder writes it for every launch with a date, however exact.
+  net: true,
   isStaleSchedule: false,
   success: null,
   datePrecision: "hour",
@@ -24,7 +25,7 @@ it("only exports precise future times with stable ids and escaped titles", () =>
     [
       launch,
       { ...launch, id: "tbd", tbd: true },
-      { ...launch, id: "net", net: true },
+      { ...launch, id: "day", hasExactTime: false, datePrecision: "day" },
       { ...launch, id: "past", upcoming: false },
       { ...launch, id: "stale", isStaleSchedule: true },
     ],
@@ -37,6 +38,7 @@ it("only exports precise future times with stable ids and escaped titles", () =>
 });
 it("detects precision, time, and outcome changes, without exporting invalid dates", () => {
   const before = launchReading(launch, "2026-10-24T00:00:00Z");
+  expect(before.precise).toBe(true);
   const after = launchReading({ ...launch, tbd: true }, "2026-10-25T00:00:00Z");
   expect(scheduleChange(after, before)).toBe(true);
   expect(

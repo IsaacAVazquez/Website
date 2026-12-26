@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
+import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
 import { SOURCE_META } from "@/lib/news-pulse-sources";
 import {
   clusterArticlesByStory,
@@ -36,6 +38,8 @@ export function NewsHistory({
   );
   const [onlyNew, setOnlyNew] = useState(false);
   const [visibleCount, setVisibleCount] = useState(12);
+  const isVisitKept =
+    useLocalStoragePersistenceStatus(NEWS_LAST_VISIT_KEY) === "persistent" && history.length > 0;
   useEffect(() => {
     if (!history.length || !Number.isFinite(Date.parse(fetchedAt))) return;
     const saved = readBrowserStorageString(NEWS_LAST_VISIT_KEY).value;
@@ -132,11 +136,11 @@ export function NewsHistory({
           Compared with the feed this browser saw on your last visit, which
           was fetched {timestamp(previousVisit)}.
         </p>
-      ) : (
+      ) : isVisitKept ? (
         <p className="np-muted np-small">
           Your next visit can show what changed since this one.
         </p>
-      )}
+      ) : null}
       {history.length === 0 ? (
         <p className="np-muted">
           History begins with the next successful feed refresh.
@@ -208,7 +212,12 @@ export function NewsHistory({
         <button
           type="button"
           className="np-button"
-          onClick={() => setVisibleCount((count) => count + 12)}
+          onClick={({ currentTarget }) => {
+            const list = currentTarget.previousElementSibling;
+            flushSync(() => setVisibleCount((count) => count + 12));
+            // The last press takes the button away, so focus moves to the first story it added.
+            if (!currentTarget.isConnected) list?.querySelectorAll("summary")[visibleCount]?.focus();
+          }}
         >
           Show more observed stories
         </button>

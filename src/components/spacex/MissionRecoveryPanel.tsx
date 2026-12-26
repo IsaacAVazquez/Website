@@ -37,7 +37,7 @@ export function MissionRecoveryPanel({ launchDetails }: MissionRecoveryPanelProp
   }
 
   return (
-    <div className="grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start" style={{ gap: "var(--c97-sp-2)" }}>
+    <div className="grid lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start" style={{ gap: "var(--c97-sp-2)" }}>
       <div className="sx-sect">
         <h3 className="sx-h3" style={{ paddingInline: "var(--c97-sp-2)" }}>
           Recovery split
@@ -47,7 +47,7 @@ export function MissionRecoveryPanel({ launchDetails }: MissionRecoveryPanelProp
         </p>
         <div className="flex flex-col" style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-2)", gap: "var(--c97-sp-1)" }}>
           {recovery.split.map((bucket) => (
-            <div key={bucket.label} className="grid grid-cols-[88px_1fr_auto] items-center" style={{ gap: "var(--c97-sp-1)" }}>
+            <div key={bucket.label} className="grid grid-cols-[5.5rem_1fr_auto] items-center" style={{ gap: "var(--c97-sp-1)" }}>
               <span className="font-mono text-2xs uppercase tracking-[0.04em] text-[var(--c97-ink-2)]">
                 {bucket.label}
               </span>
@@ -79,13 +79,14 @@ export function MissionRecoveryPanel({ launchDetails }: MissionRecoveryPanelProp
           {recovery.fleetLeaders.map((leader, index) => (
             <div
               key={leader.serial}
-              className="grid grid-cols-[22px_minmax(0,1fr)_auto_auto] items-center border-b border-[color-mix(in_srgb,var(--c97-rule)_50%,transparent)] last:border-b-0" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}
+              // The booster's name keeps its width, so the mission's gives way to it, or goes under it with larger text on a phone.
+              className="grid grid-cols-[1.375rem_minmax(max-content,1fr)_minmax(0,auto)_auto] items-center border-b border-[color-mix(in_srgb,var(--c97-rule)_50%,transparent)] last:border-b-0 max-[19.99em]:grid-cols-[1.375rem_minmax(0,1fr)_auto]" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}
             >
               <span className="font-mono text-sm text-[var(--c97-ink-2)]">{index + 1}</span>
               <span className="truncate font-mono text-sm text-[var(--c97-ink)]">
                 {leader.serial}
               </span>
-              <span className="truncate text-xs text-[var(--c97-ink-2)]">
+              <span className="truncate text-xs text-[var(--c97-ink-2)] max-[19.99em]:col-start-2 max-[19.99em]:row-start-2">
                 last · {leader.lastMissionName}
               </span>
               <span className="font-mono text-base tabular-nums text-[var(--c97-ink)]">

@@ -168,7 +168,7 @@ describe("AiDevToolsClient", () => {
     const original = window.matchMedia;
     window.matchMedia = ((query: string) => ({
       ...original(query),
-      matches: query === "(min-width: 960px)",
+      matches: query === "(min-width: 60em)",
     })) as typeof window.matchMedia;
     try {
       render(<AiDevToolsClient />);

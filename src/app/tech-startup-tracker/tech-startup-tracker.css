@@ -252,7 +252,7 @@
   background: var(--ts-bg);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .ts-table {
     min-width: 820px;
   }
@@ -305,9 +305,10 @@
   color: var(--c97-ink);
 }
 
+/* In px, since a drawing scales with its own box and not with the browser's text size. */
 .ts-treemap-sector-label {
   font-family: var(--c97-font-body);
-  font-size: var(--c97-fs-label);
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -346,9 +347,23 @@
  * ~350px) that in-chart text stops being legible at any reasonable font
  * size. The tiles still read as a proportional picture; names and figures
  * move to each tile's <title> and the table below. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .ts-treemap-tile-label,
   .ts-treemap-sector-label-group {
     display: none;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The opened company keeps to the screen while its table scrolls. */
+@media screen and (max-width: 19.99em) {
+  .ts-table td[colspan] > div {
+    position: sticky;
+    inset-inline-start: 0;
+    max-inline-size: calc(100vw - 2 * var(--c97-gutter) - 2 * var(--c97-sp-1));
+  }
+
+  .ts-table td[colspan] dl {
+    display: flex;
+    flex-direction: column;
   }
 }

@@ -32,13 +32,13 @@ describe("MissionImageFrame", () => {
       <MissionVehiclePhoto
         name="Falcon 9"
         image="/data/spacex/images/abc123.jpg"
-        sizes="(min-width: 1024px) 220px, 85vw"
+        sizes="(min-width: 64em) 220px, 85vw"
       />
     );
 
     expect(container.querySelector("img")).toHaveAttribute(
       "sizes",
-      "(min-width: 1024px) 220px, 85vw"
+      "(min-width: 64em) 220px, 85vw"
     );
   });
 

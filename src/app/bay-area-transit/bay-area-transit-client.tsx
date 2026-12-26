@@ -35,20 +35,36 @@ function formatGeneratedAt(value: string | null | undefined): string {
   return value ? formatUpdatedAt(value) : "Unavailable";
 }
 
+const DEPARTURES_FAILED = "The latest departures couldn't be loaded.";
+
+/** A copy of the record without one key, or the record itself when it has no such key. */
+function without<T>(record: Record<string, T>, key: string): Record<string, T> {
+  if (!(key in record)) return record;
+  const next = { ...record };
+  delete next[key];
+  return next;
+}
+
 async function fetchTransitStationBoard(
   stationId: string,
   signal: AbortSignal
 ): Promise<TransitStationBoard> {
-  const response = await fetch(
-    `/api/bay-area-transit/stations/${stationId}`,
-    { signal }
-  );
-  const payload = (await response.json()) as TransitStationBoard & {
-    error?: string;
-  };
+  let payload: (TransitStationBoard & { error?: string }) | null = null;
+  let loaded = false;
+  try {
+    const response = await fetch(
+      `/api/bay-area-transit/stations/${stationId}`,
+      { signal }
+    );
+    payload = await response.json();
+    loaded = response.ok;
+  } catch {
+    // No answer, or one that isn't JSON. The page's own sentence prints for
+    // both, where the browser's would read "Failed to fetch".
+  }
 
-  if (!response.ok) {
-    throw new Error(payload.error || "Unable to load station board.");
+  if (!loaded || !payload) {
+    throw new Error(payload?.error || "Unable to load station board.");
   }
 
   return payload;
@@ -135,25 +151,38 @@ export function BayAreaTransitClient({
       ? { [selectedStationId]: initialStationBoard }
       : {}
   );
+  // Each error keeps the tick it came on, so it stays up until that station's
+  // next request has answered.
   const [stationBoardErrors, setStationBoardErrors] = useState<
-    Record<string, string>
+    Record<string, { tick: number; message: string }>
   >({});
   // Each summary refresh bumps the tick. A board read on an older tick stays on
   // screen while its replacement loads, instead of blanking to "Loading".
   const [refreshTick, setRefreshTick] = useState(0);
   const [boardTicks, setBoardTicks] = useState<Record<string, number>>({});
-  // Whether this browser's latest summary refresh answered. Until one has, and
+  // How this browser's latest summary refresh went. Until one has answered, and
   // after one fails, the page is showing a copy it was handed earlier.
-  const [live, setLive] = useState(false);
+  const [summaryRead, setSummaryRead] = useState<"pending" | "live" | "failed">("pending");
+  const live = summaryRead === "live";
+  // Goes up when Try again sends the summary request over.
+  const [summaryAttempt, setSummaryAttempt] = useState(0);
 
   const stationBoard = selectedStationId
     ? stationBoards[selectedStationId] ?? null
     : null;
+  // A board this browser has read has a tick. A board without one is the saved
+  // copy the page came with, and its replacement isn't asked for until the first
+  // summary answers, so until then a failed summary is that board's failure too.
+  const isBoardRead =
+    selectedStationId !== null && boardTicks[selectedStationId] !== undefined;
   const stationBoardError = selectedStationId
-    ? stationBoardErrors[selectedStationId] ?? null
+    ? stationBoardErrors[selectedStationId]?.message ??
+      (stationBoard && !isBoardRead && refreshTick === 0 && summaryRead === "failed"
+        ? DEPARTURES_FAILED
+        : null)
     : null;
   const isStationBoardLoading = Boolean(
-    selectedStationId && !stationBoard && !stationBoardError
+    selectedStationId && !isBoardRead && !stationBoardError
   );
 
   const system = summary.system;
@@ -216,12 +245,11 @@ export function BayAreaTransitClient({
         if (!active) return;
         setSummary(nextSummary);
         setRefreshTick((tick) => tick + 1);
-        setStationBoardErrors({});
-        setLive(true);
+        setSummaryRead("live");
       } catch {
         // Keep the last good summary and station board on transient failures. An
         // abort lands here too, and is not a failed read.
-        if (active && !own.signal.aborted) setLive(false);
+        if (active && !own.signal.aborted) setSummaryRead("failed");
       }
     }
 
@@ -235,7 +263,7 @@ export function BayAreaTransitClient({
       controller?.abort();
       window.clearInterval(interval);
     };
-  }, []);
+  }, [summaryAttempt]);
 
   const pushHref = useRouteSync(TRANSIT_ROUTE, desiredHref);
 
@@ -251,7 +279,7 @@ export function BayAreaTransitClient({
       return;
     }
 
-    if (stationBoardErrors[selectedStationId]) {
+    if (stationBoardErrors[selectedStationId]?.tick === refreshTick) {
       return;
     }
 
@@ -266,23 +294,15 @@ export function BayAreaTransitClient({
 
         setStationBoards((current) => ({ ...current, [selectedStationId]: board }));
         setBoardTicks((current) => ({ ...current, [selectedStationId]: refreshTick }));
-        setStationBoardErrors((current) => {
-          if (!(selectedStationId in current)) {
-            return current;
-          }
-          const next = { ...current };
-          delete next[selectedStationId];
-          return next;
-        });
+        setStationBoardErrors((current) => without(current, selectedStationId));
       })
       .catch((error: Error) => {
-        if (cancelled || error.name === "AbortError") {
+        if (cancelled) {
           return;
         }
         setStationBoardErrors((current) => ({
           ...current,
-          [selectedStationId]:
-            error.message || "Unable to load station board.",
+          [selectedStationId]: { tick: refreshTick, message: error.message },
         }));
       });
 
@@ -311,14 +331,14 @@ export function BayAreaTransitClient({
 
   function handleRetryStationBoard() {
     if (!selectedStationId) return;
-    setStationBoardErrors((current) => {
-      if (!(selectedStationId in current)) {
-        return current;
-      }
-      const next = { ...current };
-      delete next[selectedStationId];
-      return next;
-    });
+    if (!stationBoardErrors[selectedStationId]) {
+      setSummaryRead("pending");
+      setSummaryAttempt((attempt) => attempt + 1);
+      return;
+    }
+    // Without its tick the board counts as loading until the request answers.
+    setBoardTicks((current) => without(current, selectedStationId));
+    setStationBoardErrors((current) => without(current, selectedStationId));
   }
 
   // The alerts strip opens from the status strip. ?view=advisories is its open
@@ -380,18 +400,20 @@ export function BayAreaTransitClient({
 
         {/* Always in the DOM so the toggle's aria-controls resolves; hidden while closed. */}
         <section id="transit-alerts" className="bt-alerts" aria-label="Service alerts" hidden={!alertsOpen}>
-          {heldSections.length > 0 ? (
-            <p className="bt-alert" role="status">
-              BART did not return fresh {heldSections.join(", ")} data on this pass, so I kept
-              the last good result instead of showing a false zero.
-            </p>
-          ) : null}
-          {unavailableSections.length > 0 ? (
-            <p className="bt-alert" role="status">
-              BART did not answer the {unavailableSections.join(", ")} request on this pass, so
-              no {unavailableSections.join(", ")} notices are shown.
-            </p>
-          ) : null}
+          <div role="status">
+            {heldSections.length > 0 ? (
+              <p className="bt-alert">
+                BART did not return fresh {heldSections.join(", ")} data on this pass, so I kept
+                the last good result instead of showing a false zero.
+              </p>
+            ) : null}
+            {unavailableSections.length > 0 ? (
+              <p className="bt-alert">
+                BART did not answer the {unavailableSections.join(", ")} request on this pass, so
+                no {unavailableSections.join(", ")} notices are shown.
+              </p>
+            ) : null}
+          </div>
 
           {alertCount === 0 ? (
             // A held or missing feed cannot vouch for an all clear, so its sentence above stands alone.
