@@ -215,15 +215,20 @@ describe("the look up", () => {
 
 describe("the log", () => {
   const three = [flight("2026-01-03"), flight("2026-01-02"), flight("2026-01-01")];
+  /** Safari doesn't focus a pressed button. Its focus goes to the main that the site's shell prints. */
+  const pressInSafari = (name: string) => {
+    const main = document.body.appendChild(document.createElement("main"));
+    main.tabIndex = -1;
+    main.focus();
+    fireEvent.click(button(name));
+    main.remove();
+  };
 
   it("puts a removed flight's Undo in its place in the list", async () => {
-    const { container } = await open("", three);
+    await open("", three);
     const before = flights();
     fireEvent.click(screen.getAllByRole("button", { name: /^SFO to EWR/ })[1]);
-    // In Safari a press leaves focus on the page around the button.
-    container.tabIndex = -1;
-    container.focus();
-    fireEvent.click(button("Remove flight"));
+    pressInSafari("Remove flight");
     expect(saved()).toEqual(["2026-01-03", "2026-01-01"]);
     const place = button("Undo").closest("li") as HTMLElement;
     expect(place).toHaveFocus();
@@ -242,10 +247,11 @@ describe("the log", () => {
     await open("", three);
     fireEvent.click(button("Remove every flight"));
     expect(saved()).toHaveLength(3);
-    fireEvent.click(button("Confirm remove every flight"));
+    pressInSafari("Confirm remove every flight");
     expect(saved()).toEqual([]);
     const files = button("Undo").closest("details") as HTMLElement;
     expect(within(files).getByRole("status")).toHaveTextContent("Removed all 3 flights.");
+    expect(within(files).getByRole("status")).toHaveFocus();
     fireEvent.click(button("Undo"));
     expect(saved()).toHaveLength(3);
     expect(within(files).getByRole("status")).toHaveTextContent("Put back 3 flights.");

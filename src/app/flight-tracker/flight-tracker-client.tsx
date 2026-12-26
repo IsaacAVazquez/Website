@@ -94,7 +94,8 @@ export function FlightTrackerClient() {
       setSaid(place === "row" || view === "lookup" ? notice.text : "");
     });
     const box = places.current[place];
-    if (document.activeElement === document.body) box?.focus({ preventScroll: true });
+    // Safari doesn't focus a pressed button, so there the focus is on main around it.
+    if (document.activeElement === document.body || document.activeElement?.tagName === "MAIN") box?.focus({ preventScroll: true });
     // At once after "Remove every flight", since Safari drops a smooth scroll when the page gets shorter.
     box?.scrollIntoView?.({ block: place === "add" ? "nearest" : "center", behavior: place === "files" ? "instant" : "auto" });
   }
