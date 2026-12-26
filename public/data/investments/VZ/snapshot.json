@@ -1,8 +1,8 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 12.98,
-      "marketCap": 210814700000,
-      "psRatio": 1.51,
-      "pbRatio": 1.99,
-      "pegRatio": 1.9
+      "ttmPe": 13.08,
+      "marketCap": 212597050000,
+      "psRatio": 1.53,
+      "pbRatio": 2.01,
+      "pegRatio": 1.92
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,15 +4447,15 @@
       ]
     },
     "wacc": {
-      "wacc": 3.9899999999999998,
-      "costOfEquity": 6.8500000000000005,
+      "wacc": 4.03,
+      "costOfEquity": 6.9,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.2322,
-      "marketCap": 210814700000
+      "beta": 0.2374,
+      "marketCap": 212597050000
     },
     "beta": {
-      "beta5y": 0.2322
+      "beta5y": 0.2374
     },
     "price": [
       {
@@ -6485,19 +6485,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
-        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b4401fae-303e-3049-8618-fe2694977919",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
+        "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
         "type": "STORY"
       },
       {
@@ -6525,14 +6525,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
-        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
         "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
         "publisher": "Zacks",
@@ -6546,6 +6538,14 @@
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-08",
         "link": "https://finance.yahoo.com/news/assurant-inc-aiz-q1-2025-070737027.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
+        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
         "type": "STORY"
       },
       {
@@ -6618,18 +6618,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.98,
-        "industryAvg": 13.47
+        "value": 13.08,
+        "industryAvg": 13.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.51,
-        "industryAvg": 1.23
+        "value": 1.53,
+        "industryAvg": 1.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.99,
-        "industryAvg": 1.61
+        "value": 2.01,
+        "industryAvg": 1.68
       },
       {
         "metric": "ROE",

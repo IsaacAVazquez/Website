@@ -1,8 +1,8 @@
 {
   "symbol": "DIS",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1212,
-      "ttmPe": 32.74,
-      "marketCap": 233446200000,
-      "psRatio": 2.28,
-      "pbRatio": 2.09,
+      "ttmPe": 33.07,
+      "marketCap": 235747100000,
+      "psRatio": 2.3,
+      "pbRatio": 2.11,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6484,15 +6484,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.07,
-      "costOfEquity": 15.540000000000001,
+      "wacc": 13.11,
+      "costOfEquity": 15.559999999999999,
       "costOfDebt": 1.11,
       "taxRate": 19,
-      "beta": 1.3402,
-      "marketCap": 233446200000
+      "beta": 1.3439,
+      "marketCap": 235747100000
     },
     "beta": {
-      "beta5y": 1.3402
+      "beta5y": 1.3439
     },
     "price": [
       {
@@ -8530,19 +8530,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2e19c401-f4d2-3786-b01e-eaa6f4669d92",
-        "title": "Media Stocks Q4 In Review: fuboTV (NYSE:FUBO) Vs Peers",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/media-stocks-q4-review-fubotv-090639393.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "666c9e9e-97f8-3e6f-9139-9dab41a1dd62",
         "title": "A Look Back at Media Stocks’ Q4 Earnings: Warner Bros. Discovery (NASDAQ:WBD) Vs The Rest Of The Pack",
         "publisher": "StockStory",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/news/look-back-media-stocks-q4-090350655.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2e19c401-f4d2-3786-b01e-eaa6f4669d92",
+        "title": "Media Stocks Q4 In Review: fuboTV (NYSE:FUBO) Vs Peers",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/media-stocks-q4-review-fubotv-090639393.html",
         "type": "STORY"
       },
       {
@@ -8554,19 +8554,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
-        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "fc344d87-2cd3-330c-8e2b-bb461c9851b9",
         "title": "Tariffs on films may end up hurting industry, says Barclays",
         "publisher": "TipRanks",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/tariffs-films-may-end-hurting-151018956.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2117434c-d7a7-3049-9d57-f8e0e668065f",
+        "title": "Morgan Stanley says tariff on movies could reduce companies’ earnings power",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/morgan-stanley-says-tariff-movies-151039719.html",
         "type": "STORY"
       },
       {
@@ -8655,18 +8655,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 32.74,
-        "industryAvg": 20.34
+        "value": 33.07,
+        "industryAvg": 21.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.28,
-        "industryAvg": 2.88
+        "value": 2.3,
+        "industryAvg": 2.81
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.09,
-        "industryAvg": 3.44
+        "value": 2.11,
+        "industryAvg": 3.27
       },
       {
         "metric": "ROE",

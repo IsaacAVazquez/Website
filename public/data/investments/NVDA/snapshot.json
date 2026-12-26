@@ -1,8 +1,8 @@
 {
   "symbol": "NVDA",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3073,
-      "ttmPe": 15.13,
-      "marketCap": 3400139070000,
-      "psRatio": 11.22,
-      "pbRatio": 14.85,
+      "ttmPe": 15.24,
+      "marketCap": 3424769010000,
+      "psRatio": 11.3,
+      "pbRatio": 14.96,
       "pegRatio": 0.14
     },
     "profitability": {
@@ -5937,15 +5937,15 @@
       ]
     },
     "wacc": {
-      "wacc": 23.36,
-      "costOfEquity": 23.62,
+      "wacc": 23.3,
+      "costOfEquity": 23.56,
       "costOfDebt": 0.59,
       "taxRate": 17,
-      "beta": 2.3716,
-      "marketCap": 3400139070000
+      "beta": 2.3649,
+      "marketCap": 3424769010000
     },
     "beta": {
-      "beta5y": 2.3716
+      "beta5y": 2.3649
     },
     "price": [
       {
@@ -8031,19 +8031,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-26",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b8f4eb3b-6cfb-3bc7-9dd5-91c82b5bacff",
         "title": "Top Research Reports for Microsoft, NVIDIA & Alphabet",
         "publisher": "Zacks",
         "reportDate": "2025-03-26",
         "link": "https://finance.yahoo.com/news/top-research-reports-microsoft-nvidia-210900965.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ad5ec0a2-bfd3-335a-9331-f25c38ccafe5",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, NVIDIA, Alphabet and Cooper-Standard",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-26",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-144500495.html",
         "type": "STORY"
       }
     ],
@@ -8111,18 +8111,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.13,
-        "industryAvg": 21.95
+        "value": 15.24,
+        "industryAvg": 18.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.22,
-        "industryAvg": 10.07
+        "value": 11.3,
+        "industryAvg": 9.01
       },
       {
         "metric": "P/B Ratio",
-        "value": 14.85,
-        "industryAvg": 9.26
+        "value": 14.96,
+        "industryAvg": 8.17
       },
       {
         "metric": "ROE",

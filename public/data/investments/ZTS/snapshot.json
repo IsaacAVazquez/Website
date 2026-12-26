@@ -1,8 +1,8 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.59,
+      "ttmPe": 18.95,
       "pegRatio": 7.61,
-      "marketCap": 34275385040,
-      "psRatio": 3.6,
-      "pbRatio": 10.38
+      "marketCap": 34933889900,
+      "psRatio": 3.67,
+      "pbRatio": 10.58
     },
     "profitability": {
       "roe": 18.32,
@@ -6195,15 +6195,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.91,
-      "costOfEquity": 9.9,
+      "wacc": 7.9799999999999995,
+      "costOfEquity": 9.950000000000001,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.622,
-      "marketCap": 34275385040
+      "beta": 0.6274,
+      "marketCap": 34933889900
     },
     "beta": {
-      "beta5y": 0.622
+      "beta5y": 0.6274
     },
     "price": [
       {
@@ -8273,6 +8273,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "431d6a12-91cb-376f-9c18-10c590035393",
+        "title": "2 Dividend Stocks to Buy With $500 and Hold Forever",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-23",
+        "link": "https://finance.yahoo.com/m/431d6a12-91cb-376f-9c18-10c590035393/2-dividend-stocks-to-buy-with.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "87bc08fc-4245-34c6-8dbb-7c847ba5d004",
         "title": "Zoetis (NYSE:ZTS) Declares US$0.50 Dividend Per Share For Q3 2025",
         "publisher": "Simply Wall St.",
@@ -8286,14 +8294,6 @@
         "publisher": "Business Wire",
         "reportDate": "2025-05-23",
         "link": "https://finance.yahoo.com/news/dr-mark-stetter-elected-zoetis-201500469.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "431d6a12-91cb-376f-9c18-10c590035393",
-        "title": "2 Dividend Stocks to Buy With $500 and Hold Forever",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-23",
-        "link": "https://finance.yahoo.com/m/431d6a12-91cb-376f-9c18-10c590035393/2-dividend-stocks-to-buy-with.html",
         "type": "STORY"
       },
       {
@@ -8371,18 +8371,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.59,
-        "industryAvg": 58.43
+        "value": 18.95,
+        "industryAvg": 33.52
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.6,
-        "industryAvg": 2.2
+        "value": 3.67,
+        "industryAvg": 2.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.38,
-        "industryAvg": 2.18
+        "value": 10.58,
+        "industryAvg": 2.41
       },
       {
         "metric": "ROE",

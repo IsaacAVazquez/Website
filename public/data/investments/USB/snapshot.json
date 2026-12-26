@@ -1,11 +1,14 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
-    }
+    },
+    "retainedSections": [
+      "industry"
+    ]
   },
   "source": "prefetched",
   "capabilities": {
@@ -40,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 10.24,
-      "marketCap": 81981960000,
-      "psRatio": 2.71,
-      "pbRatio": 1.23,
-      "pegRatio": 0.97
+      "ttmPe": 10.42,
+      "marketCap": 83446480000,
+      "psRatio": 2.76,
+      "pbRatio": 1.26,
+      "pegRatio": 0.99
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5831,14 +5834,14 @@
     },
     "wacc": {
       "wacc": 8.63,
-      "costOfEquity": 13.13,
+      "costOfEquity": 13.05,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0326,
-      "marketCap": 81981960000
+      "beta": 1.0232,
+      "marketCap": 83446480000
     },
     "beta": {
-      "beta5y": 1.0326
+      "beta5y": 1.0232
     },
     "price": [
       {
@@ -7876,19 +7879,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
-        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-05",
-        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3d119e81-aafb-368f-9975-7bef99a50a08",
         "title": "Bank Honored for Financial Literacy, Support to High School for Teen Moms",
         "publisher": "ACCESS Newswire",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/bank-honored-financial-literacy-support-140000123.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a9b01abd-af73-3a12-8386-195b818437d4",
+        "title": "U.S. Bank Avvance Added to Pure Finance Group’s Home Improvement Lending Platform",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-05",
+        "link": "https://finance.yahoo.com/news/u-bank-avvance-added-pure-153000962.html",
         "type": "STORY"
       },
       {

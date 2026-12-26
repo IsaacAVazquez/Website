@@ -1,8 +1,8 @@
 {
   "symbol": "SHOP",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.6391,
-      "ttmPe": 107.38,
-      "marketCap": 226416254229,
-      "psRatio": 15.98,
-      "pbRatio": 17.76,
-      "pegRatio": 1.38
+      "ttmPe": 109.81,
+      "marketCap": 231536058171,
+      "psRatio": 16.34,
+      "pbRatio": 18.16,
+      "pegRatio": 1.41
     },
     "profitability": {
       "roe": 3.63,
@@ -6031,15 +6031,15 @@
       ]
     },
     "wacc": {
-      "wacc": 25.88,
-      "costOfEquity": 26.02,
+      "wacc": 26.169999999999998,
+      "costOfEquity": 26.3,
       "costOfDebt": 0.02,
       "taxRate": 40,
-      "beta": 2.6747,
-      "marketCap": 226416254229
+      "beta": 2.7147,
+      "marketCap": 231536058171
     },
     "beta": {
-      "beta5y": 2.6747
+      "beta5y": 2.7147
     },
     "price": [
       {
@@ -8201,18 +8201,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 107.38,
-        "industryAvg": 20.27
+        "value": 109.81,
+        "industryAvg": 25.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 15.98,
-        "industryAvg": 3.8
+        "value": 16.34,
+        "industryAvg": 4.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.76,
-        "industryAvg": 3.71
+        "value": 18.16,
+        "industryAvg": 4.62
       },
       {
         "metric": "ROE",

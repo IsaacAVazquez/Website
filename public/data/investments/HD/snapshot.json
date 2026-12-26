@@ -1,8 +1,8 @@
 {
   "symbol": "HD",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 14.3912,
-      "ttmPe": 23.03,
-      "marketCap": 330747180000,
-      "psRatio": 1.93,
-      "pbRatio": 18.24,
-      "pegRatio": 8.25
+      "ttmPe": 23.1,
+      "marketCap": 331735200000,
+      "psRatio": 1.94,
+      "pbRatio": 18.29,
+      "pegRatio": 8.28
     },
     "profitability": {
       "roe": 21.37,
@@ -5592,15 +5592,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.27,
-      "costOfEquity": 12.06,
+      "wacc": 10.25,
+      "costOfEquity": 12.030000000000001,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 25,
-      "beta": 0.8965,
-      "marketCap": 330747180000
+      "beta": 0.8924,
+      "marketCap": 331735200000
     },
     "beta": {
-      "beta5y": 0.8965
+      "beta5y": 0.8924
     },
     "price": [
       {
@@ -7686,11 +7686,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "908df7b4-4364-3a10-95b0-0287015bc746",
-        "title": "Home Depot & Lowe's, Elon Musk, D-Wave unveils Advantage2",
+        "uuid": "6d123023-ccd7-31dc-bff4-466420d33097",
+        "title": "Home Depot earnings, Fedspeak, Google I/O: What to Watch",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/video/home-depot-lowes-elon-musk-151008131.html",
+        "link": "https://finance.yahoo.com/video/home-depot-earnings-fedspeak-google-230018667.html",
         "type": "VIDEO"
       },
       {
@@ -7767,18 +7767,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.03,
-        "industryAvg": 21.6
+        "value": 23.1,
+        "industryAvg": 21.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.93,
-        "industryAvg": 1.72
+        "value": 1.94,
+        "industryAvg": 1.71
       },
       {
         "metric": "P/B Ratio",
-        "value": 18.24,
-        "industryAvg": 17.61
+        "value": 18.29,
+        "industryAvg": 15.76
       },
       {
         "metric": "ROE",

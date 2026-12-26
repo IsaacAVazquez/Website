@@ -1,8 +1,8 @@
 {
   "symbol": "CVS",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6027,
-      "ttmPe": 9.22,
+      "ttmPe": 9.35,
       "pegRatio": 0.06,
-      "marketCap": 101555200000,
+      "marketCap": 102950400000,
       "psRatio": 0.24,
-      "pbRatio": 1.26
+      "pbRatio": 1.28
     },
     "profitability": {
       "roe": 2.71,
@@ -5798,15 +5798,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.6899999999999995,
-      "costOfEquity": 9.35,
+      "wacc": 5.71,
+      "costOfEquity": 9.34,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 24,
-      "beta": 0.5509,
-      "marketCap": 101555200000
+      "beta": 0.5487,
+      "marketCap": 102950400000
     },
     "beta": {
-      "beta5y": 0.5509
+      "beta5y": 0.5487
     },
     "price": [
       {
@@ -7836,20 +7836,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
-        "title": "3 things we've learned from healthcare earnings",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
         "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
+        "title": "3 things we've learned from healthcare earnings",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "8e2dfa82-1fa8-3fa9-b024-601515ee3e69",
@@ -7900,11 +7900,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "cf7dda7f-04f4-38a3-8e64-6923ae47ece8",
-        "title": "AMN Stock Gains Following Q1 Earnings & Revenue Beat, Margins Down",
+        "uuid": "05c0ea41-f713-3abc-bac5-4735abe28c53",
+        "title": "TMDX Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
         "publisher": "Zacks",
         "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/amn-stock-gains-following-q1-160100419.html",
+        "link": "https://finance.yahoo.com/news/tmdx-stock-gains-post-q1-160300345.html",
         "type": "STORY"
       }
     ],
@@ -7978,8 +7978,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.22,
-        "industryAvg": 15.97
+        "value": 9.35,
+        "industryAvg": 16.1
       },
       {
         "metric": "P/S Ratio",
@@ -7988,8 +7988,8 @@
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.26,
-        "industryAvg": 2.12
+        "value": 1.28,
+        "industryAvg": 2.17
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "NOW",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.3877,
-      "ttmPe": 56.86,
-      "marketCap": 81891651221.1,
-      "psRatio": 5.31,
-      "pbRatio": 6.25,
+      "ttmPe": 57.84,
+      "marketCap": 83303218339.74,
+      "psRatio": 5.4,
+      "pbRatio": 6.36,
       "pegRatio": 22.53
     },
     "profitability": {
@@ -5623,15 +5623,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.98,
-      "costOfEquity": 13.139999999999999,
+      "wacc": 11.89,
+      "costOfEquity": 13.020000000000001,
       "costOfDebt": 0.96,
       "taxRate": 25,
-      "beta": 1.0345,
-      "marketCap": 81891651221.1
+      "beta": 1.0195,
+      "marketCap": 83303218339.74
     },
     "beta": {
-      "beta5y": 1.0345
+      "beta5y": 1.0195
     },
     "price": [
       {
@@ -7701,14 +7701,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "0d66b766-bead-3972-a483-2318d3521577",
-        "title": "Nice enters partnership with ServiceNow for customer service fulfillment",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/nice-enters-partnership-servicenow-customer-151028608.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9f38eca9-f098-3ec9-8940-f848a225631e",
         "title": "Zoom, ServiceNow plan to integrate Zoom CX with ServiceNow CRM, ITSM",
         "publisher": "TipRanks",
@@ -7717,11 +7709,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "994a5e6b-ad52-3bb3-b8a4-56347c6d7387",
-        "title": "High Growth Tech Stocks in the US To Watch This May 2025",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/high-growth-tech-stocks-us-113821187.html",
+        "uuid": "0d66b766-bead-3972-a483-2318d3521577",
+        "title": "Nice enters partnership with ServiceNow for customer service fulfillment",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/nice-enters-partnership-servicenow-customer-151028608.html",
         "type": "STORY"
       },
       {
@@ -7730,6 +7722,14 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/news/1-high-flying-stock-exciting-043642353.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "994a5e6b-ad52-3bb3-b8a4-56347c6d7387",
+        "title": "High Growth Tech Stocks in the US To Watch This May 2025",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/high-growth-tech-stocks-us-113821187.html",
         "type": "STORY"
       }
     ],
@@ -7796,18 +7796,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 56.86,
-        "industryAvg": 20.27
+        "value": 57.84,
+        "industryAvg": 25.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.31,
-        "industryAvg": 3.8
+        "value": 5.4,
+        "industryAvg": 4.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.25,
-        "industryAvg": 3.71
+        "value": 6.36,
+        "industryAvg": 4.62
       },
       {
         "metric": "ROE",

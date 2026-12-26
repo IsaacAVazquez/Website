@@ -1,8 +1,8 @@
 {
   "symbol": "SBUX",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.2092,
-      "ttmPe": 47.71,
-      "marketCap": 120166540000,
-      "psRatio": 3.17,
-      "pbRatio": -15.67,
+      "ttmPe": 48.28,
+      "marketCap": 121603066000,
+      "psRatio": 3.21,
+      "pbRatio": -15.86,
       "pegRatio": 0.12
     },
     "profitability": {
@@ -6584,15 +6584,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.72,
-      "costOfEquity": 12.65,
+      "wacc": 10.73,
+      "costOfEquity": 12.629999999999999,
       "costOfDebt": 0.54,
       "taxRate": 27,
-      "beta": 0.9717,
-      "marketCap": 120166540000
+      "beta": 0.9697,
+      "marketCap": 121603066000
     },
     "beta": {
-      "beta5y": 0.9717
+      "beta5y": 0.9697
     },
     "price": [
       {
@@ -8670,19 +8670,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
-        "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/news/why-yum-yum-down-3-153112989.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "35f8c5ea-ecf8-396f-9f08-6fb9ef01e1a2",
         "title": "SBUX vs. BROS: Which Coffee Stock Has the Stronger Brew for 2025?",
         "publisher": "Zacks",
         "reportDate": "2025-05-30",
         "link": "https://finance.yahoo.com/news/sbux-vs-bros-coffee-stock-124200778.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "04ecb63a-87e5-3cc2-8fff-ef2645b90608",
+        "title": "Why Is Yum (YUM) Down 3.1% Since Last Earnings Report?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/news/why-yum-yum-down-3-153112989.html",
         "type": "STORY"
       },
       {
@@ -8757,18 +8757,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.71,
-        "industryAvg": 24.41
+        "value": 48.28,
+        "industryAvg": 23.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.17,
-        "industryAvg": 3.33
+        "value": 3.21,
+        "industryAvg": 3.02
       },
       {
         "metric": "P/B Ratio",
-        "value": -15.67,
-        "industryAvg": 9.35
+        "value": -15.86,
+        "industryAvg": 5.8
       },
       {
         "metric": "ROE",

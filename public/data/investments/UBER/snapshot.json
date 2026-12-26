@@ -1,8 +1,8 @@
 {
   "symbol": "UBER",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.6864,
-      "ttmPe": 36.12,
-      "marketCap": 124233242200,
-      "psRatio": 2.2,
-      "pbRatio": 4.49,
+      "ttmPe": 36.57,
+      "marketCap": 125762705950,
+      "psRatio": 2.22,
+      "pbRatio": 4.55,
       "pegRatio": 0.18
     },
     "profitability": {
@@ -6507,15 +6507,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.25,
-      "costOfEquity": 15.049999999999999,
+      "wacc": 13.200000000000001,
+      "costOfEquity": 14.97,
       "costOfDebt": 0.86,
       "taxRate": 28.999999999999996,
-      "beta": 1.2771,
-      "marketCap": 124233242200
+      "beta": 1.2679,
+      "marketCap": 125762705950
     },
     "beta": {
-      "beta5y": 1.2771
+      "beta5y": 1.2679
     },
     "price": [
       {
@@ -8537,19 +8537,19 @@
     ],
     "news": [
       {
-        "uuid": "c2e34397-295e-3abc-9815-85c23901bc88",
-        "title": "The Zacks Analyst Blog Highlights Shell, Uber, TotalEnergies, Geospace and Natural Health Trends",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-20",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-shell-090000565.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0def18d7-3d06-37f9-bff5-e0daf4d38d99",
         "title": "Top Analyst Reports for Shell, Uber & TotalEnergies",
         "publisher": "Zacks",
         "reportDate": "2025-03-20",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-shell-uber-223100107.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c2e34397-295e-3abc-9815-85c23901bc88",
+        "title": "The Zacks Analyst Blog Highlights Shell, Uber, TotalEnergies, Geospace and Natural Health Trends",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-20",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-shell-090000565.html",
         "type": "STORY"
       },
       {
@@ -8561,19 +8561,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "647a03ed-7d8c-3cc5-94cd-83f3d801bdd6",
-        "title": "Serve Robotics Saddles Up for Autonomous Delivery in Dallas-Fort Worth Via Uber Eats",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/serve-robotics-saddles-autonomous-delivery-113000233.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0a54d078-790a-3283-8d0f-0649b721ad65",
         "title": "Serve Robotics Launches Autonomous Deliveries in Dallas-Fort Worth Metro Area With Uber Eats",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/serve-robotics-launches-autonomous-deliveries-120046988.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "647a03ed-7d8c-3cc5-94cd-83f3d801bdd6",
+        "title": "Serve Robotics Saddles Up for Autonomous Delivery in Dallas-Fort Worth Via Uber Eats",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/serve-robotics-saddles-autonomous-delivery-113000233.html",
         "type": "STORY"
       },
       {
@@ -8680,18 +8680,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.12,
-        "industryAvg": 20.27
+        "value": 36.57,
+        "industryAvg": 25.95
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.2,
-        "industryAvg": 3.8
+        "value": 2.22,
+        "industryAvg": 4.46
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.49,
-        "industryAvg": 3.71
+        "value": 4.55,
+        "industryAvg": 4.62
       },
       {
         "metric": "ROE",

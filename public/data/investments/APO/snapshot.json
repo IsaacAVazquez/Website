@@ -1,8 +1,8 @@
 {
   "symbol": "APO",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -45,9 +45,9 @@
       "ttmEps": -1.8467,
       "ttmPe": 45.01,
       "pegRatio": 0.4,
-      "marketCap": 68529382574,
-      "psRatio": 2.22,
-      "pbRatio": 4.3
+      "marketCap": 68936943977,
+      "psRatio": 2.24,
+      "pbRatio": 4.32
     },
     "profitability": {
       "roe": -7.62,
@@ -5822,15 +5822,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.700000000000001,
-      "costOfEquity": 16.6,
+      "wacc": 13.669999999999998,
+      "costOfEquity": 16.54,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 24,
-      "beta": 1.4751,
-      "marketCap": 68529382574
+      "beta": 1.469,
+      "marketCap": 68936943977
     },
     "beta": {
-      "beta5y": 1.4751
+      "beta5y": 1.469
     },
     "price": [
       {
@@ -7964,8 +7964,8 @@
       {
         "name": "Mr. John T. Zito C.F.A.",
         "title": "Co-President of Apollo Asset Management",
-        "age": 43,
-        "yearBorn": 1982,
+        "age": 44,
+        "yearBorn": 1981,
         "totalPay": 23043660
       },
       {
@@ -7998,17 +7998,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 45.01,
-        "industryAvg": 22.64
+        "industryAvg": 18.48
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.22,
-        "industryAvg": 8.94
+        "value": 2.24,
+        "industryAvg": 3.27
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.3,
-        "industryAvg": 0.94
+        "value": 4.32,
+        "industryAvg": 2.72
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "MCD",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6407,
-      "ttmPe": 22.53,
-      "pegRatio": 2.19,
-      "marketCap": 201552784000,
-      "psRatio": 7.26,
-      "pbRatio": -587.62
+      "ttmPe": 22.71,
+      "pegRatio": 2.2,
+      "marketCap": 203102428000,
+      "psRatio": 7.31,
+      "pbRatio": -592.14
     },
     "profitability": {
       "roe": -364.25,
@@ -5712,15 +5712,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4,
-      "costOfEquity": 7.969999999999999,
+      "wacc": 6.419999999999999,
+      "costOfEquity": 7.99,
       "costOfDebt": 0.75,
       "taxRate": 22,
-      "beta": 0.3753,
-      "marketCap": 201552784000
+      "beta": 0.3768,
+      "marketCap": 203102428000
     },
     "beta": {
-      "beta5y": 0.3753
+      "beta5y": 0.3768
     },
     "price": [
       {
@@ -7742,19 +7742,19 @@
     ],
     "news": [
       {
-        "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
         "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
         "type": "STORY"
       },
       {
@@ -7766,19 +7766,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "f5df691a-39e5-31d7-bcb8-7d2f48d17b70",
-        "title": "Wendy's (WEN) Upgraded on Rebound Potential Despite Industry Slump",
-        "publisher": "GuruFocus.com",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/wendys-wen-upgraded-rebound-potential-201625694.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "585d7010-b707-3a2f-a43a-bdd082df3457",
         "title": "Shopify initiated, Comcast downgraded: Wall Street’s top analyst calls",
         "publisher": "TipRanks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/shopify-initiated-comcast-downgraded-wall-134119180.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "f5df691a-39e5-31d7-bcb8-7d2f48d17b70",
+        "title": "Wendy's (WEN) Upgraded on Rebound Potential Despite Industry Slump",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/wendys-wen-upgraded-rebound-potential-201625694.html",
         "type": "STORY"
       },
       {
@@ -7892,18 +7892,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.53,
-        "industryAvg": 24.41
+        "value": 22.71,
+        "industryAvg": 23.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.26,
-        "industryAvg": 3.33
+        "value": 7.31,
+        "industryAvg": 3.02
       },
       {
         "metric": "P/B Ratio",
-        "value": -587.62,
-        "industryAvg": 9.35
+        "value": -592.14,
+        "industryAvg": 5.8
       },
       {
         "metric": "ROE",

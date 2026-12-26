@@ -1,8 +1,8 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 9.89,
+      "ttmPe": 9.98,
       "pegRatio": 0.13,
-      "marketCap": 131426107480,
-      "psRatio": 2.6,
-      "pbRatio": 3.98
+      "marketCap": 132530247385,
+      "psRatio": 2.62,
+      "pbRatio": 4.02
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,15 +6359,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.139999999999999,
-      "costOfEquity": 10.41,
+      "wacc": 9.13,
+      "costOfEquity": 10.39,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6863,
-      "marketCap": 131426107480
+      "beta": 0.6836,
+      "marketCap": 132530247385
     },
     "beta": {
-      "beta5y": 0.6863
+      "beta5y": 0.6836
     },
     "price": [
       {
@@ -8445,19 +8445,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c58c7ad-37f3-34e6-b08e-047ba5eb4c67",
-        "title": "LXRX Stock Moves Up 30% in a Week: What is Driving This Rally?",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/news/lxrx-stock-moves-30-week-141800883.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
         "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9c58c7ad-37f3-34e6-b08e-047ba5eb4c67",
+        "title": "LXRX Stock Moves Up 30% in a Week: What is Driving This Rally?",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/news/lxrx-stock-moves-30-week-141800883.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.89,
-        "industryAvg": 27.83
+        "value": 9.98,
+        "industryAvg": 29.45
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.6,
-        "industryAvg": 4.79
+        "value": 2.62,
+        "industryAvg": 5.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.98,
-        "industryAvg": 6.08
+        "value": 4.02,
+        "industryAvg": 6.14
       },
       {
         "metric": "ROE",

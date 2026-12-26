@@ -1,8 +1,8 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.39,
-      "pegRatio": 31.8,
-      "marketCap": 406967094000,
-      "psRatio": 4.63,
-      "pbRatio": 7.39
+      "ttmPe": 26.6,
+      "pegRatio": 32.05,
+      "marketCap": 410127462000,
+      "psRatio": 4.66,
+      "pbRatio": 7.44
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,15 +5955,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.78,
-      "costOfEquity": 7.380000000000001,
+      "wacc": 6.800000000000001,
+      "costOfEquity": 7.3999999999999995,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.2999,
-      "marketCap": 406967094000
+      "beta": 0.3008,
+      "marketCap": 410127462000
     },
     "beta": {
-      "beta5y": 0.2999
+      "beta5y": 0.3008
     },
     "price": [
       {
@@ -8057,11 +8057,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "d648ba01-435f-3d01-ae5d-c4060f97a638",
-        "title": "How Trump Inspired One Law Firm to Blitz Brands With ‘Made in USA’ Challenges",
-        "publisher": "The Wall Street Journal",
+        "uuid": "648c87cc-233c-3f92-938d-b8793ce7d880",
+        "title": "Clorox (CLX) Down 3.7% Since Last Earnings Report: Can It Rebound?",
+        "publisher": "Zacks",
         "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/m/d648ba01-435f-3d01-ae5d-c4060f97a638/how-trump-inspired-one-law.html",
+        "link": "https://finance.yahoo.com/news/clorox-clx-down-3-7-153027205.html",
         "type": "STORY"
       }
     ],
@@ -8130,18 +8130,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.39,
-        "industryAvg": 25.96
+        "value": 26.6,
+        "industryAvg": 26.23
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.63,
-        "industryAvg": 3.47
+        "value": 4.66,
+        "industryAvg": 3.33
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.39,
-        "industryAvg": 7.19
+        "value": 7.44,
+        "industryAvg": 6.93
       },
       {
         "metric": "ROE",

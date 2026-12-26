@@ -1,8 +1,8 @@
 {
   "symbol": "MDT",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1952,
-      "ttmPe": 17.97,
+      "ttmPe": 18.14,
       "pegRatio": 0.17,
-      "marketCap": 119479577646,
-      "psRatio": 3.18,
-      "pbRatio": 2.38
+      "marketCap": 120657220794,
+      "psRatio": 3.21,
+      "pbRatio": 2.4
     },
     "profitability": {
       "roe": 2.9499999999999997,
@@ -5946,15 +5946,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.829999999999999,
+      "wacc": 7.85,
       "costOfEquity": 9.55,
       "costOfDebt": 0.66,
       "taxRate": 16,
-      "beta": 0.5769,
-      "marketCap": 119479577646
+      "beta": 0.5762,
+      "marketCap": 120657220794
     },
     "beta": {
-      "beta5y": 0.5769
+      "beta5y": 0.5762
     },
     "price": [
       {
@@ -7976,19 +7976,19 @@
     ],
     "news": [
       {
-        "uuid": "6a6579ab-112a-39d2-a62e-9d440f5be43a",
-        "title": "Orchestra BioMed Receives FDA Breakthrough Device Designation for AVIM Therapy",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/orchestra-biomed-receives-fda-breakthrough-110000670.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1ab73445-1823-36a0-89c1-819bd7177867",
         "title": "Orchestra BioMed Says AVIM Therapy Gets US FDA Breakthrough Device Designation",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/orchestra-biomed-says-avim-therapy-143403689.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "6a6579ab-112a-39d2-a62e-9d440f5be43a",
+        "title": "Orchestra BioMed Receives FDA Breakthrough Device Designation for AVIM Therapy",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/orchestra-biomed-receives-fda-breakthrough-110000670.html",
         "type": "STORY"
       },
       {
@@ -8117,18 +8117,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.97,
-        "industryAvg": 26.42
+        "value": 18.14,
+        "industryAvg": 25.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.18,
-        "industryAvg": 3.5
+        "value": 3.21,
+        "industryAvg": 3.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.38,
-        "industryAvg": 3.08
+        "value": 2.4,
+        "industryAvg": 3.18
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "IBM",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.7248,
-      "ttmPe": 23.89,
-      "marketCap": 264675600000,
-      "psRatio": 3.79,
-      "pbRatio": 7.45,
-      "pegRatio": 0.96
+      "ttmPe": 24.27,
+      "marketCap": 268880850000,
+      "psRatio": 3.85,
+      "pbRatio": 7.57,
+      "pegRatio": 0.97
     },
     "profitability": {
       "roe": 6.260000000000001,
@@ -6771,15 +6771,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.68,
-      "costOfEquity": 10.72,
+      "wacc": 8.77,
+      "costOfEquity": 10.8,
       "costOfDebt": 0.73,
       "taxRate": 12,
-      "beta": 0.7263,
-      "marketCap": 264675600000
+      "beta": 0.7351,
+      "marketCap": 268880850000
     },
     "beta": {
-      "beta5y": 0.7263
+      "beta5y": 0.7351
     },
     "price": [
       {
@@ -8849,19 +8849,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "4108daec-5933-31f7-9e1f-5d8cb6c5e76b",
-        "title": "Rigetti vs. IBM: Which Quantum Computing Stock Has Better Prospects?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/rigetti-vs-ibm-quantum-computing-161500616.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6dd67bf6-faa3-387e-93bc-b081fa3a14da",
         "title": "Herbalife and Abercrombie and Fitch have been highlighted as Zacks Bull and Bear of the Day",
         "publisher": "Zacks",
         "reportDate": "2025-05-28",
         "link": "https://finance.yahoo.com/news/herbalife-abercrombie-fitch-highlighted-zacks-133500305.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4108daec-5933-31f7-9e1f-5d8cb6c5e76b",
+        "title": "Rigetti vs. IBM: Which Quantum Computing Stock Has Better Prospects?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-28",
+        "link": "https://finance.yahoo.com/news/rigetti-vs-ibm-quantum-computing-161500616.html",
         "type": "STORY"
       },
       {
@@ -8945,18 +8945,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.89,
-        "industryAvg": 16.47
+        "value": 24.27,
+        "industryAvg": 16.82
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.79,
-        "industryAvg": 2.06
+        "value": 3.85,
+        "industryAvg": 1.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.45,
-        "industryAvg": 4.05
+        "value": 7.57,
+        "industryAvg": 3.7
       },
       {
         "metric": "ROE",

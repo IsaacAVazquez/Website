@@ -1,8 +1,8 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-12-23T16:18:40.160902+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-23T16:18:40.160902+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 38.6,
+      "ttmPe": 39.1,
       "pegRatio": 0.45,
-      "marketCap": 612443032740,
-      "psRatio": 6.17,
-      "pbRatio": 7.51
+      "marketCap": 620458735680,
+      "psRatio": 6.25,
+      "pbRatio": 7.61
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,15 +6077,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.02,
-      "costOfEquity": 6.4399999999999995,
+      "wacc": 6,
+      "costOfEquity": 6.41,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1811,
-      "marketCap": 612443032740
+      "beta": 0.1746,
+      "marketCap": 620458735680
     },
     "beta": {
-      "beta5y": 0.1811
+      "beta5y": 0.1746
     },
     "price": [
       {
@@ -8163,19 +8163,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bef36d82-18df-3b8a-b1d3-cbe5aec53f90",
-        "title": "The Zacks Analyst Blog Highlights Amazon, Johnson & Johnson, Cisco Systems and NeurAxis",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-amazon-084900432.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "805043bf-ab7d-346e-b3c8-0163ff94cf2f",
         "title": "Top Stock Reports for Amazon.com, Johnson & Johnson & Cisco Systems",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/top-stock-reports-amazon-com-210200739.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bef36d82-18df-3b8a-b1d3-cbe5aec53f90",
+        "title": "The Zacks Analyst Blog Highlights Amazon, Johnson & Johnson, Cisco Systems and NeurAxis",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-amazon-084900432.html",
         "type": "STORY"
       },
       {
@@ -8220,6 +8220,10 @@
         "totalPay": 3216428
       },
       {
+        "name": "Mr. Peter G. Schulam M.D., Ph.D.",
+        "title": "Chief Scientific Officer"
+      },
+      {
         "name": "Mr. Robert J. Decker Jr.",
         "title": "Controller & Chief Accounting Officer",
         "age": 52,
@@ -8241,29 +8245,23 @@
         "title": "Executive VP & Chief Legal Officer",
         "age": 54,
         "yearBorn": 1971
-      },
-      {
-        "name": "Ms. Kristen Blair Mulholland",
-        "title": "Executive VP & Chief Human Resources Officer",
-        "age": 58,
-        "yearBorn": 1967
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.6,
-        "industryAvg": 28.78
+        "value": 39.1,
+        "industryAvg": 29.45
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.17,
-        "industryAvg": 4.91
+        "value": 6.25,
+        "industryAvg": 5.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.51,
-        "industryAvg": 5.99
+        "value": 7.61,
+        "industryAvg": 6.14
       },
       {
         "metric": "ROE",

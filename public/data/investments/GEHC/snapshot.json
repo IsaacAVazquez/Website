@@ -1,8 +1,8 @@
 {
   "symbol": "GEHC",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7333,
-      "ttmPe": 16.59,
-      "pegRatio": 0.42,
-      "marketCap": 35510682900,
-      "psRatio": 1.64,
-      "pbRatio": 3.06
+      "ttmPe": 16.82,
+      "pegRatio": 0.43,
+      "marketCap": 36003510050,
+      "psRatio": 1.66,
+      "pbRatio": 3.1
     },
     "profitability": {
       "roe": 5.45,
@@ -6441,15 +6441,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.27,
-      "costOfEquity": 10.41,
+      "wacc": 8.219999999999999,
+      "costOfEquity": 10.31,
       "costOfDebt": 1.17,
       "taxRate": 17,
-      "beta": 0.6869,
-      "marketCap": 35510682900
+      "beta": 0.6731,
+      "marketCap": 36003510050
     },
     "beta": {
-      "beta5y": 0.6869
+      "beta5y": 0.6731
     },
     "price": [
       {
@@ -8487,6 +8487,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
+        "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/video/stellantis-guidance-seagate-q3-beat-183539547.html",
+        "type": "VIDEO"
+      },
+      {
         "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
         "title": "Earnings updates: Ford, Stellantis, GE Healthcare, & more",
         "publisher": "Yahoo Finance Video",
@@ -8500,14 +8508,6 @@
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/video/etsys-tariff-concerns-ge-healthcare-195743035.html",
-        "type": "VIDEO"
-      },
-      {
-        "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
-        "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/video/stellantis-guidance-seagate-q3-beat-183539547.html",
         "type": "VIDEO"
       },
       {
@@ -8615,18 +8615,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.59,
-        "industryAvg": 26.42
+        "value": 16.82,
+        "industryAvg": 25.97
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.64,
-        "industryAvg": 3.5
+        "value": 1.66,
+        "industryAvg": 3.28
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.06,
-        "industryAvg": 3.08
+        "value": 3.1,
+        "industryAvg": 3.18
       },
       {
         "metric": "ROE",

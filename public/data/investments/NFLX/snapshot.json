@@ -1,8 +1,8 @@
 {
   "symbol": "NFLX",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4608,
-      "ttmPe": 18.71,
-      "marketCap": 265884602025,
-      "psRatio": 5.35,
-      "pbRatio": 9.08,
-      "pegRatio": 0.38
+      "ttmPe": 18.95,
+      "marketCap": 269333915781,
+      "psRatio": 5.42,
+      "pbRatio": 9.2,
+      "pegRatio": 0.39
     },
     "profitability": {
       "roe": 12.33,
@@ -5084,15 +5084,15 @@
       ]
     },
     "wacc": {
-      "wacc": 16.77,
-      "costOfEquity": 17.66,
+      "wacc": 16.79,
+      "costOfEquity": 17.68,
       "costOfDebt": 1.22,
       "taxRate": 15,
-      "beta": 1.6112,
-      "marketCap": 265884602025
+      "beta": 1.6146,
+      "marketCap": 269333915781
     },
     "beta": {
-      "beta5y": 1.6112
+      "beta5y": 1.6146
     },
     "price": [
       {
@@ -7178,19 +7178,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
-        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05dbfc24-c26d-3a9b-8683-7997581c6245",
         "title": "Stock Market Today: Dow Jones, S&P 500 Close Lower; But This Recent IPO Name Bolts Higher For 3rd Straight Day (Live Coverage)",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/m/05dbfc24-c26d-3a9b-8683-7997581c6245/stock-market-today%3A-dow.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5217b401-375d-3116-ac7e-9bf4d8831ecd",
+        "title": "Stocks making big moves yesterday: Allegro MicroSystems, Netflix, Hewlett Packard Enterprise, Sterling and Rocket Lab",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/stocks-making-big-moves-yesterday-122452289.html",
         "type": "STORY"
       }
     ],
@@ -7256,18 +7256,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.71,
-        "industryAvg": 20.34
+        "value": 18.95,
+        "industryAvg": 21.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.35,
-        "industryAvg": 2.88
+        "value": 5.42,
+        "industryAvg": 2.81
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.08,
-        "industryAvg": 3.44
+        "value": 9.2,
+        "industryAvg": 3.27
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "ASML",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 40.597,
-      "ttmPe": 33.62,
-      "marketCap": 526099014677,
-      "psRatio": 11.77,
-      "pbRatio": 21.05,
+      "ttmPe": 33.12,
+      "marketCap": 518209514358,
+      "psRatio": 11.59,
+      "pbRatio": 20.73,
       "pegRatio": 0.25
     },
     "profitability": {
@@ -6145,15 +6145,15 @@
       ]
     },
     "wacc": {
-      "wacc": 19.21,
+      "wacc": 19.2,
       "costOfEquity": 19.37,
       "costOfDebt": 0.25,
       "taxRate": 15,
-      "beta": 1.8286,
-      "marketCap": 526099014677
+      "beta": 1.8303,
+      "marketCap": 518209514358
     },
     "beta": {
-      "beta5y": 1.8286
+      "beta5y": 1.8303
     },
     "price": [
       {
@@ -8239,19 +8239,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bc155dde-75b1-32a4-8e95-930c51b3acb0",
-        "title": "ASML Holding Stock Soars 17% in a Month: Should You Bet on It Now?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/asml-holding-stock-soars-17-131400634.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "cf65fdbe-ff73-3e8d-9162-f16a47573a8b",
         "title": "ASML Holding N.V. (ASML) is Attracting Investor Attention: Here is What You Should Know",
         "publisher": "Zacks",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/asml-holding-n-v-asml-130014706.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bc155dde-75b1-32a4-8e95-930c51b3acb0",
+        "title": "ASML Holding Stock Soars 17% in a Month: Should You Bet on It Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/asml-holding-stock-soars-17-131400634.html",
         "type": "STORY"
       }
     ],
@@ -8315,18 +8315,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.62,
-        "industryAvg": 31.57
+        "value": 33.12,
+        "industryAvg": 30.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.77,
-        "industryAvg": 9.68
+        "value": 11.59,
+        "industryAvg": 8.97
       },
       {
         "metric": "P/B Ratio",
-        "value": 21.05,
-        "industryAvg": 14.22
+        "value": 20.73,
+        "industryAvg": 12.42
       },
       {
         "metric": "ROE",

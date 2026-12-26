@@ -1,8 +1,8 @@
 {
   "symbol": "CRWD",
-  "lastUpdated": "2026-12-24T16:13:10.905786+00:00",
+  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-24T16:13:10.905786+00:00",
+    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
     "sections": {
       "price": "2026-12-24"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.0357,
-      "ttmPe": 7099.72,
-      "marketCap": 259503753700,
-      "psRatio": 48.09,
-      "pbRatio": 50.87,
-      "pegRatio": 66.19
+      "ttmPe": 7272.83,
+      "marketCap": 265831115800,
+      "psRatio": 49.26,
+      "pbRatio": 52.11,
+      "pegRatio": 67.81
     },
     "profitability": {
       "roe": 0.11,
@@ -6028,15 +6028,15 @@
       ]
     },
     "wacc": {
-      "wacc": 14.26,
-      "costOfEquity": 14.299999999999999,
+      "wacc": 14.31,
+      "costOfEquity": 14.35,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.1822,
-      "marketCap": 259503753700
+      "beta": 1.1896,
+      "marketCap": 265831115800
     },
     "beta": {
-      "beta5y": 1.1822
+      "beta5y": 1.1896
     },
     "price": [
       {
@@ -8196,18 +8196,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7099.72,
-        "industryAvg": 24.31
+        "value": 7272.83,
+        "industryAvg": 30.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 48.09,
-        "industryAvg": 8.67
+        "value": 49.26,
+        "industryAvg": 7.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 50.87,
-        "industryAvg": 6.92
+        "value": 52.11,
+        "industryAvg": 7.66
       },
       {
         "metric": "ROE",
