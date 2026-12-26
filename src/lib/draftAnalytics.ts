@@ -30,10 +30,9 @@ import type {
 export const REACH_STEAL_MIN_THRESHOLD = 8;
 /** Threshold widens by this many spots per round, since late-round gaps are noise. */
 const REACH_STEAL_ROUND_FACTOR = 3;
-/** Picks of one position count as a run when each lands within this many picks of the last. */
-const POSITION_RUN_WINDOW = 5;
-/** Minimum same-position picks before a cluster is called a run. */
-const POSITION_RUN_MIN_COUNT = 3;
+/** A run is five picks at one position inside six picks in a row. */
+const POSITION_RUN_MIN_COUNT = 5;
+const POSITION_RUN_WINDOW = 6;
 /** How many top steals make the best-value list. */
 const BEST_VALUE_LIMIT = 5;
 
@@ -302,17 +301,11 @@ interface PositionRun {
 }
 
 /**
- * Finds clusters where a position keeps coming off the board: consecutive
- * same-position picks that each land within `windowSize` overall picks of the
- * previous one, with at least `minCount` players in the cluster.
+ * Finds the stretches where five of six picks in a row went to one position.
+ * Stretches that share a pick are one run, which starts and ends on that
+ * position's own picks.
  */
-export function detectPositionRuns(
-  picks: DraftPick[],
-  options: { windowSize?: number; minCount?: number } = {}
-): PositionRun[] {
-  const windowSize = options.windowSize ?? POSITION_RUN_WINDOW;
-  const minCount = options.minCount ?? POSITION_RUN_MIN_COUNT;
-
+export function detectPositionRuns(picks: DraftPick[]): PositionRun[] {
   const picksByPosition = groupBy(
     [...picks].sort((left, right) => left.pickNumber - right.pickNumber),
     (pick) => pick.player.position
@@ -321,30 +314,29 @@ export function detectPositionRuns(
   const runs: PositionRun[] = [];
 
   for (const [position, positionPicks] of picksByPosition) {
-    let cluster: DraftPick[] = [];
-
-    const flushCluster = () => {
-      if (cluster.length >= minCount) {
-        runs.push({
+    let run: PositionRun | null = null;
+    let runStart = 0;
+    for (let end = POSITION_RUN_MIN_COUNT - 1; end < positionPicks.length; end += 1) {
+      const start = end - POSITION_RUN_MIN_COUNT + 1;
+      const first = positionPicks[start];
+      const last = positionPicks[end];
+      if (last.pickNumber - first.pickNumber >= POSITION_RUN_WINDOW) continue;
+      if (!run || first.pickNumber > run.endPick) {
+        run = {
           position,
-          startRound: cluster[0].round,
-          endRound: cluster[cluster.length - 1].round,
-          playersSelected: cluster.length,
-          startPick: cluster[0].pickNumber,
-          endPick: cluster[cluster.length - 1].pickNumber,
-        });
+          startRound: first.round,
+          endRound: last.round,
+          playersSelected: 0,
+          startPick: first.pickNumber,
+          endPick: last.pickNumber,
+        };
+        runStart = start;
+        runs.push(run);
       }
-      cluster = [];
-    };
-
-    for (const pick of positionPicks) {
-      const previous = cluster[cluster.length - 1];
-      if (previous && pick.pickNumber - previous.pickNumber > windowSize) {
-        flushCluster();
-      }
-      cluster.push(pick);
+      run.endRound = last.round;
+      run.endPick = last.pickNumber;
+      run.playersSelected = end - runStart + 1;
     }
-    flushCluster();
   }
 
   return runs.sort((left, right) => left.startPick - right.startPick);
@@ -429,53 +421,35 @@ export function computeDraftAnalytics(
   };
 }
 
-/** Same-position picks inside the window needed to flag an *emerging* run. */
-export const EMERGING_RUN_MIN_COUNT = 2;
-
-interface EmergingRun {
-  position: Position;
-  count: number;
-  endPick: number;
+/** How many of the six picks before the current one went to each position. */
+function recentPositionCounts(picks: DraftPick[], currentPick: number): Map<Position, number> {
+  const counts = new Map<Position, number>();
+  for (const { pickNumber, player } of picks) {
+    if (pickNumber < currentPick && pickNumber >= currentPick - POSITION_RUN_WINDOW) {
+      counts.set(player.position, (counts.get(player.position) ?? 0) + 1);
+    }
+  }
+  return counts;
 }
 
 /**
- * A softer, earlier sibling to {@link detectPositionRuns}: two same-position
- * picks already off the board inside the trailing window, a run *forming*
- * before it hardens into the confirmed three-pick run. Returns null once a
- * position reaches the full-run count (that's the hard signal's job) so the two
- * never describe the same cluster.
+ * A softer, earlier sibling to {@link detectPositionRuns}: a position one pick
+ * short of a run over the last six picks. A full run is the hard signal's job,
+ * and a run that ended inside those six passes through four on its way out, so
+ * neither one counts as starting to go.
  */
 export function getEmergingRun(
   picks: DraftPick[],
   currentPick: number
-): EmergingRun | null {
-  const recent = picks.filter(
-    (pick) =>
-      pick.pickNumber < currentPick && pick.pickNumber > currentPick - 1 - POSITION_RUN_WINDOW
-  );
-
-  const counts = new Map<Position, { count: number; endPick: number }>();
-  for (const pick of recent) {
-    const position = pick.player.position;
-    if (position === "FLEX" || position === "OVERALL") {
-      continue;
-    }
-    const entry = counts.get(position) ?? { count: 0, endPick: 0 };
-    entry.count += 1;
-    entry.endPick = Math.max(entry.endPick, pick.pickNumber);
-    counts.set(position, entry);
+): { position: Position; count: number } | null {
+  for (const [position, count] of recentPositionCounts(picks, currentPick)) {
+    if (count !== POSITION_RUN_MIN_COUNT - 1) continue;
+    const justEnded = detectPositionRuns(picks).some(
+      (run) => run.position === position && run.endPick >= currentPick - POSITION_RUN_WINDOW
+    );
+    if (!justEnded) return { position, count };
   }
-
-  let best: EmergingRun | null = null;
-  for (const [position, { count, endPick }] of counts) {
-    if (count >= EMERGING_RUN_MIN_COUNT && count < POSITION_RUN_MIN_COUNT) {
-      if (!best || endPick > best.endPick) {
-        best = { position, count, endPick };
-      }
-    }
-  }
-
-  return best;
+  return null;
 }
 
 /**
@@ -503,15 +477,13 @@ export function getLiveDraftSignals(
     }
   }
 
-  // detectPositionRuns sorts by startPick, so .find() would return the run that
-  // began earliest rather than the one still on the clock. Keep the latest-ending
-  // qualifying run, matching how getEmergingRun tracks its endPick.
-  const activeRun = detectPositionRuns(picks)
-    .filter((run) => currentPick - run.endPick <= POSITION_RUN_WINDOW)
-    .reduce<PositionRun | null>(
-      (best, run) => (best === null || run.endPick > best.endPick ? run : best),
-      null
-    );
+  // A run is in progress while the last six picks still hold five of its
+  // position. Only one position can, and its newest run is the last one listed.
+  const recent = recentPositionCounts(picks, currentPick);
+  const activeRun =
+    detectPositionRuns(picks)
+      .filter((run) => (recent.get(run.position) ?? 0) >= POSITION_RUN_MIN_COUNT)
+      .at(-1) ?? null;
 
   return { latestFlaggedPick, activeRun };
 }

@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { SegmentedTabs } from "@/components/football/SegmentedTabs";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBlackjackProgress } from "@/hooks/useBlackjackProgress";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
 import type { Card } from "@/lib/blackjack/cards";
@@ -85,7 +86,7 @@ export function BlackjackTrainerClient({
         <div id={panelId} role="tabpanel" aria-labelledby={`${ids}-tab-${view}`} className="bj-panel">
           {/* The table stays mounted so a hand in play survives a look at the chart. */}
           <div hidden={view !== "table"}>
-            <TableView rules={rules} update={update} shuffleShoe={shuffleShoe} active={view === "table"} />
+            <TableView rules={rules} update={update} shuffleShoe={shuffleShoe} />
           </div>
           {view === "chart" ? <StrategyChartView rules={rules} /> : null}
           {view === "counting" ? <CountingView update={update} shuffleDeck={shuffleDeck} /> : null}
@@ -98,14 +99,13 @@ export function BlackjackTrainerClient({
             to eight decks where the dealer checks for blackjack, and single-deck, double-deck, and
             no-hole-card tables each change a few plays.
           </p>
-          {persistenceStatus === "memory-only" ? (
-            <p role="status">
-              Your record is available in this tab, but browser storage is unavailable, so it may not remain
-              after you close it.
-            </p>
-          ) : (
+          {persistenceStatus === "memory-only" ? null : (
             <p>Your record is saved in this browser only, with no account or server behind it.</p>
           )}
+          <StorageNotice status={persistenceStatus}>
+            Your record is available in this tab, but browser storage is unavailable, so it may not remain
+            after you close it.
+          </StorageNotice>
         </footer>
       </div>
     </div>

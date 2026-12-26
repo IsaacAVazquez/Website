@@ -194,11 +194,14 @@ export function useBudgetPlanner(currentMonthKey: string) {
       category.id === categoryId ? { ...category, carryForward: !category.carryForward } : category) }));
   }
 
-  function addRecurringBill(draft: { categoryId: string; amount: number; day: number; note: string }) {
-    if (!Number.isFinite(draft.amount) || draft.amount <= 0 || !Number.isInteger(draft.day) || draft.day < 1 || draft.day > 31) return;
+  /** Returns the new bill's id, so the page can tell whether that bill is still saved. */
+  function addRecurringBill(draft: { categoryId: string; amount: number; day: number; note: string }): string | undefined {
+    if (!Number.isFinite(draft.amount) || draft.amount <= 0 || !Number.isInteger(draft.day) || draft.day < 1 || draft.day > 31) return undefined;
+    const id = prefixedId("bill");
     updateActiveMonth(month => !month.categories.some(c => c.id === draft.categoryId) ? month : ({ ...month,
       recurringExpenses: [...(month.recurringExpenses ?? []), { ...draft, amount: sanitizeNonNegativeAmount(draft.amount),
-        note: draft.note.trim().slice(0, 140), id: prefixedId("bill") }] }));
+        note: draft.note.trim().slice(0, 140), id }] }));
+    return id;
   }
 
   function removeRecurringBill(id: string) {

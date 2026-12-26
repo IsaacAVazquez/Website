@@ -25,7 +25,8 @@ import {
 import { positionClass } from "@/components/fantasy/positionClass";
 import type { DraftPick, Player, RedraftLineupSettings, ScoringFormat } from "@/types";
 import { useFantasySnapshot } from "@/hooks/useFantasySnapshot";
-import { readBrowserStorageString, readValidatedBrowserStorage } from "@/lib/browserStorage";
+import { useLocalStorageString } from "@/hooks/useLocalStorageString";
+import { readBrowserStorageString } from "@/lib/browserStorage";
 import {
   FANTASY_SCORING_LABELS,
   FANTASY_SCORING_SHORT_LABELS,
@@ -55,10 +56,12 @@ import {
   type PositionFilterOption,
 } from "@/components/fantasy/PositionFilterBar";
 import type { MockDraftTemper } from "@/lib/mockDraft";
+import type { FantasyBoardDates } from "@/lib/fantasySnapshotServer";
 import { calculateDraftOrder } from "@/app/fantasy-football/draft-tracker/hooks/useDraftState";
 import {
   DEFAULT_MOCK_DRAFT_SETTINGS,
   getMockDraftStorageKey,
+  getSavedRoomScoring,
   useMockDraftState,
 } from "./hooks/useMockDraftState";
 import "@/components/fantasy/fantasy-mock.css";
@@ -280,7 +283,7 @@ interface SetupFormState {
  * value report. Opponent picks come from the seeded engine, so a room is
  * reproducible and resumable from localStorage.
  */
-export function MockDraftClient() {
+export function MockDraftClient({ boardDates = null }: { boardDates?: FantasyBoardDates | null }) {
   const [scoringSelection, setScoringSelection] = useState<ScoringFormat>(
     DEFAULT_MOCK_DRAFT_SETTINGS.scoringFormat
   );
@@ -334,23 +337,14 @@ export function MockDraftClient() {
   const [transition, setTransition] = useState<RoomTransition>(null);
 
   // A persisted room decides which scoring board to fetch, so a saved
-  // Standard room resumes onto Standard ranks after a reload. The hook
-  // itself refuses to hydrate until the matching board arrives.
+  // Standard room resumes onto Standard ranks after a reload, and so does one
+  // another tab starts. The hook itself refuses to hydrate until the matching
+  // board arrives.
+  const savedScoring = getSavedRoomScoring(useLocalStorageString(getMockDraftStorageKey()));
   useEffect(() => {
-    const saved = readValidatedBrowserStorage<ScoringFormat | null>(
-      getMockDraftStorageKey(),
-      (value) => {
-        const scoring = (value as { settings?: { scoringFormat?: unknown } })?.settings
-          ?.scoringFormat;
-        return scoring === "PPR" || scoring === "HALF_PPR" || scoring === "STANDARD"
-          ? scoring
-          : undefined;
-      },
-      () => null
-    ).value;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot post-mount read of the persisted room's scoring
-    if (saved) setScoringSelection(saved);
-  }, []);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the saved room's scoring, read after mount and when another tab's room changes it
+    if (savedScoring) setScoringSelection(savedScoring);
+  }, [savedScoring]);
 
   const routeScoring = scoringFormatToRouteScoring(scoringSelection);
   const { snapshot, metadata, isLoading, error, retry } = useFantasySnapshot({
@@ -370,15 +364,17 @@ export function MockDraftClient() {
       overallMeta?.available !== false &&
       snapshot.overall.length > 0
   );
-  const boardUpdatedAt =
-    overallMeta?.updatedAt ?? (snapshotMatches ? metadata?.upstreamUpdatedAt : null);
-  const boardStaleness = getSnapshotStaleness(boardUpdatedAt);
-  const adpFreshness = getFantasyAdpFreshness(
-    snapshotMatches ? metadata?.adpSource?.asOf : null,
-    snapshotMatches ? metadata?.season : null
-  );
-  const adpAvailable =
-    Boolean(snapshotMatches && metadata?.adpSource) && adpFreshness === "current";
+  // Until the board arrives, its dates are the ones the page was built with, read
+  // at the time it was built. The note that prints them is in the first paint that
+  // way, and nothing under it moves when the board lands.
+  const opening = isLoading ? boardDates : null;
+  const openedAt = opening?.readAt;
+  const dates = opening ?? (snapshotMatches ? metadata : null);
+  const datesKnown = boardReady || opening !== null;
+  const boardUpdatedAt = overallMeta?.updatedAt ?? dates?.upstreamUpdatedAt;
+  const boardStaleness = getSnapshotStaleness(boardUpdatedAt, openedAt);
+  const adpFreshness = getFantasyAdpFreshness(dates?.adpSource?.asOf, dates?.season, openedAt);
+  const adpAvailable = Boolean(dates?.adpSource) && adpFreshness === "current";
   const adpStatusLabel = adpFreshness === "prior-season"
     ? "Prior-season ADP excluded"
     : "ADP unavailable, consensus only";
@@ -392,13 +388,13 @@ export function MockDraftClient() {
     [adpAvailable, boardReady, snapshot]
   );
 
-  const archiveEligible = boardReady && boardStaleness === "stale"
-    && canPracticeWithArchivedDraftBoard(boardUpdatedAt, metadata?.season);
-  const archiveIdentity = `${scoringSelection}:${metadata?.season}:${boardUpdatedAt}`;
+  const archiveEligible = datesKnown && boardStaleness === "stale"
+    && canPracticeWithArchivedDraftBoard(boardUpdatedAt, dates?.season, openedAt);
+  const archiveIdentity = `${scoringSelection}:${dates?.season}:${boardUpdatedAt}`;
   const archivedPractice = archiveEligible && archiveConsent === archiveIdentity;
   const simulationAvailable = boardReady && (boardStaleness !== "stale" || archivedPractice);
   const room = useMockDraftState(board, scoringSelection, simulationAvailable);
-  const { state, availablePlayers, currentPick } = room;
+  const { state, availablePlayers, currentPick, followed } = room;
   const settings = state.settings;
   // The room writes itself to storage after every pick. When the browser
   // refuses, the room lives in this tab only, and nothing here may say "saved".
@@ -416,6 +412,14 @@ export function MockDraftClient() {
   const showSetup = state.status === "setup" || roomSetupOpen;
   const isLive = !showSetup && state.status === "on-clock";
   const isRecap = !showSetup && state.status === "complete";
+
+  // A pick made in another tab can take away the control that had the focus here.
+  useEffect(() => {
+    if (followed === 0) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the status line reads the followed room and not this tab's last move
+    setTransition(null);
+    if (document.activeElement === document.body) pendingFocusRef.current = "room";
+  }, [followed]);
 
   useEffect(() => {
     const pending = pendingFocusRef.current;
@@ -435,7 +439,7 @@ export function MockDraftClient() {
       if (isLive) onClockCellRef.current?.focus({ preventScroll: true });
       else valueReportRef.current?.focus();
     }
-  }, [currentPick, focusClock, isLive, isRecap, showSetup]);
+  }, [currentPick, focusClock, followed, isLive, isRecap, showSetup]);
 
   // The scorebug is two rows on a phone and three under 360px, so the board's
   // bar and the rail pin under its measured height. The board's bar wraps where
@@ -776,7 +780,7 @@ export function MockDraftClient() {
   ];
   const freshnessParts: { label: string; tone?: "warning" }[] = [
     ...(archivedPractice ? [{ label: "Dated preseason practice", tone: "warning" as const }] : []),
-    ...(boardReady
+    ...(datesKnown
       ? [
           {
             label: `Board ${getSnapshotStalenessLabel(boardStaleness)} · ${formatStampDate(boardUpdatedAt)}`,
@@ -784,7 +788,7 @@ export function MockDraftClient() {
           },
         ]
       : []),
-    ...(boardReady && !adpAvailable
+    ...(datesKnown && !adpAvailable
       ? [{ label: adpStatusLabel, tone: "warning" as const }]
       : []),
   ];
@@ -898,14 +902,15 @@ export function MockDraftClient() {
   // The simulator drafts off the preseason board, so once the season starts it is
   // rehearsing a market that no longer exists. Name the season rather than letting
   // it read as current.
-  const seasonalWeek = getNflRegularSeasonWeek(metadata?.season ?? 0);
+  const season = dates?.season ?? boardDates?.season ?? 0;
+  const seasonalWeek = getNflRegularSeasonWeek(season, openedAt);
   const showScopeNote = seasonalWeek >= 1;
   // The freshness line reads the freshness gate, so the stamp line has to as well:
   // an ADP that has a date but is past its window is dated and unused, and the
   // line says both so the two do not disagree a few lines apart.
   const adpStampLabel = (() => {
-    if (!snapshotMatches || !metadata?.adpSource) return "ADP unavailable";
-    const dated = `ADP dated ${formatStampDate(metadata.adpSource.asOf)}`;
+    if (!dates?.adpSource) return "ADP unavailable";
+    const dated = `ADP dated ${formatStampDate(dates.adpSource.asOf)}`;
     if (adpAvailable) return dated;
     if (adpFreshness === "prior-season") {
       return `${dated}, from the prior season, so the room runs on consensus`;
@@ -973,20 +978,23 @@ export function MockDraftClient() {
         {/* The paused messages point to the practice checkbox as "above", so
             the note that holds it stays first on all three screens. */}
         {showScopeNote ? (
-          <SeasonalScopeNote season={metadata?.season ?? 0} week={seasonalWeek}>
+          <SeasonalScopeNote season={season} week={seasonalWeek}>
             This is a preseason draft practice room. I keep the source dates visible, and the room pauses simulated picks
             if the published board goes stale. You can choose dated preseason practice to use the archived consensus board.
             Current in-season ranks are on the <Link href="/fantasy-football/weekly">weekly board</Link>.
-            <span className="ffb-mk-stamp">
-              {boardReady
-                ? `Board dated ${formatStampDate(boardUpdatedAt)} · ${adpStampLabel}`
-                : "Board and ADP dates arrive with the board"}
-            </span>
+            {datesKnown || isLoading ? (
+              <span className="ffb-mk-stamp">
+                {datesKnown
+                  ? `Board dated ${formatStampDate(boardUpdatedAt)} · ${adpStampLabel}`
+                  : "Board and ADP dates arrive with the board"}
+              </span>
+            ) : null}
             {archiveEligible ? (
               <label className="ffb-check ffb-mk-consent">
                 <input
                   type="checkbox"
                   checked={archivedPractice}
+                  disabled={!boardReady}
                   onChange={(event) => setArchiveConsent(event.target.checked ? archiveIdentity : null)}
                 />
                 {/* The input covers the whole label, so the label is the checkbox's
@@ -1344,7 +1352,8 @@ export function MockDraftClient() {
                       {quickPicks.map((quick, index) => {
                         const chip = `${quick.player.position}${quick.player.positionRank ?? ""}`;
                         return (
-                          <div key={quick.key} className="ffb-strip-item">
+                          // The button goes with its player, so a double click on one can't draft the next.
+                          <div key={`${quick.key}-${quick.player.id}`} className="ffb-strip-item">
                             <span className="ffb-label">{quick.tag}</span>
                             <div className="ffb-strip-line">
                               <span className={`ffb-chip ${positionClass(quick.player.position)}`.trimEnd()}>

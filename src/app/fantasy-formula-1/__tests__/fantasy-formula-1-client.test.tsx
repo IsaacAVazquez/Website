@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Formula1DriverStanding, Formula1Summary } from "@/types/formula1";
 import { getFantasyFormula1StorageKey } from "@/lib/fantasyFormula1";
@@ -134,6 +134,19 @@ function createSummary(overrides: Partial<Formula1Summary> = {}): Formula1Summar
   return { ...summary, ...overrides };
 }
 
+// The optimizer returns no lineup for the base slate's six drivers, so this
+// one adds three more for it to fill a team from.
+function createDeeperSummary(): Formula1Summary {
+  return createSummary({
+    driverStandings: [
+      ...createSummary().driverStandings,
+      driver(7, 11, "Sergio Perez", "PER", "Cadillac", 4, 1),
+      driver(8, 18, "Lance Stroll", "STR", "Aston Martin", 2, 0),
+      driver(9, 22, "Yuki Tsunoda", "TSU", "Red Bull Racing", 1, 0),
+    ],
+  });
+}
+
 describe("FantasyFormula1Client", () => {
   beforeEach(() => {
     currentSearchParams = new URLSearchParams();
@@ -191,6 +204,29 @@ describe("FantasyFormula1Client", () => {
     );
   });
 
+  it("moves focus to a pick that is left when a slot's Remove takes its slot away", async () => {
+    const user = userEvent.setup();
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+    for (const name of ["Lando Norris", "Oliver Bearman", "Valtteri Bottas", "Cadillac"]) {
+      await user.click(screen.getByLabelText(`Add ${name}`));
+    }
+    const lineup = within(screen.getByTestId("fantasy-formula-1-lineup"));
+    const remove = async (name: string) => {
+      act(() => lineup.getByLabelText(`Remove ${name}`).focus());
+      await user.keyboard("{Enter}");
+    };
+
+    await remove("Oliver Bearman");
+    expect(lineup.getByLabelText("Lock Valtteri Bottas")).toHaveFocus();
+    // Empty driver slots follow it, so the next pick is the constructor.
+    await remove("Valtteri Bottas");
+    expect(lineup.getByLabelText("Lock Cadillac")).toHaveFocus();
+    await remove("Cadillac");
+    expect(lineup.getByLabelText("Lock Lando Norris")).toHaveFocus();
+    await remove("Lando Norris");
+    expect(lineup.getByRole("button", { name: "Reset" })).toHaveFocus();
+  });
+
   it("restores and resets persisted lineup state", async () => {
     const user = userEvent.setup();
     window.localStorage.setItem(
@@ -237,17 +273,99 @@ describe("FantasyFormula1Client", () => {
     expect(reset).toHaveAccessibleName("Reset");
   });
 
-  it("keeps team edits usable when durable storage is blocked", async () => {
+  it("asks before Reset clears a team with no locks, and a double click can't answer it", async () => {
+    const user = userEvent.setup();
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+    const lineup = screen.getByTestId("fantasy-formula-1-lineup");
+    const reset = screen.getByRole("button", { name: "Reset" });
+
+    // An empty garage has nothing to lose, so there is nothing to ask.
+    await user.click(reset);
+    expect(reset).toHaveAccessibleName("Reset");
+
+    await user.click(screen.getByLabelText("Add Valtteri Bottas"));
+    await user.click(reset);
+    expect(reset).toHaveAccessibleName("Clear the team?");
+    const keep = screen.getByRole("button", { name: "Keep the team" });
+    expect(keep).toHaveFocus();
+    // On a wide screen the keep button lands under the pointer, so a double click ends on it.
+    fireEvent.click(keep, { detail: 2 });
+    expect(reset).toHaveAccessibleName("Clear the team?");
+    await user.click(keep);
+    expect(reset).toHaveAccessibleName("Reset");
+
+    await user.dblClick(reset);
+    expect(reset).toHaveAccessibleName("Clear the team?");
+    expect(lineup).toHaveTextContent("Valtteri Bottas");
+
+    await user.click(reset);
+    expect(lineup).not.toHaveTextContent("Valtteri Bottas");
+    expect(reset).toHaveAccessibleName("Reset");
+    expect(reset).toHaveFocus();
+  });
+
+  it("asks for a press of its own after a double tap on Reset", () => {
+    window.localStorage.setItem(
+      getFantasyFormula1StorageKey(2026),
+      JSON.stringify({ driverIds: ["driver-77"], constructorIds: [], lockedAssetIds: [] })
+    );
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+    // Safari and Firefox call every tap a first click, so only the time between two of them tells.
+    const tap = (button: HTMLElement) => {
+      fireEvent(button, Object.assign(new MouseEvent("pointerdown", { bubbles: true }), { pointerType: "touch" }));
+      fireEvent.click(button, { detail: 1 });
+    };
+
+    const reset = screen.getByRole("button", { name: "Reset" });
+    tap(reset);
+    tap(reset);
+    expect(reset).toHaveAccessibleName("Clear the team?");
+    expect(screen.getByTestId("fantasy-formula-1-lineup")).toHaveTextContent("Valtteri Bottas");
+    // On a wide screen the second tap lands on the keep button.
+    tap(screen.getByRole("button", { name: "Keep the team" }));
+    expect(reset).toHaveAccessibleName("Clear the team?");
+  });
+
+  it("keeps team edits usable when durable storage is blocked, and says they won't last", async () => {
     const user = userEvent.setup();
     render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
     const write = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("Storage is full", "QuotaExceededError");
     });
+    const notice = "Browser storage is unavailable. Changes will last only while this page stays open.";
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
     try {
       await user.click(screen.getByLabelText("Add Valtteri Bottas"));
+      expect(screen.getByText(notice).parentElement).toHaveAttribute("role", "status");
       await user.click(screen.getByLabelText("Add Cadillac"));
       expect(screen.getByTestId("fantasy-formula-1-lineup")).toHaveTextContent("Valtteri Bottas");
       expect(screen.getByTestId("fantasy-formula-1-lineup")).toHaveTextContent("Cadillac");
+    } finally {
+      write.mockRestore();
+    }
+  });
+
+  // The team, the entered prices, and the race notebook each save under a key of their own.
+  it.each([
+    ["anything", ""],
+    ["the team", "lineup"],
+    ["an entered price", "prices"],
+    ["a race record", "results"],
+  ])("prints one storage warning when the browser can't save %s", (_, store) => {
+    const setItem = Storage.prototype.setItem;
+    const write = jest.spyOn(Storage.prototype, "setItem").mockImplementation(function (this: Storage, key, value) {
+      if (key.startsWith(`fantasy-formula-1-${store}`)) throw new DOMException("Storage is full", "QuotaExceededError");
+      setItem.call(this, key, value);
+    });
+    try {
+      render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createDeeperSummary()} />);
+      fireEvent.click(screen.getByRole("button", { name: "Use option 1" }));
+      fireEvent.change(screen.getByLabelText(/^Valtteri Bottas, \$m/), { target: { value: "5" } });
+      fireEvent.click(screen.getByText("Record current lineup"));
+      expect(screen.getByText(/^Recorded the lineup for Saudi Arabian Grand Prix\./)).toBeInTheDocument();
+      expect(screen.getAllByText(/^Browser storage is unavailable/).map((line) => line.textContent)).toEqual([
+        "Browser storage is unavailable. Changes will last only while this page stays open.",
+      ]);
     } finally {
       write.mockRestore();
     }
@@ -282,18 +400,7 @@ describe("FantasyFormula1Client", () => {
 
   it("offers three model lineups beside the garage and makes one the team", async () => {
     const user = userEvent.setup();
-    // The optimizer returns no lineup for the base slate's six drivers, so
-    // this one adds three more for it to fill a team from.
-    const base = createSummary();
-    const deeperSlate = createSummary({
-      driverStandings: [
-        ...base.driverStandings,
-        driver(7, 11, "Sergio Perez", "PER", "Cadillac", 4, 1),
-        driver(8, 18, "Lance Stroll", "STR", "Aston Martin", 2, 0),
-        driver(9, 22, "Yuki Tsunoda", "TSU", "Red Bull Racing", 1, 0),
-      ],
-    });
-    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={deeperSlate} />);
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createDeeperSummary()} />);
 
     const lineups = screen.getByTestId("fantasy-formula-1-lineups");
     const first = within(lineups).getByRole("button", { name: "Use option 1" });
@@ -347,7 +454,8 @@ describe("FantasyFormula1Client", () => {
     render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
 
     const row = screen.getByLabelText("Add Valtteri Bottas").closest("tr") as HTMLElement;
-    const assetCell = within(row).getAllByRole("cell")[0];
+    // The cell with the asset's name is the row's header, and is named by it alone.
+    const assetCell = within(row).getByRole("rowheader", { name: "Valtteri Bottas" });
     const more = assetCell.querySelector("details") as HTMLDetailsElement;
 
     // The stylesheet hides this below 640px only, so the class is what is checked.

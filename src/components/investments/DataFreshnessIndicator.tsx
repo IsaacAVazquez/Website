@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { useClientNow } from "@/hooks/useClientNow";
 import { DATE_ONLY_TIME_ZONE, DISPLAY_TIME_ZONE } from "@/lib/date-formatters";
@@ -8,6 +9,8 @@ interface DataFreshnessIndicatorProps {
   lastUpdated: Date | string | null;
   onRefresh?: () => void;
   isRefreshing?: boolean;
+  /** Whether the page prints an alert about the last refresh, which is read out in place of "Refresh finished." */
+  hasAlert?: boolean;
   mode?: "default" | "dataset" | "live" | "price";
 }
 
@@ -64,9 +67,14 @@ export function DataFreshnessIndicator({
   lastUpdated,
   onRefresh,
   isRefreshing,
+  hasAlert,
   mode = "default",
 }: DataFreshnessIndicatorProps) {
   const now = useClientNow();
+  // Only a refresh the visitor pressed is read out, since the quotes also
+  // refresh on a timer and when the tab comes back.
+  const [asked, setAsked] = useState<"running" | "done" | null>(null);
+  if (asked === "running" && !isRefreshing) setAsked(hasAlert ? null : "done");
   const labelPrefix =
     mode === "dataset"
       ? "Dataset updated"
@@ -76,25 +84,56 @@ export function DataFreshnessIndicator({
           ? "Price as of"
         : "Updated";
 
+  let displayedLabel: string;
+  let color: string;
   if (lastUpdated === null) {
-    return (
-      <div className="inline-flex items-center" style={{ gap: "var(--c97-sp-1)" }}>
-        <div
-          className="w-2 h-2"
-          style={{ backgroundColor: "var(--c97-negative)" }}
-        />
-        <span className="text-xs text-[var(--c97-label)]">
-          {mode === "dataset"
-            ? "No dataset"
-            : mode === "price"
-              ? "No price data"
-              : mode === "live"
-                ? "No live quotes"
-                : "No data"}
-        </span>
-        {onRefresh && (
+    displayedLabel =
+      mode === "dataset"
+        ? "No dataset"
+        : mode === "price"
+          ? "No price data"
+          : mode === "live"
+            ? "No live quotes"
+            : "No data";
+    color = "var(--c97-negative)";
+  } else {
+    const date =
+      typeof lastUpdated === "string" ? new Date(lastUpdated) : lastUpdated;
+    // `relative` is null on the server and during the first client render
+    // (before `useClientNow()` has a reading), so every branch below has a
+    // now-free, absolute-date fallback for that window.
+    const relative = now === null ? null : getRelativeTime(date, now);
+    const shouldUseAbsoluteDatasetLabel =
+      mode === "dataset" && (relative === null || relative.diffDays >= STALE_DATASET_THRESHOLD_DAYS);
+    displayedLabel =
+      mode === "price"
+        ? `Price as of ${formatAbsoluteDate(date, DATE_ONLY_TIME_ZONE)}`
+        : shouldUseAbsoluteDatasetLabel
+          ? `Snapshot as of ${formatAbsoluteDate(date, DISPLAY_TIME_ZONE)}`
+          : relative
+            ? `${labelPrefix} ${relative.label}`
+            : `${labelPrefix} ${formatAbsoluteDate(date, DISPLAY_TIME_ZONE)}`;
+    color = relative?.color ?? "var(--c97-label)";
+  }
+
+  return (
+    <div className="inline-flex items-center" style={{ gap: "var(--c97-sp-1)" }}>
+      <div
+        className="w-2 h-2"
+        style={{ backgroundColor: color }}
+      />
+      {/* The word prints over the label, which keeps its room, so the button beside it holds still. */}
+      <span className="relative text-xs text-[var(--c97-label)]">
+        <span className={isRefreshing ? "invisible" : undefined}>{displayedLabel}</span>
+        {isRefreshing ? <span className="absolute left-0 top-0">Refreshing</span> : null}
+      </span>
+      {onRefresh && (
+        <>
           <button
-            onClick={onRefresh}
+            onClick={() => {
+              setAsked("running");
+              onRefresh();
+            }}
             className="inline-flex min-h-touch min-w-touch items-center justify-center text-[var(--c97-label)] transition hover:bg-[var(--c97-panel)] hover:text-[var(--c97-ink)]"
             aria-label="Refresh data"
           >
@@ -103,49 +142,10 @@ export function DataFreshnessIndicator({
               className={`text-[var(--c97-label)] ${isRefreshing ? "animate-spin" : ""}`}
             />
           </button>
-        )}
-      </div>
-    );
-  }
-
-  const date =
-    typeof lastUpdated === "string" ? new Date(lastUpdated) : lastUpdated;
-  // `relative` is null on the server and during the first client render
-  // (before `useClientNow()` has a reading), so every branch below has a
-  // now-free, absolute-date fallback for that window.
-  const relative = now === null ? null : getRelativeTime(date, now);
-  const shouldUseAbsoluteDatasetLabel =
-    mode === "dataset" && (relative === null || relative.diffDays >= STALE_DATASET_THRESHOLD_DAYS);
-  const displayedLabel =
-    mode === "price"
-      ? `Price as of ${formatAbsoluteDate(date, DATE_ONLY_TIME_ZONE)}`
-      : shouldUseAbsoluteDatasetLabel
-        ? `Snapshot as of ${formatAbsoluteDate(date, DISPLAY_TIME_ZONE)}`
-        : relative
-          ? `${labelPrefix} ${relative.label}`
-          : `${labelPrefix} ${formatAbsoluteDate(date, DISPLAY_TIME_ZONE)}`;
-  const color = relative?.color ?? "var(--c97-label)";
-
-  return (
-    <div className="inline-flex items-center" style={{ gap: "var(--c97-sp-1)" }}>
-      <div
-        className="w-2 h-2"
-        style={{ backgroundColor: color }}
-      />
-      <span className="text-xs text-[var(--c97-label)]">
-        {displayedLabel}
-      </span>
-      {onRefresh && (
-        <button
-          onClick={onRefresh}
-          className="inline-flex min-h-touch min-w-touch items-center justify-center text-[var(--c97-label)] transition hover:bg-[var(--c97-panel)] hover:text-[var(--c97-ink)]"
-          aria-label="Refresh data"
-        >
-          <RefreshCw
-            size={14}
-            className={`text-[var(--c97-label)] ${isRefreshing ? "animate-spin" : ""}`}
-          />
-        </button>
+          <span role="status" className="sr-only">
+            {asked === "running" ? "Refreshing." : asked === "done" ? "Refresh finished." : null}
+          </span>
+        </>
       )}
     </div>
   );

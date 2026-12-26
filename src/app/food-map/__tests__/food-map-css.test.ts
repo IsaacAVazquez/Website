@@ -67,19 +67,31 @@ describe("food-map.css: the sticky city bar", () => {
   });
 
   it("wraps the tabs on paper as it does from 1200px, so every city prints", () => {
-    expect(media("print, screen and (min-width: 1200px)")).toMatch(/\.fm-tabs\s*\{[^}]*flex-wrap:\s*wrap/);
+    expect(media("print, screen and (min-width: 75em)")).toMatch(/\.fm-tabs\s*\{[^}]*flex-wrap:\s*wrap/);
   });
 
-  it("stops the two scroll targets short of the bar, at one row and at two", () => {
-    expect(css).toMatch(/\.fm-index-head h2,\s*\.fm-dossier-name\s*\{\s*scroll-margin-top:\s*5rem/);
-    expect(media("screen and (min-width: 1200px)")).toMatch(
-      /\.fm-index-head h2,\s*\.fm-dossier-name\s*\{\s*scroll-margin-top:\s*8\.5rem/
-    );
+  // The padding covers the headings the page scrolls to and every control a Tab
+  // lands on. The tabs sit in the bar itself, so they take the same amount off.
+  it("stops whatever the page scrolls to short of the bar, at one row and at two", () => {
+    const wide = media("screen and (min-width: 75em)");
+    expect(rule("html:has(.fm-citybar)")).toMatch(/scroll-padding-top:\s*5rem/);
+    expect(css).toMatch(/\n\.fm-tab \{ scroll-margin-top: -5rem; \}/);
+    expect(wide).toMatch(/html:has\(\.fm-citybar\) \{ scroll-padding-top: 8\.5rem; \}/);
+    expect(wide).toMatch(/\.fm-tab \{ scroll-margin-top: -8\.5rem; \}/);
+    // A second offset on the headings would add to the padding.
+    expect(css).not.toMatch(/scroll-margin-top:\s*(5|8\.5)rem/);
+  });
+
+  // Padding on the page that follows focus shortens Page Down while a stop has it.
+  it("gives a stop its own room above, and none in a short window", () => {
+    expect(css).toMatch(/\n\.fm-ticket \{ scroll-margin-top: 12rem; \}/);
+    expect(media("screen and (max-height: 30em)")).toMatch(/\.fm-ticket \{ scroll-margin-top: 0; \}/);
+    expect(css).not.toMatch(/focus-within[^{]*\{[^}]*scroll-padding/);
   });
 
   it("holds the sticky rail under the bar, at one row and at two", () => {
     expect(rule(".fm-rail")).toMatch(/top:\s*5rem/);
-    expect(media("screen and (min-width: 1200px)")).toMatch(/\.fm-rail\s*\{\s*top:\s*8\.5rem/);
+    expect(media("screen and (min-width: 75em)")).toMatch(/\.fm-rail\s*\{\s*top:\s*8\.5rem/);
   });
 
   // A browser leaves backgrounds off paper by default, and the chosen city's
@@ -92,8 +104,8 @@ describe("food-map.css: the sticky city bar", () => {
 });
 
 describe("food-map.css: the title row's stamp", () => {
-  // "NO RESERVATIONS" is 105px wide at the label size, so a smaller ring cuts through it.
+  // "NO RESERVATIONS" is 105px wide at the label size, so a ring under 132px cuts through it.
   it("draws the ring wide enough to hold its second line", () => {
-    expect(css).toMatch(/\.fm-stamp-badge \{[^}]*width:\s*132px;\s*height:\s*132px;/);
+    expect(css).toMatch(/\.fm-stamp-badge \{[^}]*width:\s*8\.25rem;\s*height:\s*8\.25rem;/);
   });
 });

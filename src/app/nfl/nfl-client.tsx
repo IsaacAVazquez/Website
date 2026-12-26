@@ -11,9 +11,8 @@ import { FixtureLedgerSection } from "@/components/football/FixtureLedger";
 import { LeaderLedger, type LeaderLedgerEntry } from "@/components/football/LeaderLedger";
 import { SegmentedTabs } from "@/components/football/SegmentedTabs";
 import { groupFixtures } from "@/components/football/fixtureGroups";
-// Imported by path. The football barrel ships whatever it re-exports to every
-// route that reads it, and the two league pages do not use this drawer.
 import { DetailDrawer } from "@/components/football/DetailDrawer";
+import { DetailStatus } from "@/components/football/DetailStatus";
 import { formatRank } from "@/components/football/fixtureFormat";
 import { SeedLadder, type LadderColumn, type LadderTeam } from "@/components/football/SeedLadderPanel";
 import { seedLadder, nflSeeds, type SeedBandSpec } from "@/components/football/seedLadder";
@@ -235,6 +234,7 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
     snapshot: teamSnapshot,
     isLoading: isTeamSnapshotLoading,
     error: teamSnapshotError,
+    retry: retryTeamSnapshot,
   } = useCachedSnapshot<NFLTeamSnapshot>(
     "/api/nfl/teams",
     selectedTeam?.id ?? null,
@@ -294,6 +294,8 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
       ? routeState.view
       : defaultState.view;
     pushedDrawerRef.current = true;
+    // The team a view starts on may have failed before its drawer opens, so opening it asks again.
+    if (team === selectedTeamId && teamSnapshotError) retryTeamSnapshot();
     pushHref(hrefFor(view, team));
   }
 
@@ -565,11 +567,13 @@ export function NflClient({ initialState, summary, initialTeamSnapshot }: NflCli
           </div>
         ) : null}
 
-        {!teamSnapshot && (isTeamSnapshotLoading || teamSnapshotError) ? (
-          <p className="dd-note" role={teamSnapshotError ? "alert" : "status"} aria-live="polite">
-            {isTeamSnapshotLoading ? "Loading team snapshot…" : teamSnapshotError}
-          </p>
-        ) : null}
+        <DetailStatus
+          className="dd-note"
+          isLoading={isTeamSnapshotLoading}
+          loadingText="Loading team snapshot…"
+          error={teamSnapshot ? null : teamSnapshotError}
+          onRetry={retryTeamSnapshot}
+        />
       </DetailDrawer>
     </Root>
   );

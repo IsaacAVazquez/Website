@@ -36,21 +36,29 @@ describe("golf.css: focus rings land on the surface they are drawn for", () => {
   });
 });
 
+describe("golf.css: what a row header would otherwise take", () => {
+  it("prints the player and round cells like the cells beside them, now that they are headers", () => {
+    expect(declared(".golf-col-player", "font-weight")).toEqual(["400"]);
+    expect(declared(".golf-col-pos", "text-align")).toEqual(["center"]);
+    expect(declared(".golf-rounds tbody th", "font-weight")).toEqual(["400"]);
+    expect(declared(".golf-rounds th", "font-size")).toEqual([]);
+  });
+});
+
 describe("golf.css: the board on a phone and under the site search", () => {
-  it("wraps a long name under 480px, where one line holds about nine letters", () => {
-    const phone = "screen and (max-width: 479px)";
-    expect(declared(".golf-name-text", "white-space", phone)).toEqual(["normal"]);
-    expect(declared(".golf-name-text", "overflow-wrap", phone)).toEqual(["anywhere"]);
+  it("wraps a name the column can't hold", () => {
+    expect(declared(".golf-name-text", "white-space")).toEqual(["normal"]);
+    expect(declared(".golf-name-text", "overflow-wrap")).toEqual(["anywhere"]);
   });
 
   it("stacks the sticky toolbar on the shared token", () => {
-    expect(declared(".golf-toolbar", "z-index", "screen and (min-width: 640px)")).toEqual([
+    expect(declared(".golf-toolbar", "z-index", "screen and (min-width: 40em)")).toEqual([
       "var(--c97-z-sticky)",
     ]);
   });
 
   it("lands every stop on the board clear of the stuck toolbar, the scroll region included", () => {
-    const stuck = "screen and (min-width: 640px)";
+    const stuck = "screen and (min-width: 40em)";
     for (const stop of [".golf-scroll", ".golf-name", ".c97-golf-card", ".golf-more"]) {
       expect(declared(stop, "scroll-margin-top", stuck)).toEqual(["5rem"]);
     }

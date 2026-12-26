@@ -42,7 +42,6 @@ interface AIStructuredDataProps {
             name: string;
             url: string;
             description?: string;
-            image?: string;
           }>;
         };
       };

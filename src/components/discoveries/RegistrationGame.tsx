@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { useScrollSafeSlider } from "@/hooks/useScrollSafeSlider";
 import { isRegistered } from "@/lib/siteDiscoveries";
 import { downloadPoster } from "./downloadPrint";
 import styles from "./discoveries.module.css";
@@ -10,6 +11,7 @@ const LABELS = ["Blue ink, horizontal", "Blue ink, vertical", "Red ink, horizont
 
 export function RegistrationGame() {
   const [offsets, setOffsets] = useState(START);
+  const scrollSafe = useScrollSafeSlider(offsets, setOffsets);
   const [message, setMessage] = useState("");
   const poster = useRef<HTMLDivElement>(null);
   const solved = isRegistered(offsets);
@@ -25,7 +27,7 @@ export function RegistrationGame() {
         <input aria-label={label} type="range" min={-16} max={16} step={1} value={offsets[index]} onChange={(event) => {
           const value = Number(event.target.value);
           setOffsets((current) => current.map((offset, i) => i === index ? value : offset));
-        }} />
+        }} {...scrollSafe} />
       </label>)}
       <p role="status" aria-label="Print status" className={styles.status}>{solved ? "Approved for printing. Your souvenir is ready." : "The press is waiting. Both ink layers need to line up with the paper."}</p>
       <div className={styles.actions}>

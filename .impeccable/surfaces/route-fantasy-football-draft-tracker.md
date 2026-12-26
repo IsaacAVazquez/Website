@@ -7,7 +7,9 @@ related_targets: ["src/app/fantasy-football/draft-tracker/page.tsx"]
 
 # /fantasy-football/draft-tracker surface brief
 
-This brief was opened by the December 10, 2026 design audit, and it holds only that audit's record so far. Nothing on this page has been settled as cut or not to be restored.
+Updated on 2026-12-24 by the fixes from the December 23, 2026 site audit. Isaac approved the recap rule that a turn where the player was taken at once has no measured wait, so it stays out of the averages and its own line says so. A position run is five picks in six at one position. The U and "/" keys are gone and stay out unless they can be turned off. Deleting a saved preset takes two presses. The head and the notices read the dates the page was built with, so they are in the first paint and nothing moves when the board arrives.
+
+This brief was opened by the December 10, 2026 design audit, and apart from the note above it holds only that audit's record.
 
 ## Design audit, 2026-12-10
 

@@ -93,6 +93,7 @@
 }
 
 .abi-status {
+  max-inline-size: 78ch;
   font-family: var(--c97-font-mono);
   font-size: 0.75rem;
   line-height: 1.6;
@@ -254,12 +255,13 @@
 
 .abi-topics {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--c97-sp-1);
 }
 
 .abi-topic {
   display: grid;
-  grid-template-columns: minmax(7rem, 9rem) minmax(0, 1fr) 4.5rem;
+  grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4.5rem;
   align-items: center;
   gap: var(--c97-sp-2);
   font-size: 0.875rem;
@@ -287,6 +289,14 @@
 
 .abi-topic[data-current] .abi-topic-track > span {
   background: var(--abi-add);
+}
+
+/* A contrast theme takes the bars' fill, so they take the theme's text colour. */
+@media (forced-colors: active) {
+  .abi-topic-track > span,
+  .abi-topic[data-current] .abi-topic-track > span {
+    background: CanvasText;
+  }
 }
 
 .abi-topic-value {
@@ -323,7 +333,7 @@
   max-inline-size: 28rem;
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 56.25em) {
   .abi-context,
   .abi-signup {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -331,7 +341,7 @@
   }
 }
 
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .abi-row {
     grid-template-columns: 1.75rem minmax(0, 1fr);
   }
@@ -349,7 +359,7 @@
   }
 
   .abi-topic {
-    grid-template-columns: 6.5rem minmax(0, 1fr) 4.5rem;
+    grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr) 4.5rem;
     gap: var(--c97-sp-1);
   }
 
@@ -393,6 +403,11 @@
   min-width: 7rem;
   padding: var(--c97-sp-1);
   border-bottom: 1px solid var(--c97-rule);
+}
+/* A rank is two digits, and the room it gives up shows a phone that the table goes on to the right. It stays whole at any text size. */
+.abi-archive-table :is(th, td):first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 .abi-archive-table caption { text-align: left; }
 .abi-edition :focus-visible {

@@ -159,6 +159,17 @@ describe("InterchangeIQClient", () => {
     expect(comparison.queryByRole("table")).toBeNull();
   });
 
+  it("puts a slider back when the browser takes the touch for a scroll", () => {
+    render(<InterchangeIQClient />);
+    const slider = screen.getByLabelText("Monthly volume");
+
+    fireEvent.pointerDown(slider);
+    fireEvent.change(slider, { target: { value: "89000" } });
+    expect(slider).toHaveValue("89000");
+    fireEvent.pointerCancel(slider);
+    expect(slider).toHaveValue("50000");
+  });
+
   it("speaks the verdict once the slider rests, not on every step", () => {
     jest.useFakeTimers();
     const { container } = render(<InterchangeIQClient />);

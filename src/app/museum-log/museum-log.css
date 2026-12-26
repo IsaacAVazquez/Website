@@ -10,12 +10,16 @@
 
 .mlog-trip { border-block: 1px solid var(--c97-rule); padding-block: var(--c97-sp-1); }
 .mlog-trip-toggle { display: flex; align-items: center; gap: var(--c97-sp-1); min-height: 44px; cursor: pointer; padding: var(--c97-sp-2) 0; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; text-align: left; }
-.mlog-trip-body { display: grid; gap: var(--c97-sp-2); padding-block: var(--c97-sp-2); }
-.mlog-trip-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: var(--c97-sp-2); }
+.mlog-trip-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--c97-sp-2); padding-block: var(--c97-sp-2); }
+/* The line that says a museum was added, which prints the trip's name as it was typed. */
+.mlog-trip-body [role="status"] { min-width: 0; overflow-wrap: anywhere; }
+.mlog-trip-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.25rem), 1fr)); gap: var(--c97-sp-2); }
 .mlog-trip-fields label { display: grid; gap: var(--c97-sp-0); min-width: 0; }
 .mlog-trip-fields .c97-field { width: 100%; min-width: 0; }
 .mlog-trip-results { list-style: none; margin: 0; padding: 0; }
 .mlog-trip-results > li { padding-block: var(--c97-sp-2); border-bottom: 1px solid var(--c97-rule); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--c97-sp-2); }
+/* A long museum name wraps, since on one line it is wider than a 320px phone. */
+.mlog-trip-results .c97-btn-ghost { white-space: normal; text-align: start; }
 
 .mlog-root {
   --mlog-wall: #f3f1ec;
@@ -117,6 +121,7 @@
 
 .mlog-italic {
   font-style: italic;
+  overflow-wrap: anywhere;
 }
 
 .mlog-chip-start {
@@ -259,7 +264,7 @@
   align-items: start;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .mlog-body {
     grid-template-columns: minmax(0, 1fr) minmax(15rem, 18rem);
     gap: var(--c97-sp-5);
@@ -291,7 +296,7 @@
   align-items: center;
   gap: var(--c97-sp-2);
   flex: 1 1 14rem;
-  max-width: 22rem;
+  max-width: min(100%, 22rem);
   min-height: 44px;
   padding: 0 var(--c97-sp-2);
   border-bottom: 1px solid var(--mlog-ink-2);
@@ -326,6 +331,7 @@
 
 .mlog-filter {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--c97-sp-1);
 }
@@ -363,7 +369,7 @@
 
 /* Under 640px the four do not fit on one line, so they sit as one joined two by two block
    rather than wrapping a single button onto a line of its own. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .mlog-sort {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -382,6 +388,7 @@
 }
 
 .mlog-count {
+  overflow-wrap: anywhere;
   font-family: var(--c97-font-mono);
 }
 
@@ -628,9 +635,10 @@
   gap: var(--c97-sp-3);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .mlog-detail-head {
-    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+    /* Wide enough for "Metropolitan" on one line at the ticket's largest type. */
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
   }
 }
 
@@ -725,7 +733,7 @@
   padding-top: var(--c97-sp-1);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .mlog-rail {
     position: sticky;
     top: var(--c97-sp-3);
@@ -782,6 +790,23 @@
   white-space: nowrap;
 }
 
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 19.99em) {
+  .mlog-rail-item-name {
+    white-space: normal;
+  }
+
+  /* A row goes under its date stamp only when its longest word needs the width. */
+  .mlog-stamp-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .mlog-stamp-row > :last-child {
+    flex: 1 1 min-content;
+  }
+}
+
 .mlog-rail-item:hover .mlog-rail-item-name {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -807,5 +832,13 @@
   .mlog-activity-help,
   .mlog-back {
     display: none;
+  }
+
+  .mlog-body {
+    display: block;
+  }
+
+  .mlog-body > * + * {
+    margin-top: var(--c97-sp-4);
   }
 }

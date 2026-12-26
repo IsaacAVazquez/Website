@@ -412,6 +412,42 @@ test.describe("Investments", () => {
     expect(hasHorizontalOverflow).toBeFalsy();
   });
 
+  test("keeps a row's buttons in view where the table is wider than its pane", async ({ page }) => {
+    await page.addInitScript((holdings) => {
+      window.localStorage.setItem("portfolio_holdings", JSON.stringify(holdings));
+    }, savedHoldings);
+    await routeInvestmentsFixtures(page);
+
+    await page.setViewportSize({ width: 1300, height: 900 });
+    await page.goto("/investments");
+    await expectInvestmentsShell(page);
+    await expect(page.getByText("$352.45").first()).toBeVisible();
+
+    const table = page.getByRole("region", { name: "Holdings table" });
+    await expect
+      .poll(() => table.evaluate((node) => node.scrollWidth - node.clientWidth))
+      .toBeGreaterThan(0);
+
+    const remove = table.getByRole("button", { name: "Remove AAPL" });
+    const takesPress = () =>
+      remove.evaluate((button) => {
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      });
+    await table.scrollIntoViewIfNeeded();
+    // They are out of sight until the row is pointed at, so a press there is the figure's.
+    if (await page.evaluate(() => matchMedia("(pointer: fine)").matches)) {
+      expect(await takesPress()).toBe(false);
+    }
+
+    await table.getByRole("row", { name: /AAPL/ }).hover();
+    await expect(remove).toBeInViewport({ ratio: 1 });
+    await expect.poll(takesPress).toBe(true);
+
+    await table.getByRole("button", { name: "Edit AAPL" }).click();
+    await expect(table.getByRole("button", { name: "Cancel" })).toBeInViewport({ ratio: 1 });
+  });
+
   test("prints the retirement projection when the planner was never scrolled to", async ({ page }) => {
     await routeInvestmentsFixtures(page);
     // Since the 2026-10-11 redesign the planner starts about a screen down, so
@@ -431,8 +467,8 @@ test.describe("Investments", () => {
     await page.goto("/investments");
     await expectInvestmentsShell(page);
 
-    // The planner is the last section and holds its projection back until it
-    // is near the viewport. Nothing in this test scrolls.
+    // The planner is the last section and holds its projection back until its
+    // inputs or results are on screen. Nothing in this test scrolls.
     await expect(page.locator("#retirement")).toContainText("Crunching scenarios");
 
     // The event only reaches the planner once the page has hydrated, so it is
@@ -492,6 +528,7 @@ test.describe("Investments", () => {
           trendColumn: style(".invest-holdings th.col-trend")?.display ?? null,
           metricColumns: columns(".research-key-metrics"),
           railStart: style(".invest-rail")?.gridColumnStart ?? null,
+          tapeWrap: style("[class*='tapeStrip'] [role='region']")?.flexWrap ?? null,
           plannerColumns: columns("#retirement .invest-retire-layout"),
         };
       });
@@ -506,6 +543,7 @@ test.describe("Investments", () => {
       trendColumn: "none",
       metricColumns: 2,
       railStart: "1",
+      tapeWrap: "wrap",
       plannerColumns: 1,
     });
   });
@@ -609,6 +647,25 @@ test.describe("Investments links that name a section", () => {
       await expect.poll(() => readLanding(page, id)).toBe("landed");
     });
   }
+
+  test("marks the section each link lands on", async ({ page }) => {
+    await page.addInitScript((holdings) => {
+      window.localStorage.setItem("portfolio_holdings", JSON.stringify(holdings));
+    }, savedHoldings);
+    await routeInvestmentsFixtures(page);
+
+    await page.goto("/investments");
+    await expectInvestmentsShell(page);
+
+    const links = page.getByRole("navigation", { name: "Section navigation" }).getByRole("link");
+    await expect(links).toHaveCount(6);
+    await expect(links.first()).toHaveAttribute("aria-current", "true");
+
+    for (const index of [1, 2, 3, 4, 5, 0]) {
+      await links.nth(index).click();
+      await expect(links.nth(index)).toHaveAttribute("aria-current", "true");
+    }
+  });
 
   test("holds the section in place when saved holdings render above it", async ({ page }) => {
     await page.addInitScript((holdings) => {
@@ -735,7 +792,8 @@ async function openRetirementChart(
   await page.goto("/investments");
   await expectInvestmentsShell(page);
 
-  // The planner holds its projection back until it is near the viewport.
+  // The planner holds its projection back until its inputs or results are on
+  // screen.
   await page.locator("#retirement").scrollIntoViewIfNeeded();
   const chart = page.locator("#retirement .invest-retire-chart");
   await expect(chart.locator("svg text.is-x").first()).toBeVisible();

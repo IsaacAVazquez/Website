@@ -6,11 +6,12 @@ import { useRouter } from "next/navigation";
 import { SearchResults } from "./SearchResults";
 import { SearchFilters, categories, contentTypes } from "./SearchFilters";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { GA_EVENT, trackEvent } from "@/lib/analytics";
 import { logger } from "@/lib/logger";
 import { fetchSearch } from "./searchApi";
 
-export interface SearchInterfaceProps {
+interface SearchInterfaceProps {
   initialQuery?: string;
   initialType?: string;
   initialCategory?: string;
@@ -49,19 +50,18 @@ function getSearchStateKey(query: string, type: string, category: string) {
   return JSON.stringify([query, type, category]);
 }
 
-function readSeededSearchState(fallbacks: Pick<SearchState, "query" | "type" | "category">) {
-  if (typeof window === "undefined") {
-    return fallbacks;
-  }
+/**
+ * The answer to each search made since the page loaded. A step back prints it
+ * at once, at full height, so the browser can put the reader where they were.
+ */
+// ponytail: never trimmed. One answer holds 50 results at most and a reload clears them all.
+export const searchAnswers = new Map<
+  string,
+  Pick<SearchState, "results" | "totalResults" | "searchTime">
+>();
 
-  const params = new URLSearchParams(window.location.search);
-
-  return {
-    query: params.get("q") ?? fallbacks.query,
-    type: params.get("type") ?? fallbacks.type,
-    category: params.get("category") ?? fallbacks.category,
-  };
-}
+/** The searches left with the filter panel open. A step back opens it again, since the page is taller with it. */
+export const openFilterPanels = new Set<string>();
 
 export function SearchInterface({
   initialQuery = "",
@@ -73,30 +73,35 @@ export function SearchInterface({
   const initialSearchKey = getSearchStateKey(initialQuery, initialType, initialCategory);
   const incomingUrlKeyRef = useRef<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const leavingRef = useRef(false);
   const searchControllerRef = useRef<AbortController | null>(null);
   const cancelActiveSearch = useCallback(() => {
     searchControllerRef.current?.abort();
     searchControllerRef.current = null;
   }, []);
-  const seededState = readSeededSearchState({
-    query: initialQuery,
-    type: initialType,
-    category: initialCategory,
+
+  const [searchState, setSearchState] = useState<SearchState>(() => {
+    const answer = searchAnswers.get(initialSearchKey);
+    return {
+      query: initialQuery,
+      type: initialType,
+      category: initialCategory,
+      results: [],
+      // A query in the address is searched for on mount.
+      isLoading: !answer && Boolean(initialQuery.trim()),
+      hasSearched: Boolean(answer),
+      error: false,
+      totalResults: 0,
+      searchTime: 0,
+      ...answer,
+    };
   });
 
-  const [searchState, setSearchState] = useState<SearchState>(() => ({
-    query: seededState.query,
-    type: seededState.type,
-    category: seededState.category,
-    results: [],
-    isLoading: false,
-    hasSearched: false,
-    error: false,
-    totalResults: 0,
-    searchTime: 0
-  }));
-
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(() => openFilterPanels.has(initialSearchKey));
+  useEffect(() => {
+    if (showFilters) openFilterPanels.add(initialSearchKey);
+    else openFilterPanels.delete(initialSearchKey);
+  }, [showFilters, initialSearchKey]);
   const debouncedQuery = useDebounce(searchState.query, 300);
   const effectiveQuery = searchState.query === "" ? "" : debouncedQuery;
 
@@ -104,26 +109,21 @@ export function SearchInterface({
     incomingUrlKeyRef.current = initialSearchKey;
     // A URL written by this input must not replace text typed since that write.
     if (pendingUrlSyncKeyRef.current === initialSearchKey) return;
-    const nextSeededState = readSeededSearchState({
-      query: initialQuery,
-      type: initialType,
-      category: initialCategory,
-    });
 
     setSearchState((prev) => {
       if (
-        prev.query === nextSeededState.query &&
-        prev.type === nextSeededState.type &&
-        prev.category === nextSeededState.category
+        prev.query === initialQuery &&
+        prev.type === initialType &&
+        prev.category === initialCategory
       ) {
         return prev;
       }
 
       return {
         ...prev,
-        query: nextSeededState.query,
-        type: nextSeededState.type,
-        category: nextSeededState.category,
+        query: initialQuery,
+        type: initialType,
+        category: initialCategory,
       };
     });
   }, [initialCategory, initialQuery, initialType, initialSearchKey]);
@@ -134,6 +134,24 @@ export function SearchInterface({
     cancelActiveSearch();
     return cancelActiveSearch;
   }, [searchState.query, searchState.type, searchState.category, cancelActiveSearch]);
+
+  // A link pressed inside the typing pause can still be on its way when the pause ends, and the
+  // router follows whichever of the two came last. So the link wins until something else is pressed.
+  // A link to the address already open goes nowhere, and the typed search runs.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link =
+        event.target instanceof Element &&
+        event.target.closest<HTMLAnchorElement>("a[href^='/']:not([target='_blank'])");
+      // Compared as read, since one address can hold a space as + or %20 and end in a #fragment.
+      const asRead = ({ pathname, search }: HTMLAnchorElement | Location) => `${pathname}?${new URLSearchParams(search)}`;
+      leavingRef.current =
+        Boolean(link && asRead(link) !== asRead(window.location)) &&
+        !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey);
+    };
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   // Update URL when search parameters change
   const updateURL = useCallback((query: string, type: string, category: string) => {
@@ -165,6 +183,13 @@ export function SearchInterface({
       return;
     }
 
+    const searchKey = getSearchStateKey(query, type, category);
+    const answer = searchAnswers.get(searchKey);
+    if (answer) {
+      setSearchState(prev => ({ ...prev, ...answer, isLoading: false, hasSearched: true, error: false }));
+      return;
+    }
+
     const controller = new AbortController();
     searchControllerRef.current = controller;
     setSearchState(prev => ({ ...prev, isLoading: true }));
@@ -184,15 +209,9 @@ export function SearchInterface({
       // search reports its result count and never the query or the filters.
       trackEvent(GA_EVENT.listingSearch, { listing_id: "site_search", results_count: data.total });
 
-      setSearchState(prev => ({
-        ...prev,
-        results: data.results,
-        isLoading: false,
-        hasSearched: true,
-        error: false,
-        totalResults: data.total,
-        searchTime
-      }));
+      const answer = { results: data.results, totalResults: data.total, searchTime };
+      searchAnswers.set(searchKey, answer);
+      setSearchState(prev => ({ ...prev, ...answer, isLoading: false, hasSearched: true, error: false }));
     } catch (error) {
       if (controller.signal.aborted) return;
       logger.error('Search failed', error);
@@ -214,9 +233,12 @@ export function SearchInterface({
     // local state in this render. The sync above applies them before searching.
     if (incomingUrlKeyRef.current === initialSearchKey) {
       incomingUrlKeyRef.current = null;
-      return;
+      // An address this page wrote itself brings no news, and the field can have moved on since.
+      if (pendingUrlSyncKeyRef.current !== initialSearchKey) return;
     }
     if (effectiveQuery !== searchState.query) return;
+    // Back moves the address at once, and this page can stay on screen until the one before it arrives.
+    if (leavingRef.current || !window.location.pathname.startsWith("/search")) return;
     if (
       effectiveQuery !== initialQuery ||
       searchState.type !== initialType ||
@@ -270,6 +292,7 @@ export function SearchInterface({
   }, [performSearch, initialCategory, initialQuery, initialType, searchState.query, searchState.type, searchState.category]);
 
   const handleQueryChange = (query: string) => {
+    leavingRef.current = false;
     cancelActiveSearch();
     setSearchState(prev => ({
       ...prev,
@@ -277,6 +300,15 @@ export function SearchInterface({
       ...(!query.trim() ? { results: [], isLoading: false, hasSearched: false, error: false, totalResults: 0, searchTime: 0 } : {}),
     }));
   };
+
+  // The server's box takes typing before React is ready. defaultValue is what
+  // the server sent, so a difference on mount is text a visitor already typed.
+  // It runs after the effects above, which put the address's query in the box.
+  useEffect(() => {
+    const box = inputRef.current;
+    if (box && box.value !== box.defaultValue) handleQueryChange(box.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Read the box once, on mount
+  }, []);
 
   const handleTypeChange = (type: string) => {
     trackEvent(GA_EVENT.listingFilter, { listing_id: "site_search", filter_type: "content_type" });
@@ -316,6 +348,25 @@ export function SearchInterface({
     }));
     inputRef.current?.focus();
   };
+
+  // An answer from memory has no "Searching…" before it, so the same count twice in a row is
+  // said again here.
+  const [status, say] = useStatusLine();
+  const { results, isLoading, error, hasSearched, totalResults, query } = searchState;
+  useEffect(() => {
+    say(
+      isLoading
+        ? "Searching…"
+        : error
+          ? "Search isn't answering right now, so try again in a moment."
+          : !hasSearched
+            ? ""
+            : totalResults === 0
+              ? `No results found${query ? ` for ${query}` : ""}`
+              : `${totalResults} result${totalResults === 1 ? "" : "s"} found`,
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Once for each answer, and not for each letter typed
+  }, [results, isLoading, error, hasSearched]);
 
   const filterActive = showFilters || searchState.type !== "all" || searchState.category !== "all";
 
@@ -443,26 +494,23 @@ export function SearchInterface({
 
       {/* Politely announce loading / result-count / empty states to assistive tech. */}
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {searchState.isLoading
-          ? "Searching…"
-          : searchState.error
-            ? "Search isn't answering right now, so try again in a moment."
-          : searchState.hasSearched
-            ? searchState.totalResults === 0
-              ? `No results found${searchState.query ? ` for ${searchState.query}` : ""}`
-              : `${searchState.totalResults} result${searchState.totalResults === 1 ? "" : "s"} found`
-            : ""}
+        {status}
       </div>
 
-      {/* Search Results */}
-      <div id="search-results">
+      {/* Search Results. A screen tall while they load, so the sections under them
+          start out of view and the answer doesn't push those down. */}
+      <div id="search-results" style={searchState.isLoading ? { minHeight: "100vh" } : undefined}>
         {searchState.error && !searchState.isLoading ? (
           <div className="c97-panel" style={{ display: "grid", gap: "var(--c97-sp-2)", justifyItems: "start" }}>
             <p className="c97-prose">Search isn&apos;t answering right now, so try again in a moment.</p>
             <button
               type="button"
               className="c97-btn-ghost"
-              onClick={() => performSearch(searchState.query, searchState.type, searchState.category)}
+              onClick={() => {
+                // The button goes as the search starts again, so its focus moves up to the field.
+                inputRef.current?.focus();
+                performSearch(searchState.query, searchState.type, searchState.category);
+              }}
             >
               Try again
             </button>

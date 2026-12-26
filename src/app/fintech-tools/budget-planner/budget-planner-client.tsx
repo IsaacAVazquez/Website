@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useId, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowLeft, ArrowRight, Download, Plus, RotateCcw } from "lucide-react";
 import {
   BUDGET_PLANNER_STORAGE_KEY,
@@ -15,10 +16,15 @@ import {
   sanitizeNonNegativeAmount,
 } from "@/lib/budgetPlanner";
 import { downloadFile } from "@/lib/downloadFile";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBudgetPlanner } from "@/hooks/useBudgetPlanner";
 import { useClientNow } from "@/hooks/useClientNow";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
-import type { BudgetCategorySummary } from "@/types/budget";
+import { mergeTyping, useSharedForm } from "@/hooks/useSharedForm";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ignoreSecondPress, isSecondPress } from "@/lib/doublePress";
+import type { BudgetCategorySummary, BudgetExpense } from "@/types/budget";
 import { checkRegister, envelope } from "./envelopes";
 import { BudgetRepeatingCosts } from "./BudgetRepeatingCosts";
 import "./budget-planner.css";
@@ -53,16 +59,6 @@ function formatExpenseDate(iso: string): string {
   return Number.isNaN(date.getTime()) ? iso : EXPENSE_DATE_FORMATTER.format(date);
 }
 
-/**
- * A removed row takes its focused button with it, so focus moves to the next
- * item's first control, the previous item's at the end, or the fallback once
- * the list is empty.
- */
-function focusNeighbour(item: Element | null, fallback: HTMLElement | null) {
-  const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
-  (sibling?.querySelector<HTMLElement>("input:not(:disabled), button:not(:disabled)") ?? fallback)?.focus();
-}
-
 function createEmptyExpenseDraft(categoryId = ""): ExpenseDraft {
   return {
     categoryId,
@@ -70,6 +66,10 @@ function createEmptyExpenseDraft(categoryId = ""): ExpenseDraft {
     date: null,
     note: "",
   };
+}
+
+function expenseToDraft({ categoryId, amount, date, note }: BudgetExpense): ExpenseDraft {
+  return { categoryId, amount: String(amount), date, note };
 }
 
 function CategoryNameField({
@@ -168,20 +168,16 @@ function Envelope({
           {entries}
           {hasRecurringBills ? ", remove recurring bills and any linked expenses before deleting" : hasLinkedExpenses ? ", remove linked expenses before deleting" : ""}
         </p>
-        <button
-          type="button"
-          aria-label={`Delete ${displayName}`}
+        {/* The last envelope is followed by the New envelope form, so focus always has a field to land on. */}
+        <ConfirmRemove
+          name={displayName}
+          label="Delete"
+          keepLabel="Cancel"
+          className="bp-link"
           aria-describedby={cannotDelete ? metaId : undefined}
           disabled={cannotDelete}
-          onClick={(event) => {
-            // The last envelope is followed by the New envelope form, so focus always has a field to land on.
-            focusNeighbour(event.currentTarget.closest("li"), null);
-            onDelete(category.id);
-          }}
-          className="bp-link"
-        >
-          Delete
-        </button>
+          onConfirm={() => onDelete(category.id)}
+        />
       </div>
       <span className="bp-envelope-fill" aria-hidden="true">
         <span style={{ width: `${fill * 100}%` }} />
@@ -226,17 +222,25 @@ export function BudgetPlannerClient() {
   // A typed negative income stays in the field with a note until the field is
   // left, rather than turning into 0 under the cursor.
   const [incomeDraft, setIncomeDraft] = useState<string | null>(null);
-  const [editingExpenseId, setEditingExpenseId] = useState<string | null>(null);
-  const [expenseDraft, setExpenseDraft] = useState<ExpenseDraft>(() =>
-    createEmptyExpenseDraft(activeMonth.categories[0]?.id ?? "")
-  );
-  const resolvedExpenseCategoryId = activeMonth.categories.some(
-    (category) => category.id === expenseDraft.categoryId
-  )
-    ? expenseDraft.categoryId
-    : activeMonth.categories[0]?.id ?? "";
-  const expenseDate =
-    expenseDraft.date ?? (now === null ? "" : getDefaultExpenseDate(activeMonthKey, new Date(now)));
+  const [expenseStatus, say] = useStatusLine();
+  const ledgerHeadingRef = useRef<HTMLHeadingElement>(null);
+  const expenseForm = useSharedForm({
+    noun: "expense",
+    blank: () => createEmptyExpenseDraft(activeMonth.categories[0]?.id ?? ""),
+    say,
+    headingRef: ledgerHeadingRef,
+  });
+  const expenseDraft = expenseForm.draft;
+  /** What a draft saves, with the first category and the month's own day standing in where nothing is set. */
+  const toExpense = ({ categoryId, amount, date, note }: ExpenseDraft) => ({
+    categoryId: activeMonth.categories.some((category) => category.id === categoryId)
+      ? categoryId
+      : activeMonth.categories[0]?.id ?? "",
+    amount: sanitizeNonNegativeAmount(amount),
+    date: date ?? (now === null ? "" : getDefaultExpenseDate(activeMonthKey, new Date(now))),
+    note,
+  });
+  const { categoryId: resolvedExpenseCategoryId, date: expenseDate } = toExpense(expenseDraft);
 
   // An amount that is typed but not above zero would log a $0 expense, so say so at the field.
   const amountInvalid = expenseDraft.amount.trim() !== "" && !(Number(expenseDraft.amount) > 0);
@@ -278,9 +282,8 @@ export function BudgetPlannerClient() {
       return;
     }
     setMonthDraft(null);
-    setEditingExpenseId(null);
     setConfirmReset(false);
-    setExpenseDraft(createEmptyExpenseDraft(activeMonth.categories[0]?.id ?? ""));
+    expenseForm.reset();
     selectMonth(nextMonthKey);
   }
 
@@ -291,8 +294,7 @@ export function BudgetPlannerClient() {
   function handleResetMonth() {
     clearMonth();
     setConfirmReset(false);
-    setEditingExpenseId(null);
-    setExpenseDraft(createEmptyExpenseDraft());
+    expenseForm.reset();
   }
 
   function handleAddCategory(event: FormEvent<HTMLFormElement>) {
@@ -304,45 +306,37 @@ export function BudgetPlannerClient() {
     setNewCategoryName("");
   }
 
-  function resetExpenseDraft() {
-    setEditingExpenseId(null);
-    setExpenseDraft(createEmptyExpenseDraft(activeMonth.categories[0]?.id ?? ""));
+  function closeExpenseForm() {
+    // Clearing the amount disables the submit button, which drops its focus, so
+    // the next expense starts back at Amount.
+    if (!expenseForm.close()) amountInputRef.current?.focus();
   }
 
   function handleExpenseSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!resolvedExpenseCategoryId || amountInvalid || dateOutsideMonth) return;
 
-    const payload = {
-      categoryId: resolvedExpenseCategoryId,
-      amount: sanitizeNonNegativeAmount(expenseDraft.amount),
-      date: expenseDate,
-      note: expenseDraft.note,
-    };
-
-    if (editingExpenseId) {
-      updateExpense(editingExpenseId, payload);
+    if (expenseForm.recordId) {
+      const latest = findExpense(expenseForm.recordId);
+      if (!latest) {
+        // Another tab deleted it. The typing stays, and the button now adds it as a new expense.
+        expenseForm.detach();
+        return;
+      }
+      updateExpense(latest.id, toExpense(mergeTyping(expenseForm, expenseToDraft(latest))));
     } else {
-      addExpense(payload);
+      addExpense(toExpense(expenseDraft));
     }
 
-    resetExpenseDraft();
-    // Clearing the amount disables the submit button, which drops its focus, so
-    // the next expense starts back at Amount with the category and date kept.
-    amountInputRef.current?.focus();
+    closeExpenseForm();
   }
 
   function handleEditExpense(expenseId: string) {
     const expense = findExpense(expenseId);
     if (!expense) return;
 
-    setEditingExpenseId(expenseId);
-    setExpenseDraft({
-      categoryId: expense.categoryId,
-      amount: String(expense.amount),
-      date: expense.date,
-      note: expense.note,
-    });
+    // flushSync so the field holds this amount before focus goes to it.
+    flushSync(() => expenseForm.open(expenseId, expenseToDraft(expense)));
     // On a phone the form sits a screen above the ledger row, so move there.
     amountInputRef.current?.focus();
   }
@@ -356,13 +350,12 @@ export function BudgetPlannerClient() {
             Give every dollar of the month an envelope before you spend it, then log expenses against the envelopes as
             they happen.
           </p>
-          {persistenceStatus === "memory-only" ? (
-            <p role="status" className="bp-storage">
-              Browser storage is unavailable, so changes last only while this tab is open.
-            </p>
-          ) : (
+          {persistenceStatus === "memory-only" ? null : (
             <p className="bp-storage">Saved in this browser, no account needed.</p>
           )}
+          <StorageNotice status={persistenceStatus} className="bp-storage">
+            Browser storage is unavailable, so changes last only while this tab is open.
+          </StorageNotice>
         </header>
 
         <p role="status" aria-live="polite" className="sr-only">
@@ -471,12 +464,14 @@ export function BudgetPlannerClient() {
               <Download size={16} aria-hidden="true" />
               Export CSV
             </button>
-            {/* One button asks and then confirms, so focus stays on it through both
-                steps, and Cancel hands focus back to it. */}
+            {/* Asking moves focus to Cancel, so a second Enter can't confirm, and Cancel hands it back. */}
             <button
               ref={resetButtonRef}
               type="button"
-              onClick={confirmReset ? handleResetMonth : () => setConfirmReset(true)}
+              onClick={(event) => {
+                if (!confirmReset) setConfirmReset(true);
+                else if (!isSecondPress(event)) handleResetMonth();
+              }}
               className="bp-link"
               data-danger={confirmReset || undefined}
             >
@@ -485,6 +480,7 @@ export function BudgetPlannerClient() {
             </button>
             {confirmReset ? (
               <button
+                autoFocus
                 type="button"
                 onClick={() => {
                   setConfirmReset(false);
@@ -514,9 +510,10 @@ export function BudgetPlannerClient() {
           </div>
 
           <ul className="bp-envelope-grid">
+            {/* A copied plan keeps its ids, so the month in the key stops a half-pressed Delete from crossing over. */}
             {envelopes.map((category) => (
               <Envelope
-                key={category.id}
+                key={`${activeMonthKey}-${category.id}`}
                 category={category}
                 onRename={renameCategory}
                 onBudget={updateCategoryBudget}
@@ -534,6 +531,9 @@ export function BudgetPlannerClient() {
                     aria-invalid={Boolean(duplicateCategory) || undefined}
                     aria-describedby={duplicateCategory ? "budget-envelope-name-error" : undefined}
                     type="text"
+                    required
+                    pattern=".*\S.*"
+                    title="Type the envelope's name"
                     value={newCategoryName}
                     onChange={(event) => setNewCategoryName(event.target.value)}
                     placeholder="Travel, gifts, pets"
@@ -556,7 +556,9 @@ export function BudgetPlannerClient() {
 
         <section className="bp-ledger" aria-labelledby={`${ids}-ledger`}>
           <div className="bp-section-head">
-            <h2 id={`${ids}-ledger`}>Expenses ledger</h2>
+            <h2 ref={ledgerHeadingRef} tabIndex={-1} id={`${ids}-ledger`}>
+              Expenses ledger
+            </h2>
             <p>
               {summary.expenseEntries.length} {summary.expenseEntries.length === 1 ? "entry" : "entries"}
             </p>
@@ -567,13 +569,23 @@ export function BudgetPlannerClient() {
               Add a category above before logging expenses.
             </p>
           ) : null}
+          {expenseForm.gone ? (
+            <p role="alert" className="bp-note">
+              This expense is no longer in the ledger, so the edit wasn’t saved. What you typed is still here to add as a
+              new one.
+            </p>
+          ) : null}
+          {expenseForm.heldLine ? <p className="bp-note">{expenseForm.heldLine}</p> : null}
+          <p role="status" className="sr-only">
+            {expenseStatus}
+          </p>
           <form onSubmit={handleExpenseSubmit} className="bp-expense-form">
             <label>
               <span className="bp-label">Category</span>
               <select
                 aria-label="Expense category"
                 value={resolvedExpenseCategoryId}
-                onChange={(event) => setExpenseDraft((current) => ({ ...current, categoryId: event.target.value }))}
+                onChange={(event) => expenseForm.patch({ categoryId: event.target.value })}
                 className="bp-field"
               >
                 {activeMonth.categories.map((category) => (
@@ -594,7 +606,7 @@ export function BudgetPlannerClient() {
                 min="0"
                 step="0.01"
                 value={expenseDraft.amount}
-                onChange={(event) => setExpenseDraft((current) => ({ ...current, amount: event.target.value }))}
+                onChange={(event) => expenseForm.patch({ amount: event.target.value })}
                 className="bp-field bp-num"
               />
               {amountInvalid ? (
@@ -613,7 +625,7 @@ export function BudgetPlannerClient() {
                 min={activeMonthKey ? `${activeMonthKey}-01` : undefined}
                 max={getBudgetMonthLastDate(activeMonthKey) || undefined}
                 value={expenseDate}
-                onChange={(event) => setExpenseDraft((current) => ({ ...current, date: event.target.value }))}
+                onChange={(event) => expenseForm.patch({ date: event.target.value })}
                 className="bp-field"
               />
               {dateOutsideMonth ? (
@@ -629,7 +641,7 @@ export function BudgetPlannerClient() {
                 type="text"
                 maxLength={140}
                 value={expenseDraft.note}
-                onChange={(event) => setExpenseDraft((current) => ({ ...current, note: event.target.value }))}
+                onChange={(event) => expenseForm.patch({ note: event.target.value })}
                 placeholder="Coffee, rent, groceries"
                 className="bp-field"
               />
@@ -637,16 +649,23 @@ export function BudgetPlannerClient() {
             <div className="bp-expense-actions">
               <button
                 type="submit"
+                onClick={ignoreSecondPress}
                 disabled={
                   !resolvedExpenseCategoryId || !expenseDraft.amount || amountInvalid || !expenseDate || dateOutsideMonth
                 }
                 className="bp-btn"
                 aria-describedby={activeMonth.categories.length === 0 ? "budget-expense-needs-category" : undefined}
               >
-                {editingExpenseId ? "Save expense" : "Add expense"}
+                {expenseForm.recordId ? "Save expense" : "Add expense"}
               </button>
-              {editingExpenseId ? (
-                <button type="button" onClick={resetExpenseDraft} className="bp-link">
+              {expenseForm.canCancel ? (
+                <button
+                  type="button"
+                  onClick={(event) => {
+                    if (!isSecondPress(event)) closeExpenseForm();
+                  }}
+                  className="bp-link"
+                >
                   Cancel
                 </button>
               ) : null}
@@ -677,15 +696,20 @@ export function BudgetPlannerClient() {
                 <tbody>
                   {register.map((row) => {
                     const displayNote = row.note || row.categoryName;
+                    // The cell that names the row is its header, which is the category when there is no note.
+                    const NoteCell = row.note ? "th" : "td";
+                    const CategoryCell = row.note ? "td" : "th";
                     return (
                       <tr key={row.id}>
                         <td data-label="Date" title={row.date}>
                           {formatExpenseDate(row.date)}
                         </td>
-                        <td data-label="Note" data-empty={row.note ? undefined : "true"}>
+                        <NoteCell scope={row.note ? "row" : undefined} data-label="Note" data-empty={row.note ? undefined : "true"}>
                           {row.note || "No note"}
-                        </td>
-                        <td data-label="Category">{row.categoryName}</td>
+                        </NoteCell>
+                        <CategoryCell scope={row.note ? undefined : "row"} data-label="Category">
+                          {row.categoryName}
+                        </CategoryCell>
                         <td data-label="Amount" data-align="end">
                           {formatDollars(row.amount)}
                         </td>
@@ -701,20 +725,17 @@ export function BudgetPlannerClient() {
                           >
                             Edit
                           </button>
-                          <button
-                            type="button"
-                            aria-label={`Delete ${displayNote} expense`}
-                            onClick={(event) => {
-                              focusNeighbour(event.currentTarget.closest("tr"), amountInputRef.current);
-                              removeExpense(row.id);
-                              if (editingExpenseId === row.id) {
-                                resetExpenseDraft();
-                              }
-                            }}
+                          <ConfirmRemove
+                            name={`${displayNote} expense`}
+                            label="Delete"
+                            keepLabel="Cancel"
                             className="bp-link"
-                          >
-                            Delete
-                          </button>
+                            emptyFocusRef={amountInputRef}
+                            onConfirm={() => {
+                              removeExpense(row.id);
+                              expenseForm.forget(row.id);
+                            }}
+                          />
                         </td>
                       </tr>
                     );

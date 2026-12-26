@@ -126,6 +126,13 @@
   grid-column: 1 / -1;
 }
 
+/* Two columns under 360px leave a date field too narrow for its year. */
+@media screen and (max-width: 22.4375em) {
+  .tp-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .tp-actions {
   display: flex;
   flex-wrap: wrap;
@@ -138,7 +145,7 @@
   justify-content: center;
 }
 
-.tp-root [data-armed] {
+.tp-root button:has(+ [data-keep]) {
   color: var(--c97-negative);
 }
 
@@ -160,7 +167,7 @@
   border-inline-start: 2px dashed var(--tp-rule);
 }
 
-@media screen and (min-width: 900px) {
+@media screen and (min-width: 56.25em) {
   .tp-first {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
@@ -201,6 +208,11 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+/* The trip's name, as the reader typed it. */
+.tp-trip-name .c97-kicker {
   overflow-wrap: anywhere;
 }
 
@@ -348,7 +360,7 @@
   min-width: 0;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .tp-itinerary {
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
     align-items: start;
@@ -492,7 +504,7 @@ button.tp-toggle:hover {
 
 /* An armed delete adds Confirm delete and Keep it, so the actions take a row
    of their own under the stop and the title keeps its width. */
-.tp-stop-actions:has([data-armed]) {
+.tp-stop-actions:has([data-keep]) {
   grid-column: 3 / -1;
   grid-row: 2;
 }
@@ -513,9 +525,9 @@ button.tp-toggle:hover {
  * Four across only while the days have the page's full width. From 1024px the
  * time grid takes its column and a quarter of what is left clips a date or a
  * time, and under 720px a quarter is too narrow as well, so both fall back to
- * the form's two columns.
+ * the form's own columns.
  */
-@media screen and (min-width: 720px) and (max-width: 1023px) {
+@media screen and (min-width: 45em) and (max-width: 63.9375em) {
   .tp-form-stop {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -531,7 +543,7 @@ button.tp-toggle:hover {
   }
 }
 
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .tp-stop {
     grid-template-columns: 44px minmax(0, 1fr) auto;
   }
@@ -558,7 +570,7 @@ button.tp-toggle:hover {
     grid-row: 2;
   }
 
-  .tp-stop-actions:has([data-armed]) {
+  .tp-stop-actions:has([data-keep]) {
     grid-column: 2 / -1;
     grid-row: 3;
   }
@@ -658,7 +670,7 @@ button.tp-toggle:hover {
   margin-bottom: var(--c97-sp-1);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .tp-grid-cue:not([data-many]) {
     display: none;
   }
@@ -702,7 +714,7 @@ button.tp-toggle:hover {
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .tp-journal {
     grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);
     align-items: start;
@@ -762,7 +774,7 @@ button.tp-toggle:hover {
   text-align: center;
 }
 
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .tp-postcard {
     grid-template-columns: minmax(0, 1fr);
   }

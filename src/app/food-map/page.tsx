@@ -7,7 +7,7 @@ export const metadata = constructMetadata({
   description:
     "A curated map of where to eat across ten cities, from Austin and New York to Tokyo, Copenhagen, and San Sebastián, filterable by city, curator, and cuisine.",
   canonicalUrl: "/food-map",
-  dateModified: "2026-10-25",
+  dateModified: "2026-12-25",
 });
 
 interface FoodMapPageProps {

@@ -14,6 +14,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useIsClient } from "@/hooks/useIsClient";
+import { ModernButton } from "@/components/ui/ModernButton";
 import { isValidSymbol } from "@/lib/investmentSymbol";
 import { getClientInvestmentsIndex } from "@/lib/investmentsClientData";
 import { isScoutQuery } from "@/lib/siteDiscoveries";
@@ -55,11 +56,15 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
   // Follows the prop during render and not from an effect, since an effect
   // would also run on mount and undo the early-typing recovery below.
   const [syncedValue, setSyncedValue] = useState(value);
+  // A pick made here comes back as the prop, and by then the field can hold newer typing.
+  const [sent, setSent] = useState<string | null>(null);
   if (value !== syncedValue) {
     setSyncedValue(value);
-    setInput(value);
+    setSent(null);
+    if (value !== sent) setInput(value);
   }
   const [index, setIndex] = useState<InvestmentsIndex | null>(null);
+  const [indexFailed, setIndexFailed] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
   const [dropdownStyle, setDropdownStyle] = useState<React.CSSProperties>({});
@@ -73,13 +78,14 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const loadIndex = useCallback(
+    () => getClientInvestmentsIndex().then(setIndex, () => setIndexFailed(true)),
+    []
+  );
+
   useEffect(() => {
-    getClientInvestmentsIndex()
-      .then((data) => {
-        setIndex(data);
-      })
-      .catch(() => null);
-  }, []);
+    void loadIndex();
+  }, [loadIndex]);
 
   // The server's box takes typing before React is ready, and React's next
   // render would put its own value back over it. defaultValue is what the
@@ -145,10 +151,30 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
   const shouldShowCuratedOnlyHint =
     hasInput && index !== null && !isSeededSymbol && suggestions.length === 0;
 
+  // Quiet until someone types, so a field nobody has touched says nothing.
+  const showMissingList =
+    hasInput && index === null && input !== value && !isScoutQuery(debouncedInput);
+
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset highlighted suggestion when the suggestion list changes
     setActiveIndex(suggestions.length > 0 ? 0 : -1);
   }, [suggestions]);
+
+  const activeOptionId =
+    showDropdown && activeIndex >= 0
+      ? `${searchId}-option-${suggestions[activeIndex]?.symbol}`
+      : undefined;
+
+  // Focus stays in the input, so the browser never scrolls to the active option.
+  // This moves the list alone. scrollIntoView could move the page too, since on
+  // the first focus the list sits in the page for a moment before it's placed.
+  useEffect(() => {
+    const option = activeOptionId ? document.getElementById(activeOptionId) : null;
+    const list = option?.closest("ul");
+    if (!option || !list) return;
+    const bottom = option.offsetTop + option.offsetHeight;
+    list.scrollTop = Math.min(option.offsetTop, Math.max(list.scrollTop, bottom - list.clientHeight));
+  }, [activeOptionId, suggestions, dropdownStyle.maxHeight]);
 
   const updateDropdownPosition = useCallback(() => {
     if (!inputRef.current) return;
@@ -189,33 +215,43 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
     };
   }, [showDropdown, updateDropdownPosition]);
 
-  function selectEntry(entry: InvestmentIndexEntry) {
-    setInput(entry.symbol);
+  function pick(symbol: string) {
+    setInput(symbol);
+    setSent(symbol);
     setShowDropdown(false);
-    onChange(entry.symbol);
+    onChange(symbol);
   }
 
   function submit(queryOverride?: string) {
     const candidate = (queryOverride ?? input).trim().toUpperCase();
+    // The list trails the field by a moment, so right after typing its rows answer older text.
+    const isListCurrent = input === debouncedInput;
     const highlightedSuggestion =
-      activeIndex >= 0 && activeIndex < suggestions.length ? suggestions[activeIndex] : null;
+      isListCurrent && activeIndex >= 0 && activeIndex < suggestions.length ? suggestions[activeIndex] : null;
     const exactCandidateEntry =
       entries.find((entry) => entry.symbol === candidate) ?? null;
 
     if (highlightedSuggestion) {
-      selectEntry(highlightedSuggestion);
+      pick(highlightedSuggestion.symbol);
       return;
     }
 
     if (!candidate || !isValidSymbol(candidate) || !exactCandidateEntry) {
       setInput(queryOverride ?? input);
-      setShowDropdown(false);
+      setShowDropdown(!isListCurrent);
       return;
     }
 
-    setInput(candidate);
-    setShowDropdown(false);
-    onChange(candidate);
+    pick(candidate);
+  }
+
+  // The button goes while the list loads, so focus waits in the field, where
+  // the suggestions open once it's there.
+  function retryIndex() {
+    setIndexFailed(false);
+    void loadIndex();
+    setShowDropdown(true);
+    inputRef.current?.focus();
   }
 
   // Leaving the field settles it, so it never shows a symbol the page isn't
@@ -228,9 +264,9 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
 
     const candidate = input.trim().toUpperCase();
     if (candidate !== value && entries.some((entry) => entry.symbol === candidate)) {
-      setInput(candidate);
-      onChange(candidate);
+      pick(candidate);
     } else {
+      setSent(null);
       setInput(value);
     }
   }
@@ -298,11 +334,7 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
           aria-label={label}
           aria-autocomplete="list"
           aria-controls={listboxId}
-          aria-activedescendant={
-            showDropdown && activeIndex >= 0
-              ? `${searchId}-option-${suggestions[activeIndex]?.symbol}`
-              : undefined
-          }
+          aria-activedescendant={activeOptionId}
           aria-expanded={showDropdown && suggestions.length > 0}
         />
       </div>
@@ -332,8 +364,13 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
                   aria-selected={indexPosition === activeIndex}
                   // Keeps focus in the input so its blur can't close the list before the click lands.
                   onMouseDown={(event) => event.preventDefault()}
-                  onClick={() => selectEntry(entry)}
-                  style={{ paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}
+                  onClick={() => pick(entry.symbol)}
+                  style={{
+                    paddingInline: "var(--c97-sp-1)",
+                    paddingBlock: "var(--c97-sp-1)",
+                    // The tint is at most 1.34 to 1 against the rest, so a bar marks it too.
+                    boxShadow: indexPosition === activeIndex ? "inset 3px 0 0 var(--c97-ink)" : undefined,
+                  }}
                   className={`flex min-h-[52px] w-full flex-col items-start justify-center text-left text-sm transition ${
                     indexPosition === activeIndex
                       ? "bg-[color-mix(in_srgb,var(--c97-accent)_14%,var(--c97-panel))] text-[var(--c97-ink)]"
@@ -373,6 +410,22 @@ export function StockSearch({ value, onChange, label = "Search stock symbol" }: 
           </span>
         </p>
       )}
+
+      <div role="status">
+        {showMissingList ? (
+          <div
+            className="flex flex-wrap items-center text-xs text-[var(--c97-ink-2)]"
+            style={{ gap: "var(--c97-sp-1)", marginTop: "var(--c97-sp-0)" }}
+          >
+            <span>{indexFailed ? "The symbol list didn't load." : "Loading the symbol list…"}</span>
+            {indexFailed ? (
+              <ModernButton type="button" variant="outline" size="sm" onClick={retryIndex}>
+                Try again
+              </ModernButton>
+            ) : null}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

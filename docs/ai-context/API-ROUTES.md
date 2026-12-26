@@ -2,7 +2,7 @@
 
 Current API route map.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -12,7 +12,7 @@ Current API route map.
 |---------|---------|---------|
 | `/api/data-revisions` | GET | Uncached (`no-store`) revision and freshness ledger used to verify production publication |
 | `/api/bay-area-transit/stations/[stationId]` | GET | BART per-station departure board, refreshed at request time with the committed snapshot as fallback |
-| `/api/bay-area-transit/summary` | GET | BART lines and stations, plus advisories, elevator status, and the count of trains tracked, with the last three read from BART at request time and the committed snapshot as fallback |
+| `/api/bay-area-transit/summary` | GET | BART lines and stations, plus advisories, elevator status, and a count of the departures on every station board (`trainsTracked`, where one train counts once per board), with the last three read from BART at request time and the committed snapshot as fallback |
 | `/api/earthquake-pulse/summary` | GET | USGS earthquake summary with embedded detail payloads, refreshed at request time with the committed snapshot as fallback |
 | `/api/fantasy-data` | GET | Snapshot-backed redraft rankings read from `public/data/fantasy/{ppr,half_ppr,standard}.json`, one file per scoring format |
 | `/api/formula-1/meetings/[meetingId]` | GET | Snapshot-backed Formula 1 meeting detail payload |

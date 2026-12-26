@@ -4,9 +4,9 @@ Investment data pipeline using defeatbeta-api.
 Reads symbols from scripts/investments_symbols.txt, fetches financial data,
 and writes raw per-ticker JSON files to data/investments-raw/{SYMBOL}/
 before the snapshot builder compacts them into snapshot.json artifacts under
-public/data/investments/{SYMBOL}/. Only the compacted snapshots and the
-index are deployed; the raw files stay out of public/ so they never ship
-with the site.
+public/data/investments/{SYMBOL}/. Only the index, the compacted snapshots,
+and the prices.json files are deployed; the raw files stay out of public/ so
+they never ship with the site.
 
 Usage:
     .venv/bin/python3 scripts/fetch_investments_data.py
@@ -60,7 +60,7 @@ COMPANY_NAMES_FILE = PROJECT_ROOT / "src" / "data" / "investmentCompanyNames.jso
 # Raw per-section fetch output. Script-only input for the snapshot builder —
 # intentionally outside public/ so it is never deployed (~300 MB).
 OUTPUT_DIR = PROJECT_ROOT / "data" / "investments-raw"
-# Deployed artifacts: index.json + per-symbol snapshot.json live here.
+# Deployed artifacts: index.json + per-symbol snapshot.json and prices.json live here.
 PUBLIC_DIR = PROJECT_ROOT / "public" / "data" / "investments"
 
 

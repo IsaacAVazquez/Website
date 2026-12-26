@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, X } from "lucide-react";
-import { startTransition, useCallback, useEffect, useMemo, useOptimistic, useRef, useState } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useMemo, useOptimistic, useRef, useState } from "react";
 
 import { DeferredCompareTray } from "@/components/fantasy/DeferredCompareTray";
 import { DeferredPlayerDetailDrawer } from "@/components/fantasy/DeferredPlayerDetailDrawer";
@@ -18,8 +18,12 @@ import { positionClass } from "@/components/fantasy/positionClass";
 import { scrollChildIntoViewX } from "@/components/fantasy/scrollChildIntoViewX";
 import { SeasonalScopeNote } from "@/components/fantasy/SeasonalScopeNote";
 import "@/components/fantasy/fantasy-bestball.css";
+// The drawer and tray load late and bring this sheet with them. React holds every change until a
+// sheet is in, typed letters too, so it comes with the page.
+import "@/components/fantasy/fantasy-overlays.css";
 import { useBestBallSnapshot } from "@/hooks/useBestBallSnapshot";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useIsClient } from "@/hooks/useIsClient";
 import {
   getBestBallConsensusIssue,
   getBestBallModelSourceIssue,
@@ -41,8 +45,17 @@ import {
   type BestBallSearchState,
 } from "./best-ball-state";
 
+type BestBallDates = Pick<
+  BestBallSnapshot,
+  "season" | "generatedAt" | "rankingSource" | "superflexSource" | "adpSource"
+>;
+
+/** The published board's dates, with the last refresh standing in for today on the server. */
+export type PublishedBestBallDates = BestBallDates & { refreshedAt: string };
+
 interface BestBallClientProps {
   initialState: BestBallSearchState;
+  published?: PublishedBestBallDates | null;
 }
 
 interface ContestCopy {
@@ -250,8 +263,9 @@ function nameWith(provider: string, word: string): string {
 }
 
 function getFreshnessWarning(
-  snapshot: BestBallSnapshot | null,
-  contest: BestBallContestId
+  snapshot: BestBallDates | null,
+  contest: BestBallContestId,
+  now?: Date
 ): string | null {
   if (!snapshot) return null;
   const rankingAsOf =
@@ -261,14 +275,14 @@ function getFreshnessWarning(
     rankingAsOf,
     ...(hasSupportedBestBallAdp(contest) ? [snapshot.adpSource?.asOf] : []),
   ];
-  const stale = checks.some((value) => getSnapshotStaleness(value) === "stale");
+  const stale = checks.some((value) => getSnapshotStaleness(value, now) === "stale");
   if (!stale) return null;
 
   // The four-day band still trips in season, and it should, because the
   // sources are dated. But "refresh window" and "live room" are August words:
   // the market closed at kickoff and the builder keeps the snapshot frozen
   // from Week 1, so the note names the dates and what stays paused instead.
-  if (getNflRegularSeasonWeek(snapshot.season) >= 1) {
+  if (getNflRegularSeasonWeek(snapshot.season, now) >= 1) {
     const adpDate =
       hasSupportedBestBallAdp(contest) && snapshot.adpSource
         ? ` and the ${snapshot.adpSource.provider.split(" ")[0]} ADP ${formatDate(snapshot.adpSource.asOf)}`
@@ -517,13 +531,16 @@ function BestBallPlayerRow({
   );
 }
 
-export function BestBallClient({ initialState }: BestBallClientProps) {
+export function BestBallClient({ initialState, published = null }: BestBallClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { snapshot, isLoading, error, retry } = useBestBallSnapshot();
+  const isHydrated = useIsClient();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [detailPlayer, setDetailPlayer] = useState<RankedBestBallPlayer | null>(null);
   const [searchQuery, setSearchQuery] = useState(initialState.query);
+  // The search this page last asked the address for, or took from it.
+  const addressQueryRef = useRef(initialState.query);
   const [guidanceOpen, setGuidanceOpen] = useState(false);
   const contestRef = useRef<HTMLDivElement>(null);
   const boardRef = useRef<HTMLDivElement>(null);
@@ -636,6 +653,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
     // The typed query is the live one, so a contest or position tap carries it
     // along instead of reverting the field to whatever the URL last recorded.
     const next = { ...routeState, query: normalizeBestBallQuery(searchQuery), ...patch };
+    addressQueryRef.current = next.query;
     startTransition(() => {
       setOptimisticRouteState(next);
       router.replace(buildBestBallHref(next, searchParams), { scroll: false });
@@ -656,29 +674,29 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
     setVisibleCount(PAGE_SIZE);
   }, [routeState.contest, routeState.position, searchQuery]);
 
-  // Only adopt the URL's query when it genuinely differs from what is typed.
-  // The URL form is trimmed, so comparing raw values made a trailing space
-  // vanish from under the cursor once the URL write was debounced.
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser Back/Forward can replace the URL-backed query
-    setSearchQuery((current) =>
-      normalizeBestBallQuery(current) === canonicalState.query ? current : canonicalState.query
-    );
-  }, [canonicalState.query]);
+  // The next two are layout effects, so no letter or press can fall between a render and its check.
+  useLayoutEffect(() => {
+    // A search this page wrote can reach the address after more typing or Clear search,
+    // so the field keeps its own text. Any other came from Back, Forward, or a link.
+    if (canonicalState.query === addressQueryRef.current) return;
+    addressQueryRef.current = canonicalState.query;
+    setSearchQuery(canonicalState.query);
+  }, [canonicalState]);
 
   // Every keystroke used to fire router.replace, which meant one round trip per
   // character and a trimmed value read straight back into the field. The board
   // filters on searchQuery, so only the shareable URL waits.
   const debouncedQuery = useDebounce(searchQuery, 200);
-  useEffect(() => {
-    // Push the normalized form, so the value written to the URL is the value
-    // read back out of it and the effect settles after one replace.
+  useLayoutEffect(() => {
+    // Still typing, or cleared since.
+    if (debouncedQuery !== searchQuery) return;
     const nextQuery = normalizeBestBallQuery(debouncedQuery);
-    if (nextQuery === routeState.query) return;
+    if (nextQuery === addressQueryRef.current) return;
     updateRouteState({ query: nextQuery });
-    // updateRouteState is recreated every render; the query is the real trigger.
+    // The settled query is the only trigger. Reacting to the address as well would write the old
+    // query over one that Back brings. updateRouteState is recreated every render and only read.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedQuery, routeState.query]);
+  }, [debouncedQuery, searchQuery]);
 
   // On a phone the contest switch scrolls sideways, so the pressed contest is
   // brought into view when the page opens on it and whenever it changes.
@@ -736,7 +754,13 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
   }, [filterKey]);
 
   const trackerHref = `/fantasy-football/best-ball/draft-tracker?contest=${routeState.contest}`;
-  const freshnessWarning = getFreshnessWarning(snapshot, routeState.contest);
+  // Until the board loads, its dates come from the page. So the notices and the head line are in the
+  // first paint, and nothing under them moves when the board lands.
+  // ponytail: this page's HTML is cached and must not read the clock, so until it hydrates the last
+  // refresh stands in for today. A notice that starts after that refresh appears at hydration.
+  const dated = snapshot ?? published;
+  const today = isHydrated || !published ? undefined : new Date(published.refreshedAt);
+  const freshnessWarning = getFreshnessWarning(dated, routeState.contest, today);
   // The provider's self-consistency test on the PPR consensus. Every lens
   // prints that column, Superflex included, so the note shows on every lens.
   const consensusIssue = snapshot ? getBestBallConsensusIssue(snapshot) : null;
@@ -746,7 +770,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
 
   // A best ball board is a preseason artifact by construction. Once the season is
   // under way, say so instead of serving August ranks with no date on them.
-  const seasonalWeek = getNflRegularSeasonWeek(snapshot?.season ?? 0);
+  const seasonalWeek = getNflRegularSeasonWeek(dated?.season ?? 0, today);
 
   // The drawer's market sentence is pick advice ("Take him on schedule"), so it
   // prints only while this board would stand behind a pick: every source the
@@ -759,28 +783,28 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
 
   // The head carries only the brand word ("Underdog ADP via Hayden Winks" → "Underdog");
   // the full provider names stay linked in the line under the board. The first
-  // part is there before the snapshot is, so the line holds its place.
+  // part is there before the dates are, so the line holds its place.
   const freshnessParts: FreshnessPart[] = [
     { label: `${CONTESTS.length} contest lenses` },
-    ...(snapshot
+    ...(dated
       ? [
-          { label: String(snapshot.season) },
+          { label: String(dated.season) },
           // A stale ADP is withheld from every row, so the head says so in the rankings board's words.
-          ...(snapshot.adpSource
+          ...(dated.adpSource
             ? [
-                getSnapshotStaleness(snapshot.adpSource.asOf) === "stale"
+                getSnapshotStaleness(dated.adpSource.asOf, today) === "stale"
                   ? { label: "ADP stale", tone: "warning" as const }
-                  : { label: `${snapshot.adpSource.provider.split(" ")[0]} ADP ${formatDate(snapshot.adpSource.asOf, false)}` },
+                  : { label: `${dated.adpSource.provider.split(" ")[0]} ADP ${formatDate(dated.adpSource.asOf, false)}` },
               ]
             : []),
           // Superflex orders on its own consensus, so its head names that one's date,
           // the same date its frozen sentence gives.
-          routeState.contest === "superflex" && snapshot.superflexSource
+          routeState.contest === "superflex" && dated.superflexSource
             ? {
-                label: `${snapshot.superflexSource.provider.split(" ")[0]} Superflex consensus ${formatDate(snapshot.superflexSource.asOf, false)}`,
+                label: `${dated.superflexSource.provider.split(" ")[0]} Superflex consensus ${formatDate(dated.superflexSource.asOf, false)}`,
               }
             : {
-                label: `${snapshot.rankingSource.provider.split(" ")[0]} consensus ${formatDate(snapshot.rankingSource.asOf ?? snapshot.generatedAt, false)}`,
+                label: `${dated.rankingSource.provider.split(" ")[0]} consensus ${formatDate(dated.rankingSource.asOf ?? dated.generatedAt, false)}`,
               },
         ]
       : []),
@@ -866,7 +890,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
                   {seasonalWeek >= 1 || freshnessWarning ? (
                     <div className="ffb-bb-pair">
                       {seasonalWeek >= 1 ? (
-                        <SeasonalScopeNote season={snapshot?.season ?? 0} week={seasonalWeek}>
+                        <SeasonalScopeNote season={dated?.season ?? 0} week={seasonalWeek}>
                           Best ball is drafted before the season and scored through it, so this board
                           describes a market that closed at kickoff. Rankings and ADP here are the
                           preseason readings your drafts were made against, kept for reference rather
@@ -919,7 +943,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
                   ].map((cell) => (
                     <div
                       key={cell.label}
-                      className={`ffb-bb-note${guidanceOpen ? "" : cell.guidance === "phone" ? " hidden md:block" : " hidden min-[1200px]:block"}`}
+                      className={`ffb-bb-note${guidanceOpen ? "" : cell.guidance === "phone" ? " hidden md:block" : " hidden min-[75rem]:block"}`}
                     >
                       <dt className="ffb-label ffb-muted">{cell.label}</dt>
                       <dd>{cell.body}</dd>
@@ -928,7 +952,7 @@ export function BestBallClient({ initialState }: BestBallClientProps) {
                 </dl>
                 <button
                   type="button"
-                  className="ffb-btn ffb-bb-guide self-start min-[1200px]:hidden"
+                  className="ffb-btn ffb-bb-guide self-start min-[75rem]:hidden"
                   aria-expanded={guidanceOpen}
                   onClick={() => setGuidanceOpen((current) => !current)}
                 >

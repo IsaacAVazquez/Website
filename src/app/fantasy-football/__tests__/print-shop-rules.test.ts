@@ -115,7 +115,7 @@ it("reads a selector's first compound the way the area sheet rule needs", () => 
   expect(startsOnOwnClass(".ffb-dt-bar", "ffb-rk-")).toBe(false);
   expect(startsOnOwnClass(".ffb-rootless", "ffb-rk-")).toBe(false);
   expect(
-    selectorsOf("/* .x {} */ @media (min-width: 1px) { .a, .b > .c { top: 0; } } @keyframes k { from { top: 0; } }"),
+    selectorsOf("/* .x {} */ @media (min-width: 0.0625em) { .a, .b > .c { top: 0; } } @keyframes k { from { top: 0; } }"),
   ).toEqual([".a", ".b > .c"]);
 });
 

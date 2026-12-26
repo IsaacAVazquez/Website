@@ -237,7 +237,7 @@ describe("BestBallDraftTrackerClient", () => {
 
       // Logged, his sticker prints the position alone, since its rank is the withheld consensus's.
       fireEvent.click(within(dialog).getByRole("button", { name: /Log this pick/ }));
-      const sticker = await screen.findByRole("button", { name: "Undo back to pick 1 (Jahmyr Gibbs)" });
+      const sticker = await screen.findByRole("button", { name: /, undo back to pick 1 \(Jahmyr Gibbs\)$/ });
       expect(sticker).toHaveTextContent(/RB · DET/);
       expect(sticker).not.toHaveTextContent(/RB\d/);
     }
@@ -329,7 +329,7 @@ describe("BestBallDraftTrackerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Draft Puka Nacua at pick 3" }));
 
     fireEvent.click(
-      screen.getByRole("button", { name: "Undo back to pick 2 (Bijan Robinson)" })
+      screen.getByRole("button", { name: /, undo back to pick 2 \(Bijan Robinson\)$/ })
     );
     expect(screen.getByRole("heading", { name: "Slot 2 is on the clock" })).toBeVisible();
 
@@ -624,7 +624,7 @@ describe("BestBallDraftTrackerClient", () => {
     const query = { matches: false, addEventListener: (_: string, fn: () => void) => listeners.push(fn), removeEventListener: jest.fn() };
     const original = window.matchMedia;
     window.matchMedia = jest.fn().mockImplementation((media: string) =>
-      media === "(min-width: 1200px)" ? query : original(media)
+      media === "(min-width: 75em)" ? query : original(media)
     );
     render(<BestBallDraftTrackerClient initialContest="bbm-vii" />);
     fireEvent.click(await screen.findByRole("button", { name: "Open draft room from slot 1" }));
@@ -724,7 +724,7 @@ describe("BestBallDraftTrackerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Draft Bijan Robinson at pick 2" }));
 
     // The sticker leaves with the pick it undoes back to.
-    const sticker = screen.getByRole("button", { name: "Undo back to pick 2 (Bijan Robinson)" });
+    const sticker = screen.getByRole("button", { name: /, undo back to pick 2 \(Bijan Robinson\)$/ });
     sticker.focus();
     fireEvent.click(sticker);
     expect(screen.getByRole("heading", { name: "Slot 2 is on the clock" })).toHaveFocus();

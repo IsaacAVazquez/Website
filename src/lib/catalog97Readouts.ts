@@ -3,6 +3,7 @@ import path from "path";
 import { getPremierLeagueSummary } from "@/lib/premierLeagueSnapshot";
 import { getLaLigaSummarySnapshot } from "@/lib/laLigaSnapshot";
 import { getTransitSummary } from "@/lib/bayAreaTransitSnapshot";
+import { bayAreaTransitSnapshot } from "@/data/bayAreaTransitSnapshot";
 import { getSpaceXSnapshot } from "@/lib/spacexSnapshot";
 import { getFormula1Summary } from "@/lib/formula1Snapshot";
 import { sep } from "@/lib/date-formatters";
@@ -183,10 +184,13 @@ async function readTransit(): Promise<FigureReadout | null> {
   // BART stamps its feed as "09/23/2026 10:25:33 AM PDT"; the snapshot's own
   // generatedAt is the fallback when that does not parse.
   const feedAt = validDate(system.feedTime)?.toISOString() ?? system.generatedAt;
+  // One train is on the board of every station ahead of it, so this counts departures.
+  const boards = Object.keys(bayAreaTransitSnapshot.stationBoards).length;
+  const departures = `${plural(heroStats.trainsTracked, "departure", "departures")} on ${plural(boards, "board", "boards")}`;
   return {
-    cardLine: `${heroStats.trainsTracked} trains tracked · feed ${formatPtTime(feedAt)}`,
+    cardLine: `${departures} · feed ${formatPtTime(feedAt)}`,
     label: `BART · Feed ${formatPtTime(feedAt)}`,
-    figure: `${heroStats.trainsTracked} trains tracked`,
+    figure: departures,
     detail: `${plural(heroStats.activeAdvisories, "service advisory", "service advisories")} and ${plural(heroStats.elevatorOutages, "elevator outage", "elevator outages")} across ${heroStats.stationCount} stations.`,
     source: "api.bart.gov",
     pulledAt: system.generatedAt,

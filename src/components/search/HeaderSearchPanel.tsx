@@ -18,6 +18,9 @@ interface HeaderSearchPanelProps {
 
 const RESULT_LIMIT = 6;
 
+/** The panel cuts off anything past its edge, so its controls draw the focus ring inside themselves. */
+const RING_INSIDE = { outlineOffset: "-3px" };
+
 const STATUS_STYLE = {
   padding: "var(--c97-sp-3) var(--c97-sp-2)",
   color: "var(--c97-ink-2)",
@@ -27,7 +30,7 @@ const STATUS_STYLE = {
  * The in-header search dropdown. Typing runs a debounced query against
  * /api/search and shows the top results inline; Enter (or "View all results")
  * hands off to the dedicated /search page, which remains the full-results
- * fallback. Opened by the header's search buttons and the ⌘K / "/" shortcuts.
+ * fallback. Opened by the header's Search button, Ctrl+K, and Cmd+K.
  */
 export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
   const router = useRouter();
@@ -85,6 +88,15 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
     [hasQuery, query]
   );
 
+  // Closing puts the page back where it was, so picking the page that is already open goes to its top.
+  const closeOn = useCallback(
+    (url: string) => {
+      onClose();
+      if (url.split("?")[0] === window.location.pathname) window.scrollTo({ top: 0, behavior: "instant" });
+    },
+    [onClose]
+  );
+
   const goToAllResults = useCallback(() => {
     trackNavigationClick({
       link_text: "View all results",
@@ -93,8 +105,8 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
       nav_location: "header_search_view_all",
     });
     router.push(allResultsHref);
-    onClose();
-  }, [allResultsHref, onClose, router]);
+    closeOn(allResultsHref);
+  }, [allResultsHref, closeOn, router]);
 
   const goToResult = useCallback(
     (result: SearchResult) => {
@@ -104,9 +116,9 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
         nav_location: "header_search_result",
       });
       router.push(result.url);
-      onClose();
+      closeOn(result.url);
     },
-    [onClose, router]
+    [closeOn, router]
   );
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -119,16 +131,22 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
     setLoading(Boolean(next.trim()));
   };
 
+  // Focus stays in the input, so the browser never scrolls to the option itself.
+  const moveTo = (index: number) => {
+    setActiveIndex(index);
+    document.getElementById(`${listboxId}-option-${index}`)?.scrollIntoView({ block: "nearest" });
+  };
+
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
-      setActiveIndex((current) => (results.length ? (current + 1) % results.length : -1));
+      moveTo(results.length ? (activeIndex + 1) % results.length : -1);
       return;
     }
     if (event.key === "ArrowUp") {
       event.preventDefault();
       // From nothing selected (-1), Up goes to the last result.
-      setActiveIndex((current) => (current <= 0 ? results.length : current) - 1);
+      moveTo((activeIndex <= 0 ? results.length : activeIndex) - 1);
       return;
     }
     if (event.key === "Enter") {
@@ -187,14 +205,21 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
               aria-autocomplete="list"
               autoComplete="off"
               className="min-h-[48px] w-full bg-transparent text-base outline-none placeholder:text-[var(--c97-ink-2)]"
-              style={{ color: "var(--c97-ink)", paddingBlock: "var(--c97-sp-2)" }}
+              style={{
+                ...RING_INSIDE,
+                color: "var(--c97-ink)",
+                paddingBlock: "var(--c97-sp-2)",
+                // Room for the ring beside the text, which stays where it was.
+                paddingInline: "var(--c97-sp-0)",
+                marginInline: "calc(-1 * var(--c97-sp-0))",
+              }}
             />
             <button
               type="button"
               onClick={onClose}
               aria-label="Close search"
               className="inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors hover:bg-[var(--c97-field)]"
-              style={{ color: "var(--c97-ink-2)" }}
+              style={{ ...RING_INSIDE, color: "var(--c97-ink-2)" }}
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -217,7 +242,7 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
               )}
 
               {hasQuery && !loading && !error && results.length === 0 && (
-                <p className="text-sm" style={STATUS_STYLE}>
+                <p className="text-sm" style={{ ...STATUS_STYLE, overflowWrap: "anywhere" }}>
                   No results for “{debouncedQuery}”.
                 </p>
               )}
@@ -253,19 +278,26 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
                           nav_location: "header_search_result",
                         });
                         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0) {
-                          onClose();
+                          closeOn(result.url);
                         }
                       }}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      className="flex min-h-touch items-center transition-colors"
+                      // When the arrow keys scroll the list under a resting pointer,
+                      // every engine fires an enter there and Safari's fires a move
+                      // too, so only a pointer that has really moved picks.
+                      onMouseMove={(event) => {
+                        if (event.movementX || event.movementY) setActiveIndex(index);
+                      }}
+                      // With larger text on a phone the title takes the line under the type.
+                      className="flex min-h-touch items-center transition-colors max-[19.99em]:flex-wrap"
                       style={{
                         gap: "var(--c97-sp-2)",
                         padding: "var(--c97-sp-1) var(--c97-sp-2)",
                         background: index === activeIndex ? "var(--c97-accent-soft)" : undefined,
+                        boxShadow: index === activeIndex ? "inset 3px 0 0 var(--c97-ink)" : undefined,
                       }}
                     >
                       <span className="c97-chip shrink-0">{SEARCH_TYPE_LABELS[result.type]}</span>
-                      <span className="min-w-0 flex-1">
+                      <span className="min-w-0 flex-1 max-[19.99em]:basis-full">
                         <span className="block truncate text-sm font-semibold" style={{ color: "var(--c97-ink)" }}>
                           {result.title}
                         </span>
@@ -286,7 +318,12 @@ export function HeaderSearchPanel({ onClose }: HeaderSearchPanelProps) {
                 type="button"
                 onClick={goToAllResults}
                 className="flex w-full items-center justify-between border-t text-sm font-semibold transition-colors hover:bg-[var(--c97-field)]"
-                style={{ borderColor: "var(--c97-rule)", color: "var(--c97-ink)", padding: "var(--c97-sp-2)" }}
+                style={{
+                  ...RING_INSIDE,
+                  borderColor: "var(--c97-rule)",
+                  color: "var(--c97-ink)",
+                  padding: "var(--c97-sp-2)",
+                }}
               >
                 <span>View all results{total > results.length ? ` (${total})` : ""}</span>
                 <span className="c97-arrow" aria-hidden="true">→</span>

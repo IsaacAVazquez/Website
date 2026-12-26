@@ -253,6 +253,84 @@ describe("useMockDraftState", () => {
     expect(second.result.current.state.picks.map((p) => p.player.id)).toEqual(savedPickIds);
   });
 
+  it("follows a pick another tab saved, and the next pick here keeps it", async () => {
+    const board = makeBoard();
+    const { result } = renderHook(() => useMockDraftState(board, "PPR"));
+    act(() => result.current.startDraft(SETTINGS, SEED));
+    const key = getMockDraftStorageKey();
+    const opened = localStorage.getItem(key) as string;
+
+    // The other tab drafts, and this one is put back to where it was before it hears about it.
+    act(() => {
+      result.current.makeUserPick(result.current.availablePlayers[0]);
+    });
+    const theirs = localStorage.getItem(key) as string;
+    const otherTabSaves = (value: string) =>
+      act(() => {
+        localStorage.setItem(key, value);
+        window.dispatchEvent(new StorageEvent("storage", { key, newValue: value }));
+      });
+    otherTabSaves(opened);
+    expect(result.current.currentPick).toBe(3);
+    otherTabSaves(theirs);
+    expect(result.current.currentPick).toBe(18);
+
+    act(() => {
+      result.current.makeUserPick(result.current.availablePlayers[0]);
+    });
+    const saved = JSON.parse(localStorage.getItem(key) as string);
+    expect(saved.picks.slice(0, 17)).toEqual(JSON.parse(theirs).picks);
+    expect(saved.picks).toHaveLength(22);
+  });
+
+  it("leaves another tab's save alone when this board cannot open it", async () => {
+    const board = makeBoard();
+    const { result } = renderHook(() => useMockDraftState(board, "PPR"));
+    act(() => result.current.startDraft(SETTINGS, SEED));
+    const key = getMockDraftStorageKey();
+    const theirs = JSON.stringify({
+      version: 1,
+      status: "on-clock",
+      settings: SETTINGS,
+      seed: SEED,
+      picks: [{ pickNumber: 1, teamNumber: 1, playerId: "ghost-1" }],
+    });
+    act(() => {
+      localStorage.setItem(key, theirs);
+      window.dispatchEvent(new StorageEvent("storage", { key, newValue: theirs }));
+    });
+
+    expect(localStorage.getItem(key)).toBe(theirs);
+    expect(result.current.currentPick).toBe(3);
+  });
+
+  it("takes nothing back while another tab's room waits for its own board", () => {
+    const { result } = renderHook(() => useMockDraftState(makeBoard(), "PPR"));
+    act(() => result.current.startDraft(SETTINGS, SEED));
+    act(() => {
+      result.current.makeUserPick(result.current.availablePlayers[0]);
+    });
+    const key = getMockDraftStorageKey();
+    const theirs = JSON.stringify({
+      version: 1,
+      status: "on-clock",
+      settings: { ...SETTINGS, userTeam: 1, scoringFormat: "STANDARD" },
+      seed: SEED,
+      picks: [],
+    });
+    act(() => {
+      localStorage.setItem(key, theirs);
+      window.dispatchEvent(new StorageEvent("storage", { key, newValue: theirs }));
+    });
+
+    let undone = true;
+    act(() => {
+      undone = result.current.undoUserPick();
+    });
+    expect(undone).toBe(false);
+    expect(localStorage.getItem(key)).toBe(theirs);
+  });
+
   it("defers resuming a saved room until the board scoring matches", async () => {
     const board = makeBoard();
     const saved = renderHook(() => useMockDraftState(board, "STANDARD"));

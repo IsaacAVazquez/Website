@@ -7,5 +7,5 @@ export const metadata = constructMetadata({
   description:
     "I'm a second-year Berkeley Haas MBA moving into product. I spent six years in campaign data and QA, and summer 2026 on Juno's MBA growth team.",
   canonicalUrl: "/",
-  dateModified: "2026-10-21",
+  dateModified: "2026-12-25",
 });

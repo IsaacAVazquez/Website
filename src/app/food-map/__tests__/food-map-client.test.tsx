@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { FoodMapClient } from "../food-map-client";
 
 let currentSearchParams = new URLSearchParams();
@@ -20,6 +20,7 @@ jest.mock("../food-map-leaflet", () => ({
 // The real map component, run against a stand-in Leaflet that records the options it is given.
 const mapOptions: Record<string, unknown>[] = [];
 const markerOptions: Record<string, unknown>[] = [];
+const iconOptions: Record<string, unknown>[] = [];
 jest.mock("@/lib/leaflet", () => {
   const chain = () => {
     const node: Record<string, jest.Mock> = {};
@@ -35,7 +36,7 @@ jest.mock("@/lib/leaflet", () => {
         map: (_el: HTMLElement, options: Record<string, unknown>) => (mapOptions.push(options), chain()),
         tileLayer: chain,
         layerGroup: chain,
-        divIcon: () => ({}),
+        divIcon: (options: Record<string, unknown>) => (iconOptions.push(options), {}),
         marker: (_at: unknown, options: Record<string, unknown>) => (markerOptions.push(options), chain()),
       }),
   };
@@ -45,11 +46,15 @@ describe("FoodMapLeaflet", () => {
   it("keeps pins out of the Tab order and leaves one-finger swipes to the page on touch", async () => {
     const { FoodMapLeaflet } = jest.requireActual("../food-map-leaflet");
     (window.matchMedia as jest.Mock).mockImplementationOnce((query: string) => ({ matches: query === "(pointer: coarse)" }));
-    const spot = { id: "a", name: "A", coords: [30, -97], cuisine: "bbq", curators: [] };
+    const spot = { id: "a", name: "A", coords: [30, -97], cuisine: "barbecue", curators: ["isaac", "google"] };
     render(<FoodMapLeaflet spots={[spot]} activeSpotId={null} onSelectSpot={() => {}} center={[30, -97]} zoom={12} />);
     await waitFor(() => expect(markerOptions).toHaveLength(1));
     expect(mapOptions[0]).toEqual(expect.objectContaining({ scrollWheelZoom: false, dragging: false }));
-    expect(markerOptions[0]).toEqual(expect.objectContaining({ keyboard: false, title: "A" }));
+    expect(markerOptions[0]).toEqual(
+      expect.objectContaining({ keyboard: false, title: "A (Isaac's Picks · Top Rated on Google)" })
+    );
+    // The first curator's initial and colour, so the colour is never the only sign.
+    expect(iconOptions[0].html).toMatch(/--fm-accent:var\(--c97-chart-2\)">I<\/span>/);
   });
 });
 
@@ -74,10 +79,21 @@ describe("FoodMapClient", () => {
     expect(screen.getByText(/Showing 12 of 12 in Austin/i)).toBeVisible();
     expect(screen.getByText(/Reviewed 2026-04-28/i)).toBeVisible();
     expect(
-      screen.getByText(/Pins are colored by who recommends them\./i)
+      screen.getByText(/Pins are colored by who recommends them and carry the same curator's initial\./i)
     ).toBeVisible();
     // "Anthony Bourdain" appears both as a filter chip and in the legend.
     expect(screen.getAllByText(/Anthony Bourdain/i).length).toBeGreaterThan(0);
+  });
+
+  it("names who recommends a stop on its ticket, and prints each curator's initial in the key", () => {
+    render(<FoodMapClient />);
+    expect(screen.getByRole("button", { name: /franklin barbecue.*Isaac's Picks · Top Rated on Google/i })).toBeVisible();
+    const key = within(screen.getByRole("group", { name: "Curator" })).getAllByRole("button");
+    expect(key.map((button) => button.textContent)).toEqual([
+      "BAnthony Bourdain",
+      "IIsaac's Picks",
+      "GTop Rated on Google",
+    ]);
   });
 
   it("switches the city into the URL", () => {
@@ -200,7 +216,8 @@ describe("FoodMapClient", () => {
   it("toggles a curator chip into the URL", () => {
     render(<FoodMapClient />);
 
-    fireEvent.click(screen.getByRole("button", { name: /anthony bourdain/i }));
+    // The tickets carry the curators' names too, so this asks for the filter's button.
+    fireEvent.click(screen.getByRole("button", { name: "Anthony Bourdain" }));
 
     expect(replaceState).toHaveBeenCalledWith(null, "", "/food-map?curator=bourdain");
   });
@@ -210,6 +227,28 @@ describe("FoodMapClient", () => {
     render(<FoodMapClient />);
 
     expect(replaceState).toHaveBeenCalledWith(null, "", "/food-map?curator=bourdain");
+  });
+
+  it("keeps focus on Reset once nothing is left to reset, and gives it to the list when Reset filters goes", () => {
+    render(<FoodMapClient />);
+    const filter = screen.getByRole("searchbox", { name: "Filter by name or cuisine" });
+    const reset = screen.getByRole("button", { name: "Reset" });
+    fireEvent.change(filter, { target: { value: "barbecue" } });
+    expect(reset).not.toHaveAttribute("aria-disabled");
+    reset.focus();
+    fireEvent.click(reset);
+    expect(filter).toHaveValue("");
+    // Off but not disabled, which would drop the focus in a browser.
+    expect(reset).toHaveAttribute("aria-disabled", "true");
+    expect(reset).toBeEnabled();
+    expect(reset).toHaveFocus();
+    const writes = replaceState.mock.calls.length;
+    fireEvent.click(reset);
+    expect(replaceState).toHaveBeenCalledTimes(writes);
+
+    fireEvent.change(filter, { target: { value: "zzzz" } });
+    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+    expect(screen.getByRole("heading", { name: "The stops" })).toHaveFocus();
   });
 
   it("selects a place from the URL and clears it again", () => {

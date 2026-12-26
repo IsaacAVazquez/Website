@@ -12,6 +12,27 @@ const snapshot: FantasyWeeklySnapshot = { schemaVersion: 1, season: 2026, week: 
 
 beforeEach(() => { localStorage.clear(); resetBrowserStorageMemory(); });
 
+// This one runs first, since only the first panel after a page load can belong to a reload.
+it("leaves the page where a reload put it, and lands on its section when it opens after that", () => {
+  window.history.replaceState(null, "", "/#my-team");
+  const scrollTo = jest.spyOn(window, "scrollTo").mockImplementation(() => {});
+  const into = jest.fn();
+  Element.prototype.scrollIntoView = into;
+  const entries = performance.getEntriesByType;
+  performance.getEntriesByType = (() => [{ type: "reload", name: window.location.href }]) as unknown as typeof entries;
+  const panel = <MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />;
+  render(panel).unmount();
+  expect(scrollTo).not.toHaveBeenCalled();
+  expect(into).not.toHaveBeenCalled();
+  render(panel);
+  expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: "instant" });
+  expect(into).toHaveBeenCalledTimes(1);
+  performance.getEntriesByType = entries;
+  delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+  scrollTo.mockRestore();
+  window.history.replaceState(null, "", "/");
+});
+
 it("leads with weekly decisions for a saved roster and reveals settings on request", () => {
   localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players: [rb] }));
   render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
@@ -142,9 +163,58 @@ it("prints a lineup slot's rank and its board as two words", () => {
   expect(screen.getByText("Roster Runner").closest("li")).toHaveTextContent("#20 Flex");
 });
 
+it("asks before it takes a player off the saved roster", () => {
+  localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players: [rb, add] }));
+  render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+  fireEvent.click(screen.getByRole("button", { name: "Roster" }));
+  const saved = () => JSON.parse(localStorage.getItem(getMyTeamStorageKey(2026))!).players.map((p: { id: string }) => p.id);
+  fireEvent.click(screen.getByRole("button", { name: "Remove Roster Runner" }));
+  expect(saved()).toEqual(["rb", "add"]);
+  expect(screen.queryByText("Roster Runner removed from your saved roster.")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Confirm remove Roster Runner" }));
+  expect(saved()).toEqual(["add"]);
+  expect(screen.getByText("Roster Runner removed from your saved roster.")).toBeInTheDocument();
+});
+
+it("counts a manual name of only spaces as a mistake the browser can report", () => {
+  render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+  const field = screen.getByLabelText<HTMLInputElement>("Player name");
+  fireEvent.change(field, { target: { value: "   " } });
+  expect(field.validity.patternMismatch).toBe(true);
+  fireEvent.change(field, { target: { value: " Practice Squad " } });
+  expect(field.validity.valid).toBe(true);
+});
+
+it("says when a typed name is already on the roster, and leaves the saved player as he is", () => {
+  const kicker = { id: "fp-1", name: "Long Legg", position: "K" as const, team: "DAL" };
+  localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players: [kicker] }));
+  render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+  fireEvent.click(screen.getByRole("button", { name: "Roster" }));
+  const type = (name: string, position: string) => {
+    fireEvent.change(screen.getByLabelText("Player name"), { target: { value: name } });
+    fireEvent.change(screen.getByLabelText("Position"), { target: { value: position } });
+    fireEvent.click(screen.getByRole("button", { name: "Add unranked player" }));
+  };
+  const saved = () => JSON.parse(localStorage.getItem(getMyTeamStorageKey(2026))!).players;
+
+  type("long legg", "K");
+  expect(screen.getByText("Long Legg is already on your roster.")).toBeInTheDocument();
+  expect(saved()).toEqual([kicker]);
+
+  type("Practice Squad", "RB");
+  expect(screen.getByText("Practice Squad added to your roster.")).toBeInTheDocument();
+  type("practice squad", "RB");
+  expect(screen.getByText("Practice Squad is already on your roster.")).toBeInTheDocument();
+  expect(saved().map((player: { name: string }) => player.name)).toEqual(["Long Legg", "Practice Squad"]);
+});
+
 // Each of these actions removes the button that was pressed, so focus has to be given somewhere to carry on from.
 describe("focus after an action that removes its own button", () => {
   const searchField = () => screen.getByLabelText("Find a player to roster or mark available");
+  const remove = (name: string) => {
+    fireEvent.click(screen.getByRole("button", { name: `Remove ${name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove ${name}` }));
+  };
 
   it("returns to the search field after a search result is rostered", () => {
     render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
@@ -154,6 +224,21 @@ describe("focus after an action that removes its own button", () => {
     fireEvent.click(roster);
     expect(screen.queryByRole("button", { name: "Roster Roster Runner" })).not.toBeInTheDocument();
     expect(document.activeElement).toBe(searchField());
+  });
+
+  it.each([
+    { name: "Find available players", from: "Weekly lineup", to: "Roster", players: [rb] },
+    { name: "View weekly lineup", from: "Roster", to: "Weekly lineup", players: [rb] },
+    { name: "Build my roster", from: "Weekly lineup", to: "Roster", players: [] },
+  ])("moves to the $to tab after $name", ({ name, from, to, players }) => {
+    localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players }));
+    render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
+    fireEvent.click(screen.getByRole("button", { name: from }));
+    const button = screen.getByRole("button", { name });
+    button.focus();
+    fireEvent.click(button);
+    expect(button).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: to }));
   });
 
   it("moves to the notice after a move is saved", () => {
@@ -208,16 +293,12 @@ describe("focus after an action that removes its own button", () => {
     render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Roster" }));
     // Removing the middle row puts focus on the row that moved into its place, which is the third player and not the first.
-    const middle = screen.getByRole("button", { name: "Remove Available Runner" });
-    middle.focus();
-    fireEvent.click(middle);
-    const next = screen.getByRole("button", { name: "Remove Third Receiver" });
-    expect(document.activeElement).toBe(next);
-    fireEvent.click(next);
+    remove("Available Runner");
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Third Receiver" }));
+    remove("Third Receiver");
     // That was the last row, so focus steps up to the one above.
-    const remaining = screen.getByRole("button", { name: "Remove Roster Runner" });
-    expect(document.activeElement).toBe(remaining);
-    fireEvent.click(remaining);
+    expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Roster Runner" }));
+    remove("Roster Runner");
     expect(screen.queryByRole("button", { name: /^Remove / })).not.toBeInTheDocument();
     expect(document.activeElement).toBe(searchField());
   });
@@ -226,9 +307,7 @@ describe("focus after an action that removes its own button", () => {
     localStorage.setItem(getMyTeamStorageKey(2026), JSON.stringify({ ...emptyMyTeam(2026), players: [rb, add] }));
     render(<MyTeamPanel snapshot={snapshot} board={snapshot.boards.ppr} scoring="ppr" onScoringChange={jest.fn()} />);
     fireEvent.click(screen.getByRole("button", { name: "Roster" }));
-    const last = screen.getByRole("button", { name: "Remove Available Runner" });
-    last.focus();
-    fireEvent.click(last);
+    remove("Available Runner");
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Remove Roster Runner" }));
   });
 });

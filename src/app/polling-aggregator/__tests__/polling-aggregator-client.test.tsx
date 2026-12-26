@@ -232,6 +232,8 @@ describe("PollingAggregatorClient", () => {
     expect(rows[0]).toHaveTextContent("Maine Leader");
     expect(rows[0]).toHaveTextContent("+0.5");
     expect(rows[1]).toHaveTextContent("Ohio");
+    // Named by the state alone, without the button's "show the Senate race".
+    expect(within(rows[0]).getByRole("rowheader", { name: "Maine" })).toHaveTextContent("MEMaine");
     expect(within(rows[0]).getByRole("button", { name: "ME Maine, show the Senate race" })).toHaveAttribute(
       "aria-pressed",
       "true"
@@ -256,7 +258,7 @@ describe("PollingAggregatorClient", () => {
       <PollingAggregatorClient initialState={DEFAULT_POLLING_STATE} snapshot={senateOnly} />
     );
     expect(screen.getByRole("heading", { level: 3, name: "Ohio" })).toBeVisible();
-    expect(screen.getByRole("status")).toHaveTextContent(
+    expect(screen.getByText(/race selected\./)).toHaveTextContent(
       "Ohio Senate race selected. Ohio Leader 55.3 percent, Ohio Runner-up 48.0 percent, margin +7.3 over 3 polls."
     );
   });
@@ -341,7 +343,11 @@ describe("PollingAggregatorClient", () => {
       "Oct",
       "Oct",
     ]);
-    expect(screen.getByRole("rowheader", { name: "Oct 2026" })).toBeInTheDocument();
+    // A table keeps its full size under sr-only, so the class sits on a div around it.
+    const hidden = screen.getByRole("table", { name: "Approval trend data points" });
+    expect(within(hidden).getByRole("rowheader", { name: "Oct 2026" })).toBeInTheDocument();
+    expect(hidden).not.toHaveClass("sr-only");
+    expect(hidden.parentElement).toHaveClass("sr-only");
   });
 
   it("spaces the trend by calendar month, so a skipped month keeps its gap", () => {

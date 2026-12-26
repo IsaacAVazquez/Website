@@ -137,7 +137,7 @@ function replaceHref(href: string) {
   window.history.replaceState(null, "", href);
 }
 
-const WIDE_MAP_QUERY = "(min-width: 960px)";
+const WIDE_MAP_QUERY = "(min-width: 60em)";
 
 function subscribeWideMap(onChange: () => void) {
   const query = window.matchMedia(WIDE_MAP_QUERY);

@@ -87,7 +87,7 @@
 }
 
 .ff1-title {
-  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem);
+  font-size: min(clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem), 16.5vw);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -95,13 +95,14 @@
 }
 
 .ff1-standfirst {
-  max-inline-size: none;
+  max-inline-size: 62ch;
   font-size: var(--c97-fs-small);
   line-height: 1.5;
   color: var(--ff1-ink-2);
 }
 
 .ff1-status {
+  max-inline-size: 62ch;
   font-family: var(--c97-font-mono);
   font-size: 0.75rem;
   color: var(--ff1-ink-2);
@@ -166,7 +167,7 @@
   order: 2;
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-summary {
     order: 0;
     flex-basis: auto;
@@ -215,7 +216,7 @@
   grid-column: span 2;
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-slots {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
@@ -236,7 +237,7 @@
   gap: var(--c97-sp-1);
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .ff1-slot-row {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
@@ -271,7 +272,7 @@
   background: none;
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-slot {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
@@ -306,7 +307,7 @@
   border-left-color: var(--ff1-livery);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-slot:not([data-empty]) {
     border-left-color: var(--ff1-rule);
     border-top-color: var(--ff1-livery);
@@ -354,7 +355,7 @@
   gap: var(--c97-sp-0);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-slot-figures {
     display: block;
   }
@@ -409,7 +410,7 @@
   gap: var(--c97-sp-1);
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .ff1-garage-foot {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -445,7 +446,7 @@
 }
 
 /* On a phone the three lineups are one swipeable row, so the slate stays close. */
-@media screen and (max-width: 767px) {
+@media screen and (max-width: 47.9375em) {
   .ff1-cards {
     display: flex;
     overflow-x: auto;
@@ -668,7 +669,7 @@
   font-size: 0.8125rem;
 }
 
-.ff1-table th {
+.ff1-table :where(thead) th {
   padding: var(--c97-sp-1);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -679,6 +680,7 @@
   border-bottom: 1px solid var(--ff1-rule-strong);
 }
 
+.ff1-table :where(tbody) th,
 .ff1-table td {
   padding: var(--c97-sp-1);
   border-bottom: 1px solid var(--ff1-rule);
@@ -690,11 +692,14 @@
   font-family: var(--c97-font-mono);
 }
 
-.ff1-table td:first-child {
+/* The asset names its row, so its cell is a header that prints like a cell. */
+.ff1-table tbody th {
   padding-left: var(--c97-sp-2);
+  font-weight: 400;
+  text-align: left;
 }
 
-.ff1-table tr[data-selected="true"] td {
+.ff1-table tr[data-selected="true"] :is(th, td) {
   background: var(--ff1-raise);
 }
 
@@ -721,8 +726,8 @@
 
 .ff1-avatar {
   display: flex;
-  height: 36px;
-  width: 36px;
+  height: 2.25rem;
+  width: 2.25rem;
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
@@ -761,8 +766,12 @@
 .ff1-risk-medium { color: var(--ff1-medium); }
 .ff1-risk-high { color: var(--ff1-high); }
 
-/* A phone row's disclosure: price and projection always, the rest on open. */
+/*
+ * A phone row's disclosure: price and projection always, the rest on open.
+ * A figure stays whole at a large text size.
+ */
 .ff1-more summary {
+  overflow-wrap: break-word;
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -815,7 +824,7 @@
  * fixed layout is what holds the table to the column so nothing scrolls
  * sideways.
  */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .ff1-table {
     min-width: 0;
     table-layout: fixed;
@@ -835,7 +844,41 @@
   }
 }
 
-/* ---- How the model scores, in prose ---------------------------------- */
+/*
+ * A larger text size on a phone, as in catalog97.css. The picture, the button's
+ * icon, and the second column of figures give their width to the words.
+ */
+@media screen and (max-width: 19.99em) {
+  .ff1-table :is(.ff1-avatar, .ff1-btn svg) {
+    display: none;
+  }
+
+  .ff1-table .ff1-col-action {
+    width: 5rem;
+  }
+
+  .ff1-more summary {
+    flex-wrap: wrap;
+  }
+
+  .ff1-more-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ff1-slots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ff1-slot:not([data-empty]) {
+    grid-column: auto;
+  }
+}
+
+/* ---- The race notebook, and how the model scores, in prose ------------ */
+
+.ff1-root .project-workflow p {
+  max-inline-size: 62ch;
+}
 
 .ff1-rules {
   display: flex;
@@ -852,14 +895,14 @@
   color: var(--ff1-ink-2);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .ff1-slot-phone-price {
     display: none;
   }
 }
 
 /* Last, so it outranks the switch rules above: a phone scrolls the slate controls in one row. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .ff1-controls {
     flex-wrap: nowrap;
     max-width: 100%;

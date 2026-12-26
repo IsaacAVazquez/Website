@@ -7,6 +7,8 @@ import {
   scaleLinear,
   min,
   max,
+  mean,
+  greatest,
   axisBottom,
   axisLeft,
   timeParse,
@@ -18,6 +20,7 @@ import {
 } from "d3";
 import { TerminalPanel } from "./TerminalPanel";
 import { useStockData } from "@/hooks/useStockData";
+import { formatCurrency, formatPercent } from "@/lib/investmentFormatting";
 import { formatHistoryAsOf, getHistoricalPriceFreshness } from "@/lib/investmentsHistory";
 import type { PriceData, StockPrice } from "@/types/investment";
 import { ErrorState } from "./ErrorState";
@@ -38,6 +41,20 @@ const RANGE_DAYS: Record<Range, number> = {
 };
 
 const RANGES: Range[] = ["1M", "3M", "6M", "1Y"];
+
+/** The ranges as the charts' spoken names say them. */
+const RANGE_NAMES: Record<Range, string> = {
+  "1M": "1 month",
+  "3M": "3 months",
+  "6M": "6 months",
+  "1Y": "1 year",
+};
+
+const shareCount = new Intl.NumberFormat("en-US", {
+  notation: "compact",
+  compactDisplay: "long",
+  maximumFractionDigits: 1,
+});
 
 const MA_WINDOW = 50;
 
@@ -158,6 +175,17 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
     const closes = vsSpyActive ? indexToHundred(entries.map((d) => d.close)) : entries.map((d) => d.close);
     const volumes = entries.map((d) => d.volume);
 
+    // Each chart's name says what it shows. Written here, it follows the range.
+    const last = entries.length - 1;
+    const startDate = formatHistoryAsOf(entries[0].date);
+    const endDate = formatHistoryAsOf(entries[last].date);
+    const change = (series: number[]) => formatPercent((series[last] / series[0] - 1) * 100);
+    const priceName = spyIndexed
+      ? `${symbol} and SPY over ${RANGE_NAMES[range]}, both set to 100 on ${startDate}. On ${endDate} ${symbol} is at ${closes[last].toFixed(1)}, a change of ${change(closes)}, and SPY is at ${spyIndexed[last].toFixed(1)}, a change of ${change(spyIndexed)}.`
+      : `${symbol} closing price over ${RANGE_NAMES[range]}, from ${formatCurrency(closes[0])} on ${startDate} to ${formatCurrency(closes[last])} on ${endDate}, a change of ${change(closes)}.`;
+    const busiest = greatest(entries, (d) => d.volume) ?? entries[last];
+    const volumeName = `${symbol} shares traded each day over ${RANGE_NAMES[range]}. The average is ${shareCount.format(mean(volumes) ?? 0)}, the most is ${shareCount.format(busiest.volume)} on ${formatHistoryAsOf(busiest.date)}, and the latest is ${shareCount.format(volumes[last])} on ${endDate}.`;
+
     // ── Price chart ──────────────────────────────────────────────────────────
     const pMargin = { top: 10, right: 20, bottom: 30, left: 60 };
     const pHeight = 260;
@@ -168,10 +196,12 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
     const pSvg = select(priceRef.current);
     pSvg.selectAll("*").remove();
     pSvg
+      // With a viewBox both drawings scale to the sheet in print, which never remeasures them.
+      .attr("viewBox", `0 0 ${pWidth} ${pHeight}`)
       .attr("width", pWidth)
       .attr("height", pHeight)
       .attr("role", "img")
-      .attr("aria-label", vsSpyActive ? `${symbol} price, indexed to 100 vs SPY` : `${symbol} price chart`);
+      .attr("aria-label", priceName);
 
     const pg = pSvg.append("g").attr("transform", `translate(${pMargin.left},${pMargin.top})`);
 
@@ -348,7 +378,6 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
         if (!parent) return;
         const rect = parent.getBoundingClientRect();
         const tooltip = tooltipRef.current;
-        tooltip.style.left = `${event.clientX - rect.left + 12}px`;
         tooltip.style.top = `${event.clientY - rect.top - 40}px`;
         tooltip.style.display = "block";
         // Text nodes, not markup. The symbol and the date are data, and
@@ -366,6 +395,8 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
           dateLabel,
           ...lines.flatMap((line) => [document.createElement("br"), document.createTextNode(line)]),
         );
+        // Set once the box is filled, since its width decides where it has to stop.
+        tooltip.style.left = `${Math.min(event.clientX - rect.left + 12, parent.clientWidth - tooltip.offsetWidth)}px`;
       })
       .on("mouseleave", function () {
         hairline.attr("opacity", 0);
@@ -381,7 +412,7 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
 
     const vSvg = select(volumeRef.current);
     vSvg.selectAll("*").remove();
-    vSvg.attr("width", vWidth).attr("height", vHeight);
+    vSvg.attr("viewBox", `0 0 ${vWidth} ${vHeight}`).attr("width", vWidth).attr("height", vHeight).attr("role", "img").attr("aria-label", volumeName);
 
     const vg = vSvg.append("g").attr("transform", `translate(${vMargin.left},${vMargin.top})`);
 
@@ -423,7 +454,7 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
       .style("fill", "var(--c97-label)")
       .attr("font-size", "9px")
       .text("Volume");
-  }, [slicedData, symbol, showMA, showCostBasis, hasCostBasis, costBasis, vsSpyActive, spySliced]);
+  }, [slicedData, range, symbol, showMA, showCostBasis, hasCostBasis, costBasis, vsSpyActive, spySliced]);
 
   const isError = !isLoading && (!!error || (raw && !Array.isArray(raw)));
   const isEmpty = !isLoading && !error && slicedData.length === 0;
@@ -502,10 +533,18 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
                 style={{ gap: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)" }}
                 className={`inline-flex min-h-[44px] items-center text-xs font-semibold transition ${
                   vsSpy
-                    ? "border border-[color-mix(in_srgb,var(--c97-accent)_55%,var(--c97-rule))] text-[var(--c97-accent)]"
+                    ? "border border-[var(--c97-ink-2)] bg-[var(--c97-panel)] text-[var(--c97-ink)]"
                     : "border border-[var(--c97-rule)] text-[var(--c97-label)] hover:bg-[var(--c97-panel)]"
                 }`}
               >
+                {/* The key to SPY's dashed line, shown while that line is drawn. */}
+                {vsSpyActive ? (
+                  <span
+                    aria-hidden="true"
+                    className="inline-block h-0 w-4 border-t-[1.5px] border-dashed"
+                    style={{ borderColor: "var(--c97-ink-2)" }}
+                  />
+                ) : null}
                 vs SPY
               </button>
             ) : null}
@@ -545,8 +584,8 @@ export function PriceChartPanel({ symbol, costBasis = null }: Props) {
 
       {!isLoading && slicedData.length > 0 && (
         <div className="relative">
-          <svg ref={priceRef} className="w-full" />
-          <svg ref={volumeRef} className="w-full" style={{ marginTop: "var(--c97-sp-1)" }} />
+          <svg ref={priceRef} className="w-full print:h-auto" />
+          <svg ref={volumeRef} className="w-full print:h-auto" style={{ marginTop: "var(--c97-sp-1)" }} />
           <div
             ref={tooltipRef}
             className="absolute pointer-events-none hidden bg-[var(--c97-panel)] border border-[var(--c97-rule)] text-xs text-[var(--c97-ink)] whitespace-nowrap" style={{ zIndex: "calc(var(--c97-z-sheet) + 1)", paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-0)" }}

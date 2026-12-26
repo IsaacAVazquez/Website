@@ -419,6 +419,36 @@ describe("SpaceXMissionControlClient", () => {
     expect(container.querySelector('[data-testid="mission-detail-panel"]')).not.toBeNull();
   });
 
+  it("says in its own words that a launch did not load, and asks for it again from the drawer", async () => {
+    mockFetch.mockRejectedValue(new TypeError("Failed to fetch"));
+    currentSearchParams = new URLSearchParams(`launch=${detail.id}`);
+    await act(async () => {
+      root.render(
+        // The page was opened on the plain board, so the launch pressed there is fetched here.
+        <SpaceXMissionControlClient
+          initialState={DEFAULT_MISSION_CONTROL_STATE}
+          initialData={createInitialData({ launches: [upcomingLaunch] })}
+        />
+      );
+    });
+    await flushPromises();
+    await flushPromises();
+    const drawer = () => document.querySelector('[role="dialog"]') as HTMLElement;
+    expect(drawer().textContent).toContain("The launch data didn’t load. Check your connection and try again.");
+
+    mockFetch.mockImplementation((input: RequestInfo | URL) =>
+      String(input).endsWith(`/api/spacex/launches/${detail.id}`)
+        ? Promise.resolve({ ok: true, json: async () => detail })
+        : new Promise(() => undefined)
+    );
+    const again = Array.from(drawer().querySelectorAll("button")).find((button) => button.textContent === "Try again");
+    await act(async () => again?.click());
+    await flushPromises();
+    await flushPromises();
+    expect(drawer().textContent).toContain(detail.name);
+    expect(drawer().contains(document.activeElement)).toBe(true);
+  });
+
   it("closes the drawer on Back and goes back over the entry it pushed when closed", async () => {
     mockFetch.mockImplementation(() => new Promise(() => undefined));
     const launchUrl = `/spacex-mission-control?launch=${upcomingLaunch.id}`;

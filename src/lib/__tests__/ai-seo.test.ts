@@ -220,7 +220,7 @@ describe("generateItemListSchema", () => {
     const schema = generateItemListSchema({
       name: "Portfolio",
       items: [
-        { name: "One", url: "/one", description: "d", image: "i.png" },
+        { name: "One", url: "/one", description: "d" },
         { name: "Two", url: "/two" },
       ],
     }) as Record<string, unknown>;
@@ -228,7 +228,6 @@ describe("generateItemListSchema", () => {
     expect(schema.numberOfItems).toBe(2);
     const items = schema.itemListElement as Array<Record<string, unknown>>;
     expect(items[0].description).toBe("d");
-    expect(items[0].image).toBe("i.png");
     expect(items[1].description).toBeUndefined();
   });
 });

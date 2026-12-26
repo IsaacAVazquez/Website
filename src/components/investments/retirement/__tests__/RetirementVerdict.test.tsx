@@ -17,7 +17,7 @@ describe("RetirementVerdict", () => {
 
   it("keeps the plain spending line for fixed real withdrawals", () => {
     render(<RetirementVerdict result={resultFor("fixed-real")} />);
-    expect(screen.getByText(/fund your spending/)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(/simulated scenarios fund your spending through age 95\./);
     expect(screen.queryByText(/still counts here after those cuts/)).not.toBeInTheDocument();
   });
 });

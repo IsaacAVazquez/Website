@@ -159,6 +159,10 @@
   border-bottom: 2px solid var(--ofr-series);
 }
 
+.ofr-offer-head [data-keep] {
+  margin-inline-start: var(--c97-sp-1);
+}
+
 .ofr-name {
   flex: 1;
   min-width: 0;
@@ -168,7 +172,8 @@
   background: transparent;
   color: var(--ofr-input);
   font: inherit;
-  font-size: 1.125rem;
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: 1.125rem !important;
   font-weight: 700;
 }
 
@@ -285,6 +290,7 @@
   font-family: var(--c97-font-display);
   font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 /* A third offer can outgrow a phone, so the table scrolls inside its own box. */
@@ -348,7 +354,7 @@
   vertical-align: bottom;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .ofr-table {
     --ofr-gap: var(--c97-sp-1);
     --ofr-label: 5rem;
@@ -361,6 +367,37 @@
   margin-top: 4px;
   margin-inline-start: auto;
   background: var(--ofr-series);
+}
+
+/* A contrast theme paints its own background over every fill, which emptied the
+ * bars and hid the tint that marks a cell you can edit. */
+@media (forced-colors: active) {
+  .ofr-bar,
+  .ofr-swatch {
+    background: CanvasText;
+  }
+
+  .ofr-cell {
+    border: 1px solid;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. Each label sits over its
+ * cell, and the remove question wraps, since side by side a column here is
+ * narrower than its words. */
+@media screen and (max-width: 19.99em) {
+  .ofr-title h1 {
+    font-size: min(2rem, 13vw);
+  }
+
+  .ofr-offer-head {
+    flex-wrap: wrap;
+  }
+
+  .ofr-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--c97-sp-0);
+  }
 }
 
 .ofr-total th,

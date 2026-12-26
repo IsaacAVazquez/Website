@@ -20,7 +20,7 @@ function declared(selector: string, property: string): Array<{ media: string | n
   return found;
 }
 
-const PHONE_AND_PRINT = "print, screen and (max-width: 639px)";
+const PHONE_AND_PRINT = "print, screen and (max-width: 39.9375em)";
 
 describe("earthquake-pulse.css", () => {
   it("names screen or print on every width query, since Safari answers a bare one with the window's width on paper", () => {
@@ -41,14 +41,29 @@ describe("earthquake-pulse.css", () => {
     expect(declared(".eq-plot-svg .eq-axis", "display")).toEqual([]);
     expect(declared(".eq-plot-svg .eq-axis", "font-size")).toEqual([
       { media: null, value: "18px" },
-      { media: "screen and (min-width: 1024px)", value: "30px" },
+      { media: "screen and (min-width: 64em)", value: "30px" },
       { media: PHONE_AND_PRINT, value: "40px" },
     ]);
   });
 
   it("stacks the sticky toolbar on the frame's token, under the header's open search", () => {
     expect(declared(".eq-toolbar", "z-index")).toEqual([
-      { media: "screen and (min-width: 640px)", value: "var(--c97-z-sticky)" },
+      { media: "screen and (min-width: 40em)", value: "var(--c97-z-sticky)" },
+    ]);
+  });
+
+  it("gives a control in the log room above itself in the query that makes the toolbar sticky", () => {
+    const [sticky] = declared(".eq-toolbar", "position");
+    expect(sticky.value).toBe("sticky");
+    expect(declared(".eq-panel :is(button, a)", "scroll-margin-top")).toEqual([
+      { media: sticky.media, value: expect.stringMatching(/rem$/) },
+    ]);
+  });
+
+  it("draws the magnitude and region bars in a contrast theme, which repaints their own colour", () => {
+    expect(declared(".eq-bar", "background")).toEqual([
+      { media: null, value: "var(--eq-bar)" },
+      { media: "(forced-colors: active)", value: "CanvasText" },
     ]);
   });
 

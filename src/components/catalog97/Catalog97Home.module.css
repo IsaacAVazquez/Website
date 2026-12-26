@@ -7,7 +7,7 @@
   align-items: center;
   gap: var(--c97-sp-6);
 }
-.headline { font-size: clamp(40px, 5.4vw, 84px); max-width: none; grid-area: h1; }
+.headline { font-size: clamp(2.5rem, 5.4vw, 5.25rem); max-width: none; grid-area: h1; }
 /* The lead reads first on a wide screen; a phone gets the buttons first. */
 .heroCopy {
   display: grid;
@@ -35,7 +35,7 @@
  * paper's, about 700px, so from a desktop window the two columns printed
  * squeezed. "Printing on paper" in STYLING.md has the measurements.
  */
-@media print, screen and (max-width: 880px) {
+@media print, screen and (max-width: 55em) {
   .heroGrid { grid-template-columns: minmax(0, 1fr); gap: var(--c97-sp-5); }
   .heroCopy { grid-template-areas: "h1" "actions" "lead"; }
   .portrait { width: min(72%, 300px); }
@@ -49,10 +49,10 @@
   justify-content: space-between;
   gap: var(--c97-sp-2);
 }
-.cardFigure { font-size: clamp(22px, 2.2vw, 30px); max-width: none; }
+.cardFigure { font-size: clamp(1.375rem, 2.2vw, 1.875rem); max-width: none; }
 .strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
   gap: var(--c97-sp-2);
   margin-top: var(--c97-sp-2);
 }
@@ -62,6 +62,15 @@
   min-height: 0;
   padding: var(--c97-sp-3);
   color: var(--c97-ink);
+}
+/*
+ * The vermilion tile prints flat. Its ink is 4.62:1 on the flat colour, and the
+ * grain took the small type to 4.28. The hover screen is in paper for the same
+ * reason, since one in the tile's own ink took it to 4.4.
+ */
+.strip .stripTile[data-c97-surface="ink-vermilion"] { --c97-grain-soft: none; }
+.strip .stripTile[data-c97-surface="ink-vermilion"]:hover {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--c97-paper-base) 24%, transparent) 28%, transparent 32%);
 }
 
 /* Section heads */
@@ -104,7 +113,10 @@
   color: var(--c97-label);
 }
 .table th:first-child { text-align: left; }
-.table td { padding: var(--c97-sp-0) 0; border-top: 1px solid var(--c97-rule); }
+.table td,
+.table tbody th { padding: var(--c97-sp-0) 0; border-top: 1px solid var(--c97-rule); }
+/* The club name heads its row, and prints like the cells beside it. */
+.table tbody th { font: inherit; letter-spacing: inherit; text-transform: none; text-align: left; color: inherit; }
 .table td:first-child { width: 2ch; }
 .table td:nth-child(n + 3) { text-align: right; }
 .muted { color: var(--c97-label); }
@@ -162,17 +174,22 @@
 .post > :last-child { white-space: nowrap; }
 
 /* Paper takes the one column as well, for the reason given beside the hero. */
-@media print, screen and (max-width: 880px) {
+@media print, screen and (max-width: 55em) {
   .workGrid { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media print {
   .headline {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
 
   .cardFigure {
-    font-size: 22px;
+    font-size: 1.375rem;
+  }
+
+  /* Firefox printed a post's date over its text where a sheet ended between them. */
+  .post {
+    break-inside: avoid;
   }
 }
 
@@ -185,6 +202,6 @@
 .contactRow { display: flex; align-items: center; justify-content: space-between; gap: var(--c97-sp-4); }
 .contactMessage { max-width: 22ch; margin: 0; }
 .contactRow > a { flex-shrink: 0; }
-@media print, screen and (max-width: 600px) {
+@media print, screen and (max-width: 37.5em) {
   .contactRow { flex-direction: column; align-items: flex-start; }
 }

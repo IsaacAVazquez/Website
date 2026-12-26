@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { premierLeagueSnapshot } from "@/data/premierLeagueSnapshot";
 import { PremierLeagueClient } from "../premier-league-client";
@@ -24,10 +24,16 @@ jest.mock("@/components/football/DeferredClubDrawer", () => ({
 }));
 
 describe("PremierLeagueClient", () => {
+  const originalFetch = global.fetch;
+
   beforeEach(() => {
     currentSearchParams = new URLSearchParams();
     mockPush.mockReset();
     mockReplace.mockReset();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
   });
 
   it("renders the default table view without opening the club drawer or rewriting the route", async () => {
@@ -44,6 +50,15 @@ describe("PremierLeagueClient", () => {
     // The club drawer only opens for an explicit ?team= selection, so a bare
     // visit renders the standings with no overlay.
     expect(screen.getByRole("heading", { name: "Standings" })).toBeInTheDocument();
+    // Every club names its own row, so a screen reader says it with each figure.
+    expect(document.querySelectorAll('.lt-table tbody th[scope="row"]')).toHaveLength(
+      premierLeagueSnapshot.summary.standings.length
+    );
+    // The button inside is named "Show … details", so the header has a name of its own.
+    expect(document.querySelector('.lt-table tbody th[scope="row"]')).toHaveAttribute(
+      "aria-label",
+      premierLeagueSnapshot.summary.standings[0]!.team.shortName
+    );
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
   });
@@ -94,6 +109,52 @@ describe("PremierLeagueClient", () => {
     // ladder and the table stay on the club that was open.
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it("asks for a club's snapshot again when Try again is pressed in its drawer", async () => {
+    const user = userEvent.setup();
+    const club = premierLeagueSnapshot.summary.standings[5]!.team;
+    currentSearchParams = new URLSearchParams(`team=${club.id}`);
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValue({
+        ok: true,
+        json: async () => premierLeagueSnapshot.teamSnapshots[club.id],
+      }) as unknown as typeof fetch;
+
+    render(<PremierLeagueClient summary={premierLeagueSnapshot.summary} initialTeamSnapshot={null} />);
+
+    const drawer = screen.getByRole("dialog", { name: `${club.name} detail` });
+    expect(await within(drawer).findByText("Unable to load club snapshot.")).toBeVisible();
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+
+    await waitFor(() => expect(within(drawer).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks for a club's snapshot again when it is opened after a failed load", async () => {
+    const user = userEvent.setup();
+    const club = premierLeagueSnapshot.summary.standings[5]!.team;
+    currentSearchParams = new URLSearchParams(`team=${club.id}`);
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValue({
+        ok: true,
+        json: async () => premierLeagueSnapshot.teamSnapshots[club.id],
+      }) as unknown as typeof fetch;
+
+    render(<PremierLeagueClient summary={premierLeagueSnapshot.summary} initialTeamSnapshot={null} />);
+
+    expect(await screen.findByText("Unable to load club snapshot.")).toBeVisible();
+    // The club stays selected when its drawer closes.
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: `Show ${club.shortName} details` }));
+
+    expect(screen.getByRole("dialog", { name: `${club.name} detail` })).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+    expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
   describe("from a plain visit", () => {

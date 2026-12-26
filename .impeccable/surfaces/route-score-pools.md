@@ -75,3 +75,5 @@ Still open, with the options for each in the audit document:
 - Every sample game is locked, so the sample cannot be used to try the flow (5b-C-013, fixed in part)
 
 Fixed on December 15, after the pull requests it waited on merged. Clear is disabled once a game locks (5b-C-015).
+
+Fixed on 2026-12-24, from the December 23 site audit. A reader's own pick prints its own expected points, confidence, and reason, the standing sentence names both gaps, every remove and clear button asks first (which closes "Remove rival has no confirm" above), a refused save is never called saved, Create pool moves focus to the new pool, table rows have headers, long typed names wrap, every note holds the disclaimer's 62ch line, applying a suggested flag moves focus to its checkbox, and a nearest total on the wrong side of My points says so beside its field.

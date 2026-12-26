@@ -2,7 +2,7 @@
 
 Deep implementation context for Claude Code and other agents working in this repo.
 
-**Last updated:** 2026-11-25
+**Last updated:** 2026-12-25
 
 ---
 
@@ -55,7 +55,7 @@ The site also has utility pages (`/now`, `/changelog`, `/search`, `/privacy`,
 ## Tech stack
 
 - Next.js 16 App Router · React 19 · TypeScript · Tailwind CSS v4
-- D3 (charting) · `next-themes` (dark mode)
+- D3 (charting) · `src/lib/theme.ts` (dark mode)
 - Leaflet 1.9.4 for the `/food-map` and `/bay-area-transit` maps, loaded from unpkg at
   runtime by `src/lib/leaflet.ts` and not installed from npm
 - Netlify hosting via `@netlify/plugin-nextjs`. Production is built and deployed from
@@ -162,8 +162,8 @@ Shared conventions worth internalizing:
   correction. Keep the on-page source and estimate disclosures intact.
 - The shared football components in `src/components/football/*` back the soccer, NBA,
   MLB, and NFL dashboards (`FixtureLedgerSection`, `LeaderLedger`, `StatFascia`, etc.).
-  Golf, Frontier Models, Decision Lab, and GitHub Trending each import a part from the
-  same folder, so a change there reaches those pages too.
+  Golf, Frontier Models, Decision Lab, GitHub Trending, Blackjack Trainer, and Bay Area
+  Transit each import a part from the same folder, so a change there reaches those pages too.
 - Most dashboards keep their route state, such as a view, a filter, or a selected team, in
   the query string, and read and write it through `src/lib/searchParams.ts` (`readParam`,
   `readEnum`, `buildHref`).
@@ -390,7 +390,7 @@ Before merging any UI, run the single pre-merge `DESIGN_CHECKLIST.md`.
   references. Resolve with `getComputedStyle` only where a colour feeds a computation, and
   read it from the chart's own element, since the colour tokens are scoped to the `[data-c97]`
   container and `document.documentElement` resolves none of them. An effect keyed on
-  `resolvedTheme` can run before the theme class moves, so it can read the old theme.
+  `useTheme()` can run before the theme class moves, so it can read the old theme.
 - No arbitrary `text-[Npx]` micro-type. Use `text-3xs` (10px), `text-2xs` (11px), or
   `text-1xs` (a fixed 12px), which `src/app/globals.css` registers (see `STYLING.md`).
 - CSS-Module surfaces must alias the tokens (`--x-ink: var(--c97-ink)`), never

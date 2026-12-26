@@ -2,10 +2,11 @@
 
 import { trackToolAction } from "@/lib/analytics";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useLocalStorageString } from "@/hooks/useLocalStorageString";
 import {
   readBrowserStorageString,
   removeBrowserStorageString,
-  writeBrowserStorageJson,
+  writeBrowserStorageString,
 } from "@/lib/browserStorage";
 import type {
   DraftPick,
@@ -275,41 +276,48 @@ const SETUP_STATE: MockDraftRoomState = {
   picks: [],
 };
 
+/** The scoring a saved room was drafted on, or null when the save doesn't hold one. */
+export function getSavedRoomScoring(raw: string): ScoringFormat | null {
+  try {
+    const saved = JSON.parse(raw) as { settings?: { scoringFormat?: unknown } } | null;
+    const scoring = saved?.settings?.scoringFormat;
+    return scoring === "PPR" || scoring === "HALF_PPR" || scoring === "STANDARD" ? scoring : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useMockDraftState(
   board: readonly Player[],
   boardScoring: ScoringFormat,
   simulationEnabled = true
 ) {
   const [state, setState] = useState<MockDraftRoomState>(SETUP_STATE);
-  const hydratedRef = useRef(false);
+  const savedRaw = useLocalStorageString(getMockDraftStorageKey());
+  // The save this tab last read or wrote. Any other one came from another tab.
+  const knownRawRef = useRef<string | null>(null);
+  // How many times this room has taken on another tab's save, so the page can catch the focus.
+  const [followed, setFollowed] = useState(0);
 
   // Resume a persisted room once a board with the SAME scoring format has
   // arrived. Player ids are identical across scoring boards, so resuming onto
   // the wrong board would silently swap every rank; a mismatched board leaves
-  // the save untouched and waits for the right one. An active or already
-  // hydrated session never gets overwritten.
+  // the save untouched and waits for the right one. After that the room only
+  // changes from outside when another tab saves it, and it follows that save
+  // as the other two rooms do, or the next pick here would write over it.
   useEffect(() => {
-    if (hydratedRef.current || board.length === 0) return;
+    if (board.length === 0 || savedRaw === knownRawRef.current) return;
     const saved = readBrowserStorageString(getMockDraftStorageKey());
     if (saved.persistenceStatus === "memory-only") return;
-    const raw = saved.value;
+    const raw = saved.value ?? "";
     if (!raw) {
-      hydratedRef.current = true;
+      knownRawRef.current = raw;
       return;
     }
-    let savedScoring: unknown;
-    try {
-      savedScoring = (JSON.parse(raw) as { settings?: { scoringFormat?: unknown } })
-        ?.settings?.scoringFormat;
-    } catch {
-      savedScoring = null;
-    }
-    const savedScoringIsValid =
-      savedScoring === "PPR" ||
-      savedScoring === "HALF_PPR" ||
-      savedScoring === "STANDARD";
-    if (savedScoringIsValid && savedScoring !== boardScoring) return;
-    hydratedRef.current = true;
+    const savedScoring = getSavedRoomScoring(raw);
+    if (savedScoring && savedScoring !== boardScoring) return;
+    const isFirstRead = knownRawRef.current === null;
+    knownRawRef.current = raw;
     const decoded = decodePersistedRoom(raw, board);
     // A zero-pick save is legitimate: drafting from slot 1 persists an
     // on-clock room before the user has made a pick, so only a save that
@@ -331,23 +339,26 @@ export function useMockDraftState(
             decoded.settings.draftType
           ) === decoded.settings.userTeam));
     if (!decoded || status === null || !onClockBelongsToUser) {
-      removeBrowserStorageString(getMockDraftStorageKey());
+      // ponytail: a room another tab drafted on a newer board can't open here, so it stays
+      // saved and this tab keeps its own. The next pick here does replace it.
+      if (isFirstRead) removeBrowserStorageString(getMockDraftStorageKey());
       return;
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-shot resume of a persisted room after the board loads
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the saved room, once the board loads and when another tab changes it
     setState({
       status,
       settings: decoded.settings,
       seed: decoded.seed,
       picks: decoded.picks,
     });
-  }, [board, boardScoring]);
+    if (!isFirstRead) setFollowed((count) => count + 1);
+  }, [board, boardScoring, savedRaw]);
 
   // Persist every active room state. Setup states never write, and resetDraft
   // removes the key itself.
   useEffect(() => {
     if (state.status === "setup") return;
-    writeBrowserStorageJson(getMockDraftStorageKey(), {
+    const raw = JSON.stringify({
       version: STORAGE_VERSION,
       status: state.status,
       settings: state.settings,
@@ -358,6 +369,8 @@ export function useMockDraftState(
         playerId: pick.player.id,
       })),
     });
+    knownRawRef.current = raw;
+    writeBrowserStorageString(getMockDraftStorageKey(), raw);
   }, [state]);
 
   const startDraft = useCallback(
@@ -366,7 +379,6 @@ export function useMockDraftState(
       // scoring format; refuse to start a room on the wrong one.
       if (!simulationEnabled || settings.scoringFormat !== boardScoring) return;
       trackToolAction({ tool_name: "mock_draft", action: "draft_start" });
-      hydratedRef.current = true;
       const roomSeed =
         typeof seed === "number" ? seed : Math.floor(Math.random() * 2 ** 31);
       const advanced = advanceDraft(settings, roomSeed, [], board, true);
@@ -436,6 +448,8 @@ export function useMockDraftState(
   }, [board, simulationEnabled, state]);
 
   const undoUserPick = useCallback((): boolean => {
+    // Another tab's room is saved and still waits for its own board, and this would write over it.
+    if (savedRaw !== knownRawRef.current) return false;
     let lastUserIndex = -1;
     for (let index = state.picks.length - 1; index >= 0; index -= 1) {
       if (state.picks[index].teamNumber === state.settings.userTeam) {
@@ -451,7 +465,7 @@ export function useMockDraftState(
       picks: state.picks.slice(0, lastUserIndex),
     });
     return true;
-  }, [state]);
+  }, [savedRaw, state]);
 
   const resetDraft = useCallback(() => {
     removeBrowserStorageString(getMockDraftStorageKey());
@@ -473,6 +487,7 @@ export function useMockDraftState(
     teams,
     availablePlayers,
     currentPick,
+    followed,
     startDraft,
     makeUserPick,
     simToEnd,

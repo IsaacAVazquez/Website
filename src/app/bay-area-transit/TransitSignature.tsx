@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { LocateFixed } from "lucide-react";
+import { DetailStatus } from "@/components/football/DetailStatus";
+import { transitLineColor } from "@/lib/bayAreaTransitLineColors";
 import { formatUpdatedAt } from "@/lib/date-formatters";
 import type {
   TransitDeparture,
@@ -53,6 +55,16 @@ function formatMinutes(minutes: number | null): string {
 function lineName(colorName: string): string {
   const trimmed = colorName.trim();
   return trimmed.charAt(0).toUpperCase() + trimmed.slice(1).toLowerCase();
+}
+
+/** "Dublin/Pleasanton" with a place to break after its slash, which no browser breaks at by itself. */
+function destinationName(destination: string): ReactNode {
+  return destination.split("/").map((part, index) => (
+    <Fragment key={index}>
+      {index > 0 ? <>/<wbr /></> : null}
+      {part}
+    </Fragment>
+  ));
 }
 
 /** "8 cars", or "1 car" for the single-car eBART trains, or nothing when BART sent no length. */
@@ -245,11 +257,10 @@ function StationFinder({
             </li>
           ))}
         </ul>
-      ) : needle ? (
-        <p className="bt-muted bt-small" role="status">
-          No station matches that search.
-        </p>
       ) : null}
+      <p className="bt-muted bt-small" role="status">
+        {needle && visible.length === 0 ? "No station matches that search." : ""}
+      </p>
     </div>
   );
 }
@@ -290,12 +301,17 @@ function PlatformBoard({
   }, []);
   const departures =
     board && now !== null ? upcomingDepartures(board, now) : board?.departures ?? [];
+  // A board whose trains have all left is out of date, which is not the same as
+  // one BART sent with nothing on it.
+  const isOutOfDate = departures.length === 0 && (board?.departures.length ?? 0) > 0;
+  const bound = directionFilter ? `${directionFilter.toLowerCase()}bound ` : "";
 
   return (
     <div className="c97-transit-board">
       {finder}
-      {/* The display over the platform, dark in both themes. */}
-      <div className="c97-transit-board-inner">
+      {/* The display over the platform, dark in both themes. It can take focus
+          by script, for when Try again has worked and its button is gone. */}
+      <div className="c97-transit-board-inner" tabIndex={-1}>
         <p className="bt-board-kicker">Next trains</p>
         {!station ? (
           <p className="bt-board-note">
@@ -309,79 +325,76 @@ function PlatformBoard({
                 Read from BART {formatUpdatedAt(board.generatedAt)}
               </p>
             ) : null}
-            {departuresStatus !== "fresh" ? (
-              <p className="c97-transit-board-status" role="status">
-                {departuresStatus === "stale-fallback"
+            {/* On the page before its text, so a feed that goes stale is read out. */}
+            <p
+              className={departuresStatus === "fresh" ? undefined : "c97-transit-board-status"}
+              role="status"
+            >
+              {departuresStatus === "fresh"
+                ? null
+                : departuresStatus === "stale-fallback"
                   ? "BART did not answer, so these times come from the last good snapshot and may be out of date."
                   : "Departures are unavailable from BART right now."}
-              </p>
-            ) : null}
+            </p>
 
-            {isLoading ? (
-              <p className="bt-board-note" role="status">
-                Loading departures…
-              </p>
-            ) : null}
+            <DetailStatus
+              isLoading={isLoading}
+              loadingText="Loading departures…"
+              error={error}
+              onRetry={onRetry}
+              className={error ? "bt-board-error" : "bt-board-note"}
+            />
 
-            {error ? (
-              <div role="alert">
-                <p className="bt-board-error">
-                  {error}
-                </p>
-                <button type="button" className="bt-board-button" onClick={onRetry}>
-                  Try again
-                </button>
-              </div>
-            ) : null}
-
-            {!isLoading && !error && board ? (
-              departures.length > 0 ? (
-                <ul className="c97-transit-departures">
-                  {departures.slice(0, 8).map((departure, index) => (
-                    <li key={`${departure.destinationAbbr}-${departure.platform}-${index}`}>
-                      {/* A row shows its line on the map: hover or focus to
-                          preview it, press to keep it there. */}
-                      <button
-                        type="button"
-                        className="c97-transit-departure-row"
-                        aria-label={departureLabel(departure)}
-                        aria-pressed={pinnedLine === lineKey(departure.colorName)}
-                        onClick={() => onPinLine(lineKey(departure.colorName))}
-                        onMouseEnter={() => onHoverLine(lineKey(departure.colorName))}
-                        onMouseLeave={() => onHoverLine(null)}
-                        onFocus={() => onHoverLine(lineKey(departure.colorName))}
-                        onBlur={() => onHoverLine(null)}
-                      >
-                        <span
-                          className="c97-transit-departure-bar"
-                          style={{ background: departure.hexColor }}
-                          aria-hidden="true"
-                        />
-                        <span className="c97-transit-departure-dest">{departure.destination}</span>
-                        <span className="c97-transit-departure-min">
-                          {formatMinutes(departure.minutes)}
+            {departures.length > 0 ? (
+              <ul className="c97-transit-departures">
+                {departures.slice(0, 8).map((departure, index) => (
+                  <li key={`${departure.destinationAbbr}-${departure.platform}-${index}`}>
+                    {/* A row shows its line on the map: hover or focus to
+                        preview it, press to keep it there. */}
+                    <button
+                      type="button"
+                      className="c97-transit-departure-row"
+                      aria-label={departureLabel(departure)}
+                      aria-pressed={pinnedLine === lineKey(departure.colorName)}
+                      onClick={() => onPinLine(lineKey(departure.colorName))}
+                      onMouseEnter={() => onHoverLine(lineKey(departure.colorName))}
+                      onMouseLeave={() => onHoverLine(null)}
+                      onFocus={() => onHoverLine(lineKey(departure.colorName))}
+                      onBlur={() => onHoverLine(null)}
+                    >
+                      <span
+                        className="c97-transit-departure-bar"
+                        style={{ background: transitLineColor(departure.colorName, departure.hexColor) }}
+                        aria-hidden="true"
+                      />
+                      <span className="c97-transit-departure-dest">
+                        {destinationName(departure.destination)}
+                      </span>
+                      <span className="c97-transit-departure-min">
+                        {formatMinutes(departure.minutes)}
+                      </span>
+                      <span className="c97-transit-departure-detail">
+                        {departureDetail(departure)}
+                      </span>
+                      {departure.delaySeconds >= 60 ? (
+                        <span className="c97-transit-departure-late">
+                          {Math.round(departure.delaySeconds / 60)} min late
                         </span>
-                        <span className="c97-transit-departure-detail">
-                          {departureDetail(departure)}
-                        </span>
-                        {departure.delaySeconds >= 60 ? (
-                          <span className="c97-transit-departure-late">
-                            {Math.round(departure.delaySeconds / 60)} min late
-                          </span>
-                        ) : null}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="bt-board-note">
-                  {directionFilter
-                    ? `No upcoming ${directionFilter.toLowerCase()}bound trains in this feed for ${station.name}.`
-                    : departuresStatus === "fresh" && board.departures.length === 0
-                    ? `No trains are scheduled at ${station.name} right now.`
-                    : `No upcoming departures in this snapshot for ${station.name}.`}
-                </p>
-              )
+                      ) : null}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : board && !isLoading && !error ? (
+              <p className="bt-board-note">
+                {isOutOfDate
+                  ? `Every ${bound}train on this board has already left. The page asks BART again every minute.`
+                  : directionFilter
+                  ? `No upcoming ${bound}trains in this feed for ${station.name}.`
+                  : departuresStatus === "fresh"
+                  ? `No trains are scheduled at ${station.name} right now.`
+                  : `No upcoming departures in this snapshot for ${station.name}.`}
+              </p>
             ) : null}
           </>
         )}
@@ -401,7 +414,7 @@ function PlatformBoard({
 export function TransitSignature({
   directionFilter = "",
   stations,
-  lines,
+  lines: feedLines,
   selectedStation,
   stationBoard,
   isLoading,
@@ -414,6 +427,15 @@ export function TransitSignature({
   const points = useMemo(
     () => projectStations(stations, W, H, PAD),
     [stations]
+  );
+  // The key, the station list, and both maps take the line colours from here.
+  const lines = useMemo(
+    () =>
+      feedLines.map((line) => ({
+        ...line,
+        hexColor: transitLineColor(line.colorName, line.hexColor),
+      })),
+    [feedLines]
   );
   const byAbbr = useMemo(() => new Map(stations.map((s) => [s.abbr, s])), [stations]);
   const pointByAbbr = useMemo(() => new Map(points.map((p) => [p.abbr, p])), [points]);
@@ -512,12 +534,11 @@ export function TransitSignature({
             Nearest station
           </button>
         </div>
-        {locateNote ? (
-          <p className="bt-muted bt-small c97-transit-locate-note" role="status">
-            {locateNote}
-          </p>
-        ) : null}
+        <p className="bt-muted bt-small c97-transit-locate-note" role="status">
+          {locateNote}
+        </p>
 
+        <p className="bt-muted bt-small c97-transit-touch-note">Use two fingers to move the map.</p>
         <div className="c97-transit-map-frame">
           {points.length === 0 ? (
             <p className="bt-muted">No stations in the current snapshot.</p>

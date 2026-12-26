@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import type { Card, Rank } from "@/lib/blackjack/cards";
 import { BLACKJACK_PROGRESS_STORAGE_KEY, parseBlackjackProgress } from "@/lib/blackjack/progress";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
@@ -75,21 +76,35 @@ describe("BlackjackTrainerClient", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: "Reset progress" })).toHaveFocus());
 
     fireEvent.click(screen.getByRole("button", { name: "Reset progress" }));
+    // The second half of a double click on Reset progress lands here, and keeps the record.
+    fireEvent.click(screen.getByRole("button", { name: "Clear the record" }), { detail: 2 });
+    expect(saved().decisions).toBe(1);
     fireEvent.click(screen.getByRole("button", { name: "Clear the record" }));
     await waitFor(() => expect(screen.getByText(/Nothing is recorded yet/)).toHaveFocus());
   });
 
-  it("plays from the keyboard and keeps the keys quiet on another view", () => {
+  it("plays from the keyboard on the table and ignores the same keys anywhere else", () => {
     render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
-    fireEvent.keyDown(window, { key: "n" });
+    const table = screen.getByRole("group", { name: "Blackjack table" });
+    const elsewhere = [document.body, screen.getByRole("tab", { name: "Table" }), screen.getByLabelText("Table rules")];
+
+    elsewhere.forEach((element) => fireEvent.keyDown(element, { key: "n" }));
+    expect(screen.getByRole("button", { name: /Deal a hand/ })).toBeVisible();
+
+    fireEvent.keyDown(table, { key: "n" });
     expect(screen.getByRole("button", { name: /Stand/ })).toBeVisible();
+    expect(table).toHaveFocus();
 
-    fireEvent.click(screen.getByRole("tab", { name: "Strategy chart" }));
-    fireEvent.keyDown(window, { key: "s" });
+    // Every button that has a key prints it.
+    const show = screen.getByRole("button", { name: "Show the play" });
+    expect(show).toHaveAttribute("aria-keyshortcuts", "?");
+    expect(show).toHaveTextContent("Show the play?");
+    fireEvent.keyDown(table, { key: "?" });
+    expect(screen.getByRole("button", { name: "Hide the play" })).toBeVisible();
+
+    elsewhere.forEach((element) => fireEvent.keyDown(element, { key: "s" }));
     expect(saved().decisions).toBe(0);
-
-    fireEvent.click(screen.getByRole("tab", { name: "Table" }));
-    fireEvent.keyDown(window, { key: "s" });
+    fireEvent.keyDown(table, { key: "s" });
     expect(saved().decisions).toBe(1);
   });
 
@@ -99,6 +114,7 @@ describe("BlackjackTrainerClient", () => {
     expect(saved().rulesId).toBe("h17-6to5");
 
     fireEvent.click(screen.getByRole("tab", { name: "Strategy chart" }));
+    expect(screen.getByText(/the chart for the “6 decks, 6 to 5 blackjack” table/)).toBeVisible();
     expect(screen.getByRole("table", { name: "Hard totals" })).toBeVisible();
     expect(screen.getByRole("table", { name: "Soft totals" })).toBeVisible();
     expect(screen.getByRole("table", { name: "Pairs" })).toBeVisible();
@@ -121,6 +137,61 @@ describe("BlackjackTrainerClient", () => {
     expect(screen.getByText("The running count is 0, and you had +1.")).toBeVisible();
     expect(screen.getByText("1 of 2 checks correct this deck.")).toBeVisible();
     expect(saved()).toMatchObject({ countChecks: 2, countCorrect: 1 });
+  });
+
+  it("moves focus on from the drill buttons that leave with their own press", () => {
+    render(<BlackjackTrainerClient shuffleDeck={() => cards("5", "K")} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Counting drill" }));
+    fireEvent.click(screen.getByRole("button", { name: "Start counting" }));
+    expect(screen.getByRole("button", { name: "Subtract one" })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next card" }));
+    expect(screen.queryByRole("button", { name: "Next card" })).not.toBeInTheDocument();
+    const check = screen.getByRole("button", { name: "Check count" });
+    expect(check).toHaveFocus();
+    // An Enter still held from Next card checks nothing, and the second half of a double click keeps the deck.
+    expect(fireEvent.keyDown(check, { key: "Enter", repeat: true })).toBe(false);
+    const again = screen.getByRole("button", { name: "Start over" });
+    fireEvent.click(again, { detail: 2 });
+    expect(screen.getByText("Card 2 of 2")).toBeVisible();
+
+    // Start over stays on the page, so it keeps its focus.
+    again.focus();
+    fireEvent.click(again);
+    expect(screen.getByText("Card 1 of 2")).toBeVisible();
+    expect(again).toHaveFocus();
+  });
+
+  it("reads a count below zero typed key by key", async () => {
+    const user = userEvent.setup();
+    render(<BlackjackTrainerClient shuffleDeck={() => cards("K", "5")} />);
+    await user.click(screen.getByRole("tab", { name: "Counting drill" }));
+    await user.click(screen.getByRole("button", { name: "Start counting" }));
+
+    const field = screen.getByLabelText("Your running count");
+    expect(field).not.toHaveAttribute("inputmode");
+    await user.click(field);
+    await user.keyboard("-1");
+    expect(field).toHaveValue(-1);
+    await user.click(screen.getByRole("button", { name: "Check count" }));
+    expect(screen.getByText("Correct, the running count is -1.")).toBeVisible();
+
+    // Past the end of the range, or left empty, it settles on a count it can check.
+    await user.click(field);
+    await user.keyboard("60");
+    await user.tab();
+    expect(field).toHaveValue(52);
+    await user.clear(field);
+    await user.tab();
+    expect(field).toHaveValue(0);
+
+    // The step buttons stop where the field does.
+    for (const [name, end] of [["Add one", 52], ["Subtract one", -52]] as const) {
+      await user.clear(field);
+      await user.type(field, String(end));
+      await user.click(screen.getByRole("button", { name }));
+      expect(field).toHaveValue(end);
+    }
   });
 
   it("has a word for splitting tens, and none for any other split", () => {
@@ -159,12 +230,27 @@ describe("BlackjackTrainerClient", () => {
     expect(screen.queryByText(/the dealer shows/)).not.toBeInTheDocument();
   });
 
-  it("leaves focus alone when a hand is dealt from the keyboard shortcut elsewhere", () => {
+  it("plays nothing for a held key, or for the second half of a double click on Deal or the last play", () => {
     render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
-    const tab = screen.getByRole("tab", { name: "Table" });
-    tab.focus();
-    fireEvent.keyDown(tab, { key: "n" });
-    expect(screen.getByRole("button", { name: /Hit/ })).toBeVisible();
-    expect(tab).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    const hit = screen.getByRole("button", { name: /Hit/ });
+    fireEvent.click(hit, { detail: 2 });
+    // A key held down plays once, and the browser would press the button again for each repeat of Enter.
+    expect(fireEvent.keyDown(hit, { key: "Enter", repeat: true })).toBe(false);
+    fireEvent.keyDown(hit, { key: "h", repeat: true });
+    expect(screen.getByText(/No decisions graded yet this visit\./)).toBeVisible();
+
+    fireEvent.click(screen.getByRole("button", { name: /Stand/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Deal next hand/ }), { detail: 2 });
+    expect(screen.getByText("Win, the dealer busted with 26. Net +1 unit.")).toBeVisible();
+  });
+
+  it("plays the third press of a quick run that began on Deal", () => {
+    render(<BlackjackTrainerClient shuffleShoe={shoeOf("10", "6", "9", "10", "K")} />);
+    fireEvent.click(screen.getByRole("button", { name: /Deal a hand/ }));
+    const stand = screen.getByRole("button", { name: /Stand/ });
+    fireEvent.click(stand, { detail: 2 });
+    fireEvent.click(stand, { detail: 3 });
+    expect(screen.getByText("Correct. Hard 19 against 6 is a stand.")).toBeVisible();
   });
 });

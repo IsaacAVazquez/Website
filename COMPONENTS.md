@@ -2,7 +2,7 @@
 
 Current component map for the live application.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-26
 
 > Seven routes (`/`, `/portfolio`, `/writing`, `/dashboards`, `/about`, `/resume`,
 > `/contact`) render Catalog 97 composition roots from `src/components/catalog97/`.
@@ -25,14 +25,16 @@ Current component map for the live application.
 |----------|------|------|
 | `ConditionalLayout` | `src/components/ConditionalLayout.tsx` | Passes the seven designed routes through untouched and wraps every other route in `Catalog97ToolShell` |
 | `Catalog97ToolShell` | `src/components/catalog97/Catalog97ToolShell.tsx` | `Catalog97Shell` plus the build-note aside, used by every route outside the seven designed pages |
-| `Providers` | `src/components/Providers.tsx` | Mounts the `next-themes` provider, the two page-level listeners below, and the three analytics components, `GoogleAnalytics`, `ScrollDepthTracker`, and `ActionClickTracker` (`src/components/analytics/`), which render nothing unless `NEXT_PUBLIC_GA_MEASUREMENT_ID` holds a measurement id |
-| `FragmentLinkNavigation` | `src/components/navigation/FragmentLinkNavigation.tsx` | Mounted once by `Providers` and renders nothing. Follows same-page links (`href="#section"`) from the page's current address, because Firefox can hold a link's address from before a page rewrote its own URL and then load the old URL as a new document |
+| `Providers` | `src/components/Providers.tsx` | Starts the light and dark theme (`src/lib/theme.ts`), keeps Tab in place in Firefox after a click on text that took focus by script (`src/lib/tabFromText.ts`), lands Back and Forward at once, since Firefox's glide there stopped short on a long page (`src/lib/landBackAtOnce.ts`), keeps an empty `beforeinput` listener on the window, so that in Safari's engine a finished download comes in before a typed letter and never wipes it, and mounts the two page-level listeners below and the three analytics components, `GoogleAnalytics`, `ScrollDepthTracker`, and `ActionClickTracker` (`src/components/analytics/`), which render nothing unless `NEXT_PUBLIC_GA_MEASUREMENT_ID` holds a measurement id |
+| `FragmentLinkNavigation` | `src/components/navigation/FragmentLinkNavigation.tsx` | Mounted once by `Providers` and renders nothing. Follows same-page links (`href="#section"`) from the page's current address, because Firefox can hold a link's address from before a page rewrote its own URL and then load the old URL as a new document. The history entry it makes keeps the router's state, since Next.js ignores a Back to an entry without one |
 | `FragmentScrollOnLoad` | `src/components/navigation/FragmentScrollOnLoad.tsx` | Mounted once by `Providers` and renders nothing. Lands a fresh load on the element its URL fragment names and holds it there while the page settles, because a browser looks the fragment up once, as it finishes parsing, and React reveals a streamed route after that. It only scrolls a page that sits where a landing left it, so a page the visitor has scrolled stays put, and it leaves a reload or a trip through history to the browser |
 | `RouteErrorBoundary` | `src/components/RouteErrorBoundary.tsx` | Shared error fallback, one Catalog 97 paper band, rendered by the root `src/app/error.tsx` and by `src/app/global-error.tsx` |
 | `RouteLoadingState` | `src/components/RouteLoadingState.tsx` | The matching loading band, rendered by every `loading.tsx` outside the eight fantasy football routes, which use `FantasyLoadingState` |
 | `ProjectBuildNote` | `src/components/ProjectBuildNote.tsx` | The build-note aside `Catalog97ToolShell` adds under a route listed in `projectBuildNoteLinks.ts`, loaded as its own chunk, with its prose in `projectBuildNoteContent.ts` |
 | `NotFoundNote` | `src/components/NotFoundNote.tsx` | The line `src/app/not-found.tsx` prints under the 404's lead for a few addresses people type on purpose or that scanners try, matched on the lower-cased pathname and listed in `docs/EASTER_EGGS.md` |
-| `ProjectWorkspace` | `src/components/ProjectWorkspace.tsx`, `project-workspace.css` | The titled section that the saved comparison and following blocks on the project routes render inside. The file also exports `FollowPicker`, a select and list for following up to 20 items, and `StorageNotice`, the line a block prints when browser storage is unavailable and its changes last only while the page stays open |
+| `ProjectWorkspace` | `src/components/ProjectWorkspace.tsx`, `project-workspace.css` | The titled section that the saved comparison and following blocks on the project routes render inside. The file also exports `FollowPicker`, a select and list for following up to 20 items |
+| `StorageNotice` | `src/components/StorageNotice.tsx` | The line a page prints when the browser refuses a save, so its changes last only while the page stays open. It takes the page's own words where they say more |
+| `RetryButton` | `src/components/RetryButton.tsx` | The button that asks again for something that failed to load. The press takes the notice away, so it first moves focus to the closest element around it with a tabindex of -1, such as a drawer. Where only the page's `main` has one it leaves focus alone, and the next Tab goes on from the same place |
 
 ### Homepage, work, writing, dashboards, about, résumé, contact
 
@@ -49,14 +51,15 @@ page's only `<main>`, header, and footer.
 |----------|------|------|
 | `Catalog97Shell` | `src/components/catalog97/Catalog97Shell.tsx` | Page wrapper: header, `<main>`, espresso footer, and `VisitLedger`, which records each visit for the back room receipt. The footer's colophon links that receipt and the registration puzzle |
 | `Catalog97Header` | `src/components/catalog97/Catalog97Header.tsx` | Client header, printed as a saffron sheet, with the seven route links, site search, and the theme control. An ink block behind a link marks the current route, and Dashboards reads as the current section on every tool route through `isDashboardRoute` |
+| `Catalog97FrameLink` | `src/components/catalog97/Catalog97FrameLink.tsx` | A link in the header, the footer, a project page's build note, or the fantasy product bar. It fetches its page on the first pointer, focus, or touch, and not when it comes into view |
 | `Catalog97Monet` | `src/components/catalog97/Catalog97Monet.tsx` | Mounted once by the header. Sets `data-c97-daypart` on `<html>` so the brand hover fills the name with a Monet canvas picked by local time, and feeds the pointer position to every `[data-c97-paint]` element for the painted circle reveal on the home and /about portraits and the home collage plates. Clicking a portrait cycles its painter (Monet, Van Gogh, Seurat, Hopper, Lichtenstein) through `data-c97-painter`. The styles are the Monet and paint reveal blocks in `catalog97.css` |
 | `Catalog97EasterEggs` | `src/components/catalog97/Catalog97EasterEggs.tsx` | Mounted once by the header. The Konami code (matcher in `konami.ts`) throws the page out of register for six seconds and opens a toast pointing to /arcade, and six fast stamps on the footer wordmark do the same for a phone. The console gets a note once per full load, clicking the footer wordmark stamps it, holding Option (Alt) lays press-proof marks over the viewport, five fast flips of the theme put the page under a darkroom safelight, and the tab title reads "Still on the press…" while the tab is hidden, or "Running the night shift…" from midnight until 5am. The hundredth stamp from one browser, counted under `c97-stamps-v1`, opens a "Worn in" toast. /arcade and /spacex-mission-control answer the code themselves, so it skips them. The hidden search answers live in `src/app/api/search/route.ts`, the kicker and defense notes in `src/lib/draftEarlySpecialistNote.ts`, the arcade's 30 lives in `src/app/arcade/ArcadeClient.tsx`, the drill launch in `src/components/spacex/MissionControlHero.tsx`, the article end mark in `src/components/editorial/ArticleEndMark.tsx`, and the halftone split and overprint text selection are CSS in `catalog97.css`. The full list is `docs/EASTER_EGGS.md` |
 | `Catalog97Primitives` | `src/components/catalog97/Catalog97Primitives.tsx` | `Catalog97Slot` (flat image field). `Catalog97Plate`, the Anton numeral, was deleted from this file on 2026-09-24 |
 | `Catalog97Home` | `src/components/catalog97/Catalog97Home.tsx` | `/` composition root. Props: `featuredProjects`, `recentPosts`, `readouts` |
-| `Catalog97Collage` | `src/components/catalog97/Catalog97Collage.tsx` | The home page's dashboards board, three riso plates or flat ink blocks pasted edge to edge, each linking to its dashboard with its snapshot readout pasted on. It mounts `Catalog97Reveal` (`src/components/catalog97/Catalog97Reveal.tsx`), which scales each plate in as it scrolls into view. `projectPlates.ts` maps a project slug to its riso plate for Home and Work |
+| `Catalog97Collage` | `src/components/catalog97/Catalog97Collage.tsx` | The home page's dashboards board, three riso plates or flat ink blocks pasted edge to edge, each linking to its dashboard with its snapshot readout pasted on. It mounts `Catalog97Reveal` (`src/components/catalog97/Catalog97Reveal.tsx`), which scales each plate in as it scrolls into view and fetches the page's lazy pictures once it has loaded. `projectPlates.ts` maps a project slug to its riso plate for Home and Work |
 | `Catalog97Portfolio` | `src/components/catalog97/Catalog97Portfolio.tsx` | `/portfolio` curated work page: four lead projects, the Juno and Civitech write-ups, and a link to `/dashboards` for the full inventory |
-| `Catalog97Writing` | `src/components/catalog97/Catalog97Writing.tsx` | `/writing` index with client-side search, sorting, cluster/length/bucket filters, and topic links |
-| `Catalog97Dashboards` | `src/components/catalog97/Catalog97Dashboards.tsx` | `/dashboards` mosaic with a search field and a category filter. Props: `groups`, `summaries`, `cardLines`, `latestPull`, `pullLog`, `staleNote` |
+| `Catalog97Writing` | `src/components/catalog97/Catalog97Writing.tsx` | `/writing` index with client-side search, sorting, cluster/length/bucket filters, and topic links. `useAddressFilters` keeps the filters and the open archive in the address |
+| `Catalog97Dashboards` | `src/components/catalog97/Catalog97Dashboards.tsx` | `/dashboards` mosaic with a search field and a category filter, both kept in the address by `useAddressFilters`. Props: `groups`, `summaries`, `cardLines`, `latestPull`, `pullLog`, `staleNote` |
 | `Catalog97About` | `src/components/catalog97/Catalog97About.tsx` | `/about` content, a proof since 2026-10-19: the portrait plate, the biography with four marked claims that link to checked notes in the margin, each with its source, and the FAQ as a specimen strip across the foot, all on one paper sheet. `Catalog97About.module.css` holds the proof grid, the marks, the margin, and the strip |
 | `Catalog97Resume` | `src/components/catalog97/Catalog97Resume.tsx` | `/resume` content, the sheet on the press bed since 2026-10-19: the whole record set tight on a letter-proportioned paper sheet on the bone bed, the download in the left rail, the write-ups and Get in touch in the right. `Catalog97Resume.module.css` holds the bed, the sheet, and the rails and is its print stylesheet, which drops the site chrome and the download rail, prints black on white, and signs the foot of the sheet |
 | `Catalog97Contact` | `src/components/catalog97/Catalog97Contact.tsx` | `/contact` content, a reply card since 2026-10-19: the message on the left half, the stamp and the four address lines on the right with the email as the largest, and one sentence under the card, with no form because there is no form backend. It exports `CONTACT_DATE_MODIFIED`, which the page's metadata and the stamp's year both read. `Catalog97Contact.module.css` holds the card |
@@ -92,9 +95,9 @@ The easter egg components added on 2026-10-21 live in `src/components/discoverie
 
 | Component | File | Role |
 |----------|------|------|
-| `SearchInterface` | `src/components/search/SearchInterface.tsx` | The `/search` client, loaded without server rendering through `SearchInterfaceClient` in `src/components/search/SearchInterface.client.tsx`, with debounced query input, abortable API requests, and the results list |
+| `SearchInterface` | `src/components/search/SearchInterface.tsx` | The `/search` client, which is in the page's first HTML. `SearchInterfaceClient` in `src/components/search/SearchInterface.client.tsx` passes it the query, type, and category from the address. It has debounced query input, abortable API requests, the results list, and the last answer to each search in memory, so Back prints it at once |
 | `SearchFilters` | `src/components/search/SearchFilters.tsx` | The content type and category filters on `/search`, whose ids have to match the values `/api/search` emits |
-| `HeaderSearchPanel` | `src/components/search/HeaderSearchPanel.tsx` | The search dialog that drops below `Catalog97Header`, opened by its Search button, `/`, or Ctrl or ⌘ with K. It shows the top six `/api/search` results inline and hands Enter to `/search` |
+| `HeaderSearchPanel` | `src/components/search/HeaderSearchPanel.tsx` | The search dialog that drops below `Catalog97Header`, opened by its Search button or by Ctrl or ⌘ with K. It shows the top six `/api/search` results inline and hands Enter to `/search` |
 | `SearchResults` | `src/components/search/SearchResults.tsx` | Formatted search result list rendering title, category, and snippets |
 
 ### Fantasy football
@@ -140,11 +143,12 @@ imports each file by its path, and a route client never imports `PlayerDetailDra
 | `DraftValuePanel` | `src/components/fantasy/DraftValuePanel.tsx` | Draft Outlook for the redraft and best ball rooms, with the room-relative rank, draft-slot context, the published Best Ball Mania VII field math, and the user-entered expected return calculator |
 | `MyTeamPanel` | `src/components/fantasy/MyTeamPanel.tsx` | The saved roster on the weekly board and waivers, with its weekly lineup, roster, and league settings views and the add and drop comparison |
 
-Five small helpers sit beside them. `positionClass.ts` returns the kit class that carries a position's
+Six small helpers sit beside them. `positionClass.ts` returns the kit class that carries a position's
 colour, `spreadScale.ts` fits a spread plot to its scale, `useFirstRowCount.ts` counts the children on
 a wrapping list's first row, `scrollChildIntoViewX.ts` moves a sideways scroller without moving
-the page, and `compareMetrics.ts` picks the winner of each row in `CompareModal`, or none when the gap
-is too small to mean anything.
+the page, `compareMetrics.ts` picks the winner of each row in `CompareModal`, or none when the gap
+is too small to mean anything, and `keyboardIsAtOrPast.ts` says when keyboard focus is on a board's
+Load more button or past it, so the board waits before it adds rows.
 
 ### Investments
 
@@ -176,20 +180,21 @@ Shared components for the `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`,
 | `FixtureCard` | `src/components/football/FixtureCard.tsx` | Single fixture result or upcoming match card |
 | `FixtureLedgerSection` | `src/components/football/FixtureLedger.tsx` | Fixtures under a group label such as a matchday or a date, with the home team, the dated score or kickoff, and the away team in one row. The league pages and the MLB, NBA, NFL, and World Cup boards render it |
 | `LeaderLedger` | `src/components/football/LeaderLedger.tsx` | Leaderboard rows (rank, name, club code, value and unit) on hairlines, for the scorers and assists on the league pages and the stat leaders on MLB, NBA, and NFL |
-| `DetailDrawer` | `src/components/football/DetailDrawer.tsx`, `detail-drawer.css` | The drawer a selected team or player opens in on the golf, MLB, NBA, and NFL routes, a sheet from the bottom on a phone and a side panel from 640px, with focus, Escape, and scroll lock from `useModal` |
+| `DetailDrawer` | `src/components/football/DetailDrawer.tsx`, `detail-drawer.css` | The drawer a selected team or player opens in on the golf, MLB, NBA, and NFL routes, a sheet from the bottom on a phone and a side panel from 640px, with focus, Escape, and scroll lock from `useModal`, and right padding that clears the camera on a phone held sideways |
+| `DetailStatus` | `src/components/football/DetailStatus.tsx` | The line a detail panel prints while its request runs or after it fails, with a Try again button beside a failure. The MLB, NBA, and NFL drawers and `ClubDrawer` render it for as long as they are open, and the Bay Area Transit departure board and each schedule in `PersonalTeams` do the same, so a screen reader hears its text change. The button keeps its focus until a request works, and focus then moves to `focusRef`, or without one to the drawer or board around it |
 | `PointsLadder` | `src/components/football/PointsLadderChart.tsx` | Premier League and La Liga points ladder beside the table, clubs on a vertical points axis with the zone lines, geometry from `ladderGeometry.ts` |
 | `LeagueTableBoard` | `src/components/football/LeagueTableBoard.tsx`, `league-table.css` | The page both Premier League and La Liga render, meaning the title row with the club lookup, the results ticker, the standings with zone bands and each club's last five, the points ladder, and the fixtures and scorers tabs |
 | `ClubDrawer` | `src/components/football/ClubDrawer.tsx` | The Premier League and La Liga club drawer, a sheet from the bottom on a phone and a side panel on wider screens, with the club's crest, recent form, `StatFascia` metrics, top scorers, and recent and upcoming fixtures. The two league clients render it through `DeferredClubDrawer` (`src/components/football/DeferredClubDrawer.tsx`), which loads it the first time a club opens |
 | `StatFascia` | `src/components/football/StatFascia.tsx` | The fused hairline stat strip inside `ClubDrawer`, two cells across on a phone and four from `sm` up |
 | `ResultsTape` | `src/components/football/ResultsTape.tsx` | The recent results and upcoming kickoffs ticker over the league table, drawn on `InstrumentTape` |
 | `GoalsPulseStrip` | `src/components/football/GoalsPulseStrip.tsx` | The goals-per-matchday bars beside the results ticker, with a plain note in place of the chart before the first matchday finishes |
-| `SegmentedTabs` | `src/components/football/SegmentedTabs.tsx` | The `role="tablist"` tab row on the league pages and the MLB, NBA, and NFL boards, with arrow-key movement from `useTablistKeyboard` |
+| `SegmentedTabs` | `src/components/football/SegmentedTabs.tsx` | The `role="tablist"` tab row on the league pages, the MLB, NBA, and NFL boards, and Blackjack Trainer, with arrow-key movement from `useTablistKeyboard` |
 | `SeedLadder` | `src/components/football/SeedLadderPanel.tsx`, `seed-ladder.css` | The NBA and NFL playoff picture as the standings, one ruled table per conference split into bands with the games-clear gap on each line between them, from `seedLadder.ts`. Every team is a button that opens the route's drawer |
 | `InfoChip` | `src/components/football/InfoChip.tsx` | Inline label chip for league/competition context |
-| `CrestAvatar` | `src/components/football/CrestAvatar.tsx` | Team crest image with fallback initials |
+| `CrestAvatar` | `src/components/football/CrestAvatar.tsx` | Team crest image with fallback initials. `crestUrl` (`src/components/football/crestUrl.ts`) asks ESPN for a logo at three times the size it is drawn, and a crest from any other host loads as it is |
 | `TeamResultPill` | `src/components/football/TeamResultPill.tsx` | Win/draw/loss pill for form strips |
 | `EmptyPanel` | `src/components/football/EmptyPanel.tsx` | Empty-state placeholder panel |
-| `PersonalTeams` | `src/components/football/PersonalTeams.tsx` | The "My teams and standings changes" block on the Premier League, La Liga, MLB, NBA, and NFL pages. It keeps up to ten favorite teams under `<league>-favorite-teams-v1` and the standings this browser has seen under `<league>-observed-standings-v1`, both through `useBrowserRecord` |
+| `PersonalTeams` | `src/components/football/PersonalTeams.tsx` | The "My teams and standings changes" block on the Premier League, La Liga, MLB, NBA, and NFL pages. It keeps up to ten favorite teams under `<league>-favorite-teams-v1` and the standings this browser has seen under `<league>-observed-standings-v1`, both through `useBrowserRecord`. A status line under the block names the team it just saved or removed |
 
 Beside them, `fixtureFormat.ts` formats a fixture's day, time, and kickoff, a rate, and a rank and reads a team's result, `fixtureGroups.ts` and `fixtureLedgerUtils.ts` group fixtures for `FixtureLedgerSection` under a caller's label or by matchday, and `useKeepPressedInView.ts` keeps the pressed pill of a sideways view switch on screen, which the GitHub Trending Pulse and Decision Lab pages use too.
 
@@ -200,7 +205,7 @@ Most of these are snapshot-driven dashboards that share one architecture
 `SNAPSHOT_DRIVEN_DASHBOARDS.md` for the shared pattern, and
 `PERSONAL_INTEREST_TOOLS.md` for the personal-interest tools, meaning the browser-persisted
 `/travel`, `/wine-cellar`, `/museum-log`, `/recipe-finder`, and `/flight-tracker` and the curated `/food-map`,
-which keeps no browser state.
+which keeps a saved flag, a visited flag, and a note per place.
 
 | Area | Primary files | Role |
 |------|---------------|------|
@@ -222,7 +227,7 @@ which keeps no browser state.
 | GitHub Trending Pulse and Agent Build Index | `src/app/github-trending-pulse/*`, `src/app/agent-build-index/*`, `src/data/githubTrendingSnapshot.json`, `src/lib/agentBuildIndex.ts` | The trending repositories dashboard, and the daily read on AI agent repositories, ranked by seven-day star movement and drawn from the same snapshot |
 | Score Pools | `src/app/score-pools/*`, `src/data/scorePoolsSnapshot.json`, `src/lib/scorePools/*`, `src/hooks/useScorePools.ts` | Exact-score prediction pools with a tracker and settings page, picks kept in the browser. `SCORE_POOLS_ENGINE.md` is the engine reference |
 | Rent vs Buy | `src/app/fintech-tools/rent-vs-buy/*`, `src/lib/rentVsBuy/*`, `src/hooks/useRentVsBuy.ts` | Browser-persisted month-by-month rent versus buy net-worth calculator |
-| Before You Buy | `src/app/investments/before-you-buy/*`, `src/lib/beforeYouBuy.ts` | Compares two purchases of the same amount against an edited portfolio, reading the investments snapshots and the saved holdings |
+| Before You Buy | `src/app/investments/before-you-buy/*`, `src/lib/beforeYouBuy.ts` | Compares two purchases of the same amount against an edited portfolio, reading each symbol's `prices.json` and the saved holdings |
 | Decision Lab | `src/app/decision-lab/*` | Product-bet triage tool, with saved bets kept in the browser through `useBrowserRecord` |
 | Enablement Assistant | `src/app/enablement-assistant/*` | Platform enablement tool that recommends a test stack and builds an onboarding plan, with saved teams kept in the browser through `useBrowserRecord` |
 | Flight Tracker | `src/app/flight-tracker/*`, `src/lib/flightLog/*` | Browser-persisted flight log filled in from packed DOT records, with its own `ft-` styles |
@@ -235,7 +240,7 @@ which keeps no browser state.
 
 Core UI primitives live under `src/components/ui/`.
 
-The ones still in use are `ModernButton` (the investments `AddStockForm` and `ErrorState`, since the admin page was removed on 2026-10-02), `ThemeToggle` and `DeferredThemeToggle` (the header), `AuthorBio` (articles), and `ServerIcons` (inline SVG icons for server components). Most UI is composed from the `catalog97.css` classes, so a new block usually wants a `.c97-panel`, `.c97-chip`, or `.c97-btn` before it wants a component.
+The ones still in use are `ModernButton` (the investments `AddStockForm`, `StockSearch`, and `ErrorState`, since the admin page was removed on 2026-10-02), `ThemeToggle` and `DeferredThemeToggle` (the header), `AuthorBio` (articles), `ConfirmRemove` (the remove and delete buttons that ask first, with `focusNeighbour` for the ones that don't ask), and `ServerIcons` (inline SVG icons for server components). A button that goes away with its own press hands focus on, and `src/lib/doublePress.ts` keeps the second half of a double click from pressing whatever took its place. `Providers` loads that file on every page, where it also counts a held Enter once, except in a text area. Most UI is composed from the `catalog97.css` classes, so a new block usually wants a `.c97-panel`, `.c97-chip`, or `.c97-btn` before it wants a component.
 
 The editorial components under `src/components/editorial/` are `InstrumentTape` (Investments, the football results tape, and the SpaceX launch tape) and `ArticleEndMark`, the "-30-" button at the end of a post (the posts with a commentary print `ArticlePostscript` from `src/components/discoveries/` there instead), added on 2026-10-21; `StatusPanel` was deleted on 2026-10-12 once Job Search stopped rendering it. Every component reads the `--c97-*` tokens, since the Working Instrument tokens were deleted on 2026-09-27.
 
@@ -306,8 +311,8 @@ its last route.
 
 Current component-oriented tests include:
 
-- `src/components/__tests__/` (`ConditionalLayout`, `NotFoundNote`, `ProjectBuildNote`, `StructuredData`)
-- `src/components/catalog97/__tests__/` (`Catalog97Header`, `Catalog97ToolShell`, `Catalog97EasterEggs`)
+- `src/components/__tests__/` (`ConditionalLayout`, `NotFoundNote`, `ProjectBuildNote`, `Providers`, `RetryButton`, `StructuredData`, `projectWorkspaces`)
+- `src/components/catalog97/__tests__/` (`Catalog97Dashboards`, `Catalog97EasterEggs`, `Catalog97FrameLink`, `Catalog97Header`, `Catalog97Monet`, `Catalog97Reveal`, `Catalog97ToolShell`)
 - a `__tests__/` folder inside each of the analytics, discoveries, editorial, fantasy, football, investments (and `investments/retirement/`), navigation, newsletter, search, spacex, and ui component folders
 - `DraftValuePanel.test.tsx` and `RankDistributionBar.test.tsx`, which sit beside their components in `src/components/fantasy/`
 - job search component and dialog tests under `src/app/mba-internship-notifications/__tests__/`

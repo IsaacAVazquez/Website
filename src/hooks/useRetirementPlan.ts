@@ -140,16 +140,11 @@ export interface UseRetirementPlanReturn {
 
 /**
  * `enabled` holds the projection back. The planner passes false until its
- * section is near the viewport, because it is the last section on the
- * investments page and the projection measured about 150 ms of main-thread
- * work on a desktop. The plan still hydrates and persists while disabled.
- * A print runs the projection whatever `enabled` says, since a page that is
- * printed without being scrolled never brings the section near the viewport.
- *
- * ponytail: once enabled, the lever search still runs in one task and blocks
- * for that long on every settled edit. Move computeLevers to a Web Worker if
- * interaction timing on /investments shows it. The engine is pure, so it moves
- * as is.
+ * inputs or results are on screen, because it is the last section on the
+ * investments page and the work is wasted on a visitor who never gets there.
+ * The plan still hydrates and persists while disabled. A print runs the
+ * projection whatever `enabled` says, since a page that is printed without
+ * being scrolled never brings the section on screen.
  */
 export function useRetirementPlan(
   seed?: RetirementSeed,
@@ -233,27 +228,46 @@ export function useRetirementPlan(
     }
   }, [debouncedPlan, ready, active]);
 
-  // Heavier lever sensitivity runs off the critical path, after the core paints.
-  // We track which plan the levers belong to so "computing" can be derived
-  // (no synchronous setState in the effect body).
+  // Heavier lever sensitivity runs in a worker once the core has painted. It is
+  // up to 27 more Monte Carlo passes, and on the main thread a key pressed during
+  // them waited over a second with the processor slowed four times. We track
+  // which plan the levers belong to so "computing" can be derived (no synchronous
+  // setState in the effect body).
   const [leverState, setLeverState] = useState<LeverState>({ plan: null, levers: [] });
   const leversReady = leverState.plan === debouncedPlan;
 
   useEffect(() => {
     // A print has already run the search for this plan by the time it turns
-    // the projection on, so there is nothing left to defer.
-    if (!core || leversReady) return;
+    // the projection on, so there is nothing left to defer. While an edit is
+    // settling this plan is about to be replaced, so there is no search for it.
+    if (!core || leversReady || debouncedPlan !== plan) return;
     // core was projected from debouncedPlan, so its success rate is the baseline.
-    const handle = setTimeout(
-      () => setLeverState(leversFor(debouncedPlan, core.monteCarlo.successRate)),
-      0,
-    );
-    return () => clearTimeout(handle);
-  }, [debouncedPlan, core, leversReady]);
+    const baseSuccessRate = core.monteCarlo.successRate;
+    let handle: ReturnType<typeof setTimeout> | undefined;
+    const searchHere = () => {
+      handle = setTimeout(() => setLeverState(leversFor(debouncedPlan, baseSuccessRate)), 0);
+    };
+    let worker: Worker | undefined;
+    try {
+      worker = new Worker(new URL("../lib/retirement/levers.worker.ts", import.meta.url));
+      worker.onmessage = (event: MessageEvent<LeverEffect[]>) =>
+        setLeverState({ plan: debouncedPlan, levers: event.data });
+      worker.onerror = searchHere;
+      worker.postMessage([debouncedPlan, getCurrentYear(), baseSuccessRate]);
+    } catch {
+      // A browser without workers blocks for the length of the search instead.
+      searchHere();
+    }
+    // The next edit ends the search, so an old answer can't land after it.
+    return () => {
+      clearTimeout(handle);
+      worker?.terminate();
+    };
+  }, [plan, debouncedPlan, core, leversReady]);
 
   // The browser lays the print out as soon as this handler returns. A state
-  // change on its own renders in a later task and the lever search waits
-  // behind a timeout, so the search runs here and the change is flushed.
+  // change on its own renders in a later task and a worker answers in a later
+  // one still, so the search runs here and the change is flushed.
   useEffect(() => {
     if (!ready) return;
     const handleBeforePrint = () => {

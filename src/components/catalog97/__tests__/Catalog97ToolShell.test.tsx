@@ -1,4 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
 import { Catalog97ToolShell } from "@/components/catalog97/Catalog97ToolShell";
 
 jest.mock("next/navigation", () => ({
@@ -57,6 +59,13 @@ describe("Catalog97ToolShell", () => {
     expect(document.querySelector(".c97-footer .c97-footer-colophon .c97-wordmark")).not.toBeNull();
   });
 
+  it("says a tool needs JavaScript when it is off, and not on a page that works without it", () => {
+    const html = (route: string) => renderToString(<Catalog97ToolShell route={route}>{null}</Catalog97ToolShell>);
+    expect(html("/nba")).toMatch(/<noscript>.*This page needs JavaScript to work\./);
+    expect(html("/score-pools/settings")).toContain("This page needs JavaScript to work.");
+    expect(html("/now")).not.toContain("needs JavaScript");
+  });
+
   it("renders no build note by default", () => {
     render(
       <Catalog97ToolShell route="/now">
@@ -80,4 +89,25 @@ describe("Catalog97ToolShell", () => {
     expect(screen.getByRole("main")).toContainElement(link);
   });
 
+  it("keeps the page and what was typed in it on January 1, when the HTML still has last year", async () => {
+    const page = (
+      <Catalog97ToolShell route="/now">
+        <input aria-label="Filter" />
+      </Catalog97ToolShell>
+    );
+    jest.useFakeTimers({ now: new Date("2026-12-31T22:00:00-08:00") });
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(page);
+    screen.getByRole<HTMLInputElement>("textbox").value = "typed early";
+
+    jest.setSystemTime(new Date("2027-01-01T00:30:00-08:00"));
+    const onRecoverableError = jest.fn();
+    const root = await act(async () => hydrateRoot(container, page, { onRecoverableError }));
+    expect(onRecoverableError).not.toHaveBeenCalled();
+    expect(screen.getByRole("textbox")).toHaveValue("typed early");
+    act(() => root.unmount());
+    container.remove();
+    jest.useRealTimers();
+  });
 });

@@ -2,7 +2,7 @@
 
 High-level system architecture for the current live application.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -71,8 +71,8 @@ src/app/layout.tsx
 
 - client shell under `src/app/investments/investments-client.tsx`
 - browser-local portfolio state, subscribing to storage events and checking each stored symbol's shape with `isValidSymbol` (`src/lib/investmentSymbol.ts`)
-- curated research snapshots read as static files from `public/data/investments/` (`index.json` plus one `<SYMBOL>/snapshot.json` per symbol) through `src/lib/investmentsClientData.ts`, since the research API routes were removed (the last on 2026-10-02)
-- `/investments/before-you-buy` compares two purchases of the same amount against an edited copy of the portfolio, reading the same static snapshots and the saved holdings (`src/lib/beforeYouBuy.ts`)
+- curated research snapshots read as static files from `public/data/investments/` (`index.json` plus one `<SYMBOL>/snapshot.json` and one `<SYMBOL>/prices.json` per symbol) through `src/lib/investmentsClientData.ts`, since the research API routes were removed (the last on 2026-10-02)
+- `/investments/before-you-buy` compares two purchases of the same amount against an edited copy of the portfolio, reading each symbol's `prices.json` and the saved holdings (`src/lib/beforeYouBuy.ts`)
 - the retirement planner inside the dashboard (`src/components/investments/retirement/`) runs on the pure projection and Monte Carlo engine in `src/lib/retirement/` and keeps its inputs in the browser through `useRetirementPlan` (see `RETIREMENT_PLANNER_ENGINE.md`)
 
 ### Football dashboards

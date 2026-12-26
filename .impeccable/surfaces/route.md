@@ -97,3 +97,7 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Before You Buy card opens on a disclaimer about Google that the card never explains (G1-C-003, my call)
+
+## Site audit, 2026-12-24
+
+The six project pictures load lazily and `Catalog97Reveal` asks for all of them once the page has loaded, which put the header's buttons in reach about a second sooner on a slow phone. Don't set them back to eager for print, since a print from the top of the page still has them. A dashboard panel's focus ring is drawn over the photo in two tones, because the panel clips anything drawn outside it. The BART readout counts departures on the station boards, since the feed does not count trains.

@@ -1,7 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { prefixedId } from "@/lib/utils";
 import { evaluateDecision } from "./decision-lab-data";
 import type { DecisionLabState } from "./decision-lab-state";
@@ -28,7 +31,8 @@ export function SavedBets({
   const [name, setName] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [original, setOriginal] = useState<SavedBet | undefined>();
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
+  const nameRef = useRef<HTMLInputElement>(null);
   const { impact, confidence, effort, reversibility } = state;
   const changes = useMemo(
     () => verdictChanges({ impact, confidence, effort, reversibility }),
@@ -91,6 +95,7 @@ export function SavedBets({
         <label>
           Bet name
           <input
+            ref={nameRef}
             value={name}
             maxLength={80}
             onChange={(event) => setName(event.target.value)}
@@ -106,11 +111,7 @@ export function SavedBets({
           </button>
         ) : null}
       </form>
-      {status === "memory-only" ? (
-        <p role="status">
-          Browser storage is unavailable. These edits only last in this tab.
-        </p>
-      ) : null}
+      <StorageNotice status={status} />
       <p role="status">{message}</p>
       {bets.length ? (
         <div
@@ -171,19 +172,17 @@ export function SavedBets({
                         >
                           Load
                         </button>
-                        <button
-                          type="button"
+                        <ConfirmRemove
+                          name={bet.name}
                           className="dl-link"
-                          aria-label={`Remove ${bet.name}`}
-                          onClick={() => {
+                          emptyFocusRef={nameRef}
+                          onConfirm={() => {
                             update((latest) =>
                               latest.filter((entry) => entry.id !== bet.id),
                             );
                             setMessage(`Removed ${bet.name}.`);
                           }}
-                        >
-                          Remove
-                        </button>
+                        />
                       </td>
                     </tr>
                   );

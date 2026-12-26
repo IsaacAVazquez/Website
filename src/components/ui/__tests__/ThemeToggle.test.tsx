@@ -1,25 +1,14 @@
-import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { useTheme } from "next-themes";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import { ThemeToggle } from "../ThemeToggle";
 
-jest.mock("next-themes", () => ({
-  useTheme: jest.fn(),
-}));
-
-const mockUseTheme = useTheme as jest.MockedFunction<typeof useTheme>;
-
 describe("ThemeToggle", () => {
-  it("renders with the default touch target classes", () => {
-    mockUseTheme.mockReturnValue({
-      theme: "light",
-      resolvedTheme: "light",
-      setTheme: jest.fn(),
-      themes: ["light", "dark"],
-      systemTheme: "light",
-      forcedTheme: undefined,
-    });
+  beforeEach(() => {
+    localStorage.clear();
+    resetBrowserStorageMemory();
+  });
 
+  it("renders with the default touch target classes", () => {
     render(<ThemeToggle />);
 
     const button = screen.getByRole("button", {
@@ -31,17 +20,8 @@ describe("ThemeToggle", () => {
     expect(button).toHaveClass("justify-center");
   });
 
-  it("cycles to the next theme and merges custom classes", () => {
-    const setTheme = jest.fn();
-    mockUseTheme.mockReturnValue({
-      theme: "dark",
-      resolvedTheme: "dark",
-      setTheme,
-      themes: ["light", "dark"],
-      systemTheme: "dark",
-      forcedTheme: undefined,
-    });
-
+  it("switches to the other theme, saves it, and merges custom classes", () => {
+    localStorage.setItem("theme", "dark");
     render(<ThemeToggle className="px-3 custom-theme-class" />);
 
     const button = screen.getByRole("button", {
@@ -53,6 +33,7 @@ describe("ThemeToggle", () => {
 
     fireEvent.click(button);
 
-    expect(setTheme).toHaveBeenCalledWith("light");
+    expect(localStorage.getItem("theme")).toBe("light");
+    expect(button).toHaveAccessibleName("Theme: light. Switch to dark.");
   });
 });

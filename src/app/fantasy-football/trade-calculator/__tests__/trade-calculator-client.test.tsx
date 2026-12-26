@@ -6,6 +6,7 @@ import {
   screen,
   within,
 } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import type { FantasySnapshot, FantasySnapshotSliceMetadata } from "@/lib/fantasy";
@@ -262,6 +263,35 @@ describe("TradeCalculatorClient", () => {
     expect(within(getPlayers).queryByText("Elite Runner")).not.toBeInTheDocument();
   });
 
+  it("scrolls the option the arrow keys are on into view, and only a real pointer move picks another", () => {
+    const scrollIntoView = jest.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    try {
+      useSnapshot(buildSnapshot());
+      render(<TradeCalculatorClient />);
+      const input = screen.getByRole("combobox", { name: "Add a player to you give" });
+      act(() => input.focus());
+      fireEvent.change(input, { target: { value: "Runner" } });
+      const options = within(screen.getByRole("listbox", { name: "Players for you give" })).getAllByRole("option");
+
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      fireEvent.keyDown(input, { key: "ArrowDown" });
+      expect(scrollIntoView.mock.contexts).toEqual([options[0], options[1]]);
+      expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+      // What a browser sends when that scroll leaves another option under a pointer at rest.
+      fireEvent.mouseEnter(options[0]);
+      fireEvent.mouseMove(options[0]);
+      expect(options[1]).toHaveAttribute("aria-selected", "true");
+
+      fireEvent.mouseMove(options[3], { screenX: 12 });
+      expect(options[3]).toHaveAttribute("aria-selected", "true");
+      expect(scrollIntoView).toHaveBeenCalledTimes(2);
+    } finally {
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+    }
+  });
+
   describe("the refocus a frame after an add", () => {
     let frames: FrameRequestCallback[];
 
@@ -326,9 +356,8 @@ describe("TradeCalculatorClient", () => {
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Clear trade" }));
-    expect(
-      screen.getByRole("button", { name: "Confirm clear trade" }),
-    ).toBeInTheDocument();
+    // The second half of a double click lands on the same button, which is asking by then.
+    fireEvent.click(screen.getByRole("button", { name: "Confirm clear trade" }), { detail: 2 });
     expect(
       within(screen.getByRole("list", { name: "You give players" })).getByText(
         "Depth Runner",
@@ -458,7 +487,7 @@ describe("TradeCalculatorClient", () => {
     expect(toggle).toHaveAttribute("aria-expanded", "false");
     const fields = document.getElementById(toggle.getAttribute("aria-controls") as string) as HTMLElement;
     // Closed below 1200px, where the kit's desk is one column, and always shown from there up.
-    expect(fields).toHaveClass("hidden", "min-[1200px]:block");
+    expect(fields).toHaveClass("hidden", "min-[75rem]:block");
     expect(fields).toContainElement(within(settings).getByLabelText("Teams"));
     // The supported-format scope stays outside the collapsed fields.
     expect(fields).not.toContainElement(within(settings).getByText(/Preseason managed redraft with one starting QB/));
@@ -653,6 +682,47 @@ describe("TradeCalculatorClient", () => {
       expect(
         within(screen.getByRole("list", { name: "You give players" })).getByText(/29\.5 pts\/g/),
       ).toBeInTheDocument();
+    });
+
+    it("has the season note in the first paint and keeps it word for word while the boards land", () => {
+      pinClock(WEEK_6_NOW);
+      const loadingWeekly = { ...NOT_PUBLISHED_WEEKLY, notPublished: false, isLoading: true };
+      mockUseFantasySnapshot.mockReturnValue({ players: [], snapshot: null, isLoading: true, error: null, retry: mockRetry });
+      mockUseFantasyWeeklySnapshot.mockReturnValue(loadingWeekly);
+      const published = { season: 2026, experts: { ppr: 5 }, refreshedAt: "2026-10-13T22:00:00.000Z" };
+      const html = (props: { published?: typeof published | { season: number; experts: object; refreshedAt: string } }) =>
+        renderToString(<TradeCalculatorClient {...props} />).replace(/<!-- -->/g, "");
+
+      // The server reads no clock, so it names the week of the last refresh.
+      expect(html({ published })).toContain("Week 5 of the 2026 season.");
+      expect(html({ published })).toContain("averages 5 experts");
+      // With nothing published for this format, there is no note and no room held for one.
+      expect(html({ published: { ...published, experts: {} } })).not.toContain("of the 2026 season.");
+      expect(html({})).not.toContain("of the 2026 season.");
+
+      const { rerender } = render(<TradeCalculatorClient published={published} />);
+      const note = screen.getByRole("note").textContent;
+      expect(note).toContain("Week 6 of the 2026 season.");
+      expect(screen.getByText("In-season redraft · Model v1")).toBeInTheDocument();
+
+      const snapshot = seasonSnapshot();
+      useSnapshot(snapshot);
+      rerender(<TradeCalculatorClient published={published} />);
+      expect(screen.getByRole("note").textContent).toBe(note);
+      // Which board prices the deal isn't known until the weekly file is in, so the head names neither.
+      expect(screen.getByText("Loading sources")).toBeInTheDocument();
+      expect(screen.getByTestId("fantasy-trade-calculator-shell")).toHaveClass("ffb-tr-held");
+
+      useRestOfSeason(snapshot);
+      rerender(<TradeCalculatorClient published={published} />);
+      expect(screen.getByRole("note").textContent).toBe(note);
+      expect(screen.getByText(/^Rest-of-season board/)).toBeInTheDocument();
+      expect(screen.getByTestId("fantasy-trade-calculator-shell")).not.toHaveClass("ffb-tr-held");
+
+      // A weekly file that fails after all is a different note, since the page then prices the draft board.
+      mockUseFantasyWeeklySnapshot.mockReturnValue({ ...loadingWeekly, isLoading: false, error: "Unavailable." });
+      rerender(<TradeCalculatorClient published={published} />);
+      expect(screen.getByRole("note")).toHaveTextContent("This calculator prices a preseason draft market");
     });
 
     it("holds a shared deal until the rest-of-season board has loaded", () => {

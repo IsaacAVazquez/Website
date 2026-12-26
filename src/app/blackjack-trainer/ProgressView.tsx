@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { formatUnits, percent, type BlackjackProgress } from "@/lib/blackjack/progress";
 import { ACTION_LABEL, type PlayerAction } from "@/lib/blackjack/strategy";
+import { isSecondPress } from "@/lib/doublePress";
 
 const CHOSE: Record<PlayerAction, string> = {
   hit: "hit",
@@ -23,9 +24,9 @@ function Figure({ label, value }: { label: string; value: string }) {
 
 export function ProgressView({ progress, onReset }: { progress: BlackjackProgress; onReset: () => void }) {
   const [confirming, setConfirming] = useState(false);
-  // The reset row swaps its buttons, so each press hands focus to the control that takes its place.
+  // The reset row swaps its buttons, so each press hands focus to what takes its place. Asking
+  // moves it to Keep it, so a second Enter can't clear the record.
   const resetRef = useRef<HTMLButtonElement>(null);
-  const keepRef = useRef<HTMLButtonElement>(null);
   const emptyRef = useRef<HTMLParagraphElement>(null);
   const focusNext = (target: { current: HTMLElement | null }) => requestAnimationFrame(() => target.current?.focus());
   const accuracy = percent(progress.correct, progress.decisions);
@@ -87,7 +88,8 @@ export function ProgressView({ progress, onReset }: { progress: BlackjackProgres
             <button
               type="button"
               className="c97-btn"
-              onClick={() => {
+              onClick={(event) => {
+                if (isSecondPress(event)) return;
                 onReset();
                 setConfirming(false);
                 focusNext(emptyRef);
@@ -96,7 +98,7 @@ export function ProgressView({ progress, onReset }: { progress: BlackjackProgres
               Clear the record
             </button>
             <button
-              ref={keepRef}
+              autoFocus
               type="button"
               className="c97-btn-ghost bj-ghost"
               onClick={() => {
@@ -112,10 +114,7 @@ export function ProgressView({ progress, onReset }: { progress: BlackjackProgres
             ref={resetRef}
             type="button"
             className="c97-btn-ghost bj-ghost"
-            onClick={() => {
-              setConfirming(true);
-              focusNext(keepRef);
-            }}
+            onClick={() => setConfirming(true)}
           >
             Reset progress
           </button>

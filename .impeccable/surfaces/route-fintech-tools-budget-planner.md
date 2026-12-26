@@ -99,3 +99,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Deleting an expense is immediate, with no confirm and no undo (G4-A-028, my call)
+
+Settled on 2026-12-24 by the site audit fixes. Deleting an envelope, an expense, or a recurring bill takes two presses, which closes G4-A-028. Adding or removing a bill is said in a status line under its form. It says Added, since the browser can refuse the save, and it is checked against the month on screen and its list, so it never names a bill from another month or one that is gone. A half-pressed Delete or Remove starts over when the month changes. The ledger's row header is the note, or the category when there is no note, and the New envelope field refuses an empty name. In a contrast theme the strip at the foot of an envelope paints in the text colour. The buttons that copy a plan and record the bills go off with their own press, so they use `aria-disabled` and keep their focus.

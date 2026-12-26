@@ -20,7 +20,7 @@ import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString"
 import { isFiniteNumber, isRecord } from "@/lib/utils";
 import { isValidSymbol } from "@/lib/investmentSymbol";
 
-const STORAGE_KEY = "portfolio_holdings";
+export const STORAGE_KEY = "portfolio_holdings";
 const SNAPSHOTS_KEY = "portfolio_snapshots";
 const QUOTES_CACHE_KEY = "portfolio_quotes_cache";
 const MAX_SNAPSHOTS = 365;

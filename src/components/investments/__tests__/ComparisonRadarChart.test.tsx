@@ -23,7 +23,7 @@ describe("ComparisonRadarChart", () => {
     const { container } = render(<ComparisonRadarChart data={data} symbolA="AAPL" symbolB="MSFT" />);
     const svg = container.querySelector("svg") as SVGSVGElement;
 
-    expect(svg).toHaveAttribute("aria-label", "Radar comparison chart: AAPL vs MSFT");
+    expect(screen.getByRole("img", { name: "Radar comparison chart: AAPL vs MSFT" })).toBe(svg);
     expect(Array.from(svg.querySelectorAll("text")).map((t) => t.textContent)).toEqual([
       "Valuation",
       "Growth",

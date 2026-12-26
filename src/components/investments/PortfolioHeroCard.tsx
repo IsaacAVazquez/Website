@@ -12,12 +12,16 @@ import {
   line as d3Line,
   curveMonotoneX,
   format,
+  precisionRound,
+  tickStep,
   timeFormat,
 } from "d3";
+import { usePrinting } from "@/hooks/usePrinting";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { parseLocalDateKey, toLocalDateKey } from "@/lib/date-formatters";
+import { formatShortUtcDate, parseLocalDateKey, toLocalDateKey } from "@/lib/date-formatters";
 import {
   formatBalance,
+  formatCurrency,
   formatPercent,
   formatSignedCurrency,
 } from "@/lib/investmentFormatting";
@@ -43,6 +47,27 @@ const RANGES = [
 ] as const;
 
 type RangeLabel = (typeof RANGES)[number]["label"];
+
+// Short lines centred on the whole svg, so the note fits a phone-width chart.
+// A point needs a current quote for every holding, so the first line says so.
+const NO_POINTS_NOTE = [
+  "A point is saved on a day you visit",
+  "with a current quote for every holding,",
+  "and the line draws once there are two.",
+];
+const FEW_POINTS_NOTE = ["Not enough saved points", "in this range yet."];
+
+/** What the line shows, for the chart's accessible name. */
+function describeHistory(points: PortfolioSnapshot[]): string {
+  const first = points[0];
+  const last = points[points.length - 1];
+  const change = Math.round((last.totalValue - first.totalValue) * 100) / 100;
+  const moved =
+    change === 0
+      ? "with no change"
+      : `${change > 0 ? "up" : "down"} ${formatCurrency(Math.abs(change))} (${formatPercent((change / first.totalValue) * 100)})`;
+  return `Portfolio value chart. It goes from ${formatCurrency(first.totalValue)} on ${formatShortUtcDate(first.date)} to ${formatCurrency(last.totalValue)} on ${formatShortUtcDate(last.date)}, ${moved}.`;
+}
 
 export function PortfolioHeroCard({
   summary,
@@ -77,7 +102,9 @@ export function PortfolioHeroCard({
   const range = pickedRange ?? autoRange;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
-  const [width, setWidth] = useState(0);
+  const [measuredWidth, setMeasuredWidth] = useState(0);
+  // About a sheet's width for a print, and the viewBox fits it to the paper.
+  const width = usePrinting() ? 700 : measuredWidth;
   const shouldReduceMotion = useReducedMotion();
 
   const filteredSnapshots = useMemo(() => {
@@ -91,12 +118,14 @@ export function PortfolioHeroCard({
     const cutoffStr = toLocalDateKey(cutoff);
     return snapshots.filter((s) => s.date >= cutoffStr);
   }, [snapshots, range]);
+  const sparseNote =
+    filteredSnapshots.length >= 2 ? null : snapshots.length === 0 ? NO_POINTS_NOTE : FEW_POINTS_NOTE;
 
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     const ro = new ResizeObserver((entries) => {
-      for (const e of entries) setWidth(e.contentRect.width);
+      for (const e of entries) setMeasuredWidth(e.contentRect.width);
     });
     ro.observe(el);
     return () => ro.disconnect();
@@ -112,32 +141,22 @@ export function PortfolioHeroCard({
     const innerW = Math.max(40, width - MARGIN.left - MARGIN.right);
     const innerH = HEIGHT - MARGIN.top - MARGIN.bottom;
 
-    select(svg).selectAll("*").remove();
+    select(svg).attr("viewBox", `0 0 ${width} ${HEIGHT}`).selectAll("*").remove();
 
-    if (filteredSnapshots.length < 2) {
+    if (sparseNote) {
       const root = select(svg)
         .attr("width", width)
         .attr("height", HEIGHT)
         .append("g")
         .attr("transform", `translate(${MARGIN.left},${MARGIN.top})`);
-      // Short lines centred on the whole svg, so the note fits a phone-width chart.
-      // A point needs a current quote for every holding, so the first line says so.
-      const lines =
-        snapshots.length === 0
-          ? [
-              "A point is saved on a day you visit",
-              "with a current quote for every holding,",
-              "and the line draws once there are two.",
-            ]
-          : ["Not enough saved points", "in this range yet."];
       const note = root
         .append("text")
-        .attr("y", innerH / 2 - 8 * (lines.length - 1))
+        .attr("y", innerH / 2 - 8 * (sparseNote.length - 1))
         .attr("text-anchor", "middle")
         .style("fill", "var(--c97-ink-2)")
         .style("font-size", "12px")
         .style("font-style", "italic");
-      lines.forEach((line, i) => {
+      sparseNote.forEach((line, i) => {
         note
           .append("tspan")
           .attr("x", width / 2 - MARGIN.left)
@@ -157,7 +176,9 @@ export function PortfolioHeroCard({
       .range([0, innerW]);
     const yMin = min(data, (d) => d.value) as number;
     const yMax = max(data, (d) => d.value) as number;
-    const yPad = (yMax - yMin) * 0.12 || 1;
+    // The scale covers at least 0.3% of the balance, so totals that are equal or
+    // a dollar apart still get labels that differ and fit the right margin.
+    const yPad = Math.max((yMax - yMin) * 0.12, yMax * 0.0015) || 1;
     const yScale = scaleLinear()
       .domain([yMin - yPad, yMax + yPad])
       .range([innerH, 0]);
@@ -270,34 +291,52 @@ export function PortfolioHeroCard({
     const yAxisG = select(svg)
       .append("g")
       .attr("transform", `translate(${width - MARGIN.right + 8},${MARGIN.top})`);
-    const tickValues = yScale.ticks(4);
-    tickValues.forEach((v) => {
+    // As many digits as the step between two ticks needs, so no label repeats.
+    const [yLow, yHigh] = yScale.domain();
+    const dollars = format(`$.${precisionRound(tickStep(yLow, yHigh, 4), yHigh)}~s`);
+    yScale.ticks(4).forEach((v) => {
       yAxisG
         .append("text")
         .attr("x", 0)
         .attr("y", yScale(v))
         .attr("dominant-baseline", "middle")
-        .style("fill", "color-mix(in srgb, var(--c97-ink) 38%, var(--c97-surface))")
+        .style("fill", "var(--c97-ink-2)")
         .style("font", "10.5px var(--c97-font-mono)")
-        .text(`$${format(".2~s")(v).replace("G", "B")}`);
+        .text(dollars(v).replace("G", "B"));
     });
 
     const xAxisG = select(svg)
       .append("g")
       .attr("transform", `translate(${MARGIN.left},${HEIGHT - 6})`);
-    const tickCount = Math.min(data.length, 5);
-    const xTicks = xScale.ticks(tickCount);
-    xTicks.forEach((d) => {
+    // The saved days themselves while there are only a few, since the scale
+    // splits a day in two there and would print its date twice.
+    let dateLabel = timeFormat("%b %d");
+    let dates = data.length <= 5 ? data.map((d) => d.date) : xScale.ticks(5);
+    // A history that reaches the same day of another year prints the year.
+    if (new Set(dates.map(dateLabel)).size < dates.length) {
+      dateLabel = timeFormat("%b %Y");
+      dates = xScale.ticks(5);
+    }
+    // The mono face runs 6.4px a character at this size.
+    const dateWidth = 6.5 * dateLabel(last.date).length;
+    // Centred under its day, and moved in where the left edge would cut it.
+    const dateX = (d: Date) => Math.max(xScale(d), dateWidth / 2 - MARGIN.left);
+    // Counted back from the newest date, dropping each one that would touch the next.
+    const shownDates = dates.reduceRight<Date[]>(
+      (shown, d) => (shown.length > 0 && dateX(shown[0]) - dateX(d) < dateWidth + 8 ? shown : [d, ...shown]),
+      [],
+    );
+    shownDates.forEach((d) => {
       xAxisG
         .append("text")
-        .attr("x", xScale(d))
+        .attr("x", dateX(d))
         .attr("y", 0)
         .attr("text-anchor", "middle")
-        .style("fill", "color-mix(in srgb, var(--c97-ink) 38%, var(--c97-surface))")
+        .style("fill", "var(--c97-ink-2)")
         .style("font", "10.5px var(--c97-font-mono)")
-        .text(timeFormat("%b %d")(d));
+        .text(dateLabel(d));
     });
-  }, [filteredSnapshots, snapshots.length, width, range, shouldReduceMotion]);
+  }, [filteredSnapshots, sparseNote, width, range, shouldReduceMotion]);
 
   if (isLoading && snapshots.length === 0 && summary.totalValue === 0) {
     return (
@@ -360,7 +399,6 @@ export function PortfolioHeroCard({
                 key={r.label}
                 type="button"
                 aria-pressed={range === r.label}
-                className={range === r.label ? "is-on" : ""}
                 onClick={() => setPickedRange(r.label)}
               >
                 {r.label}
@@ -371,7 +409,33 @@ export function PortfolioHeroCard({
       </div>
 
       <div className="invest-chart-wrap" ref={containerRef}>
-        <svg ref={svgRef} aria-hidden="true" />
+        <svg
+          ref={svgRef}
+          className="print:h-auto print:w-full"
+          role="img"
+          aria-label={sparseNote ? sparseNote.join(" ") : describeHistory(filteredSnapshots)}
+        />
+        {sparseNote ? null : (
+          <div className="sr-only">
+            <table>
+              <caption>Saved portfolio values</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Date</th>
+                  <th scope="col">Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredSnapshots.map((s) => (
+                  <tr key={s.date}>
+                    <th scope="row">{formatShortUtcDate(s.date)}</th>
+                    <td>{formatCurrency(s.totalValue)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
     </section>
   );

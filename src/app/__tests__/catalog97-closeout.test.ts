@@ -179,6 +179,14 @@ describe("Catalog 97 close-out", () => {
     }
   });
 
+  // A th in a body row names the row, so the column label's type has to stop at the head.
+  it("keeps the column label's type to a table's head", () => {
+    for (const root of ["c97-table", "c97-article"]) {
+      expect(catalog).toMatch(new RegExp(`\\.${root} :where\\(thead\\) th \\{[^}]*text-transform: uppercase`));
+      expect(catalog).not.toMatch(new RegExp(`\\.${root} th \\{[^}]*text-transform`));
+    }
+  });
+
   it("ships the tool vocabulary", () => {
     for (const cls of [
       ".c97-table",
@@ -198,6 +206,17 @@ describe("Catalog 97 close-out", () => {
     ]) {
       expect(catalog).toMatch(new RegExp(`${cls.replace(".", "\\.")}[\\s,{]`));
     }
+  });
+
+  // An em in a media query is the text size set in the browser. A px one ignores it, so larger
+  // text would keep the desktop arrangement and be cut.
+  it("writes every width breakpoint in em or rem", () => {
+    const PX_BREAKPOINT =
+      /@(?:media|container)[^{;]*\d(?:\.\d+)?px[^{;]*\{|\b(?:min|max)-\[[\d.]+px\]:|matchMedia\??\.?\([^)]*\dpx/g;
+    const offenders = files
+      .filter(([file]) => file.startsWith("src/"))
+      .flatMap(([file, text]) => [...text.matchAll(PX_BREAKPOINT)].map((match) => `${file}: ${match[0]}`));
+    expect(offenders).toEqual([]);
   });
 
   it("puts no Tailwind spacing on an element whose Catalog 97 class overrides it", () => {

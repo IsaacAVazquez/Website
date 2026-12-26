@@ -9,9 +9,7 @@ jest.mock("../RetirementProjectionChart", () => ({
 
 // The engine stays real. The default plan runs 100 simulations where the app
 // runs 1,000, since no test here reads a figure that depends on the count, and
-// 100 is the fewest a stored plan may ask for. That about halves a lever
-// search, and it goes no lower because the search solves its targets at a
-// fixed 250 simulations whatever the plan says.
+// 100 is the fewest a stored plan may ask for.
 jest.mock("@/lib/retirement", () => {
   const actual = jest.requireActual("@/lib/retirement");
   return {
@@ -43,19 +41,24 @@ function flush() {
 }
 
 // jest.setup.js installs an observer that never fires. This one hands its
-// callback to the test, which decides when the section comes into view.
+// callback to the test, which decides when the planner comes into view, and
+// keeps what the planner asked it to watch.
 let reportIntersection: ((isIntersecting: boolean) => void) | null = null;
+let watched: { target?: Element; margin?: string } = {};
 const SetupIntersectionObserver = global.IntersectionObserver;
 
 class ControlledIntersectionObserver {
-  constructor(callback: IntersectionObserverCallback) {
+  constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+    watched = { margin: options?.rootMargin };
     reportIntersection = (isIntersecting) =>
       callback(
         [{ isIntersecting } as IntersectionObserverEntry],
         this as unknown as IntersectionObserver,
       );
   }
-  observe() {}
+  observe(target: Element) {
+    watched.target = target;
+  }
   unobserve() {}
   disconnect() {}
   takeRecords() {
@@ -116,7 +119,7 @@ describe("RetirementPlanner", () => {
     global.IntersectionObserver = SetupIntersectionObserver;
   });
 
-  it("holds the projection until the section is near the viewport", tracked(async () => {
+  it("holds the projection until the inputs or results are on screen", tracked(async () => {
     await act(async () => {
       root = createRoot(container);
       root.render(<RetirementPlanner />);
@@ -131,6 +134,11 @@ describe("RetirementPlanner", () => {
     expect(container.textContent).toContain("Crunching scenarios");
     expect(container.textContent).not.toMatch(/\d+ of 100/);
     expect(container.textContent).not.toContain("updating");
+    // The heading can be on screen when the page loads, so the count in it comes
+    // from the plan and the observer watches what's under it, with no margin.
+    expect(container.textContent).toContain("100 Monte Carlo scenarios");
+    expect(watched.target).toBe(container.querySelector(".invest-retire-layout"));
+    expect(watched.margin).toBeUndefined();
 
     await act(async () => {
       reportIntersection?.(false);
@@ -143,7 +151,7 @@ describe("RetirementPlanner", () => {
     expect(container.textContent).toContain("Save more");
   }));
 
-  it("prints the verdict when the section never came near the viewport", tracked(async () => {
+  it("prints the verdict when the planner never came on screen", tracked(async () => {
     await act(async () => {
       root = createRoot(container);
       root.render(<RetirementPlanner />);

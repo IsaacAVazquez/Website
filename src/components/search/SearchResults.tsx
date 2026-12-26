@@ -54,7 +54,7 @@ export function SearchResults({
           aria-hidden="true"
         />
         <h2 className="c97-serif c97-h2">No results found</h2>
-        <p className="c97-prose" style={{ color: "var(--c97-ink-2)" }}>
+        <p className="c97-prose" style={{ color: "var(--c97-ink-2)", overflowWrap: "anywhere" }}>
           {query ? (
             <>
               No results for &ldquo;<strong style={{ color: "var(--c97-ink)", fontWeight: 600 }}>{query}</strong>&rdquo;. Try different keywords or remove filters.
@@ -83,7 +83,7 @@ export function SearchResults({
   return (
     <div>
       <p className="c97-kicker">Results</p>
-      <h2 className="c97-serif c97-h2" style={{ marginTop: "var(--c97-sp-2)" }}>
+      <h2 className="c97-serif c97-h2" style={{ marginTop: "var(--c97-sp-2)", overflowWrap: "anywhere" }}>
         {results.length < totalResults
           ? `Showing ${results.length.toLocaleString("en-US")} of ${totalResults.toLocaleString("en-US")} results`
           : `${totalResults.toLocaleString("en-US")} result${totalResults !== 1 ? 's' : ''} found`}
@@ -203,9 +203,7 @@ function SearchResultCard({ result, query }: SearchResultCardProps) {
             marginTop: "var(--c97-sp-2)",
             fontSize: "var(--c97-fs-label)",
             color: "var(--c97-label)",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
+            overflowWrap: "anywhere",
           }}
         >
           isaacvazquez.com{result.url}

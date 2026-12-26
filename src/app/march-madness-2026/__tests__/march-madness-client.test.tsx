@@ -229,6 +229,21 @@ describe("MarchMadnessClient", () => {
     );
   });
 
+  it("names each analytics row by its team, and each injury by its player", () => {
+    const { unmount } = render(
+      <MarchMadnessClient initialState={{ view: "analytics", region: "east", analytics: "rankings" }} />
+    );
+    const rankings = within(screen.getByRole("table"));
+    expect(rankings.getAllByRole("rowheader")).toHaveLength(rankings.getAllByRole("row").length - 1);
+    expect(rankings.getByRole("rowheader", { name: "Duke" })).toHaveAttribute("scope", "row");
+    unmount();
+
+    render(<MarchMadnessClient initialState={{ view: "analytics", region: "east", analytics: "injuries" }} />);
+    const injuries = within(screen.getByRole("table"));
+    expect(injuries.getAllByRole("rowheader")).toHaveLength(injuries.getAllByRole("row").length - 1);
+    expect(injuries.getAllByRole("rowheader")[0].textContent).toMatch(/^\S.*, \S/);
+  });
+
   it("names the whole city on the other time zone impacts", () => {
     render(
       <MarchMadnessClient initialState={{ view: "time-zones", region: "east", analytics: "rankings" }} />

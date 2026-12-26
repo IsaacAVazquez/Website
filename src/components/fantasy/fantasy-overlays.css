@@ -22,7 +22,7 @@
   left: var(--ffb-ov-at);
   border-inline-start: 1px solid var(--ffb-grid);
 }
-.ffb-ov-axis-labels { position: relative; height: 12px; font-size: 10px; line-height: 12px; }
+.ffb-ov-axis-labels { position: relative; height: 12px; font-size: 0.625rem; line-height: 12px; }
 .ffb-ov-axis-labels > span { position: absolute; left: var(--ffb-ov-at); padding-inline-start: 3px; white-space: nowrap; }
 
 /* --------------------------------------------------------------------------
@@ -47,21 +47,21 @@
   align-items: baseline;
   gap: 2px var(--ffb-s2);
   color: var(--ffb-muted);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
 }
-.ffb-ov-line > .ffb-label { color: var(--ffb-ink); font-size: 11px; }
+.ffb-ov-line > .ffb-label { color: var(--ffb-ink); font-size: 0.6875rem; }
 /* Points per game (PlayerPointsPerGame): four figures across at every drawer width. */
 .ffb-ov-ppg { --ffb-stat-min: 56px; }
-.ffb-ov-ppg .ffb-stat dd { font-size: 18px; }
+.ffb-ov-ppg .ffb-stat dd { font-size: 1.125rem; }
 
 /* --------------------------------------------------------------------------
  * The compare tray
  * ------------------------------------------------------------------------ */
-.ffb-ov-tray-text { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 600; }
+.ffb-ov-tray-text { flex: 1 1 auto; min-width: 0; font-size: 0.875rem; font-weight: 600; }
 /* On a phone the stickers yield to a count. */
 .ffb-ov-pins { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .ffb-ov-pins {
     display: flex;
     flex: 1 1 0;
@@ -70,7 +70,7 @@
     min-width: 0;
   }
 }
-.ffb-ov-pins-note { flex: none; color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; }
+.ffb-ov-pins-note { flex: none; color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; }
 /* Collapsed, the band is one button at the foot of the screen. */
 .ffb-ov-tray-min {
   position: fixed;
@@ -115,13 +115,13 @@
 .ffb-ov-outlook { min-width: 0; }
 .ffb-ov-outlook-cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.25rem), 1fr));
   align-items: start;
   gap: var(--ffb-s5) var(--ffb-s6);
   min-width: 0;
 }
 .ffb-ov-outlook-cols > * { min-width: 0; }
-.ffb-ov-outlook-empty { color: var(--ffb-muted); font-size: 14px; line-height: 1.45; }
+.ffb-ov-outlook-empty { color: var(--ffb-muted); font-size: 0.875rem; line-height: 1.45; }
 /* Where the figures come from: the kit's dot list, closing the components on a rule. */
 .ffb-ov-provenance { padding-top: var(--ffb-s2); border-top: 1px solid var(--ffb-rule); }
 .ffb-ov-calc-fields { display: grid; gap: var(--ffb-s3); }
@@ -145,14 +145,14 @@
   border-top: 1px solid var(--ffb-rule);
 }
 .ffb-ov-wait-row > * { min-width: 0; }
-@container ffb-ov-wait (min-width: 544px) {
+@container ffb-ov-wait (min-width: 34rem) {
   .ffb-ov-wait-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ffb-ov-wait-who { grid-area: 1 / 1; }
   .ffb-ov-wait-tier { grid-area: 2 / 1; }
   .ffb-ov-wait-next { grid-area: 1 / 2 / 3 / 3; }
   .ffb-ov-wait-shared .ffb-ov-wait-tier { grid-area: 1 / 2; }
 }
-@container ffb-ov-wait (min-width: 1100px) {
+@container ffb-ov-wait (min-width: 68.75rem) {
   .ffb-ov-wait:not(.ffb-ov-wait-shared) .ffb-ov-wait-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ffb-ov-wait-tier { grid-area: 1 / 2; }
   .ffb-ov-wait-next { grid-area: 1 / 3; }
@@ -178,18 +178,18 @@
 /* A player's name is the last thing to be cut, so it wraps before it would be. */
 .ffb-ov-wait-name { overflow: visible; white-space: normal; }
 .ffb-ov-wait-open:hover .ffb-c-name { text-decoration: underline; text-underline-offset: 3px; }
-.ffb-ov-wait-index { flex: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.ffb-ov-wait-index { flex: none; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 .ffb-ov-wait-none {
   display: flex;
   align-items: center;
   gap: var(--ffb-s2);
   min-height: var(--ffb-control);
   color: var(--ffb-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .ffb-ov-wait-tags { display: flex; flex-wrap: wrap; gap: var(--ffb-s1) var(--ffb-s3); }
-.ffb-ov-wait-tags > .ffb-label { font-size: 11px; }
-.ffb-ov-wait-next { font-size: 14px; line-height: 1.45; }
+.ffb-ov-wait-tags > .ffb-label { font-size: 0.6875rem; }
+.ffb-ov-wait-next { font-size: 0.875rem; line-height: 1.45; }
 
 /* --------------------------------------------------------------------------
  * Print

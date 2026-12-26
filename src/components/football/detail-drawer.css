@@ -30,13 +30,15 @@
   max-height: 88dvh;
   overflow-y: auto;
   padding: var(--c97-sp-3);
+  /* The drawer sits on the right edge, where a phone held sideways has its camera. */
+  padding-right: max(var(--c97-sp-3), env(safe-area-inset-right));
   border-top: 1px solid var(--c97-rule);
   background: var(--c97-surface);
   color: var(--c97-ink);
   outline: none;
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .dd-overlay {
     align-items: stretch;
     justify-content: flex-end;
@@ -154,6 +156,13 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--c97-ink);
+}
+
+/* A larger text size on a phone, as in catalog97.css. A figure stays on one line. */
+@media screen and (max-width: 19.99em) {
+  .dd-stats dd {
+    overflow-wrap: break-word;
+  }
 }
 
 .dd-panel .dd-note {

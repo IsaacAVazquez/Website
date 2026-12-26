@@ -3,7 +3,7 @@
 
 # Project Roadmap
 
-Last updated: 2026-11-24 (the roadmap was written on 2026-03-04, and the notes that start "As of 2026-11-02" were added on 2026-11-02)
+Last updated: 2026-12-25 (the roadmap was written on 2026-03-04, and the notes that start "As of 2026-11-02" were added on 2026-11-02)
 
 Prioritized list of improvements identified from a codebase audit (`docs/UNDERUTILIZED_FEATURES.md`, removed 2026-10-01 and still in git history). Items are organized by priority tier, where P0 items are high-impact quick wins and P3 items need a decision before work begins.
 
@@ -77,7 +77,7 @@ Dead code removal. No user-facing impact, but reduces confusion and bundle size.
 - The accessibility page documents a keyboard shortcut for a command palette that was never built.
 - **Files:** `src/app/accessibility/page.tsx`
 - **Effort:** Tiny
-- As of 2026-11-02, Cmd/Ctrl+K and `/` open the header's site search panel (`src/components/catalog97/Catalog97Header.tsx`), which the site header has done since 2026-06-23, and the accessibility page's keyboard shortcut list names only Escape, Tab, and Shift + Tab.
+- As of 2026-12-24, Cmd/Ctrl+K opens the header's site search panel (`src/components/catalog97/Catalog97Header.tsx`), which the site header has done since 2026-06-23, and the accessibility page's keyboard shortcut list names only Escape, Tab, and Shift + Tab.
 
 ---
 

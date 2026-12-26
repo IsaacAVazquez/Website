@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import ArcadeClient from "../ArcadeClient";
 import { KONAMI_SEQUENCE } from "@/components/catalog97/konami";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 
 const HISCORE_KEY = "arcade-reactor-hiscore-v1";
 
@@ -38,6 +39,7 @@ describe("ArcadeClient", () => {
   beforeEach(() => {
     jest.useFakeTimers();
     window.localStorage.clear();
+    resetBrowserStorageMemory();
   });
 
   afterEach(() => {
@@ -56,6 +58,26 @@ describe("ArcadeClient", () => {
 
     expect(gameOver()).toHaveTextContent("You scored 10. New high score, and the cabinet remembers.");
     expect(window.localStorage.getItem(HISCORE_KEY)).toBe("10");
+  });
+
+  it("doesn't say the cabinet remembers a score the browser refused, or that a tie is a new high", () => {
+    window.localStorage.setItem(HISCORE_KEY, "10");
+    boot();
+    start();
+    scoreOnce();
+    runOutTheClock();
+    expect(gameOver()).toHaveTextContent("You scored 10. High score to beat: 10.");
+    cleanup();
+
+    window.localStorage.setItem(HISCORE_KEY, "5");
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    boot();
+    start();
+    scoreOnce();
+    runOutTheClock();
+    expect(gameOver()).toHaveTextContent("You scored 10. New high score, but this browser isn't saving it.");
   });
 
   it("gives 30 lives when the code lands before the run starts", () => {
@@ -115,7 +137,7 @@ describe("ArcadeClient", () => {
     expect(lives()).toHaveTextContent("♥♥♥");
   });
 
-  it("leaves a digit typed in a field to the field while a run is live", () => {
+  it("takes the number keys on the grid and nowhere else while a run is live", () => {
     // Pins the round to a target in cell 5 with no decoy. A random decoy in a
     // lower cell would take the 1-to-9 sweep below as a miss first.
     jest.spyOn(Math, "random").mockReturnValue(0.5);
@@ -123,18 +145,29 @@ describe("ArcadeClient", () => {
     start();
     act(() => jest.advanceTimersByTime(400));
     const score = () => screen.getByText("SCORE").nextElementSibling;
-    const input = document.body.appendChild(document.createElement("input"));
+    const digits = "123456789".split("");
 
     // One of the nine cells is the live target, so one of these would score.
-    const sent = "123456789".split("").map((key) => fireEvent.keyDown(input, { key }));
-    input.remove();
-
     // fireEvent returns false when a handler called preventDefault.
-    expect(sent).toEqual(Array(9).fill(true));
+    const sent = [document.body, screen.getByRole("link", { name: "portfolio" })].flatMap((element) =>
+      digits.map((key) => fireEvent.keyDown(element, { key })),
+    );
+    expect(sent).toEqual(Array(18).fill(true));
     expect(score()).toHaveTextContent("00000");
 
-    "123456789".split("").forEach((key) => fireEvent.keyDown(window, { key }));
+    const grid = screen.getByRole("group", { name: "Reactor grid" });
+    expect(grid).toHaveFocus();
+    // A digit held with Ctrl, Cmd, or Alt is the browser's shortcut.
+    for (const modifier of ["ctrlKey", "metaKey", "altKey"]) {
+      digits.forEach((key) => expect(fireEvent.keyDown(grid, { key, [modifier]: true })).toBe(true));
+    }
+    expect(score()).toHaveTextContent("00000");
+    digits.forEach((key) => fireEvent.keyDown(grid, { key }));
     expect(score()).toHaveTextContent("00010");
+
+    // Space would scroll the grid away, and Tab has to get out of it.
+    expect(fireEvent.keyDown(grid, { key: " " })).toBe(false);
+    expect(fireEvent.keyDown(grid, { key: "Tab" })).toBe(true);
   });
 
   it("moves focus to the grid when start or retry unmounts with the overlay", () => {

@@ -3,12 +3,13 @@
 // React binding for the score-pools store: pools, submissions, rivals, and
 // per-fixture flags in localStorage, synced across tabs via the shared
 // browser-storage helpers. All mutation goes through commit() so every
-// caller reads the freshest stored value before writing.
+// caller reads the freshest stored value before writing, and commit() returns
+// whether the browser kept it, so a message says saved only when it was.
 
 import { trackToolAction } from "@/lib/analytics";
 import { useCallback, useMemo } from "react";
 import { readValidatedBrowserStorage, writeBrowserStorageJson } from "@/lib/browserStorage";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
+import { useLocalStoragePersistenceStatus, useLocalStorageString } from "@/hooks/useLocalStorageString";
 import {
   createPool,
   createRival,
@@ -35,6 +36,7 @@ function loadStore(): ScorePoolsStore {
 
 export function useScorePools() {
   const rawSnapshot = useLocalStorageString(SCORE_POOLS_STORAGE_KEY, EMPTY_SNAPSHOT);
+  const persistenceStatus = useLocalStoragePersistenceStatus(SCORE_POOLS_STORAGE_KEY);
 
   const store = useMemo(() => {
     if (rawSnapshot === EMPTY_SNAPSHOT) return emptyScorePoolsStore();
@@ -45,17 +47,18 @@ export function useScorePools() {
     }
   }, [rawSnapshot]);
 
-  const commit = useCallback((updater: (current: ScorePoolsStore) => ScorePoolsStore) => {
-    writeBrowserStorageJson(SCORE_POOLS_STORAGE_KEY, updater(loadStore()));
-  }, []);
+  const commit = useCallback(
+    (updater: (current: ScorePoolsStore) => ScorePoolsStore) =>
+      writeBrowserStorageJson(SCORE_POOLS_STORAGE_KEY, updater(loadStore())),
+    [],
+  );
 
   const updatePool = useCallback(
-    (poolId: string, updater: (pool: StoredPool) => StoredPool) => {
+    (poolId: string, updater: (pool: StoredPool) => StoredPool) =>
       commit((current) => ({
         ...current,
         pools: current.pools.map((pool) => (pool.id === poolId ? updater(pool) : pool)),
-      }));
-    },
+      })),
     [commit],
   );
 
@@ -74,7 +77,7 @@ export function useScorePools() {
   );
 
   const removePool = useCallback(
-    (poolId: string) => {
+    (poolId: string) =>
       commit((current) => {
         const pools = current.pools.filter((pool) => pool.id !== poolId);
         return {
@@ -83,8 +86,7 @@ export function useScorePools() {
           activePoolId:
             current.activePoolId === poolId ? (pools[0]?.id ?? null) : current.activePoolId,
         };
-      });
-    },
+      }),
     [commit],
   );
 
@@ -157,14 +159,13 @@ export function useScorePools() {
   );
 
   const setManualResult = useCallback(
-    (poolId: string, fixtureId: string, result: StoredManualResult | null) => {
+    (poolId: string, fixtureId: string, result: StoredManualResult | null) =>
       updatePool(poolId, (pool) => {
         const manualResults = { ...pool.manualResults };
         if (result) manualResults[fixtureId] = result;
         else delete manualResults[fixtureId];
         return { ...pool, manualResults };
-      });
-    },
+      }),
     [updatePool],
   );
 
@@ -192,22 +193,20 @@ export function useScorePools() {
       poolId: string,
       rivalId: string,
       updater: (rival: StoredPool["rivals"][number]) => StoredPool["rivals"][number],
-    ) => {
+    ) =>
       updatePool(poolId, (pool) => ({
         ...pool,
         rivals: pool.rivals.map((rival) => (rival.id === rivalId ? updater(rival) : rival)),
-      }));
-    },
+      })),
     [updatePool],
   );
 
   const removeRival = useCallback(
-    (poolId: string, rivalId: string) => {
+    (poolId: string, rivalId: string) =>
       updatePool(poolId, (pool) => ({
         ...pool,
         rivals: pool.rivals.filter((rival) => rival.id !== rivalId),
-      }));
-    },
+      })),
     [updatePool],
   );
 
@@ -217,6 +216,7 @@ export function useScorePools() {
     store,
     pools: store.pools,
     activePool,
+    persistenceStatus,
     addPool,
     removePool,
     setActivePool,

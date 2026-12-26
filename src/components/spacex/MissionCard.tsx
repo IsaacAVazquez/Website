@@ -63,7 +63,8 @@ export function MissionCard({ launch, isSelected, isBusy, onSelect }: MissionCar
 
       <div className="flex flex-col" style={{ paddingInline: "var(--c97-sp-2)", paddingTop: "var(--c97-sp-1)", paddingBottom: "var(--c97-sp-1)", gap: "var(--c97-sp-0)" }}>
         <span className="font-mono text-3xs uppercase tracking-[0.1em] text-[var(--c97-ink-2)]">
-          Flight #{launch.flightNumber} · {launch.rocketName ?? "Rocket TBD"}
+          {launch.flightNumber === null ? "" : `Flight #${launch.flightNumber} · `}
+          {launch.rocketName ?? "Rocket TBD"}
         </span>
         <h3 className="sx-h3">
           {launch.name}
@@ -74,13 +75,13 @@ export function MissionCard({ launch, isSelected, isBusy, onSelect }: MissionCar
         {metaCells.map((cell) => (
           <div key={cell.key} className="min-w-0">
             <dt>{cell.key}</dt>
-            <dd className="truncate">{cell.value}</dd>
+            <dd className="break-words">{cell.value}</dd>
           </div>
         ))}
       </dl>
 
       <div className="mt-auto flex items-center justify-between font-mono text-3xs text-[var(--c97-ink-2)]" style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}>
-        <span className="truncate">{formatMissionScheduleLabel(launch)}</span>
+        <span className="min-w-0">{formatMissionScheduleLabel(launch)}</span>
         <span className="inline-flex shrink-0 items-center text-[var(--c97-ink)]" style={{ gap: "var(--c97-sp-0)" }}>
           {launch.upcoming ? "Preview" : "Debrief"}
           {isBusy && isSelected ? (

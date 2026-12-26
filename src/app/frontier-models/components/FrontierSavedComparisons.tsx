@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { formatLongUtcDate } from "@/lib/date-formatters";
 import { prefixedId } from "@/lib/utils";
 import {
@@ -37,7 +40,8 @@ export function FrontierSavedComparisons({
     parseFrontierComparisons,
   );
   const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
+  const nameRef = useRef<HTMLInputElement>(null);
   function save() {
     if (!input || !name.trim() || modelIds.length === 0) return;
     let saved = false;
@@ -80,19 +84,22 @@ export function FrontierSavedComparisons({
         <label className="frm-workload-field">
           Comparison name
           <input
+            ref={nameRef}
             maxLength={80}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
+        {/* aria-disabled and not disabled, since a save clears the name and the button would drop its focus. */}
         <button
           className="frm-workload-button"
           type="submit"
-          disabled={
+          aria-disabled={
             !input ||
             modelIds.length === 0 ||
             !name.trim() ||
-            store.value.length >= FRONTIER_COMPARISON_LIMIT
+            store.value.length >= FRONTIER_COMPARISON_LIMIT ||
+            undefined
           }
         >
           Save comparison
@@ -132,31 +139,24 @@ export function FrontierSavedComparisons({
                 >
                   Load
                 </button>
-                <button
+                <ConfirmRemove
                   className="frm-workload-link"
-                  type="button"
-                  aria-label={`Remove saved ${item.name}`}
-                  onClick={() => {
+                  name={`saved ${item.name}`}
+                  emptyFocusRef={nameRef}
+                  onConfirm={() => {
                     store.update((latest) =>
                       latest.filter((record) => record.id !== item.id),
                     );
                     setMessage(`Removed ${item.name}.`);
                   }}
-                >
-                  Remove
-                </button>
+                />
               </div>
             </li>
           ))}
         </ul>
       )}
       <p role="status">{message}</p>
-      {store.status === "memory-only" ? (
-        <p role="status" className="frm-warn">
-          Browser storage is unavailable. These comparisons last only while this
-          tab is open.
-        </p>
-      ) : null}
+      <StorageNotice status={store.status} className="frm-warn" />
     </div>
   );
 }

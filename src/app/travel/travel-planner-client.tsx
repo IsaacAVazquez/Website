@@ -1,6 +1,6 @@
 "use client";
 
-import { type FormEvent, type ReactNode, type SetStateAction, useMemo, useRef, useState } from "react";
+import { type FormEvent, type ReactNode, type RefObject, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import {
   AlertTriangle,
@@ -42,6 +42,11 @@ import {
 } from "@/hooks/useTravelPlanner";
 import { useClientNow } from "@/hooks/useClientNow";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
+import { mergeTyping, useSharedForm } from "@/hooks/useSharedForm";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ignoreSecondPress, isSecondPress } from "@/lib/doublePress";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { daysBetween } from "@/lib/date-formatters";
 import { boardingPass, itineraryColumns, timelineTicks, type ItineraryColumn, type TimelineTick } from "./itinerary";
 import type { ActivityCategory, JournalEntry, Trip, TripActivity } from "@/types/travel";
@@ -106,8 +111,16 @@ function emptyActivityDraft(date: string): ActivityDraft {
   };
 }
 
+function activityToDraft({ date, time, endTime, title, location, category, notes, cost = null }: TripActivity): ActivityDraft {
+  return { date, time, endTime, title, location, category, notes, cost };
+}
+
 function emptyJournalDraft(date: string): JournalDraft {
   return { date, title: "", body: "", mood: "good" };
+}
+
+function journalToDraft({ date, title, body, mood }: JournalEntry): JournalDraft {
+  return { date, title, body, mood };
 }
 
 /** US dollars through the shared formatter, with a missing or negative-zero value read as $0. */
@@ -136,6 +149,7 @@ export function TravelPlannerClient() {
 
   const planner = useTravelPlanner(today);
   const persistenceStatus = useLocalStoragePersistenceStatus(TRAVEL_PLANNER_STORAGE_KEY);
+  const [status, say] = useStatusLine();
   const {
     trips,
     activeTrip,
@@ -159,17 +173,15 @@ export function TravelPlannerClient() {
   const draftStart = tripDraft.startDate ?? today;
   const draftEnd = tripDraft.endDate ?? today;
   const [showTripForm, setShowTripForm] = useState(false);
-  // Which delete button is armed, as "active:<id>", "row:<id>", "stop:<id>", or "entry:<id>". A second
-  // click deletes, "Keep it" disarms, and focus returns to a control that stays.
-  const [confirmingDelete, setConfirmingDelete] = useState<string | null>(null);
   const newTripButtonRef = useRef<HTMLButtonElement>(null);
   const destinationRef = useRef<HTMLParagraphElement>(null);
   const confirmDeleteTrip = (id: string) => {
+    say(`Deleted ${trips.find((trip) => trip.id === id)?.name}.`);
     removeTrip(id);
-    setConfirmingDelete(null);
     // Deleting the last trip takes the trip header with it, so focus goes to the form that replaces it.
-    if (trips.length <= 1) requestAnimationFrame(() => tripNameInputRef.current?.focus());
-    else newTripButtonRef.current?.focus();
+    // It waits a frame either way, since Safari scrolls to the button only once the list has closed up.
+    const next = trips.length <= 1 ? tripNameInputRef : newTripButtonRef;
+    requestAnimationFrame(() => next.current?.focus());
   };
 
   function openTripForm() {
@@ -182,17 +194,30 @@ export function TravelPlannerClient() {
     [activeTrip, today]
   );
 
-  const [activityDraft, setActivityDraft] = useState<ActivityDraft>(() => emptyActivityDraft(defaultActivityDate));
-  const [editingActivityId, setEditingActivityId] = useState<string | null>(null);
+  // The one stop form sits under the day it was opened on, which is the date its draft started from.
+  const stopHeadingRef = useRef<HTMLParagraphElement>(null);
+  const stopEdit = useSharedForm({
+    noun: "stop",
+    blank: () => emptyActivityDraft(defaultActivityDate),
+    say,
+    headingRef: stopHeadingRef,
+  });
+  const activityDraft = stopEdit.draft;
   const [activityTitleMissing, setActivityTitleMissing] = useState(false);
   const activityTitleInputRef = useRef<HTMLInputElement>(null);
-  // The day the stop form sits under. Null follows the default day.
-  const [formDay, setFormDay] = useState<string | null>(null);
+  const itineraryHeadingRef = useRef<HTMLHeadingElement>(null);
 
-  const [journalDraft, setJournalDraft] = useState<JournalDraft>(() => emptyJournalDraft(defaultActivityDate));
-  const [editingJournalId, setEditingJournalId] = useState<string | null>(null);
+  const entryHeadingRef = useRef<HTMLParagraphElement>(null);
+  const entryEdit = useSharedForm({
+    noun: "entry",
+    blank: () => emptyJournalDraft(defaultActivityDate),
+    say,
+    headingRef: entryHeadingRef,
+  });
+  const journalDraft = entryEdit.draft;
   const [journalEmpty, setJournalEmpty] = useState(false);
   const journalTitleInputRef = useRef<HTMLInputElement>(null);
+  const journalHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const [lastTripContext, setLastTripContext] = useState({ tripId: activeTripId, date: defaultActivityDate });
   if (lastTripContext.tripId !== activeTripId || lastTripContext.date !== defaultActivityDate) {
@@ -200,71 +225,51 @@ export function TravelPlannerClient() {
     setLastTripContext({ tripId: activeTripId, date: defaultActivityDate });
     // The default day also moves at midnight and when the trip's dates change.
     // Only another trip ends an edit, or Save would add a copy and leave the original as it was.
+    // Typing goes along on the day it was given, so it's still on that day when its own trip is open again.
     if (tripChanged) {
-      setEditingActivityId(null);
-      setEditingJournalId(null);
-      setFormDay(null);
+      stopEdit.release({ date: defaultActivityDate });
+      entryEdit.release({ date: defaultActivityDate });
     }
-    if (tripChanged || !editingActivityId) {
-      setActivityDraft((draft) =>
-        draft.title || draft.location || draft.notes || draft.time ? draft : emptyActivityDraft(defaultActivityDate)
-      );
-    }
-    if (tripChanged || !editingJournalId) {
-      setJournalDraft((draft) => (draft.title || draft.body ? draft : emptyJournalDraft(defaultActivityDate)));
-    }
+    if (!stopEdit.typed && (tripChanged || !stopEdit.recordId)) stopEdit.rebase(emptyActivityDraft(defaultActivityDate));
+    if (!entryEdit.typed && (tripChanged || !entryEdit.recordId)) entryEdit.rebase(emptyJournalDraft(defaultActivityDate));
   }
 
-  function resetActivityDraft() {
-    setEditingActivityId(null);
+  function closeStop(message?: string) {
     setActivityTitleMissing(false);
-    setActivityDraft(emptyActivityDraft(formDay ?? defaultActivityDate));
+    // A blank form stays under the day it was on.
+    return stopEdit.close(message, emptyActivityDraft(anchorDay ?? defaultActivityDate));
   }
 
-  function resetJournalDraft() {
-    setEditingJournalId(null);
+  function closeEntry(message?: string) {
     setJournalEmpty(false);
-    setJournalDraft(emptyJournalDraft(defaultActivityDate));
-  }
-
-  /** Moves the one stop form under a day with its draft and puts the cursor in its title. */
-  function moveStopForm(date: string, draft: SetStateAction<ActivityDraft>, editingId: string | null) {
-    // flushSync so the form has moved before focus goes to it.
-    flushSync(() => {
-      setFormDay(date);
-      setEditingActivityId(editingId);
-      setActivityTitleMissing(false);
-      setActivityDraft(draft);
-    });
-    activityTitleInputRef.current?.focus();
+    return entryEdit.close(message);
   }
 
   // A new stop keeps what was typed and takes the day's date; leaving an edit starts blank.
   function openStopFormOn(date: string) {
-    moveStopForm(date, editingActivityId ? emptyActivityDraft(date) : (draft) => ({ ...draft, date }), null);
+    // flushSync so the form has moved before focus goes to it.
+    flushSync(() => {
+      setActivityTitleMissing(false);
+      stopEdit.open("", emptyActivityDraft(date));
+      stopEdit.rebase({ date });
+    });
+    activityTitleInputRef.current?.focus();
   }
 
   function handleEditActivity(activity: TripActivity) {
-    moveStopForm(
-      activity.date,
-      {
-        date: activity.date,
-        time: activity.time,
-        endTime: activity.endTime,
-        title: activity.title,
-        location: activity.location,
-        category: activity.category,
-        notes: activity.notes,
-        cost: activity.cost ?? null,
-      },
-      activity.id,
-    );
+    flushSync(() => {
+      setActivityTitleMissing(false);
+      stopEdit.open(activity.id, activityToDraft(activity));
+    });
+    activityTitleInputRef.current?.focus();
   }
 
   function handleEditJournal(entry: JournalEntry) {
-    setEditingJournalId(entry.id);
-    setJournalEmpty(false);
-    setJournalDraft({ date: entry.date, title: entry.title, body: entry.body, mood: entry.mood });
+    // flushSync so the title holds this entry before focus goes to it.
+    flushSync(() => {
+      setJournalEmpty(false);
+      entryEdit.open(entry.id, journalToDraft(entry));
+    });
     journalTitleInputRef.current?.focus();
   }
 
@@ -277,6 +282,7 @@ export function TravelPlannerClient() {
       startDate: draftStart,
       endDate: draftEnd || draftStart,
     });
+    say(`Added ${tripDraft.name.trim()}.`);
     setTripDraft(EMPTY_TRIP_DRAFT);
     setShowTripForm(false);
     // The form that held focus unmounts, so focus goes to the new trip's destination in the header.
@@ -297,12 +303,19 @@ export function TravelPlannerClient() {
     }
     if (!activityDraft.date) return;
     if (endTimeInvalid) return;
-    if (editingActivityId) {
-      updateActivity(activeTrip.id, editingActivityId, activityDraft);
+    if (stopEdit.recordId) {
+      const latest = activeTrip.activities.find((activity) => activity.id === stopEdit.recordId);
+      if (!latest) {
+        // Another tab deleted it. The typing stays, and the button now adds it as a new stop.
+        stopEdit.detach(emptyActivityDraft(stopEdit.opened.date));
+        return;
+      }
+      updateActivity(activeTrip.id, latest.id, mergeTyping(stopEdit, activityToDraft(latest)));
+      closeStop(`Updated ${activityDraft.title.trim()}.`);
     } else {
       addActivity(activeTrip.id, activityDraft);
+      closeStop(`Added ${activityDraft.title.trim()} to ${formatDayHeading(activityDraft.date)}.`);
     }
-    resetActivityDraft();
   }
 
   function handleSubmitJournal(event: FormEvent<HTMLFormElement>) {
@@ -313,12 +326,18 @@ export function TravelPlannerClient() {
       journalTitleInputRef.current?.focus();
       return;
     }
-    if (editingJournalId) {
-      updateJournal(activeTrip.id, editingJournalId, journalDraft);
+    if (entryEdit.recordId) {
+      const latest = activeTrip.journal.find((entry) => entry.id === entryEdit.recordId);
+      if (!latest) {
+        entryEdit.detach();
+        return;
+      }
+      updateJournal(activeTrip.id, latest.id, mergeTyping(entryEdit, journalToDraft(latest)));
+      closeEntry("Updated the journal entry.");
     } else {
       addJournal(activeTrip.id, journalDraft);
+      closeEntry("Added an entry to the journal.");
     }
-    resetJournalDraft();
   }
 
   const passData = activeTrip && summary ? boardingPass(activeTrip, summary, today || undefined) : null;
@@ -326,7 +345,7 @@ export function TravelPlannerClient() {
   const columns = summary ? itineraryColumns(summary.dayBuckets, conflictIds) : [];
   const dayKeys = summary ? summary.dayBuckets.map((bucket) => bucket.date) : [];
   const anchorDay =
-    [formDay, defaultActivityDate].find((day): day is string => !!day && dayKeys.includes(day)) ??
+    [stopEdit.opened.date, defaultActivityDate].find((day) => dayKeys.includes(day)) ??
     dayKeys[dayKeys.length - 1] ??
     null;
 
@@ -343,6 +362,8 @@ export function TravelPlannerClient() {
           placeholder="Lisbon long weekend"
           className="c97-field"
           required
+          pattern=".*\S.*"
+          title="Type the trip's name"
         />
       </label>
       <label className="tp-span-2">
@@ -389,7 +410,14 @@ export function TravelPlannerClient() {
           Save trip
         </button>
         {hasTrips ? (
-          <button type="button" onClick={() => setShowTripForm(false)} className="c97-btn-ghost">
+          <button
+            type="button"
+            onClick={() => {
+              setShowTripForm(false);
+              newTripButtonRef.current?.focus();
+            }}
+            className="c97-btn-ghost"
+          >
             Cancel
           </button>
         ) : null}
@@ -403,8 +431,18 @@ export function TravelPlannerClient() {
 
   const stopForm = (
     <div className="tp-stop-form">
-      <p className="c97-kicker">{editingActivityId ? "Edit stop" : "Add stop"}</p>
+      <p ref={stopHeadingRef} tabIndex={-1} className="c97-kicker">
+        {stopEdit.recordId ? "Edit stop" : "Add stop"}
+      </p>
+      {stopEdit.heldLine ? <p className="tp-note">{stopEdit.heldLine}</p> : null}
       <form onSubmit={handleSubmitActivity} className="tp-form tp-form-stop">
+        {/* Under the heading, which takes the focus then, so it's in view. */}
+        {stopEdit.gone ? (
+          <p role="alert" className="tp-span-2 tp-error">
+            This stop is no longer in the trip, so the edit wasn&rsquo;t saved. What you typed is still here to add as a
+            new stop.
+          </p>
+        ) : null}
         <label className="tp-span-2">
           <span className="c97-kicker">Title</span>
           <input
@@ -413,7 +451,7 @@ export function TravelPlannerClient() {
             value={activityDraft.title}
             onChange={(e) => {
               setActivityTitleMissing(false);
-              setActivityDraft((d) => ({ ...d, title: e.target.value }));
+              stopEdit.patch({ title: e.target.value });
             }}
             aria-invalid={activityTitleMissing || undefined}
             aria-describedby={activityTitleMissing ? "travel-stop-title-error" : undefined}
@@ -434,7 +472,7 @@ export function TravelPlannerClient() {
             value={activityDraft.date}
             min={activeTrip?.startDate}
             max={activeTrip?.endDate}
-            onChange={(e) => setActivityDraft((d) => ({ ...d, date: e.target.value }))}
+            onChange={(e) => stopEdit.patch({ date: e.target.value })}
             className="c97-field"
           />
         </label>
@@ -442,7 +480,7 @@ export function TravelPlannerClient() {
           <span className="c97-kicker">Category</span>
           <select
             value={activityDraft.category}
-            onChange={(e) => setActivityDraft((d) => ({ ...d, category: e.target.value as ActivityDraft["category"] }))}
+            onChange={(e) => stopEdit.patch({ category: e.target.value as ActivityDraft["category"] })}
             className="c97-field"
           >
             {ACTIVITY_CATEGORIES.map((category) => (
@@ -457,12 +495,10 @@ export function TravelPlannerClient() {
           <input
             type="time"
             value={activityDraft.time}
-            onChange={(e) =>
-              setActivityDraft((d) => {
-                const time = e.target.value;
-                return { ...d, time, endTime: time && d.endTime > time ? d.endTime : "" };
-              })
-            }
+            onChange={(e) => {
+              const time = e.target.value;
+              stopEdit.patch({ time, endTime: time && activityDraft.endTime > time ? activityDraft.endTime : "" });
+            }}
             className="c97-field"
           />
         </label>
@@ -474,7 +510,7 @@ export function TravelPlannerClient() {
             min={activityDraft.time || undefined}
             disabled={!activityDraft.time}
             aria-invalid={endTimeInvalid || undefined}
-            onChange={(e) => setActivityDraft((d) => ({ ...d, endTime: e.target.value }))}
+            onChange={(e) => stopEdit.patch({ endTime: e.target.value })}
             className="c97-field"
           />
         </label>
@@ -493,11 +529,7 @@ export function TravelPlannerClient() {
             step="0.01"
             value={activityDraft.cost ?? ""}
             onChange={(event) =>
-              setActivityDraft((draft) => ({
-                ...draft,
-                cost:
-                  event.target.value === "" ? null : Number(event.target.value),
-              }))
+              stopEdit.patch({ cost: event.target.value === "" ? null : Number(event.target.value) })
             }
           />
           <span className="tp-muted">
@@ -509,7 +541,7 @@ export function TravelPlannerClient() {
           <input
             type="text"
             value={activityDraft.location}
-            onChange={(e) => setActivityDraft((d) => ({ ...d, location: e.target.value }))}
+            onChange={(e) => stopEdit.patch({ location: e.target.value })}
             placeholder="Alfama"
             className="c97-field"
           />
@@ -518,19 +550,28 @@ export function TravelPlannerClient() {
           <span className="c97-kicker">Notes</span>
           <textarea
             value={activityDraft.notes}
-            onChange={(e) => setActivityDraft((d) => ({ ...d, notes: e.target.value }))}
+            onChange={(e) => stopEdit.patch({ notes: e.target.value })}
             placeholder="Reservation, what to bring, etc."
             className="c97-field"
             rows={2}
           />
         </label>
         <div className="tp-span-2 tp-actions">
-          <button type="submit" className="c97-btn">
+          <button type="submit" onClick={ignoreSecondPress} className="c97-btn">
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-            {editingActivityId ? "Save stop" : "Add stop"}
+            {stopEdit.recordId ? "Save stop" : "Add stop"}
           </button>
-          {editingActivityId ? (
-            <button type="button" onClick={resetActivityDraft} className="c97-btn-ghost">
+          {stopEdit.canCancel ? (
+            <button
+              type="button"
+              onClick={(event) => {
+                if (isSecondPress(event)) return;
+                // Cancel can go with the edit, so focus moves to the button beside it.
+                const save = event.currentTarget.previousElementSibling as HTMLElement | null;
+                if (!closeStop()) save?.focus();
+              }}
+              className="c97-btn-ghost"
+            >
               Cancel
             </button>
           ) : null}
@@ -548,14 +589,17 @@ export function TravelPlannerClient() {
             One dated plan per trip, laid out by day, with the stops ticked off as they happen and a journal for
             what the day was actually like.
           </p>
-          <p className="tp-note">Your trips are saved in this browser only, so they never leave this device.</p>
-          {persistenceStatus === "memory-only" ? (
-            <p className="tp-note" role="status">
-              Your trips are available in this tab, but browser storage is unavailable, so changes may not last
-              after you close it.
-            </p>
-          ) : null}
+          {persistenceStatus === "memory-only" ? null : (
+            <p className="tp-note">Your trips are saved in this browser only, so they never leave this device.</p>
+          )}
+          <StorageNotice status={persistenceStatus} className="tp-note">
+            Your trips are available in this tab, but browser storage is unavailable, so changes may not last after you
+            close it.
+          </StorageNotice>
         </header>
+        <p className="sr-only" role="status">
+          {status}
+        </p>
 
         {hasTrips ? null : (
           <div className="tp-first">
@@ -700,33 +744,27 @@ export function TravelPlannerClient() {
             <details className="tp-manage">
               <summary>Trip details and all trips ({trips.length})</summary>
               <div className="tp-manage-body">
-                <TripDetailsFields trip={activeTrip} onUpdateField={(fields) => updateTripFields(activeTrip.id, fields)} />
+                <TripDetailsFields
+                  // Keyed on the trip, so picking another one drops what was half typed.
+                  key={`details-${activeTrip.id}`}
+                  trip={activeTrip}
+                  onUpdateField={(fields) => updateTripFields(activeTrip.id, fields)}
+                />
                 <div className="tp-actions">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      confirmingDelete === `active:${activeTrip.id}`
-                        ? confirmDeleteTrip(activeTrip.id)
-                        : setConfirmingDelete(`active:${activeTrip.id}`)
+                  <ConfirmRemove
+                    // Keyed on the trip, so picking another one drops the question.
+                    key={activeTrip.id}
+                    name="trip"
+                    label="Delete"
+                    icon={
+                      <>
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Delete trip
+                      </>
                     }
                     className="c97-btn-ghost"
-                    data-armed={confirmingDelete === `active:${activeTrip.id}` || undefined}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    {confirmingDelete === `active:${activeTrip.id}` ? "Confirm delete" : "Delete trip"}
-                  </button>
-                  {confirmingDelete === `active:${activeTrip.id}` ? (
-                    <button
-                      type="button"
-                      onClick={(event) => {
-                        setConfirmingDelete(null);
-                        (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-                      }}
-                      className="c97-btn-ghost"
-                    >
-                      Keep it
-                    </button>
-                  ) : null}
+                    onConfirm={() => confirmDeleteTrip(activeTrip.id)}
+                  />
                 </div>
 
                 <div>
@@ -749,36 +787,13 @@ export function TravelPlannerClient() {
                           </span>
                         </button>
                         <div className="tp-actions">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              confirmingDelete === `row:${other.id}`
-                                ? confirmDeleteTrip(other.id)
-                                : setConfirmingDelete(`row:${other.id}`)
-                            }
-                            aria-label={
-                              confirmingDelete === `row:${other.id}`
-                                ? `Confirm delete trip ${other.name}`
-                                : `Delete trip ${other.name}`
-                            }
+                          <ConfirmRemove
+                            name={`trip ${other.name}`}
+                            label="Delete"
+                            icon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
                             className="c97-btn-ghost tp-icon-btn"
-                            data-armed={confirmingDelete === `row:${other.id}` || undefined}
-                          >
-                            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                            {confirmingDelete === `row:${other.id}` ? "Confirm delete" : null}
-                          </button>
-                          {confirmingDelete === `row:${other.id}` ? (
-                            <button
-                              type="button"
-                              onClick={(event) => {
-                                setConfirmingDelete(null);
-                                (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-                              }}
-                              className="c97-btn-ghost"
-                            >
-                              Keep it
-                            </button>
-                          ) : null}
+                            onConfirm={() => confirmDeleteTrip(other.id)}
+                          />
                         </div>
                       </li>
                     ))}
@@ -793,7 +808,9 @@ export function TravelPlannerClient() {
         {activeTrip && summary ? (
           <>
             <section id="section-itinerary" className="tp-section" aria-label="Day-by-day itinerary">
-              <h2 tabIndex={-1}>Itinerary</h2>
+              <h2 ref={itineraryHeadingRef} tabIndex={-1}>
+                Itinerary
+              </h2>
               {summary.itineraryTruncated ? (
                 <p className="tp-note">
                   This trip spans {summary.daysTotal.toLocaleString("en-US")} days, so the itinerary shows the first{" "}
@@ -819,12 +836,11 @@ export function TravelPlannerClient() {
                       onToggle={(id) => toggleActivity(activeTrip.id, id)}
                       onEdit={handleEditActivity}
                       onRemove={(id) => {
+                        if (stopEdit.recordId === id) setActivityTitleMissing(false);
+                        stopEdit.forget(id, `Deleted ${bucket.activities.find((activity) => activity.id === id)?.title}.`);
                         removeActivity(activeTrip.id, id);
-                        setConfirmingDelete(null);
-                        if (editingActivityId === id) resetActivityDraft();
                       }}
-                      armedKey={confirmingDelete}
-                      onArm={setConfirmingDelete}
+                      itineraryHeadingRef={itineraryHeadingRef}
                       onAddStop={() => openStopFormOn(bucket.date)}
                       form={bucket.date === anchorDay ? stopForm : null}
                     />
@@ -838,7 +854,9 @@ export function TravelPlannerClient() {
 
             <section id="section-journal" className="tp-section" aria-label="Trip journal">
               <div className="tp-section-head">
-                <h2 tabIndex={-1}>Journal</h2>
+                <h2 ref={journalHeadingRef} tabIndex={-1}>
+                  Journal
+                </h2>
                 <p className="tp-count">
                   {activeTrip.journal.length} {activeTrip.journal.length === 1 ? "entry" : "entries"}
                 </p>
@@ -859,12 +877,11 @@ export function TravelPlannerClient() {
                             entry={entry}
                             onEdit={handleEditJournal}
                             onRemove={(id) => {
+                              if (entryEdit.recordId === id) setJournalEmpty(false);
+                              entryEdit.forget(id, "Deleted the journal entry.");
                               removeJournal(activeTrip.id, id);
-                              setConfirmingDelete(null);
-                              if (editingJournalId === id) resetJournalDraft();
                             }}
-                            armedKey={confirmingDelete}
-                            onArm={setConfirmingDelete}
+                            emptyFocusRef={journalHeadingRef}
                           />
                         ))}
                     </ul>
@@ -872,8 +889,17 @@ export function TravelPlannerClient() {
                 </div>
 
                 <div className="tp-journal-form">
-                  <p className="c97-kicker">{editingJournalId ? "Edit entry" : "Journal entry"}</p>
+                  <p ref={entryHeadingRef} tabIndex={-1} className="c97-kicker">
+                    {entryEdit.recordId ? "Edit entry" : "Journal entry"}
+                  </p>
+                  {entryEdit.heldLine ? <p className="tp-note">{entryEdit.heldLine}</p> : null}
                   <form onSubmit={handleSubmitJournal} className="tp-form">
+                    {entryEdit.gone ? (
+                      <p role="alert" className="tp-span-2 tp-error">
+                        This entry is no longer in the journal, so the edit wasn&rsquo;t saved. What you typed is still
+                        here to add as a new entry.
+                      </p>
+                    ) : null}
                     <label>
                       <span className="c97-kicker">Date</span>
                       <input
@@ -881,7 +907,7 @@ export function TravelPlannerClient() {
                         value={journalDraft.date}
                         min={activeTrip.startDate}
                         max={activeTrip.endDate}
-                        onChange={(e) => setJournalDraft((d) => ({ ...d, date: e.target.value }))}
+                        onChange={(e) => entryEdit.patch({ date: e.target.value })}
                         className="c97-field"
                       />
                     </label>
@@ -889,7 +915,7 @@ export function TravelPlannerClient() {
                       <span className="c97-kicker">Mood</span>
                       <select
                         value={journalDraft.mood}
-                        onChange={(e) => setJournalDraft((d) => ({ ...d, mood: e.target.value as JournalDraft["mood"] }))}
+                        onChange={(e) => entryEdit.patch({ mood: e.target.value as JournalDraft["mood"] })}
                         className="c97-field"
                       >
                         {JOURNAL_MOODS.map((mood) => (
@@ -907,7 +933,7 @@ export function TravelPlannerClient() {
                         value={journalDraft.title}
                         onChange={(e) => {
                           setJournalEmpty(false);
-                          setJournalDraft((d) => ({ ...d, title: e.target.value }));
+                          entryEdit.patch({ title: e.target.value });
                         }}
                         aria-describedby={journalEmpty ? "travel-journal-error" : undefined}
                         placeholder="A long walk in Alfama"
@@ -920,7 +946,7 @@ export function TravelPlannerClient() {
                         value={journalDraft.body}
                         onChange={(e) => {
                           setJournalEmpty(false);
-                          setJournalDraft((d) => ({ ...d, body: e.target.value }));
+                          entryEdit.patch({ body: e.target.value });
                         }}
                         aria-describedby={journalEmpty ? "travel-journal-error" : undefined}
                         placeholder="What stood out today"
@@ -934,12 +960,20 @@ export function TravelPlannerClient() {
                       </p>
                     ) : null}
                     <div className="tp-span-2 tp-actions">
-                      <button type="submit" className="c97-btn">
+                      <button type="submit" onClick={ignoreSecondPress} className="c97-btn">
                         <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                        {editingJournalId ? "Save entry" : "Add entry"}
+                        {entryEdit.recordId ? "Save entry" : "Add entry"}
                       </button>
-                      {editingJournalId ? (
-                        <button type="button" onClick={resetJournalDraft} className="c97-btn-ghost">
+                      {entryEdit.canCancel ? (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            if (isSecondPress(event)) return;
+                            const save = event.currentTarget.previousElementSibling as HTMLElement | null;
+                            if (!closeEntry()) save?.focus();
+                          }}
+                          className="c97-btn-ghost"
+                        >
                           Cancel
                         </button>
                       ) : null}
@@ -1041,8 +1075,7 @@ function DayList({
   onToggle,
   onEdit,
   onRemove,
-  armedKey,
-  onArm,
+  itineraryHeadingRef,
   onAddStop,
   form,
 }: {
@@ -1052,13 +1085,13 @@ function DayList({
   onToggle: (id: string) => void;
   onEdit: (activity: TripActivity) => void;
   onRemove: (id: string) => void;
-  armedKey: string | null;
-  onArm: (key: string | null) => void;
+  itineraryHeadingRef: RefObject<HTMLHeadingElement | null>;
   onAddStop: () => void;
   form: ReactNode;
 }) {
   const heading = formatDayHeading(bucket.date);
   const isToday = bucket.date === today;
+  const headingRef = useRef<HTMLHeadingElement>(null);
   return (
     <div className="tp-day" data-today={isToday || undefined}>
       <div className="tp-day-head">
@@ -1066,7 +1099,7 @@ function DayList({
         <p className="tp-day-number" aria-hidden="true">
           {dayNumber === null ? null : `Day ${dayNumber}`}
         </p>
-        <h3 className="tp-day-heading" tabIndex={-1}>
+        <h3 ref={headingRef} className="tp-day-heading" tabIndex={-1}>
           {heading}
           {isToday ? " · Today" : ""}
         </h3>
@@ -1117,10 +1150,13 @@ function DayList({
                   <button type="button" onClick={() => onEdit(activity)} className="c97-btn-ghost">
                     Edit
                   </button>
-                  <ConfirmDeleteButton
+                  <ConfirmRemove
                     name={activity.title}
-                    armed={armedKey === `stop:${activity.id}`}
-                    onArmChange={(armed) => onArm(armed ? `stop:${activity.id}` : null)}
+                    label="Delete"
+                    icon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
+                    className="c97-btn-ghost tp-icon-btn"
+                    // A day outside the trip's dates goes with its last stop.
+                    emptyFocusRef={dayNumber === null ? itineraryHeadingRef : headingRef}
                     onConfirm={() => onRemove(activity.id)}
                   />
                 </span>
@@ -1139,73 +1175,16 @@ function DayList({
   );
 }
 
-/**
- * The trip delete's two step, for a stop or a journal entry. The first press arms it, the second deletes,
- * and "Keep it" disarms. After a delete, focus goes to the next item's first control, else the previous
- * one's, else the nearest heading, so it never falls to the page.
- */
-function ConfirmDeleteButton({
-  name,
-  armed,
-  onArmChange,
-  onConfirm,
-}: {
-  name: string;
-  armed: boolean;
-  onArmChange: (armed: boolean) => void;
-  onConfirm: () => void;
-}) {
-  return (
-    <>
-      <button
-        type="button"
-        onClick={(event) => {
-          if (!armed) return onArmChange(true);
-          const item = event.currentTarget.closest("li");
-          const targets = [
-            item?.nextElementSibling?.querySelector("button"),
-            item?.previousElementSibling?.querySelector("button"),
-            item?.closest(".tp-day")?.querySelector("h3"),
-            item?.closest("section")?.querySelector("h2"),
-          ];
-          onConfirm();
-          requestAnimationFrame(() => targets.find((target) => target?.isConnected)?.focus());
-        }}
-        aria-label={armed ? `Confirm delete ${name}` : `Delete ${name}`}
-        className="c97-btn-ghost tp-icon-btn"
-        data-armed={armed || undefined}
-      >
-        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-        {armed ? "Confirm delete" : null}
-      </button>
-      {armed ? (
-        <button
-          type="button"
-          onClick={(event) => {
-            onArmChange(false);
-            (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-          }}
-          className="c97-btn-ghost"
-        >
-          Keep it
-        </button>
-      ) : null}
-    </>
-  );
-}
-
 function JournalPostcard({
   entry,
   onEdit,
   onRemove,
-  armedKey,
-  onArm,
+  emptyFocusRef,
 }: {
   entry: JournalEntry;
   onEdit: (entry: JournalEntry) => void;
   onRemove: (id: string) => void;
-  armedKey: string | null;
-  onArm: (key: string | null) => void;
+  emptyFocusRef: RefObject<HTMLHeadingElement | null>;
 }) {
   const MoodIcon = MOOD_ICON[entry.mood];
   const tone = MOOD_CHIP_TONE[entry.mood];
@@ -1218,10 +1197,12 @@ function JournalPostcard({
           <button type="button" onClick={() => onEdit(entry)} className="c97-btn-ghost">
             Edit
           </button>
-          <ConfirmDeleteButton
+          <ConfirmRemove
             name={`journal entry ${entry.title}`}
-            armed={armedKey === `entry:${entry.id}`}
-            onArmChange={(armed) => onArm(armed ? `entry:${entry.id}` : null)}
+            label="Delete"
+            icon={<Trash2 className="h-3.5 w-3.5" aria-hidden="true" />}
+            className="c97-btn-ghost tp-icon-btn"
+            emptyFocusRef={emptyFocusRef}
             onConfirm={() => onRemove(entry.id)}
           />
         </div>
@@ -1254,30 +1235,25 @@ function tripFieldDraft(trip: Trip) {
 }
 
 function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
-  // Edits buffer locally and commit on blur (dates commit as soon as they are
-  // valid again), so the sanitize-on-parse store never sees partial input.
-  const [draft, setDraft] = useState(() => tripFieldDraft(trip));
-  const [lastTripId, setLastTripId] = useState(trip.id);
-  if (lastTripId !== trip.id) {
-    setLastTripId(trip.id);
-    setDraft(tripFieldDraft(trip));
+  // Only the field being typed in is buffered, and it commits on blur (a date commits as soon as it is
+  // valid), so the sanitize-on-parse store never sees partial input. The rest print what is saved, so
+  // passing through a field in an older tab writes nothing over another tab's change.
+  const [typing, setTyping] = useState<Partial<ReturnType<typeof tripFieldDraft>>>({});
+  const draft = { ...tripFieldDraft(trip), ...typing };
+  const [nameNote, setNameNote] = useState("");
+
+  function setDraftField(field: keyof typeof draft, value: string) {
+    setTyping({ [field]: value });
   }
 
-  function setDraftField(field: keyof ReturnType<typeof tripFieldDraft>, value: string) {
-    setDraft((current) => ({ ...current, [field]: value }));
+  function commit<K extends "name" | "destination" | "budget" | "notes">(field: K, value: Trip[K]) {
+    if (field in typing) onUpdateField({ [field]: value });
+    setTyping({});
   }
 
   function handleDateChange(field: "startDate" | "endDate", value: string) {
-    setDraft((current) => {
-      const next = { ...current, [field]: value };
-      if (field === "startDate" && isIsoDate(value) && next.endDate < value) next.endDate = value;
-      return next;
-    });
+    setDraftField(field, value);
     if (isIsoDate(value)) onUpdateField({ [field]: value });
-  }
-
-  function handleDateBlur(field: "startDate" | "endDate") {
-    setDraft((current) => (isIsoDate(current[field]) ? current : { ...current, [field]: trip[field] }));
   }
 
   return (
@@ -1287,8 +1263,15 @@ function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
         <input
           type="text"
           value={draft.name}
-          onChange={(e) => setDraftField("name", e.target.value)}
-          onBlur={() => onUpdateField({ name: draft.name })}
+          onChange={(e) => {
+            setNameNote("");
+            setDraftField("name", e.target.value);
+          }}
+          onBlur={() => {
+            if (draft.name.trim()) return commit("name", draft.name);
+            setNameNote(`A trip needs a name, so this one is still ${trip.name}.`);
+            setTyping({});
+          }}
           className="c97-field"
         />
       </label>
@@ -1298,17 +1281,20 @@ function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
           type="text"
           value={draft.destination}
           onChange={(e) => setDraftField("destination", e.target.value)}
-          onBlur={() => onUpdateField({ destination: draft.destination })}
+          onBlur={() => commit("destination", draft.destination)}
           className="c97-field"
         />
       </label>
+      <p role="status" className="tp-span-2 tp-error c97-status">
+        {nameNote}
+      </p>
       <label>
         <span className="c97-kicker">Start date</span>
         <input
           type="date"
           value={draft.startDate}
           onChange={(e) => handleDateChange("startDate", e.target.value)}
-          onBlur={() => handleDateBlur("startDate")}
+          onBlur={() => setTyping({})}
           className="c97-field"
         />
       </label>
@@ -1319,7 +1305,7 @@ function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
           value={draft.endDate}
           min={draft.startDate}
           onChange={(e) => handleDateChange("endDate", e.target.value)}
-          onBlur={() => handleDateBlur("endDate")}
+          onBlur={() => setTyping({})}
           className="c97-field"
         />
       </label>
@@ -1332,7 +1318,7 @@ function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
           step="any"
           value={draft.budget}
           onChange={(e) => setDraftField("budget", e.target.value)}
-          onBlur={() => onUpdateField({ budget: Number(draft.budget) || 0 })}
+          onBlur={() => commit("budget", Number(draft.budget) || 0)}
           className="c97-field"
         />
         <span className="sr-only">{formatBudget(Number(draft.budget) || 0)}</span>
@@ -1342,7 +1328,7 @@ function TripDetailsFields({ trip, onUpdateField }: TripDetailsFieldsProps) {
         <textarea
           value={draft.notes}
           onChange={(e) => setDraftField("notes", e.target.value)}
-          onBlur={() => onUpdateField({ notes: draft.notes })}
+          onBlur={() => commit("notes", draft.notes)}
           placeholder="Hotels, packing list, must-see places"
           className="c97-field"
           rows={3}

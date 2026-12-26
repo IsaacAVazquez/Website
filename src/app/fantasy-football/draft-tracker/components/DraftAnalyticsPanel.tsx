@@ -91,10 +91,7 @@ export function DraftAnalyticsPanel({
 }: DraftAnalyticsPanelProps) {
   if (!isDraftComplete) {
     const { latestFlaggedPick, activeRun } = getLiveDraftSignals(picks, currentPick);
-    // Surface a forming run only when it isn't already the confirmed one, so the
-    // soft and hard signals never describe the same position twice.
     const emergingRun = getEmergingRun(picks, currentPick);
-    const showEmerging = emergingRun && (!activeRun || activeRun.position !== emergingRun.position);
 
     return (
       <section aria-labelledby="draft-signals-heading">
@@ -104,7 +101,7 @@ export function DraftAnalyticsPanel({
           </h3>
         </div>
         <div className="ffb-stack ffb-stack-tight">
-          {latestFlaggedPick === null && activeRun === null && !showEmerging ? (
+          {latestFlaggedPick === null && activeRun === null && emergingRun === null ? (
             <p className="ffb-entry-note">
               Nothing unusual yet. Steals, reaches, and position runs show up here as picks come in.
             </p>
@@ -127,7 +124,7 @@ export function DraftAnalyticsPanel({
                   </p>
                 </div>
               )}
-              {showEmerging && emergingRun && (
+              {emergingRun && (
                 <div className="ffb-entry">
                   <p className="ffb-h4">{emergingRun.position}s starting to go</p>
                   <p className="ffb-entry-note">

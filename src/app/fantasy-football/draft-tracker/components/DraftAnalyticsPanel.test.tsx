@@ -54,27 +54,38 @@ describe("DraftAnalyticsPanel", () => {
     expect(screen.getByText(/Nothing unusual yet/)).toBeVisible();
   });
 
-  it("surfaces the latest steal and an active position run during a live draft", () => {
+  it("surfaces the latest steal, then a position one pick short of a run, then the run", () => {
     const picks = [
       makePick({ pickNumber: 25, round: 3, player: makePlayer({ id: "s1", name: "Bargain Back", position: "RB", adp: 10 }) }),
-      makePick({ pickNumber: 27, round: 3, player: makePlayer({ id: "rb2", name: "Run Back Two", position: "RB", adp: 27 }) }),
-      makePick({ pickNumber: 29, round: 3, player: makePlayer({ id: "rb3", name: "Run Back Three", position: "RB", adp: 30 }) }),
+      ...[26, 27, 28, 29].map((pickNumber) =>
+        makePick({
+          pickNumber,
+          round: 3,
+          player: makePlayer({ id: `rb${pickNumber}`, name: `Back ${pickNumber}`, position: "RB", adp: pickNumber }),
+        })
+      ),
     ];
-
-    render(
+    const panel = (logged: DraftPick[]) => (
       <DraftAnalyticsPanel
-        analytics={computeDraftAnalytics(picks, [])}
-        picks={picks}
-        currentPick={30}
+        analytics={computeDraftAnalytics(logged, [])}
+        picks={logged}
+        currentPick={25 + logged.length}
         isDraftComplete={false}
         userTeamNumber={1}
         adpAvailable
       />
     );
 
+    const { rerender } = render(panel(picks.slice(0, 4)));
     expect(screen.getByText("Bargain Back")).toBeVisible();
     expect(screen.getByText(/Steal \+15/)).toBeVisible();
-    expect(screen.getByText(/RB run in progress/)).toBeVisible();
+    expect(screen.getByText("RBs starting to go")).toBeVisible();
+    expect(screen.queryByText(/run in progress/)).not.toBeInTheDocument();
+
+    rerender(panel(picks));
+    expect(screen.getByText("RB run in progress")).toBeVisible();
+    expect(screen.getByText(/^5 RBs gone since pick 25\./)).toBeVisible();
+    expect(screen.queryByText("RBs starting to go")).not.toBeInTheDocument();
   });
 
   it("renders the full recap without turning market deltas into letter grades", () => {

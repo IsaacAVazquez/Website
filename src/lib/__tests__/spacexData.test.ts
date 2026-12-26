@@ -1202,6 +1202,10 @@ describe("spacexData launch normalization", () => {
     const card = await cardFor({ net_precision: precision });
     expect(card.datePrecision).toBe(expected);
     expect(card.hasExactTime).toBe(expected === "hour");
+    // A launch without a day shares its number with others, so it prints none.
+    expect(card.flightNumber).toBe(
+      expected === "hour" || expected === "day" ? baseLaunch.agency_launch_attempt_count : null
+    );
   });
 
   it.each([
@@ -1243,7 +1247,7 @@ describe("spacexData launch normalization", () => {
       orbital_launch_attempt_count: null,
     });
     expect(bare.name).toBe("Unnamed launch");
-    expect(bare.flightNumber).toBe(0);
+    expect(bare.flightNumber).toBeNull();
   });
 
   it.each([
@@ -1263,6 +1267,20 @@ describe("spacexData launch normalization", () => {
     ["A batch of 0 test articles", null],
     ["Cargo resupply to the ISS.", null],
     ["Dedicated rideshare flight with dozens of small microsatellites.", null],
+    ["This launch also carries 2 satellites from ICEYE.", null],
+    ["The company plans to deploy 648 satellites.", null],
+    ["The constellation is expected to deploy 648 satellites.", null],
+    ["The company is planning to deploy 100 satellites by 2027.", null],
+    ["It hopes to deploy 300 satellites.", null],
+    ["A batch of 1,000 satellites.", null],
+    // Each of these is cut from a description in the snapshot of 2026-12-24.
+    ["This constellation is planned to be composed of 3,276 satellites.", null],
+    ["A constellation of 3,276 satellites.\r\n\r\nThis launch will carry 24 satellites to orbit.", 24],
+    ["5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites. Starship will deliver 24 Starlink V3 satellites to orbit. 3 of the satellites have been modified.", 24],
+    ["Up to 10 times the bandwidth capacity of the BlueBird Block 1 satellites.\r\n\r\nThis launch will feature 3 satellites.", 3],
+    ["CHORUS consists of 2 radar satellites. Also on board this mission are 2 satellites from ICEYE and PECCY/Rose.", null],
+    ["The 5 satellites include:\r\n\r\n* Apco 1 & Apco 2 (Mexico)", 5],
+    ["SICRAL 3A and 3B. These 2 geostationary satellites will provide communications.", null],
   ])("reads the payload count from %p", async (description, expected) => {
     const card = await cardFor({ mission: { ...baseLaunch.mission, description } });
     expect(card.payloadCount).toBe(expected);

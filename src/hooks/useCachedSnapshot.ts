@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 /**
  * Loads `${basePath}/${id}` whenever the selected id has no snapshot yet and
  * keeps every answer, so going back to an id never refetches. A failed id is
- * retried the next time it is selected. `initial` seeds the cache with the
- * snapshot the server already rendered.
+ * asked for again the next time it is selected, or when `retry` is called.
+ * `initial` seeds the cache with the snapshot the server already rendered.
  */
 export function useCachedSnapshot<T>(
   basePath: string,
@@ -19,6 +19,8 @@ export function useCachedSnapshot<T>(
   );
   const [loadingId, setLoadingId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt((count) => count + 1), []);
 
   useEffect(() => {
     if (!id || snapshots[id]) {
@@ -33,39 +35,40 @@ export function useCachedSnapshot<T>(
     setLoadingId(id);
     setError(null);
 
-    // Async so any fetch failure, even a missing fetch, lands in the catch below.
+    // The API's own message can name what went wrong. Anything else, such as the
+    // browser's "Failed to fetch" or a CDN error page that isn't JSON, is not
+    // something to show a visitor, so those get the page's own sentence.
     const load = async () => {
-      const response = await fetch(`${basePath}/${id}`, { signal: controller.signal });
-      // An error page from the CDN is not JSON, and the parser's message is
-      // not something to show a visitor, so that case gets the fallback too.
-      const payload = (await response.json().catch(() => null)) as (T & { error?: string }) | null;
-      if (!response.ok || !payload) throw new Error(payload?.error || fallbackError);
-      return payload;
+      let payload: (T & { error?: string }) | null = null;
+      let loaded = false;
+      try {
+        const response = await fetch(`${basePath}/${id}`, { signal: controller.signal });
+        payload = await response.json();
+        loaded = response.ok;
+      } catch {
+        // Nothing loaded, so the page's sentence prints below.
+      }
+      if (cancelled) return;
+      setLoadingId(null);
+      if (loaded && payload) {
+        const snapshot = payload;
+        setSnapshots((current) => ({ ...current, [id]: snapshot }));
+      } else {
+        setError(payload?.error || fallbackError);
+      }
     };
-
-    load()
-      .then((snapshot) => {
-        if (cancelled) return;
-        setSnapshots((current) => (current[id] ? current : { ...current, [id]: snapshot }));
-      })
-      .catch((caught: Error) => {
-        if (!cancelled && caught.name !== "AbortError") {
-          setError(caught.message || fallbackError);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setLoadingId((current) => (current === id ? null : current));
-      });
+    void load();
 
     return () => {
       cancelled = true;
       controller.abort();
     };
-  }, [basePath, fallbackError, id, snapshots]);
+  }, [attempt, basePath, fallbackError, id, snapshots]);
 
   return {
     snapshot: id ? snapshots[id] ?? null : null,
     isLoading: id !== null && loadingId === id,
     error,
+    retry,
   };
 }

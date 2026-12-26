@@ -59,8 +59,8 @@ export const MBA_APPLICATION_PRIORITY_LABELS: Record<MBAApplicationPriority, str
   high: "High",
 };
 
-const MAX_TEXT_LENGTH = 220;
-const MAX_NOTES_LENGTH = 2_000;
+export const MAX_TEXT_LENGTH = 220;
+export const MAX_NOTES_LENGTH = 2_000;
 const MAX_INTERVIEW_ROUNDS = 12;
 const MAX_FACTS = 12;
 
@@ -118,13 +118,15 @@ function cleanNullableText(value: unknown, maxLength = MAX_TEXT_LENGTH): string 
   return cleaned || null;
 }
 
-function cleanUrl(value: unknown): string {
+export function cleanUrl(value: unknown): string {
   if (typeof value !== "string") return "";
   const trimmed = value.trim();
   if (!trimmed) return "";
 
   try {
-    const url = new URL(trimmed);
+    // An address typed without its scheme, such as jobs.example.com/role, is kept as https.
+    const bareHost = /^[\w-]+(\.[\w-]+)+([:/?#]|$)/.test(trimmed);
+    const url = new URL(bareHost ? `https://${trimmed}` : trimmed);
     if (url.protocol !== "https:" && url.protocol !== "http:") return "";
     return url.toString();
   } catch {
@@ -294,8 +296,6 @@ function buildMBAJobKey(job: Pick<MBAJob, "id" | "applyUrl">): string {
 
 function buildMBAApplicationMatchKey(application: MBATrackedApplication): string {
   if (application.jobId) return `job:${application.jobId}`;
-  const applyUrl = normalizeApplyUrlForKey(application.jobSnapshot.applyUrl);
-  if (applyUrl) return `url:${applyUrl}`;
   return `id:${application.id}`;
 }
 
@@ -538,9 +538,13 @@ export function mergeMBAApplications(
   incoming: MBATrackedApplication[]
 ): MBATrackedApplication[] {
   const merged = new Map<string, MBATrackedApplication>();
+  const keyById = new Map<string, string>();
 
   for (const application of [...existing, ...incoming]) {
-    const key = buildMBAApplicationMatchKey(application);
+    // Tracking a hand-added role from the feed gives it a job id, which changes its match key, and the id
+    // still names the same application.
+    const key = keyById.get(application.id) ?? buildMBAApplicationMatchKey(application);
+    keyById.set(application.id, key);
     const current = merged.get(key);
     merged.set(key, current ? pickNewerApplication(current, application) : application);
   }

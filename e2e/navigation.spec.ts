@@ -76,6 +76,26 @@ test.describe('Navigation', () => {
     await expect(page).toHaveURL('/')
   })
 
+  test('should bring a page back after a link within it', async ({ page }) => {
+    await page.goto('/about')
+    const heading = page.getByRole('heading', { level: 1 })
+    const title = (await heading.textContent()) ?? ''
+
+    // The skip link, which every page has.
+    await page.getByRole('link', { name: 'Skip to main content' }).press('Enter')
+    await expect(page).toHaveURL(/\/about#main-content$/)
+    await clickAndWaitForURL(
+      page,
+      page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: /^Contact$/i }),
+      /.*contact/
+    )
+    await expect(heading).not.toHaveText(title)
+
+    await page.goBack()
+    await expect(page).toHaveURL(/\/about#main-content$/)
+    await expect(heading).toHaveText(title)
+  })
+
   test('should keep wrapped mobile navigation tappable and avoid horizontal overflow', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')

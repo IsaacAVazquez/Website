@@ -46,7 +46,11 @@ export function FragmentLinkNavigation() {
       event.preventDefault();
       const url = new URL(window.location.href);
       url.hash = link.getAttribute("href") ?? "";
+      const { state } = window.history;
       window.location.assign(url);
+      // The new entry starts with no state, and Next.js ignores a Back to one of
+      // those, so the page the visitor had gone on to stayed on screen.
+      window.history.replaceState(state, "");
     };
 
     // On window, so it runs after React's handlers on the document and can

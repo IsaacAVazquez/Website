@@ -2,7 +2,7 @@
 
 Current development setup and workflow notes.
 
-**Last updated:** 2026-11-02
+**Last updated:** 2026-12-25
 
 ---
 
@@ -140,8 +140,8 @@ Do not assume old doc paths are current. Check the actual route tree first.
 
 - portfolio state is browser-local
 - quotes are refreshed via `/api/investments/quotes`
-- research data is static JSON (`public/data/investments/index.json` and `public/data/investments/{SYMBOL}/snapshot.json`) that the investments pages read as plain files. `/api/investments/quotes` is the only investments API route
-- raw provider responses under `data/investments-raw/` are a transient builder workspace that is gitignored and has no tracked files; the refresh workflow commits only compact snapshots under `public/data/investments/`, so raw files stay out of automated commits
+- research data is static JSON (`public/data/investments/index.json`, and `snapshot.json` and `prices.json` in `public/data/investments/{SYMBOL}/`) that the investments pages read as plain files. `/api/investments/quotes` is the only investments API route
+- raw provider responses under `data/investments-raw/` are a transient builder workspace that is gitignored and has no tracked files; the refresh workflow commits only the index, the compact snapshots, and the `prices.json` files under `public/data/investments/`, so raw files stay out of automated commits
 
 ### Fantasy football
 

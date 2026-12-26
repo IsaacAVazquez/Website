@@ -86,12 +86,14 @@
 .bp-repeat summary { min-height: 44px; display: list-item; padding-block: var(--c97-sp-1); cursor: pointer; font-weight: 700; }
 .bp-repeat-body { display: grid; gap: var(--c97-sp-2); padding-block: var(--c97-sp-1) var(--c97-sp-2); }
 .bp-repeat-body > p { color: var(--bp-ink-2); max-width: 75ch; }
-.bp-repeat-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: var(--c97-sp-2); align-items: end; }
+.bp-repeat-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.375rem), 1fr)); gap: var(--c97-sp-2); align-items: end; }
 .bp-repeat-form label { display: grid; gap: var(--c97-sp-0); min-width: 0; }
 .bp-repeat-form .bp-field { width: 100%; min-width: 0; }
 .bp-repeat-list { display: grid; gap: var(--c97-sp-0); }
-.bp-repeat-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--c97-sp-2); flex-wrap: wrap; }
-.bp-carry { display: flex; gap: var(--c97-sp-1); align-items: center; min-height: 44px; font-size: 0.8125rem; }
+.bp-repeat-list li { display: flex; align-items: center; gap: var(--c97-sp-2); flex-wrap: wrap; }
+.bp-repeat-list li > span { margin-inline-end: auto; overflow-wrap: anywhere; }
+.bp-repeat-status { overflow-wrap: anywhere; }
+.bp-carry { display: flex; gap: var(--c97-sp-1); align-items: center; min-height: 44px; font-size: 0.8125rem; overflow-wrap: anywhere; }
 .bp-carry input { flex: 0 0 auto; width: 18px; height: 18px; }
 
 .bp-title h1 {
@@ -172,7 +174,8 @@ select.bp-field {
   background: transparent;
   color: var(--bp-ink);
   font: inherit;
-  font-size: 1.25rem;
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: 1.25rem !important;
   font-weight: 700;
 }
 
@@ -230,17 +233,19 @@ select.bp-field {
   text-underline-offset: 3px;
 }
 
-.bp-link:hover:not(:disabled) {
+.bp-link:hover:not(:disabled, [aria-disabled="true"]) {
   text-decoration-thickness: 2px;
 }
 
-.bp-link:disabled {
+.bp-link:is(:disabled, [aria-disabled="true"]) {
   color: var(--bp-ink-2);
   text-decoration: none;
   cursor: not-allowed;
 }
 
-.bp-link[data-danger] {
+/* Reset month and each delete turn this colour while they ask. */
+.bp-link[data-danger],
+.bp-link:has(+ [data-keep]) {
   color: var(--bp-over);
   font-weight: 700;
 }
@@ -263,6 +268,7 @@ select.bp-field {
   margin-top: 4px;
   color: var(--bp-ink-2);
   font-size: 0.8125rem;
+  overflow-wrap: anywhere;
 }
 
 .bp-num {
@@ -340,7 +346,7 @@ select.bp-field {
 /* One row from 1280px, where the shell is at its full width in every browser.
  * The three capped tracks take their 600px first, so any narrower leaves the
  * summary's two cells less room than a sum with cents needs. */
-@media screen and (min-width: 1280px) {
+@media screen and (min-width: 80em) {
   .bp-month {
     grid-template-columns: minmax(0, 17.5rem) minmax(0, 10rem) minmax(0, 10rem) minmax(0, 1fr) auto;
     column-gap: var(--c97-sp-3);
@@ -391,7 +397,7 @@ select.bp-field {
   gap: var(--c97-sp-2);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .bp-envelope-grid {
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
     gap: var(--c97-sp-3);
@@ -440,7 +446,8 @@ select.bp-field {
   background: transparent;
   color: var(--bp-ink);
   font: inherit;
-  font-size: 1.0625rem;
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: 1.0625rem !important;
   font-weight: 700;
   text-overflow: ellipsis;
 }
@@ -471,7 +478,8 @@ select.bp-field {
   background: transparent;
   color: var(--bp-ink);
   font: inherit;
-  font-size: 1.375rem;
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: 1.375rem !important;
   font-weight: 700;
 }
 
@@ -503,6 +511,17 @@ select.bp-field {
   font-size: 0.875rem;
 }
 
+/* While a delete asks, its two buttons sit on a line under the entry count. */
+.bp-envelope-foot:has([data-keep]) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  column-gap: var(--c97-sp-2);
+}
+
+.bp-envelope-foot:has([data-keep]) .bp-envelope-meta {
+  flex-basis: 100%;
+}
+
 /* The fill strip, spent against budgeted, along the envelope's bottom edge. */
 .bp-envelope-fill {
   position: absolute;
@@ -521,6 +540,14 @@ select.bp-field {
   background: var(--bp-over);
 }
 
+/* A contrast theme paints its own background over every fill, which emptied the strip. */
+@media (forced-colors: active) {
+  .bp-envelope .bp-envelope-fill > span,
+  .bp-envelope[data-torn="true"] .bp-envelope-fill > span {
+    background: CanvasText;
+  }
+}
+
 /* The last tile is not an envelope, it is where a new one starts. */
 .bp-envelope-new form {
   display: flex;
@@ -532,6 +559,13 @@ select.bp-field {
   padding: var(--c97-sp-2);
   border: 1px dashed var(--bp-kraft-rule);
   border-radius: 3px;
+}
+
+/* Two to a row on a phone, the form gives its field the width for the hint. */
+@media screen and (max-width: 29.99em) {
+  .bp-envelope-new form {
+    padding-inline: var(--c97-sp-1);
+  }
 }
 
 .bp-envelope-new .bp-btn {
@@ -552,7 +586,7 @@ select.bp-field {
   border-bottom: 2px solid var(--bp-ink);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .bp-expense-form {
     grid-template-columns: minmax(0, 1fr) minmax(0, 9rem) minmax(0, 10rem) minmax(0, 1.4fr) auto;
   }
@@ -600,6 +634,11 @@ select.bp-field {
   font-weight: 600;
 }
 
+/* The cell that names the row reads as the other cells do. */
+.bp-register tbody th {
+  font-weight: 400;
+}
+
 .bp-register [data-align="end"] {
   text-align: right;
 }
@@ -614,13 +653,13 @@ select.bp-field {
   color: var(--bp-over);
 }
 
-.bp-register td[data-empty] {
+.bp-register [data-empty] {
   color: var(--bp-ink-2);
 }
 
 /* A note can be one unbroken token, a pasted link or an order number, and it
  * wraps so a stacked row and a printed one keep it on the sheet. */
-.bp-register td[data-label="Note"] {
+.bp-register [data-label="Note"] {
   overflow-wrap: anywhere;
 }
 
@@ -637,7 +676,7 @@ select.bp-field {
 
 /* Below 640px and on paper each row stacks into a labelled block, so six
  * columns never force a page scroll on a phone. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .bp-register thead {
     display: none;
   }
@@ -645,7 +684,7 @@ select.bp-field {
   .bp-register,
   .bp-register tbody,
   .bp-register tr,
-  .bp-register td {
+  .bp-register :is(th, td) {
     display: block;
     width: 100%;
   }
@@ -655,16 +694,20 @@ select.bp-field {
     border-bottom: 1px solid var(--bp-rule);
   }
 
-  .bp-register td {
+  .bp-register :is(th, td) {
     padding: 1px 0;
     border-bottom: 0;
     text-align: left !important;
   }
 
-  .bp-register td[data-label]::before {
+  .bp-register [data-label]::before {
     content: attr(data-label) ": ";
     color: var(--bp-ink-2);
     font-size: 0.8125rem;
+  }
+
+  .bp-register [data-label="Category"] {
+    overflow-wrap: anywhere;
   }
 }
 

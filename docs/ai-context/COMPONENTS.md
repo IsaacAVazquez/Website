@@ -2,7 +2,7 @@
 
 Current component ownership reference.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-26
 
 ---
 
@@ -15,7 +15,7 @@ Current component ownership reference.
 | `Catalog97ToolShell` | `src/components/catalog97/Catalog97ToolShell.tsx` | `Catalog97Shell` plus the build-note aside from `projectBuildNoteLinks` |
 | `Catalog97Header` | `src/components/catalog97/Catalog97Header.tsx` | Global nav built from `catalog97NavLinks` |
 | `Providers` | `src/components/Providers.tsx` | Root provider wrapper |
-| `FragmentLinkNavigation` | `src/components/navigation/FragmentLinkNavigation.tsx` | Mounted once by `Providers`. Follows same-page `#` links from the current address, so Firefox does not load the page again after a route rewrote its URL |
+| `FragmentLinkNavigation` | `src/components/navigation/FragmentLinkNavigation.tsx` | Mounted once by `Providers`. Follows same-page `#` links from the current address, so Firefox does not load the page again after a route rewrote its URL, and keeps the router's state on the entry it makes, so Back returns to the page |
 | `FragmentScrollOnLoad` | `src/components/navigation/FragmentScrollOnLoad.tsx` | Mounted once by `Providers`. Lands a fresh load on the element its URL fragment names and holds it there while the page settles, since React reveals a streamed route after the browser has looked the fragment up |
 | `RouteErrorBoundary` | `src/components/RouteErrorBoundary.tsx` | Shared error fallback rendered by the root `src/app/error.tsx` and by `src/app/global-error.tsx` |
 | `RouteLoadingState` | `src/components/RouteLoadingState.tsx` | The matching loading band, rendered by every `loading.tsx` outside the eight fantasy football routes, which use `FantasyLoadingState` |
@@ -101,10 +101,11 @@ Shared components for `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`, and
 - `LeaderLedger`
 - `SeedLadder` (in `SeedLadderPanel.tsx`)
 - `DetailDrawer`, which the golf route opens its player detail in as well
+- `DetailStatus`, the loading line and the Try again button inside the MLB, NBA, and NFL drawers, `ClubDrawer`, the Bay Area Transit departure board, and the schedules in `PersonalTeams`
 - `LeagueTableBoard`, with `ResultsTape`, `GoalsPulseStrip`, `SegmentedTabs`, and `PointsLadder` (in `PointsLadderChart.tsx`)
 - `ClubDrawer` and `DeferredClubDrawer`, the Premier League and La Liga club drawer, with `StatFascia` inside it
 - `InfoChip`
-- `CrestAvatar`
+- `CrestAvatar`, which loads ESPN's logos at three times their drawn size through `crestUrl`
 - `TeamResultPill`
 - `EmptyPanel`
 
@@ -200,7 +201,7 @@ These work with the generated fantasy snapshots (the redraft boards through `use
 
 ## UI primitives
 
-The React primitives still in use are `ModernButton`, `ThemeToggle` (loaded through `DeferredThemeToggle`), `AuthorBio`, and `ServerIcons`. Most UI is composed from the `catalog97.css` classes instead (`.c97-panel`, `.c97-chip`, `.c97-btn`, `.c97-table`), and `WarmCard`, `Heading`, `Paragraph`, `Badge`, `Chip`, `Kicker`, and `SectionIntro` were deleted on 2026-09-27.
+The React primitives still in use are `ModernButton`, `ThemeToggle` (loaded through `DeferredThemeToggle`), `AuthorBio`, `ConfirmRemove` (the two-press delete), and `ServerIcons`. Most UI is composed from the `catalog97.css` classes instead (`.c97-panel`, `.c97-chip`, `.c97-btn`, `.c97-table`), and `WarmCard`, `Heading`, `Paragraph`, `Badge`, `Chip`, `Kicker`, and `SectionIntro` were deleted on 2026-09-27.
 
 Shared primitive rules:
 

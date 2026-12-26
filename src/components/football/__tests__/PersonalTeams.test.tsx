@@ -116,6 +116,65 @@ it("keeps missing favorite teams visible and removable", () => {
   expect(localStorage.getItem("premier-league-favorite-teams-v1")).toBe("[]");
 });
 
+it("says which team it saved or removed outside the panel, and keeps focus on a control", async () => {
+  global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ upcomingFixtures: [] }) });
+  render(<PersonalTeams league="nba" season="2026" sourceAt="2026-10-23T12:00:00Z" teams={[team, { ...team, id: "2", name: "Zebras" }]} onOpen={jest.fn()} />);
+  const summary = screen.getByText("My teams and standings changes");
+  const status = screen.getAllByRole("status").at(-1) as HTMLElement;
+  const picker = screen.getByLabelText("Favorite team");
+  const press = (name: string) => {
+    const button = screen.getByRole("button", { name });
+    button.focus();
+    fireEvent.click(button);
+  };
+  // The panel closes with the last team, so a line inside it would go unread.
+  expect(status.closest("details")).toBeNull();
+  fireEvent.click(summary);
+
+  fireEvent.change(picker, { target: { value: "1" } });
+  press("Save favorite team");
+  expect(status).toHaveTextContent("Added Example to your favorites.");
+  expect(picker).toHaveFocus();
+  fireEvent.change(picker, { target: { value: "2" } });
+  press("Save favorite team");
+  expect(status).toHaveTextContent("Added Zebras to your favorites.");
+  await waitFor(() => expect(screen.getAllByText("No upcoming games are listed in this snapshot.")).toHaveLength(2));
+
+  press("Remove favorite Example");
+  expect(status).toHaveTextContent("Removed Example from your favorites.");
+  expect(screen.getByRole("button", { name: "Zebras" })).toHaveFocus();
+  press("Remove favorite Zebras");
+  expect(status).toHaveTextContent("Removed Zebras from your favorites.");
+  expect(summary).toHaveFocus();
+});
+
+it("says when a schedule is loading or has failed, and moves focus to the team once a retry works", async () => {
+  global.fetch = jest
+    .fn()
+    .mockResolvedValueOnce({ ok: false })
+    .mockResolvedValueOnce({ ok: false })
+    .mockResolvedValue({ ok: true, json: async () => ({ upcomingFixtures: [] }) });
+  writeBrowserStorageJson("nba-favorite-teams-v1", ["1"]);
+  render(<PersonalTeams league="nba" season="2026" sourceAt="2026-10-23T12:00:00Z" teams={[team]} onOpen={jest.fn()} />);
+  const status = screen.getByText("Loading published schedule…");
+  expect(status).toHaveAttribute("role", "status");
+  const retry = await screen.findByRole("button", { name: "Retry Example schedule" });
+  expect(status).toHaveTextContent("Schedule unavailable. Try again.");
+
+  // A second failure changes the line twice, so it is heard again, and the button keeps its focus.
+  act(() => retry.focus());
+  fireEvent.click(retry);
+  expect(status).toHaveTextContent("Loading published schedule…");
+  expect(retry).toHaveFocus();
+  await waitFor(() => expect(status).toHaveTextContent("Schedule unavailable. Try again."));
+  expect(retry).toHaveFocus();
+
+  fireEvent.click(retry);
+  await screen.findByText("No upcoming games are listed in this snapshot.");
+  expect(retry).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Example" })).toHaveFocus();
+});
+
 it("names a soccer league in words, prints all three record numbers, and formats the compared snapshot times", async () => {
   global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({ upcomingFixtures: [] }) });
   writeBrowserStorageJson("premier-league-favorite-teams-v1", ["1"]);
@@ -127,7 +186,19 @@ it("names a soccer league in words, prints all three record numbers, and formats
   expect(screen.getByRole("region", { name: "Premier League personal teams" })).toBeInTheDocument();
   expect(screen.getByText(/4-1-0 \(wins-losses-draws\)/)).toBeInTheDocument();
   expect(screen.getByText(/Comparing Oct 20, .+ with Oct 23, /)).toBeInTheDocument();
-  expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  for (const status of screen.getAllByRole("status")) expect(status).toBeEmptyDOMElement();
+});
+
+it("sorts the picker in English whatever language the browser runs in, as the server does", () => {
+  // Czech files "ch" after "h", which puts Charlotte behind Cleveland.
+  const native = String.prototype.localeCompare;
+  jest.spyOn(String.prototype, "localeCompare").mockImplementation(function (this: string, that: string, locales?: Intl.LocalesArgument) {
+    return native.call(this, that, locales ?? "cs");
+  });
+  const teams = [{ ...team, id: "2", name: "Cleveland Cavaliers" }, { ...team, name: "Charlotte Hornets" }];
+  render(<PersonalTeams league="nba" season="2026" sourceAt="2026-10-23T12:00:00Z" teams={teams} onOpen={jest.fn()} />);
+  const options = Array.from((screen.getByLabelText("Favorite team") as HTMLSelectElement).options).map((option) => option.text);
+  expect(options).toEqual(["Choose a team", "Charlotte Hornets", "Cleveland Cavaliers"]);
 });
 
 it("lists the picker by name and prints the download note only beside a download", async () => {

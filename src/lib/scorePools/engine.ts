@@ -11,24 +11,30 @@
 
 import { applyContextAdjustments, suggestContextFlags } from "./context";
 import { buildFieldPicks } from "./field";
-import { recommendPick } from "./leaderboard";
+import { assessConfidence, recommendPick } from "./leaderboard";
 import { devigMoneyline, devigTotals } from "./odds";
-import { evaluateCandidates } from "./optimizer";
+import { evaluateCandidate, evaluateCandidates } from "./optimizer";
 import {
   buildComparisonDistribution,
   calibrateDistribution,
+  outcomeOfScore,
 } from "./scorelineModel";
+import { sameScoreline } from "./scoring";
 import type {
   CalibrationTargets,
+  ComparisonDistribution,
+  ConfidenceLevel,
   ContextFlagKey,
   FixtureAnalysis,
   FixtureInput,
   MarketInputs,
   MovementSummary,
+  OutcomeProbabilities,
   PickRecommendation,
   PoolAnalysisConfig,
-  RankedPick,
+  Scoreline,
   ScorelineDistribution,
+  ScoringRules,
   StandingsTeam,
 } from "./types";
 
@@ -94,9 +100,12 @@ export function analyzeFixture(
       },
       calibrationConfig,
     );
-    distribution.diagnostics.notes.push(
-      `Context flags moved the expected total from ${marketCalibrated.expectedTotal.toFixed(2)} to ${distribution.expectedTotal.toFixed(2)}.`,
-    );
+    const from = marketCalibrated.expectedTotal.toFixed(2);
+    const to = distribution.expectedTotal.toFixed(2);
+    // A total already at the model's floor has nowhere to move.
+    if (from !== to) {
+      distribution.diagnostics.notes.push(`Context flags moved the expected total from ${from} to ${to}.`);
+    }
   } else {
     distribution = calibrateDistribution(context.targets, calibrationConfig);
   }
@@ -123,7 +132,15 @@ export function analyzeFixture(
     // stands in when no real picks are configured.
     pool.field.overrides && pool.field.overrides.length > 0 ? fieldPicks : undefined,
   );
-  recommendation.reason = buildReason(fixture, pool, distribution, recommendation, context.applied);
+  recommendation.reason = buildReason(
+    fixture,
+    pool,
+    probabilities,
+    distribution,
+    comparison,
+    recommendation,
+    context.applied,
+  );
 
   const locksAt = lockTimeFor(fixture.kickoff, pool.lockOffsetMinutes);
 
@@ -156,7 +173,10 @@ export function analyzeFixture(
 
 // ─── Reasons and recheck lists ───────────────────────────────────────────────
 
-function formatScore(pick: RankedPick): string {
+/** How far apart the two win chances can sit before a sentence stops calling the game close. */
+const CLOSE_GAP = 0.15;
+
+function formatScore(pick: { score: Scoreline }): string {
   return `${pick.score.home}-${pick.score.away}`;
 }
 
@@ -172,54 +192,102 @@ function flagWords(fixture: FixtureInput): Record<ContextFlagKey, string> {
   };
 }
 
+/** Expected points as the page prints them, so no sentence calls two equal figures different. */
+function printed(points: number): number {
+  return Number(points.toFixed(2));
+}
+
 function buildReason(
   fixture: FixtureInput,
   pool: PoolAnalysisConfig,
+  market: OutcomeProbabilities,
   distribution: ScorelineDistribution,
+  comparison: ComparisonDistribution,
   recommendation: PickRecommendation,
   appliedFlags: ContextFlagKey[],
 ): string {
   const { recommended, risk, fieldPicks, candidates } = recommendation;
-  const pickIsDraw = recommended.score.home === recommended.score.away;
+  const { rules, standing } = pool;
+  const outcome = outcomeOfScore(recommended.score);
   const fieldModal = fieldPicks[0];
-  const matchesField =
-    fieldModal &&
-    fieldModal.score.home === recommended.score.home &&
-    fieldModal.score.away === recommended.score.away;
+  const matchesField = fieldModal && sameScoreline(fieldModal.score, recommended.score);
   const epTop = candidates.reduce(
     (best, pick) => (pick.expectedPoints > best.expectedPoints ? pick : best),
     candidates[0],
   );
   const favorite =
     distribution.outcome.home >= distribution.outcome.away ? fixture.homeTeam : fixture.awayTeam;
+  const close = Math.abs(market.home - market.away) < CLOSE_GAP;
   const parts: string[] = [];
 
-  const epTopIsRecommended =
-    epTop.score.home === recommended.score.home && epTop.score.away === recommended.score.away;
+  // A tie at the top is still the top, and the sums carry float noise.
+  const epTopIsRecommended = recommended.expectedPoints >= epTop.expectedPoints - 1e-9;
+  // A level pick banks the difference points on every draw, unless the pool pays
+  // none or a shootout settles every level game.
+  const drawPays =
+    outcome === "draw" &&
+    epTopIsRecommended &&
+    comparison.outcome.draw > 0 &&
+    rules.correctDifference > 0 &&
+    rules.exact >= rules.correctDifference;
+  const bestWin = Math.max(
+    ...candidates.filter((pick) => outcomeOfScore(pick.score) !== "draw").map((pick) => pick.expectedPoints),
+  );
+  const ahead =
+    printed(epTop.expectedPoints) > printed(recommended.expectedPoints)
+      ? `Expected points has ${formatScore(epTop)} ahead`
+      : `Expected points has ${formatScore(epTop)} and ${formatScore(recommended)} level`;
 
-  if (pickIsDraw && pool.rules.basis === "ninetyMinutes" && fixture.knockout) {
+  if (drawPays && rules.basis === "ninetyMinutes" && fixture.knockout) {
     parts.push(
-      `This looks tight, and under 90-minute scoring a knockout that stays level through 90 pays the draw pick even when it's settled on penalties, so ${formatScore(recommended)} collects on every level scoreline.`,
+      `${close ? "This looks tight, and under" : "Under"} 90-minute scoring a knockout that stays level through 90 pays the draw pick even when it's settled on penalties, so ${formatScore(recommended)} collects on every level scoreline.`,
     );
-  } else if (pickIsDraw) {
+  } else if (
+    drawPays &&
+    close &&
+    distribution.expectedTotal < 3.05 &&
+    printed(recommended.expectedPoints) > printed(bestWin)
+  ) {
     parts.push(
       `The market has this close and the expected total is ${distribution.expectedTotal < 2.45 ? "low" : "moderate"}, so ${formatScore(recommended)} banks the difference points on every draw and edges the narrow ${favorite} picks on expected points.`,
     );
-  } else if (risk.derivedPosture === "protect" && !epTopIsRecommended) {
+  } else if (risk.derivedPosture === "protect" && !epTopIsRecommended && matchesField) {
+    const leads =
+      standing.nearestAbovePoints === null &&
+      standing.nearestBelowPoints !== null &&
+      standing.nearestBelowPoints < standing.myPoints;
     parts.push(
-      `Expected points has ${formatScore(epTop)} ahead, but you're protecting a lead, so staying with the field on ${formatScore(recommended)} keeps the gap variance down and lets the shared result cancel.`,
+      `${ahead}, but you're protecting ${leads ? "a lead" : "your place"}, so staying with the field on ${formatScore(recommended)} keeps the gap variance down and lets the shared result cancel.`,
     );
-  } else if (matchesField) {
+  } else if (matchesField && epTopIsRecommended) {
+    const winner =
+      outcome === "draw" ? "" : ` for ${outcome === "home" ? fixture.homeTeam : fixture.awayTeam}`;
+    // The grid on the page covers 90 minutes and the pool can score past that, so
+    // the likeliest score has to be the same one in both.
+    const { home, away } = recommended.score;
+    const isModal =
+      candidates.every((pick) => pick.pExact <= recommended.pExact) &&
+      distribution.grid.flat().every((p) => p <= distribution.grid[home][away]);
     parts.push(
-      `The best pick here is also the score the pool is most likely to pick. ${formatScore(recommended)} for ${favorite} is the modal score and the best expected points, so there's nothing to gain by diverging.`,
+      `The best pick here is also the score the pool is most likely to pick. ${formatScore(recommended)}${winner} ${isModal ? "is the modal score and" : "has"} the best expected points, so there's nothing to gain by diverging.`,
     );
-  } else if (risk.derivedPosture === "chase" && recommended.fieldShare <= 0.05) {
+  } else if (
+    standing.nearestAbovePoints !== null &&
+    standing.nearestAbovePoints > standing.myPoints &&
+    risk.derivedPosture === "chase" &&
+    recommended === recommendation.differentiator
+  ) {
     parts.push(
-      `You need to make ground and the field will mostly sit on ${fieldModal ? `${fieldModal.score.home}-${fieldModal.score.away}` : "the favorite"}, so ${formatScore(recommended)} is the quality differentiator since the model has it competitive on expected points with almost nobody on it.`,
+      `You need to make ground and ${formatScore(fieldModal)} is the score the field is most likely on, so ${formatScore(recommended)} is the quality differentiator since the model has it ${epTopIsRecommended ? "on top" : `within ${pool.risk.diffEpWindow} points of the top`} on expected points with almost nobody on it.`,
     );
-  } else {
+  } else if (epTopIsRecommended) {
     parts.push(
       `${formatScore(recommended)} comes out on top of the expected-points table against the whole scoreline distribution, not just the most likely single result.`,
+    );
+  } else {
+    // Only the variance term can put a pick past the top one, so the sign of k says which way.
+    parts.push(
+      `${ahead}, but your standing and risk approach favor ${formatScore(recommended)}, which swings the gap to your nearest rival ${risk.k > 0 ? "more" : "less"}.`,
     );
   }
 
@@ -231,9 +299,55 @@ function buildReason(
   }
 
   if (recommendation.confidence.level === "low") {
-    parts.push("It's a genuine coin flip, so treat the edge here as thin.");
+    parts.push(
+      close
+        ? "It's a genuine coin flip, so treat the edge here as thin."
+        : "Confidence is low here, so treat the edge as thin.",
+    );
   }
   return parts.join(" ");
+}
+
+/**
+ * What a pick the reader made is worth, how sure it is, and why. The
+ * recommendation's own figures describe the recommended score only, so any
+ * other score is priced here against the same distribution.
+ */
+export function readPick(
+  score: Scoreline,
+  analysis: FixtureAnalysis,
+  rules: ScoringRules,
+): { expectedPoints: number; confidence: ConfidenceLevel; reason: string } {
+  const { comparison, recommendation } = analysis;
+  const { recommended, confidence, reason, fieldExpectedPoints } = recommendation;
+  if (sameScoreline(score, recommended.score)) {
+    return { expectedPoints: recommended.expectedPoints, confidence: confidence.level, reason };
+  }
+
+  const own = evaluateCandidate(score, comparison, rules);
+  const outcome = outcomeOfScore(score);
+  // A pool that counts a shootout winner never scores a draw, so a level pick
+  // earns only when the game ends on that exact score.
+  const exactOnly = outcome === "draw" && comparison.outcome.draw === 0;
+  const chance = exactOnly
+    ? comparison.cells.reduce((sum, cell) => (sameScoreline(cell.score, score) ? sum + cell.probability : sum), 0)
+    : comparison.outcome[outcome];
+  const event = exactOnly
+    ? `the game ending ${formatScore(own)}`
+    : outcome === "draw"
+      ? "a draw"
+      : `${outcome === "home" ? analysis.homeTeam : analysis.awayTeam} winning`;
+  const share = chance < 0.01 ? "under 1" : String(Math.round(chance * 100));
+  const theirs = `${recommended.expectedPoints.toFixed(2)} for the recommended ${formatScore(recommended)}`;
+  const against =
+    printed(own.expectedPoints) > printed(recommended.expectedPoints)
+      ? `, more than the ${theirs}, which your standing and risk approach favor`
+      : ` against ${theirs}`;
+  return {
+    expectedPoints: own.expectedPoints,
+    confidence: assessConfidence(own.pExact, chance, own.expectedPoints - fieldExpectedPoints).level,
+    reason: `This is your own pick. The model has ${event} ${share}% of the time, and ${formatScore(own)} is worth ${own.expectedPoints.toFixed(2)} expected points${against}.`,
+  };
 }
 
 function buildRecheckList(
@@ -280,7 +394,7 @@ function buildRecheckList(
   }
   if (!distribution.diagnostics.converged) {
     recheck.push(
-      "Calibration couldn't match every market number exactly; the diagnostics show what gave.",
+      "Calibration couldn't match every market number exactly; the notes under the scoreline distribution show what gave.",
     );
   }
   return recheck;

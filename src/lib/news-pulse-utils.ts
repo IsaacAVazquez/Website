@@ -108,11 +108,11 @@ const TOPIC_FILLER_WORDS = new Set([
   ...Array.from(OUTLET_FILLER_WORDS),
 ]);
 
-function normalizeToken(rawToken: string): string {
-  let token = rawToken.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, "");
-  if (!token) return "";
+/** Cut before the words are split: a verb with "n't" on it, and the link the Guardian ends a summary with. */
+const FILLER_PHRASES = /\b[a-z]+n['’]t\b|\bcontinue reading\W*$/g;
 
-  if (token.endsWith("'s")) token = token.slice(0, -2);
+function normalizeToken(word: string): string {
+  let token = word;
   if (token.length > 5 && token.endsWith("ies")) {
     token = `${token.slice(0, -3)}y`;
   } else if (
@@ -132,16 +132,17 @@ function normalizeToken(rawToken: string): string {
   return token;
 }
 
-function tokenize(text: string, extraStopWords?: Set<string>): string[] {
+/** Each word as the outlet spelled it, beside the shortened form that matches it to its other spellings. */
+function tokenize(text: string, extraStopWords?: Set<string>): { word: string; token: string }[] {
   return text
     .toLowerCase()
-    .split(/[^a-z0-9]+/g)
-    .map(normalizeToken)
-    .filter((token) => {
+    .replace(FILLER_PHRASES, " ")
+    .split(/[^\p{L}\p{N}]+/u)
+    .map((word) => ({ word, token: normalizeToken(word) }))
+    .filter(({ word, token }) => {
       if (token.length < 4) return false;
-      if (STOP_WORDS.has(token)) return false;
-      if (extraStopWords?.has(token)) return false;
-      return true;
+      // Both forms, since a listed word such as "morning" is no longer itself once it is shortened.
+      return ![word, token].some((form) => STOP_WORDS.has(form) || extraStopWords?.has(form));
     });
 }
 
@@ -202,26 +203,35 @@ export function extractTopics(
   articles: NewsArticle[],
   maxTopics = 12,
 ): TopicCluster[] {
-  const frequency = new Map<string, { count: number; sources: Partial<Record<NewsFeedId, number>> }>();
+  const frequency = new Map<
+    string,
+    { count: number; sources: Partial<Record<NewsFeedId, number>>; spellings: Map<string, number> }
+  >();
 
   for (const article of articles) {
     const seen = new Set<string>();
-    for (const token of tokenize(`${article.title} ${article.description}`, TOPIC_FILLER_WORDS)) {
+    for (const { word, token } of tokenize(`${article.title} ${article.description}`, TOPIC_FILLER_WORDS)) {
+      const entry = frequency.get(token) ?? { count: 0, sources: {}, spellings: new Map<string, number>() };
+      frequency.set(token, entry);
+      entry.spellings.set(word, (entry.spellings.get(word) ?? 0) + 1);
       if (seen.has(token)) continue;
       seen.add(token);
 
-      const entry = frequency.get(token) ?? { count: 0, sources: {} };
       entry.count++;
       entry.sources[article.source] = (entry.sources[article.source] ?? 0) + 1;
-      frequency.set(token, entry);
     }
   }
 
-  return Array.from(frequency.entries())
-    .filter(([, value]) => value.count >= 3 && Object.keys(value.sources).length >= 2)
-    .sort((left, right) => right[1].count - left[1].count)
+  return Array.from(frequency.values())
+    .filter((value) => value.count >= 3 && Object.keys(value.sources).length >= 2)
+    .sort((left, right) => right.count - left.count)
     .slice(0, maxTopics)
-    .map(([topic, value]) => ({ topic, count: value.count, sources: value.sources }));
+    .map(({ count, sources, spellings }) => ({
+      // The shortened form can be no word at all ("christma"), so the topic prints in the spelling used most.
+      topic: Array.from(spellings).reduce((most, next) => (next[1] > most[1] ? next : most))[0],
+      count,
+      sources,
+    }));
 }
 
 export function calculateReadingLevel(text: string): ReadabilityResult {
@@ -253,7 +263,9 @@ export function clusterArticlesByStory(
 ): StoryCluster[] {
   const fingerprints = articles.map((article) => ({
     article,
-    tokens: new Set(tokenize(`${article.title} ${article.description}`, TOPIC_FILLER_WORDS)),
+    tokens: new Set(
+      tokenize(`${article.title} ${article.description}`, TOPIC_FILLER_WORDS).map(({ token }) => token),
+    ),
   }));
 
   const rawClusters: Array<{

@@ -124,3 +124,5 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - A waiver target can't be marked available from the list (3b-C-005, my call)
+
+Settled on 2026-12-24 by the site audit fixes. Removing a saved player takes two presses, and the note over the list and the method under it take the kit's 62ch measure. Both come from what the route shares with the weekly board.

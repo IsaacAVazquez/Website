@@ -27,6 +27,8 @@ B612 is the one added typeface, on this route only. Airbus commissioned it for c
 
 The page opens on a sample log of real DOT flights, so the map isn't empty, and says so in one line. The sample goes away with the first saved flight and never saves itself.
 
+Settled 2026-12-24. Each result prints beside the control it came from, so a removed flight leaves its Undo in its own place in the list. Rows off screen are skipped with `content-visibility`, which clips a row to its own box, so `overflow-clip-margin` gives the focus ring its 6px and a browser without that property draws every row. Turning the skipping off only while a row had focus lost the first mouse click on that row in Safari's engine. A long plane name wraps on a phone, and no row cuts it off. A touched route's note stays on the map after the finger lifts, until the next touch, and the line about the log being saved here goes when the browser refuses to save it. On paper the map is a 380px band. The drawing is made again at 650 by 380 just before the print, so the airport codes stay readable, and the past flights leave off their Add to log column.
+
 ## Cut, and not to be restored
 
 A hero sheet, stat tiles over the map, a card around each flight, a boarding pass graphic, an animated plane on a saved route, and any gate, terminal, or alert, since no free source carries them.

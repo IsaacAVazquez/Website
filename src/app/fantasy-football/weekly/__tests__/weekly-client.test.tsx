@@ -6,7 +6,7 @@ import {
   FANTASY_WEEKLY_STARTABLE_DEPTH,
   getFantasyWeeklyWaiverCandidates,
 } from "@/lib/fantasyWeeklySnapshot";
-import { getSnapshotStalenessLabel } from "@/lib/fantasyUtils";
+import { formatUpdatedAt, getSnapshotStalenessLabel } from "@/lib/fantasyUtils";
 
 const mockReplace = jest.fn();
 const mockUseFantasyWeeklySnapshot = jest.fn();
@@ -199,6 +199,21 @@ describe("WeeklyBoardClient rankings view", () => {
     expect(screen.queryByRole("button", { name: /Load more/ })).not.toBeInTheDocument();
   });
 
+  it("moves focus to the first player Load more added", () => {
+    renderClient("rankings");
+    const depth = FANTASY_WEEKLY_STARTABLE_DEPTH.flex;
+    const more = screen.getByRole("button", { name: /Load more/ });
+    more.focus();
+
+    fireEvent.click(more);
+
+    // That press loaded the last of the board, so the button is gone.
+    expect(screen.queryByRole("button", { name: /Load more/ })).not.toBeInTheDocument();
+    const added = screen.getByText(`Flex Player ${depth + 1}`).closest("li");
+    expect(added).toHaveAttribute("tabindex", "-1");
+    expect(document.activeElement).toBe(added);
+  });
+
   it("offers a single control that shows the whole board", () => {
     renderClient("rankings");
     fireEvent.click(screen.getByRole("button", { name: `Show all ${FLEX_COUNT}` }));
@@ -345,6 +360,17 @@ describe("WeeklyBoardClient rankings view", () => {
     );
   });
 
+  it("moves focus to the count line after Show all players unmounts itself", () => {
+    renderClient("rankings");
+    fireEvent.change(screen.getByLabelText("Search"), { target: { value: "nobody by this name" } });
+    const showAll = screen.getByRole("button", { name: "Show all players" });
+    showAll.focus();
+    fireEvent.click(showAll);
+
+    expect(showAll).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(screen.getByRole("status"));
+  });
+
   it("draws the board in tiers the way the draft board does, at every width", () => {
     for (const wide of [true, false]) {
       tableLayout = wide;
@@ -433,7 +459,7 @@ describe("WeeklyBoardClient with a server seed", () => {
     expect(screen.queryByText("Loading the weekly board.")).not.toBeInTheDocument();
   });
 
-  it("server-renders the rows with a UTC stamp, since the visitor's timezone is unknown there", () => {
+  it("server-renders the rows with the stamp the browser keeps", () => {
     mockUseFantasyWeeklySnapshot.mockReturnValue({
       snapshot: buildSnapshot(),
       notPublished: false,
@@ -445,14 +471,8 @@ describe("WeeklyBoardClient with a server seed", () => {
     const html = renderToString(
       <WeeklyBoardClient initialState={{ scoring: "ppr", board: "flex" }} view="rankings" />,
     ).replace(/<!-- -->/g, "");
-    const utcStamp = new Intl.DateTimeFormat("en-US", {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone: "UTC",
-    }).format(new Date(FRESH_AS_OF));
-
     expect(html).toContain("Flex Player 1<");
-    expect(html).toContain(`Source updated ${utcStamp} UTC`);
+    expect(html).toContain(`Source updated ${formatUpdatedAt(FRESH_AS_OF)}`);
   });
 });
 

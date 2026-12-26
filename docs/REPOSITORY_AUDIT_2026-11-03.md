@@ -333,7 +333,7 @@ The visible kicker in [privacy/page.tsx](../src/app/privacy/page.tsx#L73) reads 
 
 ### P2. Read the stacking and easing tokens in the easter egg module
 
-[Catalog97EasterEggs.module.css](../src/components/catalog97/Catalog97EasterEggs.module.css#L117) fixes the toast region at `z-index: 60`, the proof marks at 70, and the safelight at 55 as literals, while STYLING.md's stacking table and DESIGN_CHECKLIST.md say every overlay reads its `--c97-z-*` token, and the toast is in fact parked at the drawer level, 60, where the toast level is 55. The same module's drift transitions and one shot animations use `ease-in-out` and `ease-out`, and the stamp press passes `ease-out` to the Web Animations call, where the checklist's motion rule names `var(--c97-ease)` with looping keyframes and the arcade as the only exceptions. A grep found these keywords nowhere else in the frame's stylesheets.
+`Catalog97EasterEggs.module.css` (part of `catalog97.css` since 2026-12-24) fixes the toast region at `z-index: 60`, the proof marks at 70, and the safelight at 55 as literals, while STYLING.md's stacking table and DESIGN_CHECKLIST.md say every overlay reads its `--c97-z-*` token, and the toast is in fact parked at the drawer level, 60, where the toast level is 55. The same module's drift transitions and one shot animations use `ease-in-out` and `ease-out`, and the stamp press passes `ease-out` to the Web Animations call, where the checklist's motion rule names `var(--c97-ease)` with looping keyframes and the arcade as the only exceptions. A grep found these keywords nowhere else in the frame's stylesheets.
 
 ### The smaller page findings
 

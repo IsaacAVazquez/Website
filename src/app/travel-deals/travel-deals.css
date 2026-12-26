@@ -31,17 +31,21 @@
   font-family: var(--c97-font-body);
 }
 
-.dark .td-root {
-  --td-paper: #11151d;
-  --td-field: #1c2230;
-  --td-ink: #ebeef3;
-  --td-ink-2: #a9b2c3;
-  --td-orange: #ff9b6a;
-  --td-rule: rgba(235, 238, 243, 0.16);
-  --td-rule-strong: #ebeef3;
+/* The dark palette is for a screen. Paper is white in both themes, and a browser darkens a page's
+   text for it but not the labels in a drawing. */
+@media screen {
+  .dark .td-root {
+    --td-paper: #11151d;
+    --td-field: #1c2230;
+    --td-ink: #ebeef3;
+    --td-ink-2: #a9b2c3;
+    --td-orange: #ff9b6a;
+    --td-rule: rgba(235, 238, 243, 0.16);
+    --td-rule-strong: #ebeef3;
 
-  --c97-positive: #8fd19e;
-  --c97-negative: #f2a49b;
+    --c97-positive: #8fd19e;
+    --c97-negative: #f2a49b;
+  }
 }
 
 /* The frame's base layer puts the body face on headings and a measure and margin on paragraphs and lists. */
@@ -95,6 +99,11 @@
   color: var(--td-ink-2);
 }
 
+/* This line repeats a quote's name as it was typed, which can be one long word. */
+.td-root .project-workflow > [role="status"] {
+  overflow-wrap: anywhere;
+}
+
 .td-count {
   font-family: var(--c97-font-mono);
   font-size: var(--c97-fs-small);
@@ -111,7 +120,7 @@
   align-items: start;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .td-calc {
     grid-template-columns: minmax(18rem, 22rem) minmax(0, 1fr);
     grid-template-areas: "inputs result" "more result";
@@ -234,7 +243,7 @@
   border-top: 1px solid var(--td-rule);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .td-row {
     grid-template-columns: 10rem minmax(0, 1fr);
     gap: var(--c97-sp-3);
@@ -267,12 +276,13 @@
   width: 100%;
 }
 
-/* Row headers, so the borrowed sticky header rule comes off them. */
+/* The budget lines are labels, so they take the type a column header has. */
 .td-table th {
-  position: static;
-  background: none;
+  font-size: var(--c97-fs-label);
   font-weight: 400;
-  text-align: left;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c97-label);
 }
 
 .td-table td[data-align="end"] {
@@ -286,7 +296,7 @@
 }
 
 /* Under 360px the three columns outgrow the row at the shared padding, so the cells give some up. */
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 22.4375em) {
   .td-root .td-table th,
   .td-root .td-table td {
     padding-inline: var(--c97-sp-1);
@@ -298,6 +308,18 @@
 
   .td-root .td-table td:last-child {
     padding-inline-end: 0;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The table keeps its words whole and scrolls. */
+@media screen and (max-width: 19.99em) {
+  .td-table td:last-child {
+    overflow-wrap: break-word;
+  }
+
+  .td-root :has(> .td-table) {
+    position: relative;
+    overflow-x: auto;
   }
 }
 
@@ -340,7 +362,7 @@
 /* At phone width the SVG scales to roughly a third, so its type is set larger
  * in viewBox units, and the sweet-spot day labels drop since the shaded band
  * and the booking row already carry that number. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .td-fare-wide {
     display: none;
   }
@@ -397,7 +419,7 @@
   border-bottom: 1px solid var(--td-rule);
 }
 
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .td-tactic {
     grid-template-columns: minmax(0, 1fr);
     gap: 0;
@@ -501,5 +523,22 @@
   .td-apply,
   .td-more-tactics {
     display: none;
+  }
+
+  .td-calc {
+    display: block;
+  }
+
+  .td-calc > * + * {
+    margin-top: var(--c97-sp-4);
+  }
+
+  .td-tools {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .td-tools li {
+    flex: 1 1 16rem;
   }
 }

@@ -2,7 +2,7 @@
 
 Reference for the SEO architecture in this Next.js 16 App Router project.
 
-**Last updated:** 2026-12-22
+**Last updated:** 2026-12-25
 
 ---
 
@@ -252,7 +252,7 @@ The root layout provides the baseline for every page:
 
 - Default metadata: `constructMetadata()` with no args gives the title template, site description, and global OG image, and no canonical
 - Title template: `"%s | Isaac Vazquez"`. It applies only where a page's metadata sets a plain string title, such as `/back-room/[discovery]` and the not-found branches of the two writing routes, since `constructMetadata({ title })` returns an absolute title with the site name already added.
-- `viewport` export: `width=device-width`, initial scale 1, `viewport-fit=cover` for notched devices, `theme-color` `#f1ebdf` in light mode and `#14100c` in dark mode, and `color-scheme` `light dark`. These moved from `<head>` tags into Next's viewport API on 2026-10-01.
+- `viewport` export: `width=device-width`, initial scale 1, `viewport-fit=cover` for notched devices, `theme-color` `#f1ebdf` in light mode and `#14100c` in dark mode, and `color-scheme` `light dark`. These moved from `<head>` tags into Next's viewport API on 2026-10-01. Since 2026-12-24 `src/lib/theme.ts` puts one more `theme-color` tag ahead of that pair, in the colour of the theme the site is showing, since a saved theme can differ from the system's.
 - `<head>` extras (not handled by the Metadata API):
   - PWA: `mobile-web-app-capable`, `apple-mobile-web-app-capable`, status bar style, app title, and `application-name`
   - `format-detection` with telephone, date, email, and address detection off, which repeats the three settings in `constructMetadata`'s `formatDetection` and adds dates
@@ -344,18 +344,18 @@ Status of metadata and structured data for the routes listed below. The table do
 
 | Page | Metadata | ogType | canonicalUrl | dateModified | Structured Data | Breadcrumbs | Status |
 |---|---|---|---|---|---|---|---|
-| `/` | `constructMetadata` | website | `/` | 2026-10-21 | Person, WebSite | N/A (root) | OK |
+| `/` | `constructMetadata` | website | `/` | 2026-12-25 | Person, WebSite | N/A (root) | OK |
 | `/about` | `constructMetadata` | website | `/about` | 2026-10-19 | Breadcrumb, ProfilePage, FAQ | Yes | OK |
 | `/contact` | `constructMetadata` | website | `/contact` | 2026-10-19 | BreadcrumbList, ContactPage | Yes | OK |
 | `/resume` | `constructMetadata` | website | `/resume` | 2026-10-19 | BreadcrumbList, ProfilePage | Yes | OK |
-| `/portfolio` | `constructMetadata` | website | `/portfolio` | 2026-10-19 | BreadcrumbList, ItemList | Yes | OK |
+| `/portfolio` | `constructMetadata` | website | `/portfolio` | 2026-12-11 | BreadcrumbList, ItemList | Yes | OK |
 | `/portfolio/[slug]` | None | None | None | None | None | None | OK; a redirect stub since 2026-10-02, every case study slug answers 308 to its live tool and any other slug is a 404, and the home and portfolio cards link to the tool directly |
 | `/writing` | `generateMetadata` | website | `/writing` | the later of 2026-09-28 and the newest post's `updatedAt` or `publishedAt` | BreadcrumbList, ItemList | Yes | OK |
 | `/writing/[slug]` | `generateMetadata` | article | full URL | post dates | Breadcrumb, Article | Yes | OK |
 | `/writing/topics/[topic]` | `generateMetadata` | website | relative | newest post's `updatedAt` or `publishedAt` | BreadcrumbList, ItemList | Yes | OK |
 | `/investments` | `constructMetadata` | website | `/investments` | snapshot date | BreadcrumbList, SoftwareApplication | Yes | OK |
 | `/accessibility` | `constructMetadata` | website | `/accessibility` | 2026-10-26 | WebPage, BreadcrumbList | Yes | OK |
-| `/privacy` | `constructMetadata` | website | `/privacy` | 2026-11-16 | WebPage, BreadcrumbList | Yes | OK |
+| `/privacy` | `constructMetadata` | website | `/privacy` | 2026-12-25 | WebPage, BreadcrumbList | Yes | OK |
 | `/search` | `constructMetadata` | website | `/search` | 2026-10-26 | None | None | OK, `noIndex` |
 | `/fantasy-football` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SportsApp, FAQ | Yes | OK; the first page of rankings rows is server-rendered from the committed snapshot, so non-JS crawlers see real players |
 | `/fantasy-football/draft-tracker` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SoftwareApplication | Yes | OK |
@@ -366,12 +366,12 @@ Status of metadata and structured data for the routes listed below. The table do
 | `/score-pools/settings` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, WebPage | Yes | OK, `noIndex` |
 | `/premier-league` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SportsApp | Yes | OK |
 | `/la-liga` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SportsApp | Yes | OK |
-| `/news-pulse` | `constructMetadata` | website | relative | 2026-11-03 | BreadcrumbList, SoftwareApp | Yes | OK |
-| `/march-madness-2026` | `constructMetadata` | website | relative | 2026-11-23 | BreadcrumbList, Article, FAQ, SportsApp | Yes | OK |
+| `/news-pulse` | `constructMetadata` | website | relative | 2026-12-25 | BreadcrumbList, SoftwareApp | Yes | OK |
+| `/march-madness-2026` | `constructMetadata` | website | relative | 2026-12-11 | BreadcrumbList, Article, FAQ, SportsApp | Yes | OK |
 | `/spacex-mission-control` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SoftwareApp | Yes | OK |
 | `/polling-aggregator` | `constructMetadata` | website | relative | snapshot date | BreadcrumbList, SoftwareApp | Yes | OK |
-| `/fintech-tools/budget-planner` | `constructMetadata` | website | relative | 2026-11-03 | BreadcrumbList, SoftwareApp | Yes | OK |
-| `/fintech-tools/interchange-iq` | `constructMetadata` | website | relative | 2026-10-22, the date of the processor rates | BreadcrumbList, SoftwareApplication | Yes | OK |
+| `/fintech-tools/budget-planner` | `constructMetadata` | website | relative | 2026-12-11 | BreadcrumbList, SoftwareApp | Yes | OK |
+| `/fintech-tools/interchange-iq` | `constructMetadata` | website | relative | the later of 2026-12-11 and the processor rates' date | BreadcrumbList, SoftwareApplication | Yes | OK |
 
 ### Gaps to address
 

@@ -2,8 +2,10 @@
 
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
 import { useRentVsBuy } from "@/hooks/useRentVsBuy";
+import { StorageNotice } from "@/components/StorageNotice";
 import { RentScenarios } from "./RentScenarios";
 import { useLocalStoragePersistenceStatus } from "@/hooks/useLocalStorageString";
+import { isSecondPress } from "@/lib/doublePress";
 import { RENT_VS_BUY_BOUNDS, RENT_VS_BUY_STORAGE_KEY } from "@/lib/rentVsBuy/persistence";
 import type { RentVsBuyInput, RentVsBuyResult } from "@/lib/rentVsBuy/types";
 import { formatCompactCurrency, formatCurrency } from "@/lib/retirement/format";
@@ -180,7 +182,8 @@ function NumberField({
         <input
           id={id}
           type="number"
-          inputMode="decimal"
+          // An iPhone's decimal keypad has no minus key, so a field that takes a negative asks for none.
+          inputMode={min < 0 ? undefined : "decimal"}
           min={min}
           max={max}
           step={step}
@@ -229,6 +232,13 @@ export function RentVsBuyClient() {
   const resetButtonRef = useRef<HTMLButtonElement>(null);
   const ids = useId();
 
+  // Another tab's save closes the question and takes Cancel away with the focus on it.
+  useEffect(() => {
+    if (armedFor && !confirmReset && document.activeElement === document.body) {
+      resetButtonRef.current?.focus({ preventScroll: true });
+    }
+  }, [armedFor, confirmReset]);
+
   // A printed scenario needs every input on it, so the closed groups open for
   // the print and close again afterwards, including after a cancelled print.
   useEffect(() => {
@@ -275,19 +285,20 @@ export function RentVsBuyClient() {
           <section className="rvb-inputs" aria-labelledby={`${ids}-numbers`}>
             <div className="rvb-section-head">
               <h2 id={`${ids}-numbers`}>Your numbers</h2>
-              {/* Reset asks first, as the budget planner's Reset month does. One button asks
-                  and then confirms, so focus stays on it, and Cancel hands focus back. */}
+              {/* Reset asks first, as the budget planner's Reset month does. Asking moves focus
+                  to Cancel, so a second Enter can't confirm, and Cancel hands it back. */}
               <span className="rvb-reset-group">
                 <button
                   ref={resetButtonRef}
                   type="button"
                   className="rvb-reset"
-                  onClick={() => {
-                    if (confirmReset) {
+                  onClick={(event) => {
+                    if (!confirmReset) setArmedFor(input);
+                    else if (!isSecondPress(event)) {
                       reset();
                       setResetKey((current) => current + 1);
+                      setArmedFor(null);
                     }
-                    setArmedFor(confirmReset ? null : input);
                   }}
                 >
                   {confirmReset ? "Reset all inputs?" : "Reset"}
@@ -295,8 +306,11 @@ export function RentVsBuyClient() {
                 {confirmReset ? (
                   <button
                     type="button"
+                    autoFocus
                     className="rvb-reset"
-                    onClick={() => {
+                    onClick={(event) => {
+                      // The second half of a double click on Reset lands here once the question is up.
+                      if (isSecondPress(event)) return;
                       setArmedFor(null);
                       resetButtonRef.current?.focus();
                     }}
@@ -442,13 +456,12 @@ export function RentVsBuyClient() {
               </Fragment>
             </details>
 
-            {persistenceStatus === "memory-only" ? (
-              <p role="status" className="rvb-storage">
-                Browser storage is unavailable, so changes last only while this tab is open.
-              </p>
-            ) : (
+            {persistenceStatus === "memory-only" ? null : (
               <p className="rvb-storage">Saved in your browser. No account, no server.</p>
             )}
+            <StorageNotice status={persistenceStatus} className="rvb-storage">
+              Browser storage is unavailable, so changes last only while this tab is open.
+            </StorageNotice>
           </section>
         </div>
         <RentScenarios input={input} onLoad={next => { setInput(next); setResetKey(current => current + 1); }} />

@@ -1216,6 +1216,81 @@ describe("FantasyFootballClient", () => {
     expect(screen.getByText("Christian McCaffrey")).toBeVisible();
   });
 
+  it("drops the delayed URL write of a search that is cleared as the write comes due", () => {
+    mockSnapshot({
+      players: [makePlayer({ id: "rb-1", name: "Christian McCaffrey" })],
+    });
+    renderClient();
+
+    fireEvent.change(screen.getByRole("textbox", { name: "Search the current rankings board" }), {
+      target: { value: "nobody" },
+    });
+    act(() => {
+      jest.advanceTimersByTime(200);
+      fireEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    });
+
+    expect(mockReplace).not.toHaveBeenCalledWith(expect.stringContaining("q=nobody"), expect.anything());
+  });
+
+  it("keeps letters typed before its own search reaches the address, and takes the search Back brings", () => {
+    mockSnapshot({
+      players: [makePlayer({ id: "rb-1", name: "Christian McCaffrey" })],
+    });
+    const element = () => (
+      <FantasyFootballClient
+        initialState={{ position: "rb", scoring: "ppr", ranking: "consensus", teams: 12, query: "" }}
+      />
+    );
+    const { rerender } = render(element());
+    const addressBecomes = (query: string) => {
+      currentSearchParams = new URLSearchParams(`position=rb&scoring=ppr&q=${query}`);
+      rerender(element());
+    };
+    const pause = () => act(() => { jest.advanceTimersByTime(200); });
+
+    const input = screen.getByRole("textbox", { name: "Search the current rankings board" });
+    fireEvent.change(input, { target: { value: "ch" } });
+    pause();
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringContaining("q=ch"), expect.anything());
+    fireEvent.change(input, { target: { value: "chri" } });
+    addressBecomes("ch");
+    expect(input).toHaveValue("chri");
+    pause();
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringContaining("q=chri"), expect.anything());
+    addressBecomes("chri");
+
+    mockReplace.mockClear();
+    addressBecomes("cmc");
+    pause();
+    expect(input).toHaveValue("cmc");
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("keeps a press that is on its way, and takes the address's search when a link drops a write", () => {
+    mockSnapshot({
+      players: [makePlayer({ id: "rb-1", name: "Christian McCaffrey" })],
+    });
+    const element = () => (
+      <FantasyFootballClient
+        initialState={{ position: "rb", scoring: "ppr", ranking: "consensus", teams: 12, query: "" }}
+      />
+    );
+    const { rerender } = render(element());
+    const input = screen.getByRole("textbox", { name: "Search the current rankings board" });
+
+    // The address still says PPR when the search is written.
+    fireEvent.click(screen.getAllByRole("button", { name: "Half PPR" })[0]);
+    fireEvent.change(input, { target: { value: "chase" } });
+    act(() => { jest.advanceTimersByTime(200); });
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringMatching(/scoring=half_ppr.*q=chase/), expect.anything());
+
+    // The link's address holds no search, the same as the one before it.
+    currentSearchParams = new URLSearchParams("position=rb&scoring=ppr");
+    rerender(element());
+    expect(input).toHaveValue("");
+  });
+
   it("bounds the initial rankings render and reveals the next window on demand", () => {
     mockSnapshot({
       players: Array.from({ length: 45 }, (_, index) =>
@@ -1264,6 +1339,9 @@ describe("FantasyFootballClient", () => {
     // Loading the rest of the tier moves nothing that was already drawn.
     expect(screen.getByRole("img", { name: "Expert rank range 1 to 5" }).getAttribute("style")).toBe(drawnBeforeLoad);
     expect(tier.querySelectorAll(".ffb-rk-scale > span")).toHaveLength(5);
+    // The last press took the button, so focus is on the first player it added and not on the page.
+    expect(document.activeElement).toHaveClass("ffb-row-open");
+    expect(document.activeElement).toHaveAccessibleName(/Player 41/);
   });
 
   it("offers an in-place retry when rankings fail to load", () => {

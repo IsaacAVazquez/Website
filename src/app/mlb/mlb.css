@@ -32,13 +32,15 @@
 
 .mlb-boards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  /* 485px is what the longest club name, its mark, and the figures need. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 30.3125rem), 1fr));
   gap: var(--c97-sp-4) var(--c97-sp-5);
 }
 
 /* All six divisions split by league the way a ballpark's board does, the AL
- * down the left and the NL down the right, since the divisions come AL first. */
-@media screen and (min-width: 1000px) {
+ * down the left and the NL down the right, since the divisions come AL first.
+ * The page is 1180px wide before both columns hold a whole club name. */
+@media screen and (min-width: 73.75em) {
   .mlb-boards[data-count="6"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(3, auto);
@@ -83,33 +85,35 @@
   text-decoration: none;
 }
 
-.mlb-table td {
+.mlb-table td,
+.mlb-table tbody th {
   padding: 0 var(--c97-sp-1);
   border-bottom: 1px solid var(--sb-rule);
   white-space: nowrap;
 }
 
-.mlb-table tbody tr:hover td {
+/* The club names its row, and prints like the other cells. */
+.mlb-table tbody th {
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+.mlb-table tbody tr:hover :is(td, th) {
   background: rgba(244, 238, 219, 0.05);
 }
 
-.mlb-table tr[data-selected] td {
+.mlb-table tr[data-selected] :is(td, th) {
   background: rgba(244, 238, 219, 0.1);
 }
 
 /* The wild card races draw their line under the third slot. */
-.mlb-table tr[data-line] td {
+.mlb-table tr[data-line] :is(td, th) {
   border-bottom: 2px dashed var(--mlb-lamp);
 }
 
 .mlb-col-team {
   width: 100%;
   max-width: 0;
-  padding-left: 0;
-}
-
-.mlb-table th.mlb-col-team {
-  padding-left: 0;
 }
 
 .mlb-num {
@@ -204,18 +208,30 @@
   background: var(--mlb-lamp);
 }
 
+/* Forced colours paint over every fill, and a win is told from a loss by its fill alone. */
+@media (forced-colors: active) {
+  .mlb-square[data-square="W"] {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: CanvasText;
+  }
+}
+
 .mlb-col-streak {
   width: 3.25rem;
 }
 
-/* A phone's column is 288 to 398px, and a printed column about as narrow, so
- * the club name gives way to the code and the row tightens until the code,
- * its mark, and the four figures fit without clipping. */
-@media print, screen and (max-width: 479px) {
+/* Under 540px, and in a printed column, a club name does not fit whole beside its mark and the four figures, so the code stands for it. */
+@media print, screen and (max-width: 33.6875em) {
   .mlb-name {
     display: none;
   }
+}
 
+/* A phone's column is 288 to 398px, and a printed column about as narrow, so
+ * the row tightens until the code, its mark, and the four figures fit without
+ * clipping. */
+@media print, screen and (max-width: 29.9375em) {
   .mlb-table {
     font-size: 0.875rem;
   }
@@ -245,6 +261,7 @@
   }
 
   .mlb-table td,
+  .mlb-table tbody th,
   .mlb-table thead th {
     padding-inline: 3px;
   }
@@ -269,11 +286,33 @@
 }
 
 /* At 320px even the short marks do not fit beside the code, so they sit under it inside the same 44px row. */
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 22.4375em) {
   .mlb-team {
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     gap: 0;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The cells hold one line each. */
+@media screen and (max-width: 19.99em) {
+  .mlb-table {
+    font-size: 0.6875rem;
+  }
+
+  /* A code keeps its width, and a table wider than its column scrolls in its own box. */
+  .mlb-division {
+    overflow-x: auto;
+  }
+
+  .mlb-col-team {
+    max-width: none;
+  }
+
+  .mlb-mark {
+    padding: 0 1px;
+    font-size: 0.4375rem;
+    letter-spacing: 0;
   }
 }

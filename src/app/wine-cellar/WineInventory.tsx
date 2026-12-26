@@ -9,14 +9,19 @@ import {
   WINE_INVENTORY_KEY,
   type InventoryBottle,
 } from "@/lib/wineInventory";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove, focusNeighbour } from "@/components/ui/ConfirmRemove";
 import { prefixedId } from "@/lib/utils";
 import { WINE_TYPES, WINE_TYPE_LABELS } from "@/lib/wineCellar";
 import type { WineType } from "@/types/wine";
 
 export function WineInventory({
   onOpen,
+  say,
 }: {
   onOpen: (bottle: InventoryBottle) => void;
+  /** Puts a sentence in the page's status line. */
+  say: (sentence: string) => void;
 }) {
   const { value: bottles, status: persistence } = useBrowserRecord(
     WINE_INVENTORY_KEY,
@@ -29,8 +34,6 @@ export function WineInventory({
   const [vintage, setVintage] = useState("");
   const [type, setType] = useState<WineType>("red");
   const [quantity, setQuantity] = useState("1");
-  // The bottle whose Remove is armed. A second press removes it, "Keep it" disarms.
-  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   function update(id: string, fields: Partial<InventoryBottle>) {
     saveWineInventory(
@@ -39,7 +42,7 @@ export function WineInventory({
       ),
     );
   }
-  function add(event: FormEvent) {
+  function add(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim()) return;
     saveWineInventory([
@@ -57,6 +60,7 @@ export function WineInventory({
         wishlist,
       },
     ]);
+    say(`Added ${name.trim()} to the ${wishlist ? "wishlist" : "shelf"}.`);
     setName("");
     setProducer("");
     setRegion("");
@@ -122,9 +126,11 @@ export function WineInventory({
                   <button
                     className="c97-btn-ghost"
                     type="button"
-                    onClick={() =>
-                      update(bottle.id, { wishlist: false, quantity: 1 })
-                    }
+                    onClick={(event) => {
+                      focusNeighbour(event.currentTarget.closest("li"), headingRef.current);
+                      update(bottle.id, { wishlist: false, quantity: 1 });
+                      say(`Moved ${bottle.name} to the shelf.`);
+                    }}
                   >
                     Bought a bottle
                   </button>
@@ -163,47 +169,19 @@ export function WineInventory({
                     </button>
                   </>
                 )}
-                <button
+                <ConfirmRemove
+                  name={`${bottle.name} from inventory`}
                   className="c97-btn-ghost"
-                  type="button"
-                  aria-label={`${confirmingRemove === bottle.id ? "Confirm remove" : "Remove"} ${bottle.name} from inventory`}
-                  onClick={(event) => {
-                    if (confirmingRemove !== bottle.id) {
-                      setConfirmingRemove(bottle.id);
-                      return;
-                    }
-                    // Focus goes to the next bottle's first button, else the previous one's, else the heading.
-                    const item = event.currentTarget.closest("li");
-                    const next = (
-                      item?.nextElementSibling ?? item?.previousElementSibling
-                    )?.querySelector<HTMLElement>("button:not(:disabled)");
+                  emptyFocusRef={headingRef}
+                  onConfirm={() => {
                     saveWineInventory(
                       loadWineInventory().filter(
                         (entry) => entry.id !== bottle.id,
                       ),
                     );
-                    setConfirmingRemove(null);
-                    requestAnimationFrame(() =>
-                      (next?.isConnected ? next : headingRef.current)?.focus(),
-                    );
+                    say(`Removed ${bottle.name} from the inventory.`);
                   }}
-                >
-                  {confirmingRemove === bottle.id ? "Confirm remove" : "Remove"}
-                </button>
-                {confirmingRemove === bottle.id ? (
-                  <button
-                    className="c97-btn-ghost"
-                    type="button"
-                    onClick={(event) => {
-                      setConfirmingRemove(null);
-                      (
-                        event.currentTarget.previousElementSibling as HTMLElement | null
-                      )?.focus();
-                    }}
-                  >
-                    Keep it
-                  </button>
-                ) : null}
+                />
               </div>
             </li>
           ))}
@@ -219,7 +197,10 @@ export function WineInventory({
             <input
               className="c97-field"
               required
+              pattern=".*\S.*"
+              title="Type the wine's name"
               maxLength={200}
+              placeholder="e.g. Morgon"
               value={name}
               onChange={(e) => setName(e.target.value)}
             />
@@ -287,12 +268,10 @@ export function WineInventory({
           </button>
         </form>
       </details>
-      {persistence === "memory-only" && (
-        <p role="status" className="wc-note">
-          Inventory changes last only while this tab is open because browser
-          storage is unavailable.
-        </p>
-      )}
+      <StorageNotice status={persistence} className="wc-note">
+        Inventory changes last only while this tab is open because browser
+        storage is unavailable.
+      </StorageNotice>
     </section>
   );
 }

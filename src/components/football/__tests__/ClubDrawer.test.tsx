@@ -30,6 +30,26 @@ function fixture(overrides: Partial<GenericFixture> = {}): GenericFixture {
   };
 }
 
+describe("ClubDrawer's head", () => {
+  it("cuts neither a long club name nor a stat's label", () => {
+    const name = "Brighton & Hove Albion FC";
+    render(
+      <ClubDrawer
+        club={{ ...club, name }}
+        formSequence={[]}
+        topScorers={[]}
+        recentFixtures={[]}
+        upcomingFixtures={[]}
+        onRetryDetail={() => {}}
+        onClose={() => {}}
+      />
+    );
+
+    expect(screen.getByRole("heading", { name })).not.toHaveClass("truncate");
+    expect(screen.getByText("Goals against")).not.toHaveClass("truncate");
+  });
+});
+
 describe("ClubDrawer fixtures", () => {
   it("dates every fixture, so two Sundays at the same hour read apart", () => {
     render(
@@ -53,6 +73,7 @@ describe("ClubDrawer fixtures", () => {
             awayTeam: { id: "64", shortName: "Liverpool", crest: null },
           }),
         ]}
+        onRetryDetail={() => {}}
         onClose={() => {}}
       />
     );

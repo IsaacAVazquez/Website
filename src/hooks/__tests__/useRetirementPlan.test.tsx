@@ -2,6 +2,7 @@ import { act, renderHook } from "@testing-library/react";
 import {
   computeLevers,
   createDefaultPlan,
+  type LeverEffect,
   type RetirementPlanInput,
   type RetirementResult,
 } from "@/lib/retirement";
@@ -11,9 +12,7 @@ import { useRetirementPlan, type RetirementSeed } from "../useRetirementPlan";
 // The engine stays real. The lever search is wrapped so a test can count how
 // many times the hook runs it, and the default plan runs 100 simulations where
 // the app runs 1,000. No test here reads a figure that depends on the count,
-// and 100 is the fewest a stored plan may ask for. That about halves a lever
-// search, and it goes no lower because the search solves its targets at a
-// fixed 250 simulations whatever the plan says.
+// and 100 is the fewest a stored plan may ask for.
 jest.mock("@/lib/retirement", () => {
   const actual = jest.requireActual("@/lib/retirement");
   return {
@@ -122,7 +121,7 @@ describe("useRetirementPlan", () => {
 
   // The planner is the last section on the investments page, and the
   // projection is about 150 ms of main-thread work, so the planner holds the
-  // hook back until its section is near the viewport.
+  // hook back until its inputs or results are on screen.
   it("runs no projection until it is enabled", tracked(async () => {
     const { result, rerender } = renderHook(
       ({ enabled }: { enabled: boolean }) => useRetirementPlan(undefined, enabled),
@@ -216,6 +215,76 @@ describe("useRetirementPlan", () => {
     expect(leverSearch).toHaveBeenCalledTimes(1);
     expect(result.current.result?.input.retirementAge).toBe(55);
   })());
+
+  // jsdom has no Worker, so every other test here runs the search directly, the
+  // way a browser without workers does.
+  describe("in a browser with workers", () => {
+    const answer = [{ id: "save-more", label: "Save more" }] as LeverEffect[];
+    let started: FakeWorker[] = [];
+    class FakeWorker {
+      onmessage: ((event: { data: LeverEffect[] }) => void) | null = null;
+      onerror: (() => void) | null = null;
+      postMessage = jest.fn();
+      terminate = jest.fn();
+      constructor() {
+        started.push(this);
+      }
+    }
+
+    beforeEach(() => {
+      started = [];
+      leverSearch.mockClear();
+      Object.assign(globalThis, { Worker: FakeWorker });
+    });
+
+    afterEach(() => {
+      Reflect.deleteProperty(globalThis, "Worker");
+    });
+
+    it("leaves the lever search to a worker and shows its answer", tracked(async () => {
+      const { result } = renderHook(() => useRetirementPlan());
+      await waitForDeferredWork();
+
+      expect(started).toHaveLength(1);
+      expect(started[0].postMessage).toHaveBeenCalledWith([
+        result.current.plan,
+        expect.any(Number),
+        result.current.result?.monteCarlo.successRate,
+      ]);
+      expect(result.current.isComputing).toBe(true);
+
+      act(() => started[0].onmessage?.({ data: answer }));
+
+      expect(result.current.result?.levers).toBe(answer);
+      expect(result.current.isComputing).toBe(false);
+      expect(started[0].terminate).toHaveBeenCalled();
+      expect(leverSearch).not.toHaveBeenCalled();
+    }));
+
+    it("ends the search on an edit and drops an answer that arrives after it", tracked(async () => {
+      const { result } = renderHook(() => useRetirementPlan());
+      act(() => result.current.updatePlan({ desiredAnnualSpend: 90000 }));
+      expect(started[0].terminate).toHaveBeenCalled();
+
+      await waitForDeferredWork(DEBOUNCE_MS);
+      expect(started).toHaveLength(2);
+      expect(started[1].postMessage.mock.calls[0][0][0]).toBe(result.current.plan);
+
+      act(() => started[0].onmessage?.({ data: answer }));
+      expect(result.current.result?.levers).toEqual([]);
+      expect(result.current.isComputing).toBe(true);
+    }));
+
+    it("runs the search itself when the worker fails", tracked(async () => {
+      const { result } = renderHook(() => useRetirementPlan());
+      act(() => started[0].onerror?.());
+      await waitForDeferredWork();
+
+      expect(leverSearch).toHaveBeenCalledTimes(1);
+      expect(result.current.result?.levers.length).toBeGreaterThan(0);
+      expect(result.current.isComputing).toBe(false);
+    }));
+  });
 
   it("seeds a fresh plan from a portfolio value into a taxable account", () => {
     const seed: RetirementSeed = { portfolioValue: 250000 };

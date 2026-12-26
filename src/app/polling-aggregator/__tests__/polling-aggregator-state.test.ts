@@ -87,4 +87,20 @@ describe("polling-aggregator-state", () => {
     // The input order is left alone.
     expect(races[0].id).toBe("ohio");
   });
+
+  it("breaks that tie in English whatever language the browser runs in, as the server does", () => {
+    // Lithuanian files "y" with "i", which puts New York ahead of New Jersey.
+    const native = String.prototype.localeCompare;
+    const spy = jest
+      .spyOn(String.prototype, "localeCompare")
+      .mockImplementation(function (this: string, that: string, locales?: Intl.LocalesArgument) {
+        return native.call(this, that, locales ?? "lt");
+      });
+    try {
+      const tied = [makeRace("ny", "New York", 3), makeRace("nj", "New Jersey", 3)];
+      expect(sortRacesByMargin(tied).map((race) => race.id)).toEqual(["nj", "ny"]);
+    } finally {
+      spy.mockRestore();
+    }
+  });
 });

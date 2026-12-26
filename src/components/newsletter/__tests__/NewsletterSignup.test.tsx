@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import userEvent from "@testing-library/user-event";
 import { NewsletterSignup } from "../NewsletterSignup";
 import { trackNewsletterSubscribe } from "@/lib/analytics";
@@ -16,6 +17,18 @@ describe("NewsletterSignup", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
+  });
+
+  // A disabled submit button also stops Enter in the field, which would put the address in the page's URL.
+  it("arrives with its button disabled and takes a press once the scripts have run", () => {
+    const container = document.createElement("div");
+    container.innerHTML = renderToString(<NewsletterSignup source="writing" />);
+    document.body.append(container);
+    const button = screen.getByRole("button", { name: "Join the list" });
+    expect(button).toBeDisabled();
+
+    render(<NewsletterSignup source="writing" />, { container, hydrate: true });
+    expect(button).toBeEnabled();
   });
 
   it("submits the source, points to the inbox, and counts no subscriber yet", async () => {
@@ -86,5 +99,15 @@ describe("NewsletterSignup", () => {
     expect(screen.getByRole("button", { name: "Join the list" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "Join the list" })).toHaveFocus();
     expect(trackNewsletterSubscribe).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["the connection drops", () => Promise.reject(new TypeError("Failed to fetch"))],
+    ["the answer is a web page", () => Promise.resolve({ ok: false, json: () => Promise.reject(new SyntaxError("Unexpected token")) })],
+  ])("says so in its own words when %s", async (_, answer) => {
+    global.fetch = jest.fn(answer) as unknown as typeof fetch;
+    render(<NewsletterSignup source="writing" />);
+    await userEvent.type(screen.getByRole("textbox", { name: "Email address" }), "reader@example.com{Enter}");
+    expect(await screen.findByRole("alert")).toHaveTextContent("I could not save that signup. Please try again.");
   });
 });

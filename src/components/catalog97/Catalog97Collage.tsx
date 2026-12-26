@@ -64,7 +64,6 @@ function Catalog97PrintPlate({
     >
       <Image
         src={src}
-        loading="eager"
         alt={alt}
         fill
         sizes={sizes}
@@ -95,7 +94,7 @@ export function Catalog97Collage({ panels }: { panels: CollagePanel[] }) {
             {panel.src ? (
               <Catalog97PrintPlate
                 src={panel.src}
-                sizes={panel.sizes ?? "(max-width: 880px) 100vw, 34vw"}
+                sizes={panel.sizes ?? "(max-width: 55em) 100vw, 34vw"}
                 position={panel.position}
                 paint={panel.paint}
               />

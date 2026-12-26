@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { usePathname } from "next/navigation";
 import { HeaderSearchPanel } from "@/components/search/HeaderSearchPanel";
 import { DeferredThemeToggle } from "@/components/ui/DeferredThemeToggle";
 import { catalog97NavLinks, isDashboardRoute } from "@/constants/catalog97Nav";
 import { Catalog97Monet } from "./Catalog97Monet";
 import { Catalog97EasterEggs } from "./Catalog97EasterEggs";
+import { Catalog97FrameLink } from "./Catalog97FrameLink";
 import { trackNavigationClick } from "@/lib/analytics";
 
 /**
@@ -20,6 +21,8 @@ import { trackNavigationClick } from "@/lib/analytics";
 export function Catalog97Header() {
   const pathname = usePathname();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  // The panel hangs at the top of the page, so opening it from further down leaves this place.
+  const openedAt = useRef(0);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Close search after navigation
@@ -28,40 +31,19 @@ export function Catalog97Header() {
 
   useEffect(() => {
     const handleKeydown = (event: KeyboardEvent) => {
-      // A page that claims a key (the redraft board focuses its own search on "/") calls
-      // preventDefault first, since its listener sits below this one on the way up to window.
-      if (event.defaultPrevented) return;
-      const target = event.target as HTMLElement | null;
-      const isTypingTarget =
-        !!target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.tagName === "SELECT" ||
-          target.isContentEditable);
-
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
       // Search opened over a page's modal dialog would take focus out of it.
+      // The search panel is a modal dialog too, inside this header, and the
+      // shortcut stays claimed while it is the one that is open.
       const modal = document.querySelector('[aria-modal="true"]');
-
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        // The search panel is a modal dialog too, inside this header, and the
-        // shortcut stays claimed while it is the one that is open.
-        if (modal && !modal.closest(".c97-header")) return;
-        event.preventDefault();
-        setIsSearchOpen(true);
-        return;
+      if (modal && !modal.closest(".c97-header")) return;
+      event.preventDefault();
+      if (!modal) {
+        openedAt.current = window.scrollY;
+        // The panel hangs up there, and a glide would still be under way when a quick Esc puts it away.
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
-
-      if (
-        event.key === "/" &&
-        !isTypingTarget &&
-        !event.metaKey &&
-        !event.ctrlKey &&
-        !event.altKey &&
-        !modal
-      ) {
-        event.preventDefault();
-        setIsSearchOpen(true);
-      }
+      setIsSearchOpen(true);
     };
 
     window.addEventListener("keydown", handleKeydown);
@@ -76,9 +58,9 @@ export function Catalog97Header() {
       data-search-open={isSearchOpen || undefined}
     >
       <div className="c97-shell c97-header-row">
-        <Link href="/" className="c97-brand c97-header-brand">
+        <Catalog97FrameLink href="/" className="c97-brand c97-header-brand">
           Isaac Vazquez
-        </Link>
+        </Catalog97FrameLink>
         <Catalog97Monet />
         <Catalog97EasterEggs />
         <nav aria-label="Main" className="c97-header-nav">
@@ -87,11 +69,16 @@ export function Catalog97Header() {
             const inSection =
               (link.href !== "/" && pathname.startsWith(`${link.href}/`)) ||
               (link.href === "/dashboards" && isDashboardRoute(pathname));
+            const current = exact ? "page" : inSection ? "true" : undefined;
             return (
-              <Link
+              <Catalog97FrameLink
                 key={link.href}
                 href={link.href}
-                aria-current={exact ? "page" : inSection ? "true" : undefined}
+                aria-current={current}
+                // The page for a wrong address is built without its address, and hydration keeps an attribute as served.
+                ref={(anchor) => {
+                  if (current) anchor?.setAttribute("aria-current", current);
+                }}
                 className="c97-microlink c97-header-link"
                 onClick={() =>
                   trackNavigationClick({
@@ -102,18 +89,23 @@ export function Catalog97Header() {
                 }
               >
                 {link.label}
-              </Link>
+              </Catalog97FrameLink>
             );
           })}
         </nav>
         <div className="c97-header-tools">
           <button
             type="button"
-            aria-label="Search the site (press / or Ctrl+K)"
+            aria-label="Search the site (press Ctrl+K or Cmd+K)"
             aria-haspopup="dialog"
             aria-expanded={isSearchOpen}
             className="c97-microlink c97-header-util"
-            onClick={() => setIsSearchOpen((current) => !current)}
+            onClick={(event) => {
+              // Someone who tabbed up here can press it while the page is still gliding to the top.
+              event.currentTarget.scrollIntoView?.({ block: "nearest", behavior: "instant" });
+              openedAt.current = window.scrollY;
+              setIsSearchOpen((current) => !current);
+            }}
           >
             Search
           </button>
@@ -121,7 +113,16 @@ export function Catalog97Header() {
         </div>
       </div>
       {isSearchOpen ? (
-        <HeaderSearchPanel onClose={() => setIsSearchOpen(false)} />
+        <HeaderSearchPanel
+          onClose={() => {
+            const panel = document.querySelector('.c97-header [aria-modal="true"]');
+            // Someone who has scrolled past the panel, or on from where they opened it, stays where they are.
+            const top = panel && panel.getBoundingClientRect().bottom < 0 ? window.scrollY : Math.max(window.scrollY, openedAt.current);
+            // The panel hands focus back as it goes, which can move the page, so it goes first.
+            flushSync(() => setIsSearchOpen(false));
+            window.scrollTo({ top, behavior: "instant" });
+          }}
+        />
       ) : null}
     </header>
   );

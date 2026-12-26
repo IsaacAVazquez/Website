@@ -109,7 +109,7 @@ export function SeedLadder<T extends LadderTeam>({
                       return (
                         <tr key={team.id} data-selected={isSelected || undefined}>
                           <td className="sl-col-seed">{seedLabel(team)}</td>
-                          <td className="sl-col-team">
+                          <th scope="row" className="sl-col-team" aria-label={team.name}>
                             <button
                               type="button"
                               className="sb-team"
@@ -125,7 +125,7 @@ export function SeedLadder<T extends LadderTeam>({
                               />
                               <span className="sb-team-name">{team.shortName}</span>
                             </button>
-                          </td>
+                          </th>
                           <td className="sl-num sl-record">{team.record}</td>
                           {columns.map((column) => (
                             <td key={column.key} className={column.wide ? "sl-num sl-wide" : "sl-num"}>

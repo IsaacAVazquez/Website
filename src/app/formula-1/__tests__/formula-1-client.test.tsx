@@ -670,4 +670,79 @@ describe("Formula1Client", () => {
     const fallback = screen.getByRole("alert").closest("article") as HTMLElement;
     expect(within(fallback).getByText("completed")).toBeInTheDocument();
   });
+
+  it.each([
+    ["a dropped connection", () => Promise.reject(new TypeError("Failed to fetch"))],
+    [
+      "a reply that isn't JSON",
+      () => Promise.resolve({ ok: false, status: 502, json: () => Promise.reject(new SyntaxError("Unexpected token")) }),
+    ],
+  ])("prints its own sentence after %s, and one press of Try again sends one request", async (_case, fail) => {
+    const user = userEvent.setup();
+    const fetchMock = jest.fn(fail as () => Promise<unknown>);
+    global.fetch = fetchMock as unknown as typeof fetch;
+    currentSearchParams = new URLSearchParams("meeting=1281");
+    render(
+      <Formula1Client initialState={{ view: "overview", meeting: "1281" }} summary={summaryFixture} initialMeeting={null} />
+    );
+
+    const detail = screen.getByRole("article", { name: "Japanese Grand Prix weekend" });
+    const status = within(detail).getByRole("status");
+    expect((await within(detail).findByRole("alert")).textContent).toBe("Unable to load the race weekend detail.");
+    expect(status).toBeEmptyDOMElement();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // The button goes while the request runs, so focus is on the article. A second failure waits for another press.
+    await user.click(within(detail).getByRole("button", { name: "Try again" }));
+    expect(detail).toHaveFocus();
+    expect(await within(detail).findByRole("alert")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fetchMock.mockImplementation(createMeetingFetchMock() as unknown as () => Promise<unknown>);
+    await user.click(within(detail).getByRole("button", { name: "Try again" }));
+    expect(await within(detail).findByText(/1 · George RUSSELL/)).toBeInTheDocument();
+    expect(within(detail).queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(detail).getByRole("status")).toBe(status);
+    expect(detail).toHaveFocus();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("asks for a race weekend again when it is picked after a failed load", async () => {
+    const user = userEvent.setup();
+    const fetchMock = createMeetingFetchMock();
+    fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const ui = () => (
+      <Formula1Client initialState={DEFAULT_FORMULA1_STATE} summary={summaryFixture} initialMeeting={defaultMeetingDetail} />
+    );
+    const view = render(ui());
+    const pick = async (name: RegExp) => {
+      await user.click(screen.getByRole("button", { name }));
+      view.rerender(ui());
+    };
+
+    await pick(/Japanese Grand Prix/);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to load the race weekend detail.");
+    await pick(/Saudi Arabian Grand Prix/);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+    await pick(/Japanese Grand Prix/);
+    expect(await screen.findByText(/1 · George RUSSELL/)).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it("names each standings row by its driver or team", () => {
+    currentSearchParams = new URLSearchParams("view=constructors");
+    render(
+      <Formula1Client initialState={DEFAULT_FORMULA1_STATE} summary={summaryFixture} initialMeeting={defaultMeetingDetail} />
+    );
+
+    const headers = within(screen.getByRole("table", { name: "Constructor championship" })).getAllByRole("rowheader");
+    expect(headers.map((cell) => cell.textContent)).toEqual(
+      summaryFixture.constructorStandings.map((row) => row.teamName)
+    );
+  });
 });

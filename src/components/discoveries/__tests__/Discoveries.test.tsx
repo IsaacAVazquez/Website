@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { ArticlePostscript } from "../ArticlePostscript";
 import { RetroHome } from "../RetroHome";
 import { WineCork } from "../WineCork";
 import { RegistrationGame } from "../RegistrationGame";
@@ -22,7 +23,20 @@ it("keeps guestbook text local, restores it, and renders markup as text", () => 
   expect(view.container.querySelector("img")).toBeNull();
   expect(JSON.parse(localStorage.getItem(GUESTBOOK_KEY)!)).toHaveLength(2);
   fireEvent.click(screen.getByRole("button", { name: "Clear guestbook" }));
+  expect(JSON.parse(localStorage.getItem(GUESTBOOK_KEY)!)).toHaveLength(2);
+  fireEvent.click(screen.getByRole("button", { name: "Confirm clear guestbook" }));
   expect(localStorage.getItem(GUESTBOOK_KEY)).toBeNull();
+  expect(screen.getByRole("status")).toHaveTextContent("Guestbook cleared.");
+  expect(screen.getByLabelText(/Leave a message/)).toHaveFocus();
+});
+
+it("asks for a message when the guestbook gets only spaces", () => {
+  render(<RetroHome />);
+  const field = screen.getByLabelText(/Leave a message/);
+  fireEvent.change(field, { target: { value: "   " } });
+  expect(field).toBeInvalid();
+  fireEvent.change(field, { target: { value: " hi " } });
+  expect(field).toBeValid();
 });
 
 it("keeps an entry signed in another tab when this tab signs next", () => {
@@ -42,6 +56,7 @@ it("does not claim a guestbook entry was saved when storage rejects it", () => {
   fireEvent.change(screen.getByLabelText(/Leave a message/), { target: { value: "Hello" } });
   fireEvent.click(screen.getByRole("button", { name: "I was here" }));
   expect(screen.getByRole("status")).toHaveTextContent("Browser storage is unavailable");
+  expect(screen.queryByText(/stays in this browser/)).toBeNull();
   expect(screen.getByRole("list", { name: "Your guestbook entries" })).toHaveTextContent("Hello");
 });
 
@@ -65,6 +80,21 @@ it("unlocks a souvenir only when every ink axis is registered and resets the puz
   expect(screen.getByRole("status", { name: "Print status" })).toHaveTextContent("Approved for printing");
   fireEvent.click(screen.getByRole("button", { name: "Reset inks" }));
   expect(screen.queryByRole("button", { name: "Save souvenir print" })).not.toBeInTheDocument();
+});
+
+it("puts an ink back when the touch that moved it was a page scroll", () => {
+  render(<RegistrationGame />);
+  const slider = screen.getByRole("slider", { name: "Blue ink, vertical" });
+  fireEvent.pointerDown(slider);
+  fireEvent.change(slider, { target: { value: "3" } });
+  expect(slider).toHaveValue("3");
+  fireEvent.pointerCancel(slider);
+  expect(slider).toHaveValue("-7");
+});
+
+it("starts the commentary mark's name with the -30- it prints, so saying that by voice finds it", () => {
+  render(<ArticlePostscript note="A note." />);
+  expect(screen.getByText("-30-")).toHaveAccessibleName(/^-30-/);
 });
 
 it("cycles still portraits and unlocks the gallery with a keyboard or touch control", async () => {

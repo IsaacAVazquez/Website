@@ -27,6 +27,7 @@ import {
   DraftScorebugCell,
 } from "@/components/fantasy/DraftRoomParts";
 import { positionClass } from "@/components/fantasy/positionClass";
+import { RetryButton } from "@/components/RetryButton";
 import { DraftSetup } from "./components/DraftSetup";
 import { calculateDraftOrder, useDraftState } from "./hooks/useDraftState";
 import { useDraftTelemetry } from "./hooks/useDraftTelemetry";
@@ -73,6 +74,7 @@ import {
 import { DraftValuePanel, type ExpectedReturnFormState } from "@/components/fantasy/DraftValuePanel";
 import { DeferredPlayerDetailDrawer } from "@/components/fantasy/DeferredPlayerDetailDrawer";
 import { RedraftDecisionPanel } from "@/components/fantasy/RedraftDecisionPanel";
+import type { FantasyBoardDates } from "@/lib/fantasySnapshotServer";
 import type { DraftSettings, Player, RedraftLineupSettings, ScoringFormat } from "@/types";
 
 /** A sentence that ends on a name ends once, even when the name ends in "Jr.". */
@@ -210,7 +212,7 @@ function StripPlayerCard({
   );
 }
 
-export function DraftTrackerClient() {
+export function DraftTrackerClient({ boardDates = null }: { boardDates?: FantasyBoardDates | null }) {
   const isHydrated = useIsClient();
   const {
     draftState,
@@ -257,7 +259,15 @@ export function DraftTrackerClient() {
   const matchingMetadata = snapshotMatchesScoring ? metadata : null;
   const overallSliceMetadata = matchingSnapshot?.sliceMetadata?.overall ?? null;
   const rankingsUnavailable = Boolean(overallSliceMetadata && !overallSliceMetadata.available);
-  const rankingsUpdatedAt = overallSliceMetadata?.updatedAt ?? matchingMetadata?.upstreamUpdatedAt;
+  // Until the board arrives, its dates are the ones the page was built with, read
+  // at the time it was built. The head and the notices are whole in the first paint
+  // that way, and nothing under them moves when the board lands.
+  const opening = isLoading ? boardDates : null;
+  const openedAt = opening?.readAt;
+  const rankingsUpdatedAt =
+    opening?.upstreamUpdatedAt ??
+    overallSliceMetadata?.updatedAt ??
+    matchingMetadata?.upstreamUpdatedAt;
 
   const hasUsableDraftBoard = Boolean(
     !isLoading &&
@@ -268,14 +278,16 @@ export function DraftTrackerClient() {
   );
   const draftSnapshot = hasUsableDraftBoard ? matchingSnapshot : null;
   const draftMetadata = draftSnapshot ? matchingMetadata : null;
+  const boardSource = opening ?? draftMetadata;
   const vorpTeamSize = isFantasyVorpTeamSize(draftState.settings.totalTeams)
     ? draftState.settings.totalTeams
     : null;
   const sourceCapabilities = getFantasySourceCapabilities({
     rankingAsOf: rankingsUpdatedAt,
     vorpAsOf: draftSnapshot?.vorpSource?.asOf,
-    marketAsOf: draftMetadata?.adpSource?.asOf,
-    season: draftMetadata?.season,
+    marketAsOf: boardSource?.adpSource?.asOf,
+    season: boardSource?.season,
+    now: openedAt,
   });
   const vorpValues = useMemo(
     () =>
@@ -284,7 +296,7 @@ export function DraftTrackerClient() {
         : new Map<string, FantasyVorpRankingEntry>(),
     [draftSnapshot, sourceCapabilities.vorp.usable, vorpTeamSize]
   );
-  const rankingsStale = hasUsableDraftBoard && !sourceCapabilities.ranking.usable;
+  const rankingsStale = boardSource !== null && !sourceCapabilities.ranking.usable;
   const draftGuidanceAvailable = hasUsableDraftBoard && sourceCapabilities.ranking.usable;
   const draftOutlookUnavailableReason = rankingsStale
     ? "The ranking source is stale. Draft Outlook will return after the published board refreshes. Your room and manual pick log remain available."
@@ -327,7 +339,7 @@ export function DraftTrackerClient() {
     () => new Set(draftState.picks.map((pick) => pick.player.id)),
     [draftState.picks]
   );
-  const hasAdpSource = Boolean(draftMetadata?.adpSource);
+  const hasAdpSource = Boolean(boardSource?.adpSource);
   const adpAvailable = hasAdpSource && sourceCapabilities.market.current;
   const adpSourceStale = hasAdpSource && !sourceCapabilities.market.usable;
   const adpStatusLabel = sourceCapabilities.market.freshness === "prior-season"
@@ -692,15 +704,16 @@ export function DraftTrackerClient() {
     `${draftState.settings.totalTeams}-team ${draftState.settings.draftType}`,
     `${FANTASY_SCORING_LABELS[scoringKey]} scoring`,
   ];
+  const datedBoard = opening ?? matchingMetadata;
   const freshnessParts: { label: string; tone?: "warning" }[] = [
     ...(showSetup ? [{ label: `${FANTASY_SCORING_LABELS[scoringKey]} scoring` }] : []),
     {
-      label: matchingMetadata
+      label: datedBoard
         ? // The seasonal note names the current week, so in season this names
           // the season alone. The snapshot's own week is the week it was built.
-          matchingMetadata.week >= 1
-          ? `${matchingMetadata.season} season`
-          : `${matchingMetadata.season} ${getFantasyWeekLabel(matchingMetadata.week)}`
+          datedBoard.week >= 1
+          ? `${datedBoard.season} season`
+          : `${datedBoard.season} ${getFantasyWeekLabel(datedBoard.week)}`
         : "Loading snapshot",
     },
     { label: `Source updated ${formatUpdatedAt(rankingsUpdatedAt)}` },
@@ -905,36 +918,11 @@ export function DraftTrackerClient() {
     return () => observer.disconnect();
   }, [showSetup, rankingsUnavailable]);
 
-  // Keyboard draft flow: U undoes the last pick from anywhere outside a form
-  // field, the setup screen, or the open drawer. Search focus ("/"), result
-  // navigation, and Enter-to-log live in DraftBoard beside the input they act on.
-  useEffect(() => {
-    function handleKeyDown(event: KeyboardEvent) {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
-      // A held key repeats, and each repeat would undo another pick.
-      if (event.repeat) return;
-      if (event.key !== "u" && event.key !== "U") return;
-      if (showSetup || detailPlayer) return;
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-      ) {
-        return;
-      }
-      if (draftState.picks.length === 0) return;
-      event.preventDefault();
-      undoLastPick();
-    }
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [detailPlayer, draftState.picks.length, showSetup, undoLastPick]);
-
   // Every board in this room is a draft board. Once the season starts it stops
   // describing a live market, so say which season it covers rather than letting it
   // look like a surface that quietly stopped working.
-  const seasonalWeek = getNflRegularSeasonWeek(draftMetadata?.season ?? 0);
+  const season = boardSource?.season ?? boardDates?.season ?? 0;
+  const seasonalWeek = getNflRegularSeasonWeek(season, openedAt);
 
   const userTurnTotal = useMemo(
     () =>
@@ -1014,38 +1002,39 @@ export function DraftTrackerClient() {
           {showSetup || rankingsUnavailable ? "" : roomAnnouncement}
         </p>
 
-        {hasNotices ? (
-          <div className="ffb-dt-notices">
-            {seasonalWeek >= 1 ? (
-              <SeasonalScopeNote season={draftMetadata?.season ?? 0} week={seasonalWeek}>
-                This room tracks a draft against the preseason consensus board, and that board stops refreshing once the season is under way, so it is here for next summer. This week&apos;s ranks are on the <Link href="/fantasy-football/weekly">weekly board</Link>.
-              </SeasonalScopeNote>
-            ) : null}
+        <div className={hasNotices ? "ffb-dt-notices" : undefined}>
+          {seasonalWeek >= 1 ? (
+            <SeasonalScopeNote season={season} week={seasonalWeek}>
+              This room tracks a draft against the preseason consensus board, and that board stops refreshing once the season is under way, so it is here for next summer. This week&apos;s ranks are on the <Link href="/fantasy-football/weekly">weekly board</Link>.
+            </SeasonalScopeNote>
+          ) : null}
+          {/* Always in the page, so a save that fails later is read out. */}
+          <div role="status" className={persistenceError ? "ffb-notice" : "sr-only"}>
             {persistenceError ? (
-              <div role="status" className="ffb-notice">
+              <>
                 <p className="ffb-notice-title">Local save is unavailable.</p>
                 <p>{persistenceError}</p>
-              </div>
-            ) : null}
-            {rankingsStale ? (
-              <div role="alert" className="ffb-notice ffb-notice-warn">
-                <p>
-                  The ranking source is stale, so Draft Outlook and calculated draft signals are paused.
-                  You can keep logging picks against the dated board, but check current player news and
-                  your room&apos;s market before using it for a live decision.
-                </p>
-              </div>
-            ) : null}
-            {!rankingsStale && adpSourceStale ? (
-              <div role="status" className="ffb-notice ffb-notice-warn">
-                <p>
-                  The mock-draft ADP source is stale, so market price signals are hidden. The room is
-                  using the current consensus board for its remaining draft signals.
-                </p>
-              </div>
+              </>
             ) : null}
           </div>
-        ) : null}
+          {rankingsStale ? (
+            <div role="alert" className="ffb-notice ffb-notice-warn">
+              <p>
+                The ranking source is stale, so Draft Outlook and calculated draft signals are paused.
+                You can keep logging picks against the dated board, but check current player news and
+                your room&apos;s market before using it for a live decision.
+              </p>
+            </div>
+          ) : null}
+          {!rankingsStale && adpSourceStale ? (
+            <div role="status" className="ffb-notice ffb-notice-warn">
+              <p>
+                The mock-draft ADP source is stale, so market price signals are hidden. The room is
+                using the current consensus board for its remaining draft signals.
+              </p>
+            </div>
+          ) : null}
+        </div>
 
         {showSetup ? (
           <DraftSetup
@@ -1101,10 +1090,8 @@ export function DraftTrackerClient() {
                       requestRoomFocus();
                     }}
                     disabled={draftState.picks.length === 0}
-                    aria-label={
-                      draftState.picks.length === 0 ? "Undo last pick (no picks yet)" : "Undo last pick"
-                    }
-                    title="Undo last pick"
+                    aria-label={draftState.picks.length === 0 ? "Undo pick (no picks yet)" : "Undo pick"}
+                    title="Undo pick"
                     className="ffb-bug-btn"
                   >
                     <Undo2 size={15} aria-hidden="true" />
@@ -1117,8 +1104,8 @@ export function DraftTrackerClient() {
                       requestRoomFocus();
                     }}
                     disabled={!canRedo}
-                    aria-label={canRedo ? "Redo the last undone pick" : "Redo (nothing to redo)"}
-                    title="Redo the last undone pick"
+                    aria-label={canRedo ? "Redo pick" : "Redo pick (nothing to redo)"}
+                    title="Redo pick"
                     className="ffb-bug-btn"
                   >
                     <Redo2 size={15} aria-hidden="true" />
@@ -1378,9 +1365,7 @@ export function DraftTrackerClient() {
                     </p>
                     {error ? (
                       <div className="ffb-notice-actions">
-                        <button type="button" onClick={retry} className="ffb-btn">
-                          Retry rankings
-                        </button>
+                        <RetryButton className="ffb-btn" onRetry={retry}>Retry rankings</RetryButton>
                       </div>
                     ) : null}
                   </div>

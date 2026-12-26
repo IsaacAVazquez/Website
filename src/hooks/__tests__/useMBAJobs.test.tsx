@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { useMBAJobs } from "../useMBAJobs";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import { MBA_COMPANIES } from "@/constants/mba-companies";
 import type { MBAJob, MBAJobsApiResponse } from "@/types/mba-jobs";
 
@@ -173,6 +174,27 @@ describe("useMBAJobs", () => {
       window.localStorage.getItem(SEEN_IDS_KEY) ?? "[]"
     );
     expect(persisted).toContain("stripe-1");
+  });
+
+  it("saves a seen role again once the browser takes writes", async () => {
+    mockJobsResponse([jobA]);
+    const { result } = renderHook(() => useMBAJobs());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    const setItem = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      act(() => result.current.markJobSeen(jobA.id));
+      expect(result.current.storageStatus).toBe("memory-only");
+      setItem.mockRestore();
+      act(() => result.current.markJobSeen(jobA.id));
+      expect(result.current.storageStatus).toBe("persistent");
+      expect(window.localStorage.getItem(SEEN_IDS_KEY)).toBe(JSON.stringify([jobA.id]));
+    } finally {
+      setItem.mockRestore();
+      resetBrowserStorageMemory();
+    }
   });
 
   it("marks all visible jobs seen and persists every id", async () => {

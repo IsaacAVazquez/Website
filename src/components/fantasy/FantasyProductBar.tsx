@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { Catalog97FrameLink } from "@/components/catalog97/Catalog97FrameLink";
 import { scrollChildIntoViewX } from "./scrollChildIntoViewX";
 
 /**
@@ -40,6 +40,8 @@ const FANTASY_PRODUCT_LINKS: ReadonlyArray<ReadonlyArray<{ label: string; href: 
  * whatever slid under it. While more links sit past the right edge, the bar
  * carries `data-more` and the kit draws a cue there from 768px. It is not
  * sticky, because every page has measured sticky bars of its own at the top.
+ * Its links wait for a hover, a focus, or a touch before they fetch a page
+ * ahead, as the header's do.
  */
 export function FantasyProductBar() {
   const pathname = usePathname();
@@ -51,7 +53,7 @@ export function FantasyProductBar() {
     const current = list?.querySelector<HTMLElement>('[aria-current="page"]')?.closest("li");
     if (!list || !current) return;
     // The 4px is the list's own start padding, where the phone's scroll snapping rests.
-    const phone = window.matchMedia?.("(max-width: 767.98px)").matches ?? false;
+    const phone = window.matchMedia?.("(max-width: 47.99875em)").matches ?? false;
     if (!phone) {
       scrollChildIntoViewX(list, current, 4, "start");
       return;
@@ -102,13 +104,13 @@ export function FantasyProductBar() {
           {FANTASY_PRODUCT_LINKS.map((group, groupIndex) =>
             group.map((link, index) => (
               <li key={link.href} className={groupIndex > 0 && index === 0 ? "ffb-bar-gap" : undefined}>
-                <Link
+                <Catalog97FrameLink
                   href={link.href}
                   className="ffb-bar-link"
                   aria-current={pathname === link.href ? "page" : undefined}
                 >
                   {link.label}
-                </Link>
+                </Catalog97FrameLink>
               </li>
             )),
           )}

@@ -61,34 +61,113 @@ describe("RecipeFinderClient", () => {
     fireEvent.click(screen.getByRole("button", { name: /^\+ rice$/i }));
     expect(screen.getByLabelText("Pantry ingredients")).toBeVisible();
     fireEvent.click(screen.getByRole("button", { name: /clear/i }));
-    fireEvent.click(screen.getByRole("button", { name: "Confirm clear" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm clear the pantry" }));
     expect(screen.queryByLabelText("Pantry ingredients")).not.toBeInTheDocument();
   });
 
-  it("splits pasted ingredient lists and keeps input focus after pantry actions", async () => {
-    const user = userEvent.setup();
+  // Queried inside the shelf, since finding a button by name across every recipe card is slow.
+  const shelf = () => within(document.querySelector(".rf-shelf") as HTMLElement);
+  const press = (name: string | RegExp) => {
+    const button = shelf().getByRole("button", { name });
+    button.focus();
+    fireEvent.click(button);
+  };
+  const savedPantry = () => JSON.parse(window.localStorage.getItem(PANTRY_KEY)!);
+
+  it("splits pasted ingredient lists and keeps input focus after pantry actions", () => {
     render(<RecipeFinderClient />);
-    const input = screen.getByLabelText("Add an ingredient");
+    const input = shelf().getByLabelText("Add an ingredient");
     fireEvent.change(input, { target: { value: "Chicken, lemon, CHICKEN, , " } });
-    await user.click(screen.getByRole("button", { name: "Add ingredient" }));
-    expect(window.localStorage.getItem("recipe-finder:pantry:v1")).toBe(JSON.stringify(["chicken", "lemon"]));
+    press("Add ingredient");
+    expect(savedPantry()).toEqual(["chicken", "lemon"]);
     expect(input).toHaveFocus();
 
     fireEvent.change(input, { target: { value: "tom" } });
-    await user.click(screen.getByRole("button", { name: "tomato" }));
-    expect(screen.getByRole("button", { name: "Remove tomato" })).toBeVisible();
+    press("tomato");
+    expect(shelf().getByRole("button", { name: "Remove tomato" })).toBeVisible();
     expect(input).toHaveFocus();
-    await user.click(screen.getByRole("button", { name: "Remove tomato" }));
+    press("Remove tomato");
     expect(input).toHaveFocus();
     // One press asks, and only the second clears.
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    expect(screen.getByLabelText("Pantry ingredients")).toBeVisible();
-    await user.click(screen.getByRole("button", { name: "Keep them" }));
-    expect(screen.getByRole("button", { name: "Clear" })).toHaveFocus();
-    await user.click(screen.getByRole("button", { name: "Clear" }));
-    await user.click(screen.getByRole("button", { name: "Confirm clear" }));
+    press("Clear the pantry");
+    expect(shelf().getByLabelText("Pantry ingredients")).toBeVisible();
+    press("Keep them");
+    expect(shelf().getByRole("button", { name: "Clear the pantry" })).toHaveFocus();
+    press("Clear the pantry");
+    press("Confirm clear the pantry");
     expect(input).toHaveFocus();
-    expect(screen.queryByLabelText("Pantry ingredients")).not.toBeInTheDocument();
+    expect(shelf().queryByLabelText("Pantry ingredients")).not.toBeInTheDocument();
+  });
+
+  it("takes removed pantry items back one at a time, the latest first", () => {
+    window.localStorage.setItem(PANTRY_KEY, JSON.stringify(["egg", "my chili oil", "rice"]));
+    render(<RecipeFinderClient />);
+    press("Remove my chili oil");
+    press("Remove rice");
+    expect(shelf().getByText(/^Removed rice\./).closest("[role=status]")).toBeVisible();
+
+    press("Undo removing rice");
+    expect(savedPantry()).toEqual(["egg", "rice"]);
+    press("Undo removing my chili oil");
+    expect(savedPantry()).toEqual(["egg", "rice", "my chili oil"]);
+    // Undo went with the last item.
+    expect(shelf().getByLabelText("Add an ingredient")).toHaveFocus();
+    expect(shelf().queryByText(/^Removed/)).not.toBeInTheDocument();
+  });
+
+  it("adds nothing when the second half of a double click on Undo lands on a quick add", () => {
+    window.localStorage.setItem(PANTRY_KEY, JSON.stringify(["saffron", "leek", "miso"]));
+    render(<RecipeFinderClient />);
+    press("Remove leek");
+    press("Undo removing leek");
+    fireEvent.click(shelf().getByRole("button", { name: "+ chicken breast" }), { detail: 2 });
+    expect(savedPantry()).toEqual(["saffron", "miso", "leek"]);
+  });
+
+  it("offers no Undo for an item that is back already, or once the pantry is cleared", () => {
+    window.localStorage.setItem(PANTRY_KEY, JSON.stringify(["egg", "rice"]));
+    render(<RecipeFinderClient />);
+    press("Remove egg");
+    press(/^\+ egg$/);
+    expect(shelf().queryByRole("button", { name: /^Undo/ })).not.toBeInTheDocument();
+    press("Remove egg");
+    press("Clear the pantry");
+    // The second half of a double click lands on the confirm button, and it only asks.
+    fireEvent.click(shelf().getByRole("button", { name: "Confirm clear the pantry" }), { detail: 2 });
+    expect(savedPantry()).toEqual(["rice"]);
+    press("Confirm clear the pantry");
+    expect(shelf().queryByRole("button", { name: /^Undo/ })).not.toBeInTheDocument();
+  });
+
+  it("moves focus to the next card when unsaving takes a card out of the saved list", () => {
+    window.localStorage.setItem(
+      "recipe-finder-plan-v1",
+      JSON.stringify({ favorites: ["fluffy-pancakes", "shakshuka"], meals: [] }),
+    );
+    render(<RecipeFinderClient />);
+    fireEvent.click(screen.getByLabelText(/^Saved recipes only/));
+    const cards = within(screen.getByLabelText("Matching recipes"));
+    fireEvent.click(cards.getAllByRole("button", { name: /^Saved: / })[0]!);
+    const left = cards.getAllByRole("article");
+    expect(left).toHaveLength(1);
+    expect(left[0]).toContainElement(document.activeElement as HTMLElement);
+
+    // The last card hands focus to the count.
+    fireEvent.click(cards.getByRole("button", { name: /^Saved: / }));
+    expect(screen.getByRole("status", { name: "Recipe results" })).toHaveFocus();
+  });
+
+  it("keeps the next saved recipe when the second half of a double click on Saved lands on it", () => {
+    window.localStorage.setItem(
+      "recipe-finder-plan-v1",
+      JSON.stringify({ favorites: ["fluffy-pancakes", "shakshuka"], meals: [] }),
+    );
+    render(<RecipeFinderClient />);
+    fireEvent.click(screen.getByLabelText(/^Saved recipes only/));
+    const cards = within(screen.getByLabelText("Matching recipes"));
+    fireEvent.click(cards.getAllByRole("button", { name: /^Saved: / })[0]!, { detail: 1 });
+    fireEvent.click(cards.getByRole("button", { name: /^Saved: / }), { detail: 2 });
+    expect(JSON.parse(window.localStorage.getItem("recipe-finder-plan-v1")!).favorites).toHaveLength(1);
   });
 
   it("filters by search, view, meal, diet, and opens recipe detail", () => {
@@ -245,6 +324,36 @@ describe("RecipeFinderClient", () => {
     expect(screen.getByText(answer)).toBeVisible();
     expect(screen.queryByText(/Try removing the meal type/)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Reset filters" })).toBeVisible();
+  });
+
+  it("moves focus to the recipe count when Reset filters goes with the empty state", () => {
+    render(<RecipeFinderClient />);
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search recipes" }), { target: { value: "zzzz" } });
+    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+
+    const count = screen.getByRole("status", { name: "Recipe results" });
+    expect(count).toHaveFocus();
+    expect(count).toHaveTextContent(/^(\d+) of \1 recipes$/);
+  });
+
+  it("stops saying the pantry is saved once the browser refuses a save", () => {
+    render(<RecipeFinderClient />);
+    expect(screen.getByText(/your pantry is saved in this browser only/)).toBeVisible();
+
+    const refuse = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Quota exceeded", "QuotaExceededError");
+    });
+    const regions = screen.getAllByRole("status");
+    fireEvent.click(screen.getByRole("button", { name: /^\+ egg$/i }));
+    fireEvent.click(screen.getAllByRole("button", { name: /^Save recipe: / })[0]!);
+    refuse.mockRestore();
+
+    expect(screen.getByRole("button", { name: "Remove egg" })).toBeVisible();
+    expect(screen.queryByText(/your pantry is saved/)).not.toBeInTheDocument();
+    // Each region was in the page before its words were, so the warnings are read out.
+    for (const words of [/^Browser storage is unavailable\. Changes/, /^Browser storage is unavailable\. Your saved recipes/]) {
+      expect(regions).toContain(screen.getByText(words).closest("[role=status]"));
+    }
   });
 
   it("keeps the ordinary empty state for a search that just misses", () => {

@@ -70,6 +70,8 @@ export type FoodMapCuratorId = (typeof FOOD_MAP_CURATOR_IDS)[number];
 export interface FoodMapCurator {
   id: FoodMapCuratorId;
   name: string;
+  /** The letter the pins, the filter, and the curator cards print, so the colour is never the only sign. */
+  initial: string;
   blurb: string;
   /** Accent for the map pin and card, a chart ramp token so it follows the
    *  theme. The pins are divIcon HTML inside the page, so the variable resolves. */
@@ -80,6 +82,7 @@ export const FOOD_MAP_CURATORS: readonly FoodMapCurator[] = [
   {
     id: "bourdain",
     name: "Anthony Bourdain",
+    initial: "B",
     blurb:
       "The late chef's no-reservations picks, meaning dives, legends, and gut-truth cooking.",
     accent: "var(--c97-chart-3)",
@@ -87,12 +90,14 @@ export const FOOD_MAP_CURATORS: readonly FoodMapCurator[] = [
   {
     id: "isaac",
     name: "Isaac's Picks",
+    initial: "I",
     blurb: "My personal go-tos, the places I actually send friends to.",
     accent: "var(--c97-chart-2)",
   },
   {
     id: "google",
     name: "Top Rated on Google",
+    initial: "G",
     blurb: "Crowd favorites with the reviews to back them up.",
     accent: "var(--c97-chart-1)",
   },
@@ -827,6 +832,11 @@ export function getFoodMapCurator(id: FoodMapCuratorId): FoodMapCurator {
 
 export function getFoodMapCuisine(id: FoodMapCuisineId): FoodMapCuisine {
   return cuisineMap.get(id) ?? FOOD_MAP_CUISINES[0];
+}
+
+/** Everyone who recommends a place, in the order the data lists them. */
+export function getPlaceCuratorNames(place: FoodMapPlace): string {
+  return place.curators.map((id) => getFoodMapCurator(id).name).join(" · ");
 }
 
 /** First curator drives a place's pin + card accent color. */

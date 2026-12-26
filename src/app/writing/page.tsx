@@ -73,9 +73,7 @@ export default function WritingPage() {
             url: absoluteUrl("/writing"),
             items: posts.map((post) => ({
               name: post.title,
-              description: post.excerpt,
               url: absoluteUrl(`/writing/${post.slug}`),
-              image: absoluteUrl(post.coverImage),
             })),
           },
         }}

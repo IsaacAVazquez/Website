@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
+import { useRef, useState } from "react";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove, focusNeighbour } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { formatLongUtcDate } from "@/lib/date-formatters";
 import { prefixedId } from "@/lib/utils";
@@ -21,7 +24,10 @@ export function ToolComparison() {
   const [ids, setIds] = useState<string[]>([]);
   const [requirements, setRequirements] = useState(DEFAULT_TOOL_REQUIREMENTS);
   const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
+  const nameRef = useRef<HTMLInputElement>(null);
+  const pickerRef = useRef<HTMLSelectElement>(null);
+  const isFull = ids.length >= 4;
   const requirementsList = [
     ["ownKeys", "Use my own provider keys"],
     ["localModels", "Run local models"],
@@ -38,16 +44,20 @@ export function ToolComparison() {
         <label className="pw-field">
           Add a tool
           <select
+            ref={pickerRef}
             aria-label="Add a tool"
             value=""
-            disabled={ids.length >= 4}
             onChange={(event) => {
-              if (event.target.value) setIds([...ids, event.target.value]);
+              if (!event.target.value) return;
+              setIds([...ids, event.target.value]);
+              setMessage("");
             }}
           >
-            <option value="">Choose a tool</option>
+            <option value="">
+              {isFull ? "Four tools selected" : "Choose a tool"}
+            </option>
             {aiDevTools
-              .filter((t) => !ids.includes(t.id))
+              .filter((t) => !isFull && !ids.includes(t.id))
               .map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name}
@@ -122,15 +132,19 @@ export function ToolComparison() {
                 const tool = aiDevTools.find((t) => t.id === id);
                 return (
                   <tr key={id}>
-                    <th scope="row">
+                    <th scope="row" aria-label={tool?.name ?? `${id} (unavailable)`}>
                       {tool?.name ?? `${id} (unavailable)`}
                       <div>
                         <button
                           type="button"
                           aria-label={`Remove ${tool?.name ?? id} from comparison`}
-                          onClick={() =>
-                            setIds(ids.filter((item) => item !== id))
-                          }
+                          onClick={({ currentTarget }) => {
+                            focusNeighbour(currentTarget.closest("tr"), pickerRef.current);
+                            setIds(ids.filter((item) => item !== id));
+                            setMessage(
+                              `Removed ${tool?.name ?? id} from the comparison.`,
+                            );
+                          }}
                         >
                           Remove
                         </button>
@@ -229,14 +243,18 @@ export function ToolComparison() {
         <label className="pw-field">
           Shortlist name
           <input
+            ref={nameRef}
             maxLength={80}
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
+        {/* aria-disabled and not disabled, since a save clears the name and the button would drop its focus. */}
         <button
           className="pw-primary"
-          disabled={!name.trim() || !ids.length || store.value.length >= 20}
+          aria-disabled={
+            !name.trim() || !ids.length || store.value.length >= 20 || undefined
+          }
         >
           Save shortlist
         </button>
@@ -259,17 +277,17 @@ export function ToolComparison() {
               >
                 Load
               </button>
-              <button
-                type="button"
-                aria-label={`Delete ${saved.name}`}
-                onClick={() =>
+              <ConfirmRemove
+                label="Delete"
+                name={saved.name}
+                emptyFocusRef={nameRef}
+                onConfirm={() => {
                   store.update((latest) =>
                     latest.filter((item) => item.id !== saved.id),
-                  )
-                }
-              >
-                Delete
-              </button>
+                  );
+                  setMessage(`Deleted ${saved.name}.`);
+                }}
+              />
             </div>
           </li>
         ))}

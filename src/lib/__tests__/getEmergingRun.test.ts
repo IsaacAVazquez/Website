@@ -1,4 +1,4 @@
-import { EMERGING_RUN_MIN_COUNT, getEmergingRun } from "@/lib/draftAnalytics";
+import { getEmergingRun } from "@/lib/draftAnalytics";
 import type { DraftPick, Player, Position } from "@/types";
 
 function pick(pickNumber: number, position: Position): DraftPick {
@@ -20,25 +20,29 @@ function pick(pickNumber: number, position: Position): DraftPick {
 }
 
 describe("getEmergingRun", () => {
-  it("flags two same-position picks forming inside the window", () => {
-    const picks = [pick(8, "WR"), pick(9, "RB"), pick(10, "RB")];
-    const run = getEmergingRun(picks, 11);
-    expect(run?.position).toBe("RB");
-    expect(run?.count).toBe(EMERGING_RUN_MIN_COUNT);
+  const inARow = (from: number, positions: Position[]) =>
+    positions.map((position, index) => pick(from + index, position));
+
+  it("flags a position one pick short of a run", () => {
+    expect(getEmergingRun(inARow(5, ["RB", "WR", "RB", "RB", "WR", "RB"]), 11)).toEqual({
+      position: "RB",
+      count: 4,
+    });
   });
 
-  it("does not flag a confirmed three-pick run as emerging", () => {
-    const picks = [pick(8, "RB"), pick(9, "RB"), pick(10, "RB")];
-    expect(getEmergingRun(picks, 11)).toBeNull();
+  it("leaves a full run to the hard signal", () => {
+    expect(getEmergingRun(inARow(5, ["RB", "RB", "RB", "WR", "RB", "RB"]), 11)).toBeNull();
   });
 
-  it("ignores picks outside the trailing window", () => {
-    const picks = [pick(1, "RB"), pick(2, "RB")];
-    expect(getEmergingRun(picks, 11)).toBeNull();
+  it("says nothing while a run that just ended passes back through four", () => {
+    expect(getEmergingRun(inARow(1, ["WR", "RB", "RB", "RB", "RB", "RB", "WR", "WR"]), 9)).toBeNull();
   });
 
-  it("returns null when nothing is clustering", () => {
-    const picks = [pick(8, "WR"), pick(9, "QB"), pick(10, "TE")];
-    expect(getEmergingRun(picks, 11)).toBeNull();
+  it("reads only the last six picks", () => {
+    expect(getEmergingRun(inARow(1, ["RB", "RB", "RB", "RB", "WR", "QB", "WR", "TE"]), 9)).toBeNull();
+  });
+
+  it("returns null for three picks in six", () => {
+    expect(getEmergingRun(inARow(5, ["RB", "WR", "RB", "WR", "RB", "TE"]), 11)).toBeNull();
   });
 });

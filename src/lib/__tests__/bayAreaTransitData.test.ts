@@ -737,7 +737,7 @@ describe("buildBayAreaTransitSnapshotData", () => {
     expect(summary.heroStats.trainsTracked).toBe(1);
   });
 
-  it("drops a line or train colour that is not a six-digit hex", async () => {
+  it("prints a line and its trains in the line's own colour, whatever the feed sends", async () => {
     const hexcolor = "#fff;position:fixed;inset:0";
     const detail = JSON.parse(
       JSON.stringify(routeDetails["1"]).replaceAll("#ffff33", hexcolor)
@@ -753,9 +753,8 @@ describe("buildBayAreaTransitSnapshotData", () => {
 
     const { summary, stationBoards } = await buildBayAreaTransitSnapshotData();
 
-    // The line falls back to the colour on BART's route list.
     expect(summary.lines.find((l) => l.colorName === "Yellow")?.hexColor).toBe("#ffff33");
-    expect(stationBoards.embr.departures[0].hexColor).toBe("#888888");
+    expect(stationBoards.embr.departures[0].hexColor).toBe("#ffff33");
   });
 
   it("keeps fifteen seconds and three attempts for the scheduled build", async () => {

@@ -73,7 +73,38 @@ it("compares one workload, saves its model choices, and restores it after remoun
   );
   expect(
     parseFrontierComparisons(localStorage.getItem(FRONTIER_COMPARISONS_KEY)!),
+  ).toHaveLength(1);
+  fireEvent.click(
+    screen.getByRole("button", { name: "Confirm remove saved Support replies" }),
+  );
+  expect(
+    parseFrontierComparisons(localStorage.getItem(FRONTIER_COMPARISONS_KEY)!),
   ).toEqual([]);
+  expect(screen.getByLabelText("Comparison name")).toHaveFocus();
+});
+
+it("prints two decimals from a dollar up and as many as four below it", () => {
+  // $1.25 a million in and $10 a million out.
+  render(<FrontierWorkload {...props} />);
+  fireEvent.change(screen.getByLabelText("Add a model"), {
+    target: { value: "alpha" },
+  });
+  const costs = (requests: string, input: string, output: string) => {
+    for (const [label, value] of [
+      ["Monthly requests", requests],
+      ["Input tokens per request", input],
+      ["Output tokens per request", output],
+    ])
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    return within(screen.getByRole("row", { name: /Alpha/ }))
+      .getAllByRole("cell")
+      .slice(0, 3)
+      .map((cell) => cell.textContent?.match(/^\$[\d,]+\.\d+/)?.[0]);
+  };
+  // 3.375 and 1.875 round, and 1.50 keeps its zero.
+  expect(costs("1500", "1000", "100")).toEqual(["$3.38", "$1.88", "$1.50"]);
+  expect(costs("1", "500", "100")).toEqual(["$0.0016", "$0.0006", "$0.001"]);
+  expect(costs("0", "0", "0")).toEqual(["$0.00", "$0.00", "$0.00"]);
 });
 
 it("explains unmet requirements and prevents saving incomplete numeric inputs", () => {
@@ -99,7 +130,7 @@ it("explains unmet requirements and prevents saving incomplete numeric inputs", 
   );
   expect(
     screen.getByRole("button", { name: "Save comparison" }),
-  ).toBeDisabled();
+  ).toHaveAttribute("aria-disabled", "true");
   expect(
     screen.queryByRole("region", { name: "Workload comparison" }),
   ).not.toBeInTheDocument();
@@ -117,12 +148,25 @@ it("limits model choices to four and makes room when a model is removed", () => 
       target: { value: `model-${index}` },
     });
   }
-  expect(screen.getByLabelText("Add a model")).toBeDisabled();
-  fireEvent.click(screen.getByRole("button", { name: "Remove model Model 0" }));
+  // It says so and stays on, since a picker that switches itself off lets go of the focus it has.
   expect(screen.getByLabelText("Add a model")).toBeEnabled();
+  expect(screen.getByLabelText("Add a model")).toHaveTextContent(
+    /^Four models selected$/,
+  );
+  fireEvent.click(screen.getByRole("button", { name: "Remove model Model 0" }));
+  const next = screen.getByRole("link", {
+    name: "Provider documentation for Model 1",
+  });
+  expect(next).toHaveFocus();
+  // An Enter still held from the remove opens nothing.
+  expect(fireEvent.keyDown(next, { key: "Enter", repeat: true })).toBe(false);
+  expect(fireEvent.keyDown(next, { key: "Enter" })).toBe(true);
+  const said = screen.getByText("Removed Model 0 from the comparison.");
+  expect(said).toHaveAttribute("role", "status");
   fireEvent.change(screen.getByLabelText("Add a model"), {
     target: { value: "model-4" },
   });
+  expect(said).toBeEmptyDOMElement();
   expect(
     screen.getByRole("region", { name: "Workload comparison" }),
   ).toHaveTextContent("Model 4");
@@ -169,10 +213,13 @@ it("retains retired models and explains recalculation with the displayed dataset
   expect(
     screen.getByText(/Recalculated with the prices on this page/),
   ).toBeVisible();
-  fireEvent.click(
-    screen.getByRole("button", { name: "Remove model retired-model" }),
-  );
+  const remove = screen.getByRole("button", {
+    name: "Remove model retired-model",
+  });
+  remove.focus();
+  fireEvent.click(remove);
   expect(screen.getByText(/Add a model to compare/)).toBeVisible();
+  expect(screen.getByLabelText("Add a model")).toHaveFocus();
 });
 
 it("preserves a comparison saved in another tab and reports storage write failures", () => {
@@ -196,8 +243,11 @@ it("preserves a comparison saved in another tab and reports storage write failur
   fireEvent.change(screen.getByLabelText("Comparison name"), {
     target: { value: "Memory comparison" },
   });
+  const statuses = screen.getAllByRole("status");
   fireEvent.click(screen.getByRole("button", { name: "Save comparison" }));
   expect(screen.getByText(/Browser storage is unavailable/)).toBeVisible();
+  // A status element added together with its words may not be read out.
+  expect(statuses).toContain(screen.getByText(/Browser storage is unavailable/).parentElement);
   expect(
     screen.getByRole("button", { name: "Load Memory comparison" }),
   ).toBeVisible();

@@ -1,9 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { RECIPES } from "@/data/recipesSnapshot";
 import { useClientNow } from "@/hooks/useClientNow";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { toLocalDateKey } from "@/lib/date-formatters";
+import { ignoreSecondPress } from "@/lib/doublePress";
 import {
   recipeMap,
   shoppingList,
@@ -30,9 +33,7 @@ export function RecipeMealPlan({
   const today = now ? toLocalDateKey(new Date(now)) : "";
   const [startDraft, setStartDraft] = useState("");
   const [mealDate, setMealDate] = useState("");
-  const [message, setMessage] = useState("");
-  // The meal whose Remove is armed. A second press removes it, "Keep it" disarms.
-  const [confirmingRemove, setConfirmingRemove] = useState<string | null>(null);
+  const [message, setMessage] = useStatusLine();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const start = startDraft || today;
   const days = weekDates(start);
@@ -126,7 +127,7 @@ export function RecipeMealPlan({
             onChange={(event) => setMealDate(event.target.value)}
           />
         </label>
-        <button type="submit" className="rf-plan-button" disabled={!start}>
+        <button type="submit" className="rf-plan-button" disabled={!start} onClick={ignoreSecondPress}>
           Add meal
         </button>
       </form>
@@ -135,54 +136,25 @@ export function RecipeMealPlan({
         <ul className="rf-plan-meals">
           {meals.map((meal) => {
             const title = recipeMap.get(meal.recipeId)?.title;
-            const armed = confirmingRemove === meal.id;
             return (
               <li key={meal.id}>
                 <span>
                   {meal.date} · {title}
                 </span>
                 <span className="rf-plan-meal-actions">
-                  <button
-                    type="button"
+                  <ConfirmRemove
+                    name={`${title} on ${meal.date}`}
+                    label="Remove meal"
                     className="rf-plan-button"
-                    aria-label={`${armed ? "Confirm remove" : "Remove meal"}, ${title} on ${meal.date}`}
-                    onClick={(event) => {
-                      if (!armed) {
-                        setConfirmingRemove(meal.id);
-                        return;
-                      }
-                      // Focus goes to the next meal's Remove, else the previous one's, else the plan heading.
-                      const item = event.currentTarget.closest("li");
-                      const next = (
-                        item?.nextElementSibling ?? item?.previousElementSibling
-                      )?.querySelector("button");
+                    emptyFocusRef={headingRef}
+                    onConfirm={() => {
                       update((latest) => ({
                         ...latest,
                         meals: latest.meals.filter((entry) => entry.id !== meal.id),
                       }));
-                      setConfirmingRemove(null);
                       setMessage(`Removed ${title} on ${meal.date}.`);
-                      requestAnimationFrame(() =>
-                        (next?.isConnected ? next : headingRef.current)?.focus(),
-                      );
                     }}
-                  >
-                    {armed ? "Confirm remove" : "Remove meal"}
-                  </button>
-                  {armed ? (
-                    <button
-                      type="button"
-                      className="rf-plan-button"
-                      onClick={(event) => {
-                        setConfirmingRemove(null);
-                        (
-                          event.currentTarget.previousElementSibling as HTMLElement | null
-                        )?.focus();
-                      }}
-                    >
-                      Keep it
-                    </button>
-                  ) : null}
+                  />
                 </span>
               </li>
             );

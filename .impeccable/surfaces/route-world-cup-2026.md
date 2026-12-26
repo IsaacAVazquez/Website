@@ -45,3 +45,5 @@ Fixed on that branch:
 - Bracket picks only register on the three-letter name glyphs (5b-C-009)
 - Team buttons show the three-letter code but are named with the full country (5b-C-010)
 - Back does not unpin a team or undo the first tab change (5b-C-011)
+
+On 2026-12-24 the site audit fixes settled two things here. The zone dots keep their own colours in a forced palette, inside a ring in the palette's text colour, because a fill can sit close to the palette's ground when the site's theme and the contrast theme differ. The team card's Try again button sits after the card's live region so it isn't read out with the error, and a press moves focus to the team's name, because the button goes while the request runs.

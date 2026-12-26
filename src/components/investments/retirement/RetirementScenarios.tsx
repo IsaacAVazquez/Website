@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
-import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
+import { ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
+import { ignoreSecondPress } from "@/lib/doublePress";
 import { formatCurrency, type RetirementPlanInput } from "@/lib/retirement";
 import { DISPLAY_TIME_ZONE, formatLongUtcDate } from "@/lib/date-formatters";
 import {
@@ -13,42 +16,6 @@ import {
 } from "@/lib/retirement/scenarios";
 
 import { RetirementScenarioTable } from "./RetirementScenarioTable";
-
-// The holdings table's two-step remove. The first press asks, focus moves to
-// Cancel so a second press cannot delete by accident, and Cancel hands focus
-// back to Remove.
-function RemovePlanButton({ name, onRemove }: { name: string; onRemove: () => void }) {
-  const [confirming, setConfirming] = useState(false);
-  const removeRef = useRef<HTMLButtonElement>(null);
-  const cancelRef = useRef<HTMLButtonElement>(null);
-  useEffect(() => {
-    if (confirming) cancelRef.current?.focus();
-  }, [confirming]);
-  if (!confirming) {
-    return (
-      <button type="button" ref={removeRef} onClick={() => setConfirming(true)}>
-        Remove {name}
-      </button>
-    );
-  }
-  return (
-    <>
-      <button type="button" onClick={onRemove}>
-        Confirm remove {name}
-      </button>
-      <button
-        type="button"
-        ref={cancelRef}
-        onClick={() => {
-          setConfirming(false);
-          setTimeout(() => removeRef.current?.focus(), 0);
-        }}
-      >
-        Cancel
-      </button>
-    </>
-  );
-}
 
 export function RetirementScenarios({
   plan,
@@ -65,19 +32,7 @@ export function RetirementScenarios({
   const [selected, setSelected] = useState<string[]>([]);
   const [comparison, setComparison] = useState<RetirementScenario[]>([]);
   const [message, setMessage] = useState("");
-  // A removal drops the button that had focus, so focus moves to the first
-  // control of the plan now in that place, or of the one above it at the
-  // end, and to the plan name field once the list is empty.
-  const listRef = useRef<HTMLUListElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
-  function focusAfterRemove(index: number) {
-    setTimeout(() => {
-      const rows = listRef.current?.children;
-      const row = rows?.[Math.min(index, rows.length - 1)];
-      const target = row?.querySelector<HTMLElement>(".pw-actions :is(input:not(:disabled), button)");
-      (target ?? nameRef.current)?.focus();
-    }, 0);
-  }
   const year = Number(
     new Intl.DateTimeFormat("en-US", {
       timeZone: DISPLAY_TIME_ZONE,
@@ -99,7 +54,7 @@ export function RetirementScenarios({
     <ProjectWorkspace
       id="retirement-comparisons"
       title="Compare saved retirement plans"
-      description="Save the current inputs under a name, then choose up to four plans to compare. Each saved plan keeps all the inputs you entered and stays in this browser."
+      description={`Save the current inputs under a name, then choose up to four plans to compare. Each saved plan keeps all the inputs you entered${saved.status === "memory-only" ? "" : " and stays in this browser"}.`}
     >
       <form
         className="pw-fields"
@@ -122,7 +77,7 @@ export function RetirementScenarios({
           if (added) {
             setName("");
             setMessage("Plan saved.");
-            setSelected((ids) => [...ids, row.id].slice(-4));
+            setSelected([...chosen, row.id].slice(-4));
           } else
             setMessage(
               "Twenty plans are saved. Remove one before saving another.",
@@ -135,14 +90,17 @@ export function RetirementScenarios({
             ref={nameRef}
             required
             maxLength={80}
+            placeholder="Retire at 60"
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
+        {/* aria-disabled and not disabled, since a save clears the name and the button would drop its focus. */}
         <button
           className="pw-primary"
           type="submit"
-          disabled={saved.value.length >= 20 || !name.trim()}
+          aria-disabled={saved.value.length >= 20 || !name.trim() || undefined}
+          onClick={ignoreSecondPress}
         >
           Save current retirement plan
         </button>
@@ -153,8 +111,8 @@ export function RetirementScenarios({
           changing an input.
         </p>
       )}
-      <ul className="pw-list" ref={listRef}>
-        {saved.value.map((row, index) => (
+      <ul className="pw-list">
+        {saved.value.map((row) => (
           <li key={row.id}>
             <div className="pw-actions">
               <label className="pw-check">
@@ -181,15 +139,17 @@ export function RetirementScenarios({
               >
                 Load {row.name}
               </button>
-              <RemovePlanButton
+              <ConfirmRemove
                 name={row.name}
-                onRemove={() => {
+                printName
+                keepLabel="Cancel"
+                emptyFocusRef={nameRef}
+                onConfirm={() => {
                   saved.update((latest) =>
                     latest.filter((item) => item.id !== row.id),
                   );
                   setComparison([]);
                   setMessage(`Removed ${row.name}.`);
-                  focusAfterRemove(index);
                 }}
               />
             </div>
@@ -217,12 +177,11 @@ export function RetirementScenarios({
         </button>
         <span className="pw-note">{chosen.length} of 4 selected</span>
       </div>
-      {changedSinceComparison && (
-        <p role="status">
-          The selection or saved plans changed. Compare again to update the
-          table.
-        </p>
-      )}
+      <p role="status" className="c97-status">
+        {changedSinceComparison
+          ? "The selection or saved plans changed. Compare again to update the table."
+          : ""}
+      </p>
       {results.length > 0 && (
         <>
           <p className="pw-note">

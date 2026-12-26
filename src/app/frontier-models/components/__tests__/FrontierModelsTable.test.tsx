@@ -100,6 +100,15 @@ describe("FrontierModelsTable", () => {
       "https://example.com/alpha"
     );
     expect(screen.queryByText("Bravo editorial note.")).toBeNull();
+    // A link inside the list would belong to no term.
+    expect(within(detail).getByRole("link", { name: /provider docs/i }).closest("dl")).toBeNull();
+  });
+
+  it("names each row by its model", () => {
+    render(<FrontierModelsTable models={MODELS} selectedModelId={null} onSelectModel={jest.fn()} />);
+
+    const names = screen.getAllByRole("rowheader").map((cell) => within(cell).getByRole("button").textContent);
+    expect(names).toEqual(["Alpha", "Charlie", "Bravo"]);
   });
 
   it("carries the release date and reasoning badge a phone hides into the open row", () => {

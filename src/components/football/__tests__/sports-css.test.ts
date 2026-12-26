@@ -21,6 +21,25 @@ describe("detail-drawer.css", () => {
   );
 });
 
+describe("the football sheets on a phone held sideways", () => {
+  it.each([
+    ["sports-board.css", board, "sb"],
+    ["league-table.css", league, "lt"],
+  ])("%s pins its toolbar only where the screen is tall enough to spare the room", (_name, css, prefix) => {
+    expect(css).toMatch(
+      new RegExp(
+        `@media screen and \\(min-width: 40em\\) and \\(min-height: 30em\\) \\{\\s*\\.${prefix}-board > \\.${prefix}-toolbar \\{\\s*position: sticky;`
+      )
+    );
+  });
+
+  it("detail-drawer.css clears the camera after the padding shorthand, which would undo it", () => {
+    expect(drawer).toMatch(
+      /\spadding: var\(--c97-sp-3\);[^}]*\spadding-right: max\(var\(--c97-sp-3\), env\(safe-area-inset-right\)\);/
+    );
+  });
+});
+
 describe("the football sheets", () => {
   it.each(["detail-drawer.css", "league-table.css", "points-ladder.css", "seed-ladder.css", "sports-board.css"])(
     "%s names screen or print on every width query",
@@ -58,10 +77,26 @@ describe("the football sheets", () => {
     ["league-table.css", league, "lt"],
   ])("%s leaves the phone's scrolling switch row room for a focus ring", (_name, css, prefix) => {
     // A scroll box clips an outline drawn outside it.
-    const phone = css.slice(css.indexOf("@media screen and (max-width: 639px)"));
+    const phone = css.slice(css.indexOf("@media screen and (max-width: 39.9375em)"));
     const rule = phone.match(new RegExp(`\\.${prefix}-board \\.${prefix}-switch \\{([^}]*)\\}`))?.[1] ?? "";
     expect(rule).toContain("margin: -5px;");
     expect(rule).toContain("padding: 5px;");
+  });
+
+  it("league-table.css sets the club dropdown's height, since Safari ignores its minimum", () => {
+    expect(league).toMatch(/\.lt-select \{[^}]*\sheight: max\(44px, 2\.75rem\);/);
+  });
+
+  it("league-table.css draws the goals bars in forced colours, which paint over a fill", () => {
+    expect(league).toMatch(
+      /@media \(forced-colors: active\) \{\s*\.lt-strip-pulse \{\s*forced-color-adjust: none;\s*--c97-ink: CanvasText;/
+    );
+  });
+
+  it("league-table.css keeps the zones' own colours in forced colours, on the rows and in the legend", () => {
+    const forced = league.slice(league.lastIndexOf("@media (forced-colors: active)"));
+    expect(forced).toMatch(/\.lt-col-pos \{\s*forced-color-adjust: none;[^}]*box-shadow: inset 5px 0 0 var\(--zone\)/);
+    expect(forced).toMatch(/\.lt-legend li\[data-zone\]::before \{\s*forced-color-adjust: none;/);
   });
 
   it("league-table.css keeps its dark palette and its dark crest chips to the screen", () => {

@@ -78,6 +78,17 @@ describe("ValuationRatiosPanel with industry comparison", () => {
     expect(calls).toContainEqual(["AAPL", "industry"]);
   });
 
+  it("gives no verdict on a price multiple at or below zero", () => {
+    sections.industry = { data: [{ metric: "P/B Ratio", value: -583, industryAvg: 5.8 }] };
+    render(<ValuationRatiosPanel symbol="MCD" />);
+
+    const pb = compareRow("P/B Ratio");
+    expect(pb.values).toEqual(["-583.00", "5.80"]);
+    expect(pb.badge).toBe("Below");
+    expect(pb.badgeClass).not.toMatch(/--c97-(positive|negative)/);
+    expect(screen.queryByText(/favorable/i)).toBeNull();
+  });
+
   it("reads a metric-keyed object and leaves out the badge when a side is missing", () => {
     sections.industry = {
       data: {

@@ -32,3 +32,5 @@ The December 10, 2026 audit scored this page 32/40 on Nielsen's heuristics befor
 Still open, with the options for each in the audit document:
 
 - First screen shows the picks as if they were the result (5b-C-012, my call)
+
+On 2026-12-24 the team and player cells became row headers. The shared table keeps the column label's type and sticky ground to its head, and one rule in `march-madness.css` sets the `th` of a body row in bold, so a new table on this page only needs `scope="row"` on its name cell.

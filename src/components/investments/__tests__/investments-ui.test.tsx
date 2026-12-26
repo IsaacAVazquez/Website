@@ -322,7 +322,44 @@ describe("investments UI", () => {
     );
   });
 
-  it("returns focus to the Add holding toggle when the form closes", async () => {
+  it("asks for the ticker list again on Add position when it didn't load", async () => {
+    mockFetch.mockRejectedValue(new Error("offline"));
+    const onAdd = jest.fn();
+    await act(async () => {
+      root.render(<AddStockForm onAdd={onAdd} />);
+    });
+    const press = async (label: string) => {
+      await act(async () => (container.querySelector(`button[aria-label="${label}"]`) as HTMLButtonElement).click());
+      await flushPromises();
+    };
+
+    await press("Add holding");
+    await act(async () => {
+      setInputValue(container.querySelector("#add-symbol") as HTMLInputElement, "MSFT");
+      setInputValue(container.querySelector("#add-shares") as HTMLInputElement, "3");
+      setInputValue(container.querySelector("#add-cost") as HTMLInputElement, "80");
+    });
+    await press("Add position");
+    expect(container.textContent).toContain("Ticker coverage could not be checked. Try again in a moment.");
+
+    let load!: (response: unknown) => void;
+    mockFetch.mockReturnValue(new Promise((resolve) => (load = resolve)));
+    await press("Add position");
+    // The list can be slow. What is typed meanwhile counts, and focus stays where the visitor put it.
+    await act(async () => setInputValue(container.querySelector("#add-shares") as HTMLInputElement, "30"));
+    const elsewhere = document.body.appendChild(document.createElement("button"));
+    elsewhere.focus();
+    await act(async () => load({ ok: true, json: async () => curatedIndex }));
+    await flushPromises();
+    expect(onAdd).toHaveBeenCalledWith({ symbol: "MSFT", shares: 30, averageCost: 80 });
+    expect(document.activeElement).toBe(elsewhere);
+    elsewhere.remove();
+  });
+
+  it.each([
+    ["the page", false],
+    ["something around the button, as in Safari", true],
+  ])("returns focus to the Add holding toggle when the form closes with focus on %s", async (_, isAround) => {
     jest.useFakeTimers();
     mockFetch.mockResolvedValue({ ok: true, json: async () => curatedIndex });
     await act(async () => {
@@ -331,6 +368,10 @@ describe("investments UI", () => {
     const toggle = () => container.querySelector('button[aria-label="Add holding"]') as HTMLButtonElement | null;
 
     await act(async () => toggle()?.click());
+    if (isAround) {
+      container.tabIndex = -1;
+      container.focus();
+    }
     await act(async () => (container.querySelector('button[aria-label="Cancel"]') as HTMLButtonElement | null)?.click());
     act(() => jest.runOnlyPendingTimers());
 
@@ -495,6 +536,30 @@ describe("investments UI", () => {
     expect(container.textContent).toContain("Price as of Mar 15, 2026");
     expect(container.textContent).toContain("Showing the latest saved close from Mar 15, 2026.");
     expect(container.textContent).toContain("Market quote is temporarily unavailable.");
+  });
+
+  it("keeps focus around Retry when the button goes with its own press", async () => {
+    const failThenRetry = async (tab: "overview" | "industry") => {
+      stockDataTestUtils.clearCaches();
+      mockFetch.mockRejectedValue(new Error("offline"));
+      await act(async () => {
+        root.render(<ResearchSection symbol="V" activeTab={tab} onTabChange={() => {}} />);
+      });
+      await flushPromises();
+      const retry = Array.from(container.querySelectorAll("button")).find((item) => item.textContent === "Retry")!;
+      retry.focus();
+      mockVisaQuote(new Date().toISOString());
+      await act(async () => retry.click());
+      await flushPromises();
+      expect(retry.isConnected).toBe(false);
+    };
+
+    // The company itself didn't load, so there are no tabs yet.
+    await failThenRetry("overview");
+    expect(document.activeElement?.id).toBe("research-section");
+    // The company is here and one tab's own request failed.
+    await failThenRetry("industry");
+    expect(document.activeElement?.id).toBe("research-panel-industry");
   });
 
   it("shows a no-price state when neither market quotes nor historical prices are available", async () => {

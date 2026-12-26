@@ -91,7 +91,7 @@
 /* The numeral carries the misregistration, far past the system's usual offset. */
 .numeral {
   display: block;
-  font-size: clamp(96px, 20vw, 220px);
+  font-size: clamp(6rem, 20vw, 13.75rem);
   line-height: 0.85;
   text-shadow:
     -0.06em 0.045em 0 var(--c97-overprint);
@@ -155,6 +155,6 @@
   }
 
   .numeral {
-    font-size: 148px;
+    font-size: 9.25rem;
   }
 }

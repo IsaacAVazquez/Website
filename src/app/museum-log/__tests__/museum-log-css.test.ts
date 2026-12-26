@@ -12,6 +12,16 @@ function basisRem(selector: string): number {
 }
 
 describe("museum-log.css", () => {
+  it("holds the trip finder to a 320px phone, long museum names and all", () => {
+    expect(css).toMatch(/\n\.mlog-trip-body\s*\{[^}]*grid-template-columns:\s*minmax\(0, 1fr\)/);
+    // The ghost button keeps its words on one line, which is wider than the phone for some museums.
+    expect(css).toMatch(/\n\.mlog-trip-results \.c97-btn-ghost\s*\{[^}]*white-space:\s*normal/);
+  });
+
+  it("wraps a visit note that is one long word", () => {
+    expect(css).toMatch(/\n\.mlog-italic\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  });
+
   it("fits the strip of last visits beside the title in the 1080px shell", () => {
     // The strip arrives once the saved log is read. Beside the title it costs the
     // catalog a line or two of the lede, where a row of its own would cost a row of tickets.
@@ -19,6 +29,11 @@ describe("museum-log.css", () => {
     const widestColumnGap = 44; // --c97-sp-4 at its upper clamp
     const needed = (basisRem(".mlog-title") + basisRem(".mlog-head .mlog-strip-wrap")) * 16 + widestColumnGap;
     expect(needed).toBeLessThanOrEqual(shell);
+  });
+
+  it("gives a museum's ticket room for its longest word", () => {
+    // "Metropolitan" at the ticket's largest type breaks in a 14rem column and fits in 17rem.
+    expect(css).toMatch(/\.mlog-detail-head\s*\{[^}]*grid-template-columns:\s*minmax\(0, 17rem\)/);
   });
 
   it("keeps the strip wide enough for three tickets across", () => {

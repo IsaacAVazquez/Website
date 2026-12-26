@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { geoAzimuthalEqualArea, geoCentroid, geoDistance, geoEqualEarth, geoGraticule10, geoPath, type GeoPermissibleObjects } from "d3";
+import { usePrinting } from "@/hooks/usePrinting";
 import { readTable, type Airport, type Reference } from "@/lib/flightLog/reference";
 
 export interface MapRoute {
@@ -25,6 +26,8 @@ interface FlightMapProps {
 
 const PADDING = 44;
 const LABEL_HEIGHT = 16;
+/** The map's box on a printed sheet, 380px tall in the stylesheet and about this wide on Letter. */
+const PAPER = { width: 650, height: 380 };
 /** Radians from the middle of the log beyond which a flat local chart stops working. */
 const LOCAL_CHART_RADIUS = 1;
 /** The lower 48, for a log with no flights on it. */
@@ -34,9 +37,11 @@ const pairKey = (a: string, b: string) => [a, b].sort().join("-");
 
 export function FlightMap({ airports, routes, selected, plane, label }: FlightMapProps) {
   const frame = useRef<HTMLDivElement>(null);
-  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+  const [screenSize, setSize] = useState<{ width: number; height: number } | null>(null);
+  // Shrunk from a window's size, the airport codes would be too small to read on paper.
+  const size = usePrinting() ? PAPER : screenSize;
   const [outlines, setOutlines] = useState<Outlines | null>(null);
-  const [hovered, setHovered] = useState<MapRoute | null>(null);
+  const [hovered, setHovered] = useState<string | null>(null);
 
   useEffect(() => {
     const element = frame.current;
@@ -122,19 +127,24 @@ export function FlightMap({ airports, routes, selected, plane, label }: FlightMa
     () => (chart && outlines ? { land: chart.path(outlines.land) ?? "", borders: chart.path(outlines.borders) ?? "" } : null),
     [chart, outlines],
   );
-  const chosen = selected ? pairKey(selected.from, selected.to) : null;
+  // A cancelled flight, or one from an airport that isn't on file, has no line here to mark.
+  const wanted = selected ? pairKey(selected.from, selected.to) : null;
+  const chosen = lines.some((line) => pairKey(line.from, line.to) === wanted) ? wanted : null;
+  const noted = lines.find((line) => pairKey(line.from, line.to) === hovered);
   const planeAt = plane && chart ? chart.projection([plane.lon, plane.lat]) : null;
 
   return (
-    <div className="ft-map" ref={frame}>
+    // The note goes when a mouse leaves the route. A lifted finger counts as leaving too, so a touched
+    // route's note stays until the next touch, which reaches this box before the route in it.
+    <div className="ft-map" ref={frame} onPointerEnter={() => setHovered(null)}>
       {chart && size ? (
-        <svg width={size.width} height={size.height} role="img" aria-label={label}>
+        <svg width={size.width} height={size.height} viewBox={`0 0 ${size.width} ${size.height}`} role="img" aria-label={label}>
           <path className="ft-map-graticule" d={chart.graticule} />
           {coast ? (<><path className="ft-map-land" d={coast.land} /><path className="ft-map-borders" d={coast.borders} /></>) : null}
           {chart.arcs.map(({ line, d }) => {
             const key = pairKey(line.from, line.to);
             return (
-              <g key={key} onPointerEnter={() => setHovered(line)} onPointerLeave={() => setHovered(null)}>
+              <g key={key} onPointerEnter={() => setHovered(key)} onPointerLeave={(event) => { if (event.pointerType !== "touch") setHovered(null); }}>
                 <path className="ft-map-hit" d={d} />
                 <path
                   className="ft-map-route"
@@ -160,9 +170,9 @@ export function FlightMap({ airports, routes, selected, plane, label }: FlightMa
           ) : null}
         </svg>
       ) : null}
-      {hovered ? (
+      {noted ? (
         <p className="ft-map-note" aria-hidden="true">
-          {hovered.from} and {hovered.to}, {hovered.count} {hovered.count === 1 ? "flight" : "flights"}
+          {noted.from} and {noted.to}, {noted.count} {noted.count === 1 ? "flight" : "flights"}
         </p>
       ) : null}
     </div>

@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { Catalog97Shell } from "./Catalog97Shell";
 import { Catalog97Slot } from "./Catalog97Primitives";
 import type { BlogPostPreview } from "@/lib/blog";
 import { BLOG_TOPIC_PAGES } from "@/lib/blog-config";
 import { sep } from "@/lib/date-formatters";
+import { readEnum } from "@/lib/searchParams";
+import { useAddressFilters } from "@/hooks/useAddressFilters";
 
 interface SectionSummary {
   id: string;
@@ -38,19 +40,22 @@ export interface Catalog97WritingProps {
 const ALL = "all";
 // The length filter is derived from reading time, with no frontmatter of its
 // own, and its two totals use the same five-minute cut.
-type SortMode = "newest" | "shortest" | "longest";
+const SORT_MODES = ["newest", "shortest", "longest"] as const;
 /** Notes run five minutes or under, and essays run longer. */
-type LengthFilter = "any" | "notes" | "essays";
+const LENGTH_FILTERS = ["any", "notes", "essays"] as const;
+/** What the address leaves out. */
+const DEFAULT_FILTERS = { q: "", category: ALL, sort: "newest", length: "any" };
 
 /** The two flat fields the design alternates across the featured pair. */
 const FEATURED_FIELDS = ["ink-vermilion", "ink-peach"] as const;
 // Slot widths measured 2026-11-02: one column (about 88vw) up to 727px, two
-// columns (about 42vw) to 1280px, then 508px. ponytail: phones claim 55vw, not
+// columns (about 42vw) to 1280px, then 508px. The columns and the page's full
+// width are in rem, so the steps are too. ponytail: phones claim 55vw, not
 // their real 85vw, so 2x to 3x screens fetch the 640w or 750w cover (39 to 55 KB)
 // instead of 1080w to 1200w (120 to 158 KB), since the first cover is this page's
 // LCP element. Raise 55vw toward 85vw if the covers read soft on 3x phones.
 const FEATURED_SIZES =
-  "(max-width: 480px) 55vw, (max-width: 727px) 88vw, (max-width: 1280px) 42vw, 508px";
+  "(max-width: 480px) 55vw, (max-width: 45.45em) 88vw, (max-width: 80em) 42vw, 31.75rem";
 
 /**
  * The cover to lay over a featured field, or nothing.
@@ -122,11 +127,10 @@ export function Catalog97Writing({
     that costs in page weight and what it has not been shown to change.
   */
   const archivePageSize = 30;
-  const [active, setActive] = useState<string>(ALL);
-  const [archiveLimit, setArchiveLimit] = useState(archivePageSize);
-  const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortMode>("newest");
-  const [length, setLength] = useState<LengthFilter>("any");
+  const { params, change, type, settle, watcher } = useAddressFilters(DEFAULT_FILTERS);
+  const query = params.get("q") ?? "";
+  const sort = readEnum(params, "sort", SORT_MODES, "newest");
+  const length = readEnum(params, "length", LENGTH_FILTERS, "any");
   const filtersRef = useRef<HTMLDivElement>(null);
 
   const totalNotes = useMemo(
@@ -143,6 +147,7 @@ export function Catalog97Writing({
     ],
     [posts.length, clusters, buckets],
   );
+  const active = readEnum(params, "category", tabs.map((tab) => tab.id), ALL);
 
   const filtered = useMemo(() => {
     let matches: WritingIndexPost[];
@@ -201,17 +206,46 @@ export function Catalog97Writing({
 
   // The featured band sits above the filters and leaves when a filter goes
   // on. An engine without scroll anchoring would then slide the controls out
-  // from under the reader, so the controls are brought back into view.
+  // from under the reader, so the controls are brought back into view. Only
+  // for a change made here, since Back and a reload have their own place.
   const wasDefaultView = useRef(isDefaultView);
+  const changedHere = useRef(false);
   useEffect(() => {
-    if (wasDefaultView.current === isDefaultView) return;
+    const flipped = wasDefaultView.current !== isDefaultView;
+    if (flipped && changedHere.current) {
+      // A frame later, since Safari's engine ends a key press by scrolling back
+      // to where the caret was.
+      requestAnimationFrame(() =>
+        filtersRef.current?.scrollIntoView?.({ block: "nearest" }),
+      );
+    }
     wasDefaultView.current = isDefaultView;
-    filtersRef.current?.scrollIntoView?.({ block: "nearest" });
-  }, [isDefaultView]);
+    changedHere.current = false;
+  });
+  const filter = (patch: Partial<typeof DEFAULT_FILTERS>) => {
+    // Pressing the filter already on changes nothing and renders nothing, so it leaves no mark.
+    const before = window.location.search;
+    change(patch);
+    changedHere.current = window.location.search !== before;
+  };
+  // The server's box takes typing before React is ready, and a difference from
+  // what the server sent is that text. It runs after the effect above, which
+  // clears the mark.
+  useEffect(() => {
+    const box = searchInputRef.current;
+    if (!box || box.value === box.defaultValue) return;
+    // After a reload the browser puts the address's own text back in the box.
+    if (box.value === new URLSearchParams(window.location.search).get("q")) return;
+    changedHere.current = true;
+    type(box.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Read the box once, on mount
+  }, []);
   const featured = isDefaultView
     ? filtered.filter((post) => post.cluster).slice(0, 2)
     : [];
   const archive = filtered.filter((post) => !featured.includes(post));
+  const archiveLimit =
+    params.get("archive") === "all" ? archive.length : archivePageSize;
   const remainingArchive = Math.max(archive.length - archiveLimit, 0);
 
   return (
@@ -257,11 +291,11 @@ export function Catalog97Writing({
             className="c97-shell"
             style={{
               display: "grid",
-              // min() so the 300px floor cannot exceed a narrower shell. At a
+              // min() so the 18.75rem floor cannot exceed a narrower shell. At a
               // 320px viewport the shell is 249px and the bare floor pushed
               // this band to 328px, which was real horizontal scroll.
               gridTemplateColumns:
-                "repeat(auto-fit,minmax(min(100%, 300px),1fr))",
+                "repeat(auto-fit,minmax(min(100%, 18.75rem),1fr))",
               gap: "var(--c97-sp-5)",
             }}
           >
@@ -403,11 +437,16 @@ export function Catalog97Writing({
               scrollMarginTop: "var(--c97-sp-7)",
             }}
           >
+            <noscript>
+              <p className="c97-prose">
+                The search, the filters, and the rest of the archive need JavaScript turned on to work.
+              </p>
+            </noscript>
             <div
               style={{
                 display: "grid",
                 gridTemplateColumns:
-                  "repeat(auto-fit,minmax(min(100%,200px),1fr))",
+                  "repeat(auto-fit,minmax(min(100%,12.5rem),1fr))",
                 gap: "var(--c97-sp-2)",
                 alignItems: "end",
               }}
@@ -419,9 +458,10 @@ export function Catalog97Writing({
                   type="search"
                   value={query}
                   onChange={(event) => {
-                    setQuery(event.target.value);
-                    setArchiveLimit(archivePageSize);
+                    changedHere.current = true;
+                    type(event.target.value);
                   }}
+                  onBlur={settle}
                   placeholder="Search writing"
                   className="c97-field"
                 />
@@ -430,10 +470,7 @@ export function Catalog97Writing({
                 <span className="c97-kicker">Sort writing</span>
                 <select
                   value={sort}
-                  onChange={(event) => {
-                    setSort(event.target.value as SortMode);
-                    setArchiveLimit(archivePageSize);
-                  }}
+                  onChange={(event) => filter({ sort: event.target.value })}
                   className="c97-field"
                 >
                   <option value="newest">Newest first</option>
@@ -445,10 +482,7 @@ export function Catalog97Writing({
                 <span className="c97-kicker">Length</span>
                 <select
                   value={length}
-                  onChange={(event) => {
-                    setLength(event.target.value as LengthFilter);
-                    setArchiveLimit(archivePageSize);
-                  }}
+                  onChange={(event) => filter({ length: event.target.value })}
                   className="c97-field"
                 >
                   <option value="any">Any length</option>
@@ -462,10 +496,7 @@ export function Catalog97Writing({
               <select
                 name="category"
                 value={active}
-                onChange={(event) => {
-                  setActive(event.target.value);
-                  setArchiveLimit(archivePageSize);
-                }}
+                onChange={(event) => filter({ category: event.target.value })}
                 className="c97-field"
               >
                 {tabs.map((tab) => (
@@ -487,11 +518,7 @@ export function Catalog97Writing({
                     key={tab.id}
                     type="button"
                     aria-pressed={selected}
-                    onClick={() => {
-                      setActive(tab.id);
-                      // A new filter is a new list, so it starts at the first page.
-                      setArchiveLimit(archivePageSize);
-                    }}
+                    onClick={() => filter({ category: tab.id })}
                     className="c97-microlink"
                     style={{
                       background: "none",
@@ -522,6 +549,7 @@ export function Catalog97Writing({
             <p className="sr-only" role="status">
               {filtered.length} of {posts.length} pieces match
             </p>
+            {watcher}
           </div>
 
           {archive.length > 0 ? (
@@ -588,10 +616,7 @@ export function Catalog97Writing({
                 type="button"
                 className="c97-btn-ghost"
                 onClick={() => {
-                  setQuery("");
-                  setActive(ALL);
-                  setLength("any");
-                  setArchiveLimit(archivePageSize);
+                  filter({ q: "", category: ALL, length: "any" });
                   searchInputRef.current?.focus();
                 }}
               >
@@ -625,12 +650,11 @@ export function Catalog97Writing({
               onClick={() => {
                 // The button unmounts, so hand focus to the first row it
                 // revealed rather than letting it fall back to the page.
-                const firstRevealed = archiveLimit;
-                setArchiveLimit(archive.length);
+                change({ archive: "all" });
                 window.setTimeout(() => {
                   document
                     .querySelector<HTMLElement>(
-                      `[data-archive-row="${firstRevealed}"] a`,
+                      `[data-archive-row="${archivePageSize}"] a`,
                     )
                     ?.focus();
                 }, 0);
@@ -669,10 +693,10 @@ export function Catalog97Writing({
           <div
             style={{
               display: "grid",
-              // A 180px floor fits four across from about 990px, so the seven
+              // An 11.25rem floor fits four across from about 990px, so the seven
               // topics print 4+3 instead of 3+3 and one on its own.
               gridTemplateColumns:
-                "repeat(auto-fit,minmax(min(100%,180px),1fr))",
+                "repeat(auto-fit,minmax(min(100%,11.25rem),1fr))",
               columnGap: "var(--c97-sp-5)",
               // Each topic link is a 50px hit box, so a --c97-sp-2 gap let every
               // row overlap the next by 15 to 20px. sp-5 keeps the boxes apart,

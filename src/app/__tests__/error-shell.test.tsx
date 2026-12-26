@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { usePathname } from "next/navigation";
 import GlobalRouteError from "@/app/error";
 
@@ -65,5 +65,22 @@ describe("Catalog 97 error shells", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Couldn't load this page." }),
     ).toBeVisible();
+  });
+
+  it("draws the page again on Try again, and reloads when a script file is missing", () => {
+    mockUsePathname.mockReturnValue("/investments");
+    // jsdom has no navigation, so a reload shows up as its "not implemented" error.
+    const notImplemented = jest.spyOn(console, "error").mockImplementation(() => {});
+
+    const { rerender } = render(<GlobalRouteError error={error} reset={reset} />);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(reset).toHaveBeenCalledTimes(1);
+
+    const missing = Object.assign(new Error("Loading chunk 12 failed."), { name: "ChunkLoadError" });
+    rerender(<GlobalRouteError error={missing} reset={reset} />);
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(reset).toHaveBeenCalledTimes(1);
+    expect(String(notImplemented.mock.calls.at(-1)?.[0])).toMatch(/navigation/i);
+    notImplemented.mockRestore();
   });
 });

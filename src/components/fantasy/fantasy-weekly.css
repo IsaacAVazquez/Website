@@ -15,7 +15,7 @@
    switch run off the right edge of the screen, which two side by side cannot do. The first
    two rows fit a 360px screen. At 320px nothing shares a row. */
 .ffb-wk-toolbar-end { display: contents; }
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .ffb-wk-toolbar > .ffb-seg-pos {
     max-width: 100%;
     margin-inline-end: 0;
@@ -33,10 +33,15 @@
   .ffb-wk-toolbar-end > .ffb-count { flex: 1 1 120px; }
 }
 
+/* The waiver list names both of its sources, so on a narrow phone the dates in its head hold three lines. */
+@media (max-width: 27em) {
+  .ffb-root:has(.ffb-wk-main-waivers) .ffb-head > .ffb-fresh { min-height: 3lh; }
+}
+
 /* The status sentence while a board loads. */
 .ffb-wk-loading {
   color: var(--ffb-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* ==========================================================================
@@ -48,7 +53,7 @@
   min-width: 0;
 }
 /* The note that sits with the heading, and the method under the list. */
-.ffb-wk-main > .ffb-method { max-width: none; padding-bottom: var(--ffb-s2); }
+.ffb-wk-main > .ffb-method { padding-bottom: var(--ffb-s2); }
 .ffb-wk-main > .ffb-wk-foot-note { padding-block: var(--ffb-s3) 0; }
 .ffb-wk-main > .ffb-wk-foot-note + .ffb-wk-foot-note { padding-top: var(--ffb-s2); }
 
@@ -68,18 +73,35 @@
   gap: var(--ffb-s2);
   white-space: nowrap;
 }
+/* A larger text size on a phone, as in the kit. */
+@media screen and (max-width: 19.99em) {
+  .ffb-wk-where { flex-wrap: wrap; white-space: normal; }
+  .ffb-wk-range { overflow-wrap: normal; }
+}
 .ffb-wk-opp {
   color: var(--ffb-muted);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
 }
 
 /* The tiered rankings board, drawn the way the draft board is: rank, chip, name, team,
    opponent, rostered, the spread, and the average. The name keeps 150px before the spread
-   takes any, since the name is the last thing a row can lose. */
-.ffb-wk-board { --ffb-cols: 30px 46px minmax(150px, 1fr) 36px 64px 64px minmax(150px, 2fr) 44px; }
+   takes any, since the name is the last thing a row can lose. The spread gives down to 96px, which
+   is what fits beside the rail from 1200px. */
+.ffb-wk-board { --ffb-cols: 1.875rem 2.875rem minmax(9.375rem, 1fr) 2.25rem 4rem 4rem minmax(6rem, 2fr) 2.75rem; }
+/* Where the spread is under 150px its key takes a second line, short of the average's head. */
+@media screen and (min-width: 75em) and (max-width: 78.5em) {
+  .ffb-wk-board .ffb-spread-key { flex-wrap: wrap; gap: 3px 6px; }
+}
+/* "Load more" puts focus on the first player it added. The numbers run to the row's edges, so the
+   ring goes around the outside, over the rules above and below. */
+.ffb-wk-board .ffb-row:focus-visible { z-index: 1; outline-offset: 1px; }
 /* The opponent is a word, so it reads from the left like the team beside it. */
 .ffb-wk-board .ffb-wk-c-opp { text-align: left; }
+/* Under 352px the matchup and the range run up against the rostered share, so they take a line of their own. */
+@media screen and (max-width: 21.99em) {
+  .ffb-wk-board .ffb-row > .ffb-c-num.ffb-m-meta { grid-area: 3 / 2 / 4 / 6; }
+}
 /* The tier's name and its cliff share the head's left part at every width. */
 .ffb-wk-tier-lead {
   display: flex;
@@ -91,7 +113,7 @@
 }
 /* The scale's labels print only where the plot does, and the range as text only where it does not. */
 .ffb-wk-scale { display: none; }
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .ffb-wk-range { display: none; }
   /* A tier's head is a row on the board's own columns, with the labels of the tier's scale
      over the spread column. */
@@ -109,24 +131,19 @@
     line-height: 1.2;
   }
 }
-/* Below 1024px the plot is narrow enough that every other label is all that fits. The spread's
-   legend needs about 270px, and with My team beside the board from 1200px the column does not
-   reach that until just past 1400px. */
-@media (max-width: 1023.98px) {
+/* Below 1024px the plot is narrow enough that every other label is all that fits. */
+@media (max-width: 63.99875em) {
   .ffb-wk-board .ffb-wk-scale > :nth-child(even) { visibility: hidden; }
-}
-@media (max-width: 1439.98px) {
-  .ffb-wk-board .ffb-spread-key { display: none; }
 }
 
 /* The tables size their columns once, from the head, and the player takes the rest. */
 .ffb-wk-table { table-layout: fixed; }
 /* The waiver table's five number columns are as narrow as their heads allow, so the player
    keeps one line from 768px up and where the rail first appears at 1200px. */
-.ffb-wk-table-waivers .ffb-wk-h-gap { width: 60px; }
-.ffb-wk-table-waivers .ffb-wk-h-short { width: 52px; }
-.ffb-wk-table-waivers .ffb-wk-h-pct { width: 80px; }
-.ffb-wk-table-waivers .ffb-wk-h-own { width: 76px; }
+.ffb-wk-table-waivers .ffb-wk-h-gap { width: 3.75rem; }
+.ffb-wk-table-waivers .ffb-wk-h-short { width: 3.25rem; }
+.ffb-wk-table-waivers .ffb-wk-h-pct { width: 5rem; }
+.ffb-wk-table-waivers .ffb-wk-h-own { width: 4.75rem; }
 
 /* The phone lists are the kit's reflowed table. These are the two column templates its head
    and its rows read. */
@@ -151,10 +168,10 @@
   column-gap: var(--ffb-s7);
   align-items: start;
 }
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .ffb-wk-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .ffb-wk-rail .ffb-wk-cols { grid-template-columns: minmax(0, 1fr); }
 }
 .ffb-wk-block {
@@ -182,8 +199,8 @@
   padding-block: 6px;
   border-top: 1px solid var(--ffb-rule);
 }
-.ffb-wk-entry > .ffb-namecell { flex: 1 1 160px; font-size: 15px; font-weight: 600; }
-.ffb-wk-entry-note { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; }
+.ffb-wk-entry > .ffb-namecell { flex: 1 1 160px; font-size: 0.9375rem; font-weight: 600; }
+.ffb-wk-entry-note { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; }
 
 /* The manual add form: the name beside the position, and the button on a row of its own. */
 .ffb-wk-manual {
@@ -193,12 +210,12 @@
   gap: var(--ffb-s3);
 }
 .ffb-wk-manual > .ffb-field { flex: 1 1 160px; }
-.ffb-wk-manual > .ffb-field:has(.ffb-select) { flex: 0 0 96px; }
+.ffb-wk-manual > .ffb-field:has(.ffb-select) { flex: 0 0 max(96px, 3.5rem); }
 
 /* League settings. */
 .ffb-wk-fields {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
   align-items: end;
   gap: var(--ffb-s3);
 }
@@ -211,10 +228,10 @@
 .ffb-wk-result {
   display: grid;
   gap: 6px;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
-.ffb-wk-result > p:first-child { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.ffb-wk-result > p:first-child { font-size: 1rem; font-weight: 700; line-height: 1.3; }
 .ffb-wk-result > .ffb-btn { justify-self: start; margin-top: var(--ffb-s1); }
 
 .ffb-wk-foot { max-width: none; }

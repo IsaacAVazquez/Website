@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { focusNeighbour } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import {
   parseFavoriteTeams,
@@ -18,6 +20,7 @@ import {
 } from "@/lib/sportsPersonal";
 import { downloadFile } from "@/lib/downloadFile";
 import { formatDateTime } from "@/lib/date-formatters";
+import { DetailStatus } from "./DetailStatus";
 import "@/components/project-workflows.css";
 
 function FavoriteSchedule({
@@ -30,8 +33,9 @@ function FavoriteSchedule({
   onOpen: (id: string) => void;
 }) {
   const [fixtures, setFixtures] = useState<PersonalFixture[]>([]);
-  const [status, setStatus] = useState("Loading published schedule…");
+  const [state, setState] = useState<"loading" | "failed" | "loaded">("loading");
   const [retry, setRetry] = useState(0);
+  const openRef = useRef<HTMLButtonElement>(null);
   const soccer = league === "premier-league" || league === "la-liga";
   const hasDownload = calendarFixtures(fixtures).length > 0;
   useEffect(() => {
@@ -66,15 +70,13 @@ function FavoriteSchedule({
         );
         if (!controller.signal.aborted) {
           setFixtures(rows);
-          setStatus(
-            rows.length ? "" : "No upcoming games are listed in this snapshot.",
-          );
+          setState("loaded");
         }
       })
       .catch(() => {
         if (!controller.signal.aborted) {
           setFixtures([]);
-          setStatus("Schedule unavailable. Try again.");
+          setState("failed");
         }
       });
     return () => controller.abort();
@@ -83,6 +85,7 @@ function FavoriteSchedule({
     <li>
       <div className="project-workflow-actions">
         <button
+          ref={openRef}
           className="c97-btn-ghost"
           type="button"
           onClick={() => onOpen(team.id)}
@@ -95,15 +98,19 @@ function FavoriteSchedule({
           {team.rank || "unavailable"}
         </span>
       </div>
-      {status && <p>{status}</p>}
-      {status.startsWith("Schedule unavailable") && (
-        <button
-          className="c97-btn-ghost"
-          type="button"
-          onClick={() => setRetry((value) => value + 1)}
-        >
-          Retry {team.name} schedule
-        </button>
+      <DetailStatus
+        isLoading={state === "loading"}
+        loadingText="Loading published schedule…"
+        error={state === "failed" ? "Schedule unavailable. Try again." : null}
+        onRetry={() => {
+          setState("loading");
+          setRetry((value) => value + 1);
+        }}
+        retryLabel={`Retry ${team.name} schedule`}
+        focusRef={openRef}
+      />
+      {state === "loaded" && fixtures.length === 0 && (
+        <p>No upcoming games are listed in this snapshot.</p>
       )}
       {fixtures.slice(0, 3).map((fixture) => (
         <p key={fixture.id}>
@@ -161,6 +168,8 @@ export function PersonalTeams({
     useBrowserRecord(historyKey, parseSportsHistory);
   const [chosen, setChosen] = useState("");
   const [message, setMessage] = useState("");
+  const summaryRef = useRef<HTMLElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
   const serialized = JSON.stringify(teams);
   const current = useMemo<SportsObservation>(
     () => ({ season, sourceAt, teams: JSON.parse(serialized) }),
@@ -177,19 +186,26 @@ export function PersonalTeams({
   );
   const changes = prior ? standingsChanges(current, prior) : [];
   const savedTeams = teams.filter((team) => favorites.value.includes(team.id));
+  const removeFavorite = (button: HTMLButtonElement, id: string, name: string) => {
+    // The panel closes with the last team, so its summary is what is left to focus.
+    focusNeighbour(button.closest("li, p"), summaryRef.current);
+    favorites.update((latest) => latest.filter((item) => item !== id));
+    setMessage(`Removed ${name} from your favorites.`);
+  };
   return (
     <section
       className="project-workflow"
       aria-label={`${PERSONAL_LEAGUE_NAMES[league]} personal teams`}
     >
       <details open={savedTeams.length > 0 ? true : undefined}>
-        <summary className="project-workflow-summary">
+        <summary ref={summaryRef} className="project-workflow-summary">
           My teams and standings changes
         </summary>
         <div className="project-workflow-actions">
           <label>
             Favorite team
             <select
+              ref={selectRef}
               className="c97-field"
               value={chosen}
               onChange={(event) => setChosen(event.target.value)}
@@ -197,7 +213,8 @@ export function PersonalTeams({
               <option value="">Choose a team</option>
               {teams
                 .filter((team) => !favorites.value.includes(team.id))
-                .sort((a, b) => a.name.localeCompare(b.name))
+                // The locale is named so the server and the browser sort alike.
+                .sort((a, b) => a.name.localeCompare(b.name, "en"))
                 .map((team) => (
                   <option key={team.id} value={team.id}>
                     {team.name}
@@ -209,12 +226,15 @@ export function PersonalTeams({
             className="c97-btn"
             type="button"
             disabled={!chosen || favorites.value.length >= 10}
-            onClick={() => {
-              if (!teams.some((team) => team.id === chosen)) return;
+            onClick={(event) => {
+              const team = teams.find((item) => item.id === chosen);
+              if (!team) return;
               favorites.update((latest) =>
                 [...new Set([...latest, chosen])].slice(0, 10),
               );
-              setMessage("Favorite team saved.");
+              setMessage(`Added ${team.name} to your favorites.`);
+              // The button turns off with nothing chosen, so its focus goes back to the picker.
+              if (document.activeElement === event.currentTarget) selectRef.current?.focus();
               setChosen("");
             }}
           >
@@ -233,11 +253,7 @@ export function PersonalTeams({
               <button
                 className="c97-btn-ghost"
                 type="button"
-                onClick={() =>
-                  favorites.update((latest) =>
-                    latest.filter((id) => id !== team.id),
-                  )
-                }
+                onClick={(event) => removeFavorite(event.currentTarget, team.id, team.name)}
               >
                 Remove favorite {team.name}
               </button>
@@ -250,7 +266,7 @@ export function PersonalTeams({
             standings.
           </p>
         )}
-        {favorites.value.filter((id) => !teams.some((team) => team.id === id)).map((id) => <p key={id}>{id} (unavailable in this snapshot) <button className="c97-btn-ghost" type="button" onClick={() => favorites.update((latest) => latest.filter((item) => item !== id))}>Remove favorite {id}</button></p>)}
+        {favorites.value.filter((id) => !teams.some((team) => team.id === id)).map((id) => <p key={id}>{id} (unavailable in this snapshot) <button className="c97-btn-ghost" type="button" onClick={(event) => removeFavorite(event.currentTarget, id, id)}>Remove favorite {id}</button></p>)}
         <h2>Standings changes between your visits</h2>
         {prior ? (
           <>
@@ -308,15 +324,15 @@ export function PersonalTeams({
             changes show up after the next refresh.
           </p>
         )}
-        <p role="status">{message}</p>
-        {(favorites.status === "memory-only" ||
-          historyStatus === "memory-only") && (
-          <p role="status">
-            Browser storage is unavailable. Favorites and observations last only
-            while this tab is open.
-          </p>
-        )}
+        <StorageNotice
+          status={favorites.status === "memory-only" ? favorites.status : historyStatus}
+        >
+          Browser storage is unavailable. Favorites and observations last only
+          while this tab is open.
+        </StorageNotice>
       </details>
+      {/* Outside the panel, which can close and take the line with it. */}
+      <p role="status" style={message ? undefined : { margin: 0 }}>{message}</p>
     </section>
   );
 }

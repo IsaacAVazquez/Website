@@ -90,31 +90,61 @@ export function deriveRiskProfile(
 
   const derivedPosture: RiskProfile["derivedPosture"] =
     k > 0.05 ? "chase" : k < -0.05 ? "protect" : "neutral";
+  // Neutral promises straight expected points, so a trace of appetite can't move the pick.
+  if (derivedPosture === "neutral") k = 0;
 
-  const explanation = buildRiskExplanation(standing, derivedPosture, gapAbove, gapBelow, games);
+  const explanation = buildRiskExplanation(
+    standing,
+    derivedPosture,
+    chaseNeed > 0 && protectUrgency > 0,
+    gapAbove,
+    gapBelow,
+  );
   return { k, derivedPosture, chaseNeed, protectUrgency, explanation };
 }
 
 function buildRiskExplanation(
   standing: StandingContext,
   posture: RiskProfile["derivedPosture"],
+  pressuresCancel: boolean,
   gapAbove: number | null,
   gapBelow: number | null,
-  games: number,
 ): string {
-  const gameWord = games === 1 ? "game" : "games";
-  if (posture === "protect") {
-    const cushion = gapBelow ?? 0;
-    return `You lead by ${cushion} with ${games} ${gameWord} left, so the play is to move with the field and let the shared games cancel out.`;
+  const games = standing.gamesRemaining;
+  const left = `${games} ${games === 1 ? "game" : "games"} left`;
+  // Totals can carry fractions, and their difference can carry float noise.
+  const points = (gap: number) => Number(gap.toFixed(2));
+  // Only someone with nobody above leads, however close the rival below is.
+  const place =
+    gapAbove !== null && gapBelow !== null
+      ? `You're ${points(gapAbove)} back and ${points(gapBelow)} clear`
+      : gapBelow !== null
+        ? gapBelow > 0
+          ? `You lead by ${points(gapBelow)}`
+          : "You're level at the top"
+        : gapAbove !== null
+          ? gapAbove > 0
+            ? `You trail by ${points(gapAbove)}`
+            : "You're level with the rival above"
+          : null;
+  const play = {
+    protect: "the play is to move with the field and let the shared games cancel out.",
+    chase: "it makes sense to accept variance and look for spots the field underweights.",
+    neutral: "straight expected points is the play.",
+  }[posture];
+
+  // A pinned approach is the pool's own choice, so the gaps can't be the reason for it.
+  if (standing.posture !== "auto") {
+    const setting = `this pool is set to ${standing.posture === "protect" ? "protect the lead" : standing.posture}`;
+    return place
+      ? `${place} with ${left}, and ${setting}, so ${play}`
+      : `With ${left}, ${setting}, so ${play}`;
   }
-  if (posture === "chase") {
-    const deficit = gapAbove ?? 0;
-    return `You trail by ${deficit} with ${games} ${gameWord} left, so it makes sense to accept variance and look for spots the field underweights.`;
-  }
-  if (gapAbove !== null && gapBelow !== null) {
-    return `You're ${gapAbove} back and ${gapBelow} clear with ${games} ${gameWord} left, so the pressures roughly cancel and straight expected points is the play.`;
-  }
-  return `With ${games} ${gameWord} left and no tight race on either side, straight expected points is the play.`;
+  if (posture !== "neutral") return `${place} with ${left}, so ${play}`;
+  if (gapAbove === null) return `With ${left} and no tight race on either side, ${play}`;
+  return pressuresCancel
+    ? `${place} with ${left}, so the pressures roughly cancel and ${play}`
+    : `${place} with ${left}, which isn't enough to change the approach, so ${play}`;
 }
 
 /** Rank candidates by standing-aware utility and assemble the recommendation. */
@@ -203,7 +233,11 @@ export function recommendPick(
           (a.relative.expected + chaseK * a.relative.standardDeviation),
       )[0] ?? null;
 
-  const confidence = assessConfidence(recommended, epField, comparison);
+  const confidence = assessConfidence(
+    comparison.cells.reduce((max, cell) => Math.max(max, cell.probability), 0),
+    Math.max(comparison.outcome.home, comparison.outcome.draw, comparison.outcome.away),
+    recommended.expectedPoints - epField,
+  );
 
   return {
     recommended,
@@ -222,24 +256,15 @@ export function recommendPick(
  * Confidence is descriptive, not calibrated: it reads high when the
  * distribution is concentrated (a clear favorite, a modal scoreline that
  * stands out) and when the pick's expected points sit well clear of the
- * field's. A genuine coin flip reads low no matter what the pick is.
+ * field's. A genuine coin flip reads low no matter what the pick is. The
+ * recommendation passes the game's strongest scoreline and outcome, and a pick
+ * the reader made passes its own, so a long shot in a one-sided game reads low.
  */
-function assessConfidence(
-  recommended: RankedPick,
-  epField: number,
-  comparison: ComparisonDistribution,
+export function assessConfidence(
+  concentration: number,
+  outcomeConcentration: number,
+  epLead: number,
 ): ConfidenceReport {
-  const concentration = comparison.cells.reduce(
-    (max, cell) => Math.max(max, cell.probability),
-    0,
-  );
-  const outcomeConcentration = Math.max(
-    comparison.outcome.home,
-    comparison.outcome.draw,
-    comparison.outcome.away,
-  );
-  const epLead = recommended.expectedPoints - epField;
-
   const oneSidedness = clamp((outcomeConcentration - 0.34) / 0.4, 0, 1);
   const modalStrength = clamp((concentration - 0.09) / 0.09, 0, 1);
   const leadStrength = clamp(epLead / 0.5, 0, 1);

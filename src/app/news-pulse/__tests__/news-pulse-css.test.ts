@@ -32,10 +32,10 @@ describe("news-pulse.css", () => {
   it("keeps the wide-only blocks off until the one query that swaps them in, so no width shows both", () => {
     expect(declared(".np-lg-only", "display")).toEqual([
       { value: "none", media: null },
-      { value: "block", media: "screen and (min-width: 1024px)" },
+      { value: "block", media: "screen and (min-width: 64em)" },
     ]);
     expect(declared(".np-sm-only", "display")).toEqual([
-      { value: "none", media: "screen and (min-width: 1024px)" },
+      { value: "none", media: "screen and (min-width: 64em)" },
     ]);
   });
 

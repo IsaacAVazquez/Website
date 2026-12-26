@@ -1,6 +1,6 @@
 # Score Pools Engine
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-24
 
 The exact-score prediction engine behind `/score-pools`, and the reference for
 anyone changing it. The engine is the point of the surface: it formalizes the
@@ -83,7 +83,12 @@ reads except the injectable `now`.
    The posture is `auto` unless a pool pins it to `protect`, `chase`, or
    `neutral`, and `auto` weighs the deficit to the rival above against the
    cushion over the rival below, damping the protect side while anyone sits
-   above. Beside the recommended pick the engine names a higher-floor pick, the
+   above. An auto `k` within 0.05 of zero counts as neutral and is set to zero,
+   so a neutral pool always gets the top of the expected points table. The
+   standing sentence names both gaps whenever both totals are entered
+   ("You're 3 back and 2 clear"), says "You lead by" only when nobody is above,
+   says "level" when a single gap is zero, and gives the pool's own setting as
+   the reason whenever the posture is pinned. Beside the recommended pick the engine names a higher-floor pick, the
    one within 0.35 expected points of the top that is likeliest to score
    anything, and, when one exists, a differentiator that at most 5% of the field
    holds, sits within half a point of the top expected points, and has the most
@@ -94,7 +99,22 @@ reads except the injectable `now`.
    no matter the pick. Every recommendation carries a plain-language reason and
    a recheck list (odds more than 12 hours old or without a timestamp,
    hand-entered odds, missing totals, unconfirmed lineups, unconfirmed
-   suggested flags, calibration residuals).
+   suggested flags, a calibration miss). A reason claims the top of the
+   expected points table only when the pick has it, and when the standing moves
+   the pick off the top score, the reason names the score that is ahead, or, for a
+   differentiator picked to make up ground, how many points of the top it sits
+   within. It
+   calls a pick the modal score only when no score is likelier in the 90-minute
+   grid or in the distribution the pool scores, and it calls a game close, or a
+   coin flip, only when the two win chances sit within 15 points of each other.
+   Two figures that print the same are never called more or less than each
+   other. A pick the reader set is read by `readPick`, which prices that score
+   against the same distribution, takes its confidence from its own outcome and
+   its own exact chance, and says what it is worth beside the recommended score.
+   When a shootout winner counts as the winner there are no draws to score, so
+   a level pick is given its own exact chance instead. The
+   pick sheet prints that reading, so the recommendation's figures never sit
+   beside someone's own score.
 
 ## What must stay true
 
@@ -109,8 +129,9 @@ reads except the injectable `now`.
   reason this exists; treat those tests as load-bearing.
 - **Calibration is honest.** Residuals land in `diagnostics.residuals`, a
   clamped rho in `diagnostics.rhoClamped`, and every approximation (fair-line
-  assumption, default totals, whole-goal lines) in `diagnostics.notes`, and all
-  of them surface in the UI. Do not silence them.
+  assumption, default totals, whole and quarter lines) in `diagnostics.notes`.
+  The match drawer prints the notes, and a miss writes one with the model's
+  chances beside the targets. Do not silence them.
 - **The engine stays pure.** Providers and fetch stay out of the engine.
   `providers/` and `src/lib/scorePoolsData.ts` run only inside the snapshot
   builder, and `analyzeFixture` takes data in and returns data out.
@@ -168,14 +189,19 @@ per-fixture flags, hand-entered odds, and manual results in localStorage under
 `score_pools_store_v1` (`src/lib/scorePools/persistence.ts`,
 `src/hooks/useScorePools.ts`), decoded
 defensively per the personal-tools pattern. `poolAnalysis.ts` is the one glue
-point between a stored pool, the snapshot, and the engine. Pool settings change
+point between a stored pool, the snapshot, and the engine. Each write in
+`useScorePools` that a page reports on returns whether the browser kept it, and
+`persistenceStatus` says the same for the store, so the three pages show the
+storage notice and never call a pick saved when storage refused it. Pool settings change
 the scoring rules, the standing and posture, the field shares, the de-vig
 method, and the lock offset, while every pool runs on `DEFAULT_MODEL_CONFIG`
 and `DEFAULT_RISK_PARAMS` from `defaults.ts`. Picks lock 60 minutes before
 kickoff unless the pool sets another offset. A pool's hand-entered odds replace
 the snapshot's latest odds for that fixture, a fixture with neither is set
 aside as missing odds, and a stored manual result counts only when the snapshot
-has no result for that game. The store backs three pages, the pick sheet at
+has no result for that game. The settings page keeps a nearest total on the
+wrong side of "My points" as typed and says so beside the field, since the
+engine reads that gap as zero. The store backs three pages, the pick sheet at
 `/score-pools`, pool settings at `/score-pools/settings`, and the running score
 tracker at `/score-pools/tracker`. A submission saved from the pick sheet before
 its match locks also stores a `review` (`src/lib/scorePools/pickReview.ts`),

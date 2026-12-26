@@ -48,23 +48,12 @@ const LIVE_REFRESH_INTERVAL_MS = 300_000;
 const LIVE_REFRESH_DEDUPE_MS = 1_500;
 const LIVE_REFRESH_MAX_INTERVAL_MS = 30 * 60 * 1000;
 
-function buildApiError(message: string, status: number): Error & { status: number } {
-  return Object.assign(new Error(message), { status });
-}
-
-async function fetchJson<T>(url: string, validate?: (data: unknown) => data is T): Promise<T> {
-  const response = await fetch(url);
-  const body = (await response.json()) as T & { error?: string };
-
-  if (!response.ok) {
-    throw buildApiError(body.error ?? "Request failed", response.status);
-  }
-
-  if (validate && !validate(body)) {
-    throw buildApiError("Response payload missing expected fields", 502);
-  }
-
-  return body;
+/** Only the route's own message can say what went wrong, so anything else that fails gets the page's sentence. */
+async function fetchJson<T>(url: string, validate: (data: unknown) => data is T): Promise<T> {
+  const response = await fetch(url).catch(() => null);
+  const body: { error?: string } | null = response && (await response.json().catch(() => null));
+  if (response?.ok && validate(body)) return body;
+  throw new Error(body?.error ?? "The launch data didn’t load. Check your connection and try again.");
 }
 
 function isMissionControlSummary(data: unknown): data is MissionControlSummary {
@@ -695,6 +684,11 @@ export function SpaceXMissionControlClient({
         activePanel={routeState.panel}
         isLoading={routeState.launch ? detailLoading || drawerPending : false}
         error={routeState.launch ? detailError : null}
+        onRetry={() => {
+          setDetailLoading(true);
+          setDetailError(null);
+          setDetailFetchKey((value) => value + 1);
+        }}
         onPanelChange={(panel) => updateRouteState({ panel }, { replace: true })}
         onClose={handleCloseDrawer}
       />

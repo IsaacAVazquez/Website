@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import type { ReactNode } from "react";
+import { loadBindings, transform } from "next/dist/build/swc";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { Catalog97EasterEggs } from "@/components/catalog97/Catalog97EasterEggs";
 import {
@@ -71,6 +73,16 @@ describe("Konami matcher", () => {
   });
 });
 
+// next.config.mjs strips console calls from production builds, apart from these two.
+it("keeps the console note through the production build", async () => {
+  await loadBindings();
+  const { code } = await transform(readFileSync("src/components/catalog97/Catalog97EasterEggs.tsx", "utf8"), {
+    jsc: { parser: { syntax: "typescript", tsx: true } },
+    removeConsole: { exclude: ["error", "warn"] },
+  });
+  expect(code).toContain("thanks for opening the console");
+});
+
 describe("Catalog97EasterEggs", () => {
   let log: jest.SpyInstance;
 
@@ -119,12 +131,12 @@ describe("Catalog97EasterEggs", () => {
     renderOnPage();
     pressKonami();
 
-    expect(document.documentElement).toHaveClass("misregistered");
+    expect(document.documentElement).toHaveClass("c97-misregistered");
     expect(screen.getByRole("status")).toHaveTextContent("Out of register");
     expect(screen.getByRole("link", { name: "Go to the arcade" })).toHaveAttribute("href", "/arcade");
 
     act(() => jest.advanceTimersByTime(6000));
-    expect(document.documentElement).not.toHaveClass("misregistered");
+    expect(document.documentElement).not.toHaveClass("c97-misregistered");
   });
 
   it("closes the toast with Esc and with the button", () => {
@@ -229,7 +241,7 @@ describe("Catalog97EasterEggs", () => {
 
   it("shows proof marks only while Alt is held on its own", () => {
     const { page } = renderOnPage();
-    const proof = () => page.querySelector(".proof");
+    const proof = () => page.querySelector(".c97-proof");
 
     act(() => {
       fireEvent.keyDown(window, { key: "Alt", altKey: true });
@@ -266,7 +278,7 @@ describe("Catalog97EasterEggs", () => {
     act(() => {
       fireEvent.keyDown(window, { key: "Alt", altKey: true });
     });
-    expect(page.querySelector(".slug")).toHaveTextContent("Proof 1 · / · 25 Sep 2026");
+    expect(page.querySelector(".c97-proof-slug")).toHaveTextContent("Proof 1 · / · 25 Sep 2026");
   });
 
   it("reads the night shift title from midnight until 5am", () => {
@@ -322,18 +334,18 @@ describe("Catalog97EasterEggs", () => {
     const mark = page.querySelector(".c97-wordmark")!;
 
     for (let i = 0; i < 5; i += 1) fireEvent.click(mark);
-    expect(document.documentElement).not.toHaveClass("misregistered");
+    expect(document.documentElement).not.toHaveClass("c97-misregistered");
     expect(screen.queryByText("Out of register")).not.toBeInTheDocument();
 
     fireEvent.click(mark);
-    expect(document.documentElement).toHaveClass("misregistered");
+    expect(document.documentElement).toHaveClass("c97-misregistered");
     expect(screen.getByRole("status")).toHaveTextContent(
       "You stamped hard enough to knock the press out of line.",
     );
     expect(screen.getByRole("link", { name: "Go to the arcade" })).toHaveAttribute("href", "/arcade");
 
     act(() => jest.advanceTimersByTime(6000));
-    expect(document.documentElement).not.toHaveClass("misregistered");
+    expect(document.documentElement).not.toHaveClass("c97-misregistered");
   });
 
   it("leaves the press alone when the stamps come slowly", () => {
@@ -343,7 +355,7 @@ describe("Catalog97EasterEggs", () => {
     // Six stamps take 3.5 seconds at this pace, which is outside the window.
     for (let i = 0; i < 12; i += 1) {
       fireEvent.click(mark);
-      expect(document.documentElement).not.toHaveClass("misregistered");
+      expect(document.documentElement).not.toHaveClass("c97-misregistered");
       act(() => jest.advanceTimersByTime(700));
     }
   });
@@ -366,7 +378,7 @@ describe("Catalog97EasterEggs", () => {
     try {
       renderOnPage();
       pressKonami();
-      expect(document.documentElement).not.toHaveClass("misregistered");
+      expect(document.documentElement).not.toHaveClass("c97-misregistered");
       expect(screen.queryByText("Out of register")).not.toBeInTheDocument();
     } finally {
       window.history.pushState({}, "", "/");
@@ -392,7 +404,7 @@ describe("Catalog97EasterEggs", () => {
       // The press is still stampable, and the count keeps going past the milestone.
       fireEvent.click(mark);
       expect(window.localStorage.getItem("c97-stamps-v1")).toBe("101");
-      expect(page.querySelectorAll(".imprint")).toHaveLength(4);
+      expect(page.querySelectorAll(".c97-imprint")).toHaveLength(4);
     } finally {
       window.localStorage.removeItem("c97-stamps-v1");
     }
@@ -405,8 +417,8 @@ describe("Catalog97EasterEggs", () => {
       const mark = page.querySelector(".c97-wordmark")!;
 
       for (let i = 0; i < 6; i += 1) fireEvent.click(mark);
-      expect(page.querySelectorAll(".imprint")).toHaveLength(5);
-      expect(document.documentElement).not.toHaveClass("misregistered");
+      expect(page.querySelectorAll(".c97-imprint")).toHaveLength(5);
+      expect(document.documentElement).not.toHaveClass("c97-misregistered");
       expect(screen.queryByText("Out of register")).not.toBeInTheDocument();
     } finally {
       window.history.pushState({}, "", "/");
@@ -422,7 +434,7 @@ describe("Catalog97EasterEggs", () => {
         });
       }
     };
-    const safelight = (page: HTMLElement) => page.querySelector(".safelight");
+    const safelight = (page: HTMLElement) => page.querySelector(".c97-safelight");
 
     afterEach(() => document.documentElement.classList.remove("dark"));
 
@@ -502,16 +514,16 @@ describe("Catalog97EasterEggs", () => {
     const mark = page.querySelector(".c97-wordmark")!;
 
     for (let i = 0; i < 7; i += 1) fireEvent.click(mark);
-    expect(footer.querySelectorAll(".imprint")).toHaveLength(5);
-    expect(footer.querySelector(".imprint")).toHaveAttribute("aria-hidden", "true");
+    expect(footer.querySelectorAll(".c97-imprint")).toHaveLength(5);
+    expect(footer.querySelector(".c97-imprint")).toHaveAttribute("aria-hidden", "true");
 
     act(() => jest.advanceTimersByTime(2400));
-    expect(footer.querySelectorAll(".imprint")).toHaveLength(0);
+    expect(footer.querySelectorAll(".c97-imprint")).toHaveLength(0);
 
     fireEvent.click(mark);
     view.unmount();
-    expect(footer.querySelectorAll(".imprint")).toHaveLength(0);
-    expect(document.documentElement).not.toHaveClass("stampable");
+    expect(footer.querySelectorAll(".c97-imprint")).toHaveLength(0);
+    expect(document.documentElement).not.toHaveClass("c97-stampable");
   });
 
   it("says the feed is lost when the connection drops, and takes the note back when it returns", () => {
@@ -543,12 +555,12 @@ describe("Catalog97EasterEggs", () => {
   it("sets a printer's slug naming the page on every route but the résumé", () => {
     const navigation = jest.requireMock("next/navigation");
     const { page } = renderOnPage();
-    expect(page.querySelector(".printSlug")).toHaveTextContent("Proof 1 of 1 · localhost/");
+    expect(page.querySelector(".c97-print-slug")).toHaveTextContent("Proof 1 of 1 · localhost/");
     cleanup();
 
     const usePathname = jest.spyOn(navigation, "usePathname").mockReturnValue("/resume");
     try {
-      expect(renderOnPage().page.querySelector(".printSlug")).toBeNull();
+      expect(renderOnPage().page.querySelector(".c97-print-slug")).toBeNull();
     } finally {
       usePathname.mockRestore();
     }

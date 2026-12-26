@@ -5,15 +5,17 @@
 // differentiator alternatives, the reason, and the lock time, plus the
 // copyable submission table underneath and the per-match detail drawer.
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useIsClient } from "@/hooks/useIsClient";
 import { useScorePools } from "@/hooks/useScorePools";
 import { capturePickReview } from "@/lib/scorePools/pickReview";
 import { analyzePoolFixtures, type PoolFixtureAnalysis } from "@/lib/scorePools/poolAnalysis";
 import type { Scoreline } from "@/lib/scorePools";
 import { DEFAULT_SCORING_RULES } from "@/lib/scorePools/defaults";
-import { lockTimeFor } from "@/lib/scorePools/engine";
+import { lockTimeFor, readPick } from "@/lib/scorePools/engine";
 import type { ScorePoolsSnapshot, SnapshotFixture } from "@/types/scorePools";
 import { FixtureDetailDrawer } from "./fixture-detail-drawer";
 import {
@@ -63,6 +65,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
   const {
     pools,
     activePool,
+    persistenceStatus,
     addPool,
     setActivePool,
     setSubmission,
@@ -87,6 +90,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
     snapshot.leagues.find((entry) => entry.fixtures.length > 0)?.key ?? "",
   );
   const [newPoolName, setNewPoolName] = useState("");
+  const activePoolRef = useRef<HTMLButtonElement>(null);
 
   const league = activePool
     ? (snapshot.leagues.find((entry) => entry.key === activePool.leagueKey) ?? null)
@@ -229,6 +233,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
             snapshot, the odds, or your settings change
           </p>
           <SampleDataNotice snapshot={snapshot} />
+          <StorageNotice status={persistenceStatus} className="sp-muted" />
         </div>
 
         {pools.length === 0 || !activePool ? (
@@ -270,8 +275,12 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                 className="c97-btn"
                 onClick={() => {
                   if (!newPoolLeague) return;
-                  addPool(newPoolLeague, newPoolName.trim() || "My pool");
-                  setNewPoolName("");
+                  // The form goes once a pool exists, so focus moves to the new pool's button.
+                  flushSync(() => {
+                    addPool(newPoolLeague, newPoolName.trim() || "My pool");
+                    setNewPoolName("");
+                  });
+                  activePoolRef.current?.focus();
                 }}
               >
                 Create pool
@@ -290,9 +299,10 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
               {pools.map((pool) => (
                 <button
                   key={pool.id}
+                  ref={pool.id === activePool.id ? activePoolRef : undefined}
                   type="button"
                   aria-pressed={pool.id === activePool.id}
-                  className="min-h-[44px] text-sm font-semibold"
+                  className="sp-typed min-h-[44px] text-sm font-semibold"
                   onClick={() => {
                     setActivePool(pool.id);
                     resetStatuses();
@@ -318,7 +328,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
               ))}
             </nav>
 
-            <p className="sp-muted">
+            <p className="sp-typed sp-muted">
               {activePool.name} scores {activePool.rules.exact} points for the exact score,{" "}
               {activePool.rules.correctDifference} for the right winner and goal difference, and{" "}
               {activePool.rules.correctOutcome} for the right winner or draw only, counted on the{" "}
@@ -384,12 +394,13 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                       {analysisResult.analyzed.map((item) => {
                         const rec = item.analysis.recommendation;
                         const pick = myPickFor(item);
+                        const reading = readPick(pick.score, item.analysis, activePool.rules);
                         const locked = now >= item.analysis.locksAt;
                         // Candidates rank by utility, so the first one is the pick itself.
                         const topEp = Math.max(...rec.candidates.map((candidate) => candidate.expectedPoints));
                         return (
                           <tr key={item.fixture.id}>
-                            <td>
+                            <th scope="row" abbr={`${item.fixture.homeTeam} vs ${item.fixture.awayTeam}`}>
                               <p className="font-semibold">
                                 {item.fixture.homeTeam} vs {item.fixture.awayTeam}
                               </p>
@@ -398,7 +409,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                                 {formatKickoff(item.analysis.locksAt, activePool.timezone)}{" "}
                                 <LockBadge locked={locked} />
                               </p>
-                            </td>
+                            </th>
                             <td>
                               {/* nowrap, or a phone's narrow cell breaks "1-1" at the hyphen. */}
                               <span className="whitespace-nowrap font-mono text-base font-bold">{formatScoreline(pick.score)}</span>
@@ -409,10 +420,10 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                               ) : null}
                             </td>
                             <td>
-                              <EpMeter value={rec.recommended.expectedPoints} max={topEp} />
+                              <EpMeter value={reading.expectedPoints} max={topEp} />
                             </td>
                             <td className="hidden sm:table-cell">
-                              <ConfidenceChip level={rec.confidence.level} />
+                              <ConfidenceChip level={reading.confidence} />
                             </td>
                             <td className="hidden md:table-cell">
                               <span className="font-mono font-semibold">{formatScoreline(rec.safest.score)}</span>{" "}
@@ -433,7 +444,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                               )}
                             </td>
                             <td className="hidden max-w-md xl:table-cell">
-                              <p className="text-2xs leading-relaxed text-[var(--c97-ink-2)]">{rec.reason}</p>
+                              <p className="text-2xs leading-relaxed text-[var(--c97-ink-2)]">{reading.reason}</p>
                             </td>
                             <td>
                               <button
@@ -498,12 +509,12 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                     <tbody>
                       {submissionRows.map((row) => (
                         <tr key={row.fixtureId}>
-                          <td>
+                          <th scope="row" abbr={row.label}>
                             {row.label}
                             {row.overridden ? (
                               <span className="text-3xs uppercase text-[var(--c97-ink-2)]" style={{ marginLeft: "var(--c97-sp-0)" }}>mine</span>
                             ) : null}
-                          </td>
+                          </th>
                           <td className="whitespace-nowrap font-bold">
                             {formatScoreline(row.score)}
                           </td>
@@ -525,7 +536,9 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
                       : copyStatus === "error"
                         ? "Clipboard blocked; select the table and copy it directly."
                         : saveStatus === "saved"
-                          ? "Saved. The tracker scores these as results come in."
+                          ? persistenceStatus === "persistent"
+                            ? "Saved. The tracker scores these as results come in."
+                            : "This browser refused to save these picks, so they last only while this page stays open."
                           : saveStatus === "locked"
                             ? "Nothing saved. Every game here has passed its lock time."
                             : ""}
@@ -599,6 +612,7 @@ export function ScorePoolsClient({ snapshot, initialFixtureId }: ScorePoolsClien
           analysis={openItem?.analysis ?? null}
           pool={activePool}
           now={now}
+          persistenceStatus={persistenceStatus}
           myPick={activePool.submissions[openFixtureId as string]?.score ?? null}
           onClose={closeDrawer}
           onSetPick={(fixtureId, score) => setSubmission(activePool.id, fixtureId, score, now)}

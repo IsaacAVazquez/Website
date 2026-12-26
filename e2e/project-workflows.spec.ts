@@ -134,6 +134,34 @@ for (const route of ["/fantasy-football/weekly"]) {
   });
 }
 
+test("/fantasy-football/weekly keeps the letters typed as the full board lands", async ({ page }) => {
+  // Safari's engine can hold a finished download until the page next runs code, such as the first
+  // listener a letter meets. No test can time that, so here the file lands there in every engine.
+  await page.addInitScript(() => {
+    const held: (() => void)[] = [];
+    Object.assign(window, { held });
+    const land = () => held.splice(0).forEach((resolve) => resolve());
+    const { json } = Response.prototype;
+    Response.prototype.json = async function () {
+      const data = await json.call(this);
+      await new Promise<void>((resolve) => held.push(resolve));
+      return data;
+    };
+    const add = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (type, listener, options) {
+      add.call(this, type, listener, options);
+      if (type === "beforeinput" || type === "input") add.call(this, type, land, options);
+    };
+  });
+  const countHeld = () => page.evaluate(() => (window as unknown as { held: unknown[] }).held.length);
+  await open(page, "/fantasy-football/weekly");
+  await expect.poll(countHeld).toBeGreaterThan(0);
+  const search = page.getByPlaceholder("Search player or team");
+  await search.pressSequentially("zzz");
+  expect(await countHeld()).toBe(0);
+  await expect(search).toHaveValue("zzz");
+});
+
 test("waivers saves a player marked available in the league", async ({ page }) => {
   await open(page, "/fantasy-football/waivers");
   const search = page.getByRole("searchbox", { name: "Find a player to roster or mark available", exact: true });

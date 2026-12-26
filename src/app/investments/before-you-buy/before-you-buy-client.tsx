@@ -4,12 +4,13 @@ import Link from "next/link";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { StockSearch } from "@/components/investments/StockSearch";
-import { loadHoldings } from "@/hooks/useInvestments";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
+import { loadHoldings, STORAGE_KEY as HOLDINGS_KEY } from "@/hooks/useInvestments";
 import { BUY_PORTFOLIO_KEY, compareBuys, decodeBuyPositions, formatMoney, type Position, type SymbolHistory } from "@/lib/beforeYouBuy";
-import { readValidatedBrowserStorage, writeBrowserStorageJson, type PersistenceStatus } from "@/lib/browserStorage";
+import { readValidatedBrowserStorage, subscribeBrowserStorage, writeBrowserStorageJson, type PersistenceStatus } from "@/lib/browserStorage";
 import { isValidSymbol } from "@/lib/investmentSymbol";
-import { getClientInvestmentSnapshot } from "@/lib/investmentsClientData";
-import type { PortfolioHolding, StockPrice } from "@/types/investment";
+import { getClientInvestmentPrices, type InvestmentPrices } from "@/lib/investmentsClientData";
+import type { PortfolioHolding } from "@/types/investment";
 import { PurchaseComparison, TableScroll, WorstDays } from "./purchase-comparison";
 import "./before-you-buy.css";
 
@@ -26,14 +27,13 @@ type Source = "sample" | "saved" | "custom";
 const editorRows = (positions: Position[]) => positions.map((position) => ({ symbol: position.symbol, amount: String(position.value) }));
 const positive = (value: string) => value.trim() !== "" && Number.isFinite(Number(value)) && Number(value) > 0;
 
-function toLoaded(symbol: string, sections: Record<string, unknown>): Loaded {
-  const prices = (Array.isArray(sections.price) ? sections.price as StockPrice[] : [])
+function toLoaded(symbol: string, file: InvestmentPrices): Loaded {
+  const prices = file.prices
     .filter((row) => typeof row?.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(row.date) && Number.isFinite(row.close) && row.close > 0)
     .sort((a, b) => a.date.localeCompare(b.date));
-  const info = (sections.info ?? {}) as { sector?: string; shortName?: string };
   return prices.length > 1 ? {
-    history: { prices, sector: info.sector || undefined },
-    name: info.shortName ?? symbol,
+    history: { prices, sector: file.sector || undefined },
+    name: file.shortName ?? symbol,
   } : "missing";
 }
 
@@ -62,10 +62,16 @@ export function BeforeYouBuyClient() {
   const [loaded, setLoaded] = useState<Record<string, Loaded>>({});
   const requested = useRef(new Set<string>());
 
+  // Read again whenever a save lands, since an edit here would write over what another tab has saved.
+  // This page's own save is read too, and saveDraft then puts back the rows as typed. Rows with a value missing stay.
   useEffect(() => {
-    const restored = readValidatedBrowserStorage<Position[] | null>(BUY_PORTFOLIO_KEY, decodeBuyPositions, () => null);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- Hydrate validated browser-only holdings after the server render.
-    setPortfolio({ saved: loadHoldings(), draft: restored.value ? editorRows(restored.value) : null, source: null, persistence: restored.persistenceStatus });
+    const read = () => {
+      const { value, persistenceStatus } = readValidatedBrowserStorage<Position[] | null>(BUY_PORTFOLIO_KEY, decodeBuyPositions, () => null);
+      setPortfolio((current) => ({ ...current, saved: loadHoldings(), draft: value && !current.draft?.some((row) => !positive(row.amount)) ? editorRows(value) : current.draft, persistence: persistenceStatus }));
+    };
+    read();
+    const stops = [BUY_PORTFOLIO_KEY, HOLDINGS_KEY].map((key) => subscribeBrowserStorage(key, read));
+    return () => stops.forEach((stop) => stop());
   }, []);
 
   useEffect(() => {
@@ -88,8 +94,8 @@ export function BeforeYouBuyClient() {
     for (const next of neededKey.split(",")) {
       if (Object.hasOwn(loaded, next) || requested.current.has(next)) continue;
       requested.current.add(next);
-      getClientInvestmentSnapshot(next)
-        .then((snapshot) => toLoaded(next, snapshot.sections as Record<string, unknown>))
+      getClientInvestmentPrices(next)
+        .then((file) => toLoaded(next, file))
         .catch((): Loaded => "missing")
         .then((entry) => setLoaded((current) => ({ ...current, [next]: entry })));
     }
@@ -132,8 +138,9 @@ export function BeforeYouBuyClient() {
   }
 
   function removeHolding(index: number) {
-    const next = rows[index + 1] ?? rows[index - 1];
-    saveDraft(draftRows(rows.filter((_, i) => i !== index)));
+    const kept = draftRows(rows.filter((_, i) => i !== index));
+    const next = draftRows(rows.slice(index + 1))[0] ?? kept.at(-1);
+    saveDraft(kept);
     focusInEditor(next ? `${next.symbol} value in dollars` : "Add holding symbol");
   }
 
@@ -152,7 +159,16 @@ export function BeforeYouBuyClient() {
     focusInEditor("Add holding symbol");
   }
 
+  const resultRef = useRef<HTMLElement>(null);
   function retryData() {
+    // The button goes while the prices load, so focus moves to the results around it, which stay.
+    // They can take focus only until the next press in them, or that click and then a key would ring all of them.
+    const panel = resultRef.current;
+    if (panel) {
+      panel.tabIndex = -1;
+      panel.focus({ preventScroll: true });
+      panel.addEventListener("pointerdown", () => panel.removeAttribute("tabindex"), { once: true });
+    }
     historicalMissing.forEach((key) => requested.current.delete(key));
     setLoaded((current) => Object.fromEntries(Object.entries(current).filter(([, entry]) => entry !== "missing")));
   }
@@ -203,7 +219,7 @@ export function BeforeYouBuyClient() {
             {rows.length ? <TableScroll label="Portfolio holdings"><table className="byb-table byb-editor">
               <caption className="sr-only">Starting holdings in dollars</caption>
               <thead><tr><th scope="col">Holding</th><th scope="col">Value ($)</th><th scope="col"><span className="sr-only">Remove</span></th></tr></thead>
-              <tbody>{rows.map((row, i) => <tr key={row.symbol}><th scope="row">{row.symbol}</th><td><input type="number" inputMode="decimal" min="0" step="100" aria-label={`${row.symbol} value in dollars`} aria-invalid={(!locked && !positive(row.amount)) || undefined} disabled={locked} value={row.amount} onChange={(event) => saveDraft(draftRows(rows.map((current, index) => index === i ? { ...current, amount: event.target.value } : current)))} /></td><td><button type="button" className="byb-remove" disabled={locked} aria-label={`Remove ${row.symbol}`} onClick={() => removeHolding(i)}><Trash2 size={16} aria-hidden="true" /></button></td></tr>)}</tbody>
+              <tbody>{rows.map((row, i) => <tr key={row.symbol}><th scope="row">{row.symbol}</th><td><input type="number" inputMode="decimal" min="0" step="100" aria-label={`${row.symbol} value in dollars`} aria-invalid={(!locked && !positive(row.amount)) || undefined} disabled={locked} value={row.amount} onChange={(event) => saveDraft(draftRows(rows.map((current, index) => index === i ? { ...current, amount: event.target.value } : current)))} /></td><td><ConfirmRemove name={row.symbol} icon={<Trash2 size={16} aria-hidden="true" />} keepLabel="Cancel" className="byb-remove" askClassName="byb-text-button" disabled={locked} onConfirm={() => removeHolding(i)} /></td></tr>)}</tbody>
             </table></TableScroll> : <p className="byb-note">No holdings yet. Add a holding below, or see what a first purchase would look like.</p>}
             {!portfolioValid && ready ? <p className="byb-warning">Enter a value above zero for each holding, or remove it. Invalid edits are not saved.</p> : null}
             <div className="byb-add-holding">
@@ -214,7 +230,7 @@ export function BeforeYouBuyClient() {
             </div>
           </details>
         </section>
-        <section className="byb-result" aria-label="What the buy changes" aria-busy={!ready}>
+        <section ref={resultRef} className="byb-result" aria-label="What the buy changes" aria-busy={!ready}>
           {leftOut.length ? <p className="byb-warning">This comparison leaves out holdings without prices: {leftOut.join(", ")}. Enter their dollar values in the editor to include them.</p> : null}
           {historicalMissing.length ? <p className="byb-warning">Prices unavailable for {historicalMissing.join(", ")}. Historical results may be unavailable. <button type="button" className="byb-text-button" onClick={retryData}>Retry data</button></p> : null}
           {results.length ? <PurchaseComparison results={results} name={name} /> : <>

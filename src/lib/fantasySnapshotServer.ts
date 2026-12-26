@@ -55,6 +55,24 @@ export async function loadFantasySnapshot(scoring: FantasyRouteScoring): Promise
   return data;
 }
 
+/**
+ * The dates a draft room prints in its head and its notices, and when they were
+ * read. The room's page is built ahead of time, so with these its first paint
+ * already holds that text, while the board itself is still on its way.
+ */
+export async function loadFantasyBoardDates(scoring: FantasyRouteScoring) {
+  const { season, week, upstreamUpdatedAt, sliceMetadata, adpSource } = await loadFantasySnapshot(scoring);
+  return {
+    season,
+    week,
+    upstreamUpdatedAt: sliceMetadata.overall.updatedAt ?? upstreamUpdatedAt,
+    adpSource,
+    readAt: new Date(),
+  };
+}
+
+export type FantasyBoardDates = Awaited<ReturnType<typeof loadFantasyBoardDates>>;
+
 export interface FantasySnapshotSeedRequest {
   scoring: FantasyRouteScoring;
   position: FantasyRoutePosition;
@@ -103,34 +121,36 @@ export async function loadFantasySnapshotSeed(
   };
 }
 
+/** The committed weekly file, or null when there is none, since the builder publishes nothing before Week 1. */
+export async function readFantasyWeeklySnapshot(): Promise<FantasyWeeklySnapshot | null> {
+  let fileContents: string;
+  try {
+    fileContents = await readFile(
+      path.join(process.cwd(), "public", "data", "fantasy", "weekly.json"),
+      "utf8"
+    );
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+    throw error;
+  }
+  return normalizeFantasyWeeklySnapshot(JSON.parse(fileContents));
+}
+
 let weeklyCache: { data: FantasyWeeklySnapshot; expiresAt: number } | null = null;
 
 /**
  * The weekly board for one scoring format, read from the committed snapshot so
  * the weekly and waiver pages render real rows on the server. Only that format
- * rides in the page (about 100KB of the ~290KB file), and the client's own
- * fetch fills in the other two. The builder publishes nothing before Week 1,
- * so a missing file returns null, which the client already reads as "not
- * published yet".
+ * rides in the page, and the client's own fetch fills in the other two. The
+ * client reads null as "not published yet".
  */
 export async function loadFantasyWeeklySeed(
   scoring: FantasyRouteScoring
 ): Promise<FantasyWeeklySeed | null> {
   if (!weeklyCache || weeklyCache.expiresAt <= Date.now()) {
-    let fileContents: string;
-    try {
-      fileContents = await readFile(
-        path.join(process.cwd(), "public", "data", "fantasy", "weekly.json"),
-        "utf8"
-      );
-    } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
-      throw error;
-    }
-    weeklyCache = {
-      data: normalizeFantasyWeeklySnapshot(JSON.parse(fileContents)),
-      expiresAt: Date.now() + SNAPSHOT_TTL_MS,
-    };
+    const data = await readFantasyWeeklySnapshot();
+    if (!data) return null;
+    weeklyCache = { data, expiresAt: Date.now() + SNAPSHOT_TTL_MS };
   }
 
   if (!isFantasyWeeklySeasonCurrent(weeklyCache.data)) return null;

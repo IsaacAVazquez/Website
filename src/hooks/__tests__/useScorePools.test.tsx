@@ -312,5 +312,28 @@ describe("useScorePools", () => {
     });
     expect(result.current.activePool?.name).toBe("Office");
     expect(window.localStorage.getItem(SCORE_POOLS_STORAGE_KEY)).toBeNull();
+    expect(result.current.persistenceStatus).toBe("memory-only");
+  });
+
+  it("returns whether the browser kept a write", () => {
+    const { result } = renderHook(() => useScorePools());
+    let id = "";
+    let outcome = "";
+    act(() => {
+      id = result.current.addPool("epl", "Office");
+    });
+    expect(result.current.persistenceStatus).toBe("persistent");
+    act(() => {
+      outcome = result.current.setManualResult(id, "f1", manualResult);
+    });
+    expect(outcome).toBe("persistent");
+
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("quota", "QuotaExceededError");
+    });
+    act(() => {
+      outcome = result.current.setManualResult(id, "f1", null);
+    });
+    expect(outcome).toBe("memory-only");
   });
 });

@@ -39,7 +39,7 @@ async function main() {
   const { heroStats } = snapshot.summary;
   console.log(
     `🚆 Done. ${heroStats.lineCount} lines, ${heroStats.stationCount} stations, ` +
-      `${heroStats.trainsTracked} trains tracked, ` +
+      `${heroStats.trainsTracked} departures on ${Object.keys(snapshot.stationBoards).length} boards, ` +
       `${heroStats.activeAdvisories} advisories, ` +
       `${heroStats.elevatorOutages} elevator outages.`
   );

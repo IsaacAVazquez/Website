@@ -45,3 +45,7 @@ Fixed on that branch:
 Still open, with the options for each in the audit document:
 
 - Approval chart's December endpoint is one poll, labelled as the current figure (6a-C-007, needs its own change)
+
+## Site audit, 2026-12-24
+
+The site audit fixes settled four things here. The state is the row header in the race tables and the pollster is in the approval tables, printed like the other cells. The state's header is named by the state alone, because its cell also holds the button that shows the race. The trend chart's hidden table sits inside an `sr-only` div, because a table keeps its full size under that class and Firefox printed its caption over the page. A contrast theme leaves the party and line colours their own, since colour is what tells the two sides apart, and it rings the ballot bar and swatches in its text colour, because the site's theme and the contrast theme can differ. The chart keeps the page's own colours and ground, which is the shared rule for a drawing with words in it. The source line and the notes under the followed races hold to 62ch, which comes to about 76 characters a line.

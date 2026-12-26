@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useState, type FormEvent, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import {
   CI_OPTIONS,
@@ -817,9 +818,21 @@ function TeamOnboarding() {
 
   const stepLabels = ["Team context", "Test layers", "Delivery reality"];
 
-  function advance() {
+  // The pressed button can be disabled on the step it leads to, which drops focus, so focus moves
+  // to that step's first question.
+  function changeStep(direction: -1 | 1, pressed: HTMLButtonElement) {
+    flushSync(() => setStep(moveIntakeStep(step, direction)));
+    if (!pressed.disabled) return;
+    const form = pressed.closest("section");
+    const answer =
+      form?.querySelector<HTMLInputElement>("fieldset input:checked") ??
+      form?.querySelector<HTMLInputElement>("fieldset input");
+    answer?.focus();
+  }
+
+  function advance(event: MouseEvent<HTMLButtonElement>) {
     if (step < INTAKE_STEP_COUNT - 1) {
-      setStep(moveIntakeStep(step, 1));
+      changeStep(1, event.currentTarget);
       return;
     }
     setShowResults(true);
@@ -844,7 +857,7 @@ function TeamOnboarding() {
     <div className="ea-team">
       <section aria-labelledby="intake-heading" className="ea-stepper">
         <div className="ea-section-head">
-          <h2 id="intake-heading" className="ea-h2">
+          <h2 id="intake-heading" tabIndex={-1} className="ea-h2">
             Start with the team that needs help
           </h2>
           <button type="button" onClick={reset} className="c97-btn-ghost">
@@ -890,7 +903,7 @@ function TeamOnboarding() {
           <button
             type="button"
             className="c97-btn-ghost"
-            onClick={() => setStep(moveIntakeStep(step, -1))}
+            onClick={(event) => changeStep(-1, event.currentTarget)}
             disabled={backDisabled}
           >
             Back
@@ -957,7 +970,13 @@ export function EnablementAssistantClient() {
           {view === "saved" ? (
             <UserTeams />
           ) : view === "program" ? (
-            <ProgramDashboard onStart={() => changeView("team")} />
+            <ProgramDashboard
+              onStart={() => {
+                // The button goes with the dashboard, so focus moves to the heading of the view it opens.
+                flushSync(() => changeView("team"));
+                document.getElementById("intake-heading")?.focus({ preventScroll: true });
+              }}
+            />
           ) : (
             <TeamOnboarding />
           )}

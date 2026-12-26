@@ -47,15 +47,21 @@ describe("BudgetPlannerClient", () => {
     } }));
     render(<BudgetPlannerClient />);
     fireEvent.click(screen.getByText("Reuse a plan and recurring bills"));
-    fireEvent.click(screen.getByRole("button", { name: "Copy previous month’s plan" }));
+    const copy = screen.getByRole("button", { name: "Copy previous month’s plan" });
+    fireEvent.click(copy);
     expect(screen.getByLabelText("Monthly income")).toHaveValue(2000);
     expect(screen.getByText(/Includes \$100 carried in/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Record this month’s bills/ }));
-    expect(screen.getByRole("button", { name: /Record this month’s bills/ })).toBeDisabled();
+    const record = screen.getByRole("button", { name: /Record this month’s bills/ });
+    fireEvent.click(record);
+    // Each goes off with its own press, so it stays focusable and a second press does nothing.
+    for (const button of [copy, record]) {
+      expect(button).toBeEnabled();
+      expect(button).toHaveAttribute("aria-disabled", "true");
+      fireEvent.click(button);
+    }
     const saved = JSON.parse(localStorage.getItem(BUDGET_PLANNER_STORAGE_KEY) ?? "{}")["2026-04"];
     expect(saved.expenses).toHaveLength(1);
     expect(saved.expenses[0]).toMatchObject({ date: "2026-04-01", amount: 900 });
-    expect(screen.getByRole("button", { name: "Copy previous month’s plan" })).toBeDisabled();
   });
 
   it("ends the check register on the same amount the month bar calls left to spend", async () => {
@@ -149,6 +155,8 @@ describe("BudgetPlannerClient", () => {
     expect(travelCategory?.budgetedAmount).toBe(300);
 
     await user.click(screen.getByLabelText("Delete Summer Travel"));
+    expect(screen.getByLabelText("Category name for Summer Travel")).toBeVisible();
+    await user.click(screen.getByLabelText("Confirm delete Summer Travel"));
 
     expect(screen.queryByLabelText("Category name for Summer Travel")).not.toBeInTheDocument();
   });
@@ -180,7 +188,15 @@ describe("BudgetPlannerClient", () => {
 
     expect(screen.getAllByText("$140").length).toBeGreaterThan(0);
 
+    // The note names the row, and the category does for an expense without one.
+    expect(screen.getByRole("rowheader")).toHaveTextContent("Groceries run");
+    await user.type(screen.getByLabelText("Expense amount"), "9");
+    await user.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toContain("Housing");
+
     await user.click(screen.getByRole("button", { name: "Delete Groceries run expense" }));
+    expect(screen.getAllByText("Groceries run").length).toBeGreaterThan(0);
+    await user.click(screen.getByRole("button", { name: "Confirm delete Groceries run expense" }));
 
     expect(screen.queryAllByText("Groceries run")).toHaveLength(0);
   });
@@ -208,19 +224,149 @@ describe("BudgetPlannerClient", () => {
 
     // A deleted row hands focus to the row left beside it, then to Amount once the ledger is empty.
     await user.click(screen.getByRole("button", { name: "Delete Coffee expense" }));
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Confirm delete Coffee expense" }));
     expect(screen.getByRole("button", { name: "Edit Lunch expense" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Delete Lunch expense" }));
+    await user.click(screen.getByRole("button", { name: "Confirm delete Lunch expense" }));
     expect(amount).toHaveFocus();
 
     const names = screen.getAllByLabelText(/^Category name for /);
     await user.click(screen.getByRole("button", { name: "Delete Housing" }));
+    await user.click(screen.getByRole("button", { name: "Confirm delete Housing" }));
     expect(names[1]).toHaveFocus();
 
-    // Reset month asks on the same button, and Cancel hands focus back to it.
+    // Asking moves focus to Cancel, so a second Enter backs out, and Cancel hands it back.
     await user.click(screen.getByRole("button", { name: "Reset month" }));
-    expect(screen.getByRole("button", { name: "Reset month?" })).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
     await user.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.getByRole("button", { name: "Reset month" })).toHaveFocus();
+  });
+
+  it("doesn't reset the month on the second half of a double click", () => {
+    render(<BudgetPlannerClient />);
+    fireEvent.change(screen.getByLabelText("Monthly income"), { target: { value: "5000" } });
+    fireEvent.click(screen.getByRole("button", { name: "Reset month" }), { detail: 1 });
+    fireEvent.click(screen.getByRole("button", { name: "Reset month?" }), { detail: 2 });
+    expect(screen.getByLabelText("Monthly income")).toHaveValue(5000);
+    fireEvent.click(screen.getByRole("button", { name: "Reset month?" }), { detail: 1 });
+    expect(screen.getByLabelText("Monthly income")).toHaveValue(0);
+  });
+
+  it("sets a half typed expense aside for the one being edited, and keeps typing when another tab deleted that one", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    render(<BudgetPlannerClient />);
+    const amount = screen.getByLabelText("Expense amount");
+    const note = screen.getByLabelText("Expense note");
+    await user.type(amount, "20");
+    await user.type(note, "Coffee");
+    await user.click(screen.getByRole("button", { name: "Add expense" }));
+
+    await user.type(amount, "8");
+    await user.type(note, "Taxi");
+    await user.click(screen.getByRole("button", { name: "Edit Coffee expense" }));
+    expect(note).toHaveValue("Coffee");
+    expect(screen.getByText(/^The expense you were typing comes back/, { selector: ".bp-note" })).toBeVisible();
+    await user.type(note, " beans");
+    await user.click(screen.getByRole("button", { name: "Save expense" }));
+    expect(note).toHaveValue("Taxi");
+    expect(screen.getByRole("heading", { name: "Expenses ledger" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Add expense" }), { detail: 2 });
+    expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Coffee beans"]);
+
+    await user.click(screen.getByRole("button", { name: "Edit Coffee beans expense" }));
+    await user.type(note, " and milk");
+    const saved = JSON.parse(localStorage.getItem(BUDGET_PLANNER_STORAGE_KEY)!);
+    saved["2026-04"].expenses = [];
+    const payload = JSON.stringify(saved);
+    act(() => {
+      localStorage.setItem(BUDGET_PLANNER_STORAGE_KEY, payload);
+      window.dispatchEvent(new StorageEvent("storage", { key: BUDGET_PLANNER_STORAGE_KEY, newValue: payload }));
+    });
+    await user.click(screen.getByRole("button", { name: "Save expense" }));
+    expect(screen.getByRole("alert")).toHaveTextContent("This expense is no longer in the ledger");
+    expect(note).toHaveValue("Coffee beans and milk");
+    await user.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(note).toHaveValue("Taxi");
+    expect(screen.getAllByRole("rowheader").map((cell) => cell.textContent)).toEqual(["Coffee beans and milk"]);
+  });
+
+  // Storage can refuse the write, and the line above the form is the one that says so.
+  it("says when a recurring bill is added or removed, and never leaves Added up once the bill is gone", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    render(<BudgetPlannerClient />);
+    await user.click(screen.getByText("Reuse a plan and recurring bills"));
+    const status = document.querySelector(".bp-repeat-status")!;
+    expect(status).toHaveAttribute("role", "status");
+    expect(status).toBeEmptyDOMElement();
+    const save = async (name: string) => {
+      await user.type(screen.getByLabelText("Bill name"), name);
+      await user.type(screen.getByLabelText("Bill amount"), "50");
+      await user.click(screen.getByRole("button", { name: "Save recurring bill" }));
+    };
+
+    await save("Rent");
+    await save("Phone");
+    expect(status).toHaveTextContent("Added Phone.");
+
+    await user.click(screen.getByRole("button", { name: "Remove recurring bill Phone" }));
+    expect(status).toHaveTextContent("Added Phone.");
+    await user.click(screen.getByRole("button", { name: "Confirm remove recurring bill Phone" }));
+    expect(status).toHaveTextContent("Removed Phone.");
+    expect(screen.getByRole("button", { name: "Remove recurring bill Rent" })).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "Remove recurring bill Rent" }));
+    await user.click(screen.getByRole("button", { name: "Confirm remove recurring bill Rent" }));
+    expect(status).toHaveTextContent("Removed Rent.");
+    expect(screen.getByLabelText("Bill name")).toHaveFocus();
+
+    await save("Water");
+    expect(status).toHaveTextContent("Added Water.");
+    await user.click(screen.getByRole("button", { name: "Reset month" }));
+    await user.click(screen.getByRole("button", { name: "Reset month?" }));
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  // A plan copied from the month before keeps its ids, so React would carry the rows across.
+  it("starts the delete buttons and the bill message over in another month", async () => {
+    const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+    const plan = (monthKey: string) => ({
+      monthKey, income: 1000, savingsTarget: 0,
+      categories: [{ id: "a", name: "Pets", budgetedAmount: 0 }, { id: "b", name: "Home", budgetedAmount: 0 }],
+      expenses: [],
+      recurringExpenses: [{ id: "rent", categoryId: "b", amount: 50, day: 1, note: "Rent" }, { id: "phone", categoryId: "b", amount: 20, day: 1, note: "Phone" }],
+    });
+    localStorage.setItem(BUDGET_PLANNER_STORAGE_KEY, JSON.stringify({ "2026-03": plan("2026-03"), "2026-04": plan("2026-04") }));
+    render(<BudgetPlannerClient />);
+    await user.click(screen.getByText("Reuse a plan and recurring bills"));
+    const status = document.querySelector(".bp-repeat-status")!;
+    await user.click(screen.getByRole("button", { name: "Remove recurring bill Phone" }));
+    await user.click(screen.getByRole("button", { name: "Confirm remove recurring bill Phone" }));
+    expect(status).toHaveTextContent("Removed Phone.");
+
+    await user.click(screen.getByRole("button", { name: "Delete Pets" }));
+    await user.click(screen.getByRole("button", { name: "Remove recurring bill Rent" }));
+    fireEvent.change(screen.getByLabelText("Budget month"), { target: { value: "2026-03" } });
+    expect(screen.getByRole("button", { name: "Delete Pets" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Remove recurring bill Rent" })).toBeVisible();
+    expect(status).toBeEmptyDOMElement();
+    // The message goes with its month, so a trip back doesn't bring it up again.
+    fireEvent.change(screen.getByLabelText("Budget month"), { target: { value: "2026-04" } });
+    expect(status).toBeEmptyDOMElement();
+
+    fireEvent.change(screen.getByLabelText("Budget month"), { target: { value: "2026-05" } });
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  it("refuses an envelope name that is empty or only spaces", () => {
+    render(<BudgetPlannerClient />);
+    const field = screen.getByLabelText("New envelope name");
+
+    expect(field).toBeInvalid();
+    fireEvent.change(field, { target: { value: "   " } });
+    expect(field).toBeInvalid();
+    fireEvent.change(field, { target: { value: " Pets " } });
+    expect(field).toBeValid();
   });
 
   it("turns back a second envelope with a name already in use", async () => {

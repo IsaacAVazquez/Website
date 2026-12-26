@@ -46,7 +46,6 @@
   --c97-accent: var(--byb-action);
   --c97-warning: var(--byb-warning);
 }
-.byb ::selection { background: var(--byb-action); color: var(--byb-paper); }
 .byb :where(p, ul, li, dl, dd) { margin: 0; padding: 0; max-inline-size: none; }
 .byb ul { list-style: none; }
 .byb :where(h1, h2, h3) { margin: 0; color: var(--byb-ink); font-family: var(--c97-font-body); text-wrap: balance; }
@@ -66,7 +65,8 @@
 .byb-label { display: block; margin-bottom: 6px; font-size: 0.8125rem; color: var(--byb-ink-2); font-weight: 550; }
 .byb-buy-fields { display: grid; gap: 16px; }
 .byb-money { display: flex; align-items: center; gap: 6px; padding-inline: 12px; background: var(--byb-field); border-bottom: 1px solid var(--byb-ink-2); color: var(--byb-ink-2); }
-.byb-money input { flex: 1; min-width: 0; width: 100%; padding: 0; border: 0; min-height: 48px; font-size: 1.25rem; font-weight: 550; background: transparent; color: var(--byb-ink); }
+/* The amount stays large on a phone, over the 16px floor in globals.css. */
+.byb-money input { flex: 1; min-width: 0; width: 100%; padding: 0; border: 0; min-height: 48px; font-size: 1.25rem !important; font-weight: 550; background: transparent; color: var(--byb-ink); }
 .byb-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .byb-examples .byb-label { margin: 0 4px 0 0; }
 .byb-chip, .byb-switch button { min-height: 44px; padding: 8px 14px; border: 1px solid var(--byb-rule); border-radius: 24px; background: transparent; color: var(--byb-ink); font-size: 0.8125rem; font-weight: 550; transition: color 150ms var(--c97-ease), border-color 150ms var(--c97-ease), background-color 150ms var(--c97-ease); }
@@ -78,6 +78,10 @@
 .byb-alternative, .byb-source { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--byb-rule); }
 .byb-control-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .byb-control-heading .byb-label { margin: 0; max-inline-size: 14ch; }
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 19.99em) {
+  .byb-control-heading { flex-wrap: wrap; }
+}
 .byb-text-button { min-height: 44px; padding: 4px 0; border: 0; background: transparent; color: var(--byb-action); text-align: left; font-size: 0.8125rem; text-decoration: underline; text-underline-offset: 3px; }
 .byb-source h3 { font-size: 0.9375rem; font-weight: 600; }
 .byb-detail > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; color: var(--byb-action); font-size: 0.875rem; font-weight: 550; list-style: none; cursor: pointer; }
@@ -86,7 +90,8 @@
 .byb-detail[open] > summary::after { transform: rotate(-135deg); margin-bottom: -3px; }
 .byb-detail > :not(summary) { margin-top: 14px; }
 .byb-scroll { overflow: auto; scrollbar-width: thin; }
-.byb-portfolio .byb-scroll { max-block-size: 22rem; }
+/* Reaches 5px past the table, so the focus ring of a button at its right edge isn't cut off. */
+.byb-portfolio .byb-scroll { max-block-size: 22rem; padding-inline-end: 5px; margin-inline-end: -5px; }
 .byb-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; line-height: 1.4; }
 .byb-table :where(th, td) { padding: 12px; border-bottom: 1px solid var(--byb-rule); text-align: right; vertical-align: middle; white-space: nowrap; }
 .byb-table :where(th, td):first-child { text-align: left; padding-left: 0; }
@@ -100,6 +105,8 @@
 .byb-editor td:nth-child(2) { width: 100%; }
 .byb-remove { min-width: 44px; min-height: 44px; display: inline-grid; place-items: center; border: 0; background: none; color: var(--byb-ink-2); }
 .byb-remove:hover { color: var(--byb-warning); background: var(--byb-field); }
+/* Under Confirm remove, so the value column keeps room for its figures while a row asks. */
+.byb-editor [data-keep] { display: block; margin-inline-start: auto; }
 .byb-add-holding { display: grid; gap: 10px; padding-top: 8px; }
 .byb-add-value { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
 .byb-add { min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 8px 12px; border: 0; background: var(--byb-action); color: var(--byb-paper); font-size: 0.8125rem; }
@@ -128,6 +135,8 @@
 .byb-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; padding-top: 4px; font-size: 0.75rem; line-height: 1.5; color: var(--byb-ink-2); }
 .byb-legend li { display: inline-flex; align-items: center; gap: 6px; }
 .byb-legend li span { width: 9px; height: 9px; }
+/* Each colour names a sector, so a contrast theme leaves these as they are. */
+.byb-bar > span, .byb-legend li span { forced-color-adjust: none; }
 .byb-coverage-note { padding-top: 4px; max-inline-size: 65ch; }
 .byb-data-date { padding-block: 12px; border-block: 1px solid var(--byb-rule); }
 .byb-empty-summary { max-inline-size: 45ch; line-height: 1.6; color: var(--byb-ink-2); }
@@ -139,15 +148,15 @@
 .byb-worst .byb-table { min-width: 32rem; }
 .byb-how { max-width: 72ch; border-top: 1px solid var(--byb-rule); padding-top: 8px; }
 .byb-how p { font-size: 0.875rem; line-height: 1.65; color: var(--byb-ink-2); }
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .byb-calc { grid-template-columns: minmax(0, 19.5rem) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); }
 }
-@media screen and (max-width: 959px) {
+@media screen and (max-width: 59.9375em) {
   .byb-buy-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .byb-buy .byb-source { gap: 10px; }
   .byb-control-heading .byb-label { max-inline-size: none; }
 }
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 29.9375em) {
   .byb-page { gap: 28px; padding-top: 24px; }
   .byb-title .byb-disclaimer { font-size: 0.75rem; }
   .byb-summary { gap: 12px; font-size: 0.9375rem; }
@@ -158,6 +167,11 @@
   .byb-comparison-table :where(th, td):last-child { padding-right: 0; }
   .byb-comparison-table tbody th { min-width: 0; max-width: none; font-size: 0.8125rem; }
   .byb-cell-note { font-size: 0.75rem; }
+}
+/* A larger text size on a phone, as in catalog97.css. A figure stays whole, and the table scrolls. */
+@media screen and (max-width: 19.99em) {
+  .byb-comparison-table { table-layout: auto; }
+  .byb-comparison-table :where(th, td) { overflow-wrap: break-word; }
 }
 @media (prefers-reduced-motion: reduce) {
   .byb :where(button, .byb-bar > span, summary::after) { transition: none; }

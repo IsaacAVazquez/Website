@@ -11,7 +11,8 @@ import {
 } from "@/lib/travelExtras";
 
 export const FOLLOWED_LAUNCHES_KEY = "spacex-followed-launches-v1";
-export const LAUNCH_READINGS_KEY = "spacex-launch-readings-v1";
+// v1 saved every launch as imprecise, which would read here as a schedule change.
+export const LAUNCH_READINGS_KEY = "spacex-launch-readings-v2";
 export interface LaunchReading {
   id: string;
   sourceAt: string;
@@ -20,8 +21,9 @@ export interface LaunchReading {
   upcoming: boolean;
   success: boolean | null;
 }
+// `net` marks a no-earlier-than date, which every launch on the schedule has, so it doesn't count here.
 const isPrecise = (launch: MissionLaunchCard) =>
-  launch.hasExactTime && !launch.tbd && !launch.net && !launch.isStaleSchedule;
+  launch.hasExactTime && !launch.tbd && !launch.isStaleSchedule;
 export function launchReading(
   launch: MissionLaunchCard,
   sourceAt: string,

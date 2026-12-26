@@ -13,18 +13,20 @@ import {
   buildInvestmentsPriceHealth,
   isRecentInvestmentPrice,
 } from "../src/lib/investmentsPriceHealth";
+import type { InvestmentPricesFile } from "../src/lib/investmentsClientData";
 import type {
   InvestmentIndexEntry,
   InvestmentSection,
   InvestmentSnapshot,
   InvestmentsIndex,
+  StockPrice,
 } from "../src/types/investment";
 import { readJson, writeFileAtomic } from "./snapshotFallback";
 
 const PROJECT_ROOT = process.cwd();
 // Raw per-section fetch output (script-only, never deployed).
 const RAW_DIR = path.join(PROJECT_ROOT, "data", "investments-raw");
-// Deployed artifacts: index.json + per-symbol snapshot.json.
+// Deployed artifacts: index.json + per-symbol snapshot.json and prices.json.
 const PUBLIC_DIR = path.join(PROJECT_ROOT, "public", "data", "investments");
 const REQUIRED_RAW_SECTIONS: InvestmentSection[] = [
   "info",
@@ -44,6 +46,17 @@ const PRICE_HEALTH_MAX_AGE_DAYS = Number.parseInt(
   process.env.MAX_PRICE_AGE_DAYS ?? "7",
   10
 );
+
+/** The closes, sector, and name, which are all Before You Buy reads out of a snapshot. */
+export function pricesFileOf({ sections }: InvestmentSnapshot): InvestmentPricesFile {
+  const rows = Array.isArray(sections.price) ? (sections.price as StockPrice[]) : [];
+  const { shortName, sector } = (sections.info ?? {}) as { shortName?: string; sector?: string };
+  return { shortName, sector, dates: rows.map((row) => row.date), closes: rows.map((row) => row.close) };
+}
+
+function writePricesFile(symbolDir: string, snapshot: InvestmentSnapshot) {
+  writeFileAtomic(path.join(symbolDir, "prices.json"), `${JSON.stringify(pricesFileOf(snapshot))}\n`);
+}
 
 async function buildSymbolSnapshot(
   symbol: string,
@@ -70,13 +83,14 @@ async function buildSymbolSnapshot(
     // prior snapshot when their fetch failed) have no raw sections on disk.
     // Keep serving the committed snapshot instead of failing the whole build.
     if (Object.keys(rawSections).length === 0) {
-      const priorSnapshot = await readJson<unknown>(
+      const priorSnapshot = await readJson<InvestmentSnapshot>(
         path.join(PUBLIC_DIR, symbol, "snapshot.json")
       );
       if (priorSnapshot !== undefined) {
         console.warn(
           `[${symbol}] No raw sections on disk — keeping the existing snapshot (stale-served).`
         );
+        writePricesFile(path.join(PUBLIC_DIR, symbol), priorSnapshot);
         return;
       }
     }
@@ -98,6 +112,7 @@ async function buildSymbolSnapshot(
     path.join(publicSymbolDir, "snapshot.json"),
     `${JSON.stringify(snapshot, null, 2)}\n`
   );
+  writePricesFile(publicSymbolDir, snapshot);
   // NOTE: previously we deleted every per-section raw file here ("legacy
   // cleanup"). That meant any future bug in buildInvestmentSnapshot forced
   // a full ~25-min Python re-fetch to recover. We keep the raw files in
@@ -137,6 +152,7 @@ export async function sanitizeExistingSnapshot(
     ? replaceSnapshotPrice(priorSnapshot, priced)
     : normalizeInvestmentSnapshot(priorSnapshot);
   writeFileAtomic(snapshotPath, `${JSON.stringify(normalized, null, 2)}\n`);
+  writePricesFile(path.dirname(snapshotPath), normalized);
 }
 
 async function enrichIndexPriceHealth(

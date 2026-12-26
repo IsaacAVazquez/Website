@@ -39,7 +39,17 @@ export function ErrorState({ message, isNotFetched, onRetry }: ErrorStateProps) 
         <ModernButton
           variant="outline"
           size="sm"
-          onClick={onRetry}
+          onClick={(event) => {
+            // The button goes as the retry starts, so focus moves to the panel around it, which stays.
+            // It can take focus only until the next press in it, or that click and then a key would ring all of it.
+            const panel = event.currentTarget.closest<HTMLElement>('[role="tabpanel"], #research-section');
+            if (panel) {
+              panel.tabIndex = -1;
+              panel.focus({ preventScroll: true });
+              panel.addEventListener("pointerdown", () => panel.removeAttribute("tabindex"), { once: true });
+            }
+            onRetry();
+          }}
         >
           <RefreshCw size={16} aria-hidden="true" />
           Retry

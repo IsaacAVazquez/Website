@@ -13,7 +13,7 @@ Written on 2026-10-12 in stage 2 of the project sovereign design (archetype Boar
 
 ## What the page is
 
-A tournament leaderboard in the manner of the Masters' manual board and the PGA Tour's leaderboard. A compact tournament header (the h1, the event as the h2, and one line with the round status, the course and location, the dates, and the field and cut) sits over one leaderboard for the field. The board's toolbar holds the Leaderboard and Players tabs and the "last checked" time, sticky from 640px. The Leaderboard view is name slats, each player a white board on the green ground with position, the name in caps, the country, total, today, thru, R1 to R4, and movement, with every score under par in golf's red and the cut line drawn across the board when the cut is set. The Players view is a grid of player cards, which are the object. The first 20 players print, with a button for the whole field. Thru, the rounds, and movement print from 640px and on paper, so a phone's slat holds the position, the name, total, and today. Under 480px the country drops and a long name wraps to a second line, since one line holds about nine capitals at 320px. One source line follows.
+A tournament leaderboard in the manner of the Masters' manual board and the PGA Tour's leaderboard. A compact tournament header (the h1, the event as the h2, and one line with the round status, the course and location, the dates, and the field and cut) sits over one leaderboard for the field. The board's toolbar holds the Leaderboard and Players tabs and the "last checked" time, sticky from 640px. The Leaderboard view is name slats, each player a white board on the green ground with position, the name in caps, the country, total, today, thru, R1 to R4, and movement, with every score under par in golf's red and the cut line drawn across the board when the cut is set. The Players view is a grid of player cards, which are the object. The first 20 players print, with a button for the whole field. Thru, the rounds, and movement print from 704px and on paper, so a phone's slat holds the position, the name, total, and today. A name too long for its column wraps to a second line at any width. Under 480px the country drops too, since one line holds about nine capitals at 320px. One source line follows.
 
 ## Decisions
 
@@ -45,3 +45,5 @@ Fixed on that branch:
 
 - Back cannot close the player drawer and later reopens it (5a-C-008)
 - Your players: 'Not reported' for rounds not yet played, unsorted 161-name picker (5a-C-009)
+
+On 2026-12-24 the site audit fixes settled two things here. The player's cell is the row header on the board, and the position is a plain cell. A player whose detail fails to load gets a Try again button in the drawer that drops the stored error, opening that player again drops it too, and the loader has to keep skipping a player who has one, since the audit took that check out and counted 3,338 requests in three seconds.

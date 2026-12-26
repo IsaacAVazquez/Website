@@ -4,7 +4,7 @@ The single pre-merge checklist for any new or edited page, component, or surface
 this repo, run through this before opening a PR. It distills the rules that were previously scattered
 across `STYLING.md`, `CLAUDE.md`, and `SNAPSHOT_DRIVEN_DASHBOARDS.md`.
 
-**Last updated:** 2026-11-24 · The "Project routes" section was added on 2026-10-11, when each project route was released to its own design inside the site frame, and from that date the colour, typography, consistency, and print shop sections bound the frame and the seven designed pages. Its line on class names, sticky bars, and maps was added on 2026-10-12, and its line on the fantasy football kit on 2026-10-13. The spacing and stacking lines were added on 2026-10-02. The print section was added on 2026-09-29. Rewritten on 2026-09-27 for Catalog 97 as the only design language, after the close-out deleted the Working Instrument tokens and helpers. Derived from the 2026-06 site-wide design audit (`docs/DESIGN_AUDIT_2026-06.md`). On 2026-11-02 a line under the reference implementations was added to name the pages the colour, typography, and consistency sections bind, and the index pages' h1 step, the print query form, the layout sweep's sizes, and the notes on token reads were brought in line with the code. A second check the same day added the contrast sweep and the old font variables, held the motion curve and the arrow classes to pages outside a project route, put overlays in the project routes' stacking line, replaced the route class scoping rule with the prefix rule the stylesheet test enforces, and noted the dark-theme field, the touch-target exception to the spacing ladder, and the small poster type inside the 2026-10-19 objects.
+**Last updated:** 2026-12-25 · The "Project routes" section was added on 2026-10-11, when each project route was released to its own design inside the site frame, and from that date the colour, typography, consistency, and print shop sections bound the frame and the seven designed pages. Its line on class names, sticky bars, and maps was added on 2026-10-12, and its line on the fantasy football kit on 2026-10-13. The spacing and stacking lines were added on 2026-10-02. The print section was added on 2026-09-29. Rewritten on 2026-09-27 for Catalog 97 as the only design language, after the close-out deleted the Working Instrument tokens and helpers. Derived from the 2026-06 site-wide design audit (`docs/DESIGN_AUDIT_2026-06.md`). On 2026-11-02 a line under the reference implementations was added to name the pages the colour, typography, and consistency sections bind, and the index pages' h1 step, the print query form, the layout sweep's sizes, and the notes on token reads were brought in line with the code. A second check the same day added the contrast sweep and the old font variables, held the motion curve and the arrow classes to pages outside a project route, put overlays in the project routes' stacking line, replaced the route class scoping rule with the prefix rule the stylesheet test enforces, and noted the dark-theme field, the touch-target exception to the spacing ladder, and the small poster type inside the 2026-10-19 objects.
 
 > When in doubt, copy a reference implementation instead of inventing. Home (`Catalog97Home.tsx`) is
 > the print shop reference, `wine-cellar.css` and `league-table.css` show a project route on its own
@@ -54,9 +54,9 @@ meaning the site frame, the seven designed pages, and the utility pages. A proje
       (`.style("fill", "var(--c97-…, currentColor)")`), which follows a theme change with no redraw.
       Resolve a colour with `getComputedStyle(svgElement).getPropertyValue('--c97-…')` only where it
       feeds a computation, read from the chart's own element because the document root resolves no
-      Catalog 97 colour token. An effect keyed on `useTheme().resolvedTheme` can read the old theme there,
-      since a child's effect runs before `next-themes` moves the class on `<html>`, so a manual
-      toggle keeps the old ink. Never bake a token's hex into a constant.
+      Catalog 97 colour token. An effect keyed on `useTheme()` can read the old theme there, since it can
+      run before `src/lib/theme.ts` moves the class on `<html>`, and then the chart keeps the old ink.
+      Never bake a token's hex into a constant.
       Chromium resolves `var()` in SVG *presentation attributes* (the investments growth bars and
       the retirement band computed to the token's colour on 2026-10-09), and so does WebKit, where a
       `<rect fill="var(--x)">` computed to the variable's colour on 2026-11-24. A Playwright probe
@@ -90,6 +90,9 @@ meaning the site frame, the seven designed pages, and the utility pages. A proje
       vertical stack is a flex column with a token gap, not `space-y-*`.
 - [ ] No arbitrary `text-[Npx]`. 10px → `text-3xs`, 11px → `text-2xs`, fixed 12px → `text-1xs`,
       12–14px that may scale → `text-xs` (fluid). Don't reintroduce px literals.
+- [ ] A width or height query is in `em`, and a font size outside a drawing, a container query, or a
+      column that holds text is in `rem`, so the page follows the text size set in the browser (`STYLING.md`, "Typography"). Look at it
+      once at 32px text, at 1280px and 390px wide.
 - [ ] Fluid `--text-*` tokens for everything else; headings keep tight tracking + balanced wrapping.
 
 ## Accessibility
@@ -152,10 +155,10 @@ See "Printing on paper" in `STYLING.md` for the measurements behind these.
       inside `@supports (-moz-appearance: none)`, as it does on `.c97-slot-img`, and
       `e2e/print.spec.ts` checks `/about`, `/resume`, and an article in the Firefox project.
 - [ ] A layout that would not fit a page about 700px wide narrows under `print` as well as under its
-      width query, as in `@media print, screen and (max-width: 900px)`, since Safari's engine answers a width
+      width query, as in `@media print, screen and (max-width: 56.25em)`, since Safari's engine answers a width
       query with the window's width.
 - [ ] A layout that widens with the window holds its wide rule to the screen, as in
-      `@media screen and (min-width: 881px)`, so paper takes the narrow arrangement in every engine
+      `@media screen and (min-width: 55.0625em)`, so paper takes the narrow arrangement in every engine
       and either orientation. Three stacked children go in block flow, since Safari's engine leaves a
       blank line in a paragraph inside a grid of one column, and a `.c97-columns` with its own gap
       sets `--c97-columns-gap`, which the paper margin reads.

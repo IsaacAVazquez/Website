@@ -1,10 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import Link from "next/link";
-import { isKonami, isTypingTarget, pushKonamiKey, shouldIgnoreKey } from "@/components/catalog97/konami";
+import { isKonami, pushKonamiKey, shouldIgnoreKey } from "@/components/catalog97/konami";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
-import { readBrowserStorageString, writeBrowserStorageString } from "@/lib/browserStorage";
+import { readBrowserStorageString, writeBrowserStorageString, type PersistenceStatus } from "@/lib/browserStorage";
 import styles from "./arcade.module.css";
 
 /*
@@ -58,6 +58,8 @@ export default function ArcadeClient() {
   const [combo, setCombo] = useState(1);
   const [lives, setLives] = useState(START_LIVES);
   const [hiScore, setHiScore] = useState(0);
+  // How the last run's new high score was kept, or null when it wasn't one.
+  const [newHigh, setNewHigh] = useState<PersistenceStatus | null>(null);
   // A run played on 30 lives, and whether the code is waiting for the next start.
   const [cheatRun, setCheatRun] = useState(false);
   const [cheatArmed, setCheatArmed] = useState(false);
@@ -142,9 +144,7 @@ export default function ArcadeClient() {
         // on 30 lives is not a fair score, so the cabinet does not keep it.
         const finalScore = cheatRunRef.current ? 0 : scoreRef.current;
         const stored = readHiScore();
-        if (finalScore > stored) {
-          writeBrowserStorageString(HISCORE_KEY, String(finalScore));
-        }
+        setNewHigh(finalScore > stored ? writeBrowserStorageString(HISCORE_KEY, String(finalScore)) : null);
         setHiScore(Math.max(stored, finalScore));
         statusRef.current = "over";
         setStatus("over");
@@ -272,19 +272,19 @@ export default function ArcadeClient() {
     timeoutRef.current = setTimeout(spawnRound, 400);
   }, [clearTimers, spawnRound]);
 
-  // Keyboard support: number keys 1-9 map left-to-right, top-to-bottom.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (statusRef.current !== "playing" || isTypingTarget(e.target)) return;
-      const n = Number.parseInt(e.key, 10);
-      if (n >= 1 && n <= 9) {
-        e.preventDefault();
-        handleCellClick(n - 1);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [handleCellClick]);
+  // Keyboard support: number keys 1-9 map left-to-right, top-to-bottom. The
+  // grid hears them, so a digit typed or spoken anywhere else plays nothing.
+  const handleBoardKey = (e: ReactKeyboardEvent) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (status !== "playing") return;
+    // Space fires a cell, and on the grid itself it would scroll the round away.
+    if (e.key === " ") e.preventDefault();
+    const n = Number.parseInt(e.key, 10);
+    if (n >= 1 && n <= 9) {
+      e.preventDefault();
+      handleCellClick(n - 1);
+    }
+  };
 
   // The Konami code. Mid-run it tops the lives up on the spot, and on the
   // boot or game over screen it waits for the next start.
@@ -363,7 +363,14 @@ export default function ArcadeClient() {
             </div>
           </div>
 
-          <div ref={boardRef} className={styles.board} role="group" aria-label="Reactor grid" tabIndex={-1}>
+          <div
+            ref={boardRef}
+            className={styles.board}
+            role="group"
+            aria-label="Reactor grid"
+            tabIndex={-1}
+            onKeyDown={handleBoardKey}
+          >
             {Array.from({ length: GRID }, (_, i) => {
               const live = i === liveCell;
               const decoy = i === decoyCell;
@@ -436,8 +443,8 @@ export default function ArcadeClient() {
                       </strong>
                       {cheatRun
                         ? ` with 30 lives, so the cabinet isn't counting it. High score to beat: ${hiScore}.`
-                        : score >= hiScore && score > 0
-                          ? ". New high score, and the cabinet remembers."
+                        : newHigh
+                          ? `. New high score, ${newHigh === "persistent" ? "and the cabinet remembers" : "but this browser isn't saving it"}.`
                           : `. High score to beat: ${hiScore}.`}
                     </p>
                     <button
@@ -485,7 +492,8 @@ export default function ArcadeClient() {
           <div className={styles.legendItem}>
             <span className={styles.legendTerm}>⌨ KEYS 1–9</span>
             <p className={styles.legendDesc}>
-              Play by mouse, touch, or the number keys laid out like the grid.
+              Play by mouse, touch, or the number keys laid out like the grid. The
+              keys work while the grid is outlined, so tab back to it if you move away.
             </p>
           </div>
         </div>

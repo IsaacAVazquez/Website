@@ -264,6 +264,13 @@
   outline-offset: 3px;
 }
 
+/* The number keys are on while the grid or a cell has focus, and this shows it after a mouse press too. */
+.board:focus,
+.board:has(> .cell:focus) {
+  outline: 2px solid var(--ph-cyan);
+  outline-offset: 7px;
+}
+
 .cell .index {
   position: absolute;
   top: 4px;
@@ -271,6 +278,9 @@
   font-size: var(--text-3xs);
   color: var(--ph-text-faint);
 }
+
+/* The faint number is pale, and a live tile is lit, so there it takes the tile's own dark ink. */
+.cell.live .index { color: inherit; }
 
 .cell:hover:not(:disabled) { border-color: rgba(124, 77, 255, 0.5); }
 
@@ -434,11 +444,25 @@
   box-shadow: 1px 1px 0 rgba(255, 46, 151, 0.9);
 }
 
+/* A larger text size on a phone, as in catalog97.css. The board is as wide as the screen, so what sits on it can't grow with the text. */
+@media screen and (max-width: 19.99em) {
+  .title { font-size: min(1.6rem, 10vw); }
+  .statLabel { font-size: 2.6vw; overflow-wrap: normal; }
+  .statValue { font-size: 4vw; overflow-wrap: normal; }
+  .overlayTitle { font-size: 5vw; }
+  .btn { padding-inline: var(--c97-sp-1); font-size: 0.5rem; }
+
+  .boot {
+    min-height: 0;
+    font-size: 2.9vw;
+  }
+}
+
 /* ---- How-to-play strip ---- */
 
 .legend {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: var(--c97-sp-2);
   margin-top: var(--c97-sp-1);
 }
@@ -474,7 +498,6 @@
 /* ---- Footer note that bridges back to the editorial site ---- */
 
 .backNote {
-  text-align: center;
   font-size: 0.82rem;
   line-height: 1.6;
   color: var(--ph-text-faint);
@@ -489,18 +512,59 @@
 .backNote a:hover { color: var(--ph-acid); }
 
 @media print {
-  .root::before {
+  /* Paper is white, so the neon inks go dark with it and the glows, the fills, and the controls go. */
+  .root {
+    --ph-panel: transparent;
+    --ph-line: rgba(6, 1, 15, 0.35);
+    --ph-cyan: #00566b;
+    --ph-magenta: #a3004f;
+    --ph-acid: #4a5a00;
+    --ph-green: #006b43;
+    --ph-text: #06010f;
+    --ph-text-dim: rgba(6, 1, 15, 0.8);
+    --ph-text-faint: rgba(6, 1, 15, 0.72);
+
+    min-height: 0;
+    background: #ffffff;
+  }
+
+  .root * {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .root::before,
+  .root::after {
     display: none;
     -webkit-mask-image: none;
     mask-image: none;
   }
+
+  .stat,
+  .overlay,
+  .legendItem { background: none; }
+
+  /* The grid is only for play, so the screen over it prints on its own. */
+  .board { aspect-ratio: auto; }
+  .overlay {
+    position: static;
+    grid-column: 1 / -1;
+  }
+
+  .cell,
+  .btn,
+  .timerTrack { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .root::after { animation: none; }
   .title { animation: none; text-shadow: 2px 0 var(--ph-magenta), -2px 0 var(--ph-cyan); }
   .cell.live { animation: none; }
-  .cell.hit, .cell.miss { animation: none; }
+  /* With no flash, a hit turns the tile white inside a dark band, and a miss fills it a deep magenta. */
+  .cell.hit, .cell.miss { animation: none; transition: none; }
+  .cell.hit { background: #fff padding-box; border: 8px double #fff; color: var(--ph-void); }
+  .cell.miss { background: #780a47; border-color: var(--ph-magenta); color: var(--ph-text); }
+  .cell.hit .index, .cell.miss .index { color: inherit; }
   .cursor { animation: none; }
   .btn:hover { transform: none; }
 }

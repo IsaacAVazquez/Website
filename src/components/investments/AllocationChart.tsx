@@ -149,7 +149,7 @@ export function AllocationChart({ holdings }: Props) {
         </div>
 
         <ol
-          className="flex flex-col text-sm w-full" style={{ rowGap: "var(--c97-sp-0)" }}
+          className="invest-own-colors flex flex-col text-sm w-full" style={{ rowGap: "var(--c97-sp-0)" }}
           aria-label="Holdings legend with allocation percentages"
         >
           {data.map((h) => (

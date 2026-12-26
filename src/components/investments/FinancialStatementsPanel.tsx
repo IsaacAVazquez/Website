@@ -100,15 +100,16 @@ function StatementTable({
 
   return (
     <div className="overflow-x-auto" style={{ marginInline: "calc(-1 * var(--c97-sp-0))" }} role="region" tabIndex={0} aria-label="Financial statement table">
-      <table className="w-full text-xs min-w-[480px]" aria-label={`${section.replace("_", " ")} statement`}>
+      <table className="w-full text-xs min-w-[480px]" aria-label={TABS.find((tab) => tab.key === section)?.label}>
         <thead>
           <tr className="border-b border-[var(--c97-rule)]">
-            <th className="text-left text-[var(--c97-label)] font-medium w-[8rem] sm:w-40 sticky left-0 bg-[var(--c97-panel)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
+            <th scope="col" className="text-left text-[var(--c97-label)] font-medium w-[8rem] sm:w-40 sticky left-0 bg-[var(--c97-panel)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
               Metric
             </th>
             {periodCols.map((col) => (
               <th
                 key={col}
+                scope="col"
                 className="text-right text-[var(--c97-label)] font-medium whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}
               >
                 {String(col)}
@@ -122,9 +123,9 @@ function StatementTable({
               key={i}
               className="border-b border-[var(--c97-rule)] last:border-0 hover:bg-[var(--c97-panel)] transition-colors"
             >
-              <td className="text-[var(--c97-ink-2)] font-medium sticky left-0 bg-[var(--c97-panel)] sm:whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
+              <th scope="row" className="text-left text-[var(--c97-ink-2)] font-medium sticky left-0 bg-[var(--c97-panel)] sm:whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
                 {String(row[labelCol] ?? "")}
-              </td>
+              </th>
               {periodCols.map((col) => {
                 const val = row[col];
                 const n = typeof val === "number" ? val : Number(val);
@@ -163,7 +164,7 @@ export function FinancialStatementsPanel({ symbol }: Props) {
               aria-pressed={activeTab === key}
               onClick={() => setActiveTab(key)}
               style={{ paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-0)" }}
-              className={`text-xs font-medium transition whitespace-nowrap min-h-touch ${
+              className={`shrink-0 text-xs font-medium transition whitespace-nowrap min-h-touch ${
                 activeTab === key
                   ? "bg-[var(--c97-accent)] text-[var(--c97-surface)]"
                   : "text-[var(--c97-ink-2)] hover:bg-[var(--c97-panel)]"

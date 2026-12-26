@@ -267,6 +267,15 @@
 .wcup-zone[data-zone="through"] { background: var(--wcup-through); }
 .wcup-zone[data-zone="third"] { background: var(--wcup-third); }
 
+/* A forced palette drops backgrounds, and these dots tell the places apart by colour. The ring
+   shows a dot whose fill sits close to the palette's ground. */
+@media (forced-colors: active) {
+  .wcup-zone {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
+}
+
 /* The bracket, unplated, full width. */
 
 .wcup-bracket {
@@ -297,9 +306,9 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1280px) {
+@media screen and (min-width: 80em) {
   .wcup-explore-grid {
-    grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.92fr);
+    grid-template-columns: minmax(0, 1.7fr) minmax(18.75rem, 0.92fr);
   }
 
   /*
@@ -338,8 +347,9 @@
   gap: var(--c97-sp-0);
 }
 
+/* Desktop Safari ignores a select's minimum height once it has a border of its own. */
 .wcup-select {
-  min-height: 44px;
+  height: max(44px, 2.75rem);
   padding-inline: var(--c97-sp-2);
   border: 1px solid var(--wcup-rule-strong);
   border-radius: 6px;
@@ -381,7 +391,7 @@
   gap: var(--c97-sp-3) var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .wcup-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -398,7 +408,7 @@
   font-size: 0.9375rem;
 }
 
-.wcup-table th {
+.wcup-table :where(thead) th {
   padding: var(--c97-sp-0) var(--c97-sp-1);
   border-bottom: 1px solid var(--wcup-rule-strong);
   font-size: 0.6875rem;
@@ -409,13 +419,19 @@
   color: var(--wcup-ink-2);
 }
 
+.wcup-table :where(tbody) th,
 .wcup-table td {
   padding: 0 var(--c97-sp-1);
   border-bottom: 1px solid var(--wcup-rule);
 }
 
+/* The team or scorer names its row, so its cell is a header. */
+.wcup-table tbody th {
+  text-align: left;
+}
+
 /* The pinned team's row, in a table or in the knockout ledger, where the row is a div. */
-.wcup-table tbody tr[data-selected] td,
+.wcup-table tbody tr[data-selected] :is(th, td),
 .wcup-panel div[data-selected] {
   background: color-mix(in srgb, var(--wcup-ink) 8%, transparent);
 }
@@ -423,13 +439,16 @@
 .wcup-table .wcup-num {
   text-align: right;
   font-family: var(--c97-font-mono);
+  overflow-wrap: break-word;
 }
 
+/* A two-digit rank stays whole at any text size. */
 .wcup-pos {
   display: inline-flex;
   align-items: center;
   gap: var(--c97-sp-0);
   font-family: var(--c97-font-mono);
+  overflow-wrap: break-word;
 }
 
 .wcup-team {
@@ -489,7 +508,7 @@
 }
 
 /* On the narrowest phones a ledger row has room for the flags or the full names, and the names win. */
-@media screen and (max-width: 374px) {
+@media screen and (max-width: 23.375em) {
   .wcup-panel div.grid img {
     display: none;
   }
@@ -509,7 +528,7 @@
   display: none;
 }
 
-@media (min-width: 640px), print {
+@media (min-width: 40em), print {
   .wcup-sm {
     display: table-cell;
   }
@@ -518,7 +537,7 @@
 /* Venues, a plain list by host nation. */
 .wcup-venues {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr));
   gap: var(--c97-sp-3) var(--c97-sp-4);
 }
 
@@ -537,8 +556,10 @@
   color: var(--wcup-ink);
 }
 
+/* The padding keeps each line to 80 characters or fewer and leaves the rule above at full width. */
 .wcup-root .wcup-source {
   padding-top: var(--c97-sp-2);
+  padding-right: max(0px, 100% - 62ch);
   border-top: 1px solid var(--wcup-rule);
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -586,7 +607,7 @@
 }
 
 /* From here the whole bracket fits the column, so the scroll hint goes. */
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .c97-bracket-scroll::after {
     display: none;
   }
@@ -665,7 +686,7 @@
 }
 
 /* On a wide screen the poster takes the column's full width, type and all. */
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .wcup-bracket-board > .c97-bracket-scroll {
     width: 100%;
   }
@@ -677,7 +698,7 @@
 }
 
 /* On a phone the record line stays one row of three, so the bracket comes up sooner. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .wcup-record {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -695,6 +716,19 @@
 
   .wcup-record-detail {
     font-size: 0.75rem;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 19.99em) {
+  .wcup-record {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* The group tables fit at the usual size, so only here do they need a box that scrolls. */
+  .wcup-root :has(> .wcup-table) {
+    position: relative;
+    overflow-x: auto;
   }
 }
 

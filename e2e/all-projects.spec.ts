@@ -81,6 +81,8 @@ test("travel saves a trip, a completed stop, and a journal entry", async ({ page
   await form.getByLabel("Start date").fill("2026-10-10");
   await form.getByLabel("End date").fill("2026-10-12");
   await form.getByRole("button", { name: "Save trip" }).click();
+  // The page moves focus to the new trip a frame later, and text sent before that goes nowhere.
+  await expect(page.locator(".tp-destination")).toBeFocused();
   const itinerary = page.getByRole("region", { name: "Day-by-day itinerary" });
   await itinerary.getByLabel("Title", { exact: true }).fill("Test walk");
   await itinerary.getByRole("button", { name: "Add stop", exact: true }).click();

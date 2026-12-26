@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getNbaSummarySnapshot, getNbaTeamSnapshot } from "@/lib/nbaSnapshot";
 import { NbaClient } from "../nba-client";
@@ -86,7 +86,11 @@ describe("NbaClient", () => {
     );
 
     expect(screen.getByRole("heading", { level: 1, name: /nba pulse/i })).toBeVisible();
-    expect(screen.getByRole("region", { name: /nba standings/i })).toBeVisible();
+    const board = screen.getByRole("region", { name: /nba standings/i });
+    expect(board).toBeVisible();
+    // Every team names its own row, so a screen reader says it with each figure.
+    expect(board.querySelectorAll('tbody th[scope="row"]')).toHaveLength(east.length + west.length);
+    expect(within(board).getByRole("rowheader", { name: east[0]!.name })).toBeInTheDocument();
     // A plain visit selects the first seed without opening its drawer.
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
 
@@ -276,6 +280,54 @@ describe("NbaClient", () => {
       `/api/nba/teams/${getDefaultTeamForView("west")}`,
       expect.anything()
     );
+  });
+
+  it("asks for a team's snapshot again when Try again is pressed in its drawer", async () => {
+    const user = userEvent.setup();
+    const team = east[3]!;
+    const game = finishedGame({ winner: "AWAY_TEAM", home: 90, away: 101 });
+    const teamSnapshot = { ...(await getNbaTeamSnapshot(team.id)), recentFixtures: [game], upcomingFixtures: [] };
+    currentSearchParams = new URLSearchParams(`team=${team.id}`);
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValue({ ok: true, json: async () => teamSnapshot }) as unknown as typeof fetch;
+
+    render(
+      <NbaClient
+        initialState={{ view: "east", team: team.id }}
+        summary={await getNbaSummarySnapshot()}
+        initialTeamSnapshot={null}
+        teamColors={{}}
+      />
+    );
+
+    const drawer = screen.getByRole("dialog", { name: `${team.name} detail` });
+    expect(await within(drawer).findByText("Unable to load team snapshot.")).toBeVisible();
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+
+    expect(await within(drawer).findByText(/101/)).toBeVisible();
+    expect(within(drawer).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks again when the team is opened whose snapshot failed before its drawer was", async () => {
+    const user = userEvent.setup();
+    const team = west.find(({ id }) => id === getDefaultTeamForView("west"))!;
+    currentSearchParams = new URLSearchParams("view=west");
+    global.fetch = jest.fn().mockRejectedValue(new TypeError("Failed to fetch")) as unknown as typeof fetch;
+    render(
+      <NbaClient
+        initialState={{ view: "west", team: DEFAULT_NBA_STATE.team }}
+        summary={await getNbaSummarySnapshot()}
+        initialTeamSnapshot={null}
+        teamColors={{}}
+      />
+    );
+    await act(async () => {});
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+    await user.click(screen.getByRole("button", { name: `Show ${team.name} details` }));
+    expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the drawer closed when a view switch lands on a team that Back closed", async () => {
@@ -478,6 +530,38 @@ describe("NbaClient", () => {
     );
 
     expect(screen.getByText("Jun 13")).toBeVisible();
+  });
+
+  it("asks ESPN for a crest at three times the size the page draws it", async () => {
+    const summary = await getNbaSummarySnapshot();
+    const logo = "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png";
+    const game = finishedGame({ winner: "AWAY_TEAM", home: 90, away: 94 });
+    currentSearchParams = new URLSearchParams(`team=${east[0]!.id}`);
+
+    const { container } = render(
+      <NbaClient
+        initialState={DEFAULT_NBA_STATE}
+        summary={{
+          ...summary,
+          teams: summary.teams.map((team) => ({ ...team, logo })),
+          recentFixtures: [
+            { ...game, homeTeam: { ...game.homeTeam, crest: logo }, awayTeam: { ...game.awayTeam, crest: logo } },
+          ],
+          upcomingFixtures: [],
+        }}
+        initialTeamSnapshot={{ ...(await getNbaTeamSnapshot(east[0]!.id)), recentFixtures: [], upcomingFixtures: [] }}
+        teamColors={{}}
+      />
+    );
+
+    const small = (px: number) =>
+      `https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/bos.png&w=${px}&h=${px}`;
+    // Two in the schedule at 22px, and one at the head of the drawer at 48px.
+    expect(Array.from(container.querySelectorAll("img"), (img) => img.getAttribute("src"))).toEqual([
+      small(66),
+      small(66),
+      small(144),
+    ]);
   });
 
   it("reads a drawer game with a winner and no score as final", async () => {

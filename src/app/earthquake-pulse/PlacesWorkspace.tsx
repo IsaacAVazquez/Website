@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
-import { ProjectWorkspace, StorageNotice } from "@/components/ProjectWorkspace";
+import { useRef, useState } from "react";
+import { ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { prefixedId } from "@/lib/utils";
 import type { EarthquakeSummary } from "@/types/earthquake";
 import { nearbyQuakes, parsePlaces, SAVED_PLACES_KEY } from "./savedPlaces";
@@ -19,7 +22,9 @@ export function SavedPlaces({
 }) {
   const store = useBrowserRecord(SAVED_PLACES_KEY, parsePlaces);
   const [activeId, setActiveId] = useState("");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
+  const nameRef = useRef<HTMLInputElement>(null);
+  const pickerRef = useRef<HTMLSelectElement>(null);
   const active =
     store.value.find((place) => place.id === activeId) ?? store.value[0];
   const quakes = [
@@ -80,7 +85,7 @@ export function SavedPlaces({
       >
         <label className="pw-field">
           Place name
-          <input name="name" maxLength={80} required />
+          <input ref={nameRef} name="name" maxLength={80} required />
         </label>
         <label className="pw-field">
           Latitude
@@ -131,13 +136,14 @@ export function SavedPlaces({
           Save place
         </button>
       </form>
-      {store.value.length ? (
+      {active ? (
         <div className="pw-actions">
           <label className="pw-field">
             Saved place
             <select
+              ref={pickerRef}
               aria-label="Saved place"
-              value={active?.id ?? ""}
+              value={active.id}
               onChange={(event) => setActiveId(event.target.value)}
             >
               {store.value.map((place) => (
@@ -147,17 +153,19 @@ export function SavedPlaces({
               ))}
             </select>
           </label>
-          <button
-            type="button"
-            onClick={() => {
-              if (active)
-                store.update((latest) =>
-                  latest.filter((place) => place.id !== active.id),
-                );
+          {/* Keyed, so picking another place drops the question about this one. */}
+          <ConfirmRemove
+            key={active.id}
+            label="Remove place"
+            name={active.name}
+            emptyFocusRef={store.value.length > 1 ? pickerRef : nameRef}
+            onConfirm={() => {
+              store.update((latest) =>
+                latest.filter((place) => place.id !== active.id),
+              );
+              setMessage(`Removed ${active.name}.`);
             }}
-          >
-            Remove place
-          </button>
+          />
         </div>
       ) : null}
       {active ? (

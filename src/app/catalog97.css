@@ -107,8 +107,7 @@
    * at 3:1 or better against paper: pine 11.26, tobacco 4.36, oxblood 8.58,
    * chocolate 9.47, dark camel 6.34, espresso 13.25. Steps are separated by
    * hue rather than by luminance, so do not expect adjacent steps to contrast
-   * with each other; a chart that needs that uses up and down instead.
-   * Charts resolve these at render time through getComputedStyle.
+   * with each other. Charts set them on each mark as `var()`.
    */
   --c97-chart-1: #0d3531;
   --c97-chart-2: #8a6642;
@@ -124,14 +123,19 @@
    */
   --c97-scrim: rgb(43 33 26 / 0.34);
 
-  --c97-container: 1080px;
   /*
-   * The dense tools' column (the trade calculator, the best ball draft room,
-   * Investments, score pools, and the transit map). `WIDE_TOOL_ROUTES` in catalog97Nav.ts marks
-   * those pages with data-c97-wide, and every shell on them takes this width,
-   * header and footer included, so the page keeps one edge.
+   * The page width, 1080px at the usual text size. It is in rem because the
+   * columns inside it switch by em and hold rem widths, so a page that stayed
+   * at 1080px printed them over each other once the reader's text was larger.
    */
-  --c97-container-wide: 1376px;
+  --c97-container: 67.5rem;
+  /*
+   * The dense tools' column, 1376px at the usual text size. `WIDE_TOOL_ROUTES`
+   * in catalog97Nav.ts marks those pages with data-c97-wide, and every shell on
+   * them takes this width, header and footer included, so the page keeps one
+   * edge.
+   */
+  --c97-container-wide: 86rem;
   /*
    * The running-prose column. The three measures below are for single
    * paragraphs and stay frozen; a whole article also carries tables and code
@@ -167,17 +171,17 @@
    * `poster-sm` are the print-shop headline sizes, set in Anton caps on h1s
    * and section h2s through `.c97-poster`.
    */
-  --c97-fs-label: 11px;
-  --c97-fs-small: clamp(13px, 1.3vw, 15px);
-  --c97-fs-body: clamp(15px, 1.4vw, 16px);
-  --c97-fs-lead: clamp(19px, 2vw, 22px);
-  --c97-fs-h3: clamp(20px, 2.2vw, 26px);
-  --c97-fs-h2: clamp(24px, 2.7vw, 32px);
-  --c97-fs-h1: clamp(32px, 4.2vw, 52px);
-  --c97-fs-display: clamp(46px, 5.6vw, 74px);
-  --c97-fs-plate: clamp(64px, 8vw, 112px);
-  --c97-fs-poster: clamp(44px, 7.4vw, 112px);
-  --c97-fs-poster-sm: clamp(30px, 4vw, 56px);
+  --c97-fs-label: 0.6875rem;
+  --c97-fs-small: clamp(0.8125rem, 1.3vw, 0.9375rem);
+  --c97-fs-body: clamp(0.9375rem, 1.4vw, 1rem);
+  --c97-fs-lead: clamp(1.1875rem, 2vw, 1.375rem);
+  --c97-fs-h3: clamp(1.25rem, 2.2vw, 1.625rem);
+  --c97-fs-h2: clamp(1.5rem, 2.7vw, 2rem);
+  --c97-fs-h1: clamp(2rem, 4.2vw, 3.25rem);
+  --c97-fs-display: clamp(2.875rem, 5.6vw, 4.625rem);
+  --c97-fs-plate: clamp(4rem, 8vw, 7rem);
+  --c97-fs-poster: clamp(2.75rem, 7.4vw, 7rem);
+  --c97-fs-poster-sm: clamp(1.875rem, 4vw, 3.5rem);
 
   --c97-lh-display: 0.95;
   --c97-lh-tight: 1.2;
@@ -223,20 +227,13 @@
   --c97-print-bone: #e4dbc9;
 
   /*
-   * Party inks for the polling aggregator, drawn from the riso set so the
-   * map and ratings print in the same inks as the rest of the site. A rating
-   * ramp mixes the party ink toward the field: Safe is the ink, Likely is
-   * 50%, Lean is 25% (at 70%, Likely D cleared no text token at 4.5:1 in
-   * light mode). The fills never change with the theme.
-   *
-   * The -mark steps are for lines, swatches, bars, and coloured figures,
-   * which sit straight on the sheet and so have to clear 4.5:1 against paper
-   * and bone in each theme. Light: blue 7.75, vermilion 5.66, saffron 5.54 on
-   * paper. Dark (below): 5.95, 5.92, 10.28.
+   * Party marks for the polling aggregator, drawn from the riso set so they
+   * print in the same inks as the rest of the site. They are for lines,
+   * swatches, bars, and coloured figures, which sit straight on the sheet and
+   * so have to clear 4.5:1 against paper and bone in each theme. Light: blue
+   * 7.75, vermilion 5.66, saffron 5.54 on paper. Dark (below): 5.95, 5.92,
+   * 10.28.
    */
-  --c97-party-d: var(--c97-riso-blue);
-  --c97-party-r: var(--c97-riso-vermilion);
-  --c97-party-tossup: var(--c97-riso-saffron);
   --c97-party-d-mark: var(--c97-riso-blue);
   --c97-party-r-mark: #a8320c;
   --c97-party-tossup-mark: #7a5700;
@@ -322,11 +319,36 @@
 /*
  * Selected text takes the sheet's second ink, like a highlight laid down in
  * another pass. The surface-less page root has no second ink, so it falls
- * back to vermilion.
+ * back to vermilion. The ink prints over paper and the text is the paper's own
+ * ink, so the pair reads the same on a sheet and on a filled control. The two
+ * shares stop at 99%, since Safari's engine thins a highlight that is opaque.
+ * Chart text takes its colour from `fill`.
  */
 .c97-page ::selection {
-  background-color: color-mix(in srgb, var(--c97-overprint, var(--c97-riso-vermilion)) 42%, transparent);
-  color: var(--c97-ink);
+  background-color: color-mix(
+    in srgb,
+    var(--c97-overprint, var(--c97-riso-vermilion)) 42%,
+    var(--c97-paper-base) 57%
+  );
+  color: #2b211a;
+  fill: currentColor;
+}
+
+:where(.dark) .c97-page ::selection {
+  color: #f1ebdf;
+}
+
+/*
+ * A poster's lines sit closer together than its letters are tall, and each
+ * line's highlight prints over the foot of the line above. So a heading takes
+ * one that shows what is under it, in the heading's own colour, and so does a
+ * picture. At 35% a poster still clears 3:1 on every sheet's flat colour.
+ */
+.c97-page :where(h1, h2, .c97-poster, .c97-poster-sm)::selection,
+.c97-page :where(h1, h2, .c97-poster, .c97-poster-sm) *::selection,
+.c97-page img::selection {
+  background-color: color-mix(in srgb, var(--c97-overprint, var(--c97-riso-vermilion)) 35%, transparent);
+  color: currentColor;
 }
 
 /*
@@ -368,8 +390,6 @@ body {
   background-image: var(--c97-grain-soft);
   background-size: 180px 180px;
   color: var(--c97-ink);
-  --c97-chart-up: var(--c97-positive);
-  --c97-chart-down: var(--c97-negative);
   /* 16% accent on paper: accent text 6.54:1, ink 10.09:1 (light theme);
    * accent text 4.40:1 on dark paper, 4.02:1 on dark bone. Body-size accent
    * text must not sit directly on this tint in dark mode; a helper that
@@ -405,7 +425,9 @@ body {
   --c97-surface: #e4dbc9;
   --c97-ink: #2b211a;
   --c97-ink-2: #4a3728;
-  --c97-label: #645e55;
+  /* A step darker than paper's label, which the grain took from 4.67:1 to 4.2
+   * on this sheet. This one is 5.44 flat and 4.9 with the grain painted. */
+  --c97-label: #5a544c;
   --c97-action: #4a3728;
   --c97-accent: #6e2b36;
   --c97-rule: rgba(43, 33, 26, 0.2);
@@ -1190,6 +1212,10 @@ body {
   color: var(--c97-label);
   opacity: 1;
 }
+/* A hint wider than its field ends in an ellipsis in place of half a letter. */
+.c97-page :placeholder-shown {
+  text-overflow: ellipsis;
+}
 
 /* Underlined inline link, used inside prose. */
 .c97-link {
@@ -1240,7 +1266,7 @@ a.c97-link-heading {
   display: none;
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (min-width: 43.75em) {
   .c97-category-picker {
     display: none;
   }
@@ -1345,6 +1371,9 @@ a.c97-link-heading {
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  /* A print leaves fills out unless it is told to keep them, and the pale label needs this one. */
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
   transition:
     background-color 160ms var(--c97-ease),
     color 160ms var(--c97-ease),
@@ -1575,7 +1604,9 @@ select.c97-field {
   vertical-align: baseline;
 }
 
-.c97-table th {
+/* A th in the body names its row and prints like the cells beside it, so only the head takes the
+   label type. */
+.c97-table :where(thead) th {
   position: sticky;
   top: 0;
   background: var(--c97-surface);
@@ -1586,8 +1617,12 @@ select.c97-field {
   color: var(--c97-label);
 }
 
+.c97-table :where(tbody) th {
+  font-weight: inherit;
+}
+
 /* A sticky header row inside a raised block paints the block, not the sheet. */
-.c97-panel .c97-table th {
+.c97-panel .c97-table :where(thead) th {
   background: var(--c97-panel);
 }
 
@@ -1827,6 +1862,47 @@ select.c97-field {
   max-inline-size: none;
 }
 
+/* On a post with a note from the build, the mark opens that note (ArticlePostscript). */
+.c97-postscript {
+  max-width: var(--c97-column);
+  margin-top: var(--c97-sp-4);
+}
+
+.c97-postscript summary {
+  cursor: pointer;
+  width: fit-content;
+  margin-inline: auto;
+  min-height: 44px;
+  min-width: 70px;
+  text-align: center;
+  list-style: none;
+  font-family: var(--c97-font-poster);
+  font-size: var(--c97-fs-h3);
+  color: var(--c97-ink-2);
+  text-shadow: 0.05em 0.04em 0 var(--c97-overprint);
+}
+
+.c97-postscript summary::-webkit-details-marker {
+  display: none;
+}
+
+.c97-postscript aside {
+  margin-top: var(--c97-sp-3);
+  padding: var(--c97-sp-3);
+  background: var(--c97-accent-soft);
+  font-family: var(--c97-font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.c97-postscript-by {
+  margin-top: var(--c97-sp-2);
+  font-family: var(--c97-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
 /* The column, not the 65ch paragraph cap globals.css applies to every p. */
 .c97-article p {
   max-inline-size: none;
@@ -1996,13 +2072,29 @@ select.c97-field {
   vertical-align: top;
 }
 
-.c97-article th {
+.c97-article :where(thead) th {
   font-size: var(--c97-fs-label);
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c97-label);
   white-space: nowrap;
+}
+
+.c97-article :where(tbody) th {
+  font-weight: inherit;
+}
+
+/* Code and tables scroll sideways on screen. Paper can't, so they wrap there. */
+@media print {
+  .c97-article pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .c97-article th {
+    white-space: normal;
+  }
 }
 
 /* A bulleted or numbered list written in JSX, outside an article tree. */
@@ -2056,6 +2148,7 @@ ol.c97-list {
   display: inline-flex;
   align-items: center;
   gap: var(--c97-sp-1);
+  max-width: 100%;
   min-height: 44px;
 }
 
@@ -2122,6 +2215,11 @@ ol.c97-list {
   }
 }
 
+/* A status line stays in the page while it is empty, out of the layout so it adds no gap. */
+.c97-status:empty {
+  position: absolute;
+}
+
 /* A horizontal meter: a rule-coloured track with an accent fill inside. */
 .c97-meter {
   display: block;
@@ -2165,7 +2263,7 @@ ol.c97-list {
  * portfolio ledger does not take this class. Stacking there would only add a
  * line to each of 29 rows that already fit.
  */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .c97-row-stack-sm {
     grid-template-columns: 1fr;
     gap: var(--c97-sp-2);
@@ -2185,7 +2283,7 @@ ol.c97-list {
 .c97-mosaic {
   display: grid;
   /* min() so the floor can never exceed the container. See `.c97-columns`. */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
   gap: var(--c97-sp-1);
 }
 
@@ -2200,13 +2298,13 @@ ol.c97-list {
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media print, screen and (min-width: 700px) {
+@media print, screen and (min-width: 43.75em) {
   .c97-mosaic:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 881px) {
+@media screen and (min-width: 55.0625em) {
   .c97-mosaic:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -2266,7 +2364,7 @@ ol.c97-list {
    * the document to 328px and produced real horizontal scroll. Every auto-fit
    * floor in this system carries the guard for that reason.
    */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   /*
    * A tighter set sets `--c97-columns-gap` and never `gap` itself, because the
    * paper arrangement below reads the same property when it stacks the
@@ -2286,19 +2384,19 @@ ol.c97-list {
   grid-template-columns: minmax(0, 1fr);
 }
 
-@media print, screen and (min-width: 560px) {
+@media print, screen and (min-width: 35em) {
   .c97-columns:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 881px) {
+@media screen and (min-width: 55.0625em) {
   .c97-columns:has(> :nth-child(3):last-child) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 75em) {
   .c97-columns:has(> :nth-child(4):last-child) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -2316,9 +2414,9 @@ ol.c97-list {
  * STYLING.md records that choice under "Printing on paper".
  *
  * Three children print in block flow. Safari's engine left a blank line
- * inside a paragraph of "How I work" on /about when the three printed as a
- * grid of one column, and again as a flex column, and it printed the
- * paragraph whole in block flow.
+ * inside a paragraph of the three-column sheet /about had until 2026-10-19
+ * when the three printed as a grid of one column, and again as a flex
+ * column, and it printed the paragraph whole in block flow.
  */
 @media print {
   .c97-columns:has(> :nth-child(3):last-child),
@@ -2359,6 +2457,16 @@ ol.c97-list {
     display: block;
     break-inside: avoid;
   }
+
+  /*
+   * A block has no gap, so each link carries its own. The gap can take a group
+   * to a second line, so the links give up their touch height, or the taller
+   * footer would push some pages onto one more sheet.
+   */
+  .c97-footer-tile .c97-footer-link {
+    min-height: 0;
+    margin-inline-end: var(--c97-sp-3);
+  }
 }
 
 /* Keep the navigation and signature together, with a fixed signature size. */
@@ -2378,13 +2486,13 @@ ol.c97-list {
   gap: var(--c97-sp-4);
 }
 
-@media print, screen and (min-width: 560px) {
+@media print, screen and (min-width: 35em) {
   .c97-footer-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .c97-footer-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
@@ -2403,7 +2511,7 @@ ol.c97-list {
   flex-basis: 100%;
   margin: 0;
   font-family: var(--c97-font-poster);
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
   line-height: 1;
   text-transform: uppercase;
   color: var(--c97-ink);
@@ -2726,7 +2834,7 @@ ol.c97-list {
 
 .c97-header-brand {
   font-family: var(--c97-font-poster);
-  font-size: clamp(26px, 2.6vw, 34px);
+  font-size: clamp(1.625rem, 2.6vw, 2.125rem);
   line-height: 1;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -2943,7 +3051,7 @@ ol.c97-list {
 }
 
 /* Under 1024px the links take their own row, below the wordmark and the tools. */
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .c97-header-nav {
     order: 1;
     flex: 1 0 100%;
@@ -2966,7 +3074,7 @@ ol.c97-list {
  * step, which is narrower than the 11px caps and easier to read, so the row
  * fits from 360px up. Narrower than that, or with larger text, it wraps.
  */
-@media (max-width: 727px) {
+@media (max-width: 45.4375em) {
   .c97-header-nav {
     justify-content: space-between;
     column-gap: 6px;
@@ -2977,8 +3085,30 @@ ol.c97-list {
   }
 
   .c97-header-nav .c97-header-link {
+    position: relative;
     padding-inline: 3px;
     margin-inline: -3px;
+  }
+
+  /*
+   * Work and About are narrower than a 44px target, so an unseen box widens
+   * any link that is. The labels sit 7px apart at 360px, so Work's box takes
+   * its room from the page margin, and About keeps 1.5px more on each side,
+   * which leaves no two boxes overlapping.
+   */
+  .c97-header-nav .c97-header-link::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline: min(0px, (100% - 44px) / 2);
+  }
+
+  .c97-header-nav .c97-header-link[href="/portfolio"]::before {
+    inset-inline: min(0px, 100% - 44px) 0;
+  }
+
+  .c97-header-nav .c97-header-link[href="/about"] {
+    margin-inline: -1.5px;
   }
 
   .c97-header-link,
@@ -3019,6 +3149,16 @@ ol.c97-list {
 .c97-header-link[aria-current] {
   background: var(--c97-ink);
   color: var(--c97-surface);
+}
+
+/* Browsers leave fills off the paper, and the label is saffron without its fill. */
+@media print {
+  .c97-header-link[aria-current] {
+    background: none;
+    color: var(--c97-ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
 }
 
 /*
@@ -3092,6 +3232,511 @@ ol.c97-list {
 
 .c97-page [data-reveal="shown"] {
   transition: transform 900ms var(--c97-ease-slow);
+}
+
+/* --------------------------------------------------------------------------
+ * Easter eggs
+ * ------------------------------------------------------------------------ */
+
+/*
+ * What Catalog97EasterEggs draws. It puts `.c97-misregistered` and
+ * `.c97-stampable` on <html>, and colours come only from the surface tokens.
+ * The rules are here because the header mounts that component, so every page
+ * needs them. As a CSS module they were merged in the build with the Home,
+ * About, résumé, and back room modules, and every page loaded all of those.
+ */
+
+/* ---- Out of register (Konami code) ---- */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /*
+   * The drift is paint on the posters, offsets, and halftone (their second ink
+   * has no element of its own to transform), and none of those carries an
+   * animation of its own to lose. Nothing here touches layout.
+   */
+  .c97-misregistered .c97-poster,
+  .c97-misregistered .c97-poster-sm {
+    animation: c97-ink-drift 6s ease-in-out;
+  }
+
+  .c97-misregistered .c97-offset {
+    animation: c97-plate-drift 6s ease-in-out;
+  }
+
+  .c97-misregistered .c97-halftone {
+    animation: c97-dot-gain 6s ease-in-out;
+  }
+
+  /*
+   * The sheets slip through the individual `translate` and `rotate`
+   * properties, which compose with a sheet's own `transform` and leave its
+   * `animation` alone, so the 404's skewed misprint keeps its skew and never
+   * replays its feed. The transition sits on `.c97-stampable`, which is on
+   * for as long as the header is, so the sheets ease back into register when
+   * the drift ends too. Sheets and bands carry no transition of their own for
+   * this to replace.
+   */
+  .c97-stampable main .c97-sheet,
+  .c97-stampable main .c97-band,
+  .c97-stampable .c97-footer {
+    transition:
+      translate 1.2s ease-in-out,
+      rotate 1.2s ease-in-out;
+  }
+
+  .c97-misregistered main .c97-sheet:nth-child(odd),
+  .c97-misregistered main .c97-band:nth-child(odd) {
+    translate: 0 -3px;
+    rotate: -0.3deg;
+  }
+
+  .c97-misregistered main .c97-sheet:nth-child(even),
+  .c97-misregistered main .c97-band:nth-child(even),
+  .c97-misregistered .c97-footer {
+    translate: 0 3px;
+    rotate: 0.25deg;
+  }
+
+  /*
+   * A turned full-width band pokes a few pixels past the viewport's right
+   * edge, so the page clips sideways while the drift runs. `clip` makes no
+   * scroll container, so the sticky header is unaffected.
+   */
+  .c97-misregistered .c97-page {
+    overflow-x: clip;
+  }
+
+  .c97-toast {
+    animation: c97-toast-in 220ms var(--c97-ease);
+  }
+
+  .c97-imprint {
+    animation: c97-imprint-fade 2.4s ease-out forwards;
+  }
+}
+
+@keyframes c97-ink-drift {
+  14% {
+    text-shadow: -0.1em 0.07em 0 var(--c97-overprint);
+  }
+  34% {
+    text-shadow: 0.14em -0.05em 0 var(--c97-overprint);
+  }
+  56% {
+    text-shadow: -0.06em -0.09em 0 var(--c97-overprint);
+  }
+  78% {
+    text-shadow: 0.09em 0.11em 0 var(--c97-overprint);
+  }
+}
+
+@keyframes c97-plate-drift {
+  20% {
+    box-shadow: -10px 16px 0 var(--c97-overprint);
+  }
+  45% {
+    box-shadow: 18px -6px 0 var(--c97-overprint);
+  }
+  72% {
+    box-shadow: 4px 18px 0 var(--c97-overprint);
+  }
+}
+
+@keyframes c97-dot-gain {
+  25%,
+  70% {
+    background-size: 14px 14px;
+    opacity: 0.32;
+  }
+}
+
+/* ---- The toast ---- */
+
+.c97-toast-region {
+  position: fixed;
+  left: var(--c97-sp-2);
+  bottom: var(--c97-sp-2);
+  z-index: var(--c97-z-toast);
+  width: min(380px, calc(100vw - 2 * var(--c97-sp-2) - 8px));
+}
+
+.c97-toast {
+  display: grid;
+  gap: var(--c97-sp-1);
+  padding: var(--c97-sp-2) var(--c97-sp-2) var(--c97-sp-1);
+}
+
+.c97-toast-title {
+  margin: 0;
+  font-family: var(--c97-font-poster);
+  font-size: var(--c97-fs-h3);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--c97-ink);
+  text-shadow: 0.06em 0.05em 0 var(--c97-overprint);
+}
+
+.c97-toast-body {
+  margin: 0;
+  font-size: var(--c97-fs-small);
+  color: var(--c97-ink);
+}
+
+.c97-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--c97-sp-1);
+}
+
+@keyframes c97-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---- The rubber stamp ---- */
+
+.c97-stampable .c97-footer-colophon .c97-wordmark {
+  cursor: pointer;
+}
+
+/*
+ * An imprint stamped near the sheet's right edge would otherwise widen the
+ * page on a phone. Clipping only the inline axis leaves the torn top seam,
+ * which hangs above the footer, visible.
+ */
+.c97-stampable .c97-footer {
+  overflow-x: clip;
+}
+
+/* A cloned mark in the second ink, screened like a worn stamp pad. */
+.c97-imprint {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+  color: var(--c97-overprint);
+  transform: rotate(var(--imprint-turn, 0deg));
+  -webkit-mask-image: radial-gradient(circle, #000 60%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 60%, transparent 68%);
+  -webkit-mask-size: 3px 3px;
+  mask-size: 3px 3px;
+}
+
+@keyframes c97-imprint-fade {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--imprint-turn, 0deg)) scale(1.06);
+  }
+  8% {
+    opacity: 0.9;
+    transform: rotate(var(--imprint-turn, 0deg)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--imprint-turn, 0deg)) scale(1);
+  }
+}
+
+/* ---- Press proof (Option / Alt held) ---- */
+
+/*
+ * The viewport as the trimmed sheet: crop marks just outside each corner,
+ * registration targets on the centre line, a colour bar, and a slug line.
+ * Marks print in registration black with a hairline halo in bone, which the
+ * page root defines in both themes (the surface inks only exist on a band),
+ * so they read over any band.
+ */
+.c97-proof {
+  --proof-ink: var(--c97-print-black);
+  --proof-line: linear-gradient(var(--proof-ink), var(--proof-ink)) no-repeat;
+  position: fixed;
+  inset: 0;
+  z-index: var(--c97-z-modal);
+  pointer-events: none;
+  filter: drop-shadow(0 0 1px var(--c97-print-bone)) drop-shadow(0 0 1px var(--c97-print-bone));
+}
+
+.c97-proof-crop {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  background: var(--proof-line), var(--proof-line);
+  background-size: 16px 1px, 1px 16px;
+}
+
+.c97-proof-crop-tl { top: 6px; left: 6px; background-position: 0 100%, 100% 0; }
+.c97-proof-crop-tr { top: 6px; right: 6px; background-position: 100% 100%, 0 0; }
+.c97-proof-crop-bl { bottom: 6px; left: 6px; background-position: 0 0, 100% 100%; }
+.c97-proof-crop-br { bottom: 6px; right: 6px; background-position: 100% 0, 0 100%; }
+
+.c97-proof-target {
+  position: absolute;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  background:
+    radial-gradient(circle, transparent 6px, var(--proof-ink) 6px 7px, transparent 7px),
+    var(--proof-line) center / 100% 1px,
+    var(--proof-line) center / 1px 100%;
+}
+
+.c97-proof-target-top { top: 0; }
+.c97-proof-target-bottom { bottom: 0; }
+
+.c97-proof-bar {
+  position: absolute;
+  left: 36px;
+  bottom: 8px;
+  display: flex;
+  outline: 1px solid var(--proof-ink);
+}
+
+.c97-proof-bar > span {
+  width: 14px;
+  height: 10px;
+}
+
+/* On its own bone chip, since the halo muddies text this small. */
+.c97-proof-slug {
+  position: absolute;
+  right: 36px;
+  bottom: 6px;
+  padding: 0 4px;
+  background: var(--c97-print-bone);
+  font-family: var(--c97-font-mono);
+  font-size: var(--c97-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--proof-ink);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .c97-proof {
+    animation: c97-proof-in 140ms var(--c97-ease);
+  }
+}
+
+@keyframes c97-proof-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---- Darkroom safelight (theme flipped five times) ---- */
+
+/*
+ * One sheet of vermilion over the viewport, multiplied into the page, so
+ * paper prints red and ink stays dark, the way a print looks under a
+ * safelight. It sits over the header and one step under the toast level, since
+ * a toast has to stay readable, and it never takes the pointer. With reduced
+ * motion it comes on and goes off with no fade.
+ */
+.c97-safelight {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--c97-z-toast) - 1);
+  pointer-events: none;
+  background: var(--c97-riso-vermilion);
+  mix-blend-mode: multiply;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .c97-safelight {
+    animation: c97-safelight-glow 6s ease-in-out;
+  }
+}
+
+@keyframes c97-safelight-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+}
+
+/* ---- Reduced motion: a still misprint and a still impression, nothing moves ---- */
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .c97-misregistered .c97-poster,
+  .c97-misregistered .c97-poster-sm {
+    text-shadow: -0.1em 0.07em 0 var(--c97-overprint);
+  }
+
+  .c97-misregistered .c97-offset {
+    box-shadow: -10px 16px 0 var(--c97-overprint);
+  }
+
+  .c97-misregistered .c97-halftone {
+    background-size: 14px 14px;
+  }
+
+  .c97-imprint {
+    opacity: 0.7;
+  }
+}
+
+/* ---- Printer's slug: one line that only exists on paper ---- */
+
+.c97-print-slug {
+  display: none;
+}
+
+@media print {
+  .c97-print-slug {
+    display: block;
+    position: absolute;
+    /* One line inside the header's top padding, clear of the name below it. */
+    top: 0;
+    right: var(--c97-gutter);
+    max-width: calc(100% - 2 * var(--c97-gutter));
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--c97-font-mono);
+    font-size: var(--c97-fs-label);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: var(--c97-ink);
+  }
+}
+
+/* ---- Print: the misprint and the stamp stay on screen, off the paper ---- */
+
+@media print {
+  .c97-imprint {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .c97-toast-region,
+  .c97-imprint,
+  .c97-proof,
+  .c97-safelight {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * A larger text size on a phone
+ * ------------------------------------------------------------------------ */
+
+/*
+ * A media query's em is the text size set in the browser. This one matches a
+ * 390px phone from a setting of 20px up, and at the usual 16px it matches no
+ * screen of 320px or more. Names and labels wrap there, since one line would
+ * be cut or would push the page sideways. A page whose own names hold one line
+ * has the same query in its stylesheet.
+ */
+@media screen and (max-width: 19.99em) {
+  [data-c97] {
+    overflow-wrap: anywhere;
+    /* A long word in a page title still fits the smallest phone. */
+    --c97-fs-h1: min(2rem, 13vw);
+  }
+
+  /* A figure stays whole, and its column keeps the width for it. So do a label and a control, unless the
+     route's own rule lets a typed name break. */
+  [data-c97] :is(.c97-mono, .c97-tabular),
+  [data-c97] :where(button, label, legend, dt, .c97-btn, .c97-btn-ghost, .c97-chip, .c97-kicker) {
+    overflow-wrap: break-word;
+  }
+
+  /* So does every word in a table, which scrolls in its own box. */
+  [data-c97] :is(th, td) {
+    overflow-wrap: break-word;
+  }
+
+  [data-c97] :is(input, select, textarea) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .c97-btn,
+  .c97-btn-ghost,
+  .c97-chip,
+  .truncate {
+    white-space: normal;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * Forced colours (Windows contrast themes)
+ * ------------------------------------------------------------------------ */
+
+/*
+ * The browser paints its own colours over every fill here, and a selected tab,
+ * filter, or link is mostly a fill. So a selected control takes the system's
+ * selection pair, which needs forced-color-adjust: none, or the browser puts a
+ * plate in the page colour behind the label. The pair is !important because
+ * some of these controls set their fill and ink inline, and with the browser's
+ * colours off, a site in light under a dark contrast theme would print dark ink
+ * on black. Only controls are named, since a breadcrumb's last item carries
+ * aria-current too. A selected row keeps the browser's colours and takes an
+ * outline. The fantasy kit has its own rule for its controls (fantasy.css,
+ * 17b). A route's own marks are its stylesheet's job.
+ */
+@media (forced-colors: active) {
+  .c97-page
+    :is(a, button, summary, [role="tab"], [role="option"], [role="radio"]):is(
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-current]:not([aria-current="false"])
+    ):not(.ffb-root *) {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+  }
+
+  .c97-page
+    :is(a, button, summary, [role="tab"], [role="option"], [role="radio"]):is(
+      [aria-pressed="true"],
+      [aria-selected="true"],
+      [aria-checked="true"],
+      [aria-current]:not([aria-current="false"])
+    ):not(.ffb-root *)
+    * {
+    color: inherit !important;
+  }
+
+  /* The browser greys a disabled button here. One marked aria-disabled, so that it keeps its focus, needs the same. */
+  .c97-page :is(button, summary)[aria-disabled="true"] {
+    border-color: GrayText !important;
+    color: GrayText !important;
+  }
+
+  /* A chip in a selected search result would keep its own fill under that ink. */
+  .c97-page [role="option"][aria-selected="true"] .c97-chip {
+    background: none;
+  }
+
+  /* With keyboard focus on it, the row shows the focus ring in place of this one. */
+  .c97-page :is(tr[aria-current="true"], [data-selected]:not([data-selected="false"])):not(:focus-visible) {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+
+  .c97-meter > span,
+  .c97-check::before {
+    background: CanvasText;
+  }
+
+  /*
+   * A drawing keeps the site's colours here, and the theme saved on the site
+   * can be the opposite of the contrast theme. So it keeps the sheet those
+   * colours were chosen for too, and its words and lines both read.
+   */
+  .c97-page svg:has(text) {
+    forced-color-adjust: none;
+    background: var(--c97-surface);
+    color: var(--c97-ink);
+  }
 }
 
 /*

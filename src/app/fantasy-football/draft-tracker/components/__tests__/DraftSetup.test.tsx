@@ -2,7 +2,7 @@ import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 
 import { DraftSetup } from "../DraftSetup";
-import { DRAFT_PRESETS_STORAGE_KEY, type DraftPreset } from "@/lib/draftPresets";
+import { DRAFT_PRESETS_STORAGE_KEY, toDraftPresetSettings, type DraftPreset } from "@/lib/draftPresets";
 import type { DraftSettings } from "@/types";
 
 function makeSettings(partial: Partial<DraftSettings> = {}): DraftSettings {
@@ -212,6 +212,23 @@ describe("DraftSetup", () => {
     expect(onSaveSettings).not.toHaveBeenCalled();
   });
 
+  it("keeps a changed field when a pick in another tab hands over the same settings again", () => {
+    const setup = (settings: DraftSettings) => (
+      <DraftSetup
+        settings={settings}
+        onSaveSettings={jest.fn()}
+        onStartDraft={jest.fn()}
+        rankingsStatus="ready"
+        rankingsError={null}
+        onRetryRankings={jest.fn()}
+      />
+    );
+    const { rerender } = render(setup(makeSettings()));
+    fireEvent.change(screen.getByLabelText("Teams"), { target: { value: "10" } });
+    rerender(setup(makeSettings()));
+    expect(screen.getByLabelText("Teams")).toHaveValue("10");
+  });
+
   it("keeps every applied preset field local until Start", () => {
     const preset: DraftPreset = {
       id: "preset_work",
@@ -274,7 +291,7 @@ describe("DraftSetup", () => {
       />
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent(/Loading the published rankings/i);
+    expect(screen.getByText(/Loading the published rankings/i)).toHaveAttribute("role", "status");
     const startButton = screen.getByRole("button", { name: /Loading rankings/i });
     expect(startButton).toBeDisabled();
     fireEvent.click(startButton);
@@ -303,6 +320,52 @@ describe("DraftSetup", () => {
     fireEvent.click(screen.getByRole("button", { name: "Retry rankings" }));
     expect(onRetryRankings).toHaveBeenCalledTimes(1);
     expect(onStartDraft).not.toHaveBeenCalled();
+  });
+});
+
+describe("DraftSetup presets in two tabs", () => {
+  it("keeps a preset another tab saved after this one opened", () => {
+    localStorage.clear();
+    renderControlledSetup();
+    const theirs: DraftPreset = {
+      id: "preset_other",
+      name: "Other tab",
+      savedAt: "2026-08-30T00:00:00.000Z",
+      settings: toDraftPresetSettings(makeSettings()),
+    };
+    localStorage.setItem(DRAFT_PRESETS_STORAGE_KEY, JSON.stringify([theirs]));
+
+    fireEvent.change(screen.getByLabelText("Preset name"), { target: { value: "This tab" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save current settings" }));
+
+    const saved = JSON.parse(localStorage.getItem(DRAFT_PRESETS_STORAGE_KEY) as string) as DraftPreset[];
+    expect(saved.map((preset) => preset.name)).toEqual(["This tab", "Other tab"]);
+  });
+});
+
+describe("DraftSetup preset removal", () => {
+  it("asks before it deletes a preset, and leaves focus on the heading when none is left", () => {
+    localStorage.setItem(
+      DRAFT_PRESETS_STORAGE_KEY,
+      JSON.stringify([
+        {
+          id: "preset_work",
+          name: "Work league",
+          savedAt: "2026-08-31T00:00:00.000Z",
+          settings: toDraftPresetSettings(makeSettings()),
+        },
+      ])
+    );
+    renderControlledSetup();
+    const saved = () => JSON.parse(localStorage.getItem(DRAFT_PRESETS_STORAGE_KEY) ?? "[]");
+
+    fireEvent.click(screen.getByRole("button", { name: "Delete preset Work league" }));
+    expect(saved()).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus();
+
+    fireEvent.click(screen.getByRole("button", { name: "Confirm delete preset Work league" }));
+    expect(saved()).toEqual([]);
+    expect(screen.getByRole("heading", { name: "One screen, then draft." })).toHaveFocus();
   });
 });
 

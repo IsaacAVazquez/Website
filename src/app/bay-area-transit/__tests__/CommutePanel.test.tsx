@@ -11,20 +11,22 @@ const summary = {
   elevator: [],
 } as unknown as TransitSummary;
 
-function renderPanel(from: string, to: string) {
-  return render(
+function panel(from: string, to: string, saved: string[] = [], memoryOnly = false) {
+  return (
     <CommutePanel
-      value={{ saved: [], from, to, direction: "" }}
+      value={{ saved, from, to, direction: "" }}
       update={() => {}}
       selected={null}
       summary={summary}
       onSelect={() => {}}
       open
       onOpen={() => {}}
-      memoryOnly={false}
-    />,
+      memoryOnly={memoryOnly}
+    />
   );
 }
+
+const renderPanel = (from: string, to: string) => render(panel(from, to));
 
 describe("CommutePanel", () => {
   it("says you're already there when both ends are the same station", () => {
@@ -40,5 +42,18 @@ describe("CommutePanel", () => {
 
     renderPanel("", "");
     expect(screen.queryByText(/already there/)).not.toBeInTheDocument();
+  });
+
+  it("stops saying the stations are saved when the browser refuses to save them", () => {
+    const { rerender } = render(panel("", "", ["ashb"]));
+    expect(screen.getByText("Saved in this browser. Choose a station to open its board.")).toBeVisible();
+    // The status element is there before its text, so a screen reader hears the change.
+    const [status] = screen.getAllByRole("status");
+    expect(status).toBeEmptyDOMElement();
+
+    rerender(panel("", "", ["ashb"], true));
+    expect(status).toHaveTextContent("Browser storage is unavailable. These preferences only last in this tab.");
+    expect(screen.getByText("Choose a station to open its board.")).toBeVisible();
+    expect(screen.queryByText(/Saved in this browser/)).not.toBeInTheDocument();
   });
 });

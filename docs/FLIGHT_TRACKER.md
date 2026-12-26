@@ -1,6 +1,6 @@
 # Flight Tracker
 
-**Last updated:** 2026-12-21
+**Last updated:** 2026-12-24
 
 `/flight-tracker` is a flight log that fills itself in. You give it a flight number and a
 date and it looks up what happened in the US Department of Transportation's on-time
@@ -73,6 +73,17 @@ The log saves in the browser under `flight_log_v1` through `useBrowserRecord`.
 When a DOT record fills in a saved flight, anything already entered stays, except the
 status, which follows the DOT.
 
+A flight moves from Coming up to Flown, and into the totals, when its scheduled departure
+passes on the clock at its airport (`hasLeft` in `src/lib/flightLog/stats.ts`). A flight with
+no departure time, or from an airport with no time zone on file, moves at the start of its
+date on the visitor's clock.
+
+Each result prints beside the control it came from. A removed flight leaves an Undo in its
+place in the list. Remove every flight asks first, and its Undo prints under the import and
+export buttons. An Undo stays until the next add, import, or removal, or until the page
+reloads. A file the page can't read or that is over 5 MB changes nothing, so it leaves the
+Undo there.
+
 `src/lib/flightLog/csv.ts` imports Flighty and Flightradar24 exports and this page's own.
 The Flighty and Flightradar24 layouts follow two open source importers (AirTrail and
 timelinize) and haven't been checked against a real export. A booking reference in the
@@ -92,8 +103,22 @@ which follows a plane for 13 hours and 20 minutes. Once either runs out the rout
 and the National Weather Service for the latest report at up to two airports. When either
 source fails, its half is `null` and the page says so instead of reporting no delays.
 
+## The look up
+
+Try again sends a failed request again, and so does pressing Look up on the same flight.
+`readTable` in `src/lib/flightLog/reference.ts` forgets a request that failed, so only the
+missing files are asked for. Both also ask the FAA and weather feeds again. A longer range of
+days leaves the shorter one up, marked with the months it covers, until the longer one is in,
+and a flight with no days in the shorter range still offers the longer one.
+
+What the look up prints comes and goes with the view, so one status element outside it
+(`said` in `flight-tracker-client.tsx`) reads out that a flight is loading, loaded, or failed.
+
 ## Tests
 
 `src/lib/flightLog/__tests__/flightLog.test.ts` covers the packing, the log, the totals,
-and the imports, `src/app/api/flights/__tests__/route.test.ts` covers both routes, and
+and the imports, `src/app/flight-tracker/__tests__/flight-tracker.test.tsx` covers the look
+up's retry and ranges, both removes, a flight added by hand, a refused file, and the map's
+selection and touch,
+`src/app/api/flights/__tests__/route.test.ts` covers both routes, and
 `e2e/flight-tracker.spec.ts` runs the page against the committed records.

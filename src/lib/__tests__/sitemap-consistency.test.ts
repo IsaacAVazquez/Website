@@ -130,9 +130,10 @@ describe("public sitemap", () => {
           getPublicSitemapEntries: typeof getPublicSitemapEntries;
         };
         const entries = readEntries();
-        const draftDate = entries.find((entry) => entry.loc === "/fantasy-football/draft-tracker")?.lastmod;
+        // The snapshot's own date, since a page's hand date can run past it.
+        const redraft = JSON.parse(String(read("public/data/fantasy/ppr.json", "utf8"))) as { generatedAt: string };
         for (const route of ["/fantasy-football/weekly", "/fantasy-football/waivers"]) {
-          expect(entries.find((entry) => entry.loc === route)?.lastmod).toBe(draftDate);
+          expect(entries.find((entry) => entry.loc === route)?.lastmod).toBe(new Date(redraft.generatedAt).toISOString());
         }
       });
     } finally {

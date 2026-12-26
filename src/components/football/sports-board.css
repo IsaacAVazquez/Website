@@ -128,8 +128,8 @@
   background: var(--sb-bg);
 }
 
-/* The board's switch stays in reach while the board scrolls under it. */
-@media screen and (min-width: 640px) {
+/* The board's switch stays in reach while the board scrolls under it, except on a phone held sideways, where it would cover a third of the screen. */
+@media screen and (min-width: 40em) and (min-height: 30em) {
   .sb-board > .sb-toolbar {
     position: sticky;
     top: 0;
@@ -149,6 +149,7 @@
 }
 
 .sb-summary {
+  max-inline-size: 62ch;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--sb-ink-2);
@@ -198,7 +199,7 @@
 }
 
 /* On a phone the board's switch scrolls sideways in one row, the way the genre does it. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .sb-board .sb-switch {
     flex: 1 1 100%;
     flex-wrap: nowrap;
@@ -265,6 +266,20 @@
   white-space: nowrap;
 }
 
+/* The longest names need the last few pixels of a 320px screen. */
+@media screen and (max-width: 21em) {
+  .sb-team {
+    gap: var(--c97-sp-0);
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. */
+@media screen and (max-width: 19.99em) {
+  .sb-team-name {
+    white-space: normal;
+  }
+}
+
 /* Games and leaders */
 
 .sb-detail {
@@ -277,7 +292,7 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .sb-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -289,13 +304,13 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .sb-trio {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .sb-trio {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -330,6 +345,7 @@
 }
 
 .sb-muted {
+  max-inline-size: 62ch;
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--sb-ink-2);
@@ -358,9 +374,14 @@
   gap: var(--c97-sp-2);
 }
 
-/* The one source line, after the data. */
+.sb-root .project-workflow :is(p, small) {
+  max-inline-size: 62ch;
+}
+
+/* The one source line, after the data. Its rule runs the page's width and its text stops at 62ch. */
 .sb-root .sb-source {
   padding-top: var(--c97-sp-2);
+  padding-inline-end: max(0px, calc(100% - 62ch));
   border-top: 1px solid var(--sb-rule);
   font-size: 0.8125rem;
   line-height: 1.5;

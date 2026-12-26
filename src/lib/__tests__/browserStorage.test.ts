@@ -48,6 +48,21 @@ describe("browserStorage", () => {
     unsubscribe();
   });
 
+  it("reads every key again on a page that Back brings out of memory", () => {
+    const listener = jest.fn();
+    const unsubscribe = subscribeBrowserStorage("example", listener);
+    const show = (persisted: boolean) => window.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }));
+    expect(getBrowserStorageSnapshot("example", "fallback")).toBe("fallback");
+    window.localStorage.setItem("example", "saved meanwhile");
+
+    show(false);
+    expect(listener).not.toHaveBeenCalled();
+    show(true);
+    expect(listener).toHaveBeenCalledTimes(1);
+    expect(getBrowserStorageSnapshot("example", "fallback")).toBe("saved meanwhile");
+    unsubscribe();
+  });
+
   it("retains the newest value in memory when localStorage rejects a write", () => {
     jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("blocked", "QuotaExceededError");

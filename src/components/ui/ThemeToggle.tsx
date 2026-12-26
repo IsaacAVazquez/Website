@@ -1,16 +1,15 @@
 "use client"
 
 import { cn } from "@/lib/cn"
+import { setTheme, useTheme } from "@/lib/theme"
 import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
 
 interface ThemeToggleProps {
   className?: string;
 }
 
 export function ThemeToggle({ className }: ThemeToggleProps) {
-  const { theme, resolvedTheme, setTheme } = useTheme()
-  const currentTheme = resolvedTheme || theme || "light"
+  const currentTheme = useTheme()
   const isDarkMode = currentTheme === "dark"
   const nextTheme = isDarkMode ? "light" : "dark"
 

@@ -69,6 +69,21 @@ describe("TravelDealLabClient number fields", () => {
     expect(screen.getByLabelText("Departure date")).toHaveValue("2026-12-10");
   });
 
+  it("stops saying the trip is saved once the browser refuses a save", () => {
+    render(<TravelDealLabClient />);
+    expect(screen.getByText("Your trip, fare, and budget are saved in this browser.")).toBeVisible();
+
+    const refuse = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Quota exceeded", "QuotaExceededError");
+    });
+    fireEvent.change(screen.getByLabelText("Nights"), { target: { value: "9" } });
+    refuse.mockRestore();
+
+    expect(screen.queryByText("Your trip, fare, and budget are saved in this browser.")).not.toBeInTheDocument();
+    expect(screen.getByText(/^Browser storage is unavailable/).closest("[role=status]")).toBeVisible();
+    expect(screen.getByLabelText("Nights")).toHaveValue(9);
+  });
+
   it("opens a first visit with no fare and asks for one", () => {
     render(<TravelDealLabClient />);
     expect(screen.getByLabelText("Quoted fare, whole party (USD)")).toHaveValue(0);

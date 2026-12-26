@@ -70,7 +70,8 @@ export function RetirementVerdict({ result, isSampleScenario = false }: Props) {
             <span className="invest-retire-verdict-dot" style={{ background: copy.tone }} aria-hidden="true" />
             {copy.label}
           </span>
-          <p className="invest-retire-verdict-line">
+          {/* A change to the plan reads the new answer out. */}
+          <p role="status" className="invest-retire-verdict-line">
             About <strong>{formatScenarioCount(monteCarlo.successRate)}</strong> simulated scenarios{" "}
             {isGuardrails
               ? "keep money in the portfolio"

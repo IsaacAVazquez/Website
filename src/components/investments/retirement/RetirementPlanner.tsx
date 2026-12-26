@@ -3,6 +3,7 @@
 import { ChartColumn } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useRetirementPlan, type RetirementSeed } from "@/hooks/useRetirementPlan";
+import { StorageNotice } from "@/components/StorageNotice";
 import { RetirementInputs } from "./RetirementInputs";
 import { RetirementVerdict } from "./RetirementVerdict";
 import { RetirementProjectionChart } from "./RetirementProjectionChart";
@@ -20,35 +21,32 @@ export function RetirementPlanner({ portfolioValue }: Props) {
   const seed: RetirementSeed = { portfolioValue };
 
   // The planner is the last section on the page unless ?task=retirement puts it
-  // first, so the projection waits until the section is within 600px of the viewport, the margin the fantasy boards
-  // use for their own windowing. It latches on, and a browser with no
-  // IntersectionObserver runs the projection straight away. A print never
-  // scrolls the section into view, so the hook runs the projection on
-  // beforeprint whatever this says.
-  const sectionRef = useRef<HTMLElement | null>(null);
-  const [nearViewport, setNearViewport] = useState(
+  // first, so the projection waits until the inputs or the results are on
+  // screen. It watches those and not the whole section, because a 1440x900
+  // window already shows the section's heading on load. It latches on, and a
+  // browser with no IntersectionObserver runs the projection straight away. A
+  // print never scrolls the planner into view, so the hook runs the projection
+  // on beforeprint whatever this says.
+  const layoutRef = useRef<HTMLDivElement | null>(null);
+  const [onScreen, setOnScreen] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
 
   useEffect(() => {
-    const element = sectionRef.current;
-    if (nearViewport || !element) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) setNearViewport(true);
-      },
-      { rootMargin: "600px" },
-    );
+    const element = layoutRef.current;
+    if (onScreen || !element) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) setOnScreen(true);
+    });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [nearViewport]);
+  }, [onScreen]);
 
-  const controller = useRetirementPlan(seed, nearViewport);
+  const controller = useRetirementPlan(seed, onScreen);
   const { result, ready, isComputing, hasError, persistenceStatus, isSampleScenario } = controller;
 
   return (
     <section
-      ref={sectionRef}
       id="retirement"
       className="invest-research-band invest-retire-band invest-rail-target"
       aria-label="Retirement planner"
@@ -57,8 +55,8 @@ export function RetirementPlanner({ portfolioValue }: Props) {
         <h2 className="invest-section-title">Retirement planner</h2>
         <span className="invest-retire-band-tag">
           <ChartColumn size={14} aria-hidden="true" />
-          {result ? `${result.monteCarlo.simulations.toLocaleString("en-US")} Monte Carlo scenarios` : "Monte Carlo"}
-          {isComputing ? <span className="invest-retire-computing" aria-live="polite"> · updating…</span> : null}
+          {hasError ? "Monte Carlo" : `${controller.plan.assumptions.simulations.toLocaleString("en-US")} Monte Carlo scenarios`}
+          {isComputing ? <span className="invest-retire-computing"> · updating…</span> : null}
         </span>
       </div>
 
@@ -68,14 +66,12 @@ export function RetirementPlanner({ portfolioValue }: Props) {
         assumptions.
       </p>
 
-      {persistenceStatus === "memory-only" ? (
-        <p role="status" className="c97-panel c97-meta" style={{ margin: 0 }}>
-          Plan changes are available in this tab, but browser storage is
-          unavailable, so they may not remain after you close it.
-        </p>
-      ) : null}
+      <StorageNotice status={persistenceStatus} className="c97-panel c97-meta">
+        Plan changes are available in this tab, but browser storage is
+        unavailable, so they may not remain after you close it.
+      </StorageNotice>
 
-      <div className="invest-retire-layout">
+      <div ref={layoutRef} className="invest-retire-layout">
         <div className="invest-retire-col-inputs">
           <RetirementInputs controller={controller} result={result} portfolioValue={portfolioValue} />
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useId } from "react";
 import { useStockData } from "@/hooks/useStockData";
 import { getClientInvestmentsIndex } from "@/lib/investmentsClientData";
 import { ComparisonRadarChart, type RadarDimension } from "./ComparisonRadarChart";
@@ -134,8 +134,9 @@ function scoreProfitability(
   netMargin: number | null | undefined,
 ): number | null {
   const scores: number[] = [];
-  if (roe != null && isFinite(roe)) {
-    scores.push(roe > 30 ? 95 : roe > 20 ? 80 : roe > 10 ? 65 : roe > 0 ? 42 : 10);
+  // Below zero it's left out, as a P/E is. A profitable company that owes more than it owns has one.
+  if (roe != null && isFinite(roe) && roe > 0) {
+    scores.push(roe > 30 ? 95 : roe > 20 ? 80 : roe > 10 ? 65 : 42);
   }
   if (roa != null && isFinite(roa)) {
     scores.push(roa > 15 ? 95 : roa > 10 ? 80 : roa > 5 ? 65 : roa > 0 ? 42 : 10);
@@ -218,6 +219,7 @@ export function ComparisonTab() {
   const SYMBOLS = useIndexSymbols();
   const [symbolA, setSymbolA] = React.useState("AAPL");
   const [symbolB, setSymbolB] = React.useState("MSFT");
+  const selectId = useId();
 
   // ── Fetch data for stock A ──────────────────────────────────────────────
   const { data: fundA, isLoading: l1, lastUpdated: asOfA, error: e1, isNotFetched: n1, refetch: r1 } = useStockData<Fundamentals>(symbolA, "fundamentals");
@@ -332,14 +334,14 @@ export function ComparisonTab() {
       <div className="border border-[var(--c97-rule)] bg-[var(--c97-panel)] p-[var(--c97-sp-2)] sm:p-[var(--c97-sp-2)]">
         <div className="grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-end" style={{ gap: "var(--c97-sp-2)" }}>
           <div className="flex flex-col" style={{ gap: "var(--c97-sp-1)" }}>
-            <label className="text-2xs font-semibold uppercase tracking-[0.18em] text-[var(--c97-label)]">
+            <label htmlFor={`${selectId}-a`} className="text-2xs font-semibold uppercase tracking-[0.18em] text-[var(--c97-label)]">
               Stock A
             </label>
             <select
+              id={`${selectId}-a`}
               value={symbolA}
               onChange={(e) => setSymbolA(e.target.value)}
               className="min-h-[46px] border-0 border-b-2 border-[var(--c97-accent)] bg-[var(--c97-panel)] text-sm font-semibold text-[var(--c97-accent)]" style={{ paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}
-              aria-label="Select first stock to compare"
             >
               {SYMBOLS.map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -355,14 +357,14 @@ export function ComparisonTab() {
           </div>
 
           <div className="flex flex-col" style={{ gap: "var(--c97-sp-1)" }}>
-            <label className="text-2xs font-semibold uppercase tracking-[0.18em] text-[var(--c97-label)]">
+            <label htmlFor={`${selectId}-b`} className="text-2xs font-semibold uppercase tracking-[0.18em] text-[var(--c97-label)]">
               Stock B
             </label>
             <select
+              id={`${selectId}-b`}
               value={symbolB}
               onChange={(e) => setSymbolB(e.target.value)}
               className="min-h-[46px] border-0 border-b-2 border-[var(--c97-ink-2)] bg-[var(--c97-panel)] text-sm font-semibold text-[var(--c97-ink)]" style={{ paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}
-              aria-label="Select second stock to compare"
             >
               {SYMBOLS.map((s) => (
                 <option key={s} value={s}>{s}</option>

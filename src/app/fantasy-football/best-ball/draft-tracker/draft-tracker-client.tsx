@@ -24,6 +24,7 @@ import {
   DraftScorebug,
   DraftScorebugCell,
 } from "@/components/fantasy/DraftRoomParts";
+import { RetryButton } from "@/components/RetryButton";
 import { scrollChildIntoViewX } from "@/components/fantasy/scrollChildIntoViewX";
 import { useBestBallSnapshot } from "@/hooks/useBestBallSnapshot";
 import {
@@ -353,9 +354,7 @@ export function BestBallDraftTrackerClient({
               <div role="alert" className="ffb-notice ffb-notice-bad">
                 <p className="ffb-notice-title">{error}</p>
                 <div className="ffb-notice-actions">
-                  <button type="button" onClick={retry} className="ffb-btn">
-                    Try loading again
-                  </button>
+                  <RetryButton className="ffb-btn" onRetry={retry}>Try loading again</RetryButton>
                 </div>
               </div>
             ) : null}
@@ -686,7 +685,7 @@ function BestBallDraftRoom({
   // on its side) would keep it open, unseen, with the page unable to scroll.
   useEffect(() => {
     if (!buildOpen || typeof window.matchMedia !== "function") return;
-    const wide = window.matchMedia("(min-width: 1200px)");
+    const wide = window.matchMedia("(min-width: 75em)");
     const closeIfWide = () => {
       if (!wide.matches) return;
       setBuildOpen(false);
@@ -733,11 +732,9 @@ function BestBallDraftRoom({
       <>
       {roomStatus("")}
       <div className="ffb-br-setup">
-        {storageNotice ? (
-          <div role="status" className="ffb-notice ffb-notice-warn">
-            <p>{storageNotice}</p>
-          </div>
-        ) : null}
+        <p role="status" className={storageNotice ? "ffb-notice ffb-notice-warn" : "sr-only"}>
+          {storageNotice}
+        </p>
 
         {otherRoom ? (
           <p className="ffb-notice">
@@ -983,13 +980,9 @@ function BestBallDraftRoom({
   return (
     <>
       {roomStatus(roomAnnouncement)}
-      {storageNotice ? (
-        <div className="ffb-br-notices">
-          <div role="status" className="ffb-notice ffb-notice-warn">
-            <p>{storageNotice}</p>
-          </div>
-        </div>
-      ) : null}
+      <div role="status" className={storageNotice ? "ffb-br-notices" : "sr-only"}>
+        {storageNotice ? <p className="ffb-notice ffb-notice-warn">{storageNotice}</p> : null}
+      </div>
 
       <div ref={roomTopRef} />
 

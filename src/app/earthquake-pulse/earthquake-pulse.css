@@ -102,6 +102,11 @@
   color: var(--eq-ink-2);
 }
 
+/* The saved-places lines print a name the reader typed, which can be one long word. */
+.eq-root .pw-note {
+  overflow-wrap: anywhere;
+}
+
 /* The 24-hour trace, a full-width strip between two rules. */
 
 .eq-trace {
@@ -145,7 +150,7 @@
   font-size: 18px;
 }
 
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .eq-plot-svg .eq-axis {
     font-size: 30px;
   }
@@ -175,7 +180,7 @@
 }
 
 /* Screen only, so paper keeps the one column whatever width the window was. */
-@media screen and (min-width: 1024px) {
+@media screen and (min-width: 64em) {
   .eq-board {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
     align-items: start;
@@ -189,6 +194,16 @@
   .eq-plot {
     position: sticky;
     top: var(--c97-sp-2);
+  }
+}
+
+@media print {
+  .eq-board {
+    display: block;
+  }
+
+  .eq-board > * + * {
+    margin-top: var(--c97-sp-3);
   }
 }
 
@@ -212,11 +227,17 @@
   background: var(--eq-paper);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .eq-toolbar {
     position: sticky;
     top: 0;
     z-index: var(--c97-z-sticky);
+  }
+
+  /* Focus moving up the log scrolls a control to the top edge, which is under
+   * the stuck toolbar, so each one asks for room above itself. */
+  .eq-panel :is(button, a) {
+    scroll-margin-top: 4rem;
   }
 }
 
@@ -314,9 +335,6 @@
 
 .eq-quake-log-name {
   font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .eq-quake-log-flags {
@@ -334,6 +352,18 @@
   font-family: var(--c97-font-mono);
   font-size: 0.8125rem;
   color: var(--eq-ink-2);
+}
+
+/* The magnitude and region bars, each in its band's colour. A contrast theme repaints that in the
+ * page colour, which hid the bars, so there they take the text colour. */
+.eq-bar {
+  background: var(--eq-bar);
+}
+
+@media (forced-colors: active) {
+  .eq-bar {
+    background: CanvasText;
+  }
 }
 
 /* The busiest regions, a ruled list. */
@@ -405,7 +435,7 @@ button.eq-region {
   gap: var(--c97-sp-1) var(--c97-sp-3);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .eq-detail-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -443,7 +473,7 @@ button.eq-region {
  * under the trace. 40px keeps the axis comfortably above 11px down to ~320px.
  * The plot's latitude labels take the same size here, named with both classes
  * because the plot's own 18px rule would otherwise outrank it. */
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .eq-axis,
   .eq-plot-svg .eq-axis {
     font-size: 40px;
@@ -489,5 +519,25 @@ button.eq-region {
 
   .eq-quake-log-row > :nth-child(4) {
     grid-area: depth;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The tabs wrap, and the depth goes under the time. */
+@media screen and (max-width: 19.99em) {
+  .eq-tabs {
+    flex-wrap: wrap;
+    gap: 0 var(--c97-sp-2);
+  }
+
+  .eq-quake-log-row {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "badge place"
+      "badge time"
+      "badge depth";
+  }
+
+  .eq-detail-list {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

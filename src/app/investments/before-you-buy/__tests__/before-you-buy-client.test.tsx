@@ -14,11 +14,12 @@ jest.mock("@/components/investments/StockSearch", () => ({
 let mockSaved: PortfolioHolding[] = [];
 jest.mock("@/hooks/useInvestments", () => ({
   loadHoldings: () => mockSaved,
+  STORAGE_KEY: "portfolio_holdings",
 }));
 
-const mockSnapshot = jest.fn();
+const mockPrices = jest.fn();
 jest.mock("@/lib/investmentsClientData", () => ({
-  getClientInvestmentSnapshot: (symbol: string) => mockSnapshot(symbol),
+  getClientInvestmentPrices: (symbol: string) => mockPrices(symbol),
 }));
 
 const DAYS = 40;
@@ -48,15 +49,14 @@ const UNIVERSE: Record<string, { sector?: string; shortName: string; base: numbe
 };
 
 function useUniverse(missing: string[] = []) {
-  mockSnapshot.mockImplementation((symbol: string) => {
+  mockPrices.mockImplementation((symbol: string) => {
     const entry = UNIVERSE[symbol];
     if (!entry || missing.includes(symbol)) return Promise.reject(new Error(`${symbol} unavailable`));
     const i = Object.keys(UNIVERSE).indexOf(symbol);
     return Promise.resolve({
-      sections: {
-        info: { sector: entry.sector, shortName: entry.shortName },
-        price: prices(entry.base, entry.beta, i + 2),
-      },
+      sector: entry.sector,
+      shortName: entry.shortName,
+      prices: prices(entry.base, entry.beta, i + 2),
     });
   });
 }
@@ -90,7 +90,7 @@ function rows(tableLabel: string) {
 
 beforeEach(() => {
   mockSaved = [];
-  mockSnapshot.mockReset();
+  mockPrices.mockReset();
   localStorage.clear();
 });
 
@@ -122,6 +122,45 @@ describe("editable purchase workspace", () => {
     expect(screen.getByRole("button", { name: "Your draft" })).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("shows a draft saved in another tab, so an edit here keeps both", async () => {
+    useUniverse();
+    await renderPage();
+    const elsewhere = JSON.stringify([{ symbol: "AAPL", value: 2000 }, { symbol: "KO", value: 1000 }]);
+    localStorage.setItem("before-you-buy-portfolio-v1", elsewhere);
+    act(() => { window.dispatchEvent(new StorageEvent("storage", { key: "before-you-buy-portfolio-v1", newValue: elsewhere })); });
+    await settle();
+    fireEvent.click(screen.getByText(/View and edit/));
+    expect(screen.getByLabelText("KO value in dollars")).toHaveValue(1000);
+    fireEvent.change(screen.getByLabelText("AAPL value in dollars"), { target: { value: "3000" } });
+    expect(JSON.parse(localStorage.getItem("before-you-buy-portfolio-v1")!)).toEqual([{ symbol: "AAPL", value: 3000 }, { symbol: "KO", value: 1000 }]);
+  });
+
+  it("keeps a first edit that isn't a value yet when the saved holdings change", async () => {
+    mockSaved = [{ symbol: "AAPL", shares: 10, averageCost: 150 }];
+    useUniverse();
+    await renderPage();
+    fireEvent.click(screen.getByText(/View and edit/));
+    fireEvent.change(screen.getByLabelText("AAPL value in dollars"), { target: { value: "" } });
+    act(() => { window.dispatchEvent(new StorageEvent("storage", { key: "portfolio_holdings", newValue: "[]" })); });
+    expect(screen.getByLabelText("AAPL value in dollars")).toHaveValue(null);
+  });
+
+  it("keeps what is typed in a saved draft while a row has no value, whatever another tab saves", async () => {
+    const DRAFT = [{ symbol: "AAPL", value: 1000 }, { symbol: "KO", value: 2000 }];
+    localStorage.setItem("before-you-buy-portfolio-v1", JSON.stringify(DRAFT));
+    useUniverse();
+    await renderPage();
+    fireEvent.click(screen.getByText(/View and edit/));
+    fireEvent.change(screen.getByLabelText("KO value in dollars"), { target: { value: "" } });
+    fireEvent.change(screen.getByLabelText("AAPL value in dollars"), { target: { value: "12345" } });
+    act(() => { window.dispatchEvent(new StorageEvent("storage", { key: "portfolio_holdings", newValue: "[]" })); });
+    await settle();
+    expect(screen.getByLabelText("AAPL value in dollars")).toHaveValue(12345);
+    expect(screen.getByLabelText("KO value in dollars")).toHaveValue(null);
+    fireEvent.change(screen.getByLabelText("KO value in dollars"), { target: { value: "555" } });
+    expect(JSON.parse(localStorage.getItem("before-you-buy-portfolio-v1")!)).toEqual([{ symbol: "AAPL", value: 12345 }, { symbol: "KO", value: 555 }]);
+  });
+
   it("adds and removes a holding without leaving the page", async () => {
     useUniverse();
     await renderPage();
@@ -133,6 +172,9 @@ describe("editable purchase workspace", () => {
     expect(screen.getByLabelText("KO value in dollars")).toHaveValue(10000);
     expect(summary()).toHaveTextContent("7.7%");
     fireEvent.click(screen.getByRole("button", { name: "Remove KO" }));
+    expect(summary()).toHaveTextContent("7.7%");
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Confirm remove KO" }));
     expect(summary()).toHaveTextContent("9.1%");
   });
 
@@ -149,9 +191,11 @@ describe("editable purchase workspace", () => {
     // Removing a row hands focus to the next row, or the previous one at the end.
     const rows = Array.from(document.querySelectorAll(".byb-remove")).map((b) => b.getAttribute("aria-label")!.slice(7));
     fireEvent.click(screen.getByRole("button", { name: `Remove ${rows[0]}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove ${rows[0]}` }));
     act(() => jest.runOnlyPendingTimers());
     expect(screen.getByLabelText(`${rows[1]} value in dollars`)).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: `Remove ${rows[rows.length - 1]}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Confirm remove ${rows[rows.length - 1]}` }));
     act(() => jest.runOnlyPendingTimers());
     expect(screen.getByLabelText(`${rows[rows.length - 2]} value in dollars`)).toHaveFocus();
     jest.useRealTimers();
@@ -199,7 +243,7 @@ describe("BeforeYouBuyClient", () => {
   });
 
   it("keeps the disclaimer and loading state visible before data arrives", () => {
-    mockSnapshot.mockReturnValue(new Promise(() => {}));
+    mockPrices.mockReturnValue(new Promise(() => {}));
     render(<BeforeYouBuyClient />);
     expect(screen.getByRole("heading", { level: 1, name: "Before You Buy" })).toBeInTheDocument();
     expect(summary()).toHaveTextContent("Loading prices for the portfolio and the purchases…");
@@ -277,6 +321,21 @@ describe("BeforeYouBuyClient", () => {
     expect(worst.every((row) => row.at(-1) === "Unavailable")).toBe(true);
   });
 
+  it("moves focus to the results when Retry data goes with its own press", async () => {
+    useUniverse(["SPY"]);
+    await renderPage();
+    const retry = screen.getByRole("button", { name: "Retry data" });
+    const results = screen.getByRole("region", { name: "What the buy changes" });
+    // It takes focus only then, or a click in the results and then a key would ring all of them.
+    expect(results).not.toHaveAttribute("tabindex");
+    retry.focus();
+    useUniverse();
+    fireEvent.click(retry);
+    await settle();
+    expect(retry).not.toBeInTheDocument();
+    expect(results).toHaveFocus();
+  });
+
   it("makes an excluded saved holding explicit and lets the user supply its value", async () => {
     mockSaved = [{ symbol: "AAPL", shares: 10, averageCost: 150 }, { symbol: "ZZZZ", shares: 5, averageCost: 20 }];
     useUniverse();
@@ -298,9 +357,26 @@ describe("BeforeYouBuyClient", () => {
     expect(summary()).not.toHaveTextContent("Enter a value above zero");
   });
 
+  it.each([
+    ["the next holding", ["AAPL", "ZZZZ", "MSFT", "KO"]],
+    ["one above it", ["ZZZZ", "AAPL", "MSFT", "KO"]],
+  ])("moves focus to the next row that is still there when %s has no value to keep", async (_, symbols) => {
+    mockSaved = symbols.map((symbol) => ({ symbol, shares: 10, averageCost: 150 }));
+    useUniverse();
+    await renderPage();
+    fireEvent.click(screen.getByText(/View and edit/));
+    jest.useFakeTimers();
+    fireEvent.click(screen.getByRole("button", { name: "Remove AAPL" }));
+    fireEvent.click(screen.getByRole("button", { name: "Confirm remove AAPL" }));
+    act(() => jest.runOnlyPendingTimers());
+    jest.useRealTimers();
+    expect(screen.queryByLabelText("ZZZZ value in dollars")).toBeNull();
+    expect(screen.getByLabelText("MSFT value in dollars")).toHaveFocus();
+  });
+
   it("locks saved rows until their prices load", () => {
     mockSaved = [{ symbol: "AAPL", shares: 10, averageCost: 150 }];
-    mockSnapshot.mockImplementation(() => new Promise(() => {}));
+    mockPrices.mockImplementation(() => new Promise(() => {}));
     render(<BeforeYouBuyClient />);
     fireEvent.click(screen.getByText(/View and edit/));
     expect(screen.getByLabelText("AAPL value in dollars")).toBeDisabled();
@@ -309,10 +385,10 @@ describe("BeforeYouBuyClient", () => {
   it("values a saved holding to the cent and counts one holding in the singular", async () => {
     mockSaved = [{ symbol: "AAPL", shares: 10, averageCost: 150 }];
     useUniverse();
-    const universe = mockSnapshot.getMockImplementation()!;
+    const universe = mockPrices.getMockImplementation()!;
     // 10 * 348.22 is 3482.2000000000003 in floating point.
-    mockSnapshot.mockImplementation((symbol: string) => symbol === "AAPL"
-      ? Promise.resolve({ sections: { info: { sector: "Technology", shortName: "Apple" }, price: [{ date: dateAt(0), close: 340 }, { date: dateAt(1), close: 348.22 }] } })
+    mockPrices.mockImplementation((symbol: string) => symbol === "AAPL"
+      ? Promise.resolve({ sector: "Technology", shortName: "Apple", prices: [{ date: dateAt(0), close: 340 }, { date: dateAt(1), close: 348.22 }] })
       : universe(symbol));
     await renderPage();
     expect(screen.getByText(/View and edit 1 holding ·/)).toBeInTheDocument();

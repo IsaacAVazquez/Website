@@ -109,8 +109,14 @@ describe("DecisionLabClient", () => {
     );
     expect(await screen.findByText("Link copied", { selector: ":not(.sr-only)" })).toBeVisible();
 
-    fireEvent.click(screen.getByRole("button", { name: /reset to preset/i }));
+    const reset = screen.getByRole("button", { name: /reset to preset/i });
+    expect(reset).not.toHaveAttribute("aria-disabled");
+    reset.focus();
+    fireEvent.click(reset);
     settleUrl();
+    // It goes unavailable without the disabled attribute, which would drop the focus it holds.
+    expect(reset).toHaveAttribute("aria-disabled", "true");
+    expect(reset).toHaveFocus();
 
     expect(lastHref()).toBe("/decision-lab?preset=onboarding-refresh");
     expect((screen.getByLabelText("Confidence") as HTMLInputElement).value).toBe("73");

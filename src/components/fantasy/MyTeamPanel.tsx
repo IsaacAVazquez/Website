@@ -1,6 +1,7 @@
 "use client";
 
 import { FantasySectionHeading } from "@/components/fantasy/FantasyRouteHeader";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import "./fantasy-weekly.css";
@@ -16,6 +17,9 @@ import { getFantasyDraftStorageKey, getSnapshotStaleness } from "@/lib/fantasyUt
 import { REDRAFT_LINEUP_PRESETS, sameRedraftLineup } from "@/lib/redraftLineup";
 
 type TeamView = "lineup" | "roster" | "settings";
+
+/** A reload or a trip through history puts the page back where it was, so the first panel after one leaves it there. */
+let fresh = true;
 
 /** The kit's position class, which carries the sticker colour for a chip or a slot. */
 const positionClass = (position: string) => `ffb-pos-${position.toLowerCase()}`;
@@ -59,11 +63,12 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
   const [manualName, setManualName] = useState("");
   const [manualPosition, setManualPosition] = useState<MyTeamPlayer["position"]>("RB");
   // Several actions here remove the button that was pressed. Each one moves focus to where
-  // the reader carries on: the notice after a save or an import, the search field after a
-  // player is rostered from a result, and the next Remove button after a removal.
+  // the reader carries on: the notice after a save or an import, the view's own tab after a
+  // button that opens a view, the search field after a player is rostered from a result, and
+  // the next Remove button after a removal, which ConfirmRemove does itself.
   const noticeRef = useRef<HTMLParagraphElement>(null);
+  const viewsRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
-  const rosterRef = useRef<HTMLUListElement>(null);
   const weekly = useMemo(() => weeklyPlayerMap(board), [board]);
   const players = useMemo(() => [...weekly.values()].flatMap(player => {
     const parsed = readMyTeamPlayer(player);
@@ -85,12 +90,24 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
   const missing = team.players.filter(player => !["K", "DST"].includes(player.position) && !weekly.has(player.id));
   const byePlayers = team.players.filter(player => player.byeWeek && player.byeWeek >= snapshot.week && player.byeWeek <= snapshot.week + 2);
 
-  // The panel mounts after the client snapshot loads, too late for the browser's own hash scroll.
+  // The panel mounts after the client snapshot loads, too late for the browser's own hash scroll. It
+  // is pinned beside the list, so from the top first, or partway down it already counts as in view.
   useEffect(() => {
-    if (window.location.hash === "#my-team") document.getElementById("my-team")?.scrollIntoView();
+    const [load] = (performance.getEntriesByType?.("navigation") ?? []) as PerformanceNavigationTiming[];
+    const restored = fresh && load && load.type !== "navigate" && new URL(load.name).pathname === window.location.pathname;
+    fresh = false;
+    if (restored || window.location.hash !== "#my-team") return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.getElementById("my-team")?.scrollIntoView();
   }, []);
 
+  function openView(view: TeamView) {
+    flushSync(() => setSelectedView(view));
+    viewsRef.current?.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus();
+  }
+
   function addToRoster(player: MyTeamPlayer) {
+    if (team.players.some(p => p.id === player.id)) { setNotice(`${player.name} is already on your roster.`); return; }
     update(current => ({ ...current, scoring, players: uniqueTeamPlayers([...current.players, player]),
       availableIds: current.availableIds.filter(id => id !== player.id) }));
     setSelectedView("roster");
@@ -110,17 +127,6 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
     noticeRef.current?.focus();
   }
 
-  function removeFromRoster(player: MyTeamPlayer) {
-    const index = team.players.findIndex(p => p.id === player.id);
-    flushSync(() => {
-      update(current => ({ ...current, players: current.players.filter(p => p.id !== player.id) }));
-      setNotice(`${player.name} removed from your saved roster.`);
-    });
-    // The row is gone. Focus takes the Remove button that moved into its place, or the last one, or the search field once the roster is empty.
-    const buttons = rosterRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? [];
-    (buttons[index] ?? buttons[buttons.length - 1] ?? searchRef.current)?.focus();
-  }
-
   // The add and drop comparison works from the players marked available, which
   // are the saved targets. Waivers leads the saved team with it and the weekly
   // page leads with the lineup, so it is built once and placed by `lead`.
@@ -130,7 +136,7 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
       <p className="ffb-copy">See where an available player fits before changing your roster.</p>
       {available.length === 0 && <div className="ffb-cluster ffb-wk-actions">
         <p className="ffb-copy">No players marked available yet.</p>
-        <button type="button" className="ffb-btn" onClick={() => setSelectedView("roster")}>Find available players</button>
+        <button type="button" className="ffb-btn" onClick={() => openView("roster")}>Find available players</button>
       </div>}
       <label className="ffb-field"><span className="ffb-field-label">Available player to add</span>
         <select className="ffb-select" value={add?.id ?? ""} onChange={event => setAddId(event.target.value)}>
@@ -173,7 +179,7 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
         <p className="ffb-sechead-note">Week {snapshot.week} · {FANTASY_SCORING_LABELS[scoring]} · {team.leagueSize} teams · {team.players.length} rostered · {available.length} marked available</p>
       </div>
       <p ref={noticeRef} tabIndex={-1} aria-live="polite" className={notice ? "ffb-notice ffb-wk-team-notice" : "sr-only"}>{notice}</p>
-      <div className="ffb-tabs ffb-wk-tabs" role="group" aria-label="My team views">
+      <div ref={viewsRef} className="ffb-tabs ffb-wk-tabs" role="group" aria-label="My team views">
         {([
           ["lineup", "Weekly lineup"], ["roster", "Roster"], ["settings", "League settings"],
         ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={activeView === value}
@@ -215,7 +221,7 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
           <p className="ffb-copy">Import picks from your draft tracker or search for players. Mark available players to compare a possible add and drop.</p>
           <div className="ffb-cluster ffb-wk-actions">
             <button type="button" className="ffb-btn ffb-btn-primary" onClick={importDraft}>Import draft tracker roster</button>
-            {team.players.length > 0 && <button type="button" className="ffb-btn ffb-btn-quiet" onClick={() => setSelectedView("lineup")}>View weekly lineup</button>}
+            {team.players.length > 0 && <button type="button" className="ffb-btn ffb-btn-quiet" onClick={() => openView("lineup")}>View weekly lineup</button>}
           </div>
           <label className="ffb-field"><span className="ffb-field-label">Find a player to roster or mark available</span>
             <span className="ffb-search">
@@ -249,11 +255,12 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
                 event.preventDefault();
                 const name = manualName.trim();
                 if (!name) return;
-                const known = players.find(player => player.position === manualPosition && player.name.toLowerCase() === name.toLowerCase());
+                // The roster comes first, since a drafted kicker or defense is on it and never on the weekly board.
+                const known = [...team.players, ...players].find(player => player.position === manualPosition && player.name.toLowerCase() === name.toLowerCase());
                 addToRoster(known ?? { id: `manual-${manualPosition}-${name.toLowerCase()}`.slice(0, 100), name, team: "", position: manualPosition });
                 setManualName("");
               }}>
-                <label className="ffb-field"><span className="ffb-field-label">Player name</span><input required maxLength={80} placeholder="First and last name" className="ffb-input" value={manualName} onChange={event => setManualName(event.target.value)} /></label>
+                <label className="ffb-field"><span className="ffb-field-label">Player name</span><input required pattern=".*\S.*" title="Type the player's name" maxLength={80} placeholder="First and last name" className="ffb-input" value={manualName} onChange={event => setManualName(event.target.value)} /></label>
                 <label className="ffb-field"><span className="ffb-field-label">Position</span><select className="ffb-select" value={manualPosition} onChange={event => setManualPosition(event.target.value as MyTeamPlayer["position"])}>
                   {["QB", "RB", "WR", "TE", "K", "DST"].map(position => <option key={position}>{position}</option>)}
                 </select></label>
@@ -267,11 +274,16 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
 
         <div className="ffb-wk-block">
           <div className="ffb-sechead"><h3 className="ffb-h3">Saved roster</h3></div>
-          {team.players.length === 0 ? <p className="ffb-copy">Search or import your redraft roster to get started.</p> : <ul ref={rosterRef} className="ffb-wk-entries">
+          {team.players.length === 0 ? <p className="ffb-copy">Search or import your redraft roster to get started.</p> : <ul className="ffb-wk-entries">
             {team.players.map(player => <li key={player.id} className="ffb-wk-entry">
               <TeamPlayer player={player} />
               {!weekly.has(player.id) && <span className="ffb-wk-entry-note">No weekly rank</span>}
-              <button className="ffb-btn ffb-btn-quiet" type="button" aria-label={`Remove ${player.name}`} onClick={() => removeFromRoster(player)}>Remove</button>
+              <div className="ffb-cluster ffb-wk-actions">
+                <ConfirmRemove name={player.name} className="ffb-btn ffb-btn-quiet" emptyFocusRef={searchRef} onConfirm={() => {
+                  update(current => ({ ...current, players: current.players.filter(p => p.id !== player.id) }));
+                  setNotice(`${player.name} removed from your saved roster.`);
+                }} />
+              </div>
             </li>)}
           </ul>}
         </div>
@@ -281,7 +293,7 @@ export function MyTeamPanel({ snapshot, board, scoring, onScoringChange, lead = 
         <div className="ffb-wk-block ffb-wk-block-wide">
           <div className="ffb-sechead"><h3 className="ffb-h3">Add your players to see a weekly lineup</h3></div>
           <p className="ffb-copy">The lineup uses your league settings and the weekly consensus board.</p>
-          <div className="ffb-cluster ffb-wk-actions"><button type="button" className="ffb-btn ffb-btn-primary" onClick={() => setSelectedView("roster")}>Build my roster</button></div>
+          <div className="ffb-cluster ffb-wk-actions"><button type="button" className="ffb-btn ffb-btn-primary" onClick={() => openView("roster")}>Build my roster</button></div>
         </div>
       </div> : <div className="ffb-wk-cols">
         {lead === "waivers" && comparisonBlock}

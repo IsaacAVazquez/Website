@@ -27,6 +27,9 @@ global.ResizeObserver = class ResizeObserver {
 
 // Mock window.matchMedia (only in browser-like environments)
 if (typeof window !== 'undefined') {
+  // jsdom lays nothing out, and its ranges have no box to measure.
+  Range.prototype.getBoundingClientRect = () => new DOMRect()
+
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     value: jest.fn().mockImplementation((query) => ({

@@ -165,7 +165,7 @@ describe("HoldingsTable", () => {
 
     const matchMedia = window.matchMedia;
     window.matchMedia = jest.fn().mockImplementation((query: string) => ({
-      matches: query === "screen and (min-width: 1501px)",
+      matches: query === "screen and (min-width: 93.8125em)",
       media: query,
       addEventListener: jest.fn(),
       removeEventListener: jest.fn(),
@@ -200,6 +200,30 @@ describe("HoldingsTable", () => {
 
     fireEvent.click(screen.getByText("Save"));
     expect(onUpdate).toHaveBeenCalledWith("AAPL", { shares: 12, averageCost: 160 });
+  });
+
+  it("opens the editor on the holding as it is now and saves only what was typed", () => {
+    const onUpdate = jest.fn();
+    const table = (shares: number, averageCost: number) => (
+      <HoldingsTable
+        holdings={[makeHolding({ shares, averageCost })]}
+        onUpdate={onUpdate}
+        onRemove={jest.fn()}
+        onResearch={jest.fn()}
+      />
+    );
+    const { rerender } = render(table(12, 300));
+    // A second lot, added after the row was drawn.
+    rerender(table(20, 340));
+    fireEvent.click(screen.getByLabelText("Edit AAPL"));
+    expect(screen.getByLabelText("Shares")).toHaveValue(20);
+    expect(screen.getByLabelText("Avg cost")).toHaveValue(340);
+
+    // Another tab changes the shares while the editor is open here.
+    rerender(table(15, 340));
+    fireEvent.change(screen.getByLabelText("Avg cost"), { target: { value: "350" } });
+    fireEvent.click(screen.getByText("Save"));
+    expect(onUpdate).toHaveBeenCalledWith("AAPL", { averageCost: 350 });
   });
 
   it("does not call onUpdate when edited values are invalid", () => {
@@ -252,8 +276,25 @@ describe("HoldingsTable", () => {
 
   it("prints a muted dash for P/L on a holding valued at cost", () => {
     renderTable([makeHolding({ symbol: "AAPL", priceSource: "costBasis", gainLoss: 0, gainLossPercent: 0 })]);
+    // The holding's name is the row header, so P/L is the sixth td.
     const cells = screen.getAllByRole("row")[1].querySelectorAll("td");
-    expect(cells[6].textContent).toBe("—");
+    expect(cells[5].textContent).toBe("—");
+  });
+
+  it("makes each holding's name its row header", () => {
+    renderTable([makeHolding({ symbol: "AAPL" }), makeHolding({ symbol: "MSFT", name: "Microsoft", allocationPercent: 40 })]);
+    expect(screen.getAllByRole("rowheader").map((th) => th.textContent)).toEqual(["AAPLApple Inc.", "MSFTMicrosoft"]);
+    expect(screen.getAllByRole("columnheader")).toHaveLength(8);
+  });
+
+  it("draws each allocation bar at the holding's share", () => {
+    renderTable([
+      makeHolding({ symbol: "AAPL", allocationPercent: 75 }),
+      makeHolding({ symbol: "MSFT", allocationPercent: 24 }),
+      makeHolding({ symbol: "KO", allocationPercent: 1 }),
+    ]);
+    const bars = Array.from(document.querySelectorAll<HTMLElement>(".invest-alloc-fill"));
+    expect(bars.map((bar) => bar.style.width)).toEqual(["75%", "24%", "1%"]);
   });
 
   it("counts filtered rows against the whole book and keeps Export CSV", () => {
@@ -279,6 +320,18 @@ describe("HoldingsTable", () => {
 
     fireEvent.click(screen.getByLabelText("Confirm remove holding"));
     expect(onRemove).toHaveBeenCalledWith("AAPL");
+  });
+
+  it("doesn't remove a holding on the later presses of a quick run", () => {
+    const { onRemove } = renderTable([makeHolding()]);
+
+    fireEvent.click(screen.getByLabelText("Remove AAPL"));
+    fireEvent.click(screen.getByLabelText("Confirm remove holding"), { detail: 2 });
+    // Safari has taken focus off Cancel by the time the third press lands.
+    act(() => screen.getByLabelText("Cancel remove").blur());
+    fireEvent.click(screen.getByLabelText("Confirm remove holding"), { detail: 3 });
+    expect(onRemove).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Cancel remove")).toHaveFocus();
   });
 
   it("renders an empty table body when given no holdings", () => {

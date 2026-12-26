@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./Catalog97EasterEggs.module.css";
 import { isKonami, isTypingTarget, pushKonamiKey, shouldIgnoreKey } from "./konami";
 import { sep } from "@/lib/date-formatters";
 import { readBrowserStorageString, writeBrowserStorageString } from "@/lib/browserStorage";
@@ -98,7 +97,8 @@ function logConsoleNote() {
     vermilion ? `color: ${vermilion}` : "",
     blue ? `text-shadow: 2px 2px 0 ${blue}` : "",
   ].join(";");
-  console.log(
+  // Named through window, since the production build strips a plain console.log.
+  window.console.log(
     "%cHi, thanks for opening the console.\n%c" +
       "I spent a few years doing QA at Civitech, and I still write tests for this site, with Jest for the unit tests and Playwright for the browser tests.\n" +
       "It runs on Next.js, and most of the dashboards read committed data snapshots that scheduled GitHub Actions refresh.\n" +
@@ -137,10 +137,10 @@ export function Catalog97EasterEggs() {
   const knock = useCallback(
     (kind: ToastKind) => {
       const html = document.documentElement;
-      html.classList.add(styles.misregistered);
+      html.classList.add("c97-misregistered");
       window.clearTimeout(driftTimer.current);
       driftTimer.current = window.setTimeout(
-        () => html.classList.remove(styles.misregistered),
+        () => html.classList.remove("c97-misregistered"),
         DRIFT_MS,
       );
       openToast(kind);
@@ -152,7 +152,7 @@ export function Catalog97EasterEggs() {
   useEffect(() => {
     logConsoleNote();
     const html = document.documentElement;
-    html.classList.add(styles.stampable);
+    html.classList.add("c97-stampable");
     let history: string[] = [];
 
     const onKeydown = (event: KeyboardEvent) => {
@@ -171,7 +171,7 @@ export function Catalog97EasterEggs() {
       window.removeEventListener("keydown", onKeydown);
       window.clearTimeout(driftTimer.current);
       window.clearTimeout(toastTimer.current);
-      html.classList.remove(styles.misregistered, styles.stampable);
+      html.classList.remove("c97-misregistered", "c97-stampable");
     };
   }, [knock]);
 
@@ -183,7 +183,7 @@ export function Catalog97EasterEggs() {
 
   // The darkroom safelight. The theme toggle loads late and lives in the
   // header, so the flips are read off the root's `dark` class, which
-  // next-themes sets. The light comes on once and ignores every flip made
+  // src/lib/theme.ts sets. The light comes on once and ignores every flip made
   // under it, so flipping faster can never make it flash.
   useEffect(() => {
     const html = document.documentElement;
@@ -344,7 +344,7 @@ export function Catalog97EasterEggs() {
       const width = markBox.width * 0.7;
       const height = markBox.height * 0.7;
       const imprint = mark.cloneNode(true) as SVGSVGElement;
-      imprint.setAttribute("class", styles.imprint);
+      imprint.setAttribute("class", "c97-imprint");
       imprint.setAttribute("aria-hidden", "true");
       imprint.style.width = `${width}px`;
       imprint.style.left = `${event.clientX - sheetBox.left - width / 2}px`;
@@ -382,11 +382,11 @@ export function Catalog97EasterEggs() {
   // it is neither hovered nor holding focus.
   const toastPortal = pageRoot
     ? createPortal(
-        <div role="status" className={styles.region}>
+        <div role="status" className="c97-toast-region">
           {toast ? (
             <div
               data-c97-surface="ink-saffron"
-              className={`c97-offset ${styles.toast}`}
+              className="c97-offset c97-toast"
               onFocus={() => window.clearTimeout(toastTimer.current)}
               onMouseEnter={() => window.clearTimeout(toastTimer.current)}
               onMouseLeave={(event) => {
@@ -401,9 +401,9 @@ export function Catalog97EasterEggs() {
                 if (!focusStays && !box.matches(":hover")) restartToastTimer();
               }}
             >
-              <p className={styles.toastTitle}>{TOASTS[toast].title}</p>
-              <p className={styles.toastBody}>{TOASTS[toast].body}</p>
-              <div className={styles.toastActions}>
+              <p className="c97-toast-title">{TOASTS[toast].title}</p>
+              <p className="c97-toast-body">{TOASTS[toast].body}</p>
+              <div className="c97-toast-actions">
                 {TOASTS[toast].arcade ? (
                   <Link href="/arcade" className="c97-btn" onClick={close}>
                     Go to the arcade
@@ -425,19 +425,19 @@ export function Catalog97EasterEggs() {
   const proof =
     pageRoot && proofing
       ? createPortal(
-          <div className={styles.proof} aria-hidden="true">
-            <span className={`${styles.crop} ${styles.cropTopLeft}`} />
-            <span className={`${styles.crop} ${styles.cropTopRight}`} />
-            <span className={`${styles.crop} ${styles.cropBottomLeft}`} />
-            <span className={`${styles.crop} ${styles.cropBottomRight}`} />
-            <span className={`${styles.target} ${styles.targetTop}`} />
-            <span className={`${styles.target} ${styles.targetBottom}`} />
-            <span className={styles.colorBar}>
+          <div className="c97-proof" aria-hidden="true">
+            <span className="c97-proof-crop c97-proof-crop-tl" />
+            <span className="c97-proof-crop c97-proof-crop-tr" />
+            <span className="c97-proof-crop c97-proof-crop-bl" />
+            <span className="c97-proof-crop c97-proof-crop-br" />
+            <span className="c97-proof-target c97-proof-target-top" />
+            <span className="c97-proof-target c97-proof-target-bottom" />
+            <span className="c97-proof-bar">
               {PROOF_INKS.map((ink) => (
                 <span key={ink} style={{ background: `var(--c97-riso-${ink})` }} />
               ))}
             </span>
-            <span className={styles.slug}>
+            <span className="c97-proof-slug">
               Proof 1 · {pathname} ·{" "}
               {
                 // tz-local: today's date on the visitor's device for a proof
@@ -457,7 +457,7 @@ export function Catalog97EasterEggs() {
   // One sheet of vermilion multiplied over the viewport.
   const safelightPortal =
     pageRoot && safelight
-      ? createPortal(<div className={styles.safelight} aria-hidden="true" />, pageRoot)
+      ? createPortal(<div className="c97-safelight" aria-hidden="true" />, pageRoot)
       : null;
 
   // A slug line that only exists on paper. It sits in the header's top
@@ -467,7 +467,7 @@ export function Catalog97EasterEggs() {
   // of its own, with no header, so it goes without one.
   const printSlug =
     pageRoot && pathname !== "/resume" ? (
-      <p className={styles.printSlug}>
+      <p className="c97-print-slug">
         Proof 1 of 1 · {window.location.host}
         {pathname}
       </p>

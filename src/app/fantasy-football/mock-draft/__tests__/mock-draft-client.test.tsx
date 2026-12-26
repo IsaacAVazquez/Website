@@ -2,6 +2,7 @@ import React from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import type { Player } from "@/types";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
+import { getMockDraftStorageKey } from "../hooks/useMockDraftState";
 import { MockDraftClient, formatGapAtPick } from "../mock-draft-client";
 
 const mockUseFantasySnapshot = jest.fn();
@@ -46,6 +47,14 @@ function makeBoard(): Player[] {
 
 function startMock() {
   fireEvent.click(screen.getByRole("button", { name: "Start mock" }));
+}
+
+function otherTabSaves(room: string) {
+  const key = getMockDraftStorageKey();
+  act(() => {
+    localStorage.setItem(key, room);
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue: room }));
+  });
 }
 
 describe("MockDraftClient", () => {
@@ -230,6 +239,55 @@ describe("MockDraftClient", () => {
       expect(screen.getByRole("checkbox", { name: "Practice with the dated preseason board" })).not.toBeChecked();
       expect(screen.getByRole("button", { name: "Start mock" })).toBeDisabled();
     });
+
+    it("prints the whole note while the board loads, from the dates the page was built with", () => {
+      jest.useFakeTimers().setSystemTime(new Date("2026-10-04T12:00:00.000Z"));
+      mockInSeasonSnapshot();
+      const ready = mockUseFantasySnapshot();
+      mockUseFantasySnapshot.mockReturnValue({ ...ready, snapshot: null, metadata: null, isLoading: true });
+      const boardDates = {
+        season: 2026,
+        week: 1,
+        upstreamUpdatedAt: BOARD_STAMP,
+        adpSource: ready.metadata.adpSource,
+        readAt: new Date(),
+      };
+      const { rerender } = render(<MockDraftClient boardDates={boardDates} />);
+      const consent = screen.getByRole("checkbox", { name: "Practice with the dated preseason board" });
+      const whileLoading = screen.getByRole("note").textContent;
+      expect(whileLoading).toContain("Week 4 of the 2026 season.");
+      expect(consent).toBeDisabled();
+
+      // Nothing in the note changes when the board lands, so nothing under it moves.
+      mockUseFantasySnapshot.mockReturnValue(ready);
+      rerender(<MockDraftClient boardDates={boardDates} />);
+      expect(screen.getByRole("note").textContent).toBe(whileLoading);
+      expect(consent).toBeEnabled();
+    });
+
+    it("promises no board dates once the board has failed to load", () => {
+      const ready = mockUseFantasySnapshot();
+      const readAt = new Date("2026-10-04T12:00:00.000Z");
+      jest.useFakeTimers().setSystemTime(readAt);
+      const boardDates = { season: 2026, week: 1, upstreamUpdatedAt: BOARD_STAMP, adpSource: null, readAt };
+      mockUseFantasySnapshot.mockReturnValue({ ...ready, snapshot: null, metadata: null, error: "It failed to load." });
+      render(<MockDraftClient boardDates={boardDates} />);
+
+      expect(screen.getByRole("note")).toHaveTextContent("Week 4 of the 2026 season.");
+      expect(screen.getByRole("note")).not.toHaveTextContent(/dates arrive with the board/);
+    });
+
+    it("holds no space for a note the page's dates do not call for", () => {
+      const loading = { ...mockUseFantasySnapshot(), snapshot: null, metadata: null, isLoading: true };
+      mockUseFantasySnapshot.mockReturnValue(loading);
+      const august = "2026-08-20T12:00:00.000Z";
+      render(
+        <MockDraftClient
+          boardDates={{ season: 2026, week: 0, upstreamUpdatedAt: august, adpSource: null, readAt: new Date(august) }}
+        />
+      );
+      expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    });
   });
 
   it("keeps one status line mounted from setup through the room to the recap", () => {
@@ -387,6 +445,21 @@ describe("MockDraftClient", () => {
     fireEvent.click(screen.getByRole("button", { name: /Run it back/ }));
     expect(document.activeElement).toBe(screen.getByRole("region", { name: "You are on the clock" }));
     expect(screen.getByText("#5 / 50")).toBeInTheDocument();
+  });
+
+  it("keeps the scoring chosen on the setup screen when another tab saves a pick", () => {
+    render(<MockDraftClient />);
+    startMock();
+    const key = getMockDraftStorageKey();
+    const opened = localStorage.getItem(key) as string;
+    fireEvent.click(screen.getAllByRole("button", { name: /^Draft / })[0]);
+    const theirs = localStorage.getItem(key) as string;
+    otherTabSaves(opened);
+
+    fireEvent.click(screen.getByRole("button", { name: "New mock" }));
+    fireEvent.click(screen.getByRole("button", { name: "Std Standard" }));
+    otherTabSaves(theirs);
+    expect(mockUseFantasySnapshot).toHaveBeenLastCalledWith({ scoring: "standard" });
   });
 
   it("hands focus to the value report when the user's own pick finishes the room", () => {
@@ -602,6 +675,24 @@ describe("MockDraftClient", () => {
     expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
     expect(search).toHaveValue("");
     expect(document.activeElement).toBe(search);
+  });
+
+  it("moves focus to the on-the-clock cell when another tab's pick takes the focused button", () => {
+    const { container } = render(<MockDraftClient />);
+    const firstLog = () => container.querySelector<HTMLButtonElement>(".ffb-board .ffb-log") as HTMLButtonElement;
+    startMock();
+    const key = getMockDraftStorageKey();
+    const opened = localStorage.getItem(key) as string;
+    fireEvent.click(firstLog());
+    const theirs = localStorage.getItem(key) as string;
+    otherTabSaves(opened);
+
+    const taken = firstLog();
+    act(() => taken.focus());
+    otherTabSaves(theirs);
+
+    expect(taken).not.toBeInTheDocument();
+    expect(document.activeElement).toHaveClass("ffb-bug-live");
   });
 
   it("moves focus to the on-the-clock cell when Reload the board leaves a paused room", () => {

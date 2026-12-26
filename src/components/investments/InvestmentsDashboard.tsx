@@ -9,6 +9,7 @@ import { DataFreshnessIndicator } from "./DataFreshnessIndicator";
 import { HoldingsTable } from "./HoldingsTable";
 import { ResearchSection } from "./ResearchSection";
 import { StockSearch } from "./StockSearch";
+import { StorageNotice } from "@/components/StorageNotice";
 import { RetirementPlanner } from "./retirement/RetirementPlanner";
 import { useInvestments } from "@/hooks/useInvestments";
 import { useIsClient } from "@/hooks/useIsClient";
@@ -242,11 +243,14 @@ export function InvestmentsDashboard({
     ];
   }, [enhancedHoldings.length, isEmpty, task]);
 
-  // Marks the section under the upper middle of the viewport as current
-  // (aria-current). The hero card swaps its target element once loading
-  // settles, so it re-observes then. Research is watched through its outer
-  // pane, because the inner #research-section is replaced when the lazy
-  // workspace chunk resolves.
+  // Marks the first section still in view at the top of the window as current
+  // (aria-current). A pressed link lands its section at the top edge, or 45px
+  // down under the phone's pinned list, and the band starts just below that, so
+  // every link marks itself. It also starts above the foot of the 81px title
+  // bar, which is all there is to Overview. The hero card swaps its target
+  // element once loading settles, so it re-observes then. Research is watched
+  // through its outer pane, because the inner #research-section is replaced
+  // when the lazy workspace chunk resolves.
   const [activeSection, setActiveSection] = useState<string | null>(null);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -268,7 +272,7 @@ export function InvestmentsDashboard({
         const current = targets.find((el) => inBand.has(el));
         if (current) setActiveSection(current === researchPane ? "research-section" : current.id);
       },
-      { rootMargin: "-35% 0px -60% 0px" },
+      { rootMargin: "-64px 0px -60% 0px" },
     );
     targets.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -358,7 +362,8 @@ export function InvestmentsDashboard({
                 }}
               />
               <p className="invest-rail-note">
-                Holdings save only in this browser, with no login and no cloud sync.
+                Holdings {persistenceStatus === "memory-only" ? "last only in this tab" : "save only in this browser"}, with
+                no login and no cloud sync.
               </p>
             </section>
 
@@ -444,7 +449,7 @@ export function InvestmentsDashboard({
         <div className={styles.titleStatus}>
           <span>Research data as of {formatDatasetDate(datasetLastUpdated)}</span>
           {isEmpty ? null : (
-            <DataFreshnessIndicator lastUpdated={lastUpdated} mode="live" onRefresh={refetch} isRefreshing={isLoading} />
+            <DataFreshnessIndicator lastUpdated={lastUpdated} mode="live" onRefresh={refetch} isRefreshing={isLoading} hasAlert={error !== null} />
           )}
         </div>
         <button type="button" className={`invest-ghost ${styles.titleAdd}`} onClick={focusAddHolding}>
@@ -477,13 +482,11 @@ export function InvestmentsDashboard({
         </p>
       ) : null}
 
-      {persistenceStatus === "memory-only" ? (
-        <p role="status" className={styles.notice}>
-          <span className={styles.noticeTag}>Storage</span>
-          Portfolio changes are available in this tab, but browser storage is
-          unavailable, so they may not remain after you close it.
-        </p>
-      ) : null}
+      <StorageNotice status={persistenceStatus} className={styles.notice}>
+        <span className={styles.noticeTag}>Storage</span>
+        Portfolio changes are available in this tab, but browser storage is
+        unavailable, so they may not remain after you close it.
+      </StorageNotice>
 
       <div className={styles.terminal}>
         {/* One navigation. A column beside the workspaces on a wide screen and

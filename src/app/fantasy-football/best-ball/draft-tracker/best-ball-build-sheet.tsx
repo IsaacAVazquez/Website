@@ -34,7 +34,7 @@ export function BestBallBuildSheet({
   if (!open) return null;
 
   return (
-    <div className="ffb-overlay ffb-overlay-sheet ffb-enter-fade min-[1200px]:hidden">
+    <div className="ffb-overlay ffb-overlay-sheet ffb-enter-fade min-[75rem]:hidden">
       <button type="button" className="ffb-scrim" onClick={close} tabIndex={-1} aria-hidden="true" />
       <div
         ref={dialogRef}

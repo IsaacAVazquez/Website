@@ -137,6 +137,12 @@
   padding-top: var(--c97-sp-1);
 }
 
+/* The letter keys are on while focus is anywhere on the table, and this shows it after a mouse press too. */
+.bj-table:focus-within {
+  outline: 2px solid var(--bj-gold);
+  outline-offset: var(--c97-sp-1);
+}
+
 .bj-seat {
   display: flex;
   flex-direction: column;
@@ -286,12 +292,14 @@
   gap: var(--c97-sp-1) var(--c97-sp-2);
 }
 
-.bj-actions .c97-btn {
+.bj-actions .c97-btn,
+.bj-actions .bj-ghost {
   gap: var(--c97-sp-1);
 }
 
 /* The shortcut key, printed on the button it presses. */
 .bj-key {
+  display: inline-block;
   font-family: var(--c97-font-mono);
   font-size: var(--c97-fs-label);
   letter-spacing: 0;
@@ -307,6 +315,10 @@
 .bj-session {
   font-size: var(--c97-fs-small);
   color: var(--bj-ink-2);
+}
+
+.bj-keys {
+  max-inline-size: 62ch;
 }
 
 /* Strategy chart. The cells are the objects, and the letter carries the play as well as the colour. */
@@ -351,8 +363,14 @@
   border-collapse: separate;
   border-spacing: 2px;
   table-layout: fixed;
+  /* Ten cards wide on a phone set to larger text, so the type stops where 10 and Ds still fit on a line. */
   font-family: var(--c97-font-mono);
-  font-size: var(--c97-fs-small);
+  font-size: min(var(--c97-fs-small), 4vw);
+}
+
+/* Named with its table, to outrank the wrap catalog97.css gives every cell at that text size. */
+table.bj-chart :is(th, td) {
+  overflow-wrap: normal;
 }
 
 .bj-chart caption {
@@ -501,7 +519,8 @@
   width: 6rem;
   text-align: center;
   font-family: var(--c97-font-mono);
-  font-size: var(--c97-fs-lead);
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: var(--c97-fs-lead) !important;
 }
 
 /* Progress. The figures are a ruled line of readouts, and the missed plays are a ledger. */
@@ -591,7 +610,7 @@
   max-inline-size: 76ch;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .bj-card {
     width: 3.25rem;
     height: 4.75rem;
@@ -629,9 +648,34 @@
 }
 
 @media print {
+  /* Paper is white in both themes, so the pale inks go dark with it. */
+  .bj-root,
+  .dark .bj-root {
+    --bj-felt: #ffffff;
+    --bj-felt-deep: #e3ece6;
+    --bj-ink: #17110d;
+    --bj-ink-2: #1f5a41;
+    --bj-rule: rgba(23, 17, 13, 0.3);
+    --bj-gold: #5c3600;
+    --bj-good: #1b4d2c;
+    --bj-bad: #7a1c1c;
+  }
+
+  /* A double keeps its gold fill, for a print with the backgrounds on. */
+  .bj-chart td,
+  .bj-legend-mark {
+    --bj-gold: #f3cf6b;
+  }
+
+  .bj-table:focus-within {
+    outline: none;
+  }
+
   .bj-actions,
   .bj-tabs,
-  .bj-reset {
+  .bj-keys,
+  .bj-reset,
+  .bj-root .bj-step {
     display: none;
   }
 }

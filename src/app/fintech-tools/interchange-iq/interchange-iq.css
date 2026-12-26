@@ -107,7 +107,7 @@
   order: -1;
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .iq-calc {
     display: grid;
     grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
@@ -195,6 +195,7 @@
   color: var(--iq-input);
   font-size: 1.125rem;
   font-weight: 700;
+  overflow-wrap: break-word;
 }
 
 .iq-slider-row {
@@ -450,7 +451,7 @@
  * Cheapest mark the line under that. The mark only has width on the cheapest
  * rows, so on the fee's line it would set those fees left of the rest and
  * leave the name less room than it needs. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .iq-statement summary {
     grid-template-columns: minmax(0, 1fr) auto 16px;
     row-gap: 6px;
@@ -470,6 +471,22 @@
   /* Every other row prints the mark empty, and an empty one would still open a third line. */
   .iq-row-mark:empty {
     display: none;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. Every name here fits on a line, so none breaks inside a word. */
+@media screen and (max-width: 19.99em) {
+  .iq-title h1 {
+    font-size: min(2rem, 13vw);
+  }
+
+  .iq-section-head {
+    flex-wrap: wrap;
+  }
+
+  .iq-row-name,
+  .iq-link {
+    overflow-wrap: normal;
   }
 }
 
@@ -541,6 +558,27 @@
 
 .iq-key[data-kind="breakeven"] {
   background: var(--iq-mark);
+}
+
+/* A contrast theme paints its own background over every fill, which emptied the bars and the
+ * track. The breakeven mark takes the link colour, so it still differs from the ticket's. */
+@media (forced-colors: active) {
+  .iq-bar span,
+  .iq-statement li[data-cheapest] .iq-bar span,
+  .iq-mix-bar span,
+  .iq-track-mark,
+  .iq-key {
+    background: CanvasText;
+  }
+
+  .iq-track-mark[data-kind="breakeven"],
+  .iq-key[data-kind="breakeven"] {
+    background: LinkText;
+  }
+
+  .iq-track {
+    outline: 1px solid CanvasText;
+  }
 }
 
 .iq-fine {
@@ -707,7 +745,7 @@
   white-space: normal;
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .iq-quote-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -749,8 +787,9 @@
   display: grid;
   gap: var(--c97-sp-1);
 }
+/* Desktop Safari ignores a select's minimum height once it has a border of its own. */
 .iq-channel select {
-  min-height: 44px;
+  height: max(44px, 2.75rem);
   max-width: 100%;
   color: var(--iq-ink);
   background: var(--iq-paper);

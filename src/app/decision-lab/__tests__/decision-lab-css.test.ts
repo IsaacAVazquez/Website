@@ -13,13 +13,13 @@ describe("decision-lab.css", () => {
 
   // One column would otherwise give the matrix the page's whole width.
   it("holds the matrix to its desktop width while the worksheet is one column", () => {
-    expect(css).toMatch(/@media screen and \(max-width: 959px\) \{\s*\.dl-figure \{\s*max-inline-size: 30rem;/);
+    expect(css).toMatch(/@media screen and \(max-width: 59.9375em\) \{\s*\.dl-figure \{\s*max-inline-size: 30rem;/);
   });
 
   // The left column just past the two-column breakpoint is as narrow as a phone.
   it("stacks the ledger's bar under its row on a phone and in the narrowest two-column layout", () => {
     expect(css).toMatch(
-      /@media screen and \(max-width: 479px\), screen and \(min-width: 960px\) and \(max-width: 1039px\) \{\s*\.dl-contribution \{/
+      /@media screen and \(max-width: 29.9375em\), screen and \(min-width: 60em\) and \(max-width: 64.9375em\) \{\s*\.dl-contribution \{/
     );
   });
 });

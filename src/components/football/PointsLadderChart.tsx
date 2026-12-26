@@ -67,6 +67,20 @@ function zoneLineLabel(afterPosition: number, clubCount: number, short: boolean)
 }
 
 /**
+ * Firefox doesn't scroll to a focused SVG group, so the mark's label, which is
+ * its first rectangle, asks for it. Nothing moves while the whole label shows
+ * clear of the sticky toolbar, or on a press, where the page would slide out
+ * from under the pointer.
+ */
+function scrollToFocusedMark(mark: SVGGElement) {
+  const label = mark.querySelector("rect");
+  if (!label || !mark.matches(":focus-visible")) return;
+  const { left, top, bottom } = label.getBoundingClientRect();
+  const shows = (y: number) => mark.contains(document.elementFromPoint?.(left + 1, y));
+  if (!shows(top + 1) || !shows(bottom - 1)) label.scrollIntoView?.({ block: "nearest" });
+}
+
+/**
  * The page's signature, shared by Premier League Pulse and La Liga Pulse: a
  * vertical points axis with every club placed by its points total, so the
  * gaps to the title race, the European lines, and the drop read as real
@@ -175,6 +189,7 @@ export function PointsLadder({ clubs, selectedId, onSelect, title }: PointsLadde
                 tabIndex={0}
                 aria-label={`${club.label} ${mark.points} ${mark.points === 1 ? "point" : "points"}, show details`}
                 onClick={() => onSelect(mark.id)}
+                onFocus={(event) => scrollToFocusedMark(event.currentTarget)}
                 onKeyDown={(event) => handleMarkKeyDown(event, mark.id)}
                 style={{ cursor: "pointer" }}
               >

@@ -2,7 +2,7 @@
 
 Current high-level data flow reference.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -45,7 +45,7 @@ Main pieces:
 - route shell: `src/app/investments/investments-client.tsx`
 - local portfolio state: `src/hooks/useInvestments.ts`
 - research section fetching: `src/hooks/useStockData.ts`, which reads `/data/investments/{SYMBOL}/snapshot.json` in the browser through `getClientInvestmentSnapshot` in `src/lib/investmentsClientData.ts`
-- `/investments/before-you-buy` compares purchases in the browser from the same per-symbol snapshots and reads the holdings `/investments` saved without writing them (`docs/BEFORE_YOU_BUY.md`)
+- `/investments/before-you-buy` compares purchases in the browser from each symbol's `prices.json` and reads the holdings `/investments` saved without writing them (`docs/BEFORE_YOU_BUY.md`)
 - the index is read on the server by `src/app/investments/page.tsx` (`getInvestmentsIndex`, with `public/data/investments/index.json` as the fallback import); there is no `/api/investments/index` route
 - API routes:
   - `/api/investments/quotes`, which fetches live Finnhub quotes at request time (it needs `FINNHUB_API_KEY`) for symbols on the allowlist in `public/data/investments/index.json`

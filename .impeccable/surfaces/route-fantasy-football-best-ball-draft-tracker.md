@@ -7,7 +7,9 @@ related_targets: ["src/app/fantasy-football/best-ball/draft-tracker/page.tsx"]
 
 # /fantasy-football/best-ball/draft-tracker surface brief
 
-This brief was opened by the December 10, 2026 design audit, and it holds only that audit's record so far. Nothing on this page has been settled as cut or not to be restored.
+Updated on 2026-12-24 by the fixes from the December 23, 2026 site audit. A control that takes keyboard focus stops clear of the scorebug, and below 1200px clear of the bottom bar as well. On a screen under 480px tall only those two stay pinned, and the board bar scrolls with the page. From 496px wide the scorebug takes one row there, so a 667x375 phone keeps three whole rows of the list where it had two.
+
+This brief was opened by the December 10, 2026 design audit, and apart from the note above it holds only that audit's record. Nothing on this page has been settled as cut or not to be restored.
 
 ## Design audit, 2026-12-10
 

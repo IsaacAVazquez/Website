@@ -10,6 +10,11 @@ describe("before-you-buy.css", () => {
     expect(css).toMatch(/\.byb-portfolio \.byb-scroll \{ max-block-size: 22rem;/);
   });
 
+  // The Remove buttons end on the table's right edge, and the ring is 5px wide.
+  it("leaves the editor's scroller room for a focus ring", () => {
+    expect(css).toMatch(/\.byb-portfolio \.byb-scroll \{[^}]*padding-inline-end: 5px; margin-inline-end: -5px;/);
+  });
+
   // StockSearch wraps its list in a paper surface, which would otherwise put
   // Catalog 97's paper colours inside this route.
   it("hands the portalled suggestion list the route palette in both themes", () => {

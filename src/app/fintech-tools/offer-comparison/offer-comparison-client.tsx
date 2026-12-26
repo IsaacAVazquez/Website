@@ -4,7 +4,9 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { trackToolAction } from "@/lib/analytics";
 import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
 import { useLocalStoragePersistenceStatus, useLocalStorageString } from "@/hooks/useLocalStorageString";
+import { isSecondPress } from "@/lib/doublePress";
 import { formatCurrency } from "@/lib/retirement/format";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import {
   CLOSE_SHARE,
   MAX_OFFERS,
@@ -17,6 +19,7 @@ import {
   createBlankOffer,
   createDefaultOffers,
   decodeOffers,
+  offerLabel,
   type Offer,
   type OfferComparisonResult,
   type OfferYear,
@@ -102,7 +105,8 @@ function NumberField({ label, value, min, max, step, prefix, suffix, onChange }:
         <input
           id={id}
           type="number"
-          inputMode="decimal"
+          // An iPhone's decimal keypad has no minus key, so a field that takes a negative asks for none.
+          inputMode={min < 0 ? undefined : "decimal"}
           min={min}
           max={max}
           step={step}
@@ -170,9 +174,13 @@ function OfferInputs({
           onChange={(event) => onChange({ name: event.target.value })}
         />
         {canRemove ? (
-          <button type="button" className="ofr-text-btn" aria-label={`Remove ${label}`} onClick={onRemove}>
-            Remove
-          </button>
+          <ConfirmRemove
+            name={label}
+            keepLabel="Cancel"
+            className="ofr-text-btn"
+            row=".ofr-offer"
+            onConfirm={onRemove}
+          />
         ) : null}
       </div>
       <NumberField label="Base salary" prefix="$" step={5000} {...num("baseSalary")} />
@@ -246,24 +254,31 @@ export function OfferComparisonClient() {
                   className="ofr-text-btn"
                   onClick={() => {
                     focusOffer.current = offers.length;
-                    update("add_offer", (current) => [...current, createBlankOffer(current.length)]);
+                    update("add_offer", (current) => {
+                      // Removing an earlier offer leaves its letter free, so the next letter can be the one still in use.
+                      const taken = current.map((_, index) => offerLabel(current, index));
+                      let letter = current.length;
+                      while (taken.includes(createBlankOffer(letter).name)) letter = (letter + 1) % MAX_OFFERS;
+                      return [...current, createBlankOffer(letter)];
+                    });
                   }}
                 >
                   Add an offer
                 </button>
               ) : null}
-              {/* Reset asks first, as the budget planner's Reset month does. One button asks
-                  and then confirms, so focus stays on it, and Cancel hands focus back. */}
+              {/* Reset asks first, as the budget planner's Reset month does. Asking moves focus
+                  to Cancel, so a second Enter can't confirm, and Cancel hands it back. */}
               <button
                 ref={resetButtonRef}
                 type="button"
                 className="ofr-text-btn"
-                onClick={() => {
-                  if (confirmReset) {
+                onClick={(event) => {
+                  if (!confirmReset) setConfirmReset(true);
+                  else if (!isSecondPress(event)) {
                     update("reset", () => createDefaultOffers());
                     setResetKey((key) => key + 1);
+                    setConfirmReset(false);
                   }
-                  setConfirmReset(!confirmReset);
                 }}
               >
                 {confirmReset ? "Reset to the example offers?" : "Reset"}
@@ -271,8 +286,11 @@ export function OfferComparisonClient() {
               {confirmReset ? (
                 <button
                   type="button"
+                  autoFocus
                   className="ofr-text-btn"
-                  onClick={() => {
+                  onClick={(event) => {
+                    // The second half of a double click on Reset lands here once the question is up.
+                    if (isSecondPress(event)) return;
                     setConfirmReset(false);
                     resetButtonRef.current?.focus();
                   }}

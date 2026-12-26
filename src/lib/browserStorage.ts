@@ -62,10 +62,16 @@ function handleStorageEvent(event: StorageEvent): void {
   notify(event.key);
 }
 
+/** A page that Back restores from memory missed the saves other tabs made while it was away. */
+function handlePageShow(event: PageTransitionEvent): void {
+  if (event.persisted) Array.from(listenersByKey.keys()).forEach(emitBrowserStorageChange);
+}
+
 function ensureStorageListener(): void {
   if (storageListenerBound || typeof window === "undefined") return;
   storageListenerBound = true;
   window.addEventListener("storage", handleStorageEvent);
+  window.addEventListener("pageshow", handlePageShow);
 }
 
 /** Read a raw string, falling back to the latest in-memory value on failure. */
@@ -229,6 +235,7 @@ export function resetBrowserStorageMemory(): void {
   listenersByKey.clear();
   if (storageListenerBound && typeof window !== "undefined") {
     window.removeEventListener("storage", handleStorageEvent);
+    window.removeEventListener("pageshow", handlePageShow);
   }
   storageListenerBound = false;
 }

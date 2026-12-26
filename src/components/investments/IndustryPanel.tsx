@@ -5,6 +5,7 @@ import { TerminalPanel } from "./TerminalPanel";
 import { useStockData } from "@/hooks/useStockData";
 import {
   formatComparisonMetricValue,
+  hasBetterSide,
   isLowerBetterMetric,
 } from "@/lib/investmentFormatting";
 import type { IndustryData } from "@/types/investment";
@@ -32,25 +33,38 @@ function extractRows(raw: unknown): Row[] {
 
 function Indicator({ metric, value, avg }: { metric: string; value: number | undefined; avg: number | undefined }) {
   if (value === undefined || avg === undefined || isNaN(value) || isNaN(avg)) return null;
-  const pct = avg !== 0 ? ((value - avg) / Math.abs(avg)) * 100 : 0;
+  const comparable = avg !== 0 && hasBetterSide(metric, value, avg);
+  const diff = comparable ? value - avg : 0;
   // Whether sitting above the industry average is favorable depends on the
   // metric: a high P/E reads expensive, a high ROE or margin reads strong.
-  const favorable = isLowerBetterMetric(metric) ? pct < 0 : pct > 0;
+  const favorable =
+    diff === 0
+      ? null
+      : isLowerBetterMetric(metric)
+        ? diff < 0
+        : diff > 0;
   const tone =
-    pct === 0
+    favorable === null
       ? "bg-[var(--c97-panel)] text-[var(--c97-ink-2)]"
       : favorable
         ? "bg-[color-mix(in_srgb,var(--c97-positive)_12%,var(--c97-panel))] text-[color-mix(in_srgb,var(--c97-positive)_70%,var(--c97-ink))]"
         : "bg-[color-mix(in_srgb,var(--c97-negative)_11%,var(--c97-panel))] text-[color-mix(in_srgb,var(--c97-negative)_70%,var(--c97-ink))]";
-  const sign = pct > 0 ? "+" : pct < 0 ? "−" : "";
+  const sign = diff > 0 ? "+" : diff < 0 ? "−" : "";
   return (
     <span
       className={`inline-flex items-center text-xs font-medium py-0.5 ${tone}`}
       style={{ marginLeft: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-0)" }}
     >
-      {sign}{Math.abs(pct).toFixed(1)}% vs industry
+      {!comparable
+        ? "Not comparable"
+        : avg > 0
+          ? `${sign}${Math.abs((diff / avg) * 100).toFixed(1)}% vs industry`
+          : // A percent of an average below zero says nothing, so only the side is named.
+            diff === 0
+            ? "Matches industry"
+            : `${diff > 0 ? "Above" : "Below"} industry`}
       {/* The verdict was colour alone; the text only says the direction. */}
-      {pct !== 0 ? <span className="sr-only">{favorable ? ", favorable" : ", unfavorable"}</span> : null}
+      {favorable !== null ? <span className="sr-only">{favorable ? ", favorable" : ", unfavorable"}</span> : null}
     </span>
   );
 }
@@ -83,16 +97,16 @@ export function IndustryPanel({ symbol }: Props) {
           <table className="w-full text-sm min-w-[400px]" aria-label="Industry comparison table">
             <thead>
               <tr className="border-b border-[var(--c97-rule)]">
-                <th className="text-left text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>Metric</th>
-                <th className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>This stock</th>
-                <th className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>Industry avg</th>
-                <th className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>vs Avg</th>
+                <th scope="col" className="text-left text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>Metric</th>
+                <th scope="col" className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>This stock</th>
+                <th scope="col" className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>Industry avg</th>
+                <th scope="col" className="text-right text-[var(--c97-label)] font-medium" style={{ paddingBlock: "var(--c97-sp-1)" }}>vs Avg</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row, i) => (
                 <tr key={i} className="border-b border-[var(--c97-rule)] last:border-0 hover:bg-[var(--c97-panel)] transition-colors">
-                  <td className="text-[var(--c97-ink-2)]" style={{ paddingBlock: "var(--c97-sp-1)" }}>{row.metric}</td>
+                  <th scope="row" className="text-left font-normal text-[var(--c97-ink-2)]" style={{ paddingBlock: "var(--c97-sp-1)" }}>{row.metric}</th>
                   <td className="text-right font-medium text-[var(--c97-ink)]" style={{ paddingBlock: "var(--c97-sp-1)" }}>
                     {formatComparisonMetricValue(row.metric, row.value)}
                   </td>

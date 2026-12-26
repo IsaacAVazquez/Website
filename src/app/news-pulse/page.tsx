@@ -8,7 +8,7 @@ export const metadata = constructMetadata({
   description:
     "A live news analytics dashboard aggregating RSS feeds from 6 major outlets, with coverage patterns, trending topics, and lightweight sentiment analysis.",
   canonicalUrl: "/news-pulse",
-  dateModified: "2026-11-03",
+  dateModified: "2026-12-25",
   image: "/news-pulse/opengraph-image",
 });
 
@@ -44,7 +44,7 @@ export default async function NewsPulsePage({ searchParams }: NewsPulsePageProps
             "Live news media analytics dashboard aggregating RSS feeds from major outlets with coverage pattern visualization, topic extraction, and sentiment analysis.",
           url: "https://isaacvazquez.com/news-pulse",
           image: "https://isaacvazquez.com/news-pulse/opengraph-image",
-          dateModified: "2026-11-03",
+          dateModified: "2026-12-25",
           applicationCategory: "NewsApplication",
           programmingLanguage: ["TypeScript", "Next.js"],
           author: "Isaac Vazquez",

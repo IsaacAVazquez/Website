@@ -30,7 +30,31 @@ const SPACE = {
 };
 const ACCENT = "var(--c97-accent)";
 // investments.module.css doubles the chart type at this width.
-const PHONE_TYPE = "(max-width: 639px)";
+const PHONE_TYPE = "(max-width: 39.9375em)";
+
+const PERCENTILES = [
+  ["p10", "10th percentile"],
+  ["p25", "25th percentile"],
+  ["p50", "Median"],
+  ["p75", "75th percentile"],
+  ["p90", "90th percentile"],
+] as const;
+
+/** The drawing in words, for its name. The table after it has every year. */
+function chartName({ input, monteCarlo }: RetirementResult): string {
+  const plan = `Projected portfolio balance from age ${input.currentAge} to ${input.horizonAge}, today's dollars.`;
+  const first = monteCarlo.bands[0];
+  const last = monteCarlo.bands[monteCarlo.bands.length - 1];
+  if (!first) return plan;
+  const change = last.p50 - first.p50;
+  const moved = change === 0 ? "no change" : `${change > 0 ? "up" : "down"} ${formatCompactCurrency(Math.abs(change))}`;
+  return (
+    `${plan} The median is ${formatCompactCurrency(first.p50)} at the end of the first year, ` +
+    `${formatCompactCurrency(monteCarlo.balanceAtRetirement.p50)} at retirement, ` +
+    `and ${formatCompactCurrency(last.p50)} at the end, ${moved} from the first year. ` +
+    `At ${last.age} the 10th to 90th percentile range is ${formatCompactCurrency(last.p10)} to ${formatCompactCurrency(last.p90)}.`
+  );
+}
 
 /**
  * Balance over time with a shaded 10th–90th percentile confidence band and a
@@ -163,6 +187,17 @@ export function RetirementProjectionChart({ result }: Props) {
 
       g.append("path").datum(bands).attr("d", outerArea).attr("fill", ACCENT).attr("opacity", 0.12);
       g.append("path").datum(bands).attr("d", innerArea).attr("fill", ACCENT).attr("opacity", 0.2);
+      // The outer tint is about 1.2 to 1 on the sheet, so a line marks both of its
+      // edges. They are paths of their own, since the tint's opacity covers its
+      // whole path, and they are thinner than the median.
+      for (const edge of [outerArea.lineY1(), outerArea.lineY0()]) {
+        g.append("path")
+          .datum(bands)
+          .attr("d", edge)
+          .attr("fill", "none")
+          .attr("stroke", ACCENT)
+          .attr("stroke-width", 1.75);
+      }
 
       // Median line.
       const median = line<(typeof bands)[number]>()
@@ -211,15 +246,20 @@ export function RetirementProjectionChart({ result }: Props) {
     return () => phoneType.removeEventListener("change", draw);
   }, [bands, result.input.retirementAge]);
 
-  const summary = `Projected portfolio balance from age ${result.input.currentAge} to ${result.input.horizonAge}, today's dollars. Median at retirement ${formatCompactCurrency(result.monteCarlo.balanceAtRetirement.p50)}, with a 10th–90th percentile range.`;
-
   return (
     <figure className="invest-retire-chart" aria-label="Projected balance over time">
       <figcaption className="invest-retire-chart-cap">
         Projected balance by age · today&apos;s dollars
         <span className="invest-retire-chart-legend">
-          <span className="invest-retire-legend-band" /> 10–90th percentile
-          <span className="invest-retire-legend-line" /> median
+          <span>
+            <span className="invest-retire-legend-band" /> 10–90th percentile
+          </span>
+          <span>
+            <span className="invest-retire-legend-band is-inner" /> 25–75th
+          </span>
+          <span>
+            <span className="invest-retire-legend-line" /> median
+          </span>
         </span>
       </figcaption>
       <svg
@@ -227,9 +267,33 @@ export function RetirementProjectionChart({ result }: Props) {
         viewBox={`0 0 ${W} ${SPACE.top + PLOT_H + SPACE.bottom}`}
         preserveAspectRatio="xMidYMid meet"
         role="img"
-        aria-label={summary}
+        aria-label={chartName(result)}
         style={{ width: "100%", height: "auto" }}
       />
+      {/* A table keeps its full size under this class, so the class is on a wrapper. */}
+      <div className="sr-only">
+        <table>
+          <caption>Projected balance at the end of each year, in today&apos;s dollars</caption>
+          <thead>
+            <tr>
+              <th scope="col">Age</th>
+              {PERCENTILES.map(([key, label]) => (
+                <th key={key} scope="col">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {bands.map((band) => (
+              <tr key={band.age}>
+                <th scope="row">{band.age}</th>
+                {PERCENTILES.map(([key]) => (
+                  <td key={key}>{formatCompactCurrency(band[key])}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

@@ -94,6 +94,7 @@
 }
 
 .frm-disclosure {
+  max-inline-size: 72ch;
   font-size: 0.8125rem;
   color: var(--frm-ink-2);
 }
@@ -282,7 +283,7 @@
 /* Under md the sheet prints four columns in a 334px measure, so its cells take
  * the smaller inline step. Two classes, so the rule outranks `.c97-table td`
  * whichever stylesheet loads first. */
-@media print, screen and (max-width: 767px) {
+@media print, screen and (max-width: 47.9375em) {
   .c97-table.frm-spec :is(th, td) {
     padding-inline: var(--c97-sp-1);
   }
@@ -337,7 +338,8 @@
   min-inline-size: 0;
   min-block-size: 44px;
   padding: var(--c97-sp-1);
-  border: 1px solid var(--frm-rule-strong);
+  /* An empty field has only its edge to show where it is, so the edge clears 3:1. */
+  border: 1px solid var(--frm-ink-2);
   border-radius: 0;
   background: var(--frm-bg);
   color: var(--frm-ink);
@@ -345,6 +347,11 @@
   font-size: 1rem;
   font-weight: 400;
   caret-color: var(--frm-ink);
+}
+
+/* Desktop Safari ignores a select's minimum height once it has a border of its own. */
+.frm-workload-field select {
+  block-size: max(44px, 2.75rem);
 }
 
 .frm-workload-field input[aria-invalid="true"] {
@@ -473,6 +480,11 @@
   font-weight: 700;
 }
 
+/* The line under the list repeats a saved name, which can be one long word. */
+.frm-workload-saved p {
+  overflow-wrap: anywhere;
+}
+
 .frm-workload-save-form,
 .frm-workload-actions {
   display: flex;
@@ -498,7 +510,7 @@
   cursor: pointer;
 }
 
-.frm-workload-button:disabled {
+.frm-workload-button[aria-disabled="true"] {
   border: 1px dashed var(--frm-ink-2);
   background: transparent;
   color: var(--frm-ink-2);
@@ -506,7 +518,7 @@
 }
 
 .frm-workload-link:hover,
-.frm-workload-button:not(:disabled):hover {
+.frm-workload-button:not([aria-disabled="true"]):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -536,12 +548,7 @@
   outline-offset: 3px;
 }
 
-.frm-workload ::selection {
-  background: var(--frm-ink);
-  color: var(--frm-bg);
-}
-
-@media (max-width: 600px) {
+@media screen and (max-width: 37.5em) {
   .frm-workload-fields {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -99,6 +99,30 @@ describe("DraftPickGrid", () => {
     expect(screen.getByText("Slot 3 is yours")).toBeInTheDocument();
   });
 
+  it("names its scroll box and gives it a Tab stop only while it scrolls", () => {
+    const wide = jest.spyOn(Element.prototype, "scrollWidth", "get").mockReturnValue(0);
+    const grid = (
+      <DraftPickGrid
+        picks={picks([1, 2, 3, 4, 4])}
+        totalTeams={4}
+        userTeam={3}
+        rounds={3}
+        slotForPick={snake(4)}
+        currentPick={6}
+        currentRound={2}
+        isComplete={false}
+      />
+    );
+    const { container, unmount } = render(grid);
+    expect(container.querySelector(".ffb-gridwrap")).not.toHaveAttribute("tabindex");
+    unmount();
+
+    wide.mockReturnValue(500);
+    render(grid);
+    expect(screen.getByRole("region", { name: /\(scrolls sideways\)$/ })).toHaveAttribute("tabindex", "0");
+    wide.mockRestore();
+  });
+
   it("lays every round of a linear draft out left to right", () => {
     const { container } = render(
       <DraftPickGrid
@@ -349,16 +373,17 @@ describe("DraftScorebug", () => {
 });
 
 describe("DraftLastPicks", () => {
-  it("makes each sticker the button that undoes back to its pick", () => {
+  it("makes each sticker the button that undoes back to its pick, named from its printed words on", () => {
     const onUndoToPick = jest.fn();
     render(<DraftLastPicks picks={picks([1, 2, 3]).reverse()} userTeam={3} onUndoToPick={onUndoToPick} />);
 
     expect(screen.getByRole("heading", { level: 3, name: "Last picks" })).toBeInTheDocument();
     expect(screen.getByText("Select one to undo back to it")).toBeInTheDocument();
-    const mine = screen.getByRole("button", { name: "Undo back to pick 3 (Josh Allen)" });
+    const mine = screen.getByRole("button", { name: /, undo back to pick 3 \(Josh Allen\)$/ });
     expect(mine).toHaveClass("ffb-sticker", "ffb-pos-qb", "ffb-is-mine");
     expect(mine).toHaveTextContent("#3 · You");
-    fireEvent.click(screen.getByRole("button", { name: "Undo back to pick 2 (Bijan Robinson)" }));
+    expect(mine.getAttribute("aria-label")?.startsWith(`${mine.textContent},`)).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: /, undo back to pick 2 \(Bijan Robinson\)$/ }));
     expect(onUndoToPick).toHaveBeenCalledWith(2);
   });
 
@@ -495,7 +520,7 @@ describe("DraftLastPicks edges", () => {
     expect(items[2]).toHaveStyle({ visibility: "hidden" });
   });
 
-  it("lets a keyboard into a list of plain stickers, named by its heading, and leaves a list of buttons alone", () => {
+  it("lets a keyboard into a list of plain stickers, named by its heading, and keeps it out of a list of buttons", () => {
     const { unmount } = render(<DraftLastPicks picks={picks([1, 2]).reverse()} userTeam={1} heading="Since your last pick" />);
     const plain = screen.getByRole("list", { name: "Since your last pick" });
     expect(plain).toHaveAttribute("tabindex", "0");
@@ -503,7 +528,8 @@ describe("DraftLastPicks edges", () => {
 
     render(<DraftLastPicks picks={picks([1, 2]).reverse()} userTeam={1} onUndoToPick={jest.fn()} />);
     const buttons = screen.getByRole("list");
-    expect(buttons).not.toHaveAttribute("tabindex");
+    // Firefox stops on any box that scrolls unless it is told not to.
+    expect(buttons).toHaveAttribute("tabindex", "-1");
     expect(buttons).not.toHaveAttribute("aria-labelledby");
   });
 

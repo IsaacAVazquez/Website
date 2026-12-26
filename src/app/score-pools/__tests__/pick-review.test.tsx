@@ -23,7 +23,7 @@ it("prints the saved review stamps as dates with the year, not raw ISO strings",
     review,
   };
 
-  const { container } = render(<PickReview pool={pool} league={snapshot} />);
+  const { container } = render(<PickReview pool={pool} league={snapshot} kept />);
 
   const text = container.textContent ?? "";
   expect(text).toContain(

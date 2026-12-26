@@ -538,7 +538,6 @@ export function generateItemListSchema(data: {
     name: string;
     url: string;
     description?: string;
-    image?: string;
     position?: number;
   }>;
 }) {
@@ -555,7 +554,6 @@ export function generateItemListSchema(data: {
       name: item.name,
       url: item.url,
       ...(item.description && { description: item.description }),
-      ...(item.image && { image: item.image }),
     })),
   };
 }

@@ -15,7 +15,7 @@
 .ffb-rm-allpick {
   padding-block: 5px;
   border-top: 1px solid var(--ffb-rule);
-  font-size: 13px;
+  font-size: 0.8125rem;
   line-height: 1.4;
 }
 .ffb-rm-allpick-num { font-weight: 700; }

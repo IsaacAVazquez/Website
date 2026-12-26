@@ -34,6 +34,8 @@ export function formatPercent(n: number | undefined): string {
   return `${sign}${Math.abs(n).toFixed(2)}%`;
 }
 
+const PRICE_MULTIPLE = /p\/e|p\/s|p\/b|peg/i;
+
 /**
  * Whether a lower value is the favorable side for an industry-comparison
  * metric. Valuation multiples (P/E, P/S, P/B, PEG) and discount/risk rates
@@ -41,7 +43,17 @@ export function formatPercent(n: number | undefined): string {
  * "higher is better".
  */
 export function isLowerBetterMetric(label: string): boolean {
-  return /p\/e|p\/s|p\/b|peg|wacc|beta/i.test(label);
+  return PRICE_MULTIPLE.test(label) || /wacc|beta/i.test(label);
+}
+
+/**
+ * Whether one of two figures can be called the better one. A P/E, P/S, P/B,
+ * PEG, or ROE at or below zero usually means a loss, or more owed than owned,
+ * so the lower multiple there isn't the cheaper stock, and a company with a
+ * negative ROE can still be a profitable one.
+ */
+export function hasBetterSide(label: string, a: number, b: number): boolean {
+  return !(PRICE_MULTIPLE.test(label) || /\broe\b/i.test(label)) || (a > 0 && b > 0);
 }
 
 /** Whether an industry-comparison metric is expressed in percentage units. */

@@ -89,6 +89,96 @@ describe("ApplicationEditDialog", () => {
     );
   });
 
+  it("says a rationale needs a fit score, since saving drops one without it", () => {
+    render(<ApplicationEditDialog isOpen application={null} onClose={jest.fn()} onSave={jest.fn()} />);
+    const status = screen.getAllByRole("status").at(-1);
+    expect(status).toBeEmptyDOMElement();
+
+    fireEvent.change(screen.getByLabelText("Fit rationale"), { target: { value: "Strong match." } });
+    expect(status).toHaveTextContent("Add a fit score to keep this rationale");
+    fireEvent.change(screen.getByLabelText("Fit score (0 to 100)"), { target: { value: "88" } });
+    expect(status).toBeEmptyDOMElement();
+  });
+
+  it("holds a save over an address or a folder it can't read, and says so only once the field is left", () => {
+    const onSave = jest.fn(() => true);
+    render(<ApplicationEditDialog isOpen application={null} onClose={jest.fn()} onSave={onSave} />);
+    const statuses = screen.getAllByRole("status");
+    const type = (label: string, value: string) =>
+      fireEvent.change(screen.getByLabelText(label), { target: { value } });
+    const save = () => fireEvent.click(screen.getByRole("button", { name: "Save application" }));
+    type("Company", "Acme");
+    type("Role", "Analyst");
+
+    [
+      { label: "Application URL", bad: "see the email", says: "isn’t a web address", good: "jobs.example.com/role" },
+      { label: "Source URL", bad: "a friend", says: "isn’t a web address", good: "https://example.com/post" },
+      { label: "Materials folder", bad: "/Users/me/roles", says: "must look like private/job-search/roles/acme", good: "private/acme" },
+    ].forEach(({ label, bad, says, good }, index) => {
+      const field = screen.getByLabelText(label);
+      type(label, bad);
+      expect(statuses[index]).toBeEmptyDOMElement();
+      fireEvent.blur(field);
+      expect(statuses[index]).toHaveTextContent(`${label} ${says}`);
+      type(label, bad.slice(0, -1));
+      expect(statuses[index]).toBeEmptyDOMElement();
+
+      save();
+      expect(onSave).not.toHaveBeenCalled();
+      expect(field).toHaveFocus();
+      expect(field).toHaveValue(bad.slice(0, -1));
+      expect(field).toHaveAccessibleDescription(`${label} ${says}`);
+      type(label, good);
+    });
+
+    // The press leaves focus in the field, so a problem that takes a line can't move Save out from under it.
+    expect(fireEvent.mouseDown(screen.getByRole("button", { name: "Save application" }))).toBe(false);
+    save();
+    expect(onSave).toHaveBeenCalledWith(
+      expect.objectContaining({
+        applyUrl: "jobs.example.com/role",
+        sourceUrl: "https://example.com/post",
+        materialsDir: "private/acme",
+      }),
+      null
+    );
+  });
+
+  it("closes for a press on the backdrop, and not for a drag out of a field that ends there", () => {
+    const onClose = jest.fn();
+    render(<ApplicationEditDialog isOpen application={null} onClose={onClose} onSave={jest.fn()} />);
+    const backdrop = screen.getByRole("presentation");
+    fireEvent.mouseDown(screen.getByLabelText("Notes"));
+    fireEvent.click(backdrop);
+    expect(onClose).not.toHaveBeenCalled();
+    fireEvent.mouseDown(backdrop);
+    fireEvent.click(backdrop);
+    expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps what was typed when the application is gone, and saves it as a new one", () => {
+    const application = buildApplication();
+    const onSave = jest.fn().mockReturnValueOnce(false).mockReturnValue(true);
+    render(<ApplicationEditDialog isOpen application={application} onClose={jest.fn()} onSave={onSave} />);
+    fireEvent.change(screen.getByLabelText("Notes"), { target: { value: "Call back Friday." } });
+    const typed = expect.objectContaining({ companyName: "Stripe", notes: "Call back Friday." });
+    const save = screen.getByRole("button", { name: "Save application" });
+
+    fireEvent.click(save);
+    expect(onSave).toHaveBeenLastCalledWith(typed, application);
+    const message = screen.getByRole("alert");
+    expect(message).toHaveTextContent(/^This application is no longer in the pipeline/);
+    expect(message).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "Add application" })).toBeVisible();
+    expect(screen.getByLabelText("Notes")).toHaveValue("Call back Friday.");
+
+    // The second half of a double click doesn't add what the first half just said is gone.
+    fireEvent.click(save, { detail: 2 });
+    expect(onSave).toHaveBeenCalledTimes(1);
+    fireEvent.click(save);
+    expect(onSave).toHaveBeenLastCalledWith(typed, null);
+  });
+
   it("opens enabled when seeded with a populated application", () => {
     const application = buildApplication();
     const onSave = jest.fn();

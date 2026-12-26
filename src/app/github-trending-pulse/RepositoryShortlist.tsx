@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type MouseEvent } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { focusNeighbour } from "@/components/ui/ConfirmRemove";
 import type { GitHubTrendingClientRepository } from "@/types/githubTrending";
 import type { PersistenceStatus } from "@/lib/browserStorage";
 
@@ -18,6 +20,11 @@ export function RepositoryShortlist({
   persistence: PersistenceStatus;
 }) {
   const [comparison, setComparison] = useState<number[] | null>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  function remove(event: MouseEvent<HTMLButtonElement>, id: number) {
+    focusNeighbour(event.currentTarget.closest("li"), headingRef.current);
+    onRemove(id);
+  }
   const saved = repositories.filter((repo) => ids.includes(repo.id));
   const missing = ids.filter(
     (id) => !repositories.some((repo) => repo.id === id),
@@ -29,10 +36,10 @@ export function RepositoryShortlist({
   const compared = saved.filter((repo) => selected.includes(repo.id));
   return (
     <section className="gt-shortlist" aria-labelledby="gt-shortlist-title">
-      <h2 id="gt-shortlist-title">Your repository shortlist</h2>
+      <h2 id="gt-shortlist-title" ref={headingRef} tabIndex={-1}>Your repository shortlist</h2>
       <p className="gt-muted">
-        Save repositories from the table, then compare up to four. Your
-        shortlist stays in this browser.
+        Save repositories from the table, then compare up to four.
+        {persistence === "memory-only" ? null : " Your shortlist stays in this browser."}
       </p>
       {ids.length === 0 ? (
         <p>No repositories saved yet.</p>
@@ -63,7 +70,7 @@ export function RepositoryShortlist({
                   type="button"
                   className="gt-link"
                   aria-label={`Remove saved ${repo.fullName}`}
-                  onClick={() => onRemove(repo.id)}
+                  onClick={(event) => remove(event, repo.id)}
                 >
                   Remove
                 </button>
@@ -78,7 +85,7 @@ export function RepositoryShortlist({
                 type="button"
                 className="gt-link"
                 aria-label={`Remove saved repository ${id}`}
-                onClick={() => onRemove(id)}
+                onClick={(event) => remove(event, id)}
               >
                 Remove it
               </button>
@@ -134,12 +141,7 @@ export function RepositoryShortlist({
           </p>
         </>
       )}
-      {persistence === "memory-only" && (
-        <p role="status" className="gt-muted">
-          Shortlist changes last only while this tab is open because browser
-          storage is unavailable.
-        </p>
-      )}
+      <StorageNotice status={persistence} className="gt-muted" />
     </section>
   );
 }

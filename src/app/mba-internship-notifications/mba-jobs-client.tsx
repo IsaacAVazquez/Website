@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
 } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -52,8 +53,13 @@ import {
 import { getPostedAtTime, normalizeMBAJobText } from "@/lib/mba-job-matching";
 import { useMBAApplications, useMBAJobCandidates } from "@/hooks/useMBAApplications";
 import { useMBAJobs } from "@/hooks/useMBAJobs";
+import { mergeTyping } from "@/hooks/useSharedForm";
 import { useClientNow } from "@/hooks/useClientNow";
+import { useStatusLine } from "@/hooks/useStatusLine";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { DATE_TIME_FORMATTER, formatStableDateTime, toLocalDateKey as getTodayDateKey } from "@/lib/date-formatters";
+import { isSecondPress } from "@/lib/doublePress";
 import { downloadFile as downloadTextFile } from "@/lib/downloadFile";
 import { MBA_COMPANIES, MBA_COMPANY_MAP } from "@/constants/mba-companies";
 import {
@@ -97,10 +103,9 @@ import {
 import CandidatesView from "./candidates-view";
 import UpcomingInterviews from "./UpcomingInterviews";
 import ApplicationHistory from "./ApplicationHistory";
+import { cardDomId, focusAddedCard, keepCardFocus, passFocus } from "./card-focus";
 import dynamic from "next/dynamic";
-import {
-  type ApplicationFormState,
-} from "./application-form";
+import { getApplicationFormState, type ApplicationFormState } from "./application-form";
 import "./mba-jobs.css";
 
 // Interaction-gated dialogs are code-split so their chunks load only when a
@@ -218,6 +223,11 @@ function sortApplicationsByFit(applications: MBATrackedApplication[]): MBATracke
 
 function FitTag({ score, scoredAt }: { score: number; scoredAt: string }) {
   return <ColorTag accent="var(--c97-accent)" label={`Fit ${score}`} title={`Scored ${scoredAt}`} />;
+}
+
+/** For an application the browser refused to save, so nothing on its card reads as kept. */
+function NotSavedTag() {
+  return <ColorTag accent="var(--c97-warning)" label="Not saved" />;
 }
 
 /** A small colour swatch plus a label printed in ink, never in the accent itself. */
@@ -523,14 +533,12 @@ function CardActionLink({
   ariaLabel,
   variant = "secondary",
   trailingIcon = false,
-  onClick,
 }: {
   href: string;
   label: string;
   ariaLabel: string;
   variant?: "primary" | "secondary";
   trailingIcon?: boolean;
-  onClick?: () => void;
 }) {
   return (
     <a
@@ -538,7 +546,6 @@ function CardActionLink({
       target="_blank"
       rel="noopener noreferrer"
       className={variant === "primary" ? "c97-btn" : "c97-btn-ghost"}
-      onClick={onClick}
       aria-label={ariaLabel}
     >
       <span>{label}</span>
@@ -552,6 +559,7 @@ function JobCard({
   job,
   isNew,
   application,
+  isUnsaved,
   onMarkSeen,
   onTrack,
   onMarkApplied,
@@ -562,6 +570,8 @@ function JobCard({
   job: MBAJob;
   isNew: boolean;
   application: MBATrackedApplication | undefined;
+  /** The browser refused to save the application, so a reload loses the change. */
+  isUnsaved: boolean;
   onMarkSeen: () => void;
   onTrack: () => void;
   onMarkApplied: () => void;
@@ -574,9 +584,21 @@ function JobCard({
     [currentState.q.trim(), job.title, job.companyName].filter(Boolean).join(" ")
   )}`;
   const relativePostedAt = timeAgo(job.postedAt, now);
+  const trackLabel = !application ? "Track" : isUnsaved ? "Kept until reload" : "Tracked";
 
   return (
-    <article className="mba-job" onMouseEnter={onMarkSeen} onFocus={onMarkSeen}>
+    // A tap marks the role with its click. Any sooner and the New tag goes mid-tap, the card
+    // closes up, and the tap lands on another button.
+    <article
+      className="mba-job"
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") onMarkSeen();
+      }}
+      onFocus={(event) => {
+        if (event.target.matches(":focus-visible")) onMarkSeen();
+      }}
+      onClick={onMarkSeen}
+    >
       <div className="mba-job-head">
         <CompanyAvatar company={company} />
         <div className="mba-job-id">
@@ -585,7 +607,7 @@ function JobCard({
             {job.department ? ` · ${job.department}` : ""}
             {job.sourceName ? ` · via ${job.sourceName}` : ""}
           </p>
-          <h3 className="mba-job-title">{job.title}</h3>
+          <h3 className="mba-job-title" tabIndex={-1}>{job.title}</h3>
           <p className="mba-job-meta">
             {relativePostedAt ? (
               <>
@@ -606,7 +628,10 @@ function JobCard({
 
       <div data-testid={`job-card-${job.id}-chips`} className="mba-tags flex-wrap">
         {isNew && <NewBadge />}
-        {application && <ApplicationStatusChip status={application.status} />}
+        {application && !(isUnsaved && application.status === "saved") && (
+          <ApplicationStatusChip status={application.status} />
+        )}
+        {isUnsaved && <NotSavedTag />}
         {application?.fit && (
           <FitTag score={application.fit.score} scoredAt={application.fit.scoredAt} />
         )}
@@ -638,22 +663,16 @@ function JobCard({
       <div className="mba-actions">
         <button
           type="button"
-          onClick={() => {
-            onTrack();
-            onMarkSeen();
-          }}
+          onClick={onTrack}
           className="c97-btn-ghost"
-          aria-label={`${application ? "Tracked" : "Track"} ${job.title} at ${job.companyName}`}
+          aria-label={`${trackLabel} ${job.title} at ${job.companyName}`}
         >
           <Save className="h-3.5 w-3.5" aria-hidden="true" />
-          {application ? "Tracked" : "Track"}
+          {trackLabel}
         </button>
         <button
           type="button"
-          onClick={() => {
-            onMarkApplied();
-            onMarkSeen();
-          }}
+          onClick={onMarkApplied}
           className="c97-btn-ghost"
           aria-label={`Mark applied, ${job.title} at ${job.companyName}`}
         >
@@ -675,7 +694,6 @@ function JobCard({
           href={linkedinUrl}
           label="LinkedIn search"
           ariaLabel={`LinkedIn search for ${job.title} at ${job.companyName}`}
-          onClick={onMarkSeen}
         />
         <CardActionLink
           href={job.applyUrl}
@@ -683,7 +701,6 @@ function JobCard({
           ariaLabel={`Apply now, ${job.title} at ${job.companyName}`}
           variant="primary"
           trailingIcon
-          onClick={onMarkSeen}
         />
       </div>
     </article>
@@ -766,9 +783,9 @@ function ManualChecks({
 
 function JobGridSkeleton() {
   return (
-    <div className="mba-jobs" role="status" aria-live="polite" aria-label="Loading jobs">
+    <div className="mba-jobs" aria-hidden="true">
       {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="mba-job" aria-hidden="true">
+        <div key={i} className="mba-job">
           <div className="mba-job-head">
             <span className="c97-skeleton" style={{ height: 36, width: 36 }} />
             <div style={{ display: "grid", gap: "var(--c97-sp-1)", flex: 1 }}>
@@ -899,11 +916,22 @@ function CompanyFilterStrip({
 
       {isExpanded && (
         <div id="tracked-companies-controls">
+          {/* aria-disabled and not disabled, as on Refresh, so the one just pressed keeps its focus. */}
           <div className="mba-wrap-row">
-            <button type="button" onClick={onSelectAll} disabled={allOn} className="c97-btn-ghost">
+            <button
+              type="button"
+              onClick={allOn ? undefined : onSelectAll}
+              aria-disabled={allOn || undefined}
+              className="c97-btn-ghost"
+            >
               All on
             </button>
-            <button type="button" onClick={onClearAll} disabled={allOff} className="c97-btn-ghost">
+            <button
+              type="button"
+              onClick={allOff ? undefined : onClearAll}
+              aria-disabled={allOff || undefined}
+              className="c97-btn-ghost"
+            >
               All off
             </button>
           </div>
@@ -1086,10 +1114,17 @@ function AttentionRow({
 }: {
   item: MBAAttentionItem;
   onEdit: (application: MBATrackedApplication) => void;
-  onMarkApplied: (id: string) => void;
-  onClearFollowUp: (id: string) => void;
+  onMarkApplied: (application: MBATrackedApplication) => void;
+  onClearFollowUp: (application: MBATrackedApplication) => void;
 }) {
   const { application } = item;
+  // Both of the row's own actions take it off the list, and the next row slides in under the pointer.
+  const leaveList =
+    (act: (application: MBATrackedApplication) => void) => (event: MouseEvent<HTMLButtonElement>) => {
+      if (isSecondPress(event)) return;
+      passFocus(event.currentTarget.closest("li"), document.getElementById("mba-attention-heading"));
+      act(application);
+    };
   const accent = ATTENTION_KIND_ACCENTS[item.kind];
   const isFollowUp = isFollowUpAttention(item.kind);
   const Icon = isFollowUp ? Clock : CalendarClock;
@@ -1101,25 +1136,17 @@ function AttentionRow({
         <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: accent }} aria-hidden="true" />
         {describeAttentionItem(item)}
       </p>
-      <p className="mba-job-company">
+      <p className="mba-job-company" tabIndex={-1}>
         <strong>{application.jobSnapshot.companyName}</strong> · {application.jobSnapshot.title}
       </p>
       <div className="mba-wrap-row">
         {isFollowUp ? (
-          <button
-            type="button"
-            onClick={() => onClearFollowUp(application.id)}
-            className="c97-btn-ghost"
-          >
+          <button type="button" onClick={leaveList(onClearFollowUp)} className="c97-btn-ghost">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
             Mark done
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={() => onMarkApplied(application.id)}
-            className="c97-btn-ghost"
-          >
+          <button type="button" onClick={leaveList(onMarkApplied)} className="c97-btn-ghost">
             <BriefcaseBusiness className="h-3.5 w-3.5" aria-hidden="true" />
             Mark applied
           </button>
@@ -1152,12 +1179,12 @@ function NeedsAttentionPanel({
   /** Null on the server and during hydration, before the saved applications are read. */
   todayKey: string | null;
   onEdit: (application: MBATrackedApplication) => void;
-  onMarkApplied: (id: string) => void;
-  onClearFollowUp: (id: string) => void;
+  onMarkApplied: (application: MBATrackedApplication) => void;
+  onClearFollowUp: (application: MBATrackedApplication) => void;
 }) {
   return (
     <section className="mba-rail-section" aria-labelledby="mba-attention-heading">
-      <h3 id="mba-attention-heading" className="mba-h3">
+      <h3 id="mba-attention-heading" className="mba-h3" tabIndex={-1}>
         What to chase today.
       </h3>
       {!todayKey ? (
@@ -1188,6 +1215,7 @@ function NeedsAttentionPanel({
 
 function ApplicationCard({
   application,
+  isUnsaved,
   onStatusChange,
   onPriorityChange,
   onEdit,
@@ -1195,6 +1223,7 @@ function ApplicationCard({
   onRemove,
 }: {
   application: MBATrackedApplication;
+  isUnsaved: boolean;
   onStatusChange: (status: MBAApplicationStatus) => void;
   onPriorityChange: (priority: MBAApplicationPriority) => void;
   onEdit: () => void;
@@ -1203,9 +1232,7 @@ function ApplicationCard({
 }) {
   const followUpIsDue =
     application.followUpDate !== null && application.followUpDate <= getTodayDateKey();
-  // Delete is permanent (localStorage, no undo), so it takes a second click.
-  const [confirmingDelete, setConfirmingDelete] = useState(false);
-  const [copiedPath, setCopiedPath] = useState(false);
+  const [copyLabel, setCopyLabel] = useState("Copy path");
   const rounds = application.interviewRounds ?? [];
   const facts = application.facts ?? [];
   // A hand-added application can leave either one blank.
@@ -1213,17 +1240,18 @@ function ApplicationCard({
     .filter(Boolean)
     .join(" · ");
   return (
-    <article className="mba-card">
+    <article id={cardDomId(application.id)} className="mba-card">
       <p className="mba-job-company">
         <strong>{application.jobSnapshot.companyName}</strong>
       </p>
-      <h3 className="mba-job-title">{application.jobSnapshot.title}</h3>
+      <h3 className="mba-job-title" tabIndex={-1}>{application.jobSnapshot.title}</h3>
       {departmentAndLocation && <p className="mba-job-meta">{departmentAndLocation}</p>}
       {application.appliedVia && (
         <p className="mba-job-meta">Applied via {application.appliedVia}</p>
       )}
       {/* The column head already names the status, so the card carries the rest. */}
       <div className="mba-tags flex-wrap">
+        {isUnsaved && <NotSavedTag />}
         <ApplicationPriorityChip priority={application.priority} />
         {application.fit && (
           <FitTag score={application.fit.score} scoredAt={application.fit.scoredAt} />
@@ -1272,13 +1300,16 @@ function ApplicationCard({
           <button
             type="button"
             className="c97-btn-ghost"
-            onClick={() => {
-              const dir = application.materialsDir;
-              if (!dir || !navigator.clipboard) return;
-              void navigator.clipboard.writeText(dir).then(() => setCopiedPath(true));
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(application.materialsDir ?? "");
+                setCopyLabel("Copied");
+              } catch {
+                setCopyLabel("Couldn't copy");
+              }
             }}
           >
-            {copiedPath ? "Copied" : "Copy path"}
+            {copyLabel}
           </button>
         </p>
       )}
@@ -1328,16 +1359,8 @@ function ApplicationCard({
           <button
             type="button"
             onClick={(event) => {
-              // The card leaves the board, so focus goes to the next card's status select in this
-              // column, else the previous card's, else the board itself.
-              const card = event.currentTarget.closest(".mba-card");
-              const neighbour = [card?.nextElementSibling, card?.previousElementSibling].find((el) =>
-                el?.matches(".mba-card")
-              );
-              const next = neighbour?.querySelector("select");
-              const board = card?.closest<HTMLElement>(".mba-board");
-              onArchive();
-              requestAnimationFrame(() => (next?.isConnected ? next : board)?.focus());
+              // The next card slides in under the pointer, and a second press isn't meant for it.
+              if (!isSecondPress(event)) onArchive();
             }}
             className="c97-btn-ghost"
             aria-label={`Archive ${application.jobSnapshot.title}`}
@@ -1345,28 +1368,18 @@ function ApplicationCard({
             Archive
           </button>
         )}
-        <button
-          type="button"
-          onClick={() => (confirmingDelete ? onRemove() : setConfirmingDelete(true))}
+        <ConfirmRemove
+          name={application.jobSnapshot.title}
+          label="Delete"
+          icon={
+            <>
+              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+              Delete
+            </>
+          }
           className="c97-btn-ghost"
-          style={confirmingDelete ? { color: "var(--c97-negative)" } : undefined}
-          aria-label={`${confirmingDelete ? "Confirm delete" : "Delete"} ${application.jobSnapshot.title}`}
-        >
-          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {confirmingDelete ? "Confirm delete" : "Delete"}
-        </button>
-        {confirmingDelete && (
-          <button
-            type="button"
-            onClick={(event) => {
-              setConfirmingDelete(false);
-              (event.currentTarget.previousElementSibling as HTMLElement | null)?.focus();
-            }}
-            className="c97-btn-ghost"
-          >
-            Keep it
-          </button>
-        )}
+          onConfirm={onRemove}
+        />
       </div>
     </article>
   );
@@ -1374,6 +1387,7 @@ function ApplicationCard({
 
 function ApplicationPipeline({
   applications,
+  unsavedIds,
   insights,
   attentionItems,
   todayKey,
@@ -1389,6 +1403,7 @@ function ApplicationPipeline({
   onImport,
 }: {
   applications: MBATrackedApplication[];
+  unsavedIds: ReadonlySet<string>;
   insights: MBAApplicationInsights;
   attentionItems: MBAAttentionItem[];
   todayKey: string | null;
@@ -1409,7 +1424,7 @@ function ApplicationPipeline({
   // One limit per status column, so "Show more" on one column leaves the rest
   // at their first page.
   const [columnLimits, setColumnLimits] = useState<Partial<Record<MBAApplicationStatus, number>>>({});
-  const [importMessage, setImportMessage] = useState<string | null>(null);
+  const [message, say] = useStatusLine();
   const importInputRef = useRef<HTMLInputElement | null>(null);
 
   const filteredApplications = useMemo(() => {
@@ -1433,18 +1448,23 @@ function ApplicationPipeline({
     });
   }, [filteredApplications, sortByFit, statusFilter]);
 
+  function moveApplication({ id, jobSnapshot }: MBATrackedApplication, status: MBAApplicationStatus) {
+    onStatusChange(id, status);
+    say(`Moved ${jobSnapshot.companyName} to ${MBA_APPLICATION_STATUS_LABELS[status]}.`);
+  }
+
   async function handleImportFile(file: File | undefined) {
     if (!file) return;
     try {
       const content = await file.text();
       const result = onImport(content);
-      setImportMessage(
+      say(
         result.imported > 0
           ? `Imported ${countOf(result.imported, "application")}. ${result.total} total now.`
           : "No valid applications were found in that file."
       );
     } catch {
-      setImportMessage("Could not read that import file.");
+      say("Could not read that import file.");
     } finally {
       if (importInputRef.current) importInputRef.current.value = "";
     }
@@ -1520,11 +1540,9 @@ function ApplicationPipeline({
         </div>
       </div>
 
-      {importMessage && (
-        <p className="mba-count-line" role="status">
-          {importMessage}
-        </p>
-      )}
+      <p className="mba-count-line" role="status">
+        {message}
+      </p>
 
       <div className="mba-pipeline-layout">
         <aside className="mba-rail" aria-label="Pipeline to-do">
@@ -1533,12 +1551,15 @@ function ApplicationPipeline({
             items={attentionItems}
             todayKey={todayKey}
             onEdit={onEdit}
-            onMarkApplied={(id) => onStatusChange(id, "applied")}
-            onClearFollowUp={onClearFollowUp}
+            onMarkApplied={(application) => moveApplication(application, "applied")}
+            onClearFollowUp={({ id, jobSnapshot }) => {
+              onClearFollowUp(id);
+              say(`Marked the ${jobSnapshot.companyName} follow-up done.`);
+            }}
           />
         </aside>
 
-        <div className="mba-board-wrap">
+        <div className="mba-board-wrap" tabIndex={-1}>
           {applications.length > 0 && <PipelineSignature insights={insights} />}
           {applications.length === 0 ? (
             <p className="mba-empty">
@@ -1567,13 +1588,22 @@ function ApplicationPipeline({
                         <ApplicationCard
                           key={application.id}
                           application={application}
-                          onStatusChange={(nextStatus) => onStatusChange(application.id, nextStatus)}
+                          isUnsaved={unsavedIds.has(application.id)}
+                          onStatusChange={(nextStatus) =>
+                            keepCardFocus(application.id, () => moveApplication(application, nextStatus))
+                          }
                           onPriorityChange={(nextPriority) =>
                             onPriorityChange(application.id, nextPriority)
                           }
                           onEdit={() => onEdit(application)}
-                          onArchive={() => onArchive(application.id)}
-                          onRemove={() => onRemove(application.id)}
+                          onArchive={() => {
+                            keepCardFocus(application.id, () => onArchive(application.id));
+                            say(`Archived the ${application.jobSnapshot.companyName} application.`);
+                          }}
+                          onRemove={() => {
+                            keepCardFocus(application.id, () => onRemove(application.id));
+                            say(`Deleted the ${application.jobSnapshot.companyName} application.`);
+                          }}
                         />
                       ))
                     )}
@@ -1581,12 +1611,15 @@ function ApplicationPipeline({
                       <button
                         type="button"
                         className="c97-btn-ghost"
-                        onClick={() =>
+                        onClick={(event) => {
+                          if (columnLimit + PIPELINE_COLUMN_PAGE_SIZE >= statusApplications.length) {
+                            focusAddedCard(event.currentTarget.parentElement, columnLimit);
+                          }
                           setColumnLimits((limits) => ({
                             ...limits,
-                            [status]: (limits[status] ?? PIPELINE_COLUMN_PAGE_SIZE) + PIPELINE_COLUMN_PAGE_SIZE,
-                          }))
-                        }
+                            [status]: columnLimit + PIPELINE_COLUMN_PAGE_SIZE,
+                          }));
+                        }}
                       >
                         Show more ({columnLimit} of {statusApplications.length}{" "}
                         {MBA_APPLICATION_STATUS_LABELS[status].toLowerCase()})
@@ -1632,6 +1665,8 @@ export function MBAJobsClient({
   const deferredLocation = useDeferredValue(uiState.location);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const locationInputRef = useRef<HTMLInputElement | null>(null);
+  const refreshButtonRef = useRef<HTMLButtonElement | null>(null);
+  const rolesHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   // Every href pushed from here since the last back or forward step. The local
   // state already holds whatever one of them carries, and an older one landing
@@ -1671,6 +1706,7 @@ export function MBAJobsClient({
     seenIds,
     watchedCompanyIds,
     notificationPermission,
+    storageStatus: feedStorageStatus,
     newJobCount,
     markJobSeen,
     markAllSeen,
@@ -1688,6 +1724,8 @@ export function MBAJobsClient({
     useState<MBATrackedApplication | null>(null);
   const {
     applications,
+    unsavedIds,
+    storageStatus,
     getApplicationForJob,
     trackJob,
     addManualApplication,
@@ -1847,6 +1885,24 @@ export function MBAJobsClient({
   // feed size comes from the server's own count of the full list.
   const liveRoleCount = hasFetched ? jobs.length : initialJobCount ?? jobs.length;
   const countsReady = !isLoading && hasFetched;
+  // A search over the server's first page has only covered part of the feed, and says so.
+  const countLine = countsReady
+    ? `${countOf(displayJobs.length, "matching role")}${
+        uiState.external === "on" ? `, ${countOf(externalLeadCount, "external lead")}` : ""
+      }`
+    : isLoading || !activeFilters
+      ? ""
+      : !error
+        ? "Still loading the full list"
+        : keptJobs
+          ? "Only part of the list loaded"
+          : "";
+  // The location row counts roles, so it waits for the full list too.
+  const locationCountNote = hasFetched
+    ? `${countOf(matchingRoleCount, "role")} before location filtering`
+    : error
+      ? "Only part of the list loaded, so no counts here"
+      : "Still loading the full list, so no counts yet";
   // Boards that failed by name. A feed-level error (no board behind it) is the
   // page's error state instead, so it never prints as an empty name here.
   const failedBoards = fetchErrors.map((item) => item.companyName).filter(Boolean);
@@ -1858,16 +1914,24 @@ export function MBAJobsClient({
     setApplicationDialogOpen(true);
   }
 
+  /** False when the application is gone, so the dialog stays open and keeps what was typed. */
   function handleSaveApplication(
-    form: ApplicationFormState,
+    typed: ApplicationFormState,
     application: MBATrackedApplication | null
-  ) {
+  ): boolean {
+    // Another tab can have saved the application since the dialog opened, so only what was changed here is written.
+    const latest = applications.find(({ id }) => id === application?.id) ?? application;
+    const form = mergeTyping(
+      { draft: typed, opened: getApplicationFormState(application) },
+      getApplicationFormState(latest)
+    );
     const followUpDate = form.followUpDate.trim() || null;
     const deadline = form.deadline.trim() || null;
     const now = new Date().toISOString();
-    const scoreText = form.fitScore.trim();
+    // A rationale typed here keeps the score it was typed beside, when another tab has cleared the fit since.
+    const scoreText = form.fitScore.trim() || (form.fitRationale.trim() && typed.fitScore.trim());
     const rationale = form.fitRationale.trim();
-    const existingFit = application?.fit ?? null;
+    const existingFit = latest?.fit ?? null;
     // An unchanged score and rationale keep the skill's scoredAt; an unreadable score keeps the old fit.
     const fit = !scoreText
       ? null
@@ -1878,25 +1942,29 @@ export function MBAJobsClient({
     const materialsDir = form.materialsDir.trim() || null;
 
     if (application) {
-      updateApplication(application.id, {
-        status: form.status,
-        priority: form.priority,
-        notes: form.notes,
-        contact: form.contact,
-        sourceUrl: form.sourceUrl,
-        followUpDate,
-        deadline,
-        fit,
-        appliedVia,
-        materialsDir,
-        jobSnapshot: {
-          companyName: form.companyName,
-          title: form.title,
-          location: form.location,
-          department: form.department,
-          applyUrl: form.applyUrl,
-        },
-      });
+      // A new status or date can take the button that opened the dialog off the page.
+      const saved = keepCardFocus(application.id, () =>
+        updateApplication(application.id, {
+          status: form.status,
+          priority: form.priority,
+          notes: form.notes,
+          contact: form.contact,
+          sourceUrl: form.sourceUrl,
+          followUpDate,
+          deadline,
+          fit,
+          appliedVia,
+          materialsDir,
+          jobSnapshot: {
+            companyName: form.companyName,
+            title: form.title,
+            location: form.location,
+            department: form.department,
+            applyUrl: form.applyUrl,
+          },
+        })
+      );
+      if (!saved) return false;
     } else {
       addManualApplication({
         companyName: form.companyName,
@@ -1915,10 +1983,13 @@ export function MBAJobsClient({
         appliedVia,
         materialsDir,
       });
+      // The card that opened the dialog is gone, so the board takes the focus.
+      if (editingApplication) keepCardFocus(editingApplication.id, () => {});
     }
 
     setApplicationDialogOpen(false);
     setEditingApplication(null);
+    return true;
   }
 
   function handleTrackJob(job: MBAJob, status: MBAApplicationStatus = "saved") {
@@ -1987,8 +2058,18 @@ export function MBAJobsClient({
                 <span className="mba-stat-value">{isLoading ? "—" : formatCount(liveRoleCount)}</span>
                 <span className="mba-stat-label">Live roles tracked</span>
               </p>
-              <p className="mba-stat-label">{refreshLabel}</p>
-              <button type="button" onClick={refresh} disabled={isLoading} className="c97-btn-ghost">
+              {/* The one voice for a refresh. It says it is running and how it ended, on every view. */}
+              <p className="mba-stat-label" role="status">{refreshLabel}</p>
+              {/* aria-disabled and not disabled, which would drop the focus of whoever pressed it. */}
+              <button
+                ref={refreshButtonRef}
+                type="button"
+                onClick={() => {
+                  if (!isLoading) refresh();
+                }}
+                aria-disabled={isLoading || undefined}
+                className="c97-btn-ghost"
+              >
                 <RefreshCcw
                   className={`h-4 w-4 ${isLoading ? "motion-safe:animate-spin" : ""}`}
                   aria-hidden="true"
@@ -2002,20 +2083,31 @@ export function MBAJobsClient({
               {countsReady && newJobCount > 0 && (
                 <>
                   <p className="mba-stat-label">{formatCount(newJobCount)} new since last visit</p>
-                  <button type="button" onClick={markAllSeen} className="c97-btn-ghost">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      markAllSeen();
+                      // This button goes with the count, so focus moves to the one beside it.
+                      refreshButtonRef.current?.focus();
+                    }}
+                    className="c97-btn-ghost"
+                  >
                     Mark all seen
                   </button>
                 </>
               )}
             </div>
           </div>
-          {privateSync && view === "applications" && (
-            <p className="mba-small" role="status">
-              {privateSync.error
-                ? `The private sync hit a problem. ${privateSync.error}`
-                : privateSync.lastSyncedAt
-                  ? `Synced with private/job-search/pipeline.json, last sync ${formatFetchedAt(new Date(privateSync.lastSyncedAt))}.`
-                  : "Syncing with private/job-search/pipeline.json, no pull has finished yet."}
+          {/* This line and the two notices under it are in the page before their words, so a change is read out. */}
+          {privateSync && (
+            <p className="mba-small mba-live" role="status">
+              {view !== "applications"
+                ? ""
+                : privateSync.error
+                  ? `The private sync hit a problem. ${privateSync.error}`
+                  : privateSync.lastSyncedAt
+                    ? `Synced with private/job-search/pipeline.json, last sync ${formatFetchedAt(new Date(privateSync.lastSyncedAt))}.`
+                    : "Syncing with private/job-search/pipeline.json, no pull has finished yet."}
             </p>
           )}
         </header>
@@ -2023,21 +2115,27 @@ export function MBAJobsClient({
         {/* Under the title bar on every view, so the live-roles count above it
             carries its context on the pipeline too, where source health no
             longer prints. */}
-        {failedBoards.length > 0 && !isLoading && (
-          <p className="mba-notice" role="status">
-            <span className="mba-notice-tag">Partial results.</span>
-            <span>
-              Some companies could not be reached: {failedBoards.join(", ")}. Results shown and the
-              live-roles count are partial.
-            </span>
-          </p>
-        )}
+        <div className="mba-live" role="status">
+          {failedBoards.length > 0 && !isLoading && (
+            <p className="mba-notice">
+              <span className="mba-notice-tag">Partial results.</span>
+              <span>
+                Some companies could not be reached: {failedBoards.join(", ")}. Results shown and the
+                live-roles count are partial.
+              </span>
+            </p>
+          )}
+        </div>
 
-        {view === "candidates" && candidates.error && (
-          <p className="mba-notice" role="status">
-            <span className="mba-notice-tag">Not saved.</span>
-            <span>The candidates save hit a problem. {candidates.error}</span>
-          </p>
+        {candidates.enabled && (
+          <div className="mba-live" role="status">
+            {view === "candidates" && candidates.error && (
+              <p className="mba-notice">
+                <span className="mba-notice-tag">Not saved.</span>
+                <span>The candidates save hit a problem. {candidates.error}</span>
+              </p>
+            )}
+          </div>
         )}
 
         {view === "candidates" ? (
@@ -2056,6 +2154,7 @@ export function MBAJobsClient({
         ) : view === "applications" ? (
           <ApplicationPipeline
             applications={applications}
+            unsavedIds={unsavedIds}
             insights={applicationInsights}
             attentionItems={attentionItems}
             todayKey={now === null ? null : applicationTodayKey}
@@ -2131,7 +2230,14 @@ export function MBAJobsClient({
                   {activeFilters && (
                     <button
                       type="button"
-                      onClick={() => updateRouteState(DEFAULT_MBA_JOBS_STATE)}
+                      onClick={(event) => {
+                        // This button goes with the filters, so its focus moves to the sort beside it.
+                        // A tap on an iPhone gives it none, and focus there would open the picker.
+                        if (document.activeElement === event.currentTarget) {
+                          event.currentTarget.parentElement?.querySelector("select")?.focus();
+                        }
+                        updateRouteState(DEFAULT_MBA_JOBS_STATE);
+                      }}
                       className="c97-btn-ghost"
                     >
                       Clear filters
@@ -2165,7 +2271,7 @@ export function MBAJobsClient({
                     <p className="mba-refine-label">
                       Location
                       <span className="mba-small">
-                        {countOf(matchingRoleCount, "role")} before location filtering
+                        {locationCountNote}
                       </span>
                     </p>
                     <div className="mba-pills" role="group" aria-label="Suggested locations">
@@ -2183,7 +2289,8 @@ export function MBAJobsClient({
                           aria-pressed={normalizedLocationFilter === option.normalizedValue}
                           onClick={() => updateRouteState({ location: option.label })}
                         >
-                          {option.label} · {option.count}
+                          {option.label}
+                          {hasFetched && ` · ${option.count}`}
                         </button>
                       ))}
                     </div>
@@ -2256,15 +2363,12 @@ export function MBAJobsClient({
               </div>
 
               <div className="mba-results-head">
-                <h2 id="mba-live-roles-heading" className="mba-h2">
+                <h2 ref={rolesHeadingRef} id="mba-live-roles-heading" className="mba-h2" tabIndex={-1}>
                   Live roles
                 </h2>
-                {countsReady && (
-                  <p className="mba-count-line" role="status" aria-live="polite" aria-atomic="true">
-                    {countOf(displayJobs.length, "matching role")}
-                    {uiState.external === "on" ? `, ${countOf(externalLeadCount, "external lead")}` : ""}
-                  </p>
-                )}
+                <p className="mba-count-line" role="status">
+                  {countLine}
+                </p>
                 {activeFilters && (
                   <div className="mba-tags flex-wrap">
                     {uiState.q.trim() && (
@@ -2299,11 +2403,19 @@ export function MBAJobsClient({
               </div>
 
               {!isLoading && error && (
-                <div className="mba-empty" role="alert">
+                <div className="mba-empty">
                   <strong>{keptJobs ? "Could not refresh jobs." : "Could not load jobs."}</strong>
                   <span>{error}</span>
                   <div>
-                    <button type="button" onClick={refresh} className="c97-btn-ghost">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        // This box goes while the list loads, so focus moves to the list's heading.
+                        rolesHeadingRef.current?.focus({ preventScroll: true });
+                        refresh();
+                      }}
+                      className="c97-btn-ghost"
+                    >
                       <RefreshCcw className="h-4 w-4" aria-hidden="true" />
                       Try again
                     </button>
@@ -2314,9 +2426,25 @@ export function MBAJobsClient({
                 <JobGridSkeleton />
               ) : error && !keptJobs ? null : displayJobs.length === 0 ? (
                 <p className="mba-empty">
-                  <strong>No roles found right now.</strong>
-                  No tracked postings matched the current search, location, or role filters. Try
-                  broadening the role family, switching role type, or clearing the filters.
+                  {hasFetched ? (
+                    <>
+                      <strong>No roles found right now.</strong>
+                      No tracked postings matched the current search, location, or role filters. Try
+                      broadening the role family, switching role type, or clearing the filters.
+                    </>
+                  ) : error ? (
+                    <>
+                      <strong>No match in the roles that loaded.</strong>
+                      The full list could not be loaded, so a match may be missing. Try again above to
+                      load the rest.
+                    </>
+                  ) : (
+                    <>
+                      <strong>No match yet.</strong>
+                      None of the roles here so far match this search, location, or role filters, and
+                      the rest of the list is still loading.
+                    </>
+                  )}
                 </p>
               ) : (
                 <div className="mba-jobs" data-testid="live-jobs-grid">
@@ -2328,6 +2456,7 @@ export function MBAJobsClient({
                         job={job}
                         isNew={!seenIds.has(job.id)}
                         application={application}
+                        isUnsaved={application !== undefined && unsavedIds.has(application.id)}
                         onMarkSeen={() => markJobSeen(job.id)}
                         onTrack={() => handleTrackJob(job)}
                         onMarkApplied={() => handleTrackJob(job, "applied")}
@@ -2349,7 +2478,12 @@ export function MBAJobsClient({
                     <button
                       type="button"
                       className="c97-btn"
-                      onClick={() => setVisibleJobCount((n) => n + JOB_PAGE_SIZE)}
+                      onClick={(event) => {
+                        if (visibleJobs.length + JOB_PAGE_SIZE >= displayJobs.length) {
+                          focusAddedCard(event.currentTarget.closest("section"), visibleJobs.length);
+                        }
+                        setVisibleJobCount((n) => n + JOB_PAGE_SIZE);
+                      }}
                     >
                       Show more ({formatCount(visibleJobs.length)} of {formatCount(displayJobs.length)} shown)
                     </button>
@@ -2398,6 +2532,9 @@ export function MBAJobsClient({
             </section>
           </>
         )}
+        <StorageNotice
+          status={storageStatus === "persistent" ? feedStorageStatus : storageStatus}
+        />
       </div>
     </div>
   );

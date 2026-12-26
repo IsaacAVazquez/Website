@@ -88,8 +88,8 @@ beforeEach(() => {
 describe("ComparisonTab", () => {
   it("offers the curated symbols from the index, defaulting to AAPL vs MSFT", async () => {
     await renderTab();
-    const a = screen.getByRole("combobox", { name: "Select first stock to compare" }) as HTMLSelectElement;
-    const b = screen.getByRole("combobox", { name: "Select second stock to compare" }) as HTMLSelectElement;
+    const a = screen.getByRole("combobox", { name: "Stock A" }) as HTMLSelectElement;
+    const b = screen.getByRole("combobox", { name: "Stock B" }) as HTMLSelectElement;
     expect(a.value).toBe("AAPL");
     expect(b.value).toBe("MSFT");
     expect(Array.from(a.options).map((o) => o.value)).toEqual(["AAPL", "MSFT", "V"]);
@@ -98,14 +98,14 @@ describe("ComparisonTab", () => {
   it("lists the index's symbols alphabetically rather than in its sector order", async () => {
     mockGetIndex.mockResolvedValue({ symbols: ["MSFT", "V", "AAPL"], failed: [], entries: [], lastUpdated: "" });
     await renderTab();
-    const a = screen.getByRole("combobox", { name: "Select first stock to compare" }) as HTMLSelectElement;
+    const a = screen.getByRole("combobox", { name: "Stock A" }) as HTMLSelectElement;
     expect(Array.from(a.options).map((o) => o.value)).toEqual(["AAPL", "MSFT", "V"]);
   });
 
   it("keeps the fallback list when the index fails to load", async () => {
     mockGetIndex.mockRejectedValue(new Error("offline"));
     await renderTab();
-    const a = screen.getByRole("combobox", { name: "Select first stock to compare" }) as HTMLSelectElement;
+    const a = screen.getByRole("combobox", { name: "Stock A" }) as HTMLSelectElement;
     expect(a.options.length).toBeGreaterThan(30);
     expect(Array.from(a.options).map((o) => o.value)).toContain("BRK-B");
   });
@@ -183,7 +183,7 @@ describe("ComparisonTab", () => {
     seed("V", { fundamentals: { data: { ttmPe: 31.2, psRatio: 15.2, pbRatio: 14.9, pegRatio: 2.4 } } });
     await renderTab();
 
-    fireEvent.change(screen.getByRole("combobox", { name: "Select second stock to compare" }), {
+    fireEvent.change(screen.getByRole("combobox", { name: "Stock B" }), {
       target: { value: "V" },
     });
     const table = screen.getByRole("table", { name: "Valuation comparison" });
@@ -216,7 +216,7 @@ describe("ComparisonTab", () => {
     expect(points[3].x).toBeCloseTo(-safety);
   });
 
-  it("averages a growth object and scores weak profitability low", async () => {
+  it("averages a growth object and leaves a negative ROE out of the profitability score", async () => {
     seed("AAPL", {
       ...apple,
       growth: { data: { revenue: 12, eps: 8 } },
@@ -228,8 +228,10 @@ describe("ComparisonTab", () => {
     const points = radarPoints(container);
     // Growth mean 10 is not above 10, so it scores 52.
     expect(points[1].x).toBeCloseTo(52);
-    // ROE −5 → 10, ROA 3 → 42, net margin 4 → 26.
-    expect(points[2].y).toBeCloseTo((10 + 42 + 26) / 3);
+    // ROA 3 → 42, net margin 4 → 26. The ROE is negative beside a profit, so it isn't scored or ranked.
+    expect(points[2].y).toBeCloseTo((42 + 26) / 2);
+    expect(tableRow("Profitability", "ROE")).toEqual(["ROE", "-5.00%", "30.00%"]);
+    expect(tableRow("Profitability", "ROA")).toEqual(["ROA", "3.00%", "15.00%(better)"]);
     // An object shape has no named rows, so the growth table stays empty for AAPL.
     expect(tableRow("Growth (YoY)", "Revenue YoY")).toEqual(["Revenue YoY", "—", "15.00%"]);
   });
@@ -246,7 +248,7 @@ describe("ComparisonTab", () => {
     seed("V", microsoft);
     seed("MSFT", microsoft);
     await renderTab();
-    fireEvent.change(screen.getByRole("combobox", { name: "Select first stock to compare" }), {
+    fireEvent.change(screen.getByRole("combobox", { name: "Stock A" }), {
       target: { value: "V" },
     });
     expect(tableRow("Valuation", "P/E (TTM)")).toEqual(["P/E (TTM)", "35.00", "35.00"]);

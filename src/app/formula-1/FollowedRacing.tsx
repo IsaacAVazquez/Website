@@ -1,11 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  FollowPicker,
-  ProjectWorkspace,
-  StorageNotice,
-} from "@/components/ProjectWorkspace";
+import { FollowPicker, ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { useClientNow } from "@/hooks/useClientNow";
 import { parseFollowedIds, toggleFollowedId } from "@/lib/personalFollowing";
@@ -71,7 +68,7 @@ export function FollowedRacing({
     <ProjectWorkspace
       id="followed-racing"
       title="My racing weekend"
-      description={`Follow drivers and constructors for ${summary.season}, then compare up to four across published Grand Prix results. Selections stay in this browser.`}
+      description={`Follow drivers and constructors for ${summary.season}, then compare up to four across published Grand Prix results.${followed.status === "memory-only" ? "" : " Selections stay in this browser."}`}
     >
       <FollowPicker
         label="Driver or constructor"

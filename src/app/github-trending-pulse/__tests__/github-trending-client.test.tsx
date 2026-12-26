@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import type {
   GitHubTrendingRepository,
   GitHubTrendingSegment,
@@ -86,6 +87,7 @@ const snapshot: GitHubTrendingSnapshot = {
 describe("GitHubTrendingClient", () => {
   beforeEach(() => {
     localStorage.clear();
+    resetBrowserStorageMemory();
     currentSearchParams = new URLSearchParams();
     mockPush.mockReset();
     mockReplace.mockReset();
@@ -103,7 +105,10 @@ describe("GitHubTrendingClient", () => {
 
   it("saves a repository, restores its comparison, and removes it", () => {
     const { unmount } = render(<GitHubTrendingClient initialState={DEFAULT_GITHUB_TRENDING_STATE} snapshot={snapshot} />);
+    const statuses = screen.getAllByRole("status");
+    for (const status of statuses) expect(status).toBeEmptyDOMElement();
     fireEvent.click(screen.getByRole("button", { name: "Save to shortlist openai/fixture" }));
+    expect(statuses).toContain(screen.getByText("Saved openai/fixture to your shortlist."));
     expect(screen.getByRole("button", { name: "Saved openai/fixture" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("region", { name: "Repository comparison (scrolls sideways)" })).toHaveTextContent("MIT");
     expect(screen.getByRole("region", { name: "Repository comparison (scrolls sideways)" })).toHaveTextContent("+120 over 7 days");
@@ -112,6 +117,28 @@ describe("GitHubTrendingClient", () => {
     expect(screen.getByRole("checkbox", { name: "Compare openai/fixture" })).toBeChecked();
     fireEvent.click(screen.getByRole("button", { name: "Remove saved openai/fixture" }));
     expect(screen.queryByRole("checkbox", { name: "Compare openai/fixture" })).not.toBeInTheDocument();
+    expect(screen.getByText("Removed openai/fixture from your shortlist.")).toHaveAttribute("role", "status");
+    // The pressed button went with its row.
+    expect(screen.getByRole("heading", { name: "Your repository shortlist" })).toHaveFocus();
+  });
+
+  it("says storage failed in a status element that was already on the page", () => {
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Full", "QuotaExceededError");
+    });
+    render(<GitHubTrendingClient initialState={DEFAULT_GITHUB_TRENDING_STATE} snapshot={snapshot} />);
+    const statuses = screen.getAllByRole("status");
+
+    fireEvent.click(screen.getByRole("button", { name: "Save to shortlist openai/fixture" }));
+    expect(statuses).toContain(screen.getByText(/Browser storage is unavailable/).parentElement);
+    jest.restoreAllMocks();
+  });
+
+  it("names each row and its link by the repository", () => {
+    render(<GitHubTrendingClient initialState={DEFAULT_GITHUB_TRENDING_STATE} snapshot={snapshot} />);
+
+    expect(screen.getByRole("rowheader", { name: "openai/fixture" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Repo openai/fixture" })).toHaveTextContent(/^Repo$/);
   });
 
   it("renders trend filters and navigates segment type, segment, and sort changes", () => {
@@ -212,7 +239,7 @@ describe("GitHubTrendingClient", () => {
     expect(within(detail).getByText("Stars").nextElementSibling).toHaveTextContent("1K");
     expect(within(detail).getByText("Language").nextElementSibling).toHaveTextContent("TypeScript");
     expect(within(detail).getByText("Pushed")).toBeInTheDocument();
-    expect(within(detail).getByRole("link", { name: "Repo" })).toHaveAttribute(
+    expect(within(detail).getByRole("link", { name: "Repo openai/fixture" })).toHaveAttribute(
       "href",
       "https://github.com/openai/fixture"
     );
@@ -279,8 +306,15 @@ describe("GitHubTrendingClient", () => {
     const table = screen.getByRole("region", { name: /repository table/i });
     expect(within(table).getAllByRole("row")).toHaveLength(26);
     fireEvent.click(screen.getByRole("button", { name: "Show all 30 repositories" }));
-    expect(within(table).getAllByRole("row")).toHaveLength(31);
+    const rows = within(table).getAllByRole("row");
+    expect(rows).toHaveLength(31);
     expect(screen.queryByRole("button", { name: /show all/i })).toBeNull();
+    // The button went with its press, so focus is on the first repository it added.
+    const added = within(rows[26]).getByRole("button", { expanded: false });
+    expect(added).toHaveFocus();
+    // An Enter still held from the button doesn't open it.
+    expect(fireEvent.keyDown(added, { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(added, { key: "Enter" })).toBe(true);
   });
 
   it("keeps the table open once a selected repository below the fold has opened it", () => {
@@ -338,7 +372,7 @@ describe("GitHubTrendingClient", () => {
       />
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent("1 segment is using earlier data.");
+    expect(screen.getByText("1 segment is using earlier data.")).toHaveAttribute("role", "status");
   });
 
   it("counts a segment with nothing to restore apart from the reused ones", () => {
@@ -356,9 +390,9 @@ describe("GitHubTrendingClient", () => {
       />
     );
 
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "1 segment is using earlier data and 1 is unavailable right now."
-    );
+    expect(
+      screen.getByText("1 segment is using earlier data and 1 is unavailable right now.")
+    ).toHaveAttribute("role", "status");
   });
 
   it("prints a lost week with a minus sign, and one word for a repository with no language", () => {

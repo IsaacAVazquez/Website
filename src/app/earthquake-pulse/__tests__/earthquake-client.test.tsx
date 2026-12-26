@@ -368,6 +368,38 @@ describe("EarthquakeClient", () => {
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
   });
 
+  it("asks before a saved place is removed, then says it went and keeps focus in the panel", async () => {
+    const place = { latitude: 19.72, longitude: -155.08, radiusKm: 100, minMagnitude: 2.5 };
+    window.localStorage.setItem(
+      "earthquake-saved-places-v1",
+      JSON.stringify([{ id: "place-hilo", name: "Hilo", ...place }, { id: "place-kona", name: "Kona", ...place }])
+    );
+    renderClient();
+    const places = within(document.getElementById("saved-places") as HTMLElement);
+    const saved = () => JSON.parse(window.localStorage.getItem("earthquake-saved-places-v1") ?? "[]").length;
+
+    fireEvent.click(await places.findByRole("button", { name: "Remove place Hilo" }));
+    expect(saved()).toBe(2);
+    expect(places.getByRole("button", { name: "Keep it" })).toHaveFocus();
+
+    // Picking another place drops the question about the first.
+    fireEvent.change(places.getByLabelText("Saved place"), { target: { value: "place-kona" } });
+    expect(places.queryByRole("button", { name: "Keep it" })).toBeNull();
+
+    fireEvent.click(places.getByRole("button", { name: "Remove place Kona" }));
+    fireEvent.click(places.getByRole("button", { name: "Confirm remove place Kona" }));
+    expect(saved()).toBe(1);
+    expect(places.getByText("Removed Kona.")).toHaveAttribute("role", "status");
+    expect(places.getByLabelText("Saved place")).toHaveFocus();
+
+    fireEvent.click(places.getByRole("button", { name: "Remove place Hilo" }));
+    fireEvent.click(places.getByRole("button", { name: "Confirm remove place Hilo" }));
+    expect(saved()).toBe(0);
+    expect(places.getByText("Removed Hilo.")).toBeInTheDocument();
+    expect(places.getByLabelText("Place name")).toHaveFocus();
+    window.localStorage.clear();
+  });
+
   it("moves focus to a quake's detail when it is picked from the saved places", async () => {
     window.localStorage.setItem(
       "earthquake-saved-places-v1",

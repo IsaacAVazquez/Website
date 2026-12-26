@@ -6,10 +6,12 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { SeasonalScopeNote } from "@/components/fantasy/SeasonalScopeNote";
 import { FantasyRouteHeader, FreshnessParts } from "@/components/fantasy/FantasyRouteHeader";
+import { RetryButton } from "@/components/RetryButton";
 import { useFantasySnapshot } from "@/hooks/useFantasySnapshot";
 import { useFantasyTradeCalculator } from "@/hooks/useFantasyTradeCalculator";
 import { useFantasyWeeklySnapshot } from "@/hooks/useFantasyWeeklySnapshot";
-import { FANTASY_SCORING_LABELS } from "@/lib/fantasy";
+import { isSecondPress } from "@/lib/doublePress";
+import { FANTASY_SCORING_LABELS, type FantasyRouteScoring } from "@/lib/fantasy";
 import {
   buildInSeasonTradeBoard,
   evaluateFantasyTrade,
@@ -97,9 +99,7 @@ function LeagueSettings({
   /**
    * Below 1200px the desk is one column and the settings lead it, so they open
    * on request and a one-line summary stands in for them. From 1200px they sit
-   * in their own column and always show. The open state lives in the parent
-   * because a scoring change swaps this whole panel for the loading skeleton,
-   * and a phone visitor who had just opened the settings found them shut again.
+   * in their own column and always show.
    */
   open: boolean;
   onToggle: () => void;
@@ -113,14 +113,14 @@ function LeagueSettings({
       <div className="ffb-sechead ffb-sechead-ctl">
         <div className="ffb-tr-headtext">
           <h2 className="ffb-h3">League settings</h2>
-          <p className="ffb-tr-summary min-[1200px]:hidden">
+          <p className="ffb-tr-summary min-[75rem]:hidden">
             {FANTASY_SCORING_LABELS[state.scoring]}, {state.teams} teams, {state.rosterSize} roster spots, {lineupLabel}
           </p>
         </div>
         {/* The heading beside it says what changes, so the button shows one word and keeps its full name. */}
         <button
           type="button"
-          className="ffb-btn ffb-tr-toggle min-[1200px]:hidden"
+          className="ffb-btn ffb-tr-toggle min-[75rem]:hidden"
           aria-expanded={open}
           aria-controls={fieldsId}
           onClick={onToggle}
@@ -130,7 +130,7 @@ function LeagueSettings({
         </button>
       </div>
 
-      <div id={fieldsId} className={`${open ? "" : "hidden "}min-[1200px]:block`}>
+      <div id={fieldsId} className={`${open ? "" : "hidden "}min-[75rem]:block`}>
         <div className="ffb-stack ffb-stack-tight">
           <fieldset className="ffb-choices ffb-tr-scoring">
             <legend className="ffb-vh">Scoring</legend>
@@ -200,7 +200,16 @@ function LeagueSettings({
   );
 }
 
-export function TradeCalculatorClient() {
+/** What the season note needs before the boards load, which the page reads from the published weekly file. */
+export interface PublishedTradeBoard {
+  season: number;
+  /** The size of the panel behind each format's rest-of-season board. */
+  experts: Partial<Record<FantasyRouteScoring, number>>;
+  /** Stands in for today on the server. */
+  refreshedAt: string;
+}
+
+export function TradeCalculatorClient({ published = null }: { published?: PublishedTradeBoard | null }) {
   const searchParams = useSearchParams();
   const isHydrated = useIsClient();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -227,7 +236,6 @@ export function TradeCalculatorClient() {
         : undefined,
     [seasonWeek, weeklyBoard]
   );
-  const inSeason = restOfSeason !== undefined;
   const players = useMemo(
     () => (restOfSeason ? buildInSeasonTradeBoard(draftPlayers, restOfSeason.players) : draftPlayers),
     [draftPlayers, restOfSeason]
@@ -235,6 +243,18 @@ export function TradeCalculatorClient() {
   // In season the pool waits for the weekly file too, so a shared deal naming a
   // player only the rest-of-season board lists is not dropped while it loads.
   const isLoading = draftLoading || (seasonWeek >= 1 && weekly.isLoading);
+  // Until both files load, the season note comes from the page. So it is in the first paint, and
+  // nothing under it moves when the boards land.
+  // ponytail: this page's HTML is cached and must not read the clock, so until it hydrates the last
+  // refresh stands in for today, and the note can name last week for that long.
+  const heldExperts = isLoading || !snapshot ? published?.experts[routeState.scoring] : undefined;
+  const noteExperts = heldExperts ?? restOfSeason?.source.expertCount;
+  const noteSeason = (heldExperts === undefined ? snapshot?.season : published?.season) ?? 0;
+  const noteWeek = getNflRegularSeasonWeek(
+    noteSeason,
+    isHydrated || !published ? undefined : new Date(published.refreshedAt)
+  );
+  const inSeason = noteExperts !== undefined;
   // The lenient snapshot normalizer emits season 0 for malformed input, and
   // getFantasyTradeStorageKey throws on it. Validate rather than nullish-check,
   // and fall back to the draft season (not the calendar year) so a January
@@ -398,7 +418,7 @@ export function TradeCalculatorClient() {
 
   return (
     <section
-      className="relative overflow-x-clip"
+      className={`relative overflow-x-clip${heldExperts === undefined ? "" : " ffb-tr-held"}`}
       aria-label="Fantasy football trade calculator"
       data-testid="fantasy-trade-calculator-shell"
       data-hydrated={isHydrated ? "true" : "false"}
@@ -412,8 +432,8 @@ export function TradeCalculatorClient() {
         }
         freshness={
           <FreshnessParts
-            // Nothing has been measured while the board loads, so the line makes no freshness claim yet.
-            parts={!snapshot && draftLoading ? [{ label: "Loading sources" }] : [
+            // Nothing has been measured while the boards load, so the line makes no freshness claim yet.
+            parts={isLoading ? [{ label: "Loading sources" }] : [
               ...(restOfSeason
                 ? [
                     {
@@ -458,13 +478,13 @@ export function TradeCalculatorClient() {
       />
 
       <div className={`${SHELL_CLASS} ffb-stack`}>
-        {seasonWeek >= 1 && snapshot ? (
-          <SeasonalScopeNote season={snapshot.season} week={seasonWeek}>
-            {restOfSeason ? (
+        {noteWeek >= 1 ? (
+          <SeasonalScopeNote season={noteSeason} week={noteWeek}>
+            {inSeason ? (
               <>
                 The draft board froze at kickoff, so in season this prices the rest of the season
                 instead. The expert side is FantasyPros&rsquo; rest-of-season board, which averages{" "}
-                {restOfSeason.source.expertCount} experts, a thinner panel than the weekly boards.
+                {noteExperts} experts, a thinner panel than the weekly boards.
                 The second side is this season&rsquo;s points per game above each position&rsquo;s
                 replacement level, weighted by games played, so five games count for half as much
                 as the experts. A player with fewer than four games, a rookie or someone back from
@@ -511,21 +531,20 @@ export function TradeCalculatorClient() {
               page prices the frozen draft board in its place.
             </p>
             <div className="ffb-notice-actions">
-              <button type="button" onClick={weekly.retry} className="ffb-btn">
-                Retry the rest-of-season board
-              </button>
+              <RetryButton className="ffb-btn" onRetry={weekly.retry}>Retry the rest-of-season board</RetryButton>
             </div>
           </div>
         ) : null}
 
-        {trade.persistenceStatus === "memory-only" ? (
-          <div role="status" className="ffb-notice">
+        {/* Always in the page, so a save that fails later is read out. */}
+        <div role="status" className={trade.persistenceStatus === "memory-only" ? "ffb-notice" : "sr-only"}>
+          {trade.persistenceStatus === "memory-only" ? (
             <p>
               <strong>Browser storage is unavailable.</strong>{" "}
               This trade will work in the current tab, but it will not survive a reload.
             </p>
-          </div>
-        ) : null}
+          ) : null}
+        </div>
 
         {error ? (
           <div role="alert" className="ffb-notice ffb-notice-bad">
@@ -533,9 +552,7 @@ export function TradeCalculatorClient() {
               <strong>{error}</strong> Retry the snapshot before adding players to the deal.
             </p>
             <div className="ffb-notice-actions">
-              <button type="button" onClick={retry} className="ffb-btn">
-                Retry rankings
-              </button>
+              <RetryButton className="ffb-btn" onRetry={retry}>Retry rankings</RetryButton>
             </div>
           </div>
         ) : (
@@ -576,8 +593,10 @@ export function TradeCalculatorClient() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
+                        onClick={(event) => {
                           if (resetArmed) {
+                            // The second half of a double click on Clear.
+                            if (isSecondPress(event)) return;
                             refocusAfterClear.current = true;
                             trade.clear();
                             setResetArmed(false);

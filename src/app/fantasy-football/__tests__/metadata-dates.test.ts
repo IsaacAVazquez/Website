@@ -27,15 +27,16 @@ jest.mock("../trade-calculator/trade-calculator-client", () => ({
 }));
 jest.mock("../weekly/weekly-client", () => ({ WeeklyBoardClient: () => null }));
 
-// The weekly tiers and the in-season trade calculator moved two pages on 2026-10-15,
-// and the rankings page's own copy changed on 2026-12-11.
+// The weekly tiers moved the weekly board on 2026-10-15, the rankings page's own copy
+// changed on 2026-12-11, and on 2026-12-25 best ball, the draft tracker, the mock draft,
+// and the trade calculator began printing their season note and dates in the first HTML.
 const PAGES: Array<[string, Metadata, string]> = [
   ["/fantasy-football", rankings, "2026-12-11"],
-  ["/fantasy-football/best-ball", bestBall, "2026-10-13"],
+  ["/fantasy-football/best-ball", bestBall, "2026-12-25"],
   ["/fantasy-football/best-ball/draft-tracker", bestBallDraft, "2026-10-13"],
-  ["/fantasy-football/draft-tracker", draftTracker, "2026-10-13"],
-  ["/fantasy-football/mock-draft", mockDraft, "2026-10-13"],
-  ["/fantasy-football/trade-calculator", tradeCalculator, "2026-10-15"],
+  ["/fantasy-football/draft-tracker", draftTracker, "2026-12-25"],
+  ["/fantasy-football/mock-draft", mockDraft, "2026-12-25"],
+  ["/fantasy-football/trade-calculator", tradeCalculator, "2026-12-25"],
   ["/fantasy-football/waivers", waivers, "2026-10-13"],
   ["/fantasy-football/weekly", weekly, "2026-10-15"],
 ];

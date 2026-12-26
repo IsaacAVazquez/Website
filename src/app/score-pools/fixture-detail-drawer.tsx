@@ -5,7 +5,10 @@
 // flags, hand-entered odds, and what to recheck before lock.
 
 import { useMemo, useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useModal } from "@/hooks/useModal";
+import type { PersistenceStatus } from "@/lib/browserStorage";
 import {
   summarizeLineMovement,
   type ContextFlagKey,
@@ -34,6 +37,7 @@ interface FixtureDetailDrawerProps {
   analysis: FixtureAnalysis | null;
   pool: StoredPool;
   now: string;
+  persistenceStatus: PersistenceStatus;
   myPick: Scoreline | null;
   onClose: () => void;
   onSetPick: (fixtureId: string, score: Scoreline) => void;
@@ -112,6 +116,7 @@ export function FixtureDetailDrawer({
   analysis,
   pool,
   now,
+  persistenceStatus,
   myPick,
   onClose,
   onSetPick,
@@ -121,6 +126,8 @@ export function FixtureDetailDrawer({
 }: FixtureDetailDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
+  const homeGoalsRef = useRef<HTMLInputElement>(null);
+  const saveOddsRef = useRef<HTMLButtonElement>(null);
   const [pickHome, setPickHome] = useState("");
   const [pickAway, setPickAway] = useState("");
   const existingManual = pool.manualOdds[fixture.id];
@@ -247,7 +254,7 @@ export function FixtureDetailDrawer({
       <aside className="sp-drawer absolute inset-y-0 right-0 flex w-full max-w-2xl flex-col overflow-y-auto"
       >
         <header className="flex items-start justify-between border-b border-[var(--c97-rule)]" style={{ gap: "var(--c97-sp-2)", paddingBottom: "var(--c97-sp-2)" }}>
-          <div>
+          <div className="min-w-0">
             <p className="c97-kicker" style={{ marginBottom: "var(--c97-sp-1)" }}>{fixture.stage ?? fixture.round ?? "Fixture"}</p>
             <h2 className="sp-h2">
               {fixture.homeTeam} vs {fixture.awayTeam}
@@ -259,7 +266,7 @@ export function FixtureDetailDrawer({
             </p>
             <div style={{ marginTop: "var(--c97-sp-0)" }}><LockBadge locked={locked} /></div>
           </div>
-          <button ref={closeRef} type="button" onClick={onClose} className="c97-btn" aria-label="Close">
+          <button ref={closeRef} type="button" onClick={onClose} className="c97-btn shrink-0" aria-label="Close">
             Close
           </button>
         </header>
@@ -273,14 +280,20 @@ export function FixtureDetailDrawer({
                 {myPick ? formatScoreline(myPick) : "not set"}
               </span>
               {myPick ? (
-                <button type="button" className="c97-btn disabled:cursor-not-allowed disabled:opacity-50" onClick={() => onClearPick(fixture.id)} disabled={locked}>
-                  Clear
-                </button>
+                <ConfirmRemove
+                  label="Clear"
+                  name="my pick"
+                  className="c97-btn disabled:cursor-not-allowed disabled:opacity-50"
+                  disabled={locked}
+                  emptyFocusRef={homeGoalsRef}
+                  onConfirm={() => onClearPick(fixture.id)}
+                />
               ) : null}
-              <div className="flex items-center" style={{ gap: "var(--c97-sp-1)" }}>
+              <div className="flex flex-wrap items-center" style={{ gap: "var(--c97-sp-1)" }}>
                 <label className="sr-only" htmlFor={`pick-home-${fixture.id}`}>Home goals</label>
                 <input
                   id={`pick-home-${fixture.id}`}
+                  ref={homeGoalsRef}
                   type="number"
                   min={0}
                   max={15}
@@ -313,6 +326,7 @@ export function FixtureDetailDrawer({
                 {pickError}
               </p>
             ) : null}
+            <StorageNotice status={persistenceStatus} className="sp-muted" />
             {/* Listed in docs/EASTER_EGGS.md. */}
             {fifteenEach ? (
               <p className="text-2xs text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-0)" }}>
@@ -324,7 +338,7 @@ export function FixtureDetailDrawer({
           {/* Recommendation */}
           {rec && analysis ? (
             <section className="sp-section" aria-label="Recommendation">
-              <div className="flex items-center justify-between" style={{ gap: "var(--c97-sp-1)" }}>
+              <div className="flex flex-wrap items-center justify-between" style={{ gap: "var(--c97-sp-1)" }}>
                 <h3 className="sp-h3">Recommendation</h3>
                 <ConfidenceChip level={rec.confidence.level} />
               </div>
@@ -469,17 +483,17 @@ export function FixtureDetailDrawer({
                 </p>
               ) : null}
               <div className="flex flex-wrap" style={{ gap: "var(--c97-sp-1)", marginTop: "var(--c97-sp-1)" }}>
-                <button type="button" className="c97-btn" onClick={saveManualOdds}>
+                <button ref={saveOddsRef} type="button" className="c97-btn" onClick={saveManualOdds}>
                   Save odds
                 </button>
                 {existingManual ? (
-                  <button
-                    type="button"
-                    className="c97-btn"
-                    onClick={() => onSaveManualOdds(fixture.id, null)}
-                  >
-                    Remove hand-entered odds
-                  </button>
+                  <ConfirmRemove
+                    name="hand-entered odds"
+                    printName
+                    className="sp-btn-wrap c97-btn"
+                    emptyFocusRef={saveOddsRef}
+                    onConfirm={() => onSaveManualOdds(fixture.id, null)}
+                  />
                 ) : null}
               </div>
             </details>
@@ -521,7 +535,7 @@ export function FixtureDetailDrawer({
                   <tbody>
                     {rec?.candidates.slice(0, 10).map((candidate) => (
                       <tr key={formatScoreline(candidate.score)}>
-                        <td className="font-mono font-bold">{formatScoreline(candidate.score)}</td>
+                        <th scope="row"><span className="font-mono font-bold">{formatScoreline(candidate.score)}</span></th>
                         <td><EpMeter value={candidate.expectedPoints} max={topEp} /></td>
                         <td>{formatPercent(candidate.pExact, 1)}</td>
                         <td>{formatPercent(candidate.pAnyPoints)}</td>
@@ -561,6 +575,7 @@ export function FixtureDetailDrawer({
               {FLAG_LABELS.map(({ key, label, hint }) => (
                 <label key={key} className="flex min-h-[44px] cursor-pointer items-center border border-[var(--c97-rule)] bg-[var(--c97-surface)]" style={{ gap: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}>
                   <input
+                    id={`flag-${key}`}
                     type="checkbox"
                     checked={flags[key] === true}
                     onChange={() => toggleFlag(key)}
@@ -580,7 +595,15 @@ export function FixtureDetailDrawer({
                       {suggestion.reason}
                     </p>
                     {!flags[suggestion.flag] ? (
-                      <button type="button" className="c97-btn" onClick={() => toggleFlag(suggestion.flag)}>
+                      <button
+                        type="button"
+                        className="c97-btn"
+                        onClick={() => {
+                          toggleFlag(suggestion.flag);
+                          // Apply is gone once it works, so focus moves to the flag it checked.
+                          document.getElementById(`flag-${suggestion.flag}`)?.focus();
+                        }}
+                      >
                         Apply
                       </button>
                     ) : (

@@ -32,13 +32,16 @@
      every child dark regardless of the site theme. The terminal's containers
      now carry data-c97-surface="espresso"/"chocolate" instead, so the Catalog
      97 surface tokens drive light/dark. */
-  --invest-fs-micro: 10px;   /* dense cell and tick labels */
-  --invest-fs-label: 11px;   /* mono kickers and micro-labels */
-  --invest-fs-small: 12px;   /* dense secondary body */
-  --invest-fs-body: 13px;    /* standard terminal body */
-  --invest-fs-lead: 14px;    /* emphasis and section leads */
-  --invest-fs-value: 17px;   /* prominent data readouts */
+  --invest-fs-micro: 0.625rem;   /* dense cell and tick labels */
+  --invest-fs-label: 0.6875rem;   /* mono kickers and micro-labels */
+  --invest-fs-small: 0.75rem;   /* dense secondary body */
+  --invest-fs-body: 0.8125rem;    /* standard terminal body */
+  --invest-fs-lead: 0.875rem;    /* emphasis and section leads */
+  --invest-fs-value: 1.0625rem;   /* prominent data readouts */
   font-variant-numeric: tabular-nums;
+  /* The sheets are dark in both themes, so the browser draws its own parts, the
+     date icon and the number arrows, for a dark page. */
+  color-scheme: dark;
   /* The espresso and chocolate fields without the riso grain, which is the
      print shop's paper and not a terminal's. The surface rule in catalog97.css
      (.c97-page [data-c97-surface], 0,2,0) outranks a module class, so this
@@ -61,6 +64,7 @@
 .terminalScope :global(#retirement-comparisons) {
   --c97-field: var(--c97-surface);
 }
+.terminalScope :global(#retirement-comparisons > .pw-note) { max-inline-size: 62ch; }
 /* Light espresso declares a paper-pale field under its paper-pale ink, so the
    edit row's c97-field inputs printed at 1.16:1. They take the panel this
    route's other fields paint, which dark espresso already sets equal to its
@@ -124,7 +128,7 @@
   color: var(--c97-ink-2);
 }
 .titleAdd { white-space: nowrap; }
-@media screen and (max-width: 640px) {
+@media screen and (max-width: 40em) {
   .title { flex: 1 0 100%; }
   .taskSwitch { flex: 1 1 100%; }
   .taskSwitch button { flex: 1 1 0; padding: 0 var(--c97-sp-1); }
@@ -134,7 +138,7 @@
 /* ---- Terminal grid: one section rail beside the workspaces ---------------- */
 .terminal {
   display: grid;
-  grid-template-columns: 184px minmax(0, 1fr);
+  grid-template-columns: 11.5rem minmax(0, 1fr);
 }
 .workspaces { min-width: 0; border-left: 1px solid var(--c97-rule); }
 .workspace + .workspace { border-top: 1px solid var(--c97-rule); }
@@ -166,8 +170,10 @@
   line-height: 1.55;
   color: var(--c97-ink-2);
 }
-.terminalFoot p { margin: 0; max-width: 90ch; }
-@media print, screen and (max-width: 900px) {
+/* The source and method notes, here and in the planner, run 75 to 80 characters
+   a line at 62ch. */
+.terminalFoot p { margin: 0; max-width: 62ch; }
+@media print, screen and (max-width: 56.25em) {
   .terminal { grid-template-columns: minmax(0, 1fr); }
   .workspaces { border-left: 0; }
   .researchPane {
@@ -187,10 +193,10 @@
 
 .terminalScope :global(.invest-shell) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 296px;
+  grid-template-columns: minmax(0, 1fr) 18.5rem;
   gap: 0;
 }
-@media print, screen and (max-width: 1280px) {
+@media print, screen and (max-width: 80em) {
   .terminalScope :global(.invest-shell) { grid-template-columns: minmax(0, 1fr); }
 }
 /*
@@ -209,12 +215,12 @@
  * held the rail carries only that form, so it prints first in the single
  * column. Screen only, so a print keeps the order it had.
  */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 56.25em) {
   .terminalScope :global(.invest-shell[data-empty] .invest-rail) { order: -1; }
 }
 
 /* Drop sparkline column on narrower main columns to keep P/L + actions visible */
-@media print, screen and (max-width: 1500px) {
+@media print, screen and (max-width: 93.75em) {
   .terminalScope :global(.invest-holdings .col-trend) { display: none; }
 }
 
@@ -223,7 +229,7 @@
    room for that, and stack below it rather than scroll sideways. */
 .terminalScope :global(.invest-compare) { container-type: inline-size; }
 .terminalScope :global(.invest-compare-tables) { --c97-columns-gap: var(--c97-sp-2); }
-@container (max-width: 1019px) {
+@container (max-width: 63.6875rem) {
   .terminalScope :global(.invest-compare) :global(.invest-compare-tables.c97-columns) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -253,6 +259,10 @@
 .terminalScope :global(.invest-search) input {
   all: unset;
   flex: 1;
+  /* It takes the room that is left. At its own width it pushed the icon and the
+     shortcut out of the field, and Export CSV off a phone's screen. */
+  width: 0;
+  text-overflow: ellipsis;
   /* The field itself is the 44px target, not only the label around it. */
   min-height: 44px;
   color: var(--c97-ink);
@@ -321,7 +331,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
 }
-@media print, screen and (max-width: 1100px) {
+@media print, screen and (max-width: 68.75em) {
   .terminalScope :global(.invest-hero) { grid-template-columns: 1fr; }
 }
 .terminalScope :global(.invest-hero-left) {
@@ -420,7 +430,7 @@
 /* The outer segments carry the rounding instead of the group clipping it, so a
    focused segment's ring paints in full and sits above its neighbours. */
 .terminalScope :global(.invest-timeframe) button:focus-visible { position: relative; z-index: 1; }
-.terminalScope :global(.invest-timeframe) button.is-on {
+.terminalScope :global(.invest-timeframe) button[aria-pressed="true"] {
   background: var(--c97-ink);
   color: var(--c97-surface);
 }
@@ -459,10 +469,10 @@
   gap: 1px;
   background: var(--c97-rule);
 }
-@media screen and (max-width: 1100px) {
+@media screen and (max-width: 68.75em) {
   .statsGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media print, screen and (max-width: 900px) {
+@media print, screen and (max-width: 56.25em) {
   .statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .statCell {
@@ -566,16 +576,15 @@
 }
 .terminalScope :global(.invest-holdings) thead th:first-child { padding-left: var(--c97-sp-2); }
 .terminalScope :global(.invest-holdings) thead th:last-child { padding-right: var(--c97-sp-2); }
-.terminalScope :global(.invest-holdings) thead th.num { text-align: right; }
-.terminalScope :global(.invest-holdings) tbody td {
+.terminalScope :global(.invest-holdings) thead th:global(.num) { text-align: right; }
+.terminalScope :global(.invest-holdings) tbody :is(td, th) {
   padding: var(--c97-sp-1) var(--c97-sp-2);
   border-bottom: 1px solid color-mix(in srgb, var(--c97-rule) 55%, transparent);
   vertical-align: middle;
   font-size: var(--invest-fs-body); color: var(--c97-ink);
 }
-.terminalScope :global(.invest-holdings) tbody td:first-child { padding-left: var(--c97-sp-2); }
-.terminalScope :global(.invest-holdings) tbody td:last-child { padding-right: var(--c97-sp-2); }
-.terminalScope :global(.invest-holdings) tbody tr:last-child td { border-bottom: 0; }
+.terminalScope :global(.invest-holdings) tbody th { text-align: left; font-weight: 400; }
+.terminalScope :global(.invest-holdings) tbody tr:last-child :is(td, th) { border-bottom: 0; }
 .terminalScope :global(.invest-holdings) tbody tr {
   transition: background-color 120ms var(--c97-ease), box-shadow 120ms var(--c97-ease);
 }
@@ -590,21 +599,23 @@
   line-height: 1.5;
   color: var(--c97-ink-2);
 }
-/* The empty row spans a table wider than a phone, so its sentence would run
-   past the scroller. It holds to the visible width and stays put when the
-   table scrolls sideways. */
+/* The empty row and the edit row are one cell across a table that is often wider
+   than its pane, so a sentence or a Save button would run past the scroller.
+   Both hold to the visible width and stay put when the table scrolls sideways. */
 /* Positioned, so the screen-reader-only header in the last column is clipped by this
    scroller and does not widen the page on a phone. */
 .terminalScope :global(.invest-holdings-scroll) { container-type: inline-size; position: relative; }
-.terminalScope :global(.invest-holdings) tbody td:global(.invest-empty-row) > div {
+.terminalScope :global(.invest-holdings) tbody td[colspan] > div {
   position: sticky;
   left: var(--c97-sp-2);
   max-inline-size: calc(100cqi - 2 * var(--c97-sp-2));
 }
-.terminalScope :global(.invest-holdings) td.num {
+/* On one line, since Firefox breaks after a plus or minus sign. */
+.terminalScope :global(.invest-holdings) td:global(.num) {
   text-align: right;
   font-family: var(--c97-font-mono);
   font-size: var(--invest-fs-small);
+  white-space: nowrap;
 }
 
 .tick {
@@ -635,7 +646,7 @@
 .terminalScope :global(.invest-alloc-pct) {
   font-family: var(--c97-font-mono);
   font-size: var(--invest-fs-label); color: var(--c97-ink-2);
-  width: 40px; text-align: right;
+  min-width: 40px; text-align: right;
   font-variant-numeric: tabular-nums;
 }
 .terminalScope :global(.invest-spark) { width: 86px; height: 26px; display: block; }
@@ -648,11 +659,38 @@
 .terminalScope :global(.invest-holdings) tbody tr:focus-within :global(.invest-row-actions) {
   opacity: 1;
 }
-.terminalScope :global(.invest-holdings .invest-row-actions .invest-ghost) {
+/* A tap on a touch-screen laptop points at the row just before it presses. The
+   buttons sit out that first press, so it shows them instead of pressing one
+   that nobody could see. The wait is a delay, since the reduced motion rule in
+   globals.css cuts every duration to nothing. */
+@media (pointer: fine) {
+  .terminalScope :global(.invest-row-actions) { pointer-events: none; }
+  .terminalScope :global(.invest-holdings) tbody tr:hover :global(.invest-row-actions),
+  .terminalScope :global(.invest-holdings) tbody tr:focus-within :global(.invest-row-actions) {
+    pointer-events: auto;
+    animation: investRowActions 1ms 120ms backwards;
+  }
+}
+@keyframes investRowActions { from { pointer-events: none; } }
+/* The icon buttons of a data row. Save and Cancel in the edit row carry words. */
+.terminalScope :global(.invest-holdings th ~ td .invest-ghost) {
   width: 44px; height: 44px;
   padding: 0;
   justify-content: center;
   min-height: 44px;
+}
+/* The table is wider than its pane at most desktop widths, so the actions hold
+   to the pane's right edge. The cell takes no fill until its row is pointed at
+   or holds focus, so at rest it covers no figure. `th ~` keeps this to the
+   data rows, since the edit row and the empty row are one cell each. */
+.terminalScope :global(.invest-holdings) tbody th ~ td:last-child {
+  position: sticky;
+  right: 0;
+  transition: background-color 120ms var(--c97-ease);
+}
+.terminalScope :global(.invest-holdings) tbody tr:hover th ~ td:last-child,
+.terminalScope :global(.invest-holdings) tbody tr:focus-within th ~ td:last-child {
+  background: var(--c97-panel);
 }
 
 /* In-page section header (Research / etc) */
@@ -704,7 +742,8 @@
   flex-shrink: 0;
   margin-top: var(--c97-sp-0);
 }
-.terminalScope :global(.research-asset-meta) { flex: 1; min-width: 220px; }
+/* At most what the bar leaves on the line, so the bar stays beside the name. */
+.terminalScope :global(.research-asset-meta) { flex: 1; min-width: min(220px, 100% - 3px - var(--c97-sp-2)); }
 .terminalScope :global(.research-asset-titleline) {
   display: flex; align-items: center; gap: var(--c97-sp-1); flex-wrap: wrap;
   margin-bottom: var(--c97-sp-0);
@@ -751,7 +790,7 @@
   background: var(--c97-rule);
   border: 1px solid var(--c97-rule);
 }
-@media print, screen and (max-width: 900px) {
+@media print, screen and (max-width: 56.25em) {
   .terminalScope :global(.research-key-metrics) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .terminalScope :global(.research-key-metric) {
@@ -782,7 +821,8 @@
 .terminalScope :global(.research-asset-price) {
   text-align: right;
   margin-left: auto;
-  flex: 0 0 auto;
+  /* Shrinks, since the card hides whatever runs past its edge. */
+  flex: 0 1 auto;
   min-width: 180px;
 }
 .terminalScope :global(.research-asset-price-eyebrow) {
@@ -790,6 +830,13 @@
   font-size: var(--invest-fs-micro); font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--c97-ink-2);
   display: inline-flex; align-items: center; gap: var(--c97-sp-1);
+}
+/* On a phone the quote's time wraps, so the live dot sits in the line with the words. */
+@media screen and (max-width: 32.5em) {
+  .terminalScope :global(.research-asset-price-eyebrow) { display: inline-block; }
+  .terminalScope :global(.research-asset-price-eyebrow .invest-hero-livedot) {
+    display: inline-block; margin-right: var(--c97-sp-1); vertical-align: middle;
+  }
 }
 .terminalScope :global(.research-asset-px) {
   margin: var(--c97-sp-0) 0;
@@ -805,7 +852,7 @@
   font-weight: 400;
 }
 .terminalScope :global(.research-asset-delta) {
-  display: inline-flex; gap: var(--c97-sp-1); align-items: center;
+  display: inline-flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--c97-sp-1); align-items: center;
   font-family: var(--c97-font-mono);
   font-size: var(--invest-fs-small); font-weight: 400;
 }
@@ -883,13 +930,13 @@
   display: flex; flex-direction: column;
   align-self: stretch;
 }
-@media print, screen and (max-width: 1280px) {
+@media print, screen and (max-width: 80em) {
   .terminalScope :global(.invest-rail) {
     grid-column: 1 / -1;
     border-left: 0;
     border-top: 1px solid var(--c97-rule);
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
     gap: 0;
     align-items: start;
   }
@@ -956,13 +1003,13 @@
 
 .terminalScope :global(.invest-retire-layout) {
   display: grid;
-  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 23.75rem) minmax(0, 1fr);
   gap: 0;
   align-items: start;
   /* Rules above and below rather than a box, since the page around it is the pane. */
   border-block: 1px solid var(--c97-rule);
 }
-@media print, screen and (max-width: 1024px) {
+@media print, screen and (max-width: 64em) {
   .terminalScope :global(.invest-retire-layout) {
     grid-template-columns: 1fr;
   }
@@ -983,7 +1030,7 @@
   background: var(--c97-surface);
   padding: var(--c97-sp-2);
 }
-@media print, screen and (max-width: 1024px) {
+@media print, screen and (max-width: 64em) {
   .terminalScope :global(.invest-retire-inputs) {
     border-right: 0;
     border-bottom: 1px solid var(--c97-rule);
@@ -1027,7 +1074,7 @@
   grid-template-columns: 1fr 1fr;
   gap: var(--c97-sp-1);
 }
-@media screen and (max-width: 420px) {
+@media screen and (max-width: 26.25em) {
   .terminalScope :global(.invest-retire-grid-2) {
     grid-template-columns: 1fr;
   }
@@ -1068,6 +1115,8 @@
 .terminalScope :global(.invest-retire-input-wrap) input,
 .terminalScope :global(.invest-retire-input-wrap) select {
   flex: 1 1 auto;
+  /* A select is otherwise as wide as its longest option, which ran the panel past a 320px screen. */
+  width: 100%;
   min-width: 0;
   border: 0;
   background: transparent;
@@ -1082,7 +1131,8 @@
    in currentColor so it follows the theme. */
 .terminalScope :global(.invest-retire-input-wrap) select {
   appearance: none;
-  padding-right: calc(var(--c97-sp-1) + 1.25em);
+  /* The chevron is 1em wide, and a name can run right up to it. */
+  padding-right: calc(var(--c97-sp-1) + 1em);
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
     linear-gradient(135deg, currentColor 50%, transparent 50%);
   background-position:
@@ -1091,9 +1141,12 @@
   background-size: 0.5em 0.5em;
   background-repeat: no-repeat;
 }
+/* The line under the field shows focus. A contrast theme paints that line one
+   colour, and draws this ring. */
 .terminalScope :global(.invest-retire-input-wrap) input:focus,
 .terminalScope :global(.invest-retire-input-wrap) select:focus {
-  outline: none;
+  outline: 2px solid transparent;
+  outline-offset: -2px;
 }
 .terminalScope :global(.invest-retire-affix) {
   font-family: var(--c97-font-mono);
@@ -1122,6 +1175,10 @@
 }
 .terminalScope :global(.invest-retire-disclose) > summary::-webkit-details-marker {
   display: none;
+}
+/* The box clips whatever is outside it, so the focus ring goes inside the heading. */
+.terminalScope :global(.invest-retire-disclose) > summary:focus-visible {
+  outline-offset: -4px;
 }
 .terminalScope :global(.invest-retire-disclose-title) {
   font-size: var(--invest-fs-small);
@@ -1181,12 +1238,20 @@
   background: var(--c97-panel);
 }
 .terminalScope :global(.invest-retire-account-head) {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
   align-items: end;
   gap: var(--c97-sp-1);
 }
-.terminalScope :global(.invest-retire-account-head .invest-retire-field) {
-  flex: 1 1 auto;
+/* The remove button asks with two worded buttons, which take a line of their
+   own, so the fields beside it keep their size. */
+.terminalScope :global(.invest-retire-remove) {
+  display: flex;
+  gap: var(--c97-sp-1);
+}
+.terminalScope :global(.invest-retire-remove):has(> button + button) {
+  grid-column: 1 / -1;
+  justify-content: flex-end;
 }
 .terminalScope :global(.invest-retire-icon-btn) {
   display: inline-grid;
@@ -1223,13 +1288,32 @@
 }
 .terminalScope :global(.invest-retire-lumpy-row) {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 0.8fr auto;
+  grid-template-columns: 1.4fr 1fr 0.8fr 44px;
   gap: var(--c97-sp-1);
   align-items: end;
 }
-@media screen and (max-width: 520px) {
+.terminalScope :global(.invest-retire-lumpy) {
+  container-type: inline-size;
+}
+/* In a narrow column, which is a phone and the 380px one on a desktop, the label
+   takes a line of its own. Beside the other two it leaves the amount no room
+   for its digits. */
+@container (max-width: 30rem) {
   .terminalScope :global(.invest-retire-lumpy-row) {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1.2fr 0.8fr 44px;
+  }
+  .terminalScope :global(.invest-retire-lumpy-label) {
+    grid-column: 1 / -1;
+  }
+}
+/* At 320px the stepper in Safari's and Firefox's engines covers the last digit
+   of a five-figure amount, so the amount takes a line too. */
+@container (max-width: 14.375rem) {
+  .terminalScope :global(.invest-retire-lumpy-row) {
+    grid-template-columns: 1fr 44px;
+  }
+  .terminalScope :global(.invest-retire-lumpy-label) + :global(.invest-retire-field) {
+    grid-column: 1 / -1;
   }
 }
 .terminalScope :global(.invest-retire-lumpy-label) {
@@ -1353,7 +1437,7 @@
   border: 1px solid var(--c97-rule);
   margin: 0;
 }
-@media print, screen and (max-width: 640px) {
+@media print, screen and (max-width: 40em) {
   .terminalScope :global(.invest-retire-stats) {
     grid-template-columns: 1fr 1fr;
   }
@@ -1425,26 +1509,40 @@
 .terminalScope :global(.invest-retire-chart-legend) {
   display: inline-flex;
   align-items: center;
-  gap: var(--c97-sp-1);
+  flex-wrap: wrap;
+  gap: var(--c97-sp-0) var(--c97-sp-2);
   font-size: var(--invest-fs-micro);
   font-weight: 400;
   color: var(--c97-ink-2);
   text-transform: none;
   letter-spacing: normal;
 }
-.terminalScope :global(.invest-retire-legend-band) {
-  display: inline-block;
+.terminalScope :global(.invest-retire-chart-legend) > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--c97-sp-0);
+}
+/* A print leaves the drawing its own colours, so its key keeps them too. */
+.terminalScope :global(.invest-retire-legend-band),
+.terminalScope :global(.invest-retire-legend-line) {
   width: 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+/* Each swatch is the tint its band comes out as. The chart draws the inner band
+   at 20% over the outer one's 12%, which makes 29.6%, and a line on both edges
+   of the outer one. */
+.terminalScope :global(.invest-retire-legend-band) {
   height: 9px;
-  background: color-mix(in srgb, var(--c97-accent) 20%, transparent);
-  margin-right: 2px;
+  border-block: 1px solid var(--c97-accent);
+  background: color-mix(in srgb, var(--c97-accent) 12%, transparent);
+}
+.terminalScope :global(.invest-retire-legend-band.is-inner) {
+  border: 0;
+  background: color-mix(in srgb, var(--c97-accent) 29.6%, transparent);
 }
 .terminalScope :global(.invest-retire-legend-line) {
-  display: inline-block;
-  width: 16px;
-  height: 0;
   border-top: 2.5px solid var(--c97-accent);
-  margin: 0 2px 0 var(--c97-sp-1);
 }
 
 /* Fan chart axis text, set in SVG user units against a viewBox 760 wide.
@@ -1463,7 +1561,7 @@
 }
 /* Screen only. The chart fits its margins to this type when it draws, and a
  * print does not redraw it, so doubling the type on paper clips the labels. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .terminalScope :global(.invest-retire-chart) :global(text.invest-retire-chart-label) {
     font-size: 40px;
   }
@@ -1496,7 +1594,7 @@
   margin: 0;
   padding: 0;
 }
-@media print, screen and (max-width: 640px) {
+@media print, screen and (max-width: 40em) {
   .terminalScope :global(.invest-retire-lever-list) {
     grid-template-columns: 1fr;
   }
@@ -1589,13 +1687,14 @@
 }
 .terminalScope :global(.invest-retire-assumption-grid) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
   gap: var(--c97-sp-1) var(--c97-sp-2);
   margin: 0 0 var(--c97-sp-1);
 }
+/* The label gives way first, down to its longest word, and only then does the value take a second line. */
 .terminalScope :global(.invest-retire-assumption-grid) > div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(min-content, 1fr) auto;
   gap: var(--c97-sp-1);
   border-bottom: 1px dotted var(--c97-rule);
   padding-bottom: var(--c97-sp-0);
@@ -1611,7 +1710,6 @@
   font-weight: 400;
   color: var(--c97-ink);
   text-align: right;
-  white-space: nowrap;
 }
 .terminalScope :global(.invest-retire-cma) {
   margin-top: var(--c97-sp-0);
@@ -1641,8 +1739,10 @@
   font-family: var(--c97-font-mono);
 }
 .terminalScope :global(.invest-retire-cma) th {
-  color: var(--c97-ink-2);
   font-weight: 400;
+}
+.terminalScope :global(.invest-retire-cma) thead th {
+  color: var(--c97-ink-2);
 }
 .terminalScope :global(.invest-retire-cma) td:nth-child(2),
 .terminalScope :global(.invest-retire-cma) td:nth-child(3),
@@ -1652,7 +1752,7 @@
 }
 .terminalScope :global(.invest-retire-cma-source) {
   margin: var(--c97-sp-1) 0 0;
-  max-inline-size: var(--c97-column);
+  max-inline-size: 62ch;
   font-size: var(--invest-fs-micro);
   line-height: 1.5;
   color: var(--c97-ink-2);
@@ -1670,7 +1770,7 @@
 }
 .terminalScope :global(.invest-retire-disclaimer) p {
   margin: 0;
-  max-inline-size: var(--c97-column);
+  max-inline-size: 62ch;
   font-size: var(--invest-fs-label);
   line-height: 1.55;
 }
@@ -1708,9 +1808,9 @@
 
 /* ---- Touch reach ---------------------------------------------------------- */
 /* Every control above meets the 44px floor under any pointer, since the 32 to
-   40px mouse sizes were raised on 2026-10-02. What stays gated on a coarse
-   pointer is reach, because input method decides it, and a touch laptop needs it
-   at 1440 while a mouse at 800 does not. */
+   40px mouse sizes were raised on 2026-10-02, and the row actions hold to the
+   table's right edge under any pointer. What stays gated on a coarse pointer is
+   showing them at rest, because input method decides it. */
 @media (pointer: coarse) {
   /* Research, edit and remove were opacity:0, revealed only by :hover and
      :focus-within, neither of which a touch device has. They also sat in the
@@ -1720,6 +1820,9 @@
      visitor to "Click Research on any holding above". Show them, and pin the
      column to the right edge so reaching them costs no sideways scrolling. */
   .terminalScope :global(.invest-row-actions) { opacity: 1; }
+  /* Closer together, or the pinned column covers the end of the profit or loss
+     on a tablet. */
+  .terminalScope :global(.invest-holdings .num) { padding-inline: var(--c97-sp-1); }
 
   .terminalScope :global(.invest-holdings) thead th:last-child,
   .terminalScope :global(.invest-holdings) tbody td:last-child {
@@ -1787,7 +1890,7 @@
   color: var(--c97-ink-2);
 }
 
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 56.25em) {
   .sectionRail {
     z-index: var(--c97-z-sticky);
     max-height: none;
@@ -1800,7 +1903,14 @@
     margin-inline: calc(var(--c97-gutter) * -1);
     padding-inline: var(--c97-gutter);
     border-bottom: 1px solid var(--c97-rule);
-    background: var(--c97-surface);
+    /* A pale edge on each side the list runs past. The first two layers scroll
+       with the links and cover it once that end is reached. */
+    background:
+      linear-gradient(to right, var(--c97-surface) 50%, transparent) 0 0 / 32px 100% no-repeat local,
+      linear-gradient(to left, var(--c97-surface) 50%, transparent) 100% 0 / 32px 100% no-repeat local,
+      linear-gradient(to right, color-mix(in srgb, var(--c97-ink) 45%, transparent), transparent) 0 0 / 16px 100% no-repeat,
+      linear-gradient(to left, color-mix(in srgb, var(--c97-ink) 45%, transparent), transparent) 100% 0 / 16px 100% no-repeat,
+      var(--c97-surface);
   }
   .sectionRail::-webkit-scrollbar { display: none; }
   .sectionRail a:hover { background: var(--c97-panel); }
@@ -1818,20 +1928,89 @@
   .terminalScope :global(.invest-rail-target) { scroll-margin-top: 45px; }
 }
 
-/* Links do nothing on paper. */
+/* In a contrast theme catalog97.css leaves a drawing with words its own colours,
+   on the sheet they were chosen for. A key keeps both as well, so the two match,
+   and a mark that is only a fill keeps its colour, or it would be painted out. */
+@media (forced-colors: active) {
+  .tickBar,
+  .weekRangeTrack,
+  .terminalScope :global(:is(.research-asset-logo, .invest-alloc-track, .invest-retire-lever-bar, .invest-retire-chart, .invest-own-colors)) {
+    forced-color-adjust: none;
+  }
+  .terminalScope :global(.invest-own-colors) { background: var(--c97-surface); }
+  /* A pressed button is the system's highlight, so the dash in it takes the
+     colour of its words. */
+  .terminalScope :global(button[aria-pressed="true"] .border-dashed) { border-color: currentColor !important; }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The labels and figures
+   here stay whole, and the rows they share wrap instead. */
+@media screen and (max-width: 19.99em) {
+  .terminalScope { overflow-wrap: break-word; }
+  .taskSwitch { flex-wrap: wrap; }
+  .taskSwitch button { flex: 1 1 auto; }
+  .title { font-size: min(1.5rem, 12vw); }
+  .titleStatus { flex: 1 1 100%; }
+  .terminalScope :global(.invest-retire-disclose) > summary { flex-wrap: wrap; }
+  .statsGrid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); }
+  .terminalScope :global(.invest-retire-layout) { grid-template-columns: minmax(0, 1fr); }
+  .terminalScope :global(.invest-retire-account-head) { grid-template-columns: minmax(0, 1fr); }
+  /* The table scrolls, and the arrow keys move it from its summary. The 4px holds the summary's focus ring. */
+  .terminalScope :global(.invest-retire-cma) { margin-inline: -4px; padding: 4px; overflow-x: auto; }
+  .terminalScope :global(.invest-retire-cma) :is(th, td) { padding-inline: var(--c97-sp-0); }
+  .terminalScope :global(.research-key-metrics) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); }
+}
+
 @media print {
-  .sectionRail { display: none; }
+  /* The quotes scroll sideways on a screen. On paper they wrap. */
+  .tapeStrip [role="region"] { flex-wrap: wrap; overflow: visible; }
+  /* Links and row buttons do nothing on paper, and the buttons of a row in focus
+     would print over its profit or loss. */
+  .sectionRail,
+  .terminalScope :global(.invest-holdings) thead th:last-child,
+  .terminalScope :global(.invest-holdings) tbody th ~ td:last-child { display: none; }
+  /* The browser leaves the dark sheets off the page unless the reader asks for
+     backgrounds, which put their pale inks on white. Paper is white in both
+     themes, so every sheet here takes the inks and the chart ramp that
+     catalog97.css prints on its light paper sheet. The fills are kept, so a
+     pressed button holds its reversed label and a bar its length. The selector
+     outranks the dark espresso sheet's. */
+  :global(:root .c97-page) .terminalScope[data-c97-surface],
+  :global(:root .c97-page) .terminalScope [data-c97-surface] {
+    color-scheme: light;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    --c97-surface: #ffffff;
+    --c97-ink: #2b211a;
+    --c97-ink-2: #4a3728;
+    --c97-label: #645e55;
+    --c97-action: #4a3728;
+    --c97-accent: #6e2b36;
+    --c97-rule: rgba(43, 33, 26, 0.18);
+    --c97-field: #f1ebdf;
+    --c97-panel: #f1ebdf;
+    --c97-positive: #1b4d2c;
+    --c97-negative: #7a1c1c;
+    --c97-warning: #5c3600;
+    --c97-chip-ink: initial;
+    --c97-chart-1: #0d3531;
+    --c97-chart-2: #8a6642;
+    --c97-chart-3: #6e2b36;
+    --c97-chart-4: #4a3728;
+    --c97-chart-5: #6e4e2e;
+    --c97-chart-6: #2b211a;
+  }
 }
 
 /* The column is the page edge on a phone, so the panes sit on it. Last in the
    file so it outranks the padding each pane sets for itself. */
-@media screen and (max-width: 900px) {
+@media screen and (max-width: 56.25em) {
   .terminalScope :global(.invest-hero-left),
   .terminalScope :global(.invest-panel-head),
   .terminalScope :global(.invest-research-band),
   .terminalScope :global(.invest-rail) > section { padding-inline: 0; }
 }
 /* Stacked under the balance, the chart takes a rule above it instead of beside it. */
-@media print, screen and (max-width: 1100px) {
+@media print, screen and (max-width: 68.75em) {
   .terminalScope :global(.invest-chart-wrap) { border-left: 0; border-top: 1px solid var(--c97-rule); }
 }

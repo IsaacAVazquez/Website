@@ -92,3 +92,5 @@ Still open, with the options for each in the audit document:
 - The buyer's line starts at $0, so year one shows a jump that is not there (G4-A-041, my call)
 - On a phone the scenario comparison hides its answer columns and breaks headers mid-word (G4-A-042, fixed in part)
 - The scenarios panel is drawn in a different visual language from the rest of the route (G4-A-047, my call)
+
+Settled on 2026-12-24 by the site audit fixes. Removing a saved scenario takes two presses. Home appreciation, rent growth, and investment return can be negative, so they ask for no decimal keypad, which has no minus key on an iPhone. Asking to reset moves focus to Cancel, and the second half of a double press keeps the numbers. Saving a scenario says Added, because the browser can refuse the save, and the storage notice prints right under it. At a larger text size on a phone each label sits over its cell, and each row of the result table puts its label over the two figures, so the words stay whole. In a contrast theme every cell you can edit has an edge.

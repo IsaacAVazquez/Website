@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Catalog97FrameLink } from "@/components/catalog97/Catalog97FrameLink";
 import { PROJECT_BUILD_NOTE_CONTEXT } from "@/components/projectBuildNoteContent";
 
 interface ProjectBuildNoteProps {
@@ -41,7 +41,7 @@ export function ProjectBuildNote({ href, route }: ProjectBuildNoteProps) {
         <h2
           id="project-build-note-title"
           className="c97-serif"
-          style={{ flex: "0 0 auto", margin: 0, fontSize: "var(--c97-fs-lead)" }}
+          style={{ flex: "0 1 auto", margin: 0, fontSize: "var(--c97-fs-lead)" }}
         >
           {context ? "What I use it for" : "Why I built it this way"}
         </h2>
@@ -58,9 +58,9 @@ export function ProjectBuildNote({ href, route }: ProjectBuildNoteProps) {
         >
           {context ? context.purpose : PLACEHOLDER}
         </p>
-        <Link href={href} className="c97-sectionlink" style={{ flex: "0 0 auto" }}>
+        <Catalog97FrameLink href={href} className="c97-sectionlink" style={{ flex: "0 0 auto" }}>
           Read the build notes
-        </Link>
+        </Catalog97FrameLink>
       </div>
     </aside>
   );

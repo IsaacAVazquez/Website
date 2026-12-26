@@ -189,7 +189,7 @@ export default function AccessibilityPage() {
               <tbody>
                 {keyboardShortcuts.map((shortcut) => (
                   <tr key={shortcut.action}>
-                    <td>{shortcut.action}</td>
+                    <th scope="row">{shortcut.action}</th>
                     <td>
                       <kbd className="c97-kbd">{shortcut.keys}</kbd>
                     </td>

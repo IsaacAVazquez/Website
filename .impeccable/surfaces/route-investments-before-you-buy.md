@@ -7,7 +7,7 @@ related_targets: ["src/app/investments/before-you-buy/before-you-buy-client.tsx"
 
 # Before You Buy surface brief
 
-The scope is `/investments/before-you-buy`, rendered by `before-you-buy-client.tsx` and `purchase-comparison.tsx`, with the comparison model in `src/lib/beforeYouBuy.ts`. The route reads closing-price snapshots through `getClientInvestmentSnapshot` and can start from the holdings saved on `/investments`. Its model and storage contract are documented in `docs/BEFORE_YOU_BUY.md`.
+The scope is `/investments/before-you-buy`, rendered by `before-you-buy-client.tsx` and `purchase-comparison.tsx`, with the comparison model in `src/lib/beforeYouBuy.ts`. The route reads each symbol's `prices.json` through `getClientInvestmentPrices` and can start from the holdings saved on `/investments`. Its model and storage contract are documented in `docs/BEFORE_YOU_BUY.md`.
 
 The visitor mode is operate. Someone plans a purchase, edits the starting portfolio, and compares what the same amount of additional money would change across two possible purchases. A professional peer can also read it as an independent product concept for Google Finance. I want the result to explain the tradeoff before the visitor has to interpret the historical measures.
 
@@ -40,6 +40,8 @@ The editor changes each holding's current dollar value and adds or removes holdi
 Valid drafts are validated and saved under `before-you-buy-portfolio-v1`. The route never writes to `/investments`'s `portfolio_holdings`. If browser storage is unavailable, the editor says that changes stay in the tab. Saved holdings use shares multiplied by each symbol's latest available closing price; a saved holding without prices is named as excluded, and the visitor can enter its dollar value to include it. An entirely unvalued saved portfolio is not treated as an empty account.
 
 The expanded holdings table scrolls within a 22rem cap. Purchase and holdings fields retain 44px minimum targets. Each stock-search instance has its own label, input, listbox, and option IDs. Suggestions inherit the route palette, stay within the viewport above or below the field, and support keyboard selection and click activation.
+
+Since 2026-12-24 a stock search whose symbol list is missing says so under the field and offers Try again. It says nothing until someone types. The arrow keys scroll the list to the active option, which carries a 3px bar beside its tint.
 
 ## Historical limits and unavailable states
 
@@ -87,3 +89,5 @@ Still open, with the options for each in the audit document:
 - The setup cannot be shared or bookmarked (G4-A-026, my call)
 
 Fixed on December 15, after the pull requests it waited on merged. Leaving a stock search commits a covered ticker and restores the last symbol for anything else (G4-A-020), and its suggestions are not Tab stops (G4-B-028). The same component backs the research search on /investments.
+
+Settled on 2026-12-24 by the site audit fixes. The page reads a `prices.json` for each symbol, which took the default page's data from 218 KB to 20 KB, and it never falls back to the snapshot. Removing a holding takes two presses, with Cancel under Confirm remove so the value column keeps its width. Retry data hands focus to the results section before it goes, and the editor's table keeps 5px of room at its right edge so a focus ring there isn't cut. The sector colours stay as they are in a contrast theme, because they are the key to the chart.

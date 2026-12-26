@@ -4,9 +4,10 @@ import { startTransition, useEffect, useMemo, type CSSProperties } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Plus, Sparkles, Trash2 } from "lucide-react";
 import { formatDateTime, formatUpdatedAt } from "@/lib/date-formatters";
-import { useLocalStorageString } from "@/hooks/useLocalStorageString";
+import { useLocalStoragePersistenceStatus, useLocalStorageString } from "@/hooks/useLocalStorageString";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
-import { f1PricesKey, parseF1Prices, applyF1Prices } from "@/lib/fantasyFormula1Records";
+import { f1PricesKey, f1ResultsKey, parseF1Prices, applyF1Prices } from "@/lib/fantasyFormula1Records";
+import { StorageNotice } from "@/components/StorageNotice";
 import { RaceNotebook } from "./RaceNotebook";
 import { readBrowserStorageString, writeBrowserStorageJson } from "@/lib/browserStorage";
 import {
@@ -292,7 +293,7 @@ function AssetsTable({
 
             return (
               <tr key={asset.id} data-selected={selected ? "true" : undefined}>
-                <td style={getTeamAccentStyle(asset.teamColor)}>
+                <th scope="row" aria-label={asset.name} style={getTeamAccentStyle(asset.teamColor)}>
                   <div className="ff1-asset">
                     <AssetAvatar asset={asset} />
                     <div className="ff1-asset-text">
@@ -338,7 +339,7 @@ function AssetsTable({
                       </div>
                     </dl>
                   </details>
-                </td>
+                </th>
                 <td className="hidden capitalize sm:table-cell">{asset.kind}</td>
                 <td data-align="end" className="hidden sm:table-cell">{formatMoney(asset.price)}<span className="ff1-asset-meta"> {Object.hasOwn(enteredPrices, asset.id) ? "Entered" : "Model"}</span></td>
                 <td data-align="end" className="hidden sm:table-cell">{formatPoints(asset.projectedPoints)}</td>
@@ -414,6 +415,10 @@ export function FantasyFormula1Client({ summary: seasonSummary }: FantasyFormula
   const assets = useMemo(() => applyF1Prices(modelAssets, prices.value), [modelAssets, prices.value]);
   const storageKey = getFantasyFormula1StorageKey(seasonSummary.season);
   const storedLineup = useLocalStorageString(storageKey);
+  const lineupStorage = useLocalStoragePersistenceStatus(storageKey);
+  const resultsStorage = useLocalStoragePersistenceStatus(f1ResultsKey(seasonSummary.season));
+  // The team, the entered prices, and the race notebook each save under a key of their own, and one notice covers them.
+  const isUnsaved = [lineupStorage, prices.status, resultsStorage].includes("memory-only");
   const lineup = useMemo(
     () => sanitizeFantasyFormula1Lineup(parsePersistedLineup(storedLineup) ?? EMPTY_FANTASY_FORMULA1_LINEUP, assets),
     [storedLineup, assets]
@@ -561,6 +566,7 @@ export function FantasyFormula1Client({ summary: seasonSummary }: FantasyFormula
             onToggleLock={toggleLock}
             onReset={resetLineup}
           />
+          <StorageNotice status={isUnsaved ? "memory-only" : "persistent"} className="ff1-empty" />
           <LineupCards candidates={candidates} selectedIds={selectedIds} onApply={applyCandidate} />
         </div>
 
@@ -586,7 +592,7 @@ export function FantasyFormula1Client({ summary: seasonSummary }: FantasyFormula
           />
         </section>
 
-        <RaceNotebook key={`${seasonSummary.season}-${nextMeeting?.key ?? "season"}`} season={seasonSummary.season} race={nextMeeting?.name ?? ""} date={(nextRaceStart ?? "").slice(0, 10)} sourceAt={seasonSummary.generatedAt} assets={modelAssets} lineup={summary} prices={prices.value} memoryOnly={prices.status === "memory-only"} onPrice={(id, value) => prices.update(latest => { const next = { ...latest }; if (value === null) delete next[id]; else next[id] = value; return next; })} />
+        <RaceNotebook key={`${seasonSummary.season}-${nextMeeting?.key ?? "season"}`} season={seasonSummary.season} race={nextMeeting?.name ?? ""} date={(nextRaceStart ?? "").slice(0, 10)} sourceAt={seasonSummary.generatedAt} assets={modelAssets} lineup={summary} prices={prices.value} onPrice={(id, value) => prices.update(latest => { const next = { ...latest }; if (value === null) delete next[id]; else next[id] = value; return next; })} />
         <section className="ff1-rules" aria-labelledby="ff1-rules-heading">
           <h2 id="ff1-rules-heading" className="ff1-h2">
             How the model scores a pick
@@ -596,7 +602,7 @@ export function FantasyFormula1Client({ summary: seasonSummary }: FantasyFormula
             rank keeps the front-runners expensive, so the value rating moves a cheaper pick up when
             its projection earns the slot. A sprint weekend adds a small lift, a team holds five
             drivers and two constructors under the $100m model budget, the optimizer keeps every
-            pick you lock, and the team saves in this browser.
+            pick you lock, and the team {lineupStorage === "memory-only" ? "lasts only while this page stays open" : "saves in this browser"}.
           </p>
         </section>
       </div>

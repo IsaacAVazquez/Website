@@ -2,7 +2,7 @@
 
 Current nav model, redirect table, and shell notes.
 
-**Last updated:** 2026-11-24
+**Last updated:** 2026-12-25
 
 ---
 
@@ -28,11 +28,13 @@ The same file exports `isCatalog97Route`, an exact-match test against those seve
 
 ## Header and footer behavior
 
-`src/components/catalog97/Catalog97Header.tsx` renders the header on every route. It maps `catalog97NavLinks` and gives the link whose href equals the pathname `aria-current="page"`. Since 2026-10-02 it also gives a link `aria-current="true"` when the pathname sits below its href (`/writing/<slug>` under Writing, for instance), and gives Dashboards that mark on every route `isDashboardRoute` matches, so a tool page reads as part of the Dashboards section. It opens site search on Cmd/Ctrl+K or `/`, and carries the theme toggle.
+`src/components/catalog97/Catalog97Header.tsx` renders the header on every route. It maps `catalog97NavLinks` and gives the link whose href equals the pathname `aria-current="page"`. Since 2026-10-02 it also gives a link `aria-current="true"` when the pathname sits below its href (`/writing/<slug>` under Writing, for instance), and gives Dashboards that mark on every route `isDashboardRoute` matches, so a tool page reads as part of the Dashboards section. It opens site search on Cmd/Ctrl+K, and carries the theme toggle.
 
 `src/components/ConditionalLayout.tsx` has two branches. The seven routes above pass through untouched because their page components render `Catalog97Shell` themselves. Every other route is wrapped in `src/components/catalog97/Catalog97ToolShell.tsx`, which takes `wide` from `WIDE_TOOL_ROUTES` and a build-note link from `projectBuildNoteLinks`. Both paths get the same header, the only page-level `main`, and the espresso footer from `Catalog97Shell`.
 
 The footer prints three link groups from `Catalog97Shell.tsx`. Pages holds Work, Writing, and Dashboards, Elsewhere holds GitHub, LinkedIn, and Résumé, and Site holds Now, Changelog, Accessibility, and Privacy. Its colophon also links `/back-room/receipt` (Print receipt) and `/back-room/registration` (the printer registration mark), two of the easter egg pages in `docs/EASTER_EGGS.md`.
+
+The header's links, the footer's, and the build note's on a project page are `src/components/catalog97/Catalog97FrameLink.tsx`, which fetches the page behind a link when someone points at it, focuses it, or touches it. Until 2026-12-24 every one but the two back-room links in the colophon was a plain `next/link`, and a page fetched each of them as it came into view.
 
 The eight fantasy football routes print a second nav under the header. `src/app/fantasy-football/layout.tsx` renders `src/components/fantasy/FantasyProductBar.tsx`, a `nav` labelled Fantasy football that links all eight routes in three groups (the redraft tools, the best ball pair, and the in-season pair) and gives the link whose href equals the pathname `aria-current="page"`.
 
@@ -109,5 +111,5 @@ Every fantasy shortcut and typo redirect is temporary except the two retired tie
 - `/writing` is the canonical writing route
 - `Work` is the public-facing nav label even though the route stays `/portfolio`
 - `Writing` is again a promoted global-nav item
-- `/investments`, `/investments/before-you-buy`, `/march-madness-2026`, `/fantasy-football/*`, `/formula-1`, `/fantasy-formula-1`, `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`, `/golf`, `/world-cup-2026`, `/earthquake-pulse`, `/bay-area-transit`, `/tech-startup-tracker`, `/github-trending-pulse`, `/agent-build-index`, `/ai-dev-tools`, `/frontier-models`, `/decision-lab`, `/enablement-assistant`, `/food-map`, `/recipe-finder`, `/wine-cellar`, `/travel`, `/travel-deals`, `/score-pools`, `/arcade`, `/news-pulse`, `/spacex-mission-control`, `/polling-aggregator`, `/mba-internship-notifications`, `/museum-log`, `/now`, `/changelog`, and `/fintech-tools/*` are live routes but not promoted in the global header. The ones listed in `DASHBOARD_ROUTES`, and the pages below them, still mark Dashboards as the current section through `isDashboardRoute`
+- `/investments`, `/investments/before-you-buy`, `/march-madness-2026`, `/fantasy-football/*`, `/formula-1`, `/fantasy-formula-1`, `/premier-league`, `/la-liga`, `/mlb`, `/nba`, `/nfl`, `/golf`, `/world-cup-2026`, `/earthquake-pulse`, `/bay-area-transit`, `/tech-startup-tracker`, `/github-trending-pulse`, `/agent-build-index`, `/ai-dev-tools`, `/frontier-models`, `/decision-lab`, `/enablement-assistant`, `/food-map`, `/recipe-finder`, `/wine-cellar`, `/travel`, `/travel-deals`, `/score-pools`, `/arcade`, `/news-pulse`, `/spacex-mission-control`, `/polling-aggregator`, `/mba-internship-notifications`, `/museum-log`, `/flight-tracker`, `/blackjack-trainer`, `/now`, `/changelog`, and `/fintech-tools/*` are live routes but not promoted in the global header. The ones listed in `DASHBOARD_ROUTES`, and the pages below them, still mark Dashboards as the current section through `isDashboardRoute`
 - `/search`, `/accessibility`, `/privacy`, the `/back-room/*` easter egg pages, and the `/teapot` route handler are also live and off the header; the footer links Accessibility, Privacy, and two back-room pages, and the header's Search button opens the search panel

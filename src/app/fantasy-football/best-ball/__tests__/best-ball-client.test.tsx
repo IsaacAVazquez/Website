@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 
 import { BestBallClient } from "../best-ball-client";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
@@ -164,6 +165,64 @@ describe("BestBallClient", () => {
     expect(screen.getByText(/kept for reference rather than refreshed/)).toBeInTheDocument();
   });
 
+  it("has the in-season notices and the head's dates in the first paint, and keeps them when the board loads", () => {
+    const dates = {
+      now: "2026-09-16T12:00:00.000Z",
+      generatedAt: "2026-09-11T09:24:17.592Z",
+      ranking: "2026-09-01T11:20:54.000Z",
+      adp: "2026-09-10T15:52:40.059Z",
+    };
+    jest.useFakeTimers({ now: new Date(dates.now) });
+    currentSearchParams = new URLSearchParams("contest=bbm-vii");
+    mockUseBestBallSnapshot.mockReturnValue({ snapshot: null, isLoading: true, error: null, retry: mockRetry });
+    const published = {
+      season: 2026,
+      generatedAt: dates.generatedAt,
+      rankingSource: { ...snapshot.rankingSource, asOf: dates.ranking },
+      superflexSource: null,
+      adpSource: { ...snapshot.adpSource, provider: "Underdog ADP via Hayden Winks", asOf: dates.adp },
+      refreshedAt: "2026-09-15T22:00:00.000Z",
+    };
+    const board = (props: { published?: typeof published }) => (
+      <BestBallClient initialState={{ contest: "bbm-vii", position: "all", query: "" }} {...props} />
+    );
+    const html = (props: { published?: typeof published }) => renderToString(board(props)).replace(/<!-- -->/g, "");
+
+    // The server reads no clock, so it names the week of the last refresh.
+    expect(html({ published })).toContain("Week 1 of the 2026 season.");
+    expect(html({ published })).toContain("This consensus is dated Sep 1, 2026 and the Underdog ADP Sep 10, 2026");
+    // A current board before the season has no notice, and no room held for one.
+    const asOf = "2026-08-20T09:00:00.000Z";
+    const preseason = {
+      ...published,
+      generatedAt: asOf,
+      rankingSource: { ...published.rankingSource, asOf },
+      adpSource: { ...published.adpSource, asOf },
+      refreshedAt: asOf,
+    };
+    expect(html({ published: preseason })).toContain("Underdog ADP Aug 20");
+    expect(html({ published: preseason })).not.toContain("ffb-notice");
+    expect(html({})).not.toContain("ffb-notice");
+
+    const texts = () => [
+      screen.getByRole("note").textContent,
+      screen.getByText(/^This consensus is dated/).textContent,
+      screen.getByText("8 contest lenses").closest("p")!.textContent,
+    ];
+    const { rerender } = render(board({ published }));
+    const before = texts();
+    expect(before[0]).toContain("Week 2 of the 2026 season.");
+
+    mockUseBestBallSnapshot.mockReturnValue({
+      snapshot: { ...snapshot, ...published },
+      isLoading: false,
+      error: null,
+      retry: mockRetry,
+    });
+    rerender(board({ published }));
+    expect(texts()).toEqual(before);
+  });
+
   it("renders the selected contest, moves quarterbacks for Superflex, and exposes the sourced fields", () => {
     const { container } = render(
       <BestBallClient initialState={{ contest: "superflex", position: "all", query: "" }} />,
@@ -212,7 +271,7 @@ describe("BestBallClient", () => {
     // where the rail is above the board. Beside the board all four are open.
     expect(cell("The room")).toHaveClass("hidden", "md:block");
     for (const label of ["How I read it", "2026 build range", "What I would watch"]) {
-      expect(cell(label)).toHaveClass("hidden", "min-[1200px]:block");
+      expect(cell(label)).toHaveClass("hidden", "min-[75rem]:block");
     }
     const toggle = within(format).getByRole("button", { name: "Show build guidance" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
@@ -797,6 +856,70 @@ describe("BestBallClient", () => {
     });
     expect(screen.getByRole("radio", { name: "All" })).toHaveFocus();
     expect(mockReplace).toHaveBeenLastCalledWith("/fantasy-football/best-ball?contest=superflex", { scroll: false });
+  });
+
+  it("doesn't write a cleared search back into the URL", () => {
+    jest.useFakeTimers();
+    mockReplace.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    render(<BestBallClient initialState={{ contest: "superflex", position: "all", query: "" }} />);
+
+    fireEvent.change(screen.getByRole("searchbox", { name: "Search best ball rankings" }), {
+      target: { value: "zzz" },
+    });
+    act(() => {
+      jest.advanceTimersByTime(200);
+    });
+    expect(currentSearchParams.get("q")).toBe("zzz");
+    mockReplace.mockClear();
+
+    fireEvent.click(screen.getByText("Clear search"));
+    expect(mockReplace).toHaveBeenCalled();
+    expect(mockReplace).not.toHaveBeenCalledWith(expect.stringContaining("q=zzz"), expect.anything());
+  });
+
+  it("keeps letters typed before its own search reaches the address, and takes the search Back brings", () => {
+    jest.useFakeTimers();
+    const element = () => <BestBallClient initialState={{ contest: "superflex", position: "all", query: "" }} />;
+    const { rerender } = render(element());
+    const addressBecomes = (query: string) => {
+      currentSearchParams = new URLSearchParams(`contest=superflex&q=${query}`);
+      rerender(element());
+    };
+    const pause = () => act(() => { jest.advanceTimersByTime(200); });
+
+    const search = screen.getByRole("searchbox", { name: "Search best ball rankings" });
+    fireEvent.change(search, { target: { value: "al" } });
+    pause();
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringContaining("q=al"), expect.anything());
+    fireEvent.change(search, { target: { value: "alle" } });
+    addressBecomes("al");
+    expect(search).toHaveValue("alle");
+    pause();
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringContaining("q=alle"), expect.anything());
+    addressBecomes("alle");
+
+    mockReplace.mockClear();
+    addressBecomes("chase");
+    pause();
+    expect(search).toHaveValue("chase");
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("takes the address's search when a link drops a write that was on its way", () => {
+    jest.useFakeTimers();
+    const element = () => <BestBallClient initialState={{ contest: "superflex", position: "all", query: "" }} />;
+    const { rerender } = render(element());
+    const search = screen.getByRole("searchbox", { name: "Search best ball rankings" });
+    fireEvent.change(search, { target: { value: "chase" } });
+    act(() => { jest.advanceTimersByTime(200); });
+    expect(mockReplace).toHaveBeenLastCalledWith(expect.stringContaining("q=chase"), expect.anything());
+
+    // The link's address holds no search, the same as the one before it.
+    currentSearchParams = new URLSearchParams("contest=superflex");
+    rerender(element());
+    expect(search).toHaveValue("");
   });
 
   it("holds the drawer's pick advice back in season and prints it on a current preseason board", () => {

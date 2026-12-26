@@ -25,6 +25,8 @@ import {
   getSpaceXSnapshotLaunches,
   getSpaceXSnapshotSummary,
   hasSpaceXSnapshotData,
+  readFlightNumber,
+  readPayloadCount,
 } from "@/lib/spacexSnapshot";
 
 export const LAUNCH_LIBRARY_API_BASE = "https://ll.thespacedevs.com/2.2.0";
@@ -789,25 +791,9 @@ function deriveCoreCount(launch: RawLl2Launch): number {
   return 0;
 }
 
-// Null when neither the crew list nor the description gives a number, so a
-// rideshare described as "dozens of satellites" never prints as one payload.
 function derivePayloadCount(launch: RawLl2Launch): number | null {
   const crewCount = getSpacecraftStage(launch)?.launch_crew?.length ?? 0;
-  if (crewCount > 0) {
-    return crewCount;
-  }
-
-  const description = launch.mission?.description ?? "";
-  const numericMatch =
-    description.match(/batch of (\d+)/i) ??
-    description.match(/carry(?:ing)? (\d+) satellites/i) ??
-    description.match(/(\d+) satellites/i);
-
-  if (numericMatch) {
-    return Number.parseInt(numericMatch[1] ?? "", 10) || null;
-  }
-
-  return null;
+  return crewCount || readPayloadCount(launch.mission?.description);
 }
 
 function normalizeLaunchCard(
@@ -824,8 +810,10 @@ function normalizeLaunchCard(
   return {
     id: launch.id,
     name: launch.mission?.name ?? launch.name ?? "Unnamed launch",
-    flightNumber:
-      launch.agency_launch_attempt_count ?? launch.orbital_launch_attempt_count ?? 0,
+    flightNumber: readFlightNumber(
+      launch.agency_launch_attempt_count ?? launch.orbital_launch_attempt_count ?? null,
+      datePrecision
+    ),
     upcoming,
     success: normalizeSuccess(launch.status),
     details: launch.mission?.description ?? null,

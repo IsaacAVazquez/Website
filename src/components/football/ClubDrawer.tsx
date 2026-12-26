@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { useRef } from "react";
 import { useModal } from "@/hooks/useModal";
 import { CrestAvatar } from "./CrestAvatar";
+import { DetailStatus } from "./DetailStatus";
 import { TeamResultPill } from "./TeamResultPill";
 import { StatFascia, type StatFasciaItem } from "./StatFascia";
 import type { GenericFixture } from "./FixtureCard";
@@ -51,7 +52,8 @@ function DrawerFixtureRow({ fixture, clubId }: { fixture: GenericFixture; clubId
   const loss = isFinal && goalsFor !== null && goalsAgainst !== null && goalsAgainst > goalsFor;
 
   return (
-    <div className="grid grid-cols-[24px_1fr_auto] items-center border-b border-[color-mix(in_srgb,var(--c97-rule)_50%,transparent)] last:border-b-0" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}>
+    // With larger text on a phone the opponent keeps the first line, and the date and the score go under it.
+    <div className="grid grid-cols-[1.5rem_1fr_auto] items-center border-b border-[color-mix(in_srgb,var(--c97-rule)_50%,transparent)] last:border-b-0 max-[19.99em]:grid-cols-[1.5rem_minmax(0,1fr)]" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}>
       <span
         className="inline-flex h-[22px] w-[22px] items-center justify-center border border-[var(--c97-rule)] font-mono text-3xs text-[var(--c97-ink-2)]"
       >
@@ -62,7 +64,7 @@ function DrawerFixtureRow({ fixture, clubId }: { fixture: GenericFixture; clubId
         {opponent.shortName}
       </span>
       {isFinal ? (
-        <span className="flex items-baseline" style={{ gap: "var(--c97-sp-1)" }}>
+        <span className="flex items-baseline max-[19.99em]:col-start-2" style={{ gap: "var(--c97-sp-1)" }}>
           <span className="font-mono text-2xs text-[var(--c97-ink-2)]">{formatFixtureDay(fixture)}</span>
           <span
             className="font-mono text-sm tabular-nums"
@@ -75,7 +77,7 @@ function DrawerFixtureRow({ fixture, clubId }: { fixture: GenericFixture; clubId
         </span>
       ) : (
         // The full date, since a weekday alone reads the same two Sundays running.
-        <span className="font-mono text-2xs text-[var(--c97-ink-2)]">{formatFixtureDateTime(fixture)}</span>
+        <span className="font-mono text-2xs text-[var(--c97-ink-2)] max-[19.99em]:col-start-2">{formatFixtureDateTime(fixture)}</span>
       )}
     </div>
   );
@@ -98,6 +100,7 @@ export function ClubDrawer({
   upcomingFixtures,
   isLoadingDetail = false,
   detailError = null,
+  onRetryDetail,
   onClose,
   testId,
 }: {
@@ -109,6 +112,8 @@ export function ClubDrawer({
   upcomingFixtures: GenericFixture[];
   isLoadingDetail?: boolean;
   detailError?: string | null;
+  /** Sends the club's request again after a failure. */
+  onRetryDetail: () => void;
   onClose: () => void;
   /** Optional `data-testid` on the drawer panel, for e2e coverage. */
   testId?: string;
@@ -149,8 +154,10 @@ export function ClubDrawer({
         aria-label={`${club.name} detail`}
         data-testid={testId}
         tabIndex={-1}
-        className="c97-enter-slide-x relative flex max-h-[88dvh] w-full flex-col overflow-y-auto border outline-none sm:max-h-none sm:h-full sm:w-[27rem]"
-        style={{ borderColor: "var(--c97-rule)", background: "var(--c97-surface)" }}
+        className="c97-enter-slide-x relative flex max-h-[88dvh] w-full flex-col overflow-y-auto border outline-none sm:max-h-none sm:h-full sm:w-[calc(27rem+env(safe-area-inset-right))]"
+        // A phone held sideways can have its camera on this edge, so the panel
+        // grows by that much and its content keeps its width clear of it.
+        style={{ borderColor: "var(--c97-rule)", background: "var(--c97-surface)", paddingRight: "env(safe-area-inset-right)" }}
       >
         <span
           aria-hidden="true"
@@ -158,7 +165,8 @@ export function ClubDrawer({
           style={{ background: club.accentColor || "var(--c97-rule)" }}
         />
 
-        <div className="relative border-b border-[var(--c97-rule)]" style={{ paddingInline: "var(--c97-sp-2)", paddingTop: "var(--c97-sp-3)", paddingBottom: "var(--c97-sp-2)" }}>
+        {/* The 2rem starts the name below the Close button in the corner, so a long one has the full width. */}
+        <div className="relative border-b border-[var(--c97-rule)]" style={{ paddingInline: "var(--c97-sp-2)", paddingTop: "max(var(--c97-sp-3), 2rem)", paddingBottom: "var(--c97-sp-2)" }}>
           <button
             type="button"
             onClick={onClose}
@@ -174,11 +182,11 @@ export function ClubDrawer({
               <p className="font-mono text-3xs uppercase tracking-[0.1em] text-[var(--c97-ink-2)]">
                 #{String(club.position).padStart(2, "0")} · {club.points} pts
               </p>
-              <h2 className="truncate text-xl font-bold tracking-tight text-[var(--c97-ink)]" style={{ marginTop: "var(--c97-sp-0)" }}>{club.name}</h2>
+              <h2 className="text-xl font-bold tracking-tight text-[var(--c97-ink)]" style={{ marginTop: "var(--c97-sp-0)" }}>{club.name}</h2>
               {formSequence.length > 0 ? (
                 // Oldest first, the same direction as the table's Last 5, with
                 // the latest result underlined the way the table marks it.
-                <div className="flex" style={{ marginTop: "var(--c97-sp-1)", paddingBottom: "var(--c97-sp-1)", gap: "var(--c97-sp-0)" }}>
+                <div className="flex flex-wrap" style={{ marginTop: "var(--c97-sp-1)", paddingBottom: "var(--c97-sp-1)", gap: "var(--c97-sp-0)" }}>
                   <span className="sr-only">{`Last ${formSequence.length} results, oldest first, latest last:`}</span>
                   {formSequence.map((result, index) => {
                     const isLatest = index === formSequence.length - 1;
@@ -188,8 +196,9 @@ export function ClubDrawer({
                         {isLatest ? (
                           <span
                             aria-hidden="true"
-                            className="absolute bg-[var(--c97-ink)]"
-                            style={{ insetInline: "var(--c97-sp-0)", bottom: "-5px", height: "2px" }}
+                            // A border, since forced colours paint over a background.
+                            className="absolute border-t-2 border-[var(--c97-ink)]"
+                            style={{ insetInline: "var(--c97-sp-0)", bottom: "-5px" }}
                           />
                         ) : null}
                       </span>
@@ -208,15 +217,14 @@ export function ClubDrawer({
 
         <StatFascia items={metrics} className="border-x-0 border-t-0" />
 
-        {isLoadingDetail || detailError ? (
-          <p
-            className="text-sm text-[var(--c97-ink-2)]" style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)" }}
-            role={detailError ? "alert" : "status"}
-            aria-live="polite"
-          >
-            {detailError || "Loading club fixtures…"}
-          </p>
-        ) : null}
+        <DetailStatus
+          className="text-sm text-[var(--c97-ink-2)]"
+          style={{ paddingInline: "var(--c97-sp-2)", paddingBlock: "var(--c97-sp-1)" }}
+          isLoading={isLoadingDetail}
+          loadingText="Loading club fixtures…"
+          error={detailError}
+          onRetry={onRetryDetail}
+        />
 
         {topScorers.length > 0 && (
           <div className="border-b border-[color-mix(in_srgb,var(--c97-rule)_55%,transparent)]" style={{ padding: "var(--c97-sp-2)" }}>

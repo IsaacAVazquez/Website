@@ -1,10 +1,7 @@
 "use client";
 
-import {
-  FollowPicker,
-  ProjectWorkspace,
-  StorageNotice,
-} from "@/components/ProjectWorkspace";
+import { FollowPicker, ProjectWorkspace } from "@/components/ProjectWorkspace";
+import { StorageNotice } from "@/components/StorageNotice";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { parseFollowedIds, toggleFollowedId } from "@/lib/personalFollowing";
 import type { GolfSummary } from "@/types/golf";
@@ -35,7 +32,8 @@ export function FollowedPlayers({
     >
       <FollowPicker
         label="Follow a player"
-        options={[...summary.players].sort((a, b) => a.name.localeCompare(b.name))}
+        // The locale is named so the server and the browser sort alike.
+        options={[...summary.players].sort((a, b) => a.name.localeCompare(b.name, "en"))}
         ids={store.value}
         onToggle={(id) =>
           store.update((latest) => toggleFollowedId(latest, id))

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SOURCE_META } from "@/lib/news-pulse-sources";
 import type { NewsArticle } from "@/lib/news-pulse-utils";
@@ -244,11 +244,11 @@ describe("NewsPulseClient", () => {
     render(<NewsPulseClient />);
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent(
+      expect(screen.getByRole("status")).toHaveTextContent(
         "The request for the latest headlines did not go through. Try again in a moment.",
       ),
     );
-    expect(screen.getByRole("alert")).not.toHaveTextContent("Failed to fetch");
+    expect(screen.getByRole("status")).not.toHaveTextContent("Failed to fetch");
   });
 
   it("renders the route-level error state when the API reports a total outage", async () => {
@@ -266,12 +266,58 @@ describe("NewsPulseClient", () => {
     render(<NewsPulseClient />);
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent(
+      expect(screen.getByRole("status")).toHaveTextContent(
         /No usable headlines came through on this refresh/i,
       ),
     );
 
     expect(screen.queryByText(/No headlines match this filter/i)).not.toBeInTheDocument();
+  });
+
+  it("keeps Try again and its focus through a retry, then moves to the page's name once it works", async () => {
+    mockFetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    render(<NewsPulseClient />);
+    const status = screen.getByRole("status");
+    expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument();
+    await waitFor(() => expect(status).toHaveTextContent("I could not load the feeds."));
+
+    let answer: (response: object) => void = () => undefined;
+    mockFetch.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
+    const button = screen.getByRole("button", { name: "Try again" });
+    button.focus();
+    fireEvent.click(button);
+    expect(status).toHaveTextContent("Refreshing live feeds");
+    expect(button).toHaveFocus();
+    expect(button).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(button);
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+
+    await act(async () => answer(makeOkResponse(baseResponse)));
+    expect(status).toBeEmptyDOMElement();
+    expect(screen.getByRole("heading", { level: 1, name: "News Pulse" })).toHaveFocus();
+  });
+
+  it("moves focus to the first headline that the last Show more adds", async () => {
+    // The Atlantic's column prints before the Guardian's, so of the two added the later one comes first.
+    const many = Array.from({ length: 26 }, (_, index) => ({
+      ...sampleArticles[(index + 1) % 2],
+      title: `Headline ${index}`,
+      link: `https://example.com/${index}`,
+    }));
+    mockFetch.mockResolvedValue(makeOkResponse({ ...baseResponse, articles: many }));
+    render(<NewsPulseClient />);
+
+    const button = await screen.findByRole("button", { name: "Show more" });
+    const scrollIntoView = jest.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    // A click with a detail of 0 is a key press, which brings the headline into view as well.
+    fireEvent.click(button, { detail: 0 });
+    delete (Element.prototype as Partial<Element>).scrollIntoView;
+
+    expect(button).not.toBeInTheDocument();
+    const added = within(screen.getByTestId("news-headlines-grid")).getByRole("link", { name: /^Headline 25/ });
+    expect(added).toHaveFocus();
+    expect(scrollIntoView.mock.contexts).toEqual([added]);
   });
 
   it("prints tone, length, and readability as one ruled table by outlet", async () => {

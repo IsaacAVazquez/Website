@@ -34,11 +34,12 @@ export function LeaderLedger({
           {entries.map((entry) => (
             <div
               key={`${title}-${entry.rank}-${entry.name}`}
-              className="flex min-h-[44px] items-center border-b border-[var(--c97-rule)]" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}
+              className="flex min-h-[44px] items-center border-b border-[var(--c97-rule)] max-[19.99em]:flex-wrap" style={{ paddingBlock: "var(--c97-sp-1)", gap: "var(--c97-sp-1)" }}
             >
               <span className="w-6 flex-shrink-0 text-sm tabular-nums text-[var(--c97-ink-2)]">{entry.rank}</span>
-              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--c97-ink)]">{entry.name}</span>
-              <span className="flex-shrink-0 text-2xs font-semibold uppercase tracking-[0.06em] text-[var(--c97-ink-2)]">
+              {/* With larger text on a phone the name keeps the first line, and the club and the figure go under it. */}
+              <span className="min-w-0 flex-1 truncate text-sm font-semibold text-[var(--c97-ink)] max-[19.99em]:basis-[calc(100%-1.5rem-var(--c97-sp-1))]">{entry.name}</span>
+              <span className="flex-shrink-0 text-2xs font-semibold uppercase tracking-[0.06em] text-[var(--c97-ink-2)] max-[19.99em]:ml-auto">
                 {entry.clubCode}
               </span>
               <span className="min-w-12 flex-shrink-0 text-right text-base font-bold tabular-nums text-[var(--c97-ink)]">

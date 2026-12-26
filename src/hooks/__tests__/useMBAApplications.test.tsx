@@ -6,6 +6,7 @@ import {
   loadMBAApplications,
 } from "@/lib/mba-applications";
 import { useMBAApplications, useMBAJobCandidates } from "../useMBAApplications";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import type { MBAJob, MBAJobCandidate } from "@/types/mba-jobs";
 
 const job: MBAJob = {
@@ -68,6 +69,102 @@ describe("useMBAApplications", () => {
 
     expect(result.current.applications[0].status).toBe("applied");
     expect(result.current.applications[0].appliedAt).not.toBeNull();
+  });
+
+  it("names only the applications a refused save would lose", () => {
+    const { result } = renderHook(() => useMBAApplications());
+    act(() => {
+      result.current.trackJob(job);
+    });
+    const [kept] = result.current.applications;
+    expect(result.current.unsavedIds.size).toBe(0);
+
+    const setItem = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      const other = { ...job, id: "brex-1", applyUrl: "https://example.com/brex" };
+      let added: string | undefined;
+      act(() => {
+        added = result.current.trackJob(other)?.id;
+      });
+      expect(result.current.storageStatus).toBe("memory-only");
+      expect([...result.current.unsavedIds]).toEqual([added]);
+
+      // An edit to the one that was saved is refused too, and a reload would undo it.
+      jest.useFakeTimers({ now: Date.now() + 1000 });
+      act(() => result.current.updateStatus(kept.id, "applied"));
+      expect(result.current.unsavedIds).toEqual(new Set([added, kept.id]));
+
+      // The next save that goes through takes the whole list with it.
+      setItem.mockRestore();
+      act(() => result.current.updateStatus(kept.id, "interviewing"));
+      expect(result.current.storageStatus).toBe("persistent");
+      expect(result.current.unsavedIds.size).toBe(0);
+    } finally {
+      jest.useRealTimers();
+      setItem.mockRestore();
+      resetBrowserStorageMemory();
+    }
+  });
+
+  it("keeps another tab's role, and its own delete, when saving works again after a refusal", () => {
+    const { result } = renderHook(() => useMBAApplications());
+    const role = (id: string) => ({ ...job, id, applyUrl: `https://example.com/${id}` });
+    act(() => {
+      result.current.trackJob(role("kept"));
+      result.current.trackJob(role("deleted"));
+    });
+    const deleted = result.current.applications.find(({ jobId }) => jobId === "deleted")!;
+
+    const setItem = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      act(() => result.current.removeApplication(deleted.id));
+      act(() => void result.current.trackJob(role("here")));
+      setItem.mockRestore();
+
+      // Another tab saves a role of its own over the copy this one could not write to.
+      const held = JSON.parse(window.localStorage.getItem(MBA_APPLICATIONS_STORAGE_KEY)!);
+      window.localStorage.setItem(
+        MBA_APPLICATIONS_STORAGE_KEY,
+        JSON.stringify([...held, createMBAApplicationFromJob(role("elsewhere"))])
+      );
+      const kept = result.current.applications.find(({ jobId }) => jobId === "kept")!;
+      act(() => result.current.updateStatus(kept.id, "applied"));
+
+      const saved = JSON.parse(window.localStorage.getItem(MBA_APPLICATIONS_STORAGE_KEY)!);
+      expect(saved.map(({ jobId }: { jobId: string }) => jobId).sort()).toEqual(["elsewhere", "here", "kept"]);
+      expect(result.current.applications).toHaveLength(3);
+    } finally {
+      setItem.mockRestore();
+      resetBrowserStorageMemory();
+    }
+  });
+
+  it("keeps one application when a role added by hand is tracked from the feed while saves are refused", () => {
+    const { result } = renderHook(() => useMBAApplications());
+    act(() => {
+      result.current.addManualApplication({ ...manualDraft, applyUrl: job.applyUrl });
+    });
+    const [{ id }] = result.current.applications;
+
+    const setItem = jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("full", "QuotaExceededError");
+    });
+    try {
+      act(() => {
+        result.current.trackJob(job);
+      });
+      act(() => {
+        result.current.updateApplication(id, { notes: "Call back Friday." });
+      });
+      expect(result.current.applications).toMatchObject([{ id, jobId: job.id, notes: "Call back Friday." }]);
+    } finally {
+      setItem.mockRestore();
+      resetBrowserStorageMemory();
+    }
   });
 
   it("imports backup data and merges it with existing applications", () => {

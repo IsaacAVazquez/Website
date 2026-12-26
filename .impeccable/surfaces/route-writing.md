@@ -98,3 +98,7 @@ Still open, with the options for each in the audit document:
 ## Featured plates, 2026-12-22
 
 A featured post with no photograph prints its title on the plate, in Newsreader at the `--c97-fs-h1` step, and the h2 moves onto the plate with it. A post with a photograph keeps the title under the picture. Before this the two newest posts showed as blank ink fields at the top of the page, and only 50 of the 265 files in `content/blog/` had a photograph that day. The generated share card still does not go in the slot, for the reason in `featuredCover`.
+
+## Site audit, 2026-12-24
+
+The filters, the search text, and the open archive are kept in the address, and each change replaces the history entry, so Back leaves the page. The server never reads the address, so every article stays in the first HTML.

@@ -2,7 +2,8 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { fireEvent } from "@testing-library/react";
 import { MissionControlHero } from "../MissionControlHero";
-import type { MissionControlSummary, MissionLaunchCard } from "@/types/spacex";
+import { MissionDrawer } from "../MissionDrawer";
+import type { MissionControlSummary, MissionLaunchCard, MissionLaunchDetail } from "@/types/spacex";
 
 (
   globalThis as typeof globalThis & { IS_REACT_ACT_ENVIRONMENT: boolean }
@@ -32,11 +33,11 @@ const summary = {
   heroMessage: null,
 } as unknown as MissionControlSummary;
 
-function renderHero(root: Root, initialRenderTimestampMs: number) {
+function renderHero(root: Root, initialRenderTimestampMs: number, shown = summary) {
   act(() => {
     root.render(
       <MissionControlHero
-        summary={summary}
+        summary={shown}
         isLoading={false}
         error={null}
         initialRenderTimestampMs={initialRenderTimestampMs}
@@ -144,6 +145,32 @@ describe("MissionControlHero T-0 liftoff", () => {
     expect(container.querySelector(".sx-mast-schedule")).toHaveTextContent(
       "Awaiting refreshed schedule from upstream API",
     );
+  });
+
+  it("leaves the flight number out of the masthead and the drawer when the launch has none", () => {
+    jest.setSystemTime(NET - 60_000);
+    const unnumbered = { ...launch, flightNumber: null };
+    renderHero(root, NET - 60_000, { ...summary, heroLaunch: unnumbered });
+    expect(container.querySelector(".sx-mast-kicker")).toHaveTextContent(/^Next mission$/);
+
+    const detail = { ...unnumbered, crew: [], payloads: [], capsules: [], cores: [], failures: [], rocket: null, launchpad: null } as unknown as MissionLaunchDetail;
+    act(() => {
+      root.render(
+        <MissionDrawer
+          launchId={launch.id}
+          detail={detail}
+          activePanel="overview"
+          isLoading={false}
+          error={null}
+          onRetry={() => {}}
+          onPanelChange={() => {}}
+          onClose={() => {}}
+        />,
+      );
+    });
+    const drawer = container.querySelector('[data-testid="mission-detail-panel"]');
+    expect(drawer).toHaveTextContent("SLC-40");
+    expect(drawer).not.toHaveTextContent("Flight #");
   });
 
   it("does nothing when the page opens after T-0", () => {

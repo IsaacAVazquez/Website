@@ -5,6 +5,7 @@ import type {
   InvestmentDataSource,
   InvestmentSnapshot,
   InvestmentsIndex,
+  StockPrice,
 } from "@/types/investment";
 import { normalizeInvestmentSnapshot } from "@/lib/investmentFreshness";
 import { normalizeInvestmentsIndex } from "@/lib/investmentsIndex";
@@ -14,13 +15,32 @@ type CachedEntry<T> = {
   timestamp: number;
 };
 
+/** prices.json, the part of a snapshot that needs no statements. `closes` runs beside `dates`. */
+export interface InvestmentPricesFile {
+  shortName?: string;
+  sector?: string;
+  dates: string[];
+  closes: number[];
+}
+
+export interface InvestmentPrices {
+  shortName?: string;
+  sector?: string;
+  prices: Pick<StockPrice, "date" | "close">[];
+}
+
+interface SymbolStore<T> {
+  cache: Map<string, CachedEntry<T>>;
+  inflight: Map<string, Promise<T>>;
+}
+
 const INDEX_TTL_MS = 5 * 60 * 1000;
 const SNAPSHOT_TTL_MS = 5 * 60 * 1000;
 
 const indexCache = new Map<string, CachedEntry<InvestmentsIndex>>();
-const snapshotCache = new Map<string, CachedEntry<InvestmentSnapshot>>();
 const indexInflight = new Map<string, Promise<InvestmentsIndex>>();
-const snapshotInflight = new Map<string, Promise<InvestmentSnapshot>>();
+const snapshotStore: SymbolStore<InvestmentSnapshot> = { cache: new Map(), inflight: new Map() };
+const pricesStore: SymbolStore<InvestmentPrices> = { cache: new Map(), inflight: new Map() };
 
 interface ClientInvestmentDataError extends Error {
   status: number;
@@ -102,16 +122,19 @@ export async function getClientInvestmentsIndex(): Promise<InvestmentsIndex> {
   return promise;
 }
 
-export async function getClientInvestmentSnapshot(
-  symbol: string
-): Promise<InvestmentSnapshot> {
+async function loadSymbolFile<File, T>(
+  symbol: string,
+  fileName: string,
+  { cache, inflight }: SymbolStore<T>,
+  parse: (file: File) => T
+): Promise<T> {
   const upperSymbol = symbol.toUpperCase();
-  const cached = snapshotCache.get(upperSymbol);
+  const cached = cache.get(upperSymbol);
   if (cached && Date.now() - cached.timestamp < SNAPSHOT_TTL_MS) {
     return cached.data;
   }
 
-  const existing = snapshotInflight.get(upperSymbol);
+  const existing = inflight.get(upperSymbol);
   if (existing) {
     return existing;
   }
@@ -129,15 +152,12 @@ export async function getClientInvestmentSnapshot(
       }
 
       try {
-        const snapshotResponse = await fetchJson<InvestmentSnapshot>(
-          `/data/investments/${encodeURIComponent(upperSymbol)}/snapshot.json`
+        const response = await fetchJson<File>(
+          `/data/investments/${encodeURIComponent(upperSymbol)}/${fileName}`
         );
-        const snapshot = normalizeInvestmentSnapshot(snapshotResponse.data);
-        snapshotCache.set(upperSymbol, {
-          data: snapshot,
-          timestamp: Date.now(),
-        });
-        return snapshot;
+        const data = parse(response.data);
+        cache.set(upperSymbol, { data, timestamp: Date.now() });
+        return data;
       } catch {
         throw createClientInvestmentDataError(
           `Curated research data for ${upperSymbol} is temporarily unavailable.`,
@@ -148,15 +168,29 @@ export async function getClientInvestmentSnapshot(
         );
       }
     })
-    .finally(() => snapshotInflight.delete(upperSymbol));
+    .finally(() => inflight.delete(upperSymbol));
 
-  snapshotInflight.set(upperSymbol, promise);
+  inflight.set(upperSymbol, promise);
   return promise;
+}
+
+export function getClientInvestmentSnapshot(symbol: string): Promise<InvestmentSnapshot> {
+  return loadSymbolFile(symbol, "snapshot.json", snapshotStore, normalizeInvestmentSnapshot);
+}
+
+/** The closes, sector, and name on their own, about 1.5 KB compressed where a whole snapshot is nearer 30. */
+export function getClientInvestmentPrices(symbol: string): Promise<InvestmentPrices> {
+  return loadSymbolFile(symbol, "prices.json", pricesStore, ({ dates, closes, ...about }: InvestmentPricesFile) => ({
+    ...about,
+    prices: dates.map((date, i) => ({ date, close: closes[i] })),
+  }));
 }
 
 export function clearClientInvestmentDataCaches() {
   indexCache.clear();
-  snapshotCache.clear();
   indexInflight.clear();
-  snapshotInflight.clear();
+  for (const { cache, inflight } of [snapshotStore, pricesStore]) {
+    cache.clear();
+    inflight.clear();
+  }
 }

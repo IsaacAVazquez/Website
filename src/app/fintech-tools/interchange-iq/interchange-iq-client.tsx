@@ -14,6 +14,7 @@ import {
   DEFAULT_INTERCHANGE_VOLUME,
 } from "@/lib/interchangeIq";
 import { useDebounce } from "@/hooks/useDebounce";
+import { useScrollSafeSlider } from "@/hooks/useScrollSafeSlider";
 import { breakevenScale, feeStatement, formatFee as fmtFull } from "./feeStatement";
 import { StatementQuoteComparison } from "./StatementQuoteComparison";
 import "./interchange-iq.css";
@@ -48,6 +49,7 @@ function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChan
   // The typed text stays local until it lands inside the range, so a value
   // still being typed never drives the model, and the field snaps back on blur.
   const [draft, setDraft] = useState<string | null>(null);
+  const scrollSafe = useScrollSafeSlider(value, onChange);
   const typed = draft !== null && draft.trim() !== "" ? Number(draft) : NaN;
   const outOfRange = Number.isFinite(typed) && (typed < min || typed > max);
   return (
@@ -70,6 +72,7 @@ function Slider({ label, exactLabel, value, min, max, step, decimals = 0, onChan
           aria-valuetext={format(value)}
           aria-describedby={hintId}
           onChange={(e) => onChange(Number(e.target.value))}
+          {...scrollSafe}
           className="iq-range"
         />
         <input

@@ -33,6 +33,7 @@ import {
 } from "@/lib/date-formatters";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { RetryButton } from "@/components/RetryButton";
 import { FollowedRacing } from "./FollowedRacing";
 import type { Formula1RaceRow } from "./raceFollowing";
 
@@ -76,11 +77,13 @@ async function fetchFormula1Meeting(
   meetingKey: string,
   signal: AbortSignal
 ): Promise<Formula1MeetingSummary> {
-  const response = await fetch(`/api/formula-1/meetings/${meetingKey}`, { signal });
-  const payload = (await response.json()) as Formula1MeetingSummary & { error?: string };
+  // The API's own message can name what went wrong. A dropped connection or a reply that
+  // isn't JSON gets this page's sentence.
+  const response = await fetch(`/api/formula-1/meetings/${meetingKey}`, { signal }).catch(() => null);
+  const payload = (await response?.json().catch(() => null)) as (Formula1MeetingSummary & { error?: string }) | null;
 
-  if (!response.ok) {
-    throw new Error(payload.error || "Unable to load the race weekend detail.");
+  if (!response?.ok || !payload) {
+    throw new Error(payload?.error || "Unable to load the race weekend detail.");
   }
 
   return payload;
@@ -364,11 +367,11 @@ function StandingsTable({
             <tr key={row.key}>
               <td className={styles.num}>{row.position}</td>
               {/* Under 560px the Team and Last race columns are hidden, so each rides under its neighbour. */}
-              <td>
+              <th scope="row">
                 <span className={styles.livery} style={{ background: liveryOf(row.teamColor) }} aria-hidden="true" />
                 {row.name}
                 {row.team ? <span className={styles.narrowOnly}>{row.team}</span> : null}
-              </td>
+              </th>
               {showTeam ? <td className={`${styles.muted} ${styles.wideOnly}`}>{row.team}</td> : null}
               <td className={`${styles.num} ${styles.strong}`}>
                 {formatPoints(row.points)}
@@ -449,7 +452,7 @@ function MeetingSchedule({ meeting }: { meeting: Formula1MeetingSummary }) {
 function MeetingDetailPanel({ meeting, named }: { meeting: Formula1MeetingSummary; named: boolean }) {
   const gmt = formatGmtOffset(meeting.gmtOffset);
   return (
-    <article className={styles.detail} aria-label={`${meeting.name} weekend`}>
+    <>
       {named ? (
         <h3 className="sr-only">{meeting.name} weekend</h3>
       ) : (
@@ -491,7 +494,7 @@ function MeetingDetailPanel({ meeting, named }: { meeting: Formula1MeetingSummar
           )}
         </div>
       </div>
-    </article>
+    </>
   );
 }
 
@@ -499,25 +502,34 @@ function MeetingDetailPanel({ meeting, named }: { meeting: Formula1MeetingSummar
  * Placeholder while a meeting's full detail (schedule + classification)
  * loads from /api/formula-1/meetings/[meetingId], or when that fetch fails.
  */
-function MeetingDetailFallback({ meeting, error }: { meeting: Formula1MeetingMeta; error: string | null }) {
+function MeetingDetailFallback({
+  meeting,
+  error,
+  onRetry,
+}: {
+  meeting: Formula1MeetingMeta;
+  error: string | null;
+  onRetry: () => void;
+}) {
   return (
-    <article className={styles.detail}>
+    <>
       <p className={styles.kicker}>{meeting.status}</p>
       <h3 className={styles.h3}>
         <CountryFlag flagUrl={meeting.countryFlag} countryName={meeting.countryName} />
         {meeting.name}
       </h3>
       {error ? (
-        <p role="alert" className={styles.alert}>
-          <CircleAlert size={16} aria-hidden="true" />
-          {error}
-        </p>
-      ) : (
-        <p role="status" className={styles.empty}>
-          Loading race weekend detail…
-        </p>
-      )}
-    </article>
+        <>
+          <p role="alert" className={styles.alert}>
+            <CircleAlert size={16} aria-hidden="true" />
+            {error}
+          </p>
+          <div>
+            <RetryButton className="c97-btn" onRetry={onRetry} />
+          </div>
+        </>
+      ) : null}
+    </>
   );
 }
 
@@ -659,8 +671,15 @@ export function Formula1Client({ summary, initialMeeting, raceResults = [] }: Fo
   const pushHref = useRouteSync("/formula-1", desiredHref);
   const reduceMotion = useReducedMotion();
 
+  // The effect below asks again once no error is stored for the weekend.
+  function retryMeeting(key: string) {
+    setMeetingDetailErrors(({ [key]: _, ...rest }) => rest);
+  }
+
   function navigate(nextState: Formula1RouteState) {
     const resolvedNextState = resolveFormula1State(nextState, summary);
+    const { meeting } = resolvedNextState;
+    if (meeting && meetingDetailErrors[meeting]) retryMeeting(meeting);
     pushHref(buildFormula1Href(resolvedNextState, searchParams, summary.defaultMeetingKey));
   }
 
@@ -698,22 +717,10 @@ export function Formula1Client({ summary, initialMeeting, raceResults = [] }: Fo
         setMeetingDetails((current) =>
           current[selectedMeetingKey] ? current : { ...current, [selectedMeetingKey]: meeting }
         );
-        setMeetingDetailErrors((current) => {
-          if (!(selectedMeetingKey in current)) {
-            return current;
-          }
-
-          const next = { ...current };
-          delete next[selectedMeetingKey];
-          return next;
-        });
       })
       .catch((error: Error) => {
-        if (!cancelled && error.name !== "AbortError") {
-          setMeetingDetailErrors((current) => ({
-            ...current,
-            [selectedMeetingKey]: error.message || "Unable to load the race weekend detail.",
-          }));
+        if (!cancelled) {
+          setMeetingDetailErrors((current) => ({ ...current, [selectedMeetingKey]: error.message }));
         }
       });
 
@@ -769,15 +776,33 @@ export function Formula1Client({ summary, initialMeeting, raceResults = [] }: Fo
     ? summary.meetings.findIndex((meeting) => meeting.key === highlightMeeting.key) + 1
     : 0;
 
-  // The calendar scrolls a pick's detail to the top, past the masthead, so only
-  // the overview leaves the name to the masthead.
-  const detail = selectedMeeting ? (
-    <MeetingDetailPanel
-      meeting={selectedMeeting}
-      named={resolvedState.view === "overview" && selectedMeeting.key === highlightMeeting?.key}
-    />
-  ) : selectedMeetingMeta ? (
-    <MeetingDetailFallback meeting={selectedMeetingMeta} error={selectedMeetingError} />
+  const isDetailLoading = !selectedMeeting && !selectedMeetingError;
+  const detail = selectedMeetingMeta ? (
+    // One article from a failure to the loaded weekend, so it can hold focus while a second try runs.
+    <article
+      tabIndex={-1}
+      className={styles.detail}
+      aria-label={`${selectedMeetingMeta.name} weekend`}
+    >
+      {selectedMeeting ? (
+        <MeetingDetailPanel
+          meeting={selectedMeeting}
+          // The calendar scrolls a pick's detail to the top, past the masthead, so only
+          // the overview leaves the name to the masthead.
+          named={resolvedState.view === "overview" && selectedMeeting.key === highlightMeeting?.key}
+        />
+      ) : (
+        <MeetingDetailFallback
+          meeting={selectedMeetingMeta}
+          error={selectedMeetingError}
+          onRetry={() => retryMeeting(selectedMeetingMeta.key)}
+        />
+      )}
+      {/* On the page before its text changes, so a screen reader hears a load start. */}
+      <p role="status" className={isDetailLoading ? styles.empty : "sr-only"}>
+        {isDetailLoading ? "Loading race weekend detail…" : ""}
+      </p>
+    </article>
   ) : null;
 
   return (

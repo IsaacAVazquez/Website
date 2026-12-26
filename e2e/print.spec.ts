@@ -48,12 +48,8 @@ async function filteredOrBlended(page: Page) {
 // squeezed there. These tests read styles and print nothing.
 const DESKTOP = { width: 1600, height: 900 };
 
-// These tests read computed styles, so they wait for the DOM and not for the
-// page's `load` event. Since #580 Home loads its plates eagerly, and `load`
-// then waits on every image variant the viewport picks. On the CI runner one
-// cold AVIF encode (the 750px retro-launch-pad plate, requested only at the
-// desktop width) took longer than the 15s navigation budget on 2026-10-09 and
-// timed the desktop test out twice.
+// These tests read computed styles, so they wait for the DOM and not for
+// `load`, which waits on every picture.
 const open = (page: Page, route: string) =>
   page.goto(route, { waitUntil: "domcontentloaded" });
 

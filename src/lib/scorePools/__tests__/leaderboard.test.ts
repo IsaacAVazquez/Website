@@ -139,6 +139,57 @@ describe("risk profile from the standing", () => {
     expect(Math.abs(profile.k)).toBeLessThan(0.15);
   });
 
+  it("names both gaps mid-pack, and only calls it a lead with nobody above", () => {
+    const say = (overrides: Partial<StandingContext>) =>
+      deriveRiskProfile(standing({ myPoints: 41, gamesRemaining: 9, ...overrides }), RULES, DEFAULT_RISK_PARAMS).explanation;
+
+    expect(say({ nearestAbovePoints: 44, nearestBelowPoints: 39 })).toMatch(/^You're 3 back and 2 clear with 9 games left, so the play is to move with the field/);
+    expect(say({ nearestAbovePoints: 61, nearestBelowPoints: 21, gamesRemaining: 1 })).toMatch(/^You're 20 back and 20 clear with 1 game left, so it makes sense to accept variance/);
+    expect(say({ nearestBelowPoints: 39 })).toMatch(/^You lead by 2 with 9 games left, so the play is/);
+    expect(say({ nearestAbovePoints: 44 })).toMatch(/^You trail by 3 with 9 games left, so it makes sense/);
+  });
+
+  it("says a forced approach was set by hand when no gap backs it", () => {
+    const say = (overrides: Partial<StandingContext>) =>
+      deriveRiskProfile(standing(overrides), RULES, DEFAULT_RISK_PARAMS).explanation;
+
+    expect(say({ posture: "protect", nearestAbovePoints: 52 })).toMatch(/^You trail by 2 with 5 games left, and this pool is set to protect the lead, so the play is/);
+    expect(say({ posture: "chase", nearestBelowPoints: 48 })).toMatch(/^You lead by 2 with 5 games left, and this pool is set to chase, so it makes sense/);
+    expect(say({ posture: "protect" })).toMatch(/^With 5 games left, this pool is set to protect the lead, so/);
+  });
+
+  it("gives the pool's own setting as the reason whenever the approach is set by hand", () => {
+    const say = (overrides: Partial<StandingContext>) =>
+      deriveRiskProfile(standing(overrides), RULES, DEFAULT_RISK_PARAMS).explanation;
+
+    expect(say({ posture: "neutral", nearestAbovePoints: 70, nearestBelowPoints: 49 })).toBe(
+      "You're 20 back and 1 clear with 5 games left, and this pool is set to neutral, so straight expected points is the play.",
+    );
+    expect(say({ posture: "neutral", nearestBelowPoints: 49 })).toMatch(/^You lead by 1 with 5 games left, and this pool is set to neutral/);
+    expect(say({ posture: "protect", nearestAbovePoints: 70, nearestBelowPoints: 49 })).toMatch(/1 clear with 5 games left, and this pool is set to protect the lead/);
+  });
+
+  it("only says the pressures cancel, or that nobody is near, when that is so", () => {
+    const read = (overrides: Partial<StandingContext>) => {
+      const { k, explanation } = deriveRiskProfile(standing(overrides), RULES, DEFAULT_RISK_PARAMS);
+      expect(k).toBe(0);
+      return explanation;
+    };
+
+    expect(read({ nearestAbovePoints: 54, nearestBelowPoints: 48, gamesRemaining: 9 })).toMatch(/^You're 4 back and 2 clear with 9 games left, so the pressures roughly cancel/);
+    expect(read({ nearestAbovePoints: 51, gamesRemaining: 38 })).toMatch(/^You trail by 1 with 38 games left, which isn't enough to change the approach/);
+    expect(read({ nearestAbovePoints: 50, gamesRemaining: 0 })).toMatch(/^You're level with the rival above with 0 games left/);
+    expect(read({})).toBe("With 5 games left and no tight race on either side, straight expected points is the play.");
+  });
+
+  it("prints a level total in words and a fractional gap without float noise", () => {
+    const say = (overrides: Partial<StandingContext>) =>
+      deriveRiskProfile(standing(overrides), RULES, DEFAULT_RISK_PARAMS).explanation;
+
+    expect(say({ nearestBelowPoints: 50 })).toMatch(/^You're level at the top with 5 games left/);
+    expect(say({ myPoints: 50.1, nearestAbovePoints: 52.3 })).toMatch(/^You trail by 2.2 with/);
+  });
+
   it("forced postures override the derivation", () => {
     expect(
       deriveRiskProfile(standing({ posture: "neutral", nearestBelowPoints: 49 }), RULES, DEFAULT_RISK_PARAMS).k,

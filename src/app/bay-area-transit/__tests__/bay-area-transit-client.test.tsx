@@ -303,12 +303,41 @@ describe("BayAreaTransitClient", () => {
 
     // The server sends the board for the station in the URL, and here it had none.
     renderClient({ initialStationBoard: null });
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("BART is down");
+    expect(await screen.findByText("BART is down")).toHaveAttribute("role", "status");
 
-    fireEvent.click(within(alert).getByRole("button", { name: "Try again" }));
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(await screen.findByText("Millbrae")).toBeInTheDocument();
+    expect(screen.queryByText("BART is down")).toBeNull();
     expect(fetchMock.mock.calls.filter(([url]) => url.includes("/stations/"))).toHaveLength(2);
+  });
+
+  it("keeps a failed board's message and button up through the page's own refresh", async () => {
+    const intervalSpy = jest.spyOn(window, "setInterval");
+    let answerBoard: (value: unknown) => void = () => {};
+    let boardAnswers = 0;
+    mockFetch((url) => {
+      if (url.endsWith("/summary")) return jsonResponse(SUMMARY);
+      boardAnswers += 1;
+      // The board loads once, fails at the next refresh, and is held at the one after.
+      if (boardAnswers === 1) return jsonResponse(board("embr", "Embarcadero", "Antioch"));
+      if (boardAnswers === 2) return jsonResponse({ error: "BART is down" }, 503);
+      return new Promise((resolve) => { answerBoard = resolve; });
+    });
+    renderClient();
+    await waitFor(() => expect(boardAnswers).toBe(1));
+    const tick = intervalSpy.mock.calls.find(([, delay]) => delay === 60_000)?.[0] as () => void;
+    await act(async () => tick());
+    const button = await screen.findByRole("button", { name: "Try again" });
+    act(() => button.focus());
+
+    await act(async () => tick());
+    expect(boardAnswers).toBe(3);
+    expect(screen.getByText("BART is down")).toBeInTheDocument();
+    expect(button).toHaveFocus();
+
+    await act(async () => answerBoard(await jsonResponse(board("embr", "Embarcadero", "Daly City"))));
+    expect(screen.getByText("Daly City")).toBeInTheDocument();
+    expect(screen.queryByText("BART is down")).toBeNull();
   });
 
   it("falls back to a generic message when the board error has none", async () => {
@@ -317,7 +346,65 @@ describe("BayAreaTransitClient", () => {
 
     // The server sends the board for the station in the URL, and here it had none.
     renderClient({ initialStationBoard: null });
-    expect(await screen.findByRole("alert")).toHaveTextContent("Unable to load station board.");
+    expect(await screen.findByText("Unable to load station board.")).toBeInTheDocument();
+  });
+
+  it("prints its own sentence, and not the browser's, when the board request gets no answer", async () => {
+    currentSearchParams = new URLSearchParams("station=mont");
+    mockFetch((url) => (url.includes("/stations/") ? Promise.reject(new TypeError("Failed to fetch")) : never()));
+    renderClient({ initialStationBoard: null });
+    expect(await screen.findByText("Unable to load station board.")).toBeInTheDocument();
+    expect(screen.queryByText(/failed to fetch/i)).toBeNull();
+  });
+
+  it("says the times are loading until this browser has read the default station's board", async () => {
+    // The saved copy the server sent is hours old, so every train on it has left.
+    const saved = { ...board("embr", "Embarcadero", "Antioch"), generatedAt: "2026-10-03T09:00:00Z" };
+    let answerSummary: (value: unknown) => void = () => {};
+    let answerBoard: (value: unknown) => void = () => {};
+    mockFetch(
+      (url) =>
+        new Promise((resolve) => {
+          if (url.endsWith("/summary")) answerSummary = resolve;
+          else answerBoard = resolve;
+        })
+    );
+    renderClient({ initialStationBoard: saved });
+    expect(screen.getByText("Loading departures…")).toBeInTheDocument();
+    expect(screen.queryByText(/no upcoming|no trains|already left/i)).toBeNull();
+
+    // The summary answers first and the board is asked for after it.
+    await act(async () => answerSummary(await jsonResponse(SUMMARY)));
+    expect(screen.getByText("Loading departures…")).toBeInTheDocument();
+    await act(async () => answerBoard(await jsonResponse(board("embr", "Embarcadero", "Daly City"))));
+    expect(screen.getByText("Daly City")).toBeInTheDocument();
+    expect(screen.queryByText("Loading departures…")).toBeNull();
+  });
+
+  it("says a failed first read failed, and sends that request again from Try again", async () => {
+    const saved = { ...board("embr", "Embarcadero", "Antioch"), generatedAt: "2026-10-03T09:00:00Z" };
+    let failing = true;
+    const fetchMock = mockFetch((url) => {
+      if (failing) return jsonResponse({}, 503);
+      return url.endsWith("/summary") ? jsonResponse(SUMMARY) : jsonResponse(board("embr", "Embarcadero", "Daly City"));
+    });
+    renderClient({ initialStationBoard: saved });
+    expect(await screen.findByText("The latest departures couldn't be loaded.")).toBeInTheDocument();
+    expect(screen.queryByText(/no upcoming|no trains|already left/i)).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    failing = false;
+    const button = screen.getByRole("button", { name: "Try again" });
+    act(() => button.focus());
+    fireEvent.click(button);
+    expect(await screen.findByText("Daly City")).toBeInTheDocument();
+    expect(fetchMock.mock.calls.map(([url]) => url)).toEqual([
+      "/api/bay-area-transit/summary",
+      "/api/bay-area-transit/summary",
+      "/api/bay-area-transit/stations/embr",
+    ]);
+    // The button is gone, so focus is on the board it was in.
+    expect(document.activeElement).toHaveClass("c97-transit-board-inner");
   });
 
   it("keeps the alerts view when a station is picked on the map", () => {

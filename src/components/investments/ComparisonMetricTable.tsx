@@ -2,6 +2,7 @@
 
 import { TrendingUp } from "lucide-react";
 import React from "react";
+import { hasBetterSide } from "@/lib/investmentFormatting";
 import { TerminalPanel } from "./TerminalPanel";
 
 export interface MetricRow {
@@ -25,6 +26,7 @@ function formatValue(v: string | number | null | undefined): string {
 }
 
 function compareValues(
+  label: string,
   a: string | number | null | undefined,
   b: string | number | null | undefined,
   higherIsBetter: boolean | null
@@ -32,7 +34,7 @@ function compareValues(
   if (higherIsBetter === null) return "none";
   const numA = typeof a === "number" ? a : parseFloat(String(a ?? ""));
   const numB = typeof b === "number" ? b : parseFloat(String(b ?? ""));
-  if (isNaN(numA) || isNaN(numB)) return "none";
+  if (isNaN(numA) || isNaN(numB) || !hasBetterSide(label, numA, numB)) return "none";
   if (numA === numB) return "tie";
   const aWins = higherIsBetter ? numA > numB : numA < numB;
   return aWins ? "a" : "b";
@@ -42,27 +44,27 @@ export function ComparisonMetricTable({ title, rows, symbolA, symbolB }: Props) 
   return (
     <TerminalPanel>
       <h3 className="text-sm font-semibold text-[var(--c97-ink)]" style={{ marginBottom: "var(--c97-sp-2)" }}>{title}</h3>
-      <div className="overflow-x-auto" role="region" tabIndex={0} aria-label={`${title} comparison table`}>
+      <div className="relative overflow-x-auto" role="region" tabIndex={0} aria-label={`${title} comparison table`}>
         <table className="w-full text-sm" aria-label={`${title} comparison`}>
           <thead>
             <tr className="border-b border-[var(--c97-rule)]">
-              <th className="text-left text-xs font-medium text-[var(--c97-label)] w-1/2" style={{ paddingBlock: "var(--c97-sp-1)", paddingRight: "var(--c97-sp-2)" }}>
+              <th scope="col" className="text-left text-xs font-medium text-[var(--c97-label)] w-1/2" style={{ paddingBlock: "var(--c97-sp-1)", paddingRight: "var(--c97-sp-2)" }}>
                 Metric
               </th>
-              <th className="text-right text-xs font-medium text-[var(--c97-accent)] whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
+              <th scope="col" className="text-right text-xs font-medium text-[var(--c97-accent)] whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
                 {symbolA}
               </th>
-              <th className="text-right text-xs font-medium text-[var(--c97-warning)] whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingLeft: "var(--c97-sp-1)" }}>
+              <th scope="col" className="text-right text-xs font-medium text-[var(--c97-warning)] whitespace-nowrap" style={{ paddingBlock: "var(--c97-sp-1)", paddingLeft: "var(--c97-sp-1)" }}>
                 {symbolB}
               </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => {
-              const winner = compareValues(row.valueA, row.valueB, row.higherIsBetter);
+              const winner = compareValues(row.label, row.valueA, row.valueB, row.higherIsBetter);
               return (
                 <tr key={i} className="border-b border-[var(--c97-rule)] last:border-0">
-                  <td className="text-[var(--c97-ink-2)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingRight: "var(--c97-sp-2)" }}>{row.label}</td>
+                  <th scope="row" className="text-left font-normal text-[var(--c97-ink-2)]" style={{ paddingBlock: "var(--c97-sp-1)", paddingRight: "var(--c97-sp-2)" }}>{row.label}</th>
                   <td className="text-right" style={{ paddingBlock: "var(--c97-sp-1)", paddingInline: "var(--c97-sp-1)" }}>
                     {winner === "a" ? (
                       <span className="inline-flex items-center justify-end font-semibold text-[var(--c97-positive)]" style={{ gap: "var(--c97-sp-0)" }}>
