@@ -2,7 +2,9 @@ import React from "react";
 import { act } from "react";
 import { render, screen, waitFor, fireEvent } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { SearchInterface } from "../SearchInterface";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { SearchInterface, openFilterPanels, searchAnswers } from "../SearchInterface";
 
 const mockPush = jest.fn();
 const mockFetch = jest.fn();
@@ -17,14 +19,14 @@ jest.mock("@/lib/analytics", () => ({
   trackEvent: (...args: unknown[]) => mockTrackEvent(...args),
 }));
 
-jest.mock("next/navigation", () => ({
-  useRouter: () => ({
-    push: (url: string, options: { scroll: boolean }) => {
-      mockPush(url, options);
-      syncUrlState(url);
-    },
-  }),
-}));
+// One router for every render, as Next keeps it, since a new one would run the search effect again.
+const mockRouter = {
+  push: (url: string, options: { scroll: boolean }) => {
+    mockPush(url, options);
+    syncUrlState(url);
+  },
+};
+jest.mock("next/navigation", () => ({ useRouter: () => mockRouter }));
 
 function buildSearchResponse(query: string) {
   return Promise.resolve({
@@ -87,6 +89,8 @@ function SearchHarness() {
 describe("SearchInterface", () => {
   beforeEach(() => {
     jest.useFakeTimers();
+    searchAnswers.clear();
+    openFilterPanels.clear();
     mockPush.mockReset();
     mockFetch.mockReset();
     mockTrackEvent.mockReset();
@@ -311,6 +315,155 @@ describe("SearchInterface", () => {
     expect(json).not.toHaveBeenCalled();
     expect(screen.queryByText("No results found")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Try again" })).toBeVisible();
+  });
+
+  it("prints the last answer at once when the page is opened again, without another request", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    const { unmount } = render(<SearchHarness />);
+    await flushPromises();
+    expect(screen.getByRole("link", { name: "fantasy result" })).toBeVisible();
+    unmount();
+
+    // In the first paint, so the page is as tall as it was when the browser puts the reader back.
+    expect(renderToString(<SearchHarness />)).toContain('href="/writing"');
+    render(<SearchHarness />);
+    expect(screen.getByRole("link", { name: "fantasy result" })).toBeVisible();
+    act(() => jest.advanceTimersByTime(400));
+    await flushPromises();
+    expect(screen.getByRole("link", { name: "fantasy result" })).toBeVisible();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  // The page is taller with the panel, so a step back that closed it landed past the result.
+  it("opens the filters again on a step back, unless they were closed before leaving", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    const first = render(<SearchHarness />);
+    await flushPromises();
+    fireEvent.click(screen.getByRole("button", { name: "Show filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Writing" }));
+    await flushPromises();
+    expect(window.location.search).toBe("?q=fantasy&type=post");
+    first.unmount();
+
+    const back = render(<SearchHarness />);
+    fireEvent.click(screen.getByRole("button", { name: "Hide filters" }));
+    back.unmount();
+
+    render(<SearchHarness />);
+    expect(screen.getByRole("button", { name: "Show filters" })).toBeVisible();
+  });
+
+  // Both answers count one result, and a screen reader reads the line out only when its text changes.
+  it("says the count again when a filter goes off and the answer comes from memory", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    render(<SearchHarness />);
+    await flushPromises();
+    fireEvent.click(screen.getByRole("button", { name: "Show filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Writing" }));
+    await flushPromises();
+    const status = screen.getByRole("status");
+    const filtered = status.textContent;
+
+    fireEvent.click(screen.getByRole("button", { name: "All content" }));
+    await flushPromises();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(status).toHaveTextContent("1 result found");
+    expect(status.textContent).not.toBe(filtered);
+  });
+
+  it("ends on the last filter pressed when the address of the one before arrives late", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    render(<SearchHarness />);
+    await flushPromises();
+    const arrive = syncUrlState;
+    syncUrlState = () => {};
+    fireEvent.click(screen.getByRole("button", { name: "Show filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Writing" }));
+    await flushPromises();
+    fireEvent.click(screen.getByRole("button", { name: "All content" }));
+    await flushPromises();
+
+    act(() => arrive("/search?q=fantasy&type=post"));
+    await flushPromises();
+    expect(screen.getByRole("button", { name: "All content" })).toHaveAttribute("aria-pressed", "true");
+    expect(mockPush).toHaveBeenLastCalledWith("/search?q=fantasy", { scroll: false });
+  });
+
+  it("lets Back leave with typed text still waiting, while this page is still on screen", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    render(<SearchHarness />);
+    await flushPromises();
+    fireEvent.change(screen.getByRole("textbox", { name: "Search content" }), { target: { value: "golf" } });
+    window.history.replaceState({}, "", "/about");
+    await act(async () => jest.advanceTimersByTime(300));
+    expect(mockPush).not.toHaveBeenCalled();
+  });
+
+  it("lets a pressed link leave with typed text still waiting", async () => {
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    render(
+      <>
+        <SearchHarness />
+        <a href="/about" onClick={(event) => event.preventDefault()}>About</a>
+        <a href="/search?q=table%20tennis" onClick={(event) => event.preventDefault()}>Table tennis</a>
+      </>,
+    );
+    await flushPromises();
+    const box = screen.getByRole("textbox", { name: "Search content" });
+    const link = screen.getByRole("link", { name: "About" });
+    fireEvent.change(box, { target: { value: "golf" } });
+    fireEvent.click(link);
+    await act(async () => jest.advanceTimersByTime(300));
+    expect(mockPush).not.toHaveBeenCalled();
+
+    // Typing again is a search once more, however long the pressed page takes.
+    fireEvent.change(box, { target: { value: "golfer" } });
+    await act(async () => jest.advanceTimersByTime(300));
+    expect(mockPush).toHaveBeenLastCalledWith("/search?q=golfer", { scroll: false });
+
+    // A link opened in a new tab leaves this page where it is, so its search goes on.
+    fireEvent.change(box, { target: { value: "table tennis" } });
+    fireEvent.click(link, { metaKey: true });
+    await act(async () => jest.advanceTimersByTime(300));
+    expect(mockPush).toHaveBeenLastCalledWith("/search?q=table+tennis", { scroll: false });
+
+    // So does one to the search already open, which goes nowhere even though it spells the space another way.
+    fireEvent.change(box, { target: { value: "table tennis bat" } });
+    fireEvent.click(screen.getByRole("link", { name: "Table tennis" }));
+    await act(async () => jest.advanceTimersByTime(300));
+    expect(mockPush).toHaveBeenLastCalledWith("/search?q=table+tennis+bat", { scroll: false });
+  });
+
+  it("asks again after a search that failed", async () => {
+    mockFetch.mockResolvedValueOnce({ ok: false, status: 503 });
+    window.history.replaceState({}, "", "/search?q=fantasy");
+    render(<SearchHarness />);
+    await flushPromises();
+    const again = screen.getByRole("button", { name: "Try again" });
+    again.focus();
+    fireEvent.click(again);
+    await flushPromises();
+    expect(screen.getByRole("link", { name: "fantasy result" })).toBeVisible();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    // The button is gone, so its focus went to the field.
+    expect(screen.getByRole("textbox", { name: /search content/i })).toHaveFocus();
+  });
+
+  it("searches for text typed in the server's box before React was ready", async () => {
+    const container = document.createElement("div");
+    document.body.append(container);
+    container.innerHTML = renderToString(<SearchHarness />);
+    const box = container.querySelector("input")!;
+    box.value = "early";
+
+    const root = await act(async () => hydrateRoot(container, <SearchHarness />));
+    act(() => jest.advanceTimersByTime(300));
+    await flushPromises();
+
+    expect(box).toHaveValue("early");
+    expect(String(mockFetch.mock.calls[0]?.[0])).toContain("q=early");
+    act(() => root.unmount());
+    container.remove();
   });
 
   it("routes the Writing content-type filter to type=post (matching the API taxonomy)", async () => {

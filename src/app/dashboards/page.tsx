@@ -14,7 +14,7 @@ export const metadata = constructMetadata({
   description:
     "The instruments I built and keep running, from football ledgers to markets and spaceflight. Most read a committed snapshot that a scheduled job refreshes.",
   canonicalUrl: "/dashboards",
-  dateModified: "2026-12-11",
+  dateModified: "2026-12-25",
 });
 
 export default async function DashboardsPage() {

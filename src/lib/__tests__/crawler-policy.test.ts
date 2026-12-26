@@ -166,10 +166,10 @@ describe("SEO page sitemap freshness", () => {
   // product roles he is looking for, and on 2026-10-19 about, contact, and
   // the résumé were each set as one object (the proof, the reply card, and
   // the sheet on the press bed) with new copy on all three. Home's copy last
-  // changed on 2026-10-21, the date of the last commit to Catalog97Home.tsx.
+  // changed on 2026-12-25, when its projects line and train readout were reworded.
   // The portfolio's case study copy last changed on 2026-12-11.
   it.each([
-    ["/", "2026-10-21T00:00:00.000Z"],
+    ["/", "2026-12-25T00:00:00.000Z"],
     ["/about", "2026-10-19T00:00:00.000Z"],
     ["/contact", "2026-10-19T00:00:00.000Z"],
     ["/resume", "2026-10-19T00:00:00.000Z"],
@@ -196,9 +196,10 @@ describe("SEO page sitemap freshness", () => {
 
   // The accessibility statement's contrast figures were corrected on
   // 2026-10-02 and its copy last changed on 2026-10-26.
+  // The arcade's line about its keys changed on 2026-12-25.
   it.each([
     ["/accessibility", "2026-10-26T00:00:00.000Z"],
-    ["/arcade", "2026-07-16T00:00:00.000Z"],
+    ["/arcade", "2026-12-25T00:00:00.000Z"],
   ])("keeps the latest content date for %s", (pathname, lastmod) => {
     const entry = getPublicSitemapEntries().find(
       ({ loc }: { loc: string }) => loc === pathname
@@ -213,7 +214,7 @@ describe("SEO page sitemap freshness", () => {
     );
 
     expect(entry).toMatchObject({
-      lastmod: "2026-12-11T00:00:00.000Z",
+      lastmod: "2026-12-25T00:00:00.000Z",
     });
   });
 

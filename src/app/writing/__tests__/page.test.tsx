@@ -1,4 +1,7 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { useSyncExternalStore } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 jest.mock("@/components/StructuredData", () => ({
   StructuredData: () => null,
@@ -152,6 +155,12 @@ let WritingPage: any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let generateMetadata: any;
 
+// The filters live in the address, so each test starts from a clean one.
+beforeEach(() => {
+  window.history.replaceState(null, "", "/writing");
+  jest.spyOn(jest.requireMock("next/navigation"), "usePathname").mockReturnValue("/writing");
+});
+
 describe("WritingPage", () => {
   beforeAll(async () => {
     const mod = await import("../page");
@@ -304,6 +313,130 @@ describe("WritingPage", () => {
   });
 });
 
+describe("Catalog97Writing filters in the address", () => {
+  const setUp = () => {
+    const view = render(<WritingPage />);
+    return { ...view, search: screen.getByRole("searchbox", { name: "Search writing" }) };
+  };
+
+  it("opens on the filters the address names, and on the whole list for one it does not know", () => {
+    window.history.replaceState(null, "", "/writing?q=weekly&category=Signals+%26+Commentary&sort=longest");
+    const { search, unmount } = setUp();
+    expect(search).toHaveValue("weekly");
+    expect(screen.getByRole("button", { name: /Signals & Commentary/ })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("combobox", { name: "Sort writing" })).toHaveValue("longest");
+    expect(screen.getByText("1 of 7 pieces match")).toBeInTheDocument();
+    unmount();
+
+    window.history.replaceState(null, "", "/writing?category=nothing-here&sort=loudest");
+    setUp();
+    expect(screen.getByText("7 of 7 pieces match")).toBeInTheDocument();
+  });
+
+  it("writes typed text once it has paused, in one step of history, and keeps the other filters", () => {
+    jest.useFakeTimers();
+    const { search } = setUp();
+    const steps = window.history.length;
+    fireEvent.click(screen.getByRole("button", { name: /PM Workflows/ }));
+    for (const text of ["l", "le", "lead"]) fireEvent.change(search, { target: { value: text } });
+
+    expect(search).toHaveValue("lead");
+    expect(window.location.search).toBe("?category=PM+Workflows");
+    act(() => jest.advanceTimersByTime(250));
+    expect(window.location.search).toBe("?category=PM+Workflows&q=lead");
+    expect(search).toHaveValue("lead");
+
+    // Leaving the field writes at once, so a link pressed next is not cancelled by a late write.
+    fireEvent.change(search, { target: { value: "" } });
+    fireEvent.blur(search);
+    expect(window.location.search).toBe("?category=PM+Workflows");
+    expect(window.history.length).toBe(steps);
+    jest.useRealTimers();
+  });
+
+  it("leaves the address alone once Back has moved it on, while this page is still on screen", () => {
+    jest.useFakeTimers();
+    const { search } = setUp();
+    fireEvent.change(search, { target: { value: "lead" } });
+    window.history.replaceState(null, "", "/about");
+    act(() => jest.advanceTimersByTime(250));
+    fireEvent.blur(search);
+    expect(window.location.pathname + window.location.search).toBe("/about");
+    jest.useRealTimers();
+  });
+
+  describe("bringing the controls into view", () => {
+    const scrollIntoView = jest.fn();
+    const nextFrame = () => act(() => new Promise<void>((done) => requestAnimationFrame(() => done())));
+    const hydrateWithText = async (text: string) => {
+      const container = document.createElement("div");
+      document.body.append(container);
+      container.innerHTML = renderToString(<WritingPage />);
+      container.querySelector<HTMLInputElement>('input[type="search"]')!.value = text;
+      const root = await act(async () => hydrateRoot(container, <WritingPage />));
+      await nextFrame();
+      return () => {
+        act(() => root.unmount());
+        container.remove();
+      };
+    };
+    beforeEach(() => {
+      window.history.replaceState(null, "", "/writing");
+      scrollIntoView.mockClear();
+      Element.prototype.scrollIntoView = scrollIntoView;
+    });
+    afterEach(() => {
+      Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+      jest.restoreAllMocks();
+    });
+
+    it("leaves a link back to the whole list alone after the topic already on is pressed", async () => {
+      const onMove = (listener: () => void) => {
+        window.addEventListener("popstate", listener);
+        return () => window.removeEventListener("popstate", listener);
+      };
+      jest
+        .spyOn(jest.requireMock("next/navigation"), "useSearchParams")
+        .mockImplementation(function useAddress() {
+          return new URLSearchParams(useSyncExternalStore(onMove, () => window.location.search));
+        });
+      setUp();
+      fireEvent.click(screen.getByRole("button", { name: /PM Workflows/ }));
+      // Safari's engine undoes a scroll made while the press is still being handled.
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      await nextFrame();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      fireEvent.click(screen.getByRole("button", { name: /PM Workflows/ }));
+
+      act(() => {
+        window.history.replaceState(null, "", "/writing");
+        window.dispatchEvent(new PopStateEvent("popstate"));
+      });
+      expect(screen.getByText("7 of 7 pieces match")).toBeInTheDocument();
+      await nextFrame();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+    });
+
+    it("searches for text typed in the server's box before React was ready", async () => {
+      const cleanUp = await hydrateWithText("weekly");
+      expect(screen.getByRole("searchbox", { name: "Search writing" })).toHaveValue("weekly");
+      expect(screen.getByText("1 of 7 pieces match")).toBeInTheDocument();
+      expect(scrollIntoView).toHaveBeenCalledTimes(1);
+      cleanUp();
+    });
+
+    it("leaves a reloaded search and its open archive alone when the browser puts the text back", async () => {
+      window.history.replaceState(null, "", "/writing?q=weekly&archive=all");
+      const cleanUp = await hydrateWithText("weekly");
+      // Leaving the box writes any text the page took for new typing.
+      fireEvent.blur(screen.getByRole("searchbox", { name: "Search writing" }));
+      expect(window.location.search).toBe("?q=weekly&archive=all");
+      expect(scrollIntoView).not.toHaveBeenCalled();
+      cleanUp();
+    });
+  });
+});
+
 describe("Catalog97Writing archive fold", () => {
   // Every article is linked from this page's HTML, whether its row is folded or not.
   it("keeps folded rows in the document and shows them on request", async () => {
@@ -331,5 +464,11 @@ describe("Catalog97Writing archive fold", () => {
     );
 
     expect(foldedRows()).toBe(0);
+    expect(window.location.search).toBe("?archive=all");
+
+    // A new filter is a new list, so it starts at the first page.
+    fireEvent.change(screen.getByRole("combobox", { name: "Sort writing" }), { target: { value: "shortest" } });
+    expect(foldedRows()).toBe(5);
+    expect(window.location.search).toBe("?sort=shortest");
   });
 });

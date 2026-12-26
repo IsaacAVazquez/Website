@@ -67,7 +67,7 @@ export function Catalog97About() {
                 ratio="4 / 5"
                 src="/images/headshot-home.webp"
                 alt="Isaac Vazquez"
-                sizes="(max-width: 880px) 72vw, 260px"
+                sizes="(max-width: 55em) 300px, 16.25rem"
                 priority
                 offset
               />

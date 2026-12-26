@@ -1,15 +1,19 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Catalog97Shell } from "./Catalog97Shell";
+import { readEnum } from "@/lib/searchParams";
+import { useAddressFilters } from "@/hooks/useAddressFilters";
 import type {
   LiveToolGroup,
   ToolCategoryId,
 } from "@/constants/toolCategories";
 
 const ALL = "all";
+/** What the address leaves out. */
+const DEFAULT_FILTERS = { q: "", category: ALL };
 
 export interface Catalog97DashboardsProps {
   groups: LiveToolGroup[];
@@ -107,9 +111,17 @@ export function Catalog97Dashboards({
     },
   ];
   const toolCount = groups.reduce((sum, group) => sum + group.tools.length, 0);
-  const [active, setActive] = useState<string>(ALL);
-  const [query, setQuery] = useState("");
+  const { params, change, type, settle, watcher } = useAddressFilters(DEFAULT_FILTERS);
+  const query = params.get("q") ?? "";
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // The server's box takes typing before React is ready, and a difference from
+  // what the server sent is that text.
+  useEffect(() => {
+    const box = searchInputRef.current;
+    if (box && box.value !== box.defaultValue) type(box.value);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- Read the box once, on mount
+  }, []);
 
   const tabs = useMemo(
     () => [
@@ -122,6 +134,7 @@ export function Catalog97Dashboards({
     ],
     [groups, toolCount],
   );
+  const active = readEnum(params, "category", tabs.map((tab) => tab.id), ALL);
 
   /*
    * The field is pinned to each group's position in the full list, not
@@ -199,6 +212,11 @@ export function Catalog97Dashboards({
         data-c97-surface="paper"
         style={{ paddingBottom: "var(--c97-sp-3)" }}
       >
+        <noscript>
+          <div className="c97-shell" style={{ marginBottom: "var(--c97-sp-3)" }}>
+            <p className="c97-prose">The search and the filters need JavaScript turned on to work.</p>
+          </div>
+        </noscript>
         {/* The directory holds more than thirty tools, so a name gets you to one directly. */}
         <label
           className="c97-shell"
@@ -213,7 +231,8 @@ export function Catalog97Dashboards({
             ref={searchInputRef}
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => type(event.target.value)}
+            onBlur={settle}
             placeholder="Transit, Premier League"
             className="c97-field"
             style={{ maxWidth: "var(--c97-measure-body)" }}
@@ -223,12 +242,13 @@ export function Catalog97Dashboards({
         <p className="sr-only" role="status">
           {shownCount} of {toolCount} instruments shown
         </p>
+        {watcher}
         <label className="c97-shell c97-category-picker">
           <span className="c97-kicker">Instrument category</span>
           <select
             name="category"
             value={active}
-            onChange={(event) => setActive(event.target.value)}
+            onChange={(event) => change({ category: event.target.value })}
             className="c97-field"
           >
             {tabs.map((tab) => (
@@ -250,7 +270,7 @@ export function Catalog97Dashboards({
                 key={tab.id}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setActive(tab.id)}
+                onClick={() => change({ category: tab.id })}
                 className="c97-microlink"
                 style={{
                   background: "none",
@@ -262,7 +282,9 @@ export function Catalog97Dashboards({
                   // Unselected buttons take the microlink's label colour and its hover.
                   color: selected ? "var(--c97-ink)" : undefined,
                   // Pressed is never colour alone; this is .c97-segmented's underline.
-                  textDecoration: selected ? "underline" : "none",
+                  // The longhand, since React rewrites only the property that
+                  // changed and the shorthand resets thickness and colour.
+                  textDecorationLine: selected ? "underline" : "none",
                   textDecorationThickness: "2px",
                   textUnderlineOffset: "6px",
                   textDecorationColor: "var(--c97-accent)",
@@ -315,8 +337,7 @@ export function Catalog97Dashboards({
                 type="button"
                 className="c97-btn-ghost"
                 onClick={() => {
-                  setQuery("");
-                  setActive(ALL);
+                  change(DEFAULT_FILTERS);
                   searchInputRef.current?.focus();
                 }}
               >
@@ -340,7 +361,7 @@ export function Catalog97Dashboards({
                   src={CATEGORY_BANNERS[group.id]}
                   alt=""
                   fill
-                  sizes="(min-width: 1280px) 1200px, 100vw"
+                  sizes="(min-width: 80em) 75rem, 100vw"
                   style={{ objectFit: "cover" }}
                 />
               </div>

@@ -59,7 +59,7 @@ export function Catalog97Home({
     {
       src: LAUNCH_PAD,
       paint: "/images/home/launch-pad-van-gogh.webp",
-      sizes: "(max-width: 880px) 100vw, 45vw",
+      sizes: "(max-width: 55em) 100vw, 45vw",
       position: "60% 50%",
       href: "/spacex-mission-control",
       label: "Spaceflight dashboard",
@@ -97,7 +97,7 @@ export function Catalog97Home({
     {
       src: MATCHDAY,
       paint: "/images/home/matchday-hopper.webp",
-      sizes: "(max-width: 880px) 100vw, 25vw",
+      sizes: "(max-width: 55em) 100vw, 25vw",
       href: "/premier-league",
       label: "Premier League dashboard",
       card: premierLeague ? (
@@ -118,7 +118,7 @@ export function Catalog97Home({
               {premierLeague.top.map((row) => (
                 <tr key={row.position}>
                   <td className={styles.muted}>{row.position}</td>
-                  <td>{row.name}</td>
+                  <th scope="row">{row.name}</th>
                   <td className={styles.points}>{row.points}</td>
                 </tr>
               ))}
@@ -171,7 +171,7 @@ export function Catalog97Home({
                   alt="Isaac Vazquez"
                   fill
                   priority
-                  sizes="(max-width: 880px) 72vw, 42vw"
+                  sizes="(max-width: 55em) 300px, 42vw"
                   className={styles.portraitImage}
                 />
               </div>
@@ -193,7 +193,7 @@ export function Catalog97Home({
             <h2 id="home-selected-work" className="c97-poster-sm">Selected work</h2>
             <div className={styles.workNote}>
               <p className={`c97-prose ${styles.workIntro}`}>
-                Three projects and the question each one answers.
+                Three projects and what each one does.
               </p>
               <Link href="/portfolio" className="c97-sectionlink">
                 All the work
@@ -212,9 +212,8 @@ export function Catalog97Home({
                   <Image
                     src={PROJECT_PLATES[project.slug]}
                     alt=""
-                    loading="eager"
                     fill
-                    sizes="(max-width: 880px) 100vw, 33vw"
+                    sizes="(max-width: 55em) 100vw, 33vw"
                   />
                 </span>
                 <span className="c97-kicker c97-tabular">

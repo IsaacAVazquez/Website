@@ -18,6 +18,7 @@ import {
   generateBreadcrumbStructuredData,
 } from "@/lib/seo";
 import { publishedDateFormatter } from "@/lib/utils";
+import { TopicFold } from "./TopicFold";
 
 // The first 30 rows render open and the rest sit behind a native disclosure,
 // the same page size the /writing archive uses. Sports & Fantasy ran 91 rows
@@ -68,6 +69,9 @@ function renderTopicRow(post: BlogPostPreview) {
 interface TopicPageProps {
   params: Promise<{ topic: string }>;
 }
+
+// Any other address is the site's 404 page, which prints without scripts.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return BLOG_TOPIC_PAGES.map((topic) => ({ topic: topic.slug }));
@@ -127,9 +131,7 @@ export default async function WritingTopicPage({ params }: TopicPageProps) {
             url: absoluteUrl(`/writing/topics/${topic.slug}`),
             items: posts.map((post) => ({
               name: post.title,
-              description: post.excerpt,
               url: absoluteUrl(`/writing/${post.slug}`),
-              image: absoluteUrl(post.coverImage),
             })),
           },
         }}
@@ -191,24 +193,9 @@ export default async function WritingTopicPage({ params }: TopicPageProps) {
             <div>{posts.slice(0, TOPIC_PAGE_SIZE).map(renderTopicRow)}</div>
           )}
           {remaining > 0 ? (
-            <details className="c97-disclosure" style={{ marginTop: "var(--c97-sp-3)" }}>
-              {/*
-                The native marker is hidden so the label can say what the control
-                will do next; the summary's own text flips on open through the
-                two spans below.
-              */}
-              <summary className="c97-microlink">
-                <span data-when="closed">
-                  Show the other {remaining} articles
-                </span>
-                <span data-when="open">
-                  Hide the other {remaining} articles
-                </span>
-              </summary>
-              <div style={{ marginTop: "var(--c97-sp-3)" }}>
-                {posts.slice(TOPIC_PAGE_SIZE).map(renderTopicRow)}
-              </div>
-            </details>
+            <TopicFold count={remaining}>
+              {posts.slice(TOPIC_PAGE_SIZE).map(renderTopicRow)}
+            </TopicFold>
           ) : null}
         </div>
       </section>

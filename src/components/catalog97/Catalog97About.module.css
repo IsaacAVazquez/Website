@@ -10,7 +10,7 @@
  */
 .proof {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  grid-template-columns: 16.25rem minmax(0, 1fr);
   gap: var(--c97-sp-5);
   align-items: start;
 }
@@ -20,14 +20,14 @@
 }
 
 .headline {
-  font-size: clamp(36px, 4.2vw, 56px);
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
   max-width: 20ch;
   text-wrap: balance;
 }
 
 .document {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 230px;
+  grid-template-columns: minmax(0, 1fr) 14.375rem;
   gap: var(--c97-sp-4);
   align-items: start;
 }
@@ -48,6 +48,14 @@
     color-mix(in srgb, var(--c97-accent) 18%, transparent) 60%
   );
   color: inherit;
+}
+
+/* A contrast theme gives a mark its own ink, so it takes the ground that goes with it. */
+@media (forced-colors: active) {
+  .claim {
+    background: Mark;
+    color: MarkText;
+  }
 }
 
 /*
@@ -127,7 +135,7 @@
 .specimen {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 150px repeat(4, minmax(0, 1fr));
+  grid-template-columns: 9.375rem repeat(4, minmax(0, 1fr));
   gap: var(--c97-sp-3);
   margin-top: var(--c97-sp-2);
   padding: var(--c97-sp-2) 0 var(--c97-sp-3);
@@ -157,7 +165,7 @@
   color: var(--c97-ink-2);
 }
 
-@media print, screen and (max-width: 880px) {
+@media print, screen and (max-width: 55em) {
   .proof {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--c97-sp-4);
@@ -175,6 +183,20 @@
 
 @media print {
   .headline {
-    font-size: 36px;
+    font-size: 2.25rem;
+  }
+
+  /* Safari's engine prints this gradient as a black bar over the words. */
+  .claim {
+    background: none;
+  }
+
+  /* Firefox dropped the lines of a grid cell that ran past the foot of a sheet. */
+  .specimen {
+    display: block;
+  }
+
+  .specimen > * + * {
+    margin-top: var(--c97-sp-3);
   }
 }

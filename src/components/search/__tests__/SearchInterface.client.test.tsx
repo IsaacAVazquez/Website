@@ -18,13 +18,10 @@ jest.mock("next/navigation", () => ({
   }),
 }));
 
-jest.mock("next/dynamic", () => ({
-  __esModule: true,
-  default: () => {
-    return (props: SearchInterfaceProps) => {
-      mockRenderedSearchInterface(props);
-      return <div data-testid="search-interface" />;
-    };
+jest.mock("../SearchInterface", () => ({
+  SearchInterface: (props: SearchInterfaceProps) => {
+    mockRenderedSearchInterface(props);
+    return <div data-testid="search-interface" />;
   },
 }));
 

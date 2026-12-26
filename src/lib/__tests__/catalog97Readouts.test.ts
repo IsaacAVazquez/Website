@@ -10,6 +10,9 @@ jest.mock("fs/promises", () => ({ readFile: jest.fn() }));
 jest.mock("@/lib/premierLeagueSnapshot", () => ({ getPremierLeagueSummary: jest.fn() }));
 jest.mock("@/lib/laLigaSnapshot", () => ({ getLaLigaSummarySnapshot: jest.fn() }));
 jest.mock("@/lib/bayAreaTransitSnapshot", () => ({ getTransitSummary: jest.fn() }));
+jest.mock("@/data/bayAreaTransitSnapshot", () => ({
+  bayAreaTransitSnapshot: { stationBoards: { "12th": {}, embr: {}, mont: {} } },
+}));
 jest.mock("@/lib/spacexSnapshot", () => ({ getSpaceXSnapshot: jest.fn() }));
 jest.mock("@/lib/formula1Snapshot", () => ({ getFormula1Summary: jest.fn() }));
 
@@ -166,7 +169,8 @@ describe("getSnapshotReadouts", () => {
       "Arsenal have won all five. Haaland leads the scorers with 7.",
     );
     expect(readouts.transit).toMatchObject({
-      cardLine: "41 trains tracked · feed 23 Sep, 10:25 PT",
+      cardLine: "41 departures on 3 boards · feed 23 Sep, 10:25 PT",
+      figure: "41 departures on 3 boards",
       detail: "1 service advisory and 2 elevator outages across 50 stations.",
     });
     expect(readouts.investments).toMatchObject({

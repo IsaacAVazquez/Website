@@ -187,6 +187,38 @@ describe('getBlogPostBySlug', () => {
   });
 });
 
+describe('article tables', () => {
+  type Cell = { type: string; tagName: string; properties?: Record<string, unknown>; children: { type: string; value: string }[] };
+
+  // Runs the real transform over a table whose rows start with these cells.
+  async function firstCells(names: string[]): Promise<Cell[]> {
+    mockFs.existsSync = jest.fn().mockReturnValue(true);
+    mockFs.readFileSync = jest.fn().mockReturnValue('raw content');
+    setupMockFile('test-post', makeFrontmatter());
+    await getBlogPostBySlug('test-post');
+    const transform = mockRemark.mock.results.at(-1)?.value.use.mock.calls[3][0]();
+    const cell = (value: string): Cell => ({ type: 'element', tagName: 'td', properties: { align: 'left' }, children: [{ type: 'text', value }] });
+    const rows = names.map((name) => ({ type: 'element', tagName: 'tr', children: [cell(name), cell('Same')] }));
+    const table = { type: 'element', tagName: 'table', children: [{ type: 'element', tagName: 'tbody', children: rows }] };
+    transform({ type: 'root', children: [table] });
+    expect(rows.every((row) => row.children[1].tagName === 'td')).toBe(true);
+    return rows.map((row) => row.children[0]);
+  }
+
+  it('makes the first cell of each row its header when the column names the rows', async () => {
+    const cells = await firstCells(['1. Task boundedness', 'Stakes']);
+    expect(cells.map((cell) => [cell.tagName, cell.properties])).toEqual([
+      ['th', { align: 'left', scope: 'row' }],
+      ['th', { align: 'left', scope: 'row' }],
+    ]);
+  });
+
+  it('leaves a first column of numbers or repeated words as plain cells', async () => {
+    expect((await firstCells(['1', '2'])).map((cell) => cell.tagName)).toEqual(['td', 'td']);
+    expect((await firstCells(['Yes', 'No', 'Yes'])).map((cell) => cell.tagName)).toEqual(['td', 'td', 'td']);
+  });
+});
+
 // ─── Reading time calculation (tested indirectly) ──────────────────────────
 
 describe('reading time calculation (via getBlogPostBySlug)', () => {

@@ -13,7 +13,7 @@
 }
 
 .offset {
-  width: min(100%, 740px);
+  width: min(100%, 46.25rem);
   box-shadow: 10px 10px 0 var(--c97-overprint);
 }
 
@@ -38,7 +38,7 @@
 }
 
 .headline {
-  font-size: clamp(28px, 3vw, 36px);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
   text-wrap: balance;
 }
 
@@ -112,11 +112,16 @@
 
 .line {
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
+  grid-template-columns: calc(3.75rem - 8px) minmax(0, 1fr);
   gap: var(--c97-sp-1);
   align-items: baseline;
   padding-bottom: var(--c97-sp-0);
   border-bottom: 1px solid var(--c97-ink);
+}
+
+/* A larger text size on a phone, as in catalog97.css. The label sits over its line there, which leaves the words whole. */
+@media screen and (max-width: 19.99em) {
+  .line { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
 }
 
 .line dd {
@@ -137,6 +142,8 @@
 }
 
 /* The largest line on the card, sized so the address holds on one line beside its label. */
+.email { display: flex; flex-wrap: wrap; }
+.email dt { flex: 0 0 calc(3.75rem - 8px); }
 .email dd {
   font-size: calc(var(--c97-fs-body) * 1.15);
 }
@@ -154,7 +161,7 @@
   color: var(--c97-ink-2);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .card {
     grid-template-columns: minmax(0, 1fr);
     aspect-ratio: auto;
@@ -173,4 +180,9 @@
   .address {
     gap: var(--c97-sp-3);
   }
+}
+
+/* A larger text size on a phone, as in catalog97.css. The email is the longest word on the card. */
+@media screen and (max-width: 19.99em) {
+  .card { padding-inline: var(--c97-sp-2); }
 }

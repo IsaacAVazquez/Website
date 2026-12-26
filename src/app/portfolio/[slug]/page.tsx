@@ -8,6 +8,9 @@ import { caseStudiesData } from "@/constants/caseStudies";
  * permanent redirect, since a temporary one is only a weak signal to Google
  * that the tool is the real page.
  */
+// Any other address is the site's 404 page, which prints without scripts.
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return Object.keys(caseStudiesData).map((slug) => ({ slug }));
 }

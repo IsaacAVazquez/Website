@@ -49,6 +49,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       <section className="c97-band c97-band-continues" data-c97-surface="paper">
         <div className="c97-shell">
+          <noscript>
+            {/* No answer comes without scripts, so the space that waits for it goes. */}
+            <style>{"#search-results{display:none}"}</style>
+            <p className="c97-prose">The search box needs JavaScript turned on to work.</p>
+          </noscript>
           <SearchInterfaceClient />
         </div>
       </section>

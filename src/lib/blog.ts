@@ -149,7 +149,38 @@ function stripLeadingMarkdownH1(content: string): string {
   return content.replace(/^\s*#\s+.+(?:\r?\n)+/, "");
 }
 
-type HastNode = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: HastNode[] };
+type HastNode = {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+};
+
+const childrenNamed = (node: HastNode, ...names: string[]) =>
+  (node.children ?? []).filter((child) => names.includes(child.tagName ?? ""));
+
+const textOf = (node: HastNode): string =>
+  node.value ?? (node.children ?? []).map(textOf).join("");
+
+/**
+ * Makes the first cell of each body row the row's header, so a screen reader
+ * says which row a cell belongs to. Only when the first column names the rows,
+ * meaning every cell in it has a letter and no two are the same.
+ */
+// ponytail: this reads the text, so a first column of distinct words that aren't names passes too.
+// Markdown has no mark for a row header, and all five tables on 2026-12-24 have a first column of names.
+function markRowHeaders(table: HastNode) {
+  const cells = childrenNamed(table, "tbody")
+    .flatMap((body) => childrenNamed(body, "tr"))
+    .flatMap((row) => childrenNamed(row, "td", "th").slice(0, 1));
+  const names = cells.map((cell) => textOf(cell).trim());
+  if (new Set(names).size !== names.length || !names.every((name) => /\p{L}/u.test(name))) return;
+  for (const cell of cells) {
+    cell.tagName = "th";
+    cell.properties = { ...cell.properties, scope: "row" };
+  }
+}
 
 // A wide table scrolls sideways inside the column, so each one sits in a named
 // region the keyboard can focus, since WebKit never tabs to a bare scroller.
@@ -163,6 +194,7 @@ function wrapTablesInScrollRegions() {
         walk(child);
         return child;
       }
+      markRowHeaders(child);
       return {
         type: "element",
         tagName: "div",

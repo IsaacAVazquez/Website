@@ -16,6 +16,7 @@ import {
 import {
   getAllBlogPostPreviews,
   getBlogPostBySlug,
+  getBlogPostSlugs,
   getRelatedBlogPosts,
 } from "@/lib/blog";
 import { Catalog97Slot } from "@/components/catalog97/Catalog97Primitives";
@@ -31,11 +32,12 @@ interface PageProps {
   }>;
 }
 
-export async function generateStaticParams() {
-  const posts = getAllBlogPostPreviews();
-  return posts.map((post) => ({
-    slug: post.slug,
-  }));
+// Any other address is the site's 404 page, which prints without scripts.
+export const dynamicParams = false;
+
+/** Every piece, since one dated ahead opens at its own address before the lists hold it. */
+export function generateStaticParams() {
+  return getBlogPostSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -271,7 +273,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   src={post.coverImage}
                   alt={post.coverImageAlt || post.title}
                   priority
-                  sizes="(min-width: 1280px) 1080px, 100vw"
+                  sizes="(min-width: 80em) 67.5rem, 100vw"
                   caption={
                     post.coverImageCredit ? (
                       <>
@@ -330,7 +332,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             className="c97-shell"
             style={{
               display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr))",
               gap: "var(--c97-sp-4)",
               alignItems: "end",
             }}
