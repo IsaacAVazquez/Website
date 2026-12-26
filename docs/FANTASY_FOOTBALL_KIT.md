@@ -71,7 +71,7 @@ Each of these faults turned up on more than one page while the pages were being 
 
 Read this once, because it explains every surprise you could have.
 
-Tokens, the Catalog 97 bridge, the type roles, a short list of frame exceptions, the forced colours block, and the print block are unlayered. So are the 44px sizes that the token and those exceptions take on a phone and for a touch pointer, the narrow type of the pick grid's tight and long cells, of every made cell in a room below 1200px, and of a compact roster's names, the rules that hide `ffb-tray-narrow` from 1200px and lengthen the footer under a tray, and the scroll margin that stops a focused control clear of a tray. Every other component rule is inside `@layer components`.
+Tokens, the Catalog 97 bridge, the type roles, a short list of frame exceptions, the forced colours block, and the print block are unlayered. So are the 44px sizes that the token and those exceptions take on a phone and for a touch pointer, the narrow type of the pick grid's tight and long cells, of every made cell in a room below 1200px, and of a compact roster's names, the rules that hide `ffb-tray-narrow` from 1200px and lengthen the footer under a tray, the scroll margin that stops a focused control clear of a tray, the rule that lets pinned bars scroll away on a phone held sideways, the tier head's growing box under 376px, and section 17a for a larger text size on a phone. Every other component rule is inside `@layer components`.
 
 What that means for you:
 

@@ -99,7 +99,7 @@ Three polish items landed after measurement in `c6c38900`, and only a targeted c
 
 MetricTooltip keeps its Escape blur because it is shared with fantasy football. As of 2026-10-13 Escape on a trigger closes the bubble and leaves focus on the trigger, where it used to blur it (`34bb992a4`, merged with PR #598 on 2026-10-14), and `MetricTooltip.test.tsx` covers that. The h1 size on this route is unchanged. The four names for the add action were left. The data is weeks old until the refresh fixed in PR #434 runs, so staleness in the snapshots themselves is expected and is not a design defect. The hero Add holding opens the form by clicking the form's own button found by `aria-label="Add holding"`, so renaming that label would break the hero button with no test to catch it.
 
-As of 2026-12-24 the pointer can rest on a `MetricTooltip` bubble, and Escape closes an open bubble wherever focus is, before a dialog behind it hears the key. A bubble that Escape closed stays closed until the pointer leaves and comes back. The bubble opens above its trigger, or on the side that covers the least of the other terms when there is no room above or a term is there. `MetricTooltip.test.tsx` covers all four.
+As of 2026-12-24 the pointer can rest on a `MetricTooltip` bubble, and Escape closes an open bubble wherever focus is, before a dialog behind it hears the key. A bubble that Escape closed stays closed until the pointer leaves and comes back. The bubble opens above its trigger. When there is no room above, or something is there, it takes the side that covers the least of its own label and figure, and then the least of the other terms. `MetricTooltip.test.tsx` covers all four.
 
 ### False positives worth not re-deriving
 

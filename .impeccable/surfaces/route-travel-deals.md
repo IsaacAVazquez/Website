@@ -68,4 +68,4 @@ Still open, with the options for each in the audit document:
 
 Settled on 2026-12-24 by the site audit fixes. Once the browser refuses a save, the note under the inputs gives way to the storage notice, a new quote reads "Added" where it read "Saved", and the quote table's caption drops the word.
 
-Updated on 2026-12-24 after a review of those fixes. Copying a quote while the form holds unsaved typing puts that typing aside, the line under the table says so, and it comes back once the copy is saved or Cancel copy is pressed. Typing set aside lasts only as long as the page stays open. A double click on Remove only asks. A quote's name that is one long word wraps in that line.
+Updated on 2026-12-24. Copying a quote while the form holds unsaved typing puts that typing aside, the line under the table says so, and it comes back once the copy is saved or Cancel copy is pressed. Typing set aside lasts only as long as the page stays open. A double click on Remove only asks. A quote's name that is one long word wraps in that line.

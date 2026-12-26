@@ -101,7 +101,9 @@ reads except the injectable `now`.
    hand-entered odds, missing totals, unconfirmed lineups, unconfirmed
    suggested flags, a calibration miss). A reason claims the top of the
    expected points table only when the pick has it, and when the standing moves
-   the pick off the top score, the reason names the score that is ahead. It
+   the pick off the top score, the reason names the score that is ahead, or, for a
+   differentiator picked to make up ground, how many points of the top it sits
+   within. It
    calls a pick the modal score only when no score is likelier in the 90-minute
    grid or in the distribution the pool scores, and it calls a game close, or a
    coin flip, only when the two win chances sit within 15 points of each other.

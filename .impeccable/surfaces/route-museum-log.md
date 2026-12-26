@@ -72,4 +72,4 @@ Still open, with the options for each in the audit document:
 
 Settled on 2026-12-24 by the site audit fixes. Opening a list moves focus to its title and scrolls to it, and "All catalogues" goes back to the Lists heading. One visually hidden status line, on the page from the start, says each visit logged, rated, or removed. The rating slider goes back to where it was, "Not rated" included, when a touch on it turns out to be a page scroll. The ticket's column on a museum's page went from 14rem to 17rem, because "Metropolitan", "Guggenheim", and "Rijksmuseum" broke across two lines.
 
-Updated on 2026-12-24 after a review of those fixes. A double click on Visited or on Remove visit only asks. The trip finder fits a 320px phone, since its column can shrink and a long museum name wraps on its button. A visit note that is one long word wraps.
+Updated on 2026-12-24. A double click on Visited or on Remove visit only asks. The trip finder fits a 320px phone, since its column can shrink and a long museum name wraps on its button. A visit note that is one long word wraps.
