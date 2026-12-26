@@ -41,6 +41,11 @@
   stroke: transparent;
 }
 
+/* The label is what scrolls into view on focus, so it takes the room the page keeps clear above a mark. */
+.c97-ladder-focus-label {
+  scroll-margin-top: inherit;
+}
+
 /* A pointer gets a cue on the club a click will open. Focus outranks it below. */
 .c97-ladder-mark:hover .c97-ladder-focus-label {
   stroke: var(--c97-rule);
@@ -73,7 +78,7 @@ svg.c97-points-ladder--narrow {
   display: none;
 }
 
-@media screen and (min-width: 640px) and (max-width: 1099px) {
+@media screen and (min-width: 40em) and (max-width: 68.6875em) {
   .c97-points-ladder-slot--wide {
     display: block;
   }

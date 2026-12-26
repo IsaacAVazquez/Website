@@ -171,6 +171,9 @@ describe("MlbClient", () => {
     // The scoreboard is the page: every division is its own table, every team a button.
     expect(screen.getAllByRole("table", { name: /^(AL|NL) (East|Central|West) standings$/ })).toHaveLength(6);
     expect(screen.getByRole("table", { name: "NL West standings" })).toBeInTheDocument();
+    // Every club names its own row, so a screen reader says it with each figure.
+    expect(document.querySelectorAll('.mlb-table tbody th[scope="row"]')).toHaveLength(summary.standings.length);
+    expect(screen.getByRole("rowheader", { name: (name) => name.startsWith(team.name) })).toBeInTheDocument();
 
     const opener = teamButton(team.name);
     await user.click(opener);
@@ -252,6 +255,33 @@ describe("MlbClient", () => {
     // A link opened this drawer, so there is no board entry under it to go back to.
     await user.keyboard("{Escape}");
     expect(mockReplace).toHaveBeenCalledWith("/mlb", { scroll: false });
+  });
+
+  it("asks for a team's snapshot again when Try again is pressed in its drawer", async () => {
+    const user = userEvent.setup();
+    const summary = await getMlbSummarySnapshot();
+    const team = summary.standings.find((row) => row.division === "NL West" && row.divisionRank === 2)!;
+    const teamSnapshot = await getMlbTeamSnapshot(team.id);
+    currentSearchParams = new URLSearchParams(`team=${team.id}`);
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValue({ ok: true, json: async () => teamSnapshot }) as unknown as typeof fetch;
+
+    render(
+      <MlbClient
+        initialState={{ ...DEFAULT_MLB_STATE, team: team.id }}
+        summary={summary}
+        initialTeamSnapshot={null}
+      />
+    );
+
+    const drawer = screen.getByRole("dialog", { name: `${team.name} detail` });
+    expect(await within(drawer).findByText("Unable to load team snapshot.")).toBeVisible();
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+
+    await waitFor(() => expect(within(drawer).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+    expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
   it("opens a bare wild card link on the wild card races", async () => {
@@ -429,6 +459,9 @@ describe("MlbClient", () => {
       within(teamButton(name).closest("tr")!);
     expect(rowOf(leader.name).getByText("Leads the division")).toBeInTheDocument();
     expect(rowOf(holder.name).getByText("Holds a wild card slot")).toBeInTheDocument();
+    // The row header's label stands in for everything in its cell, so it says the words too.
+    expect(screen.getByRole("rowheader", { name: `${leader.name}, Leads the division` })).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: `${holder.name}, Holds a wild card slot` })).toBeInTheDocument();
   });
 
   it("presses a team's row only while its drawer is open", async () => {

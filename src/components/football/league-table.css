@@ -105,6 +105,11 @@
   margin-block: 0;
 }
 
+/* Keeps a note in My teams to a readable line. */
+.lt-root .project-workflow :is(p, small) {
+  max-inline-size: 62ch;
+}
+
 /* Title row */
 
 .lt-titlebar {
@@ -166,7 +171,8 @@
 
 .lt-select {
   width: 100%;
-  min-height: 44px;
+  /* Desktop Safari ignores a select's minimum height once it has a border of its own. */
+  height: max(44px, 2.75rem);
   padding-inline: var(--c97-sp-2);
   border: 1px solid var(--pl-rule-strong);
   border-radius: 6px;
@@ -199,6 +205,17 @@
   background: var(--pl-ink-2);
 }
 
+/* On a phone the longest club names need the whole row, so the button goes under the menu. */
+@media screen and (max-width: 29.9375em) {
+  .lt-lookup {
+    flex-wrap: wrap;
+  }
+
+  .lt-lookup-label {
+    flex-basis: 100%;
+  }
+}
+
 /* The table's header strip: the results ticker and the goals sparkline. */
 
 .lt-strip {
@@ -221,6 +238,17 @@
   max-width: 100%;
 }
 
+/* Forced colours paint over the bars' fills, so the strip opts out and draws them in the theme's text colour. */
+@media (forced-colors: active) {
+  .lt-strip-pulse {
+    forced-color-adjust: none;
+    --c97-ink: CanvasText;
+    --c97-ink-2: CanvasText;
+    /* The other bars are half ink and half this, which holds 3 to 1 on a cream or a black theme. */
+    --c97-surface: color-mix(in srgb, CanvasText 20%, Canvas);
+  }
+}
+
 /* Toolbars and switches */
 
 .lt-toolbar {
@@ -233,8 +261,9 @@
   background: var(--pl-bg);
 }
 
-/* The board's switches stay in reach while the table scrolls under them. */
-@media screen and (min-width: 640px) {
+/* The board's switches stay in reach while the table scrolls under them, except on a phone held
+   sideways, where they would cover up to a quarter of the screen. */
+@media screen and (min-width: 40em) and (min-height: 30em) {
   .lt-board > .lt-toolbar {
     position: sticky;
     top: 0;
@@ -294,7 +323,7 @@
 }
 
 /* On a phone the view switches scroll sideways in one row, the way the genre does it. */
-@media screen and (max-width: 639px) {
+@media screen and (max-width: 39.9375em) {
   .lt-board .lt-switch {
     flex: 1 1 100%;
     flex-wrap: nowrap;
@@ -332,9 +361,9 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 68.75em) {
   .lt-board-grid {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 18.75rem;
     gap: var(--c97-sp-4);
   }
 }
@@ -349,7 +378,7 @@
   font-size: 0.9375rem;
 }
 
-.lt-table th {
+.lt-table thead th {
   padding: var(--c97-sp-1);
   border-bottom: 1px solid var(--pl-rule-strong);
   font-size: 0.75rem;
@@ -365,19 +394,26 @@
   text-decoration: none;
 }
 
-.lt-table td {
+.lt-table td,
+.lt-table tbody th {
   height: 44px;
   padding: 0 var(--c97-sp-1);
   border-bottom: 1px solid var(--pl-rule);
   white-space: nowrap;
 }
 
+/* The club names its row, and prints like the other cells. */
+.lt-table tbody th {
+  font-weight: inherit;
+  text-align: inherit;
+}
+
 /* The zones print behind the rows, with an edge on the position that names them. */
-.lt-table tr[data-zone] td {
+.lt-table tr[data-zone] :is(td, th) {
   background-color: color-mix(in srgb, var(--zone, transparent) var(--pl-tint), var(--pl-bg));
 }
 
-.lt-table tr[data-zone="midtable"] td {
+.lt-table tr[data-zone="midtable"] :is(td, th) {
   background-color: transparent;
 }
 
@@ -385,11 +421,11 @@
   box-shadow: inset 3px 0 0 var(--zone, transparent);
 }
 
-.lt-table tbody tr:hover td {
+.lt-table tbody tr:hover :is(td, th) {
   background-image: linear-gradient(color-mix(in srgb, var(--pl-ink) 4%, transparent), color-mix(in srgb, var(--pl-ink) 4%, transparent));
 }
 
-.lt-table tr[data-selected] td {
+.lt-table tr[data-selected] :is(td, th) {
   background-image: linear-gradient(color-mix(in srgb, var(--pl-ink) 8%, transparent), color-mix(in srgb, var(--pl-ink) 8%, transparent));
 }
 
@@ -443,8 +479,21 @@ tr[data-selected] .lt-club-name {
   font-weight: 800;
 }
 
+/* On a narrow phone the cells give up padding, so the longest names fit without a sideways scroll. */
+@media screen and (max-width: 22.49em) {
+  .lt-table :is(td, th):not(.lt-col-pos) {
+    padding-inline: var(--c97-sp-0);
+  }
+
+  .lt-table .lt-col-pos {
+    padding-inline-end: 0;
+  }
+}
+
 .lt-crest {
   flex: none;
+  /* Under the reset's 100% cap, Safari and Firefox leave the crest out of its column's width. */
+  max-width: none;
   width: 22px;
   height: 22px;
   padding: 1px;
@@ -532,13 +581,13 @@ tr[data-selected] .lt-club-name {
   display: none;
 }
 
-@media (min-width: 640px), print {
+@media (min-width: 40em), print {
   .lt-sm {
     display: table-cell;
   }
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .lt-md {
     display: table-cell;
   }
@@ -558,7 +607,7 @@ tr[data-selected] .lt-club-name {
   display: none;
 }
 
-@media (min-width: 640px), print {
+@media (min-width: 40em), print {
   .lt-legend .lt-legend-form {
     display: block;
   }
@@ -576,6 +625,23 @@ tr[data-selected] .lt-club-name {
   height: 10px;
   border-radius: 2px;
   background: var(--zone);
+}
+
+/* Forced colours drop the edges and paint over the swatches, which tell the zones apart by colour
+   alone. Both keep their colours, with a line in the theme's text colour where a zone's is faint. */
+@media (forced-colors: active) {
+  .lt-table tr[data-zone]:not([data-zone="midtable"]) .lt-col-pos {
+    forced-color-adjust: none;
+    border-color: CanvasText;
+    background: Canvas;
+    box-shadow: inset 5px 0 0 var(--zone), inset 6px 0 0 CanvasText;
+    color: CanvasText;
+  }
+
+  .lt-legend li[data-zone]::before {
+    forced-color-adjust: none;
+    outline: 1px solid CanvasText;
+  }
 }
 
 .lt-ladder-column {
@@ -612,7 +678,7 @@ tr[data-selected] .lt-club-name {
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 768px) {
+@media screen and (min-width: 48em) {
   .lt-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -653,7 +719,14 @@ tr[data-selected] .lt-club-name {
     display: none;
   }
 
-  /* Paper drops background fills by default, so the one switch that prints takes ink text and no fill. */
+  /* Paper drops background fills by default, and these are the goals bars and the table's key. */
+  .lt-strip-pulse,
+  .lt-legend li[data-zone] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* The one switch that prints takes ink text and no fill. */
   .lt-switch > button:is([aria-pressed="true"], [aria-selected="true"]) {
     background: none;
     color: var(--pl-ink);

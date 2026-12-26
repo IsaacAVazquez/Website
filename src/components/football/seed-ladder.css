@@ -10,7 +10,7 @@
   gap: var(--c97-sp-4);
 }
 
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 73.75em) {
   .sl-ladders[data-count="2"] {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -35,7 +35,7 @@
   font-size: 0.9375rem;
 }
 
-.sl-table th {
+.sl-table :where(thead, .sl-band) th {
   white-space: nowrap;
   font-size: 0.75rem;
   font-weight: 700;
@@ -54,10 +54,17 @@
   text-decoration: none;
 }
 
-.sl-table td {
+.sl-table td,
+.sl-table th[scope="row"] {
   padding: 0 var(--c97-sp-1);
   border-bottom: 1px solid var(--sb-rule);
   white-space: nowrap;
+}
+
+/* The team names its row, and prints like the other cells. */
+.sl-table th[scope="row"] {
+  font-weight: inherit;
+  text-align: inherit;
 }
 
 .sl-table tbody[data-band="0"] { --band: var(--sl-band-0); }
@@ -94,11 +101,11 @@
   white-space: normal;
 }
 
-.sl-table tbody tr:not(.sl-band, .sl-line):hover td {
+.sl-table tbody tr:not(.sl-band, .sl-line):hover :is(td, th) {
   background: color-mix(in srgb, var(--sb-ink) 4%, transparent);
 }
 
-.sl-table tr[data-selected] td {
+.sl-table tr[data-selected] :is(td, th) {
   background: color-mix(in srgb, var(--sb-ink) 8%, transparent);
 }
 
@@ -143,9 +150,26 @@
   display: none;
 }
 
-@media (min-width: 640px), print {
+@media (min-width: 40em), print {
   .sl-wide {
     display: table-cell;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. A name keeps its words whole, and a table wider than its
+   column scrolls in its own box. */
+@media screen and (max-width: 19.99em) {
+  .sl-ladders > * {
+    min-width: 0;
+    overflow-x: auto;
+  }
+
+  .sl-col-team {
+    max-width: none;
+  }
+
+  .sl-table .sb-team-name {
+    overflow-wrap: break-word;
   }
 }
 

@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState, type CSSProperties } from "react";
 import { Lock, RefreshCcw, Trash2, Unlock } from "lucide-react";
 import type { FantasyFormula1Asset, FantasyFormula1LineupSummary } from "@/types/fantasyFormula1";
+import { isSecondPress } from "@/lib/doublePress";
 import { normalizeHexColor } from "@/lib/hexColor";
 import { formatMoney, garageSlots, type GarageSlot } from "./garage";
 
@@ -23,7 +24,7 @@ function GarageSlotItem({
 }: {
   slot: GarageSlot;
   locked: boolean;
-  onRemove: (asset: FantasyFormula1Asset) => void;
+  onRemove: (asset: FantasyFormula1Asset, button: HTMLButtonElement) => void;
   onToggleLock: (asset: FantasyFormula1Asset) => void;
 }) {
   const asset = slot.asset;
@@ -74,7 +75,7 @@ function GarageSlotItem({
           className="ff1-icon-btn"
           aria-label={`Remove ${asset.name}`}
           title={`Remove ${asset.name}`}
-          onClick={() => onRemove(asset)}
+          onClick={(event) => onRemove(asset, event.currentTarget)}
         >
           <Trash2 size={16} aria-hidden="true" />
         </button>
@@ -98,17 +99,28 @@ export function GarageSignature({
   onReset,
 }: GarageProps) {
   const layout = useMemo(() => garageSlots(summary, budget), [summary, budget]);
-  // A lock is a pick kept on purpose, so a team holding one asks once before Reset clears it.
+  // A pick is saved work, so a team holding any asks once before Reset clears it.
   const [confirmReset, setConfirmReset] = useState(false);
   const resetRef = useRef<HTMLButtonElement>(null);
+  const slotsRef = useRef<HTMLDivElement>(null);
   const hasLocks = summary.assets.some((asset) => lockedIds.has(asset.id));
-  // Unlocking every pick while the question is up leaves nothing to ask about.
-  if (confirmReset && !hasLocks) setConfirmReset(false);
+  const picked = summary.assets.length;
+  // The slot goes with its pick, so focus moves to the next pick's lock, the
+  // one before it at the end, or Reset once the garage is empty.
+  const removePick = (asset: FantasyFormula1Asset, button: HTMLButtonElement) => {
+    const locks = Array.from(
+      slotsRef.current?.querySelectorAll<HTMLButtonElement>(".ff1-slot-actions > :first-child") ?? []
+    );
+    const index = locks.findIndex((lock) => lock.nextElementSibling === button);
+    (locks[index + 1] ?? locks[index - 1] ?? resetRef.current)?.focus();
+    onRemove(asset);
+  };
+  // Removing every pick while the question is up leaves nothing to ask about.
+  if (confirmReset && picked === 0) setConfirmReset(false);
   const { spentWidth, overWidth, budgetLineAt, isOver } = layout.budget;
   const valueText = `${formatMoney(summary.totalPrice)} used of ${formatMoney(budget)}${
     isOver ? `, ${formatMoney(summary.totalPrice - budget)} over` : ""
   }`;
-  const picked = summary.assets.length;
 
   return (
     <section
@@ -136,23 +148,30 @@ export function GarageSignature({
           ref={resetRef}
           type="button"
           className="ff1-btn"
-          onClick={() => {
-            if (hasLocks && !confirmReset) {
+          onClick={(event) => {
+            if (picked > 0 && !confirmReset) {
               setConfirmReset(true);
               return;
             }
+            // The second half of a double click or a double tap lands on the question.
+            if (isSecondPress(event)) return;
             setConfirmReset(false);
+            // The keep button had focus and goes, and Safari doesn't focus a clicked button.
+            event.currentTarget.focus();
             onReset();
           }}
         >
           <RefreshCcw size={16} aria-hidden="true" />
-          {confirmReset ? "Clear the team and its locks?" : "Reset"}
+          {confirmReset ? `Clear the team${hasLocks ? " and its locks" : ""}?` : "Reset"}
         </button>
         {confirmReset ? (
           <button
             type="button"
             className="ff1-btn"
-            onClick={() => {
+            autoFocus
+            onClick={(event) => {
+              // On a wide screen this button appears where Reset was, so a double click ends on it.
+              if (isSecondPress(event)) return;
               setConfirmReset(false);
               resetRef.current?.focus();
             }}
@@ -162,14 +181,14 @@ export function GarageSignature({
         ) : null}
       </div>
 
-      <div className="ff1-slot-row">
+      <div ref={slotsRef} className="ff1-slot-row">
         <ol className="ff1-slots" aria-label="Drivers">
           {layout.driverSlots.map((slot, index) => (
             <GarageSlotItem
               key={slot.asset?.id ?? `empty-driver-${index}`}
               slot={slot}
               locked={slot.asset ? lockedIds.has(slot.asset.id) : false}
-              onRemove={onRemove}
+              onRemove={removePick}
               onToggleLock={onToggleLock}
             />
           ))}
@@ -180,7 +199,7 @@ export function GarageSignature({
               key={slot.asset?.id ?? `empty-constructor-${index}`}
               slot={slot}
               locked={slot.asset ? lockedIds.has(slot.asset.id) : false}
-              onRemove={onRemove}
+              onRemove={removePick}
               onToggleLock={onToggleLock}
             />
           ))}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { getNflSummarySnapshot, getNflTeamSnapshot } from "@/lib/nflSnapshot";
 import { NflClient } from "../nfl-client";
@@ -171,6 +171,33 @@ describe("NflClient", () => {
       `/api/nfl/teams/${getDefaultTeamForView(otherView)}`,
       expect.anything()
     );
+  });
+
+  it("asks for a team's snapshot again when Try again is pressed in its drawer", async () => {
+    const user = userEvent.setup();
+    const summary = await getNflSummarySnapshot();
+    const team = summary.teams[3]!;
+    const teamSnapshot = await getNflTeamSnapshot(team.id);
+    currentSearchParams = new URLSearchParams(`team=${team.id}`);
+    global.fetch = jest
+      .fn()
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValue({ ok: true, json: async () => teamSnapshot }) as unknown as typeof fetch;
+
+    render(
+      <NflClient
+        initialState={{ ...DEFAULT_NFL_STATE, team: team.id }}
+        summary={summary}
+        initialTeamSnapshot={null}
+      />
+    );
+
+    const drawer = screen.getByRole("dialog", { name: `${team.name} detail` });
+    expect(await within(drawer).findByText("Unable to load team snapshot.")).toBeVisible();
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+
+    await waitFor(() => expect(within(drawer).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+    expect(global.fetch).toHaveBeenCalledTimes(2);
   });
 
   it("brings the pressed view pill into the switch row on a link to a later view", async () => {

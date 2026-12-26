@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { laLigaSnapshot } from "@/data/laLigaSnapshot";
 import { LaLigaClient } from "../la-liga-client";
@@ -29,10 +29,16 @@ jest.mock("@/components/football/DeferredClubDrawer", () => ({
 }));
 
 describe("LaLigaClient", () => {
+  const originalFetch = global.fetch;
+
   beforeEach(() => {
     currentSearchParams = new URLSearchParams();
     mockPush.mockReset();
     mockReplace.mockReset();
+  });
+
+  afterEach(() => {
+    global.fetch = originalFetch;
   });
 
   it("hydrates from the URL state and keeps focused views shareable", async () => {
@@ -182,6 +188,52 @@ describe("LaLigaClient", () => {
       view.rerender(ui());
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
       await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
+    });
+
+    it("asks for a club's snapshot again when Try again is pressed in its drawer", async () => {
+      const user = userEvent.setup();
+      const club = byPosition[8]!;
+      currentSearchParams = new URLSearchParams(`club=${club.id}`);
+      global.fetch = jest
+        .fn()
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockResolvedValue({
+          ok: true,
+          json: async () => laLigaSnapshot.teamSnapshots[club.id],
+        }) as unknown as typeof fetch;
+
+      render(ui());
+
+      const drawer = screen.getByRole("dialog", { name: `${club.name} detail` });
+      expect(await within(drawer).findByText("Unable to load club snapshot.")).toBeVisible();
+      await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+
+      await waitFor(() => expect(within(drawer).queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+      expect(global.fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it("asks for a club's snapshot again when it is opened after a failed load", async () => {
+      const user = userEvent.setup();
+      const club = byPosition[8]!;
+      currentSearchParams = new URLSearchParams(`club=${club.id}`);
+      global.fetch = jest
+        .fn()
+        .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+        .mockResolvedValue({
+          ok: true,
+          json: async () => laLigaSnapshot.teamSnapshots[club.id],
+        }) as unknown as typeof fetch;
+
+      render(ui());
+
+      expect(await screen.findByText("Unable to load club snapshot.")).toBeVisible();
+      // The club stays selected when its drawer closes.
+      await user.keyboard("{Escape}");
+      await user.click(screen.getByRole("button", { name: `Show ${club.shortName} details` }));
+
+      expect(screen.getByRole("dialog", { name: `${club.name} detail` })).toBeInTheDocument();
+      await waitFor(() => expect(screen.queryByRole("button", { name: "Try again" })).not.toBeInTheDocument());
+      expect(global.fetch).toHaveBeenCalledTimes(2);
     });
 
     it("opens a club from the lookup in the title row", async () => {

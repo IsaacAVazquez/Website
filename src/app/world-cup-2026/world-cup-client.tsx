@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { X } from "lucide-react";
 import { CrestAvatar } from "@/components/football/CrestAvatar";
+import { crestUrl } from "@/components/football/crestUrl";
 import { EmptyPanel } from "@/components/football/EmptyPanel";
 import { FixtureCard } from "@/components/football/FixtureCard";
 import { FixtureLedgerSection } from "@/components/football/FixtureLedger";
@@ -140,6 +141,7 @@ export function WorldCupClient({
     snapshot: teamSnapshot,
     isLoading: isTeamSnapshotLoading,
     error: teamSnapshotError,
+    retry: retryTeamSnapshot,
   } = useCachedSnapshot<WorldCupTeamSnapshot>(
     "/api/world-cup/teams",
     selectedTeamId,
@@ -168,6 +170,8 @@ export function WorldCupClient({
   function handleTeamChange(teamId: string) {
     const normalized = normalizeTeamParam(teamId);
     if (!normalized || !teamOptionById.has(normalized)) return;
+    // Pressing the team whose snapshot failed asks for it again.
+    if (normalized === selectedTeamId && teamSnapshotError) retryTeamSnapshot();
     navigate({ view: routeState.view, team: normalized });
     // A pick in the hero bracket, or far down a phone's group list, changes a
     // card that is off screen, so the page goes to the card. The lookup and a
@@ -345,6 +349,7 @@ export function WorldCupClient({
                     snapshot={teamSnapshot}
                     isLoading={isTeamSnapshotLoading}
                     error={teamSnapshotError}
+                    onRetry={retryTeamSnapshot}
                     onClear={clearTeam}
                     onOpenTeam={handleTeamChange}
                   />
@@ -399,7 +404,7 @@ export function WorldCupClient({
                   {scorers.slice(0, 10).map((scorer) => (
                     <tr key={`${scorer.rank}-${scorer.name}`}>
                       <td className="wcup-mono">{scorer.rank}</td>
-                      <td className="wcup-strong">{scorer.name}</td>
+                      <th scope="row" className="wcup-strong">{scorer.name}</th>
                       <td className="wcup-mono">{scorer.teamCode}</td>
                       <td className="wcup-num wcup-strong">{scorer.goals}</td>
                       <td className="wcup-num wcup-sm">{scorer.assists}</td>
@@ -580,7 +585,7 @@ function GroupTable({
                     {zoneTitle ? <span className="sr-only">{zoneTitle}</span> : null}
                   </span>
                 </td>
-                <td>
+                <th scope="row" aria-label={row.name}>
                   <button
                     type="button"
                     onClick={() => onOpenTeam(row.teamId)}
@@ -588,10 +593,10 @@ function GroupTable({
                     aria-label={row.code ? `Show ${row.code} (${row.name}) details` : `Show ${row.name} details`}
                     className="wcup-team"
                   >
-                    {row.crest ? <img src={row.crest} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}
+                    {row.crest ? <img src={crestUrl(row.crest, 22)} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}
                     <span>{row.code || row.name}</span>
                   </button>
-                </td>
+                </th>
                 <td className="wcup-num">{row.played}</td>
                 <td className="wcup-num hidden @md:table-cell">{row.wins}</td>
                 <td className="wcup-num hidden @md:table-cell">{row.draws}</td>
@@ -670,7 +675,7 @@ function ThirdPlaceRace({
                         <span className="sr-only">{row.qualifies ? "In a qualifying place" : "Outside the cut"}</span>
                       </span>
                     </td>
-                    <td>
+                    <th scope="row" aria-label={row.name}>
                       <button
                         type="button"
                         onClick={() => onOpenTeam(row.teamId)}
@@ -678,10 +683,10 @@ function ThirdPlaceRace({
                         aria-label={row.code ? `Show ${row.code} (${row.name}) details` : `Show ${row.name} details`}
                         className="wcup-team"
                       >
-                        {row.crest ? <img src={row.crest} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}
+                        {row.crest ? <img src={crestUrl(row.crest, 22)} alt="" loading="lazy" decoding="async" className="wcup-crest" /> : null}
                         <span>{row.code || row.name}</span>
                       </button>
-                    </td>
+                    </th>
                     <td>{row.group}</td>
                     <td className="wcup-num hidden @md:table-cell">{row.played}</td>
                     <td className="wcup-num">
@@ -798,6 +803,7 @@ function TeamDetailCard({
   snapshot,
   isLoading,
   error,
+  onRetry,
   onClear,
   onOpenTeam,
 }: {
@@ -805,9 +811,11 @@ function TeamDetailCard({
   snapshot: WorldCupTeamSnapshot | null;
   isLoading: boolean;
   error: string | null;
+  onRetry: () => void;
   onClear: () => void;
   onOpenTeam: (teamId: string) => void;
 }) {
+  const nameRef = useRef<HTMLHeadingElement>(null);
   const standing = snapshot?.standing ?? null;
   const form = snapshot?.form?.sequence ?? [];
   const recent = (snapshot?.recentFixtures ?? []).slice(0, 3);
@@ -820,7 +828,7 @@ function TeamDetailCard({
         <div className="flex items-start" style={{ gap: "var(--c97-sp-1)" }}>
           <CrestAvatar crest={option.crest} name={option.name} size="lg" />
           <div className="min-w-0 flex-1">
-            <h3 className="wcup-h3 truncate">
+            <h3 ref={nameRef} tabIndex={-1} className="wcup-h3 truncate">
               {option.name}
             </h3>
             <div className="flex flex-wrap" style={{ marginTop: "var(--c97-sp-0)", gap: "var(--c97-sp-0)" }}>
@@ -935,6 +943,20 @@ function TeamDetailCard({
           </p>
         )}
       </div>
+      {!snapshot && error && (
+        <button
+          type="button"
+          className="wcup-more"
+          style={{ marginTop: "var(--c97-sp-1)" }}
+          onClick={() => {
+            // This button goes while the request runs, so the team's name takes focus first.
+            nameRef.current?.focus({ preventScroll: true });
+            onRetry();
+          }}
+        >
+          Try again
+        </button>
+      )}
     </div>
   );
 }

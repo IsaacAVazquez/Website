@@ -1,11 +1,13 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type {
   FantasyFormula1Asset,
   FantasyFormula1LineupSummary,
 } from "@/types/fantasyFormula1";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import { f1ResultsKey, parseF1Results } from "@/lib/fantasyFormula1Records";
 import { prefixedId } from "@/lib/utils";
 import { formatDateTime, formatLongUtcDate } from "@/lib/date-formatters";
@@ -20,7 +22,6 @@ export function RaceNotebook({
   lineup,
   prices,
   onPrice,
-  memoryOnly,
 }: {
   season: number;
   race: string;
@@ -30,15 +31,15 @@ export function RaceNotebook({
   lineup: FantasyFormula1LineupSummary;
   prices: Record<string, number>;
   onPrice: (id: string, value: number | null) => void;
-  memoryOnly: boolean;
 }) {
   const store = useBrowserRecord(f1ResultsKey(season), parseF1Results);
   const [raceName, setRaceName] = useState(race);
   const [raceDate, setRaceDate] = useState(date);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
   // A typed price outside 0.1 to 100 stays in its field with an error and is not applied.
   const [drafts, setDrafts] = useState<Record<string, string>>({});
   const ids = useId();
+  const raceNameRef = useRef<HTMLInputElement>(null);
   const lineupFirst = "Build a complete lineup within the $100m planning budget first.";
   // A disabled button cannot say why on its own, so the reason prints beside it.
   const blocked =
@@ -159,6 +160,7 @@ export function RaceNotebook({
           <label>
             Race record name
             <input
+              ref={raceNameRef}
               className="c97-field"
               required
               maxLength={100}
@@ -243,6 +245,8 @@ export function RaceNotebook({
                         return { ...item, actual };
                       }),
                     );
+                    // An edited field would keep this number after another tab saves a newer one.
+                    event.currentTarget.reset();
                     setMessage(
                       found
                         ? `Saved the result for ${row.race}.`
@@ -260,23 +264,23 @@ export function RaceNotebook({
                       max={10000}
                       step="0.1"
                       defaultValue={row.actual ?? ""}
-                      key={`${row.id}-${row.actual}`}
                     />
                   </label>
                   <button type="submit" className="c97-btn-ghost">
                     Save race result
                   </button>
-                  <button
-                    type="button"
+                  <ConfirmRemove
+                    name={row.race}
+                    printName
                     className="c97-btn-ghost"
-                    onClick={() =>
+                    emptyFocusRef={raceNameRef}
+                    onConfirm={() => {
                       store.update((latest) =>
                         latest.filter((item) => item.id !== row.id),
-                      )
-                    }
-                  >
-                    Remove {row.race}
-                  </button>
+                      );
+                      setMessage(`Removed ${row.race}.`);
+                    }}
+                  />
                 </form>
                 <p>
                   {row.actual === null
@@ -288,13 +292,13 @@ export function RaceNotebook({
           })}
         </ul>
       )}
-      <p role="status">{message}</p>
-      {(memoryOnly || store.status === "memory-only") && (
-        <p role="status">
-          Browser storage is unavailable. Changes last only while this tab is
-          open.
-        </p>
-      )}
+      <p role="status">
+        {message}
+        {/* The page's notice can be screens above this line. */}
+        {message && store.status === "memory-only"
+          ? " This browser can’t save your changes, so they last only while this page stays open."
+          : null}
+      </p>
     </details>
   );
 }

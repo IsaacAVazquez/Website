@@ -53,7 +53,7 @@
   --sp-warning: #f0b450;
 }
 
-/* What the frame leaks: the base layer's heading face, paragraph measure, and list padding. */
+/* What the frame leaks: the base layer's heading face, list measure, and paragraph and list spacing. */
 .sp-root :where(h1, h2, h3) {
   font-family: var(--c97-font-body);
   color: var(--sp-ink);
@@ -64,6 +64,13 @@
   margin: 0;
   padding: 0;
   max-inline-size: none;
+}
+
+/* A note holds the disclaimer's 62ch line, and the drawer's lists are notes too. */
+.sp-root :where(p),
+.sp-root .pw-note,
+.sp-root .sp-drawer :where(li) {
+  max-inline-size: 62ch;
 }
 
 .sp-root :where(ul) {
@@ -137,7 +144,7 @@
 }
 
 /* Where the tabs wrap under the title, the first one's text sits on the column edge like the title. */
-@media screen and (max-width: 839px) {
+@media screen and (max-width: 52.4375em) {
   .sp-tabs a:first-child {
     padding-left: 0;
   }
@@ -211,6 +218,28 @@
   font-size: var(--c97-fs-small);
   line-height: 1.5;
   color: var(--sp-ink-2);
+}
+
+/* A name the reader typed has no length limit, so a long one breaks inside its element. */
+.sp-typed {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* In the scrolling totals table, breaking anywhere would let the column squeeze an ordinary name
+   to a few letters a line, so only a word past the limit breaks. */
+.sp-rival-name {
+  display: block;
+  max-width: 16rem;
+  overflow-wrap: break-word;
+}
+
+/* .c97-btn sets nowrap, and a pool's name or a long question has to fit a phone. */
+.sp-root .sp-btn-wrap {
+  padding-block: var(--c97-sp-1);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: left;
 }
 
 .sp-toolbar {
@@ -312,7 +341,7 @@
   border-block: 1px solid var(--sp-rule);
 }
 
-@media screen and (min-width: 640px) {
+@media screen and (min-width: 40em) {
   .sp-totals {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -323,8 +352,11 @@
   }
 }
 
+/* The padding holds the words to 62ch, 62 to 79 characters a line, and leaves the rule full width. */
 .sp-disclaimer {
   padding-top: var(--c97-sp-2);
+  padding-inline-end: max(0px, 100% - 62ch);
+  max-inline-size: none;
   border-top: 1px solid var(--sp-rule);
   font-size: 0.75rem;
   line-height: 1.55;
@@ -334,6 +366,8 @@
 /* The match drawer prints on the console's own paper. */
 .sp-drawer {
   padding: var(--c97-sp-2);
+  /* The drawer sits on the right edge, where a phone held sideways has its camera. */
+  padding-right: max(var(--c97-sp-2), env(safe-area-inset-right));
   background: var(--sp-bg);
   color: var(--sp-ink);
   border-left: 1px solid var(--sp-rule-strong);

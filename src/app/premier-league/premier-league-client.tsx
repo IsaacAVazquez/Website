@@ -3,8 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { formatUpdatedAt } from "@/lib/date-formatters";
-// The drawer stays out of the barrel, which four other routes share, and
-// loads the first time a club is opened.
+// Loads the first time a club is opened.
 import { DeferredClubDrawer } from "@/components/football/DeferredClubDrawer";
 import type { ClubDrawerClub, ClubDrawerScorer } from "@/components/football/ClubDrawer";
 import {
@@ -86,6 +85,8 @@ export function PremierLeagueClient({
 
   function handleTeamChange(teamId: string) {
     setDrawerTeamId(teamId);
+    // The club stays selected when its drawer closes, so opening it again would show the old error.
+    if (teamId === selectedTeamId && teamSnapshotError) retryTeamSnapshot();
     navigate({ view: routeState.view, team: teamId, detail: routeState.detail });
   }
 
@@ -94,6 +95,7 @@ export function PremierLeagueClient({
     snapshot: teamSnapshot,
     isLoading: isTeamSnapshotLoading,
     error: teamSnapshotError,
+    retry: retryTeamSnapshot,
   } = useCachedSnapshot<PremierLeagueTeamSnapshot>(
     "/api/premier-league/teams",
     selectedTeamId,
@@ -211,6 +213,7 @@ export function PremierLeagueClient({
           upcomingFixtures={upcomingFixtures}
           isLoadingDetail={!teamSnapshot && isTeamSnapshotLoading}
           detailError={!teamSnapshot ? teamSnapshotError : null}
+          onRetryDetail={retryTeamSnapshot}
           onClose={() => setDrawerTeamId(null)}
           testId="pl-selected-club"
         />

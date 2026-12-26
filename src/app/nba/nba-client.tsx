@@ -11,9 +11,8 @@ import { FixtureLedgerSection } from "@/components/football/FixtureLedger";
 import { LeaderLedger, type LeaderLedgerEntry } from "@/components/football/LeaderLedger";
 import { SegmentedTabs } from "@/components/football/SegmentedTabs";
 import { groupFixtures } from "@/components/football/fixtureGroups";
-// Imported by path. The football barrel ships whatever it re-exports to every
-// route that reads it, and the two league pages do not use this drawer.
 import { DetailDrawer } from "@/components/football/DetailDrawer";
+import { DetailStatus } from "@/components/football/DetailStatus";
 import { SeedLadder, type LadderColumn, type LadderTeam } from "@/components/football/SeedLadderPanel";
 import { formatGamesGap, seedLadder, type SeedBandSpec } from "@/components/football/seedLadder";
 import { useKeepPressedInView } from "@/components/football/useKeepPressedInView";
@@ -198,6 +197,7 @@ export function NbaClient({ initialState, summary, initialTeamSnapshot, teamColo
     snapshot: teamSnapshot,
     isLoading: isTeamSnapshotLoading,
     error: teamSnapshotError,
+    retry: retryTeamSnapshot,
   } = useCachedSnapshot<NbaTeamSnapshot>(
     "/api/nba/teams",
     selectedTeam?.id ?? null,
@@ -258,6 +258,8 @@ export function NbaClient({ initialState, summary, initialTeamSnapshot, teamColo
       ? routeState.view
       : teamById.get(team)?.conference ?? routeState.view;
     pushedDrawerRef.current = true;
+    // The team a view starts on may have failed before its drawer opens, so opening it asks again.
+    if (team === selectedTeamId && teamSnapshotError) retryTeamSnapshot();
     pushHref(hrefFor(view, team));
   }
 
@@ -279,7 +281,7 @@ export function NbaClient({ initialState, summary, initialTeamSnapshot, teamColo
         <span>{statusMeta}</span>
       </p>
       {isOffSeason ? (
-        <p className="sb-status">
+        <p className="sb-status" style={{ maxInlineSize: "62ch" }}>
           The {summary.season} regular season is over, so this is the final table. Standings, the schedule, and
           the leaders pick up again once the new season tips off.
         </p>
@@ -488,11 +490,13 @@ export function NbaClient({ initialState, summary, initialTeamSnapshot, teamColo
           </div>
         ) : null}
 
-        {!teamSnapshot && (isTeamSnapshotLoading || teamSnapshotError) ? (
-          <p className="dd-note" role={teamSnapshotError ? "alert" : "status"} aria-live="polite">
-            {isTeamSnapshotLoading ? "Loading team snapshot…" : teamSnapshotError}
-          </p>
-        ) : null}
+        <DetailStatus
+          className="dd-note"
+          isLoading={isTeamSnapshotLoading}
+          loadingText="Loading team snapshot…"
+          error={teamSnapshot ? null : teamSnapshotError}
+          onRetry={retryTeamSnapshot}
+        />
       </DetailDrawer>
     </Root>
   );

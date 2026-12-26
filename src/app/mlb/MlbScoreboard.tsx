@@ -77,7 +77,11 @@ export function MlbScoreboard({ boards, selectedId, onSelect }: MlbScoreboardPro
                       data-selected={isSelected || undefined}
                       data-line={board.kind === "wildcard" && index === WILD_CARD_SLOTS - 1 ? "" : undefined}
                     >
-                      <td className="mlb-col-team">
+                      <th
+                        scope="row"
+                        className="mlb-col-team"
+                        aria-label={markTitle ? `${team.fullName}, ${markTitle}` : team.fullName}
+                      >
                         <button
                           type="button"
                           className="mlb-team"
@@ -97,7 +101,7 @@ export function MlbScoreboard({ boards, selectedId, onSelect }: MlbScoreboardPro
                         </button>
                         {/* The mark is a code, so its words are said after the button. */}
                         {markTitle ? <span className="sr-only">{markTitle}</span> : null}
-                      </td>
+                      </th>
                       <td className="mlb-num">{team.record}</td>
                       <td className="mlb-num">{team.gamesBack}</td>
                       <td className="mlb-col-ten">

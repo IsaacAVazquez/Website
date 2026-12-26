@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { readPick } from "@/lib/scorePools/engine";
 import { analyzePoolFixtures } from "@/lib/scorePools/poolAnalysis";
 import { ScorePoolsClient } from "../score-pools-client";
 import { formatPoints, formatScoreline } from "../score-pools-ui";
@@ -58,6 +59,9 @@ function liveSnapshot(fixtures = [upcomingA, upcomingB, noOdds, ...playedRound])
   return snapshot([league({ fixtures })]);
 }
 
+/** Everything the page's status lines say. */
+const statuses = () => screen.getAllByRole("status").map((line) => line.textContent);
+
 function renderClient(snap = liveSnapshot(), initialFixtureId: string | null = null) {
   return render(<ScorePoolsClient snapshot={snap} initialFixtureId={initialFixtureId} />);
 }
@@ -81,6 +85,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  jest.restoreAllMocks();
   resetStore();
 });
 
@@ -97,7 +102,8 @@ describe("ScorePoolsClient pool setup", () => {
     expect(store.pools).toHaveLength(1);
     expect(store.pools[0]).toMatchObject({ name: "Work pool", leagueKey: "test-league" });
     expect(store.activePoolId).toBe(store.pools[0].id);
-    expect(screen.getByRole("button", { name: "Work pool", pressed: true })).toBeInTheDocument();
+    // The form is gone, so focus is on the pool it made.
+    expect(screen.getByRole("button", { name: "Work pool", pressed: true })).toHaveFocus();
     // The pool's scoring reads in plain words beside the pick sheet, and the market terms stay in a match's detail.
     expect(screen.getByText(/Work pool scores 5 points for the exact score, 3 for the right winner and goal difference, and 2 for the right winner or draw only, counted on the 90-minute result\./)).toBeInTheDocument();
     expect(screen.queryByText(/de-vig|moneyline/i)).not.toBeInTheDocument();
@@ -124,14 +130,33 @@ describe("ScorePoolsClient pick sheet", () => {
     const expected = analyzePoolFixtures([upcomingA, upcomingB], league({ fixtures: [upcomingA, upcomingB] }), p, new Date().toISOString());
     expected.analyzed.forEach((item, index) => {
       const rec = item.analysis.recommendation;
+      expect(within(rows[index]).getByRole("rowheader")).toHaveTextContent(`${item.fixture.homeTeam} vs ${item.fixture.awayTeam}`);
       const cells = within(rows[index]).getAllByRole("cell");
-      expect(cells[0]).toHaveTextContent(`${item.fixture.homeTeam} vs ${item.fixture.awayTeam}`);
-      expect(cells[1]).toHaveTextContent(formatScoreline(rec.recommended.score));
-      expect(cells[1]).not.toHaveTextContent("mine");
-      expect(cells[2]).toHaveTextContent(formatPoints(rec.recommended.expectedPoints));
-      expect(cells[4]).toHaveTextContent(`${formatScoreline(rec.safest.score)} ${formatPoints(rec.safest.expectedPoints)}`);
-      expect(cells[6]).toHaveTextContent(rec.reason);
+      expect(cells[0]).toHaveTextContent(formatScoreline(rec.recommended.score));
+      expect(cells[0]).not.toHaveTextContent("mine");
+      expect(cells[1]).toHaveTextContent(formatPoints(rec.recommended.expectedPoints));
+      expect(cells[3]).toHaveTextContent(`${formatScoreline(rec.safest.score)} ${formatPoints(rec.safest.expectedPoints)}`);
+      expect(cells[5]).toHaveTextContent(rec.reason);
     });
+  });
+
+  it("prints my own pick's expected points, confidence, and reason, not the recommendation's", () => {
+    const p = pool({ submissions: { "fx-b": { score: { home: 0, away: 3 }, submittedAt: "" } } });
+    seedStore([p]);
+    renderClient();
+    const { analysis } = analyzePoolFixtures([upcomingB], league({ fixtures: [upcomingB] }), p, new Date().toISOString()).analyzed[0];
+    const own = readPick({ home: 0, away: 3 }, analysis, p.rules);
+    const { recommended, reason } = analysis.recommendation;
+
+    const row = within(screen.getByRole("table", { name: "Recommended picks for the current round" }))
+      .getByText("Northgate vs Saltmarsh")
+      .closest("tr") as HTMLElement;
+    const cells = within(row).getAllByRole("cell");
+    expect(cells[1]).toHaveTextContent(formatPoints(own.expectedPoints));
+    expect(cells[1]).not.toHaveTextContent(formatPoints(recommended.expectedPoints));
+    expect(cells[2]).toHaveTextContent("Low");
+    expect(cells[5].textContent).toBe(own.reason);
+    expect(cells[5]).not.toHaveTextContent(reason);
   });
 
   it("marks my own pick as mine on the sheet and the submission table", () => {
@@ -158,11 +183,11 @@ describe("ScorePoolsClient pick sheet", () => {
     const subRows = within(screen.getByRole("table", { name: "Copyable submission: match and score" }))
       .getAllByRole("row")
       .slice(1);
-    const secondScore = within(subRows[1]).getAllByRole("cell")[1].textContent;
+    const secondScore = within(subRows[1]).getAllByRole("cell")[0].textContent;
 
     await user.click(screen.getByRole("button", { name: "Copy submission" }));
     expect(clipboardWrite).toHaveBeenCalledWith(`Harbor City vs Ironvale\t2-2\nNorthgate vs Saltmarsh\t${secondScore}`);
-    expect(screen.getByRole("status")).toHaveTextContent("Copied to the clipboard.");
+    expect(statuses()).toContain("Copied to the clipboard.");
   });
 
   it("says so when the clipboard is blocked", async () => {
@@ -171,9 +196,7 @@ describe("ScorePoolsClient pick sheet", () => {
     seedStore([pool()]);
     renderClient();
     await user.click(screen.getByRole("button", { name: "Copy submission" }));
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Clipboard blocked; select the table and copy it directly.",
-    );
+    expect(statuses()).toContain("Clipboard blocked; select the table and copy it directly.");
   });
 
   it("saves the whole sheet as my picks", async () => {
@@ -181,11 +204,24 @@ describe("ScorePoolsClient pick sheet", () => {
     seedStore([pool({ submissions: { "fx-a": { score: { home: 0, away: 0 }, submittedAt: "" } } })]);
     renderClient();
     await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
-    expect(screen.getByRole("status")).toHaveTextContent("Saved. The tracker scores these as results come in.");
+    expect(statuses()).toContain("Saved. The tracker scores these as results come in.");
     const submissions = readStore().pools[0].submissions;
     expect(Object.keys(submissions).sort()).toEqual(["fx-a", "fx-b"]);
     expect(submissions["fx-a"].score).toEqual({ home: 0, away: 0 });
     expect(submissions["fx-b"].submittedAt).not.toBe("");
+  });
+
+  it("says the picks weren't saved when the browser refuses", async () => {
+    const user = userEvent.setup();
+    seedStore([pool()]);
+    renderClient();
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("quota", "QuotaExceededError");
+    });
+    await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
+    expect(statuses()).toContain("This browser refused to save these picks, so they last only while this page stays open.");
+    expect(statuses()).toContain("Browser storage is unavailable. Changes will last only while this page stays open.");
+    expect(statuses().join(" ")).not.toMatch(/Saved/);
   });
 
   it("leaves games past their lock time out of a save", async () => {
@@ -195,7 +231,7 @@ describe("ScorePoolsClient pick sheet", () => {
     const { unmount } = renderClient(liveSnapshot([soon, upcomingA]));
     await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
     expect(Object.keys(readStore().pools[0].submissions)).toEqual(["fx-a"]);
-    expect(screen.getByRole("status")).toHaveTextContent("Saved. The tracker scores these as results come in.");
+    expect(statuses()).toContain("Saved. The tracker scores these as results come in.");
     unmount();
 
     resetStore();
@@ -203,7 +239,7 @@ describe("ScorePoolsClient pick sheet", () => {
     renderClient(liveSnapshot([soon]));
     await user.click(screen.getByRole("button", { name: "Save these as my picks" }));
     expect(readStore().pools[0].submissions).toEqual({});
-    expect(screen.getByRole("status")).toHaveTextContent("Nothing saved. Every game here has passed its lock time.");
+    expect(statuses()).toContain("Nothing saved. Every game here has passed its lock time.");
   });
 
   it("says so on the sheet when every sample game has locked", () => {
@@ -312,7 +348,8 @@ describe("ScorePoolsClient detail drawer", () => {
     expect(readStore().pools[0].submissions["fx-a"].score).toEqual({ home: 3, away: 2 });
     expect(within(within(dialog).getByRole("region", { name: "My pick" })).getByText("3-2")).toBeInTheDocument();
 
-    await user.click(within(dialog).getByRole("button", { name: "Clear" }));
+    await user.click(within(dialog).getByRole("button", { name: "Clear my pick" }));
+    await user.click(within(dialog).getByRole("button", { name: "Confirm clear my pick" }));
     expect(readStore().pools[0].submissions["fx-a"]).toBeUndefined();
   });
 

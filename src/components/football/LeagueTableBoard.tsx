@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useMemo, useRef, type ReactNode } from "react";
 import { ExternalLink } from "lucide-react";
+import { useOverflowX } from "@/hooks/useOverflowX";
 import { ResultsTape, type ResultsTapeFixture } from "./ResultsTape";
 import { GoalsPulseStrip, type GoalsPulseEntry } from "./GoalsPulseStrip";
 import { SegmentedTabs } from "./SegmentedTabs";
@@ -277,7 +278,7 @@ export function LeagueTableBoard<V extends string>({
                                   <span className="sr-only">, {LEAGUE_ZONE_LABEL[zone]}</span>
                                 ) : null}
                               </td>
-                              <td className="lt-col-club">
+                              <th scope="row" className="lt-col-club" aria-label={row.shortName}>
                                 <button
                                   type="button"
                                   className="lt-club"
@@ -293,7 +294,7 @@ export function LeagueTableBoard<V extends string>({
                                   )}
                                   <span className="lt-club-name">{row.shortName}</span>
                                 </button>
-                              </td>
+                              </th>
                               <td className="lt-num">{row.played}</td>
                               <td className="lt-num lt-sm">{row.won}</td>
                               <td className="lt-num lt-sm">{row.draw}</td>
@@ -432,24 +433,4 @@ export function LeagueTableBoard<V extends string>({
       {drawer}
     </div>
   );
-}
-
-/**
- * True while the element is wider inside than out, measured on mount and on
- * every resize. It starts false on the server and the first client render, so
- * the markup hydrates the same either way.
- */
-function useOverflowX(ref: RefObject<HTMLElement | null>): boolean {
-  const [overflows, setOverflows] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const measure = () => setOverflows(el.scrollWidth > el.clientWidth + 1);
-    measure();
-    if (typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [ref]);
-  return overflows;
 }

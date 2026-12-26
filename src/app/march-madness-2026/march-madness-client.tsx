@@ -290,7 +290,7 @@ function RankingsSection() {
             {RANKINGS.map((ranking) => (
               <tr key={ranking.team}>
                 <td className="mm-num">{ranking.rank}</td>
-                <td style={{ fontWeight: 600 }}>{ranking.team}</td>
+                <th scope="row">{ranking.team}</th>
                 <td>{ranking.conf}</td>
                 <td className="mm-num">{ranking.record}</td>
                 <StatCell val={ranking.avg} highlight={ranking.avg <= 3} />
@@ -377,9 +377,9 @@ function InjuriesSection() {
               <td data-align="end" className="mm-num">
                 {injury.seed}
               </td>
-              <td className="mm-strong">
+              <th scope="row">
                 {injury.team}, {injury.player}
-              </td>
+              </th>
               <td>{injury.line}</td>
               <td className="mm-muted">{injury.note}</td>
             </tr>

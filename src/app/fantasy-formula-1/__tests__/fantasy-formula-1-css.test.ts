@@ -32,8 +32,14 @@ describe("fantasy-formula-1.css", () => {
     expect(declared(".ff1-table :where(button, summary)", "scroll-margin-top")).toEqual([["", "5rem"]]);
   });
 
+  it("keeps the column labels' type off the asset cell, which is a row header", () => {
+    expect(declared(".ff1-table :where(thead) th", "text-transform")).toEqual([["", "uppercase"]]);
+    expect(declared(".ff1-table tbody th", "font-weight")).toEqual([["", "400"]]);
+    expect(declared(".ff1-table tbody th", "text-align")).toEqual([["", "left"]]);
+  });
+
   it("draws the focus ring inside the slate controls where a phone scrolls them in one row", () => {
-    const phone = "screen and (max-width: 639px)";
+    const phone = "screen and (max-width: 39.9375em)";
     expect(declared(".ff1-controls", "overflow-x")).toEqual([[phone, "auto"]]);
     expect(declared(".ff1-root .ff1-switch button:focus-visible", "outline-offset")).toEqual([[phone, "-3px"]]);
   });

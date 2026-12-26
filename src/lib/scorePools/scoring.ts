@@ -23,7 +23,7 @@ function goalDifference(score: Scoreline): number {
   return score.home - score.away;
 }
 
-function sameScoreline(a: Scoreline, b: Scoreline): boolean {
+export function sameScoreline(a: Scoreline, b: Scoreline): boolean {
   return a.home === b.home && a.away === b.away;
 }
 

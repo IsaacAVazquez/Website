@@ -32,8 +32,14 @@ function renderSettings() {
 
 const stored = () => readStore().pools[0];
 
+/** Everything the page's status lines say. */
+const statuses = () => screen.getAllByRole("status").map((line) => line.textContent);
+
 beforeEach(resetStore);
-afterEach(resetStore);
+afterEach(() => {
+  jest.restoreAllMocks();
+  resetStore();
+});
 
 describe("SettingsClient pools", () => {
   it("prompts for a pool when none exists and adds one", async () => {
@@ -66,7 +72,7 @@ describe("SettingsClient pools", () => {
     renderSettings();
     await user.type(within(screen.getByRole("region", { name: "Pools" })).getByLabelText("Name"), "Keyboard pool{Enter}");
     expect(stored().name).toBe("Keyboard pool");
-    expect(screen.getByRole("status")).toHaveTextContent("Added Keyboard pool.");
+    expect(statuses()).toContain("Added Keyboard pool. Its settings are below.");
     const input = screen.getByLabelText("New rival");
     await user.type(input, "  {Enter}");
     expect(screen.getByRole("alert")).toHaveTextContent("Enter a name for the rival.");
@@ -74,7 +80,7 @@ describe("SettingsClient pools", () => {
     await user.clear(input);
     await user.type(input, "Dana{Enter}");
     expect(stored().rivals[0].name).toBe("Dana");
-    expect(screen.getByRole("status")).toHaveTextContent("Added Dana to Keyboard pool.");
+    expect(statuses()).toContain("Added Dana to Keyboard pool. Enter their picks in the tracker.");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
@@ -84,21 +90,47 @@ describe("SettingsClient pools", () => {
     renderSettings();
     const danger = screen.getByRole("region", { name: "Delete pool" });
 
-    await user.click(within(danger).getByRole("button", { name: "Delete pool…" }));
+    await user.click(within(danger).getByRole("button", { name: "Delete Office pool" }));
+    expect(within(danger).getByRole("button", { name: "Keep it" })).toHaveFocus();
     await user.click(within(danger).getByRole("button", { name: "Keep it" }));
     expect(readStore().pools).toHaveLength(2);
 
-    await user.click(within(danger).getByRole("button", { name: "Delete pool…" }));
+    await user.click(within(danger).getByRole("button", { name: "Delete Office pool" }));
     // Switching pools drops a pending confirmation.
     await user.click(screen.getByRole("button", { name: "Family pool" }));
-    expect(within(screen.getByRole("region", { name: "Delete pool" })).getByRole("button", { name: "Delete pool…" })).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Delete pool" })).queryByRole("button", { name: "Keep it" })).not.toBeInTheDocument();
 
-    await user.click(within(screen.getByRole("region", { name: "Delete pool" })).getByRole("button", { name: "Delete pool…" }));
-    await user.click(screen.getByRole("button", { name: "Yes, delete Family pool" }));
+    await user.click(within(screen.getByRole("region", { name: "Delete pool" })).getByRole("button", { name: "Delete Family pool" }));
+    await user.click(screen.getByRole("button", { name: "Confirm delete Family pool" }));
     const after = readStore();
     expect(after.pools.map((entry) => entry.id)).toEqual(["pool-1"]);
     expect(after.activePoolId).toBe("pool-1");
     expect(screen.getByRole("heading", { name: "Office pool" })).toBeInTheDocument();
+    expect(within(screen.getByRole("region", { name: "Pools" })).getByLabelText("Name")).toHaveFocus();
+    expect(statuses()).toContain("Deleted Family pool and its saved data.");
+  });
+
+  it("keeps a pool through a double press on Delete", async () => {
+    const user = userEvent.setup();
+    seedStore([pool()]);
+    renderSettings();
+    await user.dblClick(screen.getByRole("button", { name: "Delete Office pool" }));
+    expect(readStore().pools).toHaveLength(1);
+    expect(screen.getByRole("button", { name: "Keep it" })).toHaveFocus();
+  });
+
+  it("says when the browser refuses to save, and never that something was saved", async () => {
+    const user = userEvent.setup();
+    seedStore([pool({ rivals: [{ id: "r1", name: "Dana", pointsAdjustment: 0, picks: {} }] })]);
+    renderSettings();
+    expect(screen.queryByText(/Browser storage is unavailable/)).not.toBeInTheDocument();
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("quota", "QuotaExceededError");
+    });
+    await user.click(screen.getByRole("button", { name: "Remove Dana" }));
+    await user.click(screen.getByRole("button", { name: "Confirm remove Dana" }));
+    expect(statuses()).toContain("Removed Dana and their picks.");
+    expect(statuses()).toContain("Browser storage is unavailable. Changes will last only while this page stays open.");
   });
 
   // The name has no length limit and the shared button never wraps on its own,
@@ -109,11 +141,11 @@ describe("SettingsClient pools", () => {
     renderSettings();
     const danger = screen.getByRole("region", { name: "Delete pool" });
 
-    await user.click(within(danger).getByRole("button", { name: "Delete pool…" }));
-    const confirm = within(danger).getByRole("button", { name: "Yes, delete Work Champions League pool 2026" });
+    await user.click(within(danger).getByRole("button", { name: "Delete Work Champions League pool 2026" }));
+    const confirm = within(danger).getByRole("button", { name: "Confirm delete Work Champions League pool 2026" });
     expect(confirm.parentElement).toHaveClass("flex-wrap");
     expect(confirm.parentElement).toContainElement(within(danger).getByRole("button", { name: "Keep it" }));
-    expect(confirm).toHaveStyle({ whiteSpace: "normal", overflowWrap: "anywhere" });
+    expect(confirm).toHaveClass("sp-btn-wrap");
   });
 });
 
@@ -147,6 +179,34 @@ describe("SettingsClient pool settings", () => {
     fireEvent.blur(lock);
     expect(stored().lockOffsetMinutes).toBe(1440);
     expect(lock).toHaveValue(1440);
+  });
+
+  it("keeps a cleared name empty while a new one is typed, and brings the old one back when it is left empty", async () => {
+    const user = userEvent.setup();
+    seedStore([pool({ rivals: [{ id: "r1", name: "Dana", pointsAdjustment: 0, picks: {} }] })]);
+    renderSettings();
+    const poolName = screen.getByLabelText("Pool name");
+    const rivalName = within(screen.getByRole("region", { name: "Rivals" })).getByLabelText("Name");
+
+    await user.type(poolName, "{Backspace>20/}");
+    expect(poolName).toHaveValue("");
+    await user.tab();
+    expect(poolName).toHaveValue("Office pool");
+    expect(stored().name).toBe("Office pool");
+
+    await user.clear(poolName);
+    await user.type(poolName, "Cup pool");
+    await user.clear(rivalName);
+    expect(rivalName).toHaveValue("");
+    await user.type(rivalName, "Sam Lee");
+    expect(stored()).toMatchObject({ name: "Cup pool", rivals: [{ name: "Sam Lee" }] });
+  });
+
+  it("asks for the decimal keypad, which has no minus sign on an iPhone, only where a number can't go below zero", () => {
+    seedStore([pool({ rivals: [{ id: "r1", name: "Dana", pointsAdjustment: 0, picks: {} }] })]);
+    renderSettings();
+    expect(screen.getByLabelText("Points adjustment")).not.toHaveAttribute("inputmode");
+    expect(screen.getByLabelText("Pool size")).toHaveAttribute("inputmode", "decimal");
   });
 
   it("puts scoring before the risk settings, which sit in a closed advanced section", async () => {
@@ -239,6 +299,46 @@ describe("SettingsClient pool settings", () => {
     expect(stored().standing.myPoints).toBe(0);
   });
 
+  it("says a gap was typed where a total belongs, and still saves it", async () => {
+    const user = userEvent.setup();
+    renderSettings();
+    const region = screen.getByRole("region", { name: "Standing and risk" });
+    const above = within(region).getByLabelText(/^Nearest above/);
+    const below = within(region).getByLabelText(/^Nearest below/);
+    const mine = within(region).getByLabelText("My points");
+    await user.clear(mine);
+    await user.type(mine, "20");
+
+    // A real total passes through values below mine on the way, and none of them warn.
+    await user.type(above, "2");
+    expect(above).not.toHaveAccessibleDescription();
+    await user.type(above, "4");
+    await user.tab();
+    expect(above).not.toHaveAccessibleDescription();
+
+    await user.clear(above);
+    await user.type(above, "3");
+    expect(above).not.toHaveAccessibleDescription();
+    await user.tab();
+    expect(above).toHaveAccessibleDescription("Someone above you can't have fewer than your 20 points, so enter their full total.");
+    expect(above).toHaveAccessibleName(/^Nearest above \(points\) Leave empty when you lead the pool\.$/);
+    expect(stored().standing.nearestAbovePoints).toBe(3);
+
+    await user.type(below, "30");
+    await user.tab();
+    expect(below).toHaveAccessibleDescription("Someone below you can't have more than your 20 points, so enter their full total.");
+    expect(stored().standing.nearestBelowPoints).toBe(30);
+
+    // Level is fine on both sides, and a fix clears the line while the field is still in use.
+    await user.clear(above);
+    await user.type(above, "20");
+    expect(above).not.toHaveAccessibleDescription();
+    await user.clear(below);
+    await user.type(below, "20");
+    await user.tab();
+    expect(below).not.toHaveAccessibleDescription();
+  });
+
   it("lets a bounded number be typed digit by digit and snaps it into range on leaving", async () => {
     const user = userEvent.setup();
     renderSettings();
@@ -297,21 +397,24 @@ describe("SettingsClient pool settings", () => {
     fireEvent.change(within(item).getByLabelText("Points adjustment"), { target: { value: "7" } });
     expect(stored().rivals[0]).toMatchObject({ name: "Danae", pointsAdjustment: 7 });
 
-    await user.click(within(item).getByRole("button", { name: "Remove" }));
+    await user.click(within(item).getByRole("button", { name: "Remove Danae" }));
+    expect(stored().rivals).toHaveLength(1);
+    expect(within(item).getByRole("button", { name: "Keep it" })).toHaveFocus();
+    await user.click(within(item).getByRole("button", { name: "Confirm remove Danae" }));
     expect(stored().rivals).toHaveLength(0);
     expect(within(rivals).getByLabelText("New rival")).toHaveFocus();
-    expect(screen.getByRole("status")).toHaveTextContent("Removed Danae and their saved picks.");
+    expect(statuses()).toContain("Removed Danae and their saved picks.");
   });
 
   it("reports each league's freshness, fixture count, sources, and sample status", () => {
     renderSettings();
     const table = screen.getByRole("table", { name: "Snapshot status per league" });
     const cells = (name: string) =>
-      within(within(table).getByText(name).closest("tr") as HTMLElement)
+      within(within(table).getByRole("rowheader", { name }).closest("tr") as HTMLElement)
         .getAllByRole("cell")
         .map((cell) => cell.textContent);
-    expect(cells("Test League")).toEqual(["Test League", "3h ago", "1", "football-data / the-odds-api"]);
-    expect(cells("Sample Cup")).toEqual(["Sample Cupsample", "5h ago", "2", "manual entry / manual entry"]);
-    expect(cells("Empty League")[2]).toBe("0");
+    expect(cells("Test League")).toEqual(["3h ago", "1", "football-data / the-odds-api"]);
+    expect(cells("Sample Cup sample")).toEqual(["5h ago", "2", "manual entry / manual entry"]);
+    expect(cells("Empty League")[1]).toBe("0");
   });
 });

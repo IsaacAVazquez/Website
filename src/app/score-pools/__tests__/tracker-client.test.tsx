@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { SnapshotFixture } from "@/types/scorePools";
 import { TrackerClient } from "../tracker/tracker-client";
@@ -56,8 +56,14 @@ function rowFor(table: HTMLElement, match: string): HTMLElement {
   return within(table).getByText(match).closest("tr") as HTMLElement;
 }
 
+/** Everything the page's status lines say. */
+const statuses = () => screen.getAllByRole("status").map((line) => line.textContent);
+
 beforeEach(resetStore);
-afterEach(resetStore);
+afterEach(() => {
+  jest.restoreAllMocks();
+  resetStore();
+});
 
 describe("TrackerClient", () => {
   it("asks for a pool when there is none", () => {
@@ -78,12 +84,14 @@ describe("TrackerClient", () => {
     const table = screen.getByRole("table", { name: "My picks scored against results" });
 
     const expectRow = (match: string, pick: string, result: string, how: string, pts: string, running: string) => {
-      const cells = within(rowFor(table, match)).getAllByRole("cell");
-      expect(cells[1]).toHaveTextContent(pick);
-      expect(cells[2]).toHaveTextContent(result);
-      expect(cells[3]).toHaveTextContent(how);
-      expect(cells[4]).toHaveTextContent(pts);
-      expect(cells[5].textContent).toBe(running);
+      const row = rowFor(table, match);
+      expect(within(row).getByRole("rowheader")).toHaveTextContent(match);
+      const cells = within(row).getAllByRole("cell");
+      expect(cells[0]).toHaveTextContent(pick);
+      expect(cells[1]).toHaveTextContent(result);
+      expect(cells[2]).toHaveTextContent(how);
+      expect(cells[3]).toHaveTextContent(pts);
+      expect(cells[4].textContent).toBe(running);
     };
     expectRow("Ashford vs Brookline", "2-1", "2-1", "exact score", "5", "5");
     expectRow("Cliffside vs Dunmore", "2-0", "3-1", "winner and difference", "3", "8");
@@ -131,12 +139,45 @@ describe("TrackerClient", () => {
     const table = screen.getByRole("table", { name: "My picks scored against results" });
     const row = rowFor(table, "Kingsway vs Lakeview");
     expect(within(row).getByText("manual")).toBeInTheDocument();
-    expect(within(row).getAllByRole("cell")[4]).toHaveTextContent("5");
+    expect(within(row).getAllByRole("cell")[3]).toHaveTextContent("5");
     expect(within(screen.getByRole("region", { name: "Missing results" })).queryByText("Kingsway vs Lakeview")).not.toBeInTheDocument();
 
-    await user.click(within(row).getByRole("button", { name: "Clear" }));
+    await user.click(within(row).getByRole("button", { name: "Clear the manual result for Kingsway vs Lakeview" }));
+    expect(readStore().pools[0].manualResults.f6).toBeDefined();
+    expect(within(row).getByRole("button", { name: "Keep it" })).toHaveFocus();
+    await user.click(within(row).getByRole("button", { name: /^Confirm clear/ }));
     expect(readStore().pools[0].manualResults.f6).toBeUndefined();
+    expect(screen.getByRole("region", { name: "My scored picks (scrollable)" })).toHaveFocus();
     expect(within(screen.getByRole("region", { name: "Missing results" })).getByText("Kingsway vs Lakeview")).toBeInTheDocument();
+  });
+
+  it("moves focus to the next game's form after a result is saved, and to the picks table after the last", async () => {
+    const user = userEvent.setup();
+    seedStore([pool({ submissions: MY_SUBMISSIONS })]);
+    renderTracker();
+    const form = (match: string) => within(screen.getByRole("form", { name: `Result for ${match}` }));
+
+    await user.type(form("Kingsway vs Lakeview").getByLabelText("Ninety minute home goals"), "2");
+    await user.type(form("Kingsway vs Lakeview").getByLabelText("Ninety minute away goals"), "2{Enter}");
+    const next = form("Millbrook vs Northgate");
+    expect(next.getByLabelText("Ninety minute home goals")).toHaveFocus();
+
+    await user.type(next.getByLabelText("Ninety minute home goals"), "1");
+    await user.type(next.getByLabelText("Ninety minute away goals"), "0");
+    await user.click(next.getByRole("button", { name: "Save result" }));
+    expect(screen.queryByRole("region", { name: "Missing results" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "My scored picks (scrollable)" })).toHaveFocus();
+  });
+
+  it("leaves focus alone when the press on Save result never took it, as in Safari", () => {
+    seedStore([pool({ submissions: MY_SUBMISSIONS })]);
+    renderTracker();
+    const kingsway = within(screen.getByRole("form", { name: "Result for Kingsway vs Lakeview" }));
+    fireEvent.change(kingsway.getByLabelText("Ninety minute home goals"), { target: { value: "2" } });
+    fireEvent.change(kingsway.getByLabelText("Ninety minute away goals"), { target: { value: "2" } });
+    fireEvent.click(kingsway.getByRole("button", { name: "Save result" }));
+    expect(readStore().pools[0].manualResults.f6).toBeDefined();
+    expect(document.body).toHaveFocus();
   });
 
   it("does not ask for a result on a postponed game whose original kickoff has passed", () => {
@@ -182,7 +223,7 @@ describe("TrackerClient", () => {
       penaltyWinner: "away",
     });
     const row = rowFor(screen.getByRole("table", { name: "My picks scored against results" }), "Millbrook vs Northgate");
-    expect(within(row).getAllByRole("cell")[2]).toHaveTextContent("1-1 (aet 1-1) · pens Northgate");
+    expect(within(row).getAllByRole("cell")[1]).toHaveTextContent("1-1 (aet 1-1) · pens Northgate");
   });
 
   it("compares rivals to my entered standing, the total the engine reads", () => {
@@ -201,9 +242,10 @@ describe("TrackerClient", () => {
     // Mine: 12 entered, which already holds the 10 tracked here.
     const table = screen.getByRole("table", { name: "Rival totals" });
     const cells = (name: string) => within(rowFor(table, name)).getAllByRole("cell").map((cell) => cell.textContent);
-    expect(cells("Dana")).toEqual(["Dana", "5", "3", "8", "4 behind"]);
-    expect(cells("Eli")).toEqual(["Eli", "0", "14", "14", "+2 on me"]);
-    expect(cells("Fern")).toEqual(["Fern", "0", "12", "12", "level"]);
+    expect(within(table).getAllByRole("rowheader").map((cell) => cell.textContent).sort()).toEqual(["Dana", "Eli", "Fern"]);
+    expect(cells("Dana")).toEqual(["5", "3", "8", "4 behind"]);
+    expect(cells("Eli")).toEqual(["0", "14", "14", "+2 on me"]);
+    expect(cells("Fern")).toEqual(["0", "12", "12", "level"]);
     expect(within(screen.getByRole("region", { name: "Totals" })).getByText("Entered standing").nextElementSibling).toHaveTextContent("12");
   });
 
@@ -233,12 +275,15 @@ describe("TrackerClient", () => {
     expect(within(cliffside).getByText("saved 3-1")).toBeInTheDocument();
     expect(within(cliffside).getByLabelText("Dana pick, Cliffside goals")).toHaveValue(3);
     // 3-1 against a 3-1 result is exact.
-    expect(within(rowFor(screen.getByRole("table", { name: "Rival totals" }), "Dana")).getAllByRole("cell")[1]).toHaveTextContent("5");
+    expect(within(rowFor(screen.getByRole("table", { name: "Rival totals" }), "Dana")).getAllByRole("cell")[0]).toHaveTextContent("5");
 
-    await user.click(within(ashford).getByRole("button", { name: "Clear" }));
+    await user.click(within(ashford).getByRole("button", { name: "Clear Dana's pick for Ashford vs Brookline" }));
+    expect(readStore().pools[0].rivals[0].picks.f1).toEqual({ home: 0, away: 0 });
+    expect(within(ashford).getByRole("button", { name: "Keep it" })).toHaveFocus();
+    await user.click(within(ashford).getByRole("button", { name: /^Confirm clear/ }));
     expect(readStore().pools[0].rivals[0].picks.f1).toBeUndefined();
     expect(within(ashford).getByRole("button", { name: "Save" })).toHaveFocus();
-    expect(screen.getByRole("status")).toHaveTextContent("Cleared Dana's pick for Ashford vs Brookline.");
+    expect(statuses()).toContain("Cleared Dana's pick for Ashford vs Brookline.");
 
     await user.click(screen.getByRole("button", { name: "Dana", pressed: true }));
     expect(screen.queryByText("saved 3-1")).not.toBeInTheDocument();
@@ -274,7 +319,27 @@ describe("TrackerClient", () => {
     await user.clear(home);
     await user.type(home, "3{Enter}");
     expect(readStore().pools[0].rivals[0].picks.f1).toEqual({ home: 3, away: 1 });
-    expect(screen.getByRole("status")).toHaveTextContent("Saved Dana's 3-1 pick for Ashford vs Brookline.");
+    expect(statuses()).toContain("Saved Dana's 3-1 pick for Ashford vs Brookline.");
+  });
+
+  it("never calls a pick or a result saved while the browser refuses to save", async () => {
+    const user = userEvent.setup();
+    seedStore([pool({ submissions: MY_SUBMISSIONS, rivals: [{ id: "r1", name: "Dana", pointsAdjustment: 0, picks: {} }] })]);
+    renderTracker();
+    jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("quota", "QuotaExceededError");
+    });
+    await user.click(screen.getByRole("button", { name: "Dana" }));
+    await user.type(screen.getByLabelText("Dana pick, Ashford goals"), "2");
+    await user.type(screen.getByLabelText("Dana pick, Brookline goals"), "1{Enter}");
+    expect(statuses()).toContain("Entered Dana's 2-1 pick for Ashford vs Brookline.");
+    expect(statuses()).toContain("Browser storage is unavailable. Changes will last only while this page stays open.");
+    expect(screen.getByText("entered 2-1")).toBeInTheDocument();
+
+    const kingsway = screen.getByRole("form", { name: "Result for Kingsway vs Lakeview" });
+    await user.type(within(kingsway).getByLabelText("Ninety minute home goals"), "2");
+    await user.type(within(kingsway).getByLabelText("Ninety minute away goals"), "2{Enter}");
+    expect(statuses()).toContain("Entered the result for Kingsway vs Lakeview. The points above have been updated.");
   });
 
   it("keeps drafts and validation scoped to each rival and pool", async () => {

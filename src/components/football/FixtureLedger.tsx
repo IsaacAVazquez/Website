@@ -25,7 +25,9 @@ function TeamCell({
       {team.shortName}
     </span>
   );
-  const crest = <CrestAvatar crest={team.crest} name={team.shortName} size="sm" />;
+  // Every page's stylesheet prints the ledger's crests at 22px, and on a phone
+  // with larger text the row hides them to leave their width to the names.
+  const crest = <CrestAvatar crest={team.crest} name={team.shortName} size="sm" drawnPx={22} />;
   const content = align === "end" ? <>{name}{crest}</> : <>{crest}{name}</>;
 
   const justify = align === "end" ? "justify-end" : "justify-start";
@@ -80,7 +82,7 @@ function FixtureLedgerRow({
   return (
     <div
       data-selected={inContext || undefined}
-      className="grid grid-cols-[minmax(0,1fr)_minmax(64px,auto)_minmax(0,1fr)] items-stretch border-b border-[var(--c97-rule)] transition-colors hover:bg-[var(--c97-field)]" style={{ paddingBlock: "var(--c97-sp-0)", gap: "var(--c97-sp-1)" }}
+      className="grid grid-cols-[minmax(0,1fr)_minmax(64px,auto)_minmax(0,1fr)] items-stretch max-[19.99em]:[&_img]:hidden border-b border-[var(--c97-rule)] transition-colors hover:bg-[var(--c97-field)]" style={{ paddingBlock: "var(--c97-sp-0)", gap: "var(--c97-sp-1)" }}
     >
       <TeamCell team={homeTeam} muted={loser === homeTeam} onOpenTeam={openFor(homeTeam.id)} />
       <div className="flex flex-col justify-center text-center">

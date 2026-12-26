@@ -145,6 +145,11 @@ describe("calibration to market targets", () => {
     );
     expect(calibrated.diagnostics.rhoClamped).toBe(true);
     expect(calibrated.diagnostics.converged).toBe(false);
+    // The page prints the notes and not the residuals, so the note carries the numbers.
+    const draw = (calibrated.outcome.draw! * 100).toFixed(1);
+    expect(calibrated.diagnostics.notes.at(-1)).toMatch(
+      new RegExp(`The model reads home [\\d.]+%, draw ${draw}%, away [\\d.]+%, and the targets were home 25\\.0%, draw 60\\.0%, away 15\\.0%\\.$`),
+    );
     // The home/away balance survives even when the draw mass compromises.
     const ratio = calibrated.outcome.home / calibrated.outcome.away;
     expect(ratio).toBeCloseTo(0.25 / 0.15, 1);

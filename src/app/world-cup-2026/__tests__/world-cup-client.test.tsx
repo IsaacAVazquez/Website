@@ -277,7 +277,8 @@ describe("WorldCupClient", () => {
 
     const table = screen.getByRole("table", { name: "Top scorers" });
     expect(within(table).getAllByRole("row")).toHaveLength(11);
-    expect(within(table).getByText("Scorer 10")).toBeInTheDocument();
+    expect(within(table).getAllByRole("rowheader")).toHaveLength(10);
+    expect(within(table).getByRole("rowheader", { name: "Scorer 10" })).toBeInTheDocument();
     expect(within(table).queryByText("Scorer 11")).toBeNull();
     expect(container.querySelector(".wcup-source")).not.toHaveTextContent(/golden boot/);
   });
@@ -492,6 +493,49 @@ describe("WorldCupClient", () => {
 
     renderClient();
     expect(await screen.findByRole("alert")).toHaveTextContent("Team snapshot unavailable");
+  });
+
+  it("asks again on Try again, once per press, and keeps focus in the card", async () => {
+    currentSearchParams = new URLSearchParams("team=mexico");
+    const fetchMock = jest.fn((): Promise<unknown> => Promise.reject(new TypeError("Failed to fetch")));
+    global.fetch = fetchMock as unknown as typeof fetch;
+    renderClient();
+
+    const card = screen.getByTestId("world-cup-selected-team");
+    expect((await within(card).findByRole("alert")).textContent).toBe("Unable to load team snapshot.");
+    // The button sits after the card's live region, so it isn't read out with the error.
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    // It goes while the request runs, so focus is on the team's name.
+    expect(within(card).getByRole("heading", { name: "Mexico" })).toHaveFocus();
+    expect(within(card).getByRole("status")).toHaveTextContent("Loading team snapshot…");
+    expect(await within(card).findByRole("alert")).toBeInTheDocument();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    fetchMock.mockResolvedValue({ ok: true, json: async () => MEXICO });
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(await within(card).findByText("Form (last 5)")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Try again" })).toBeNull();
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it("asks ESPN for the tables' crests at three times the size it draws them", () => {
+    const { container } = renderClient();
+    const crests = Array.from(container.querySelectorAll(".wcup-crest"), (img) => img.getAttribute("src"));
+
+    // Every team in the groups, and the twelve third-place teams again.
+    expect(crests).toHaveLength(SUMMARY.groups.flatMap((group) => group.standings).length + 12);
+    for (const src of crests) expect(src).toMatch(/\/combiner\/i\?img=\/i\/teamlogos\/.+&w=66&h=66$/);
+  });
+
+  it("names each group and third-place row by its team", () => {
+    renderClient();
+    const headers = (table: string) =>
+      within(screen.getByRole("table", { name: table }))
+        .getAllByRole("rowheader")
+        .map((cell) => cell.getAttribute("aria-label"));
+
+    expect(headers("Group A standings")).toEqual(SUMMARY.groups[0].standings.map((row) => row.name));
+    expect(headers("Third-place wildcard race")).toHaveLength(12);
   });
 
   it("canonicalizes an unknown view and team back to the default route", async () => {

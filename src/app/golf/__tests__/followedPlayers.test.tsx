@@ -7,6 +7,7 @@ beforeEach(() => {
   localStorage.clear();
   resetBrowserStorageMemory();
 });
+afterEach(() => jest.restoreAllMocks());
 
 it("pins a followed player and keeps missing rounds separate from zero", () => {
   const summary = {
@@ -52,4 +53,22 @@ it("keeps Not reported for a played round with no figure and lists the picker by
   fireEvent.change(picker, { target: { value: "one" } });
   const cells = within(screen.getByRole("table")).getAllByRole("cell").map((cell) => cell.textContent);
   expect(cells).toEqual(["2", "-2", "Not reported", "70", "Not played yet", "Not played yet", "F · Active"]);
+});
+
+it("sorts the picker in English whatever language the browser runs in, as the server does", () => {
+  // Danish reads "aa" as a letter that comes after "z".
+  const native = String.prototype.localeCompare;
+  jest.spyOn(String.prototype, "localeCompare").mockImplementation(function (this: string, that: string, locales?: Intl.LocalesArgument) {
+    return native.call(this, that, locales ?? "da");
+  });
+  const summary = {
+    players: [
+      { id: "two", name: "Zach Two" },
+      { id: "one", name: "Aaron One" },
+    ],
+    leaderboard: [],
+  } as unknown as GolfSummary;
+  render(<FollowedPlayers summary={summary} onSelect={jest.fn()} />);
+  const picker = screen.getByLabelText("Follow a player") as HTMLSelectElement;
+  expect(Array.from(picker.options).map((option) => option.text)).toEqual(["Choose to follow", "Aaron One", "Zach Two"]);
 });

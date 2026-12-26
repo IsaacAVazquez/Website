@@ -39,14 +39,14 @@
  * team names, so the crests drop and both names print whole. The drawer's
  * head keeps its crest.
  */
-@media screen and (max-width: 389px) {
+@media screen and (max-width: 24.3125em) {
   .nba-root .sb-games img {
     display: none;
   }
 }
 
 /* At 320px the widest name still fills its cell to the pixel, so the drawer gives up some side padding. */
-@media screen and (max-width: 339px) {
+@media screen and (max-width: 21.1875em) {
   .nba-root .dd-panel {
     padding-inline: var(--c97-sp-2);
   }

@@ -5,8 +5,10 @@
 // comparisons when their picks are known, and manual result entry for
 // games no provider covers.
 
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove, focusNeighbour } from "@/components/ui/ConfirmRemove";
 import { useScorePools } from "@/hooks/useScorePools";
 import { PickReview } from "../PickReview";
 import { effectiveResult, scoreParticipantPicks } from "@/lib/scorePools/poolAnalysis";
@@ -147,12 +149,13 @@ function ManualResultForm({
 }
 
 export function TrackerClient({ snapshot }: TrackerClientProps) {
-  const { pools, activePool, setActivePool, setManualResult, updateRival } = useScorePools();
+  const { pools, activePool, persistenceStatus, setActivePool, setManualResult, updateRival } = useScorePools();
   const [selectedRivalId, setSelectedRivalId] = useState<string | null>(null);
   const [rivalPickDrafts, setRivalPickDrafts] = useState<Record<string, { home: string; away: string }>>({});
   const [rivalPickErrors, setRivalPickErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState("");
   const rivalErrorPrefix = useId();
+  const myPicksRef = useRef<HTMLDivElement>(null);
   // One "now" per visit keeps render pure and the pending/played split stable.
   const [nowIso] = useState(() => new Date().toISOString());
 
@@ -215,7 +218,8 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
 
         <div className="sp-status">
           <SampleDataNotice snapshot={snapshot} />
-          <p role="status" aria-live="polite">{status}</p>
+          <p role="status" aria-live="polite" className="sp-typed">{status}</p>
+          <StorageNotice status={persistenceStatus} className="sp-muted" />
         </div>
 
         {!activePool || !league ? (
@@ -232,7 +236,7 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                     key={pool.id}
                     type="button"
                     aria-pressed={pool.id === activePool.id}
-                    className="min-h-[44px] text-sm font-semibold"
+                    className="sp-typed min-h-[44px] text-sm font-semibold"
                     onClick={() => setActivePool(pool.id)}
                   >
                     {pool.name}
@@ -274,7 +278,7 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
             {myScoring && myScoring.rows.length > 0 ? (
               <section aria-label="My scored picks">
                 <h2 className="sp-h2">My picks</h2>
-                <div className="scroll-shadow-x overflow-x-auto" style={{ marginTop: "var(--c97-sp-1)" }} role="region" aria-label="My scored picks (scrollable)" tabIndex={0}>
+                <div ref={myPicksRef} className="scroll-shadow-x overflow-x-auto" style={{ marginTop: "var(--c97-sp-1)" }} role="region" aria-label="My scored picks (scrollable)" tabIndex={0}>
                   <table className="c97-table" aria-label="My picks scored against results">
                     <thead>
                       <tr>
@@ -290,14 +294,14 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                       {myScoring.rows.map((row) => {
                         return (
                           <tr key={row.fixture.id}>
-                            <td>
+                            <th scope="row" abbr={`${row.fixture.homeTeam} vs ${row.fixture.awayTeam}`}>
                               <p className="font-semibold">
                                 {row.fixture.homeTeam} vs {row.fixture.awayTeam}
                               </p>
                               <p className="text-2xs text-[var(--c97-ink-2)]">
                                 {formatKickoff(row.fixture.kickoff, activePool.timezone)}
                               </p>
-                            </td>
+                            </th>
                             <td className="font-mono font-bold tabular-nums">
                               {formatScoreline(row.pick)}
                             </td>
@@ -314,16 +318,19 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                                   {activePool.manualResults[row.fixture.id] && !row.fixture.result ? (
                                     <span className="flex items-center" style={{ gap: "var(--c97-sp-1)", marginTop: "var(--c97-sp-0)", fontFamily: "var(--c97-font-body)" }}>
                                       <span className="c97-chip">manual</span>
-                                      <button
-                                        type="button"
-                                        onClick={() => {
+                                      {/* The row stays, so focus goes to the table and not to the next row. */}
+                                      <ConfirmRemove
+                                        key={activePool.id}
+                                        label="Clear"
+                                        name={`the manual result for ${row.fixture.homeTeam} vs ${row.fixture.awayTeam}`}
+                                        row="td"
+                                        emptyFocusRef={myPicksRef}
+                                        className="inline-flex min-h-[44px] items-center text-2xs font-semibold text-[var(--c97-accent)] hover:underline"
+                                        onConfirm={() => {
                                           setManualResult(activePool.id, row.fixture.id, null);
                                           setStatus(`Cleared the manual result for ${row.fixture.homeTeam} vs ${row.fixture.awayTeam}.`);
                                         }}
-                                        className="inline-flex min-h-[44px] items-center text-2xs font-semibold text-[var(--c97-accent)] hover:underline"
-                                      >
-                                        Clear
-                                      </button>
+                                      />
                                     </span>
                                   ) : null}
                                 </>
@@ -355,7 +362,7 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
               </p>
             )}
 
-            <PickReview pool={activePool} league={league} />
+            <PickReview pool={activePool} league={league} kept={persistenceStatus === "persistent"} />
 
             {needsResult.length > 0 ? (
               <section aria-label="Missing results">
@@ -374,8 +381,12 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                         key={JSON.stringify([activePool.id, fixture.id])}
                         fixture={fixture}
                         onSave={(result) => {
-                          setManualResult(activePool.id, fixture.id, result);
-                          setStatus(`Saved the result for ${fixture.homeTeam} vs ${fixture.awayTeam}. The points above have been updated.`);
+                          // The row goes with its form. In Safari a click leaves focus outside it, and
+                          // then moving focus would only jump the page.
+                          const row = document.activeElement?.closest("li");
+                          if (row) focusNeighbour(row, myPicksRef.current);
+                          const kept = setManualResult(activePool.id, fixture.id, result) === "persistent";
+                          setStatus(`${kept ? "Saved" : "Entered"} the result for ${fixture.homeTeam} vs ${fixture.awayTeam}. The points above have been updated.`);
                         }}
                       />
                     </li>
@@ -412,7 +423,7 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                           const gap = total - activePool.standing.myPoints;
                           return (
                             <tr key={rival.id}>
-                              <td className="font-semibold">{rival.name}</td>
+                              <th scope="row"><span className="sp-rival-name font-semibold">{rival.name}</span></th>
                               <td className="font-mono tabular-nums">{scoring.total}</td>
                               <td className="font-mono tabular-nums">{rival.pointsAdjustment}</td>
                               <td className="font-mono font-bold tabular-nums">{total}</td>
@@ -434,7 +445,7 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                           key={rival.id}
                           type="button"
                           aria-pressed={rival.id === selectedRivalId}
-                          className="min-h-[44px] text-sm font-semibold"
+                          className="sp-typed min-h-[44px] text-sm font-semibold"
                           onClick={() =>
                             setSelectedRivalId(rival.id === selectedRivalId ? null : rival.id)
                           }
@@ -459,7 +470,9 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                                 {fixture.homeTeam} vs {fixture.awayTeam}
                               </span>
                               <span className="font-mono text-2xs text-[var(--c97-ink-2)]">
-                                {existing ? `saved ${formatScoreline(existing)}` : "no pick saved"}
+                                {existing
+                                  ? `${persistenceStatus === "persistent" ? "saved" : "entered"} ${formatScoreline(existing)}`
+                                  : "no pick saved"}
                               </span>
                               <form
                                 noValidate
@@ -474,16 +487,16 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                                     return;
                                   }
                                   setRivalPickErrors((errors) => ({ ...errors, [draftKey]: "" }));
-                                  updateRival(activePool.id, selectedRival.id, (rival) => ({
+                                  const kept = updateRival(activePool.id, selectedRival.id, (rival) => ({
                                     ...rival,
                                     picks: { ...rival.picks, [fixture.id]: score },
-                                  }));
+                                  })) === "persistent";
                                   setRivalPickDrafts((drafts) => {
                                     const next = { ...drafts };
                                     delete next[draftKey];
                                     return next;
                                   });
-                                  setStatus(`Saved ${selectedRival.name}'s ${formatScoreline(score)} pick for ${fixture.homeTeam} vs ${fixture.awayTeam}.`);
+                                  setStatus(`${kept ? "Saved" : "Entered"} ${selectedRival.name}'s ${formatScoreline(score)} pick for ${fixture.homeTeam} vs ${fixture.awayTeam}.`);
                                 }}
                               >
                                 <input
@@ -523,33 +536,38 @@ export function TrackerClient({ snapshot }: TrackerClientProps) {
                                   aria-invalid={!!rivalPickErrors[draftKey] || undefined}
                                   aria-describedby={rivalPickErrors[draftKey] ? errorId : undefined}
                                 />
-                                <button
-                                  type="submit"
-                                  className="c97-btn"
-                                >
-                                  Save
-                                </button>
-                                {existing ? (
+                                {/* Two wrappers side by side, since the row stays and clearing hands focus back to Save. */}
+                                <span className="contents">
                                   <button
-                                    type="button"
+                                    type="submit"
                                     className="c97-btn"
-                                    onClick={(event) => {
-                                      (event.currentTarget.previousElementSibling as HTMLButtonElement | null)?.focus();
-                                      updateRival(activePool.id, selectedRival.id, (rival) => {
-                                        const picks = { ...rival.picks };
-                                        delete picks[fixture.id];
-                                        return { ...rival, picks };
-                                      });
-                                      setRivalPickDrafts((drafts) => ({
-                                        ...drafts,
-                                        [draftKey]: { home: "", away: "" },
-                                      }));
-                                      setRivalPickErrors((errors) => ({ ...errors, [draftKey]: "" }));
-                                      setStatus(`Cleared ${selectedRival.name}'s pick for ${fixture.homeTeam} vs ${fixture.awayTeam}.`);
-                                    }}
                                   >
-                                    Clear
+                                    Save
                                   </button>
+                                </span>
+                                {existing ? (
+                                  <span className="contents">
+                                    <ConfirmRemove
+                                      key={draftKey}
+                                      label="Clear"
+                                      name={`${selectedRival.name}'s pick for ${fixture.homeTeam} vs ${fixture.awayTeam}`}
+                                      row="span"
+                                      className="c97-btn"
+                                      onConfirm={() => {
+                                        updateRival(activePool.id, selectedRival.id, (rival) => {
+                                          const picks = { ...rival.picks };
+                                          delete picks[fixture.id];
+                                          return { ...rival, picks };
+                                        });
+                                        setRivalPickDrafts((drafts) => ({
+                                          ...drafts,
+                                          [draftKey]: { home: "", away: "" },
+                                        }));
+                                        setRivalPickErrors((errors) => ({ ...errors, [draftKey]: "" }));
+                                        setStatus(`Cleared ${selectedRival.name}'s pick for ${fixture.homeTeam} vs ${fixture.awayTeam}.`);
+                                      }}
+                                    />
+                                  </span>
                                 ) : null}
                               </form>
                               {rivalPickErrors[draftKey] ? (

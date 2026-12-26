@@ -26,9 +26,8 @@ import "./golf.css";
 import { useRouteSync } from "@/hooks/useRouteSync";
 import { useTablistKeyboard } from "@/hooks/useTablistKeyboard";
 import { formatUpdatedAt } from "@/lib/date-formatters";
-// Imported by path. The football barrel ships whatever it re-exports to every
-// route that reads it, and this route takes nothing else from it.
 import { DetailDrawer } from "@/components/football/DetailDrawer";
+import { RetryButton } from "@/components/RetryButton";
 
 /** How many players the board prints before the reader asks for the whole field. */
 const BOARD_LIMIT = 20;
@@ -109,11 +108,13 @@ async function fetchGolfPlayerSnapshot(
   playerId: string,
   signal: AbortSignal
 ): Promise<GolfPlayerSnapshot> {
-  const response = await fetch(`/api/golf/players/${playerId}`, { signal });
-  const payload = (await response.json()) as GolfPlayerSnapshot & { error?: string };
+  // The API's own message can name what went wrong. A dropped connection or a reply that
+  // isn't JSON gets this page's sentence.
+  const response = await fetch(`/api/golf/players/${playerId}`, { signal }).catch(() => null);
+  const payload = (await response?.json().catch(() => null)) as (GolfPlayerSnapshot & { error?: string }) | null;
 
-  if (!response.ok) {
-    throw new Error(payload.error || "Unable to load golf player snapshot.");
+  if (!response?.ok || !payload) {
+    throw new Error(payload?.error || "Unable to load golf player snapshot.");
   }
 
   return payload;
@@ -179,10 +180,10 @@ function LeaderboardTable({
             return (
               <Fragment key={row.playerId}>
                 <tr aria-current={isSelected ? "true" : undefined} data-made-cut={slat?.madeCut === false ? "false" : undefined}>
-                  <th scope="row" className="golf-col-pos">
+                  <td className="golf-col-pos">
                     {row.position}
-                  </th>
-                  <td className="golf-col-player">
+                  </td>
+                  <th scope="row" className="golf-col-player">
                     <button
                       type="button"
                       onClick={() => onSelectPlayer(row.playerId)}
@@ -192,7 +193,7 @@ function LeaderboardTable({
                       <span className="golf-name-text">{row.playerName}</span>{" "}
                       <span className="golf-country">{row.country}</span>
                     </button>
-                  </td>
+                  </th>
                   <td className="golf-num golf-total" data-tone={toneOf(row.totalToPar)}>
                     {formatScoreToPar(row.totalToPar)}
                   </td>
@@ -363,19 +364,10 @@ export function GolfClient({ summary, initialPlayerSnapshot }: GolfClientProps) 
         if (cancelled) return;
 
         setPlayerSnapshots((current) => (current[selectedPlayerId] ? current : { ...current, [selectedPlayerId]: snapshot }));
-        setPlayerSnapshotErrors((current) => {
-          if (!(selectedPlayerId in current)) return current;
-          const next = { ...current };
-          delete next[selectedPlayerId];
-          return next;
-        });
       })
       .catch((error: Error) => {
-        if (!cancelled && error.name !== "AbortError") {
-          setPlayerSnapshotErrors((current) => ({
-            ...current,
-            [selectedPlayerId]: error.message || "Unable to load golf player snapshot.",
-          }));
+        if (!cancelled) {
+          setPlayerSnapshotErrors((current) => ({ ...current, [selectedPlayerId]: error.message }));
         }
       });
 
@@ -394,8 +386,14 @@ export function GolfClient({ summary, initialPlayerSnapshot }: GolfClientProps) 
     navigate({ view, player: canonicalPlayerParam ?? DEFAULT_GOLF_STATE.player });
   }
 
+  // The effect above asks again once no error is stored for the player.
+  function retryPlayer(playerId: string) {
+    setPlayerSnapshotErrors(({ [playerId]: _, ...rest }) => rest);
+  }
+
   function handlePlayerChange(playerId: string) {
     pushedDrawerRef.current = true;
+    if (playerSnapshotErrors[playerId]) retryPlayer(playerId);
     navigate({ view: routeState.view, player: playerId });
   }
 
@@ -564,17 +562,19 @@ export function GolfClient({ summary, initialPlayerSnapshot }: GolfClientProps) 
             ))}
           </dl>
 
-          {isPlayerSnapshotLoading ? (
-            <p className="dd-note" role="status">
-              Loading player detail…
-            </p>
-          ) : null}
+          {/* In the drawer before its text changes, so a screen reader hears a second try start. */}
+          <p className={isPlayerSnapshotLoading ? "dd-note" : "sr-only"} role="status">
+            {isPlayerSnapshotLoading ? "Loading player detail…" : ""}
+          </p>
 
           {playerSnapshotError ? (
-            <p className="dd-note golf-error" role="alert">
-              <CircleAlert className="golf-error-icon" aria-hidden="true" />
-              {playerSnapshotError}
-            </p>
+            <>
+              <p className="dd-note golf-error" role="alert">
+                <CircleAlert className="golf-error-icon" aria-hidden="true" />
+                {playerSnapshotError}
+              </p>
+              <RetryButton className="golf-more" onRetry={() => retryPlayer(selectedRow.playerId)} />
+            </>
           ) : null}
 
           {playerSnapshot?.player ? (
@@ -600,7 +600,7 @@ export function GolfClient({ summary, initialPlayerSnapshot }: GolfClientProps) 
                   <tbody>
                     {playerSnapshot.roundByRound.map((round) => (
                       <tr key={round.round}>
-                        <td>{round.round}</td>
+                        <th scope="row">{round.round}</th>
                         <td className="golf-num">{round.score}</td>
                         <td className="golf-num" data-tone={toneOf(round.relativeToPar)}>
                           {formatScoreToPar(round.relativeToPar)}

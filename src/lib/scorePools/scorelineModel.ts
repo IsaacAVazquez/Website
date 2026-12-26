@@ -23,6 +23,7 @@ import type {
   ComparisonDistribution,
   ExtraTimeConfig,
   MatchOutcome,
+  OutcomeProbabilities,
   Scoreline,
   ScorelineDistribution,
   ScoringBasis,
@@ -218,13 +219,13 @@ function resolveTotalsTarget(state: SolveState): TotalsTargetResolved {
     if (isHalfLine(line)) {
       if (pOver === undefined) {
         state.notes.push(
-          `No totals prices, so the ${line} line is treated as a fair 50/50 split.`,
+          `Without both totals prices, the ${line} line is treated as a fair 50/50 split.`,
         );
       }
       return { mode: "quantile", line, pOver: pOver ?? 0.5, mean: null };
     }
     state.notes.push(
-      `Whole-number totals line ${line} approximated as the expected total (pushes are not modeled).`,
+      `Totals line ${line} approximated as the expected total (pushes are not modeled).`,
     );
     return { mode: "mean", line, pOver: null, mean: line };
   }
@@ -306,7 +307,7 @@ export function calibrateDistribution(
     }
     if (Math.abs(best.totalGoals - totalGoals) > 1e-9) {
       state.notes.push(
-        "The draw target was outside what the low-score correction can reach, so the total moved a little to get closer.",
+        "The draw target was outside what the low-score correction can reach, so the total moved to get closer.",
       );
     }
     totalGoals = best.totalGoals;
@@ -337,8 +338,11 @@ export function calibrateDistribution(
     Math.abs(residuals.away) < 0.005 &&
     (residuals.draw === null || Math.abs(residuals.draw) < 0.01);
   if (!converged) {
+    const pct = (chance: number) => `${(chance * 100).toFixed(1)}%`;
+    const say = ({ home, draw, away }: OutcomeProbabilities) =>
+      `home ${pct(home)}, ${draw === undefined ? "" : `draw ${pct(draw)}, `}away ${pct(away)}`;
     state.notes.push(
-      "Calibration could not match every market target exactly; the residuals show what gave.",
+      `Calibration could not match every market target exactly. The model reads ${say(outcome)}, and the targets were ${say(targets.outcome)}.`,
     );
   }
 

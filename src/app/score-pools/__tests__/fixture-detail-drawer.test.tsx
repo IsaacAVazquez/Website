@@ -25,6 +25,7 @@ function renderDrawer(
     analysis: overrides.analysis === undefined ? analyze(fx, p) : overrides.analysis,
     pool: p,
     now: NOW,
+    persistenceStatus: "persistent",
     myPick: null,
     onClose: jest.fn(),
     onSetPick: jest.fn(),
@@ -103,12 +104,12 @@ describe("FixtureDetailDrawer", () => {
     expect(rows).toHaveLength(candidates.length);
 
     const first = candidates[0];
+    expect(within(rows[0]).getByRole("rowheader")).toHaveTextContent(formatScoreline(first.score));
     const cells = within(rows[0]).getAllByRole("cell");
-    expect(cells[0]).toHaveTextContent(formatScoreline(first.score));
-    expect(cells[1]).toHaveTextContent(formatPoints(first.expectedPoints));
-    expect(cells[2]).toHaveTextContent(formatPercent(first.pExact, 1));
-    expect(cells[3]).toHaveTextContent(formatPercent(first.pAnyPoints));
-    expect(cells[4]).toHaveTextContent(formatPercent(first.fieldShare));
+    expect(cells[0]).toHaveTextContent(formatPoints(first.expectedPoints));
+    expect(cells[1]).toHaveTextContent(formatPercent(first.pExact, 1));
+    expect(cells[2]).toHaveTextContent(formatPercent(first.pAnyPoints));
+    expect(cells[3]).toHaveTextContent(formatPercent(first.fieldShare));
 
     await user.click(within(rows[1]).getByRole("button", { name: "Use" }));
     expect(props.onSetPick).toHaveBeenCalledWith(fx.id, candidates[1].score);
@@ -188,19 +189,30 @@ describe("FixtureDetailDrawer", () => {
     expect(away).toHaveValue(null);
   });
 
-  it("shows the saved pick with a Clear action", async () => {
+  it("shows the saved pick with a Clear action that asks first", async () => {
     const user = userEvent.setup();
     const props = renderDrawer({ myPick: { home: 3, away: 1 } });
     const section = screen.getByRole("region", { name: "My pick" });
     expect(within(section).getByText("3-1")).toBeInTheDocument();
-    await user.click(within(section).getByRole("button", { name: "Clear" }));
+    await user.click(within(section).getByRole("button", { name: "Clear my pick" }));
+    expect(props.onClearPick).not.toHaveBeenCalled();
+    expect(within(section).getByRole("button", { name: "Keep it" })).toHaveFocus();
+    await user.click(within(section).getByRole("button", { name: "Confirm clear my pick" }));
     expect(props.onClearPick).toHaveBeenCalledWith("fx-1");
+    expect(screen.getByLabelText("Home goals")).toHaveFocus();
+  });
+
+  it("says in the drawer when the browser is refusing to save", () => {
+    renderDrawer({ persistenceStatus: "memory-only" });
+    expect(within(screen.getByRole("region", { name: "My pick" })).getByRole("status")).toHaveTextContent(
+      "Browser storage is unavailable. Changes will last only while this page stays open.",
+    );
   });
 
   it("keeps a pick once its game locks, since it could not be set again", async () => {
     const user = userEvent.setup();
     const props = renderDrawer({ myPick: { home: 1, away: 1 }, now: "2099-01-01T00:00:00Z" });
-    const clear = screen.getByRole("button", { name: "Clear" });
+    const clear = screen.getByRole("button", { name: "Clear my pick" });
     expect(clear).toBeDisabled();
     await user.click(clear);
     expect(props.onClearPick).not.toHaveBeenCalled();
@@ -228,6 +240,7 @@ describe("FixtureDetailDrawer", () => {
     expect(screen.getByText("Ironvale are already eliminated.")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Apply" }));
     expect(props.onSetFlags).toHaveBeenLastCalledWith("fx-1", { deadRubber: true });
+    expect(screen.getByRole("checkbox", { name: /Dead rubber/ })).toHaveFocus();
   });
 
   it("clears the last flag to null and marks an applied suggestion", async () => {
@@ -318,7 +331,11 @@ describe("FixtureDetailDrawer", () => {
     expect(within(market).getByRole("textbox", { name: "Home" })).toHaveValue("1.8");
     expect(within(market).getByRole("textbox", { name: "Draw" })).toHaveValue("");
     await user.click(within(market).getByRole("button", { name: "Remove hand-entered odds" }));
+    expect(props.onSaveManualOdds).not.toHaveBeenCalled();
+    expect(within(market).getByRole("button", { name: "Keep it" })).toHaveFocus();
+    await user.click(within(market).getByRole("button", { name: "Confirm remove hand-entered odds" }));
     expect(props.onSaveManualOdds).toHaveBeenCalledWith("fx-1", null);
+    expect(within(market).getByRole("button", { name: "Save odds" })).toHaveFocus();
   });
 
   it("lets the two odds actions wrap, since a phone's drawer is narrower than both labels", () => {

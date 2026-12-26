@@ -11,9 +11,12 @@ import { formatScoreline } from "./score-pools-ui";
 export function PickReview({
   pool,
   league,
+  kept,
 }: {
   pool: StoredPool;
   league: ScorePoolLeagueSnapshot;
+  /** False while the browser is refusing to save, when no pick can be called saved. */
+  kept: boolean;
 }) {
   const rows = Object.entries(pool.submissions);
   const reviewed = rows.filter(([, pick]) => pick.review);
@@ -32,8 +35,8 @@ export function PickReview({
       )}
       {missing > 0 && (
         <p className="pw-note">
-          {missing} saved {missing === 1 ? "pick has" : "picks have"} no
-          pre-match reading. Picks saved after the match locked, or before this review
+          {missing} {kept ? "saved " : ""}
+          {missing === 1 ? "pick has" : "picks have"} no pre-match reading. Picks saved after the match locked, or before this review
           existed, are not measured.
         </p>
       )}

@@ -39,6 +39,31 @@ describe("PointsLadder slots", () => {
   });
 });
 
+describe("PointsLadder keyboard focus", () => {
+  // jsdom lays nothing out, so it has neither method.
+  afterEach(() => {
+    Reflect.deleteProperty(Element.prototype, "scrollIntoView");
+    Reflect.deleteProperty(document, "elementFromPoint");
+  });
+
+  it("scrolls to a mark's label when it is off the screen or covered, and leaves one that shows", () => {
+    const scrollIntoView = jest.fn();
+    let onTop: Element | null = null;
+    Element.prototype.scrollIntoView = scrollIntoView;
+    document.elementFromPoint = () => onTop;
+    renderWide();
+    const [mark, next] = screen.getAllByRole("button", { name: /show details$/ });
+
+    onTop = mark!;
+    mark!.focus();
+    expect(scrollIntoView).not.toHaveBeenCalled();
+
+    next!.focus();
+    expect(scrollIntoView.mock.contexts).toEqual([next!.querySelector("rect")]);
+    expect(scrollIntoView).toHaveBeenCalledWith({ block: "nearest" });
+  });
+});
+
 describe("PointsLadder click targets", () => {
   it("selects the club whose dot was clicked", () => {
     const { onSelect, hits } = renderWide();

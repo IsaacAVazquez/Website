@@ -99,7 +99,7 @@
 }
 
 .title {
-  font-size: clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem);
+  font-size: min(clamp(1.875rem, 1.3rem + 1.6vw, 2.5rem), 16.5vw);
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.02em;
@@ -156,7 +156,7 @@
   color: var(--f1-ink);
 }
 
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 29.9375em) {
   .switch button {
     padding: 0 var(--c97-sp-1);
     font-size: 0.75rem;
@@ -170,7 +170,7 @@
 }
 
 /* Four tabs need about 350px in one row, so a narrower phone prints them two by two. */
-@media screen and (max-width: 399px) {
+@media screen and (max-width: 24.9375em) {
   .switch {
     flex: 1;
     display: grid;
@@ -199,7 +199,7 @@
   scroll-margin-top: 56px;
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .board {
     grid-template-columns: minmax(22rem, 24rem) minmax(0, 1fr);
     align-items: start;
@@ -281,8 +281,10 @@
   object-fit: cover;
 }
 
+/* The padding keeps each line to 80 characters or fewer and leaves the rule above at full width. */
 .source {
   padding-top: var(--c97-sp-2);
+  padding-right: max(0px, 100% - 62ch);
   border-top: 1px solid var(--f1-rule);
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -299,7 +301,7 @@
 }
 
 /* Where the switch is two rows, an anchor has about 90px of it to clear. */
-@media screen and (max-width: 399px) {
+@media screen and (max-width: 24.9375em) {
   .board,
   .anchor,
   .board :where(button, a) {
@@ -320,7 +322,7 @@
  * enough to hold all 23 rows under the switch (about 880px), so a laptop at
  * 1280x800 or 1366x768 scrolls it with the page and never clips the last rows.
  */
-@media screen and (min-width: 960px) and (min-height: 900px) {
+@media screen and (min-width: 60em) and (min-height: 56.25em) {
   .towerColumn {
     position: sticky;
     top: 52px;
@@ -377,6 +379,33 @@
   letter-spacing: 0.02em;
 }
 
+/* A larger text size on a phone, as in catalog97.css. The code keeps its three letters, and the gap takes the
+   width of "Leader" where there is room. */
+@media screen and (max-width: 19.99em) {
+  .switch {
+    grid-template-columns: auto auto;
+  }
+
+  .switch button {
+    font-size: 0.625rem;
+  }
+
+  .towerTitle {
+    flex-wrap: wrap;
+  }
+
+  .towerRow {
+    gap: 4px;
+    grid-template-columns: 2.4ch minmax(4.4ch, 1fr) minmax(4.1ch, 6.2ch) minmax(4.1ch, 4.8ch) 1ch;
+  }
+
+  .towerName {
+    overflow: visible;
+    overflow-wrap: break-word;
+    white-space: normal;
+  }
+}
+
 .towerCode {
   color: var(--f1-tower-ink-2);
   font-size: 0.6875rem;
@@ -429,7 +458,7 @@
   outline-color: var(--f1-tower-ink);
 }
 
-@media print, screen and (max-width: 639px) {
+@media print, screen and (max-width: 39.9375em) {
   .towerRowPastPhone {
     display: none;
   }
@@ -567,7 +596,9 @@
 
 /* ---- Standings tables ------------------------------------------------- */
 
+/* Positioned, so a hidden label past its edge can't widen the page. */
 .tableScroll {
+  position: relative;
   overflow-x: auto;
 }
 
@@ -577,7 +608,7 @@
   font-size: var(--c97-fs-small);
 }
 
-.table th {
+.table :where(thead) th {
   padding: var(--c97-sp-1);
   font-size: 0.6875rem;
   font-weight: 700;
@@ -588,10 +619,17 @@
   border-bottom: 1px solid var(--f1-rule-strong);
 }
 
+.table :where(tbody) th,
 .table td {
   padding: var(--c97-sp-1);
   border-bottom: 1px solid var(--f1-rule);
   vertical-align: middle;
+}
+
+/* The driver or team names its row, so its cell is a header that prints like a cell. */
+.table tbody th {
+  font-weight: 400;
+  text-align: left;
 }
 
 .table .num {
@@ -609,7 +647,7 @@
 }
 
 /* A name that wraps starts its second line under the first, clear of the livery swatch. */
-.table td:has(> .livery) {
+.table th:has(> .livery) {
   padding-left: calc(var(--c97-sp-1) + 4px + var(--c97-sp-1));
   text-indent: calc(-4px - var(--c97-sp-1));
 }
@@ -636,7 +674,7 @@
   display: none;
 }
 
-@media screen and (max-width: 559px) {
+@media screen and (max-width: 34.9375em) {
   .wideOnly {
     display: none;
   }
@@ -655,13 +693,13 @@
 }
 
 /* Under 360px the five columns fit the page only with half the cell padding. */
-@media screen and (max-width: 359px) {
+@media screen and (max-width: 22.4375em) {
   .table th,
   .table td {
     padding-inline: var(--c97-sp-0);
   }
 
-  .table td:has(> .livery) {
+  .table th:has(> .livery) {
     padding-left: calc(var(--c97-sp-0) + 4px + var(--c97-sp-1));
   }
 }
@@ -698,6 +736,18 @@
   font-family: var(--c97-font-mono);
   font-size: 0.8125rem;
   color: var(--f1-ink-2);
+}
+
+/* A larger text size on a phone, as in catalog97.css. The gap goes under the name. */
+@media screen and (max-width: 19.99em) {
+  .podium li {
+    grid-template-columns: 3ch minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  .podiumGap {
+    grid-column: 2;
+  }
 }
 
 /* ---- Race strip -------------------------------------------------------- */
@@ -747,6 +797,8 @@
   flex-direction: column;
   gap: var(--c97-sp-1);
   padding-top: var(--c97-sp-2);
+  /* Tab never stops here, and a ring would go round the whole weekend. */
+  outline: none;
 }
 
 .detailGrid {
@@ -756,7 +808,7 @@
   margin-top: var(--c97-sp-2);
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 75em) {
   .detailGrid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
@@ -891,5 +943,19 @@
   .livery {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+
+  /* Firefox gives a grid that crosses a sheet too little height, and what follows prints over its end. */
+  .board,
+  .detailGrid {
+    display: block;
+  }
+
+  .board > * + * {
+    margin-top: var(--c97-sp-4);
+  }
+
+  .detailGrid > * + * {
+    margin-top: var(--c97-sp-3);
   }
 }

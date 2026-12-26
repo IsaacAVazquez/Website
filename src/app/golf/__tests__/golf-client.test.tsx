@@ -267,6 +267,93 @@ describe("GolfClient", () => {
     );
   });
 
+  it.each([
+    ["a dropped connection", () => Promise.reject(new TypeError("Failed to fetch"))],
+    [
+      "a reply that isn't JSON",
+      () => Promise.resolve({ ok: false, status: 502, json: () => Promise.reject(new SyntaxError("Unexpected token")) }),
+    ],
+  ])("prints its own sentence after %s, and one press of Try again sends one request", async (_case, fail) => {
+    const user = userEvent.setup();
+    currentSearchParams = new URLSearchParams("player=justin-thomas");
+    mockFetch.mockImplementation(fail);
+    render(<GolfClient initialState={DEFAULT_GOLF_STATE} summary={testSummary} initialPlayerSnapshot={null} />);
+
+    const drawer = screen.getByRole("dialog", { name: "Justin Thomas detail" });
+    const status = within(drawer).getByRole("status");
+    expect((await within(drawer).findByRole("alert")).textContent).toBe("Unable to load golf player snapshot.");
+    expect(status).toBeEmptyDOMElement();
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+
+    // The button goes while the request runs, so focus is on the drawer. A second failure waits for another press.
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+    expect(drawer).toHaveFocus();
+    expect(await within(drawer).findByRole("alert")).toBeInTheDocument();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+
+    mockFetch.mockResolvedValue(makeOkResponse(getPlayerSnapshot("justin-thomas")));
+    await user.click(within(drawer).getByRole("button", { name: "Try again" }));
+    expect(await within(drawer).findByText("Next round tee time 12:20 PM ET")).toBeInTheDocument();
+    expect(within(drawer).queryByRole("alert")).not.toBeInTheDocument();
+    expect(within(drawer).getByRole("status")).toBe(status);
+    expect(mockFetch).toHaveBeenCalledTimes(3);
+  });
+
+  it("asks for a player again when they are opened after a failed load", async () => {
+    const user = userEvent.setup();
+    mockPush.mockImplementation((href: string) => {
+      currentSearchParams = new URLSearchParams(href.split("?")[1] ?? "");
+    });
+    const back = jest.spyOn(window.history, "back").mockImplementation(() => {
+      currentSearchParams = new URLSearchParams();
+    });
+    const ui = () => (
+      <GolfClient
+        initialState={DEFAULT_GOLF_STATE}
+        summary={testSummary}
+        initialPlayerSnapshot={getPlayerSnapshot("scottie-scheffler")}
+      />
+    );
+    const view = render(ui());
+    const open = async () => {
+      await user.click(screen.getByRole("button", { name: /Justin Thomas/i }));
+      view.rerender(ui());
+      return within(screen.getByRole("dialog", { name: "Justin Thomas detail" }));
+    };
+
+    mockFetch.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    expect(await (await open()).findByRole("alert")).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    view.rerender(ui());
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+
+    mockFetch.mockResolvedValue(makeOkResponse(getPlayerSnapshot("justin-thomas")));
+    expect(await (await open()).findByText("Next round tee time 12:20 PM ET")).toBeInTheDocument();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    back.mockRestore();
+  });
+
+  it("names each board row by its player and each round by its number", () => {
+    currentSearchParams = new URLSearchParams("player=scottie-scheffler");
+    render(
+      <GolfClient
+        initialState={DEFAULT_GOLF_STATE}
+        summary={testSummary}
+        initialPlayerSnapshot={getPlayerSnapshot("scottie-scheffler")}
+      />
+    );
+
+    const headers = (table: string) =>
+      within(screen.getByRole("table", { name: table }))
+        .getAllByRole("rowheader")
+        .map((cell) => cell.textContent);
+    expect(headers("PGA Tour Pulse leaderboard with position, total, today's score, holes played, round scores, and movement.")).toEqual([
+      "Scottie Scheffler United States",
+      "Justin Thomas United States",
+    ]);
+    expect(headers("Round by round scoring for Scottie Scheffler")).toEqual(["1", "2"]);
+  });
+
   it("opens the picked player in a drawer and returns focus on Escape", async () => {
     const user = userEvent.setup();
     mockFetch.mockResolvedValue(makeOkResponse(getPlayerSnapshot("justin-thomas")));

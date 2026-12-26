@@ -7,9 +7,11 @@
 // provenance.
 
 import { useId, useRef, useState } from "react";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useScorePools } from "@/hooks/useScorePools";
 import type { StoredPool } from "@/lib/scorePools/persistence";
-import type { DevigMethod, Posture, ScoringBasis } from "@/lib/scorePools";
+import type { DevigMethod, Posture, ScoringBasis, StandingContext } from "@/lib/scorePools";
 import type { ScorePoolsSnapshot } from "@/types/scorePools";
 import {
   SampleDataNotice,
@@ -41,11 +43,55 @@ const HINT_STYLE = {
   color: "var(--c97-ink-2)",
 };
 
+/** Which totals sit on the wrong side of mine, as when a gap is typed where a total belongs. */
+function wrongSide(standing: StandingContext) {
+  const { myPoints, nearestAbovePoints: above, nearestBelowPoints: below } = standing;
+  return {
+    above: above !== null && above < myPoints,
+    below: below !== null && below > myPoints,
+  };
+}
+
+/**
+ * The store swaps an empty name for a default, so the field holds the typed
+ * text itself. Left empty, it goes back to the name it had.
+ */
+function NameSetting({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const [edit, setEdit] = useState<{ text: string; before: string } | null>(null);
+  const before = edit?.before ?? value;
+  return (
+    <label className="block">
+      <span className="c97-kicker">{label}</span>
+      <input
+        type="text"
+        value={edit?.text ?? value}
+        onChange={(event) => {
+          const text = event.target.value;
+          setEdit({ text, before });
+          onChange(text.trim() || before);
+        }}
+        onBlur={() => setEdit(null)}
+        className="c97-field"
+        style={{ marginTop: "var(--c97-sp-1)" }}
+      />
+    </label>
+  );
+}
+
 function NumberSetting({
   label,
   value,
   onChange,
   hint,
+  warning,
   min,
   max,
   step,
@@ -55,6 +101,8 @@ function NumberSetting({
   value: number | null;
   onChange: (value: number | null) => void;
   hint?: string;
+  /** Says a saved value looks wrong. Pass "" while it doesn't, so the line is there before its words. */
+  warning?: string;
   min?: number;
   max?: number;
   step?: number;
@@ -65,15 +113,17 @@ function NumberSetting({
   // they get, and clamping each keystroke turned "12" into "212" in a field with a
   // minimum of 2. Leaving the field snaps the typed value into range.
   const [draft, setDraft] = useState<string | null>(null);
+  const warningId = useId();
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
   const typed = draft === null ? value : Number.parseFloat(draft);
   const outOfRange = typed !== null && Number.isFinite(typed) && clamp(typed) !== typed;
-  return (
+  const field = (
     <label className="block">
       <span className="c97-kicker">{label}</span>
       <input
         type="number"
-        inputMode="decimal"
+        // The decimal keypad on an iPhone has no minus sign.
+        inputMode={min === undefined || min < 0 ? undefined : "decimal"}
         value={draft ?? value ?? ""}
         min={min}
         max={max}
@@ -95,6 +145,7 @@ function NumberSetting({
           else if (!allowEmpty) onChange(clamp(0));
           setDraft(null);
         }}
+        aria-describedby={warning ? warningId : undefined}
         className="c97-field"
         style={{ marginTop: "var(--c97-sp-1)" }}
       />
@@ -109,6 +160,20 @@ function NumberSetting({
         </span>
       ) : null}
     </label>
+  );
+  if (warning === undefined) return field;
+  // Outside the label, or its words would join the field's name.
+  return (
+    <div>
+      {field}
+      <div role="status" id={warningId}>
+        {warning ? (
+          <p className="c97-prose" style={{ ...HINT_STYLE, color: "var(--c97-warning)" }}>
+            {warning}
+          </p>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
@@ -153,6 +218,7 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
   const {
     pools,
     activePool,
+    persistenceStatus,
     addPool,
     removePool,
     setActivePool,
@@ -171,11 +237,17 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
   const newRivalErrorId = useId();
   const shootoutNoteId = useId();
   const newRivalInputRef = useRef<HTMLInputElement>(null);
-  const [confirmDelete, setConfirmDelete] = useState(false);
+  const newPoolNameRef = useRef<HTMLInputElement>(null);
+  // The standing as it was when a standing field took focus. A total typed digit by digit passes
+  // through values that look wrong, so a warning only starts once the field is left.
+  const [heldStanding, setHeldStanding] = useState<StandingContext | null>(null);
   // One "now" per visit keeps the freshness column pure across renders.
   const [nowIso] = useState(() => new Date().toISOString());
 
   const pool = activePool;
+  const wrong = pool ? wrongSide(pool.standing) : null;
+  const wrongBefore = heldStanding ? wrongSide(heldStanding) : wrong;
+  const mine = pool ? `${pool.standing.myPoints} ${pool.standing.myPoints === 1 ? "point" : "points"}` : "";
   const patch = (updater: (current: StoredPool) => StoredPool) => {
     if (pool) updatePool(pool.id, updater);
   };
@@ -200,11 +272,8 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                 key={entry.id}
                 type="button"
                 aria-pressed={entry.id === pool?.id}
-                className="min-h-[44px] text-sm font-semibold"
-                onClick={() => {
-                  setActivePool(entry.id);
-                  setConfirmDelete(false);
-                }}
+                className="sp-typed min-h-[44px] text-sm font-semibold"
+                onClick={() => setActivePool(entry.id)}
               >
                 {entry.name}
               </button>
@@ -220,7 +289,6 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
               const name = newPoolName.trim() || "My pool";
               addPool(newPoolLeague, name);
               setNewPoolName("");
-              setConfirmDelete(false);
               setStatus(`Added ${name}. Its settings are below.`);
             }}
           >
@@ -243,6 +311,7 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
               <span className="c97-kicker">Name</span>
               <input
                 type="text"
+                ref={newPoolNameRef}
                 value={newPoolName}
                 onChange={(event) => setNewPoolName(event.target.value)}
                 placeholder="Office pool"
@@ -257,9 +326,10 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
               Add pool
             </button>
           </form>
-          <p role="status" aria-live="polite" className="text-sm text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-1)" }}>
+          <p role="status" aria-live="polite" className="sp-typed text-sm text-[var(--c97-ink-2)]" style={{ marginTop: "var(--c97-sp-1)" }}>
             {status}
           </p>
+          <StorageNotice status={persistenceStatus} className="sp-muted" />
         </section>
 
         {pool ? (
@@ -348,20 +418,17 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
             </section>
 
             <section className="sp-section" aria-label="Pool basics">
-              <h2 className="sp-h2">
+              <h2 className="sp-typed sp-h2">
                 {pool.name}
               </h2>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3" style={{ gap: "var(--c97-sp-2)", marginTop: "var(--c97-sp-1)" }}>
-                <label className="block">
-                  <span className="c97-kicker">Pool name</span>
-                  <input
-                    type="text"
-                    value={pool.name}
-                    onChange={(event) => patch((current) => ({ ...current, name: event.target.value }))}
-                    className="c97-field"
-                    style={{ marginTop: "var(--c97-sp-1)" }}
-                  />
-                </label>
+                {/* Keyed, so switching pools drops a name typed for the last one. */}
+                <NameSetting
+                  key={pool.id}
+                  label="Pool name"
+                  value={pool.name}
+                  onChange={(name) => patch((current) => ({ ...current, name }))}
+                />
                 <SelectSetting
                   label="League"
                   value={pool.leagueKey}
@@ -408,21 +475,13 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
               <ul className="sp-rows">
                 {pool.rivals.map((rival) => (
                   <li key={rival.id} className="sp-row sp-row-form">
-                    <label className="block">
-                      <span className="c97-kicker">Name</span>
-                      <input
-                        type="text"
-                        value={rival.name}
-                        onChange={(event) =>
-                          updateRival(pool.id, rival.id, (current) => ({
-                            ...current,
-                            name: event.target.value,
-                          }))
-                        }
-                        className="c97-field"
-                        style={{ marginTop: "var(--c97-sp-1)" }}
-                      />
-                    </label>
+                    <NameSetting
+                      label="Name"
+                      value={rival.name}
+                      onChange={(name) =>
+                        updateRival(pool.id, rival.id, (current) => ({ ...current, name }))
+                      }
+                    />
                     <NumberSetting
                       label="Points adjustment"
                       value={rival.pointsAdjustment}
@@ -433,17 +492,15 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                         }))
                       }
                     />
-                    <button
-                      type="button"
+                    <ConfirmRemove
+                      name={rival.name}
                       className="c97-btn"
-                      onClick={() => {
-                        removeRival(pool.id, rival.id);
-                        setStatus(`Removed ${rival.name} and their saved picks.`);
-                        newRivalInputRef.current?.focus();
+                      emptyFocusRef={newRivalInputRef}
+                      onConfirm={() => {
+                        const kept = removeRival(pool.id, rival.id) === "persistent";
+                        setStatus(`Removed ${rival.name} and their ${kept ? "saved picks" : "picks"}.`);
                       }}
-                    >
-                      Remove
-                    </button>
+                    />
                   </li>
                 ))}
               </ul>
@@ -516,7 +573,12 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                     points is your full current total in the pool. You type it in, the tracker does not
                     update it, and the tracker measures each rival&apos;s gap against it.
                   </p>
-                  <div className="grid sm:grid-cols-2 lg:grid-cols-3" style={{ gap: "var(--c97-sp-2)", marginTop: "var(--c97-sp-1)" }}>
+                  <div
+                    className="grid sm:grid-cols-2 lg:grid-cols-3"
+                    style={{ gap: "var(--c97-sp-2)", marginTop: "var(--c97-sp-1)" }}
+                    onFocus={() => setHeldStanding(pool.standing)}
+                    onBlur={() => setHeldStanding(null)}
+                  >
                     <NumberSetting
                       label="My points"
                       value={pool.standing.myPoints}
@@ -532,6 +594,11 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                       value={pool.standing.nearestAbovePoints}
                       allowEmpty
                       hint="Leave empty when you lead the pool."
+                      warning={
+                        wrong?.above && wrongBefore?.above
+                          ? `Someone above you can't have fewer than your ${mine}, so enter their full total.`
+                          : ""
+                      }
                       onChange={(value) =>
                         patch((current) => ({
                           ...current,
@@ -544,6 +611,11 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                       value={pool.standing.nearestBelowPoints}
                       allowEmpty
                       hint="Leave empty when you're last."
+                      warning={
+                        wrong?.below && wrongBefore?.below
+                          ? `Someone below you can't have more than your ${mine}, so enter their full total.`
+                          : ""
+                      }
                       onChange={(value) =>
                         patch((current) => ({
                           ...current,
@@ -668,12 +740,14 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                   <tbody>
                     {snapshot.leagues.map((league) => (
                       <tr key={league.key}>
-                        <td className="font-semibold">
-                          {league.name}
-                          {league.sample ? (
-                            <span className="text-3xs uppercase text-[var(--c97-ink-2)]" style={{ marginLeft: "var(--c97-sp-0)" }}>sample</span>
-                          ) : null}
-                        </td>
+                        <th scope="row">
+                          <span className="font-semibold">
+                            {league.name}
+                            {league.sample ? (
+                              <span className="text-3xs uppercase text-[var(--c97-ink-2)]" style={{ marginLeft: "var(--c97-sp-0)" }}>sample</span>
+                            ) : null}
+                          </span>
+                        </th>
                         <td className="text-2xs text-[var(--c97-ink-2)]">
                           {formatAge(league.generatedAt, nowIso)}
                         </td>
@@ -704,36 +778,19 @@ export function SettingsClient({ snapshot }: SettingsClientProps) {
                 browser. There is no undo.
               </p>
               <div className="flex flex-wrap" style={{ gap: "var(--c97-sp-1)", marginTop: "var(--c97-sp-1)" }}>
-                {!confirmDelete ? (
-                  <button type="button" className="c97-btn" onClick={() => setConfirmDelete(true)}>
-                    Delete pool…
-                  </button>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      className="c97-btn"
-                      // A pool name has no length limit and .c97-btn sets nowrap,
-                      // so a long name wraps inside the button, not past the column.
-                      style={{
-                        whiteSpace: "normal",
-                        overflowWrap: "anywhere",
-                        paddingBlock: "var(--c97-sp-1)",
-                        textAlign: "left",
-                      }}
-                      onClick={() => {
-                        removePool(pool.id);
-                        setConfirmDelete(false);
-                        setStatus(`Deleted ${pool.name} and its saved data.`);
-                      }}
-                    >
-                      Yes, delete {pool.name}
-                    </button>
-                    <button type="button" className="c97-btn" onClick={() => setConfirmDelete(false)}>
-                      Keep it
-                    </button>
-                  </>
-                )}
+                {/* Keyed, so switching pools drops a question asked about the last one. */}
+                <ConfirmRemove
+                  key={pool.id}
+                  label="Delete"
+                  name={pool.name}
+                  printName
+                  className="sp-btn-wrap c97-btn"
+                  emptyFocusRef={newPoolNameRef}
+                  onConfirm={() => {
+                    const kept = removePool(pool.id) === "persistent";
+                    setStatus(`Deleted ${pool.name} and its ${kept ? "saved data" : "data"}.`);
+                  }}
+                />
               </div>
             </section>
           </>

@@ -14,6 +14,13 @@ describe("score-pools.css", () => {
     );
   });
 
+  // The disclaimer holds the same line with padding, so its rule can span the page.
+  it("holds every note to 62ch", () => {
+    const flat = css.replace(/\s+/g, " ");
+    expect(flat).toContain(".sp-root :where(p), .sp-root .pw-note, .sp-root .sp-drawer :where(li) { max-inline-size: 62ch; }");
+    expect(flat).toMatch(/\.sp-disclaimer \{[^}]*padding-inline-end: max\(0px, 100% - 62ch\); max-inline-size: none;/);
+  });
+
   // The settings page prints its rivals list before a new pool has any.
   it("prints nothing for a list with no rows", () => {
     expect(css).toMatch(/\.sp-rows:empty\s*\{\s*display:\s*none;\s*\}/);

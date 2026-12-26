@@ -75,7 +75,7 @@ export function GoalsPulseStrip({
               background:
                 index === current
                   ? "var(--c97-ink)"
-                  : "color-mix(in srgb, var(--c97-ink) 20%, var(--c97-surface))",
+                  : "color-mix(in srgb, var(--c97-ink) 50%, var(--c97-surface))",
             }}
             title={`Matchday ${entry.matchday} · ${entry.totalGoals} goals`}
           />
