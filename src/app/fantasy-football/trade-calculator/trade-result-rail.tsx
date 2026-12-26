@@ -97,7 +97,7 @@ export function TradeVerdictStrip({
   if (!hasBothSides || !result) return null;
   const copy = verdictCopy(result, hasBothSides);
   return (
-    <div data-testid="trade-verdict-strip" className="ffb-sticky ffb-tr-strip flex min-[1200px]:hidden">
+    <div data-testid="trade-verdict-strip" className="ffb-sticky ffb-tr-strip flex min-[75rem]:hidden">
       <div className="min-w-0">
         <p className={`ffb-verdict-title ffb-tr-strip-title ${copy.tone}`}>{copy.title}</p>
         <p className="ffb-label ffb-muted">{result.coverage} coverage</p>

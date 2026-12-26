@@ -10,6 +10,7 @@ import {
   type Ref,
 } from "react";
 import type { DraftPick } from "@/types";
+import { useOverflowX } from "@/hooks/useOverflowX";
 import { shortName, type LineupAssignment } from "@/lib/fantasyUtils";
 import { positionClass } from "./positionClass";
 import { useFirstRowCount } from "./useFirstRowCount";
@@ -124,6 +125,11 @@ function pickMeta(pick: RoomPick): string {
  * that fell out of the first row are hidden outright. Plain stickers can scroll
  * sideways instead, and Safari does not let a keyboard into a scroller with
  * nothing focusable in it, so that list takes focus itself, named by its heading.
+ * A list of buttons stays out of the Tab order, since Firefox stops on any box
+ * that scrolls and this one has no name to read out.
+ *
+ * A button's name starts with the words printed on it, for voice control, and
+ * ends with what pressing it does.
  */
 export function DraftLastPicks({
   picks,
@@ -155,7 +161,7 @@ export function DraftLastPicks({
       <ol
         ref={listRef}
         className="ffb-picks-list"
-        tabIndex={onUndoToPick ? undefined : 0}
+        tabIndex={onUndoToPick ? -1 : 0}
         aria-labelledby={onUndoToPick ? undefined : headingId}
       >
         {picks.map((pick, index) => {
@@ -163,15 +169,15 @@ export function DraftLastPicks({
           const stickerClass = `ffb-sticker ${positionClass(pick.player.position)} ${
             mine ? "ffb-is-mine" : ""
           }`.trimEnd();
+          const owner = `#${pick.pickNumber} · ${mine ? "You" : `Slot ${pick.teamNumber}`}`;
+          const meta = pickMeta(pick);
+          const name = shortName(pick.player);
           const face = (
             <>
               <span className="ffb-sticker-meta">
-                <span>
-                  #{pick.pickNumber} · {mine ? "You" : `Slot ${pick.teamNumber}`}
-                </span>{" "}
-                <span>{pickMeta(pick)}</span>
+                <span>{owner}</span> <span>{meta}</span>
               </span>{" "}
-              <span className="ffb-sticker-name">{shortName(pick.player)}</span>
+              <span className="ffb-sticker-name">{name}</span>
             </>
           );
           if (!onUndoToPick) {
@@ -190,7 +196,7 @@ export function DraftLastPicks({
                 type="button"
                 onClick={() => onUndoToPick(pick.pickNumber)}
                 title="Undo back to this pick"
-                aria-label={`Undo back to pick ${pick.pickNumber} (${pick.player.name})`}
+                aria-label={`${[owner, meta, name].filter(Boolean).join(" ")}, undo back to pick ${pick.pickNumber} (${pick.player.name})`}
                 className={stickerClass}
               >
                 {face}
@@ -358,6 +364,8 @@ export function DraftPickGrid({
   picksOpen?: boolean;
 }) {
   const headingId = useId();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const scrolls = useOverflowX(scrollRef);
   const Heading = headingLevel === 2 ? "h2" : "h3";
   // The rounds under "All picks" sit one level below the grid's own heading.
   const RoundHeading = headingLevel === 2 ? "h3" : "h4";
@@ -390,7 +398,13 @@ export function DraftPickGrid({
           ? "Odd rounds run left to right and even rounds run right to left."
           : "Every round runs left to right."}
       </p>
-      <div className="ffb-gridwrap">
+      {/* A scroll stop only while the grid is wider than its column, as 14 and 16 teams are on a phone and
+          any room is with a larger text size there. */}
+      <div
+        ref={scrollRef}
+        className="ffb-gridwrap"
+        {...(scrolls ? { role: "region", tabIndex: 0, "aria-label": `${heading} (scrolls sideways)` } : {})}
+      >
         <div
           // Fourteen and sixteen columns leave a rail's cell about 22px, so those rooms set the cell's type
           // smaller. A grid at the page's width has room for the full size.

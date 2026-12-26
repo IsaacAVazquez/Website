@@ -15,7 +15,7 @@ import {
   reconcileTeamRosters,
   REACH_STEAL_MIN_THRESHOLD,
 } from "@/lib/draftAnalytics";
-import type { DraftPick, Player, TeamRoster } from "@/types";
+import type { DraftPick, Player, Position, TeamRoster } from "@/types";
 
 function player(overrides: Partial<Player>): Player {
   return {
@@ -37,6 +37,17 @@ function pick(overrides: Partial<DraftPick> & { player: Player }): DraftPick {
     timestamp: new Date("2026-08-30T00:00:00Z"),
     ...overrides,
   };
+}
+
+/** Picks in a row from `from`, one for each position, in a 12-team room. */
+function inARow(from: number, positions: Position[]): DraftPick[] {
+  return positions.map((position, index) =>
+    pick({
+      pickNumber: from + index,
+      round: Math.ceil((from + index) / 12),
+      player: player({ id: `p${from + index}`, position, adp: from + index }),
+    })
+  );
 }
 
 function roster(teamNumber: number, picks: DraftPick[]): TeamRoster {
@@ -151,38 +162,18 @@ describe("classifyPickValue", () => {
 });
 
 describe("detectPositionRuns", () => {
-  it("finds clusters of same-position picks inside the window", () => {
-    const picks = [
-      pick({ pickNumber: 31, round: 3, player: player({ id: "rb1", position: "RB" }) }),
-      pick({ pickNumber: 33, round: 3, player: player({ id: "rb2", position: "RB" }) }),
-      pick({ pickNumber: 34, round: 3, player: player({ id: "wr1", position: "WR" }) }),
-      pick({ pickNumber: 36, round: 3, player: player({ id: "rb3", position: "RB" }) }),
-      pick({ pickNumber: 38, round: 4, player: player({ id: "rb4", position: "RB" }) }),
-    ];
-
-    const runs = detectPositionRuns(picks);
-    expect(runs).toHaveLength(1);
-    expect(runs[0]).toMatchObject({
-      position: "RB",
-      playersSelected: 4,
-      startPick: 31,
-      endPick: 38,
-      startRound: 3,
-      endRound: 4,
-    });
+  it("finds five picks at one position inside six, and joins stretches that share a pick", () => {
+    expect(detectPositionRuns(inARow(31, ["RB", "RB", "WR", "RB", "RB", "RB", "RB", "WR"]))).toEqual([
+      { position: "RB", playersSelected: 6, startPick: 31, endPick: 37, startRound: 3, endRound: 4 },
+    ]);
   });
 
-  it("splits clusters separated by more than the window and honors minCount", () => {
-    const picks = [
-      pick({ pickNumber: 1, round: 1, player: player({ id: "qb1", position: "QB" }) }),
-      pick({ pickNumber: 3, round: 1, player: player({ id: "qb2", position: "QB" }) }),
-      // Eleven picks later; a new cluster, but only two players, so no run.
-      pick({ pickNumber: 14, round: 2, player: player({ id: "qb3", position: "QB" }) }),
-      pick({ pickNumber: 16, round: 2, player: player({ id: "qb4", position: "QB" }) }),
-    ];
+  it("leaves four in six alone, and keeps two runs at one position apart", () => {
+    expect(detectPositionRuns(inARow(1, ["RB", "RB", "WR", "RB", "RB", "WR", "RB"]))).toEqual([]);
 
-    expect(detectPositionRuns(picks)).toHaveLength(0);
-    expect(detectPositionRuns(picks, { minCount: 2 })).toHaveLength(2);
+    const five: Position[] = ["RB", "RB", "RB", "RB", "RB"];
+    const runs = detectPositionRuns([...inARow(20, five), ...inARow(1, five)]);
+    expect(runs.map((run) => [run.startPick, run.endPick])).toEqual([[1, 5], [20, 24]]);
   });
 });
 
@@ -259,36 +250,24 @@ describe("computeDraftAnalytics", () => {
 });
 
 describe("getLiveDraftSignals", () => {
-  it("surfaces the latest flagged pick and a still-warm run", () => {
-    const picks = [
-      pick({ pickNumber: 10, round: 1, player: player({ id: "r1", position: "WR", adp: 30 }) }),
-      pick({ pickNumber: 31, round: 3, player: player({ id: "rb1", position: "RB", adp: 31 }) }),
-      pick({ pickNumber: 32, round: 3, player: player({ id: "rb2", position: "RB", adp: 33 }) }),
-      pick({ pickNumber: 33, round: 3, player: player({ id: "rb3", position: "RB", adp: 35 }) }),
-    ];
+  it("surfaces the latest flagged pick, and a run only while the last six picks hold it", () => {
+    const run = inARow(31, ["RB", "RB", "RB", "RB", "RB", "WR", "WR"]);
+    const reach = pick({ pickNumber: 10, player: player({ id: "r1", position: "WR", adp: 30 }) });
 
-    const signals = getLiveDraftSignals(picks, 34);
+    const signals = getLiveDraftSignals([reach, ...run.slice(0, 5)], 36);
     expect(signals.latestFlaggedPick?.pick.player.id).toBe("r1");
     expect(signals.latestFlaggedPick?.kind).toBe("reach");
-    expect(signals.activeRun?.position).toBe("RB");
+    expect(signals.activeRun).toMatchObject({ position: "RB", playersSelected: 5, startPick: 31 });
 
-    // Far past the run window, the run is no longer "active".
-    expect(getLiveDraftSignals(picks, 60).activeRun).toBeNull();
+    // One receiver leaves five backs in the last six picks, and a second leaves four.
+    expect(getLiveDraftSignals(run.slice(0, 6), 37).activeRun?.position).toBe("RB");
+    expect(getLiveDraftSignals(run, 38).activeRun).toBeNull();
   });
 
-  it("reports the run still on the clock, not the earliest one that qualifies", () => {
-    // Two runs sit inside the window at pick 24: RB ended at 19, WR ended at 22.
-    // Sorted by startPick the RB run comes first, but the receiver run is live.
-    const picks = [
-      pick({ pickNumber: 15, round: 2, player: player({ id: "rb1", position: "RB" }) }),
-      pick({ pickNumber: 17, round: 2, player: player({ id: "rb2", position: "RB" }) }),
-      pick({ pickNumber: 19, round: 2, player: player({ id: "rb3", position: "RB" }) }),
-      pick({ pickNumber: 20, round: 2, player: player({ id: "wr1", position: "WR" }) }),
-      pick({ pickNumber: 21, round: 2, player: player({ id: "wr2", position: "WR" }) }),
-      pick({ pickNumber: 22, round: 2, player: player({ id: "wr3", position: "WR" }) }),
-    ];
+  it("reports the run still on the clock, not the one before it", () => {
+    const picks = inARow(1, ["RB", "RB", "RB", "RB", "RB", "WR", "WR", "RB", "RB", "RB", "RB", "RB"]);
 
-    expect(getLiveDraftSignals(picks, 24).activeRun?.position).toBe("WR");
+    expect(getLiveDraftSignals(picks, 13).activeRun?.startPick).toBe(8);
   });
 });
 

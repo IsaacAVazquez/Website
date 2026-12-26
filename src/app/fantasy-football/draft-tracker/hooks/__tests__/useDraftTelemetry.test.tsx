@@ -73,6 +73,16 @@ describe("useDraftTelemetry", () => {
     expect(result.current.records.map((entry) => entry.chosenPlayerId)).toEqual(["wr-1", "te-1"]);
   });
 
+  it("keeps a turn another tab logged after this one loaded", () => {
+    localStorage.setItem(getDraftTelemetryStorageKey("room-a"), JSON.stringify([turn(1, "wr-1")]));
+    const { result } = renderHook(() => useDraftTelemetry("room-a"));
+
+    localStorage.setItem(getDraftTelemetryStorageKey("room-a"), JSON.stringify([turn(1, "wr-1"), turn(12, "rb-1")]));
+    act(() => result.current.appendRecord(turn(13, "te-1")));
+
+    expect(stored("room-a")).toMatchObject([{ pick: 1 }, { pick: 12 }, { pick: 13 }]);
+  });
+
   it("loads the new room's records when the draft id changes", () => {
     localStorage.setItem(getDraftTelemetryStorageKey("room-a"), JSON.stringify([turn(1, "wr-1")]));
     localStorage.setItem(getDraftTelemetryStorageKey("room-b"), JSON.stringify([turn(3, "rb-1")]));

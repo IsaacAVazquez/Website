@@ -76,6 +76,12 @@ export interface DraftTurnOutcome {
   /** Most-at-risk player drafted by another team before the next turn; null when the user took him or nothing was flagged. */
   atRiskGone: boolean | null;
   followedRecommendation: boolean;
+  /**
+   * The drafter took the player the wait was priced on, or the one who would
+   * have been the best left, so nobody knows whether that player would have
+   * lasted. The realized fields below stay null.
+   */
+  waitSkipped: boolean;
   /** Best player actually available at the priced position when the next turn arrived. */
   realizedBestId: string | null;
   realizedBestName: string | null;
@@ -239,6 +245,7 @@ export function resolveDraftTelemetry({
     let realizedBestName: string | null = null;
     let realizedDropSpots: number | null = null;
     let realizedDropPoints: number | null = null;
+    let waitSkipped = nextPick !== null && record.chosenPlayerId === record.waitBaselineId;
     if (measured && record.waitPosition) {
       if (record.waitCandidates.length > 0) {
         const baseline = record.waitBaselineId
@@ -249,11 +256,12 @@ export function resolveDraftTelemetry({
         const realizedBest = record.waitCandidates.find(
           (candidate) => !windowIds.has(candidate.playerId)
         );
-        if (realizedBest) {
+        waitSkipped ||= realizedBest?.playerId === record.chosenPlayerId;
+        if (realizedBest && !waitSkipped) {
           realizedBestId = realizedBest.playerId;
           realizedBestName = realizedBest.playerName;
         }
-        if (baseline && realizedBest) {
+        if (baseline && realizedBest && !waitSkipped) {
           realizedDropSpots = roundTo(
             Math.max(0, realizedBest.rank - baseline.rank)
           );
@@ -279,6 +287,7 @@ export function resolveDraftTelemetry({
       survivorSurvived,
       atRiskGone,
       followedRecommendation: record.recommendedIds.includes(record.chosenPlayerId),
+      waitSkipped,
       realizedBestId,
       realizedBestName,
       realizedDropSpots,
@@ -290,7 +299,8 @@ export function resolveDraftTelemetry({
   const atRiskCalls = outcomes.filter((outcome) => outcome.atRiskGone !== null);
   // Each pair runs over the turns that carry both a prediction and a realized
   // drop, so the two columns share a denominator and read as a calibration
-  // pair. A turn whose wait was unpriced has a realized drop and no prediction.
+  // pair. A turn whose wait was unpriced has a realized drop and no prediction,
+  // and a turn the drafter did not wait on has a prediction and no realized drop.
   // With no predicted turn at all there is no pair, and realized stands alone.
   const notNull = (value: number | null): value is number => value !== null;
   const dropPairs = outcomes.filter(

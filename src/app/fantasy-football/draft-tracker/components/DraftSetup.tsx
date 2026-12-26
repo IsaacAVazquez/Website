@@ -1,8 +1,11 @@
 "use client";
 
-import { readValidatedBrowserStorage, writeBrowserStorageJson } from "@/lib/browserStorage";
+import { useBrowserRecord } from "@/hooks/useBrowserRecord";
 import { prefixedId } from "@/lib/utils";
 import { useEffect, useId, useRef, useState } from "react";
+import { X } from "lucide-react";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
+import { RetryButton } from "@/components/RetryButton";
 import type { DraftSettings, RedraftLineupSettings, ScoringFormat } from "@/types";
 import {
   DRAFT_PRESETS_STORAGE_KEY,
@@ -89,6 +92,14 @@ const LINEUP_FIELDS: ReadonlyArray<{
   { key: "DST", label: "Defenses", values: [0, 1] },
 ];
 
+function parsePresets(raw: string): DraftPreset[] {
+  try {
+    return decodeDraftPresets(JSON.parse(raw));
+  } catch {
+    return [];
+  }
+}
+
 /** The kit's segmented switch: aria-pressed buttons in one frame, as wide as the field it sits in. */
 function SegmentedButtons<Value extends string | number>({
   options,
@@ -140,7 +151,7 @@ export function DraftSetup({
   const [formState, setFormState] = useState<DraftSettings>(settings);
   const [isStarting, setIsStarting] = useState(false);
   const [startArmed, setStartArmed] = useState(false);
-  const [presets, setPresets] = useState<DraftPreset[]>([]);
+  const { value: presets, update: updatePresets } = useBrowserRecord(DRAFT_PRESETS_STORAGE_KEY, parsePresets);
   const [presetName, setPresetName] = useState("");
   const scoringLabelId = useId();
   const orderLabelId = useId();
@@ -157,16 +168,12 @@ export function DraftSetup({
     return () => window.clearTimeout(timer);
   }, [startArmed]);
 
+  // A pick in another tab hands over the same settings in a new object, which leaves the form alone.
+  const savedSettings = JSON.stringify(settings);
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Sync local form state when external draft settings change (controlled-to-local mirror)
-    setFormState(settings);
-  }, [settings]);
-
-  useEffect(() => {
-    const saved = readValidatedBrowserStorage(DRAFT_PRESETS_STORAGE_KEY, decodeDraftPresets, () => []);
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate saved presets once on mount
-    if (saved.source === "valid") setPresets(saved.value);
-  }, []);
+    setFormState(JSON.parse(savedSettings) as DraftSettings);
+  }, [savedSettings]);
 
   function updateField<Key extends keyof DraftSettings>(field: Key, value: DraftSettings[Key]) {
     setFormState((current) => {
@@ -197,11 +204,6 @@ export function DraftSetup({
     onPreviewScoring?.(scoringFormat);
   }
 
-  function persistPresets(next: DraftPreset[]) {
-    setPresets(next);
-    writeBrowserStorageJson(DRAFT_PRESETS_STORAGE_KEY, next);
-  }
-
   function applyPreset(preset: DraftPreset) {
     setFormState((current) => ({
       ...current,
@@ -226,14 +228,14 @@ export function DraftSetup({
     };
     // Saving under an existing name replaces that preset rather than piling up
     // near-duplicates of the same league.
-    persistPresets(
-      [preset, ...presets.filter((entry) => entry.name !== name)].slice(0, MAX_DRAFT_PRESETS)
+    updatePresets((saved) =>
+      [preset, ...saved.filter((entry) => entry.name !== name)].slice(0, MAX_DRAFT_PRESETS)
     );
     setPresetName("");
   }
 
   function deletePreset(id: string) {
-    persistPresets(presets.filter((entry) => entry.id !== id));
+    updatePresets((saved) => saved.filter((entry) => entry.id !== id));
   }
 
   function handleStartDraft() {
@@ -295,14 +297,16 @@ export function DraftSetup({
                   >
                     {preset.name}
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => deletePreset(preset.id)}
-                    aria-label={`Delete preset ${preset.name}`}
+                  <ConfirmRemove
+                    name={`preset ${preset.name}`}
+                    label="Delete"
+                    icon={<X size={16} aria-hidden="true" />}
+                    onConfirm={() => deletePreset(preset.id)}
+                    row=".ffb-dt-preset"
+                    emptyFocusRef={headingRef}
                     className="ffb-iconbtn ffb-iconbtn-edge"
-                  >
-                    ×
-                  </button>
+                    askClassName="ffb-btn"
+                  />
                 </span>
               ))}
             </div>
@@ -394,9 +398,7 @@ export function DraftSetup({
               {rankingsError ?? "Fantasy rankings are unavailable right now."}
             </p>
             <div className="ffb-notice-actions">
-              <button type="button" onClick={onRetryRankings} className="ffb-btn">
-                Retry rankings
-              </button>
+              <RetryButton className="ffb-btn" onRetry={onRetryRankings}>Retry rankings</RetryButton>
             </div>
           </div>
         ) : (
@@ -404,13 +406,11 @@ export function DraftSetup({
             Published rankings are ready.
           </p>
         )}
-        {startArmed ? (
-          <p role="status" className="ffb-dt-start-status ffb-bad">
-            Starting clears the {parkedPickCount}{" "}
-            {parkedPickCount === 1 ? "pick" : "picks"} already logged in the parked room, and undo
-            cannot bring them back. Press again to confirm, or use Back to room to keep them.
-          </p>
-        ) : null}
+        <p role="status" className={startArmed ? "ffb-dt-start-status ffb-bad" : "sr-only"}>
+          {startArmed
+            ? `Starting clears the ${parkedPickCount} ${parkedPickCount === 1 ? "pick" : "picks"} already logged in the parked room, and undo cannot bring them back. Press again to confirm, or use Back to room to keep them.`
+            : ""}
+        </p>
         <button
           type="button"
           onClick={handleStartDraft}

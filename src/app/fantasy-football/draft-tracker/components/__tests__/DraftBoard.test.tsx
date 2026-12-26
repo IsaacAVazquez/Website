@@ -263,6 +263,44 @@ describe("DraftBoard rows and tiers", () => {
     }
   });
 
+  it("does not extend while the keyboard is at the end of the list or past it", () => {
+    let trigger: ((entries: Array<{ isIntersecting: boolean }>) => void) | null = null;
+    const original = global.IntersectionObserver;
+    const restoreWidth = screenIsWide(true);
+    global.IntersectionObserver = class {
+      constructor(cb: (entries: Array<{ isIntersecting: boolean }>) => void) {
+        trigger = cb;
+      }
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+      takeRecords() {
+        return [];
+      }
+    } as unknown as typeof IntersectionObserver;
+    const after = document.createElement("button");
+    try {
+      renderBoard({
+        players: Array.from({ length: 50 }, (_, i) =>
+          player({ id: `w${i}`, name: `Receiver ${i + 1}`, position: "WR", rankEcr: i + 1, averageRank: i + 1 }),
+        ),
+      });
+      document.body.append(after);
+      for (const end of [after, screen.getByRole("button", { name: /^Load more/ })]) {
+        end.focus();
+        act(() => trigger?.([{ isIntersecting: true }]));
+        expect(visibleNames()).toHaveLength(40);
+      }
+      screen.getByRole("button", { name: "Open Receiver 40 detail" }).focus();
+      act(() => trigger?.([{ isIntersecting: true }]));
+      expect(visibleNames()).toHaveLength(50);
+    } finally {
+      after.remove();
+      global.IntersectionObserver = original;
+      restoreWidth();
+    }
+  });
+
   it("waits for Load more below 1200px, and hands focus to the first row it adds", async () => {
     let observed = 0;
     const original = global.IntersectionObserver;
@@ -470,27 +508,13 @@ describe("DraftBoard keyboard", () => {
     expect(screen.queryByText(/Press Enter to log/)).not.toBeInTheDocument();
   });
 
-  it("focuses search on slash, except from another field or behind a dialog", () => {
+  it("leaves the slash key alone", () => {
     renderBoard();
     fireEvent.keyDown(document.body, { key: "/" });
-    expect(search()).toHaveFocus();
 
-    search().blur();
-    const other = document.createElement("input");
-    document.body.appendChild(other);
-    other.focus();
-    fireEvent.keyDown(other, { key: "/" });
-    expect(other).toHaveFocus();
-    other.remove();
-
-    fireEvent.keyDown(document.body, { key: "/", ctrlKey: true });
     expect(search()).not.toHaveFocus();
-
-    const dialog = document.createElement("div");
-    dialog.setAttribute("aria-modal", "true");
-    document.body.appendChild(dialog);
-    fireEvent.keyDown(document.body, { key: "/" });
-    expect(search()).not.toHaveFocus();
-    dialog.remove();
+    expect(search()).toHaveAccessibleDescription(
+      "Arrow keys highlight a result, Enter logs the highlighted player, Escape clears."
+    );
   });
 });

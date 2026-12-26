@@ -34,7 +34,20 @@ function describeOutcome(outcome: DraftTurnOutcome): string {
             : "taken early";
     parts.push(`survivor ${record.expectedSurvivorName} (${verdict})`);
   }
-  if (record.waitCostSpots !== null || outcome.realizedDropSpots !== null) {
+  if (outcome.waitSkipped) {
+    const at = record.waitPosition ? ` at ${record.waitPosition}` : "";
+    const predicted =
+      record.waitCostPoints !== null
+        ? `${Math.round(record.waitCostPoints)} pts`
+        : record.waitCostSpots !== null
+          ? `${Math.round(record.waitCostSpots)} spots`
+          : null;
+    parts.push(
+      predicted
+        ? `wait cost ${predicted} predicted${at}, not measured because you didn't wait`
+        : `wait cost${at} not measured because you didn't wait`
+    );
+  } else if (record.waitCostSpots !== null || outcome.realizedDropSpots !== null) {
     // One unit per line: points only when both sides have a points reading,
     // so the pair never prints as "22 pts predicted, 9 spots realized".
     const bothPoints =
@@ -53,9 +66,7 @@ function describeOutcome(outcome: DraftTurnOutcome): string {
       `wait cost ${predicted} predicted, ${realized} realized${
         record.waitPosition ? ` at ${record.waitPosition}` : ""
       }${
-        outcome.realizedBestName && outcome.realizedBestName !== record.chosenPlayerName
-          ? ` (${outcome.realizedBestName} was the best left)`
-          : ""
+        outcome.realizedBestName ? ` (${outcome.realizedBestName} was the best left)` : ""
       }`
     );
   }

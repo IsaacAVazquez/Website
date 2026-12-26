@@ -12,10 +12,14 @@
  * (`ffb-work-3`, `ffb-sechead-ctl`, `ffb-row-two`, `ffb-search`, `ffb-details-print`).
  */
 
+/* In season the source line runs to two lines once both boards are in, so it holds that height
+   while they load and the page under it stays where it is. */
+.ffb-tr-held .ffb-fresh { min-height: 2lh; }
+
 /* ==========================================================================
  * League settings
  * ======================================================================== */
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 75em) {
   .ffb-tr-settings {
     position: sticky;
     top: var(--ffb-s2);
@@ -23,7 +27,7 @@
 }
 /* The head's words give way to the Change button, so the summary wraps beside it. */
 .ffb-tr-headtext { min-width: 0; flex: 1 1 0; }
-.ffb-tr-summary { margin-top: var(--ffb-s1); font-size: 14px; font-weight: 500; line-height: 1.35; }
+.ffb-tr-summary { margin-top: var(--ffb-s1); font-size: 0.875rem; font-weight: 500; line-height: 1.35; }
 .ffb-tr-scoring { --ffb-choice-min: 200px; }
 .ffb-tr-selects {
   display: grid;
@@ -31,13 +35,13 @@
   gap: var(--ffb-s3) var(--ffb-s2);
 }
 .ffb-tr-selects > :last-child { grid-column: 1 / -1; }
-@media (max-width: 1199.98px) {
+@media (max-width: 74.99875em) {
   /* With the settings open under the head, the three scoring plates sit on one line. */
-  .ffb-tr-scoring { --ffb-choice-min: 96px; }
+  .ffb-tr-scoring { --ffb-choice-min: 6rem; }
   .ffb-tr-selects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ffb-tr-selects > :last-child { grid-column: auto; }
 }
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .ffb-tr-selects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ffb-tr-selects > :last-child { grid-column: 1 / -1; }
 }
@@ -46,18 +50,19 @@
  * The ledger: two packages, each a fieldset with no plate
  * ======================================================================== */
 /* Two packages sit side by side from 1256px, where the centre column reaches 556px. */
-.ffb-tr-sides { --ffb-col-min: 266px; column-gap: var(--ffb-s5); }
+.ffb-tr-sides { --ffb-col-min: 16.625rem; column-gap: var(--ffb-s5); }
 .ffb-tr-side {
   position: relative;
   /* The list's column head sits on the same columns the kit's two-line row sets on itself. */
-  --ffb-cols: 46px minmax(0, 1fr) 44px var(--ffb-control);
+  --ffb-cols: 2.875rem minmax(0, 1fr) 2.75rem var(--ffb-control);
 }
 .ffb-tr-side > legend {
   float: none;
   width: auto;
   margin-bottom: 6px;
 }
-/* The count sits at the right of the description's line. A fieldset's box starts under its legend. */
+/* The count sits at the right of the description's line, which keeps room for it. A fieldset's box starts under its legend. */
+.ffb-tr-side .ffb-sechead-note { padding-right: 2.5rem; }
 .ffb-tr-count {
   position: absolute;
   inset: 0 0 auto auto;
@@ -78,13 +83,26 @@
 }
 /* The team line carries a held player's status, which wraps before it is cut. */
 .ffb-tr-side .ffb-row-two > .ffb-c-team { white-space: normal; }
+/* A larger text size on a phone, as in catalog97.css. The name takes the whole first line, and the chip and the
+   number go under it. */
+@media screen and (max-width: 19.99em) {
+  .ffb-tr-side .ffb-row-two > .ffb-c-name { grid-area: 1 / 1 / 2 / 4; -webkit-line-clamp: none; }
+  .ffb-tr-side .ffb-row-two > :is(.ffb-chip, .ffb-c-num) { grid-row: 2; }
+}
+/* At twice the text size on a small phone the team goes under the chip, as on the boards, and the strip's button
+   goes under its verdict. */
+@media screen and (max-width: 11.99em) {
+  .ffb-tr-side .ffb-row-two > .ffb-c-team { grid-area: 3 / 1 / 4 / 4; }
+  .ffb-tr-strip { flex-wrap: wrap; }
+  .ffb-tr-strip > :first-child { flex: 1 0 100%; }
+}
 .ffb-tr-empty {
   display: flex;
   align-items: center;
   min-height: 52px;
   border-top: 1px solid var(--ffb-rule);
   color: var(--ffb-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
 
@@ -104,7 +122,7 @@
 }
 .ffb-tr-option {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) auto;
+  grid-template-columns: 2.875rem minmax(0, 1fr) auto;
   align-items: center;
   column-gap: var(--ffb-s3);
   width: 100%;
@@ -124,10 +142,23 @@
   box-shadow: inset 3px 0 0 var(--ffb-ink);
 }
 .ffb-tr-option:disabled { color: var(--ffb-muted); cursor: not-allowed; }
+/* High contrast drops the fill and the key, so the option takes the system's selection pair, as the
+   kit's pressed controls do. The chip goes back to the system's own colours. */
+@media (forced-colors: active) {
+  .ffb-tr-option[aria-selected="true"] { forced-color-adjust: none; background-color: Highlight; }
+  .ffb-tr-option[aria-selected="true"] > :not(.ffb-chip) { color: HighlightText; }
+  .ffb-tr-option[aria-selected="true"] > .ffb-chip { forced-color-adjust: auto; }
+}
+/* A larger text size on a phone, as in catalog97.css. The name takes the first line and the rest goes under it. */
+@media screen and (max-width: 19.99em) {
+  .ffb-root .ffb-tr-option { grid-template-columns: auto minmax(0, 1fr); row-gap: var(--ffb-s1); }
+  .ffb-root .ffb-tr-option > .ffb-c-name { grid-area: 1 / 1 / 2 / -1; -webkit-line-clamp: none; }
+  .ffb-root .ffb-tr-option > :is(.ffb-chip, .ffb-c-team) { grid-row: 2; }
+}
 .ffb-tr-nomatch {
   padding: var(--ffb-s3);
   color: var(--ffb-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 
 /* ==========================================================================
@@ -139,13 +170,13 @@
   padding-bottom: 6px;
   border-bottom: 1px solid var(--ffb-rule);
   color: var(--ffb-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
 }
-.ffb-tr-effect { font-size: 14px; line-height: 1.45; }
-.ffb-tr-effect > .ffb-label { display: block; margin-bottom: var(--ffb-s1); color: var(--ffb-muted); font-size: 10.5px; }
+.ffb-tr-effect { font-size: 0.875rem; line-height: 1.45; }
+.ffb-tr-effect > .ffb-label { display: block; margin-bottom: var(--ffb-s1); color: var(--ffb-muted); font-size: 0.65625rem; }
 .ffb-tr-limits { border-bottom: 1px solid var(--ffb-rule); }
 .ffb-tr-limits > .ffb-method { padding-block: var(--ffb-s3); border-top: 1px solid var(--ffb-rule); }
-.ffb-tr-warnings { font-size: 13.5px; }
+.ffb-tr-warnings { font-size: 0.84375rem; }
 
 /* The balance scale. The track is drawn to the verdict thresholds in the component. Its type is
    set in viewBox units, so the width is capped and the labels stay near 13px at every width. */
@@ -155,7 +186,7 @@
 .ffb-tr-scale-tick { stroke: var(--ffb-edge); stroke-width: 1; }
 .ffb-tr-scale-text {
   fill: var(--ffb-muted);
-  font-size: 9.5px;
+  font-size: 0.59375rem;
   font-weight: 700;
   font-stretch: 80%;
   letter-spacing: 0.05em;
@@ -179,15 +210,17 @@
   border-bottom: 2px solid var(--ffb-ink);
 }
 /* The verdict is never cut. On a narrow phone the longest one takes a second line. */
-.ffb-tr-strip-title { font-size: 18px; line-height: 1.1; }
-@media (max-width: 419.98px) {
+.ffb-tr-strip-title { font-size: 1.125rem; line-height: 1.1; }
+@media (max-width: 26.24875em) {
   /* Below 412px a title can wrap, so the strip holds the two-line height for every verdict
      and never changes height when the verdict does. */
   .ffb-tr-strip { min-height: 70px; }
 }
-@media (max-width: 1199.98px) {
-  /* The strip's link lands the rail's head under the strip, not behind it. */
-  .ffb-tr-eval { scroll-margin-top: 80px; }
+@media (max-width: 74.99875em) {
+  /* The strip's link lands the rail's head under the strip, not behind it, and Swap and Clear stop
+     under it too when the keyboard comes back up the page. */
+  .ffb-tr-eval,
+  .ffb-tr-actions > button { scroll-margin-top: 80px; }
 }
 
 /* ==========================================================================
@@ -196,7 +229,7 @@
 .ffb-tr-fit { margin-top: var(--ffb-s5); }
 .ffb-tr-fit-head,
 .ffb-tr-fit-row {
-  grid-template-columns: 200px repeat(4, minmax(0, 1fr));
+  grid-template-columns: 12.5rem repeat(4, minmax(0, 1fr));
   column-gap: var(--ffb-s5);
 }
 .ffb-tr-fit-head {
@@ -204,7 +237,7 @@
   padding-block: var(--ffb-s2) 6px;
   border-bottom: 2px solid var(--ffb-ink);
   color: var(--ffb-muted);
-  font-size: 11px;
+  font-size: 0.6875rem;
   line-height: 1.2;
 }
 .ffb-tr-fit-row {
@@ -216,12 +249,12 @@
 }
 /* The wrapper only groups the four cells for the phone layout. */
 .ffb-tr-fit-cells { display: contents; }
-.ffb-tr-fit-name { font-size: 15px; font-weight: 600; }
+.ffb-tr-fit-name { font-size: 0.9375rem; font-weight: 600; }
 /* The kit's heavy number, with room between a count and its arrow. */
 .ffb-tr-fit-value { word-spacing: 0.12em; }
-.ffb-tr-fit-label { margin-bottom: var(--ffb-s1); color: var(--ffb-muted); font-size: 10.5px; }
+.ffb-tr-fit-label { margin-bottom: var(--ffb-s1); color: var(--ffb-muted); font-size: 0.65625rem; }
 .ffb-tr-fit-foot { margin-top: var(--ffb-s3); }
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .ffb-tr-fit-table { border-top: 2px solid var(--ffb-ink); }
   .ffb-tr-fit-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));

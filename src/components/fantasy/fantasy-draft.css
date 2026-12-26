@@ -37,16 +37,17 @@
 .ffb-dt-lineups > .ffb-choice { align-content: start; }
 /* The kit's cluster with an 8px gap both ways. */
 .ffb-dt-presets { gap: var(--ffb-s2); }
-/* A preset is two buttons fused on one edge: apply it, or remove it. */
-.ffb-dt-preset { display: inline-flex; }
-.ffb-dt-preset > .ffb-iconbtn { margin-inline-start: -1px; }
+/* A preset is two buttons fused on one edge: apply it, or remove it. Removing one asks first, with
+   two wider buttons beside the name that drop under it on a phone. */
+.ffb-dt-preset { display: inline-flex; flex-wrap: wrap; gap: var(--ffb-s1); }
+.ffb-dt-preset > .ffb-iconbtn { margin-inline-start: calc(-1px - var(--ffb-s1)); }
 .ffb-dt-start {
   display: grid;
   gap: var(--ffb-s3);
   min-width: 0;
 }
-.ffb-dt-start-summary { font-size: 14px; line-height: 1.45; }
-.ffb-dt-start-status { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.ffb-dt-start-summary { font-size: 0.875rem; line-height: 1.45; }
+.ffb-dt-start-status { font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
 /* The disclosure prints the label for the state it is in. */
 .ffb-dt-optional:not([open]) [data-when="open"],
 .ffb-dt-optional[open] [data-when="closed"] { display: none; }
@@ -69,23 +70,23 @@
   align-items: baseline;
   gap: var(--ffb-s2);
   grid-column: 1 / -1;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .ffb-dt-preset-save { gap: var(--ffb-s2); }
 .ffb-dt-preset-save > .ffb-input { flex: 1 1 200px; width: auto; max-width: 320px; }
 
-@media (min-width: 480px) {
+@media (min-width: 30em) {
   .ffb-dt-optional-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (min-width: 640px) {
+@media (min-width: 40em) {
   .ffb-dt-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ffb-dt-fields > :nth-child(3) { grid-column: auto; }
   .ffb-dt-lineup-custom { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .ffb-dt-setup {
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 400px);
+    grid-template-columns: minmax(0, 1fr) clamp(18.75rem, 30%, 25rem);
     column-gap: var(--ffb-s6);
     align-items: start;
   }
@@ -102,7 +103,7 @@
     padding-top: var(--ffb-s4);
   }
 }
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   .ffb-dt-lineup-custom { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 
@@ -129,15 +130,16 @@
    three buttons need 1234px in their long forms, which the column has from 1440px, so the room
    switches there. In the short forms the pool, which the board's own count repeats, fits from
    1280px and leaves below it. One line then holds down to about 990px. */
-@media (max-width: 1439.98px) {
+@media (max-width: 89.99875em) {
   .ffb-dt-bug .ffb-bug-short { display: revert; }
   .ffb-dt-bug .ffb-bug-long { display: none; }
 }
-@media (max-width: 1279.98px) {
+@media (max-width: 79.99875em) {
   .ffb-dt-bug .ffb-dt-cell-pool { display: none; }
 }
-/* At 320px the second row has room for the four values and nothing else. */
-@media (max-width: 359.98px) {
+/* At 320px the second row has room for the four values and nothing else. Under 20em the cells
+   take a third row, which has room for the caption. */
+@media (min-width: 20em) and (max-width: 22.49875em) {
   .ffb-dt-clock small { display: none; }
 }
 /* Undo and redo carry an icon. */
@@ -169,10 +171,10 @@
 }
 
 /* The board. Rank, chip, name, team, bye, then the numbers this room has, then the star and Log. */
-.ffb-dt-board { --ffb-cols: 30px 46px minmax(120px, 1fr) 36px 26px 36px 56px; }
-.ffb-dt-board.ffb-dt-has-vorp { --ffb-cols: 30px 46px minmax(120px, 1fr) 36px 26px 40px 36px 56px; }
-.ffb-dt-board.ffb-dt-has-adp { --ffb-cols: 30px 46px minmax(120px, 1fr) 36px 26px 44px 54px 36px 56px; }
-.ffb-dt-board.ffb-dt-has-adp.ffb-dt-has-vorp { --ffb-cols: 30px 46px minmax(120px, 1fr) 36px 26px 44px 54px 40px 36px 56px; }
+.ffb-dt-board { --ffb-cols: 1.875rem 2.875rem minmax(7.5rem, 1fr) 2.25rem 1.625rem 2.25rem 3.5rem; }
+.ffb-dt-board.ffb-dt-has-vorp { --ffb-cols: 1.875rem 2.875rem minmax(7.5rem, 1fr) 2.25rem 1.625rem 2.5rem 2.25rem 3.5rem; }
+.ffb-dt-board.ffb-dt-has-adp { --ffb-cols: 1.875rem 2.875rem minmax(7.5rem, 1fr) 2.25rem 1.625rem 2.75rem 3.375rem 2.25rem 3.5rem; }
+.ffb-dt-board.ffb-dt-has-adp.ffb-dt-has-vorp { --ffb-cols: 1.875rem 2.875rem minmax(7.5rem, 1fr) 2.25rem 1.625rem 2.75rem 3.375rem 2.5rem 2.25rem 3.5rem; }
 .ffb-dt-queue { gap: var(--ffb-s2); padding-bottom: var(--ffb-s3); }
 .ffb-dt-queue-btn { gap: var(--ffb-s2); }
 .ffb-dt-queue-name {
@@ -183,9 +185,10 @@
 .ffb-dt-vorp { padding-bottom: var(--ffb-s2); }
 /* The kit scrolls a focused row control clear of what is pinned over the list. From 768px that
    is the scorebug and this board's bar, both measured, and the bar takes a second row near
-   1200px (173px in all, against the kit's 152px). The kit's value stays the floor. On a phone
-   the bar is not pinned, and the floor covers the scorebug. */
-@media (min-width: 768px) {
+   1200px (173px in all, against the kit's 152px). On a phone it is the scorebug alone, which
+   grows with the text. The kit's value stays the floor. */
+.ffb-dt-board { --ffb-pinned-top: max(152px, calc(var(--ffb-sticky-top, 112px) + var(--ffb-s2))); }
+@media (min-width: 48em) {
   .ffb-dt-board {
     --ffb-pinned-top: max(152px, calc(var(--ffb-sticky-top, 68px) + var(--ffb-dt-bar, 79px) + var(--ffb-s1)));
   }
@@ -199,7 +202,7 @@
   flex: none;
   width: 40px;
   color: var(--ffb-muted);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
 }
 .ffb-dt-replay-note { padding-inline-start: calc(40px + var(--ffb-s2)); }
@@ -210,9 +213,9 @@
 }
 .ffb-dt-foot { margin-top: var(--ffb-s6); }
 
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   /* Two rows at most: the live cell with the three actions, then the other cells at their own widths. */
-  .ffb-dt-bug .ffb-bug-live { flex-basis: 120px; }
+  .ffb-dt-bug .ffb-bug-live { flex-basis: 7rem; }
   .ffb-dt-bug .ffb-bug-seg:not(.ffb-bug-live) { flex: 1 1 auto; }
   .ffb-dt-bug .ffb-bug-seg > .ffb-bug-value { min-inline-size: 0; }
   /* A finished draft has no live cell, so "Done" takes its place beside the actions. */

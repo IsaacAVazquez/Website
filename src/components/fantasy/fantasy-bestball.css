@@ -11,7 +11,7 @@
  * contest above the board with nothing reordered. From 1200px, where the kit puts
  * a rail beside its list, it takes the second column.
  * ======================================================================== */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .ffb-bb-work > .ffb-bb-main { grid-column: 1; grid-row: 1; }
   .ffb-bb-work > .ffb-bb-rail { grid-column: 2; grid-row: 1; }
 }
@@ -21,7 +21,7 @@
  * Eight contests do not fit a phone, so the switch scrolls sideways off the right
  * edge, as the kit's position switch does.
  * ======================================================================== */
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   /* The kit's sideways switch, with 2px more in each button. */
   .ffb-bb-lens > .ffb-bb-contests > .ffb-seg-btn { padding-inline: 12px; }
   /* The date sits under the switch's left edge, where the switch starts. */
@@ -36,7 +36,7 @@
    utilities that open and close it, so nothing here sets it. */
 .ffb-bb-notes { margin: 0; border-bottom: 1px solid var(--ffb-rule); }
 .ffb-bb-note { padding-block: var(--ffb-s2); border-top: 1px solid var(--ffb-rule); }
-.ffb-bb-note > dd { margin: var(--ffb-s1) 0 0; font-size: 14px; line-height: 1.45; }
+.ffb-bb-note > dd { margin: var(--ffb-s1) 0 0; font-size: 0.875rem; line-height: 1.45; }
 .ffb-bb-order-skel { display: grid; gap: 7px; }
 .ffb-bb-notices { display: grid; gap: var(--ffb-s4); }
 /* In season the dated sentence follows the week's note under one key rule, so the
@@ -45,7 +45,7 @@
 
 /* On a tablet the rail is above the board at full width, so its notices take a second column
    beside the contest and the board starts sooner. */
-@media (min-width: 768px) and (max-width: 1199.98px) {
+@media (min-width: 48em) and (max-width: 74.99875em) {
   .ffb-bb-format:has(> .ffb-bb-notices) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -64,7 +64,7 @@
  * ring, which the kit draws inside the row, does not cross it.
  * ======================================================================== */
 .ffb-bb-board {
-  --ffb-cols: 30px 46px minmax(168px, 1fr) 36px 68px 64px 56px 30px 44px 0px;
+  --ffb-cols: 1.875rem 2.875rem minmax(10.5rem, 1fr) 2.25rem 4.25rem 4rem 3.5rem 1.875rem 2.75rem 0px;
   /* What is pinned over the list, which the kit reads to stop a focused row under it: the
      toolbar block (its measured height) on a phone, and a round's head with it from 768px. */
   --ffb-pinned-top: calc(var(--ffb-bb-bar, 148px) + var(--ffb-s1));
@@ -82,10 +82,10 @@
 }
 .ffb-bb-search-icon > svg { flex: none; fill: none; stroke: var(--ffb-muted); stroke-width: 1.8; stroke-linecap: round; }
 /* "Undrafted" and "Withheld" are words in a number's place. */
-.ffb-bb-word { font-size: 10.5px; }
+.ffb-bb-word { font-size: 0.65625rem; }
 .ffb-bb-method { display: grid; gap: var(--ffb-s1); margin-top: var(--ffb-s4); }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   /* A round's head pins under the toolbar block (its measured height) while its round is on
      screen. Its ink rule slides under the block's, so a pinned head hangs from that rule the
      way the first round's does. */
@@ -97,7 +97,7 @@
     box-shadow: -4px 0 0 var(--ffb-surface), 4px 0 0 var(--ffb-surface);
   }
   .ffb-bb-board > .ffb-tier:first-of-type > .ffb-tier-head { top: var(--ffb-bb-bar, 88px); }
-  .ffb-bb-board { --ffb-pinned-top: calc(var(--ffb-bb-bar, 88px) + 30px + var(--ffb-s1)); }
+  .ffb-bb-board { --ffb-pinned-top: calc(var(--ffb-bb-bar, 88px) + 1.875rem + var(--ffb-s1)); }
   /* Wide enough for the placeholder and the clear button together, so the field does not
      grow on the first character typed. */
   .ffb-bb-tools > .ffb-search { flex: 0 0 241px; }
@@ -112,7 +112,7 @@
  * Phones: the position switch with the count at its end, then the search
  * The count is not a control, so it is the one thing drawn out of its place in the markup.
  * ======================================================================== */
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .ffb-bb-tools > .ffb-count { order: 2; flex: 1 1 56px; min-width: 0; line-height: 1.3; }
   .ffb-bb-tools > .ffb-search { order: 3; flex: 1 1 100%; }
   /* Sit and Go's sentence says the Week 17 column is dimmed. A phone prints every row's second
@@ -121,15 +121,15 @@
 }
 /* Five position buttons fit from 320px, so this switch keeps to the page column and the count
    beside it never starts under the TE button, as it did with the kit's sideways bleed. */
-@media (max-width: 767.98px), (pointer: coarse) {
+@media (max-width: 47.99875em), (pointer: coarse) {
   .ffb-bb-tools > .ffb-seg-pos { max-width: 100%; margin-inline-end: 0; }
 }
 /* Under 360px the count has no room beside the switch, so it takes a short line under the search.
-   A row's second line has no room for the Week 17 opponent after a two-digit bye, so it is the
-   one value those screens leave to the wider layouts. */
-@media (max-width: 359.98px) {
+   A row's second line has no room for the Week 17 opponent after a two-digit bye, so the opponent
+   takes a line of its own. */
+@media (max-width: 22.49875em) {
   .ffb-bb-tools > .ffb-count { order: 4; flex-basis: 100%; }
-  .ffb-bb-board .ffb-row > .ffb-m-meta { display: none; }
+  .ffb-bb-board .ffb-row > .ffb-m-meta { grid-area: 3 / 2 / 4 / 6; }
 }
 
 /* ==========================================================================

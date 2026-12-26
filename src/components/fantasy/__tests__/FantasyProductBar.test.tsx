@@ -1,9 +1,16 @@
+import type { ComponentProps } from "react";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import { FantasyProductBar } from "../FantasyProductBar";
 
 const mockPathname = jest.fn<string, []>();
 jest.mock("next/navigation", () => ({ usePathname: () => mockPathname() }));
+jest.mock("next/link", () => ({
+  __esModule: true,
+  default: ({ prefetch, ...props }: ComponentProps<"a"> & { prefetch?: unknown }) => (
+    <a {...props} data-prefetch={String(prefetch)} />
+  ),
+}));
 
 const LINKS: Array<[string, string]> = [
   ["Rankings", "/fantasy-football"],
@@ -35,6 +42,17 @@ describe("FantasyProductBar", () => {
     const current = screen.getAllByRole("link").filter((link) => link.getAttribute("aria-current") === "page");
     expect(current).toHaveLength(1);
     expect(current[0]).toHaveAccessibleName(label);
+  });
+
+  it("fetches no page ahead until a link is hovered, focused, or touched", () => {
+    mockPathname.mockReturnValue("/fantasy-football");
+    render(<FantasyProductBar />);
+    const links = screen.getAllByRole("link");
+    for (const link of links) expect(link).toHaveAttribute("data-prefetch", "false");
+
+    fireEvent.mouseEnter(links[6]);
+    expect(links[6]).toHaveAttribute("data-prefetch", "auto");
+    expect(links[7]).toHaveAttribute("data-prefetch", "false");
   });
 
   it("splits the tools into three groups, with a divider before the best ball pair and the in-season pair", () => {
@@ -85,7 +103,7 @@ describe("FantasyProductBar on a phone", () => {
 
   it("brings the current link in with as many neighbours before it as fit, at a link's start where the snapping rests", () => {
     mockPathname.mockReturnValue("/fantasy-football/waivers");
-    const phone = jest.fn((query: string) => ({ matches: query === "(max-width: 767.98px)", media: query }) as MediaQueryList);
+    const phone = jest.fn((query: string) => ({ matches: query === "(max-width: 47.99875em)", media: query }) as MediaQueryList);
     window.matchMedia = phone;
     // The list shows 300px. Waivers ends at 600, Weekly starts at 440, Best ball tracker at 300.
     const left = new Map([["Waivers", 520], ["Weekly", 440], ["Best ball tracker", 300]]);
@@ -101,7 +119,7 @@ describe("FantasyProductBar on a phone", () => {
 
     // Weekly and Waivers take 160px of the 292 a link can start in, and Best ball tracker would need 300,
     // so Weekly starts 4px in, which is the list's own start padding.
-    expect(phone).toHaveBeenCalledWith("(max-width: 767.98px)");
+    expect(phone).toHaveBeenCalledWith("(max-width: 47.99875em)");
     expect(screen.getByRole("list").scrollLeft).toBe(436);
   });
 });

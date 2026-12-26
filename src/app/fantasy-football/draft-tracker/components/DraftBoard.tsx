@@ -18,6 +18,7 @@ import type {
   FantasyVorpRankingEntry,
   FantasyVorpTeamSize,
 } from "@/lib/fantasyVorp";
+import { keyboardIsAtOrPast } from "@/components/fantasy/keyboardIsAtOrPast";
 import { PositionFilterBar, type PositionFilterOption } from "@/components/fantasy/PositionFilterBar";
 import { positionClass } from "@/components/fantasy/positionClass";
 
@@ -155,41 +156,6 @@ export function DraftBoard({
     setHighlightIndex(-1);
   }, [draftedPlayerIds]);
 
-  // "/" focuses the board search from anywhere on the page: slash, type,
-  // arrows, Enter. Skipped while another field has the keystroke.
-  useEffect(() => {
-    function handleSlash(event: KeyboardEvent) {
-      if (
-        event.defaultPrevented ||
-        event.key !== "/" ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey
-      ) {
-        return;
-      }
-      const target = event.target as HTMLElement | null;
-      if (
-        target &&
-        (target.isContentEditable ||
-          ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-      ) {
-        return;
-      }
-      // The player drawer is a focus-trapped dialog; pulling focus to the
-      // search field behind its scrim would let typing edit an invisible
-      // input and Enter log an unseen pick.
-      if (document.querySelector('[aria-modal="true"]')) {
-        return;
-      }
-      event.preventDefault();
-      searchInputRef.current?.focus();
-      searchInputRef.current?.select();
-    }
-    document.addEventListener("keydown", handleSlash);
-    return () => document.removeEventListener("keydown", handleSlash);
-  }, []);
-
   // Memoized so the tier grouping below, which is keyed on it, can be reused.
   const windowedPlayers = useMemo(
     () => filteredPlayers.slice(0, visibleCount),
@@ -283,10 +249,10 @@ export function DraftBoard({
   useEffect(() => {
     const el = sentinelRef.current;
     if (!el || !hasMore || typeof IntersectionObserver === "undefined") return;
-    if (!window.matchMedia("(min-width: 1200px)").matches) return;
+    if (!window.matchMedia("(min-width: 75em)").matches) return;
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (!keyboardIsAtOrPast(el) && entries.some((entry) => entry.isIntersecting)) {
           setVisibleCount((count) => Math.min(count + BOARD_PAGE_SIZE, filteredPlayers.length));
         }
       },
@@ -616,8 +582,7 @@ export function DraftBoard({
             Search the board
           </label>
           <span id="draft-board-search-keys" className="sr-only">
-            Press slash to focus search from anywhere. Arrow keys highlight a
-            result, Enter logs the highlighted player, Escape clears.
+            Arrow keys highlight a result, Enter logs the highlighted player, Escape clears.
           </span>
           <p aria-live="polite" className="sr-only">
             {highlightedPlayer

@@ -34,13 +34,18 @@ function normalizeFantasyTeams(value: string | null): FantasyVorpTeamSize {
   return isFantasyVorpTeamSize(parsed) ? parsed : 12;
 }
 
+/** The form a search takes in the address. */
+export function normalizeFantasyQuery(value: string | null): string {
+  return (value ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+
 export function normalizeFantasyState(input: SearchParamInput): FantasySearchState {
   return {
     position: normalizeFantasyRoutePosition(readParam(input, "position")),
     scoring: normalizeFantasyRouteScoring(readParam(input, "scoring")),
     ranking: readParam(input, "ranking")?.trim().toLowerCase() === "vorp" ? "vorp" : "consensus",
     teams: normalizeFantasyTeams(readParam(input, "teams")),
-    query: (readParam(input, "q") ?? "").replace(/\s+/g, " ").trim().slice(0, 80),
+    query: normalizeFantasyQuery(readParam(input, "q")),
   };
 }
 

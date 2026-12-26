@@ -307,6 +307,34 @@ describe("DraftTrackerClient", () => {
     expect(screen.queryByText("Calculated market value")).not.toBeInTheDocument();
   });
 
+  it("prints the head and the notices while the board loads, from the dates the page was built with", () => {
+    const loading = { ...mockUseFantasySnapshot(), snapshot: null, metadata: null, isLoading: true };
+    mockUseFantasySnapshot.mockReturnValue(loading);
+    const boardDates = { season: 2026, week: 1, upstreamUpdatedAt: "2026-09-10T00:19:11.000Z", adpSource: null };
+
+    const { container, rerender } = render(
+      <DraftTrackerClient
+        boardDates={{ ...boardDates, readAt: new Date("2026-12-24T12:00:00.000Z") }}
+      />
+    );
+    expect(screen.getByText("2026 season")).toBeVisible();
+    expect(screen.getByText(/^Source updated Sep 9, 2026/)).toBeVisible();
+    expect(screen.getByRole("note")).toHaveTextContent("Week 16 of the 2026 season.");
+    expect(screen.getByRole("alert")).toHaveTextContent(/The ranking source is stale/);
+
+    // In August the same board calls for no notice, so the page holds no space for one.
+    rerender(
+      <DraftTrackerClient
+        boardDates={{
+          ...boardDates,
+          upstreamUpdatedAt: "2026-08-20T00:00:00.000Z",
+          readAt: new Date("2026-08-20T12:00:00.000Z"),
+        }}
+      />
+    );
+    expect(container.querySelector(".ffb-dt-notices")).not.toBeInTheDocument();
+  });
+
   it("labels stale ADP and keeps the current consensus model explicit", () => {
     const snapshotResult = mockUseFantasySnapshot();
     mockUseFantasySnapshot.mockReturnValue({
@@ -442,6 +470,15 @@ describe("DraftTrackerClient", () => {
     logThisPick.focus();
     expect(logThisPick).toHaveFocus();
 
+    // The player leaves the board with the pick, and so does the button that opened the drawer.
+    const state = mockUseDraftState();
+    mockUseDraftState.mockReturnValue({
+      ...state,
+      draftState: {
+        ...state.draftState,
+        picks: [LOGGED_PICK, { ...LOGGED_PICK, pickNumber: 2, player: { ...LOGGED_PICK.player, id: "rb-1" } }],
+      },
+    });
     fireEvent.click(logThisPick);
 
     expect(mockDraftPlayer).toHaveBeenCalledWith(expect.objectContaining({ id: "rb-1" }));
@@ -492,14 +529,15 @@ describe("DraftTrackerClient", () => {
     expect(toggle).toHaveAttribute("aria-controls", "draft-decision-strip draft-decision-detail");
     // The column floor is the width a card needs to print a chip, a name, and
     // its Log button, so the cards the disclosure appends wrap to a new row
-    // instead of squeezing the first three. The floor is 248px, which holds
-    // three cards in the list column at 1440. It is the kit's strip rule, and a
-    // name that 248px cannot hold takes a second line (the route's own rule).
+    // instead of squeezing the first three. The floor is 248px at the default
+    // text size, which holds three cards in the list column at 1440. It is the
+    // kit's strip rule, and a name it cannot hold takes a second line (the
+    // route's own rule).
     expect(document.querySelector("#draft-decision-strip")).toHaveClass("ffb-strip", "ffb-dt-strip");
     expect(fs.readFileSync("src/components/fantasy/fantasy.css", "utf8")).toContain(
       `.ffb-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));`
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));`
     );
     expect(fs.readFileSync("src/components/fantasy/fantasy-draft.css", "utf8")).toMatch(
       /\.ffb-dt-strip \.ffb-strip-line > \.ffb-c-name \{[^}]*white-space: normal;/
@@ -541,7 +579,7 @@ describe("DraftTrackerClient", () => {
 
     render(<DraftTrackerClient />);
 
-    expect(screen.getByRole("button", { name: "Undo last pick" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Undo pick" })).toBeEnabled();
     // Nobody is on the clock and there is no next turn, so the bar is the
     // counter and the pool, and the counter's cell is the focus target.
     expect(screen.getByText("Done").closest("div")).toHaveAttribute("tabindex", "-1");
@@ -596,7 +634,7 @@ describe("DraftTrackerClient", () => {
     mockUseDraftState.mockReturnValue({ ...state, canRedo: true });
     render(<DraftTrackerClient />);
 
-    const redo = screen.getByRole("button", { name: "Redo the last undone pick" });
+    const redo = screen.getByRole("button", { name: "Redo pick" });
     redo.focus();
     // The redo empties the stack, so the next render disables the button it was pressed on.
     mockUseDraftState.mockReturnValue({ ...state, canRedo: false });
@@ -611,7 +649,7 @@ describe("DraftTrackerClient", () => {
     mockUseDraftState.mockReturnValue({ ...state, canRedo: true });
     render(<DraftTrackerClient />);
 
-    const redo = screen.getByRole("button", { name: "Redo the last undone pick" });
+    const redo = screen.getByRole("button", { name: "Redo pick" });
     redo.focus();
     fireEvent.click(redo);
 
@@ -624,7 +662,7 @@ describe("DraftTrackerClient", () => {
     mockUseDraftState.mockReturnValue({ ...state, undoToPick });
     render(<DraftTrackerClient />);
 
-    const sticker = screen.getByRole("button", { name: /^Undo back to pick 1 / });
+    const sticker = screen.getByRole("button", { name: /, undo back to pick 1 / });
     sticker.focus();
     // The undo takes the pick, and its sticker, out of the room.
     mockUseDraftState.mockReturnValue({
@@ -635,7 +673,7 @@ describe("DraftTrackerClient", () => {
     fireEvent.click(sticker);
 
     expect(undoToPick).toHaveBeenCalledWith(1);
-    expect(screen.queryByRole("button", { name: /^Undo back to pick / })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /, undo back to pick / })).not.toBeInTheDocument();
     expect(screen.getByText("On the clock").closest("div")).toHaveFocus();
   });
 
@@ -811,16 +849,14 @@ describe("DraftTrackerClient", () => {
     expect(screen.getByTestId("draft-setup-mock")).toBeVisible();
   });
 
-  it("undoes one pick for a held U key", () => {
+  it("undoes nothing when a letter is typed outside a field", () => {
     const undoLastPick = jest.fn();
     mockUseDraftState.mockReturnValue({ ...mockUseDraftState(), undoLastPick });
     render(<DraftTrackerClient />);
 
     fireEvent.keyDown(document, { key: "u" });
-    fireEvent.keyDown(document, { key: "u", repeat: true });
-    fireEvent.keyDown(document, { key: "u", repeat: true });
 
-    expect(undoLastPick).toHaveBeenCalledTimes(1);
+    expect(undoLastPick).not.toHaveBeenCalled();
   });
 });
 

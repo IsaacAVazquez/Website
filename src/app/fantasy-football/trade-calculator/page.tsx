@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { StructuredData } from "@/components/StructuredData";
+import { readFantasyWeeklySnapshot } from "@/lib/fantasySnapshotServer";
+import { isFantasyWeeklySeasonCurrent } from "@/lib/fantasyWeeklySnapshot";
 import { constructMetadata, generateBreadcrumbStructuredData, laterDate } from "@/lib/seo";
 import { fantasySnapshotRevision } from "@/data/fantasySnapshotRevision.generated";
-import { TradeCalculatorClient } from "./trade-calculator-client";
+import { TradeCalculatorClient, type PublishedTradeBoard } from "./trade-calculator-client";
 
 // TradeCalculatorClient reads useSearchParams(). In a statically prerendered
 // route that bails the whole page out to client rendering at loading.tsx, so
@@ -17,7 +19,7 @@ export const metadata: Metadata = constructMetadata({
     "Compare one-QB redraft trades using expert consensus, preseason ADP or in-season scoring, and your league settings, with source dates and data limits shown.",
   canonicalUrl: "/fantasy-football/trade-calculator",
   image: "/fantasy-football/trade-calculator/opengraph-image",
-  dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-10-15"),
+  dateModified: laterDate(fantasySnapshotRevision.slice(0, 10), "2026-12-25"),
 });
 
 const breadcrumbs = [
@@ -26,7 +28,26 @@ const breadcrumbs = [
   { name: "Trade Calculator", url: "/fantasy-football/trade-calculator" },
 ];
 
-export default function TradeCalculatorPage() {
+/** What the in-season note is written from, so it is in the first paint. */
+async function readPublishedBoard(): Promise<PublishedTradeBoard | null> {
+  // The page works without its note, so a file that can't be read leaves the note out.
+  const snapshot = await readFantasyWeeklySnapshot().catch(() => null);
+  if (!snapshot || !isFantasyWeeklySeasonCurrent(snapshot, new Date(fantasySnapshotRevision))) return null;
+  const { season, boards } = snapshot;
+  return {
+    season,
+    experts: {
+      ppr: boards.ppr.restOfSeasonSource?.expertCount,
+      half_ppr: boards.half_ppr.restOfSeasonSource?.expertCount,
+      standard: boards.standard.restOfSeasonSource?.expertCount,
+    },
+    refreshedAt: fantasySnapshotRevision,
+  };
+}
+
+export default async function TradeCalculatorPage() {
+  const published = await readPublishedBoard();
+
   return (
     <>
       <StructuredData
@@ -47,7 +68,7 @@ export default function TradeCalculatorPage() {
         }}
       />
 
-      <TradeCalculatorClient />
+      <TradeCalculatorClient published={published} />
     </>
   );
 }

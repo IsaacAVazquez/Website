@@ -207,8 +207,8 @@ describe("resolveDraftTelemetry", () => {
     expect(recap.averageRealizedDropPoints).toBe(10);
   });
 
-  it("measures a zero market drop when the user took the baseline player himself", () => {
-    const recap = resolveDraftTelemetry({
+  it("leaves the wait unmeasured when the drafter took the player at once", () => {
+    const first = resolveDraftTelemetry({
       records: [record({ chosenPlayerId: "rb-1", chosenPlayerName: "rb-1" })],
       picks: [
         pick(1, 1, player("rb-1", "RB", 2)),
@@ -217,11 +217,27 @@ describe("resolveDraftTelemetry", () => {
         pick(4, 1, player("rb-2", "RB", 5)),
       ],
     });
-    // His own pick is a choice, not market attrition: the market removed no RB
-    // before his next turn, so waiting is measured as free rather than as the
-    // cost of his own consumption of the position.
-    expect(recap.outcomes[0].realizedBestId).toBe("rb-1");
-    expect(recap.outcomes[0].realizedDropSpots).toBe(0);
+    // Nobody knows whether rb-1 would have lasted to pick 4, so the turn is in neither average.
+    expect(first.outcomes[0]).toMatchObject({
+      waitSkipped: true,
+      realizedBestId: null,
+      realizedDropSpots: null,
+      realizedDropPoints: null,
+    });
+    expect(first.averagePredictedDropSpots).toBeNull();
+    expect(first.averageRealizedDropSpots).toBeNull();
+
+    // The same goes for rb-2, once rb-1 has gone to another team.
+    const second = resolveDraftTelemetry({
+      records: [record({ chosenPlayerId: "rb-2", chosenPlayerName: "rb-2" })],
+      picks: [
+        pick(1, 1, player("rb-2", "RB", 5)),
+        pick(2, 2, player("rb-1", "RB", 2)),
+        pick(3, 2, player("wr-2", "WR", 3)),
+        pick(4, 1, player("rb-3", "RB", 12)),
+      ],
+    });
+    expect(second.outcomes[0]).toMatchObject({ waitSkipped: true, realizedDropSpots: null });
   });
 
   it("marks a wrong survivor call and skips calls about the player the user took", () => {

@@ -39,6 +39,7 @@ const recap: DraftTelemetryRecap = {
       survivorSurvived: true,
       atRiskGone: null,
       followedRecommendation: true,
+      waitSkipped: false,
       realizedBestId: "rb-2",
       realizedBestName: "rb-2",
       realizedDropSpots: 3,
@@ -71,6 +72,29 @@ describe("DraftRecapPanel", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/rb-2 was the best left/)).toBeInTheDocument();
     expect(screen.getByText(/You took wr-1/)).toBeInTheDocument();
+  });
+
+  it("says a wait was not measured on the turn the player was taken at once", () => {
+    render(
+      <DraftRecapPanel
+        recap={{
+          ...recap,
+          outcomes: [
+            { ...recap.outcomes[0], waitSkipped: true, realizedBestName: null, realizedDropSpots: null, realizedDropPoints: null },
+          ],
+          averagePredictedDropSpots: null,
+          averageRealizedDropSpots: null,
+          averagePredictedDropPoints: null,
+          averageRealizedDropPoints: null,
+        }}
+        totalUserTurns={2}
+      />
+    );
+
+    expect(screen.getByText("not measured")).toBeInTheDocument();
+    expect(
+      screen.getByText(/wait cost 10 pts predicted at RB, not measured because you didn't wait$/)
+    ).toBeInTheDocument();
   });
 
   it("renders nothing when no turns were recorded", () => {

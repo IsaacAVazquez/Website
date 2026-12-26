@@ -158,8 +158,6 @@ html.dark .ffb-scope {
   --c97-positive: var(--ffb-good);
   --c97-negative: var(--ffb-bad);
   --c97-warning: var(--ffb-warn);
-  --c97-chart-up: var(--ffb-good);
-  --c97-chart-down: var(--ffb-bad);
   --c97-font-body: var(--ffb-font);
   --c97-font-display: var(--ffb-font);
   --c97-font-poster: var(--ffb-font);
@@ -177,7 +175,7 @@ html.dark .ffb-scope {
   background: var(--ffb-board);
   color: var(--ffb-ink);
   font-family: var(--ffb-font);
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 400;
   font-stretch: 100%;
   line-height: 1.4;
@@ -195,6 +193,30 @@ html.dark .ffb-scope {
  * Unlayered, so the weight, width, case, and tracking of a kit class hold against a utility.
  * Sizes are set with each component, in the layer.
  * ======================================================================== */
+/* While Archivo loads, next/font fills in with Arial at normal width, which is wider than the
+   condensed roles below, so a title could take an extra line and the page moved when the typeface
+   came. These two give the stand-in the same widths. They cover plain text only, so an arrow keeps
+   its size. */
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 800;
+  font-stretch: 62% 72%;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 77%;
+  ascent-override: 114%;
+  descent-override: 27%;
+  unicode-range: U+20-7E;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  font-weight: 700;
+  font-stretch: 78% 88%;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 83.5%;
+  ascent-override: 105%;
+  descent-override: 25%;
+  unicode-range: U+20-7E;
+}
 /* Label type: 700 at 80% width, capitals, lightly tracked, 10 to 12.5px. */
 .ffb-root :is(.ffb-label, .ffb-h3, .ffb-bar-link, .ffb-tab, .ffb-seg-btn, .ffb-btn, .ffb-toggle, .ffb-field-label, .ffb-choice-title, .ffb-colhead, .ffb-tier-count, .ffb-c-team, .ffb-more, .ffb-bug-label, .ffb-bug-btn, .ffb-sticker-meta, .ffb-slot-meta, .ffb-grid-slot, .ffb-grid-round, .ffb-tally-label, .ffb-turn-note, .ffb-badge, .ffb-best, .ffb-slot-value small),
 .ffb-root :is(.ffb-table thead th, .ffb-table-compare tbody th, .ffb-stat dt, .ffb-pairs dt) {
@@ -264,10 +286,10 @@ html.dark .ffb-scope {
 /* The two phone helpers are unlayered, so they beat every component's own display and every
    utility. Each only hides. Where it does not apply, the element keeps the display its own class
    gives it. On paper they follow the page's width like the rest of the kit, so one half prints. */
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .ffb-root .ffb-only-phone { display: none; }
 }
-@media (max-width: 767.98px) {
+@media (max-width: 47.99875em) {
   .ffb-root .ffb-not-phone { display: none; }
 }
 
@@ -299,7 +321,7 @@ html.dark .ffb-scope {
   /* The scrollbar keeps its 6px whether or not the rail overflows, so the rail does not change
      width as a draft fills it. That room is taken from the page gutter at the rail's right, not
      from the rail's content: the box runs 12px past the column, 6px of inset and 6px of scrollbar. */
-  @media (min-width: 1200px) {
+  @media (min-width: 75em) {
     /* WebKit reserves the gutter only once the rail overflows, so the track is always laid out. */
     .ffb-root .ffb-rail-scroll { margin-inline-end: -12px; padding-inline-end: 6px; overflow-y: scroll; scrollbar-gutter: stable; }
   }
@@ -314,10 +336,10 @@ html.dark .ffb-scope {
 /* A four-character label ("WR10") needs 29px at the grid's own size. In a 14 or 16 team room a
    cell is about 22px, so the label sets at 10px on the face's narrowest width, which needs 20px.
    The type roles are unlayered, so this is too. */
-.ffb-root .ffb-grid-tight .ffb-cell.ffb-is-made { font-size: 10px; font-stretch: 62%; letter-spacing: 0; }
+.ffb-root .ffb-grid-tight .ffb-cell.ffb-is-made { font-size: 0.625rem; font-stretch: 62%; letter-spacing: 0; }
 /* A five-character label ("DST10") needs 32px at the grid's own size, and a rail's cell is 29 to
-   31px from 1024px, so that cell takes the narrow form at any team count. */
-.ffb-root .ffb-grid .ffb-cell.ffb-cell-long { font-size: 10px; font-stretch: 62%; letter-spacing: 0; }
+   31px from 1200px, so that cell takes the narrow form at any team count. */
+.ffb-root .ffb-grid .ffb-cell.ffb-cell-long { font-size: 0.625rem; font-stretch: 62%; letter-spacing: 0; }
 /* A remove button inside a sticker rings inside the fill, in the colour that reads on it. */
 .ffb-root .ffb-sticker-remove:focus-visible { outline-color: var(--ffb-on-fill); outline-offset: -3px; }
 
@@ -326,7 +348,7 @@ html.dark .ffb-scope {
 .ffb-scope [role="tooltip"] {
   padding: 8px 10px;
   font-family: var(--ffb-font);
-  font-size: 12.5px;
+  font-size: 0.78125rem;
   font-weight: 500;
   font-stretch: 100%;
   line-height: 1.4;
@@ -394,7 +416,7 @@ html.dark .ffb-scope {
     white-space: nowrap;
   }
   /* Read out at every width and shown only on a phone, for a word the desktop's column head already says ("Bye"). */
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
     .ffb-vh-desk {
       position: absolute;
       width: 1px;
@@ -404,19 +426,20 @@ html.dark .ffb-scope {
       white-space: nowrap;
     }
   }
-  /* A way past a long list for a keyboard. It is out of sight until it takes focus. */
-  .ffb-skip { margin-bottom: var(--ffb-s2); }
+  /* A way past a long list for a keyboard. It is out of sight until it takes focus, and then it
+     lies over the top of the list, so nothing under it moves as focus comes and goes. */
+  .ffb-skip:focus { position: absolute; z-index: calc(var(--c97-z-sticky, 5) + 1); background-color: var(--ffb-board); }
   .ffb-skip:not(:focus) { padding: 0; border: 0; }
   .ffb-muted { color: var(--ffb-muted); }
   .ffb-good { color: var(--ffb-good); }
   .ffb-bad { color: var(--ffb-bad); }
   .ffb-warn { color: var(--ffb-warn); }
   .ffb-num { text-align: right; white-space: nowrap; }
-  .ffb-label { font-size: 12px; line-height: 1.2; }
+  .ffb-label { font-size: 0.75rem; line-height: 1.2; }
   /* A heavy number outside a stat or a fact. */
-  .ffb-heavy { font-size: 18px; line-height: 1; }
+  .ffb-heavy { font-size: 1.125rem; line-height: 1; }
   /* A muted note under or beside something. The muted paragraph is .ffb-copy, with the empty state's body. */
-  .ffb-fine { color: var(--ffb-muted); font-size: 12.5px; line-height: 1.45; }
+  .ffb-fine { color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.45; }
 
   /* A column of blocks. The gap is the section rhythm, so pages do not set margins. */
   .ffb-stack { display: flex; flex-direction: column; gap: var(--ffb-s4); min-width: 0; }
@@ -461,7 +484,7 @@ html.dark .ffb-scope {
     padding-inline: var(--ffb-s3);
     background: var(--ffb-ink);
     color: var(--ffb-board);
-    font-size: 14px;
+    font-size: 0.875rem;
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
@@ -488,7 +511,7 @@ html.dark .ffb-scope {
     align-items: center;
     padding-inline: var(--ffb-s3);
     color: var(--ffb-muted);
-    font-size: 12px;
+    font-size: 0.75rem;
     text-decoration: none;
     white-space: nowrap;
   }
@@ -499,11 +522,11 @@ html.dark .ffb-scope {
     position: absolute;
     inset: auto var(--ffb-s3) 0;
     height: 3px;
-    background: var(--ffb-ink);
+    background: currentColor;
   }
   /* From 768px, where nothing snaps, a plate with an arrow closes the bar's right end while more
      links sit past it. The bar sets data-more while they do, and a phone's cut link says it there. */
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
     .ffb-bar { position: relative; }
     .ffb-bar[data-more]::after {
       content: "";
@@ -540,14 +563,14 @@ html.dark .ffb-scope {
   .ffb-head > .ffb-title { grid-column: 1; grid-row: 1; }
   .ffb-head > .ffb-fresh { grid-column: 2 / 4; grid-row: 1; justify-self: end; text-align: right; }
   .ffb-title {
-    font-size: 40px;
+    font-size: 2.5rem;
     line-height: 0.9;
     letter-spacing: 0.005em;
   }
   .ffb-fresh {
     max-width: 78ch;
     color: var(--ffb-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     font-weight: 500;
     line-height: 1.35;
     text-wrap: balance;
@@ -555,7 +578,7 @@ html.dark .ffb-scope {
   .ffb-lede {
     grid-column: 1 / -1;
     max-width: 118ch;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.45;
   }
   /* Page actions. They sit at the right of the lead's line. */
@@ -571,7 +594,7 @@ html.dark .ffb-scope {
     align-self: center;
   }
   .ffb-head:has(> .ffb-head-aside) > .ffb-lede { grid-column: 1 / 3; }
-  @media (min-width: 1200px) {
+  @media (min-width: 75em) {
     .ffb-head:not(.ffb-head-setup, .ffb-head-run):not(:has(> .ffb-head-aside)) > .ffb-lede { text-wrap: balance; }
   }
   /* A full-width row under the head (the best ball contest switch). */
@@ -582,19 +605,19 @@ html.dark .ffb-scope {
     column-gap: var(--ffb-s4);
     padding-block: var(--ffb-s3);
   }
-  .ffb-head-run .ffb-title { font-size: 26px; }
-  .ffb-head-run > .ffb-lede { grid-column: 2; grid-row: 1; font-size: 14px; font-weight: 500; line-height: 1.3; }
+  .ffb-head-run .ffb-title { font-size: 1.625rem; }
+  .ffb-head-run > .ffb-lede { grid-column: 2; grid-row: 1; font-size: 0.875rem; font-weight: 500; line-height: 1.3; }
   .ffb-head-run > .ffb-fresh { grid-column: 3; grid-row: 1; justify-self: end; text-align: right; }
   .ffb-head-run > .ffb-head-aside { grid-column: 1 / -1; grid-row: auto; }
   /* The setup head: a headline and the pitch. */
   .ffb-head-setup { row-gap: var(--ffb-s3); padding-block: var(--ffb-s5) var(--ffb-s4); }
-  .ffb-head-setup .ffb-title { font-size: 56px; }
-  .ffb-head-setup .ffb-lede { max-width: 62ch; font-size: 17px; }
+  .ffb-head-setup .ffb-title { font-size: 3.5rem; }
+  .ffb-head-setup .ffb-lede { max-width: 62ch; font-size: 1.0625rem; }
 
   /* Section headings at three levels. */
-  .ffb-h2 { font-size: 22px; line-height: 1; }
-  .ffb-h3 { font-size: 12px; font-weight: 800; line-height: 1.2; }
-  .ffb-h4 { font-size: 15px; line-height: 1.3; }
+  .ffb-h2 { font-size: 1.375rem; line-height: 1; }
+  .ffb-h3 { font-size: 0.75rem; font-weight: 800; line-height: 1.2; }
+  .ffb-h4 { font-size: 0.9375rem; line-height: 1.3; }
   /* A heading on an ink rule with a note at its right. */
   .ffb-sechead {
     display: flex;
@@ -608,17 +631,17 @@ html.dark .ffb-scope {
   .ffb-sechead-lg { padding-block: var(--ffb-s3); border-top-width: 2px; }
   /* A head that holds a control, and any head beside it on the same line: one height, so they share a rule. */
   .ffb-sechead-ctl { align-items: center; min-height: calc(var(--ffb-control) + 17px); padding-block: var(--ffb-s2); }
-  .ffb-sechead-note { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; }
+  .ffb-sechead-note { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; }
 
   /* The working layout: the list beside a sticky rail. */
   .ffb-work {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) clamp(404px, 34%, 460px);
+    grid-template-columns: minmax(0, 1fr) clamp(25.25rem, 34%, 28.75rem);
     align-items: start;
     column-gap: var(--ffb-s6);
   }
   /* Settings, the work, and a result rail (the trade calculator). */
-  .ffb-work-3 { grid-template-columns: 200px minmax(0, 1fr) clamp(300px, 26%, 360px); column-gap: var(--ffb-s5); }
+  .ffb-work-3 { grid-template-columns: 12.5rem minmax(0, 1fr) clamp(18.75rem, 26%, 22.5rem); column-gap: var(--ffb-s5); }
   .ffb-work > * { min-width: 0; }
   .ffb-rail {
     position: sticky;
@@ -649,7 +672,7 @@ html.dark .ffb-scope {
   .ffb-count {
     margin-inline-start: auto;
     color: var(--ffb-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     font-weight: 500;
   }
 
@@ -674,7 +697,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-ink);
-    font-size: 12px;
+    font-size: 0.75rem;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -687,7 +710,7 @@ html.dark .ffb-scope {
   .ffb-seg-scroll > .ffb-seg-btn { flex: none; }
   /* Eight contests need 688px, and the column is 674px at 768px, so the phone's run into the gutter
      holds to 800px, where they fit the column. */
-  @media (min-width: 768px) and (max-width: 799.98px) {
+  @media (min-width: 48em) and (max-width: 49.99875em) {
     .ffb-seg-scroll { max-width: calc(100% + var(--ffb-bleed)); margin-inline-end: calc(-1 * var(--ffb-bleed)); }
   }
   .ffb-seg-btn:first-child { border-inline-start: 0; }
@@ -727,7 +750,7 @@ html.dark .ffb-scope {
     background: transparent;
     box-shadow: inset 0 0 0 2px var(--ffb-edge);
   }
-  .ffb-seg-na { margin-inline-start: 5px; font-size: 10px; letter-spacing: 0.04em; }
+  .ffb-seg-na { margin-inline-start: 5px; font-size: 0.625rem; letter-spacing: 0.04em; }
   .ffb-seg:has(> .ffb-seg-btn:disabled):not(:has(> .ffb-seg-btn:enabled)) { border-style: dashed; }
 
   /* Buttons. Secondary is the base, then primary, now, quiet, and danger. */
@@ -742,7 +765,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-ink);
-    font-size: 12px;
+    font-size: 0.75rem;
     line-height: 1;
     text-decoration: none;
     white-space: nowrap;
@@ -759,7 +782,7 @@ html.dark .ffb-scope {
   .ffb-btn-danger { border-color: var(--ffb-bad); color: var(--ffb-bad); }
   .ffb-btn-danger:hover,
   .ffb-btn-danger.ffb-btn-primary { border-color: var(--ffb-bad); background-color: var(--ffb-bad); color: var(--ffb-board); }
-  .ffb-btn-lg { height: 44px; padding-inline: 18px; font-size: 13px; }
+  .ffb-btn-lg { height: 44px; padding-inline: 18px; font-size: 0.8125rem; }
   .ffb-btn-block { display: flex; width: 100%; }
   .ffb-btn:is(:disabled, [aria-disabled="true"]) {
     border-color: var(--ffb-edge);
@@ -775,7 +798,7 @@ html.dark .ffb-scope {
   .ffb-btn-toggle[aria-pressed="true"] { border-color: var(--ffb-ink); box-shadow: inset 0 0 0 1px var(--ffb-ink); }
   /* A destructive step asks once: the question, a quiet way back, and the danger button. */
   .ffb-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ffb-s2); }
-  .ffb-confirm-q { font-size: 14px; font-weight: 600; }
+  .ffb-confirm-q { font-size: 0.875rem; font-weight: 600; }
 
   /* The row action of a room (Log, Draft). */
   .ffb-log {
@@ -787,7 +810,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-ink);
-    font-size: 13px;
+    font-size: 0.8125rem;
     letter-spacing: 0.08em;
     cursor: pointer;
   }
@@ -851,7 +874,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-ink);
-    font-size: 12px;
+    font-size: 0.75rem;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -862,10 +885,10 @@ html.dark .ffb-scope {
 
   /* Fields. The label sits over the control. */
   .ffb-field { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 6px; min-width: 0; }
-  .ffb-field-label { color: var(--ffb-ink); font-size: 11.5px; line-height: 1.2; }
-  .ffb-field-hint { color: var(--ffb-muted); font-size: 12.5px; line-height: 1.4; }
-  .ffb-field-error { color: var(--ffb-bad); font-size: 12.5px; font-weight: 600; line-height: 1.4; }
-  .ffb-field-count { color: var(--ffb-muted); font-size: 12px; font-weight: 500; text-align: right; }
+  .ffb-field-label { color: var(--ffb-ink); font-size: 0.71875rem; line-height: 1.2; }
+  .ffb-field-hint { color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.4; }
+  .ffb-field-error { color: var(--ffb-bad); font-size: 0.78125rem; font-weight: 600; line-height: 1.4; }
+  .ffb-field-count { color: var(--ffb-muted); font-size: 0.75rem; font-weight: 500; text-align: right; }
   .ffb-input,
   .ffb-select,
   .ffb-textarea {
@@ -877,7 +900,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background-color: var(--ffb-raised);
     color: var(--ffb-ink);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
   }
   .ffb-select {
@@ -903,7 +926,7 @@ html.dark .ffb-scope {
   }
   .ffb-affix:hover { box-shadow: inset 0 0 0 1px var(--ffb-ink); }
   .ffb-affix:has(> [aria-invalid="true"]) { box-shadow: inset 0 0 0 2px var(--ffb-bad); }
-  .ffb-affix-mark { flex: none; padding-inline: 10px; color: var(--ffb-muted); font-size: 14px; font-weight: 600; }
+  .ffb-affix-mark { flex: none; padding-inline: 10px; color: var(--ffb-muted); font-size: 0.875rem; font-weight: 600; }
   .ffb-affix .ffb-input,
   .ffb-affix .ffb-input[aria-invalid="true"] { height: 100%; border: 0; background: transparent; box-shadow: none; }
   .ffb-affix > .ffb-affix-mark:first-child { padding-inline-end: 2px; }
@@ -937,7 +960,7 @@ html.dark .ffb-scope {
     border: 0;
     border-radius: 0;
     background: transparent;
-    font-size: 14px;
+    font-size: 0.875rem;
     appearance: none;
   }
   /* Where the kit draws its own clear button, the browser's goes. A search field without one keeps it. */
@@ -962,7 +985,7 @@ html.dark .ffb-scope {
     align-items: center;
     gap: var(--ffb-s2);
     min-height: var(--ffb-control);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     cursor: pointer;
   }
@@ -984,8 +1007,8 @@ html.dark .ffb-scope {
   }
   .ffb-choice:hover { border-color: var(--ffb-ink); }
   .ffb-choice input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-  .ffb-choice-title { font-size: 12.5px; line-height: 1.2; }
-  .ffb-choice-note { font-size: 12.5px; line-height: 1.35; }
+  .ffb-choice-title { font-size: 0.78125rem; line-height: 1.2; }
+  .ffb-choice-note { font-size: 0.78125rem; line-height: 1.35; }
   .ffb-choice:is(:has(input:checked), [aria-pressed="true"], [aria-checked="true"]) { border-color: var(--ffb-ink); background: var(--ffb-ink); color: var(--ffb-board); }
   /* A choice that marks what is mine (my draft slot). */
   .ffb-choice-mine:is(:has(input:checked), [aria-pressed="true"], [aria-checked="true"]) { border-color: var(--ffb-hi-edge); background: var(--ffb-hi); color: var(--ffb-on-fill); }
@@ -999,7 +1022,7 @@ html.dark .ffb-scope {
     justify-content: space-between;
     gap: var(--ffb-s3);
     min-height: var(--ffb-control);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     list-style: none;
     cursor: pointer;
@@ -1039,7 +1062,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-muted);
-    font-size: 12px;
+    font-size: 0.75rem;
     text-decoration: none;
     white-space: nowrap;
     cursor: pointer;
@@ -1084,7 +1107,7 @@ html.dark .ffb-scope {
     align-items: end;
     padding-block: var(--ffb-s2) 6px;
     color: var(--ffb-muted);
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.2;
     white-space: nowrap;
   }
@@ -1110,9 +1133,9 @@ html.dark .ffb-scope {
     justify-content: space-between;
     align-items: flex-start;
     gap: var(--ffb-s4);
-    height: 30px;
+    height: 1.875rem;
     border-top: 2px solid var(--ffb-ink);
-    line-height: 22px;
+    line-height: 1.375rem;
     white-space: nowrap;
   }
   .ffb-tier-name { display: flex; gap: var(--ffb-s3); min-width: 0; }
@@ -1120,13 +1143,13 @@ html.dark .ffb-scope {
     padding-inline: var(--ffb-s2);
     background: var(--ffb-ink);
     color: var(--ffb-board);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     letter-spacing: 0.06em;
   }
-  .ffb-tier-count { font-size: 12px; }
-  .ffb-tier-range { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; }
-  .ffb-tier-cliff { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; }
-  .ffb-tier-cliff b { margin-inline-end: 2px; color: var(--ffb-ink); font-size: 14px; font-weight: 800; font-stretch: 80%; }
+  .ffb-tier-count { font-size: 0.75rem; }
+  .ffb-tier-range { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; }
+  .ffb-tier-cliff { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; }
+  .ffb-tier-cliff b { margin-inline-end: 2px; color: var(--ffb-ink); font-size: 0.875rem; font-weight: 800; font-stretch: 80%; }
   /* A ledge and a drop. */
   .ffb-cliff-mark {
     display: inline-block;
@@ -1141,12 +1164,12 @@ html.dark .ffb-scope {
     display: flex;
     align-items: baseline;
     gap: var(--ffb-s2);
-    height: 26px;
+    height: 1.625rem;
     overflow: hidden;
     border-top: 1px solid var(--ffb-rule);
     color: var(--ffb-muted);
-    font-size: 12.5px;
-    line-height: 25px;
+    font-size: 0.78125rem;
+    line-height: 1.5625rem;
     white-space: nowrap;
   }
   .ffb-tier-gone > :last-child { overflow: hidden; text-overflow: ellipsis; }
@@ -1158,31 +1181,34 @@ html.dark .ffb-scope {
     border-top: 1px solid var(--ffb-rule);
   }
   .ffb-row:hover { background-color: var(--ffb-sunk); }
-  /* A row's control that takes focus is scrolled clear of what is pinned over the list. A page that
-     measures its pinned bars sets --ffb-pinned-top (and --ffb-pinned-bottom while a tray shows).
-     The fallbacks clear the tallest pinned stack in the first five pages (147px) and the compare tray (74px). */
-  :is(.ffb-row, .ffb-table tbody tr, .ffb-more-row) :is(a, button, select, input),
-  .ffb-more {
-    scroll-margin-block: var(--ffb-pinned-top, 152px) var(--ffb-pinned-bottom, 96px);
+  /* Whatever takes focus after a room's scorebug (a last-picks sticker, a strip's Log, the board's
+     search, the pick grid's box) is scrolled clear of it. Inside the work the room sets
+     --ffb-sticky-top to the scorebug's measured height. The last picks sit above the work, so they
+     fall back to its usual height (90px, the redraft room's on a tablet, and 112px on a phone, where
+     it is two rows). An overlay or a tray beside the scorebug has nothing pinned over it. */
+  .ffb-bug-pin ~ :where(:not(.ffb-overlay, .ffb-tray)) :where(a, button, summary, select, input, .ffb-picks-list, .ffb-gridwrap) {
+    scroll-margin-top: calc(var(--ffb-sticky-top, 90px) + var(--ffb-s2));
   }
-  /* A room's controls between its scorebug and its board (a last-picks sticker, a strip's Log and
-     disclosure) are scrolled clear of the scorebug alone. Inside the work the room sets
-     --ffb-sticky-top to the scorebug's measured height. The last picks sit above it, so they take
-     the scorebug's height at each width (68px, and 112px on a phone where it is two rows). */
-  .ffb-picks-list button,
-  .ffb-strip :is(a, button, summary, select, input) {
-    scroll-margin-top: calc(var(--ffb-sticky-top, 68px) + var(--ffb-s2));
-  }
-  @media (max-width: 767.98px) {
-    .ffb-picks-list button,
-    .ffb-strip :is(a, button, summary, select, input) {
+  @media (max-width: 47.99875em) {
+    .ffb-bug-pin ~ :where(:not(.ffb-overlay, .ffb-tray)) :where(a, button, summary, select, input, .ffb-picks-list, .ffb-gridwrap) {
       scroll-margin-top: calc(var(--ffb-sticky-top, 112px) + var(--ffb-s2));
     }
   }
-  /* Nothing is pinned over a row inside a pinned bar, an overlay, or a rail that scrolls by itself. */
+  /* A row's control, or a link in the note under a list, is scrolled clear of what is pinned over
+     the list. A page that measures its pinned bars sets --ffb-pinned-top (and --ffb-pinned-bottom
+     while a tray shows). The fallbacks clear the tallest pinned stack in the first five pages
+     (147px) and the compare tray (74px). */
+  :is(.ffb-row, .ffb-table tbody tr, .ffb-more-row) :is(a, button, select, input),
+  .ffb-more,
+  .ffb-method a {
+    scroll-margin-block: var(--ffb-pinned-top, 152px) var(--ffb-pinned-bottom, 96px);
+  }
+  /* Nothing is pinned over a row inside a pinned bar or an overlay. */
   :is(.ffb-sticky, .ffb-overlay, .ffb-drawer, .ffb-modal, .ffb-sheet, .ffb-tray) { --ffb-pinned-top: 0px; --ffb-pinned-bottom: 0px; }
-  @media (min-width: 1200px) {
-    .ffb-rail { --ffb-pinned-top: 0px; --ffb-pinned-bottom: 0px; }
+  @media (min-width: 75em) {
+    /* At the end of the page the rail rides up under the scorebug, so its controls clear that much.
+       The rail pins 8px below it, so while it is pinned the page does not move. */
+    .ffb-rail { --ffb-pinned-top: var(--ffb-sticky-top, 0px); --ffb-pinned-bottom: 0px; }
   }
   /* The row the keyboard is on. */
   .ffb-row.ffb-is-active {
@@ -1204,10 +1230,10 @@ html.dark .ffb-scope {
      hover title fires and a name can be selected, and the row's own click still opens the player. */
   .ffb-board-open .ffb-row { cursor: pointer; }
   .ffb-board-open .ffb-row > :not(.ffb-row-open) { position: relative; z-index: 1; }
-  .ffb-c-rank { font-size: 15px; font-weight: 700; font-stretch: 88%; text-align: right; }
+  .ffb-c-rank { font-size: 0.9375rem; font-weight: 700; font-stretch: 88%; text-align: right; }
   .ffb-c-name {
     overflow: hidden;
-    font-size: 15px;
+    font-size: 0.9375rem;
     text-align: left;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1215,9 +1241,9 @@ html.dark .ffb-scope {
   /* The name as the opener, where the row has no overlay button. */
   button.ffb-c-name { padding: 0; border: 0; background: transparent; cursor: pointer; }
   button.ffb-c-name:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .ffb-c-team { color: var(--ffb-muted); font-size: 12px; }
-  .ffb-c-bye { color: var(--ffb-muted); font-size: 13px; font-weight: 500; text-align: right; }
-  .ffb-c-num { font-size: 14px; font-weight: 500; text-align: right; white-space: nowrap; }
+  .ffb-c-team { color: var(--ffb-muted); font-size: 0.75rem; }
+  .ffb-c-bye { color: var(--ffb-muted); font-size: 0.8125rem; font-weight: 500; text-align: right; }
+  .ffb-c-num { font-size: 0.875rem; font-weight: 500; text-align: right; white-space: nowrap; }
   /* A number that carries a judgement (a real gap against ADP, a move). */
   .ffb-c-num.ffb-is-strong { font-weight: 700; }
   /* A number that carries none, and a reference column. */
@@ -1240,7 +1266,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-ink);
-    font-size: 12px;
+    font-size: 0.75rem;
     cursor: pointer;
   }
   .ffb-more:hover { border-color: var(--ffb-ink); background-color: var(--ffb-sunk); }
@@ -1256,8 +1282,8 @@ html.dark .ffb-scope {
     white-space: nowrap;
   }
   .ffb-turnline::after { content: ""; flex: 1; border-top: 1px dashed var(--ffb-ink); }
-  .ffb-turn-tab { padding-inline: var(--ffb-s2); border-radius: var(--ffb-radius); background: var(--ffb-hi); color: var(--ffb-on-fill); font-size: 12px; letter-spacing: 0.05em; }
-  .ffb-turn-note { color: var(--ffb-muted); font-size: 11px; }
+  .ffb-turn-tab { padding-inline: var(--ffb-s2); border-radius: var(--ffb-radius); background: var(--ffb-hi); color: var(--ffb-on-fill); font-size: 0.75rem; letter-spacing: 0.05em; }
+  .ffb-turn-note { color: var(--ffb-muted); font-size: 0.6875rem; }
 
   /* Expert spread. The range is a thin line from the best to the worst rank, one standard
      deviation each side of the average is the thicker segment, and the average is an ink tick.
@@ -1294,9 +1320,10 @@ html.dark .ffb-scope {
     margin: -8px 0 0 -1px;
     background: var(--ffb-ink);
   }
-  /* The spread column's head: the label and its three-part legend over the round labels. */
+  /* The spread column's head: the label and its three-part legend over the round labels. The legend
+     takes a line of its own where the column is too narrow for both, so it shows wherever the plot does. */
   .ffb-h-spread { display: grid; gap: 3px; }
-  .ffb-h-spread-label { display: flex; justify-content: space-between; gap: var(--ffb-s3); }
+  .ffb-h-spread-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px var(--ffb-s3); }
   .ffb-spread-key { display: flex; align-items: center; gap: 10px; }
   .ffb-spread-key > span { display: inline-flex; align-items: center; gap: 4px; }
   .ffb-key-range { width: 12px; height: 2px; background: var(--ffb-muted); }
@@ -1305,20 +1332,20 @@ html.dark .ffb-scope {
   .ffb-h-rounds {
     display: grid;
     grid-template-columns: repeat(var(--ffb-rounds, 10), 1fr);
-    font-size: 10px;
+    font-size: 0.625rem;
     letter-spacing: 0.02em;
     text-align: center;
   }
 
   /* A real table: the weekly board, the waiver list, the compare modal. */
   .ffb-table-wrap { min-width: 0; overflow-x: auto; }
-  .ffb-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .ffb-table caption { padding-bottom: var(--ffb-s2); color: var(--ffb-muted); font-size: 12.5px; text-align: left; }
+  .ffb-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .ffb-table caption { padding-bottom: var(--ffb-s2); color: var(--ffb-muted); font-size: 0.78125rem; text-align: left; }
   .ffb-table thead th {
     padding: var(--ffb-s2) var(--ffb-s3) 6px 0;
     border-bottom: 2px solid var(--ffb-ink);
     color: var(--ffb-muted);
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.2;
     text-align: left;
     vertical-align: bottom;
@@ -1331,16 +1358,16 @@ html.dark .ffb-scope {
     font-weight: 500;
     text-align: left;
   }
-  .ffb-table tbody th { font-size: 15px; font-weight: 600; }
+  .ffb-table tbody th { font-size: 0.9375rem; font-weight: 600; }
   .ffb-table :is(td, th):last-child { padding-inline-end: 0; }
   .ffb-table :is(td, th).ffb-num { text-align: right; }
   /* The rank cell, which needs the table's own weight to beat the body cell's. */
-  .ffb-table tbody td.ffb-c-rank { color: var(--ffb-ink); font-size: 15px; font-weight: 700; text-align: right; }
+  .ffb-table tbody td.ffb-c-rank { color: var(--ffb-ink); font-size: 0.9375rem; font-weight: 700; text-align: right; }
   .ffb-table tbody tr:hover > * { background-color: var(--ffb-sunk); }
   /* Compare: a label column and one column per player. */
   .ffb-table-compare { table-layout: fixed; }
   .ffb-table-compare thead th { color: var(--ffb-ink); white-space: normal; vertical-align: top; }
-  .ffb-table-compare tbody th { position: sticky; left: 0; z-index: 1; width: 7.5rem; background: var(--ffb-surface); color: var(--ffb-muted); font-size: 11px; }
+  .ffb-table-compare tbody th { position: sticky; left: 0; z-index: 1; width: 7.5rem; background: var(--ffb-surface); color: var(--ffb-muted); font-size: 0.6875rem; }
   .ffb-table-compare tbody tr:hover > * { background-color: transparent; }
   /* The corner stays with the label column, so a player's head never slides over the row labels. */
   .ffb-table-compare thead :is(th, td):first-child { position: sticky; left: 0; z-index: 2; background: var(--ffb-surface); }
@@ -1351,8 +1378,8 @@ html.dark .ffb-scope {
     padding-inline: 4px;
     background: var(--ffb-ink);
     color: var(--ffb-board);
-    font-size: 10.5px;
-    line-height: 16px;
+    font-size: 0.65625rem;
+    line-height: 1rem;
     vertical-align: 1px;
   }
 
@@ -1367,38 +1394,38 @@ html.dark .ffb-scope {
     border-top: 1px solid var(--ffb-rule);
   }
   .ffb-fact:first-child { padding-top: 0; border-top: 0; }
-  .ffb-fact dt { font-size: 14px; }
-  .ffb-fact dd { font-size: 20px; line-height: 1; text-align: right; }
+  .ffb-fact dt { font-size: 0.875rem; }
+  .ffb-fact dd { font-size: 1.25rem; line-height: 1; text-align: right; }
   .ffb-facts-sm .ffb-fact { padding-block: 6px; }
-  .ffb-facts-sm .ffb-fact dd { font-size: 15px; }
+  .ffb-facts-sm .ffb-fact dd { font-size: 0.9375rem; }
   .ffb-fact dd.ffb-fact-note,
   .ffb-fact-foot {
     grid-column: 1 / -1;
     color: var(--ffb-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     font-weight: 400;
     font-stretch: 100%;
     line-height: 1.4;
     text-align: left;
   }
   .ffb-fact-foot { padding-top: var(--ffb-s2); border-top: 1px solid var(--ffb-rule); }
-  .ffb-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--ffb-stat-min), 1fr)); gap: var(--ffb-s3) var(--ffb-s5); margin: 0; }
+  .ffb-stats { --ffb-stat-min: max(88px, 4rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--ffb-stat-min), 1fr)); gap: var(--ffb-s3) var(--ffb-s5); margin: 0; }
   .ffb-stat { display: grid; align-content: start; gap: 5px; min-width: 0; }
-  .ffb-stat dt { color: var(--ffb-muted); font-size: 10.5px; line-height: 1.2; }
-  .ffb-stat dd { font-size: 22px; line-height: 1; }
+  .ffb-stat dt { color: var(--ffb-muted); font-size: 0.65625rem; line-height: 1.2; }
+  .ffb-stat dd { font-size: 1.375rem; line-height: 1; }
   .ffb-stat dd.ffb-stat-note,
-  .ffb-stat dd small { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; font-stretch: 100%; line-height: 1.35; }
+  .ffb-stat dd small { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; font-stretch: 100%; line-height: 1.35; }
   /* Small label and value pairs in one wrapping line (a phone row's readouts). */
   .ffb-pairs { display: flex; flex-wrap: wrap; gap: 2px var(--ffb-s4); margin: 0; }
   .ffb-pairs > div { display: flex; align-items: baseline; gap: 6px; }
-  .ffb-pairs dt { color: var(--ffb-muted); font-size: 10.5px; }
-  .ffb-pairs dd { font-size: 13px; font-weight: 600; }
+  .ffb-pairs dt { color: var(--ffb-muted); font-size: 0.65625rem; }
+  .ffb-pairs dd { font-size: 0.8125rem; font-weight: 600; }
 
   /* The players ranked around one player, each a button. */
   .ffb-neighbors { display: grid; }
   .ffb-neighbor {
     display: grid;
-    grid-template-columns: 28px auto minmax(0, 1fr) auto;
+    grid-template-columns: 1.75rem auto minmax(0, 1fr) auto;
     align-items: center;
     column-gap: var(--ffb-s2);
     width: 100%;
@@ -1407,7 +1434,7 @@ html.dark .ffb-scope {
     border: 0;
     border-top: 1px solid var(--ffb-rule);
     background: transparent;
-    font-size: 14px;
+    font-size: 0.875rem;
     text-align: left;
     cursor: pointer;
   }
@@ -1423,19 +1450,19 @@ html.dark .ffb-scope {
     display: inline-grid;
     place-items: center;
     box-sizing: border-box;
-    min-width: 46px;
-    height: 20px;
+    min-width: 2.875rem;
+    height: 1.25rem;
     padding-inline: 5px;
     border: 0;
     border-radius: var(--ffb-radius);
     background: var(--ffb-pos, var(--ffb-sunk));
     color: var(--ffb-on-fill);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     line-height: 1;
     white-space: nowrap;
   }
   /* Position letters only, no rank. */
-  .ffb-chip-sm { min-width: 30px; height: 18px; padding-inline: 4px; font-size: 11.5px; }
+  .ffb-chip-sm { min-width: 1.875rem; height: 1.125rem; padding-inline: 4px; font-size: 0.71875rem; }
 
   /* The sticker: a solid position fill, a meta line, the name. */
   .ffb-sticker {
@@ -1455,21 +1482,21 @@ html.dark .ffb-scope {
     display: flex;
     justify-content: space-between;
     gap: var(--ffb-s2);
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1;
     letter-spacing: 0.03em;
     white-space: nowrap;
   }
   .ffb-sticker-name {
     overflow: hidden;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .ffb-sticker-sm { gap: 3px; padding: 4px 6px 5px; }
-  .ffb-sticker-sm .ffb-sticker-meta { font-size: 10px; }
-  .ffb-sticker-sm .ffb-sticker-name { font-size: 14px; }
+  .ffb-sticker-sm .ffb-sticker-meta { font-size: 0.625rem; }
+  .ffb-sticker-sm .ffb-sticker-name { font-size: 0.875rem; }
   /* My pick carries a highlighter band at its left edge. */
   .ffb-sticker.ffb-is-mine { padding-inline-start: 16px; box-shadow: inset 8px 0 0 var(--ffb-hi); }
   .ffb-sticker-sm.ffb-is-mine { padding-inline-start: 12px; box-shadow: inset 6px 0 0 var(--ffb-hi); }
@@ -1487,7 +1514,7 @@ html.dark .ffb-scope {
   }
   .ffb-picks-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr));
     grid-template-rows: auto;
     grid-auto-rows: 0;
     column-gap: var(--ffb-s1);
@@ -1499,11 +1526,11 @@ html.dark .ffb-scope {
   /* A grid at the page's width sets its labels at 14px in 40px cells (34px on a phone, where the
      cells are as narrow as a rail's and the phone's narrow label applies). */
   .ffb-grid-names .ffb-cell { height: 40px; }
-  .ffb-grid-names .ffb-cell.ffb-is-made { font-size: 14px; }
-  @media (max-width: 767.98px) {
+  .ffb-grid-names .ffb-cell.ffb-is-made { font-size: 0.875rem; }
+  @media (max-width: 47.99875em) {
     .ffb-grid-names .ffb-cell { height: 34px; }
   }
-  @media (min-width: 1200px) {
+  @media (min-width: 75em) {
     .ffb-grid-names .ffb-cell { height: 52px; }
     .ffb-grid-names .ffb-cell.ffb-is-made {
       grid-template-rows: auto auto;
@@ -1516,7 +1543,7 @@ html.dark .ffb-scope {
       max-width: 100%;
       max-height: 2.2em;
       overflow: hidden;
-      font-size: 11.5px;
+      font-size: 0.71875rem;
       font-weight: 600;
       font-stretch: 88%;
       line-height: 1.1;
@@ -1531,7 +1558,7 @@ html.dark .ffb-scope {
   .ffb-picks-note {
     max-width: 16ch;
     color: var(--ffb-muted);
-    font-size: 11px;
+    font-size: 0.6875rem;
     line-height: 1.25;
   }
   /* A sticker that is a button fills its list cell and takes an outline under the pointer. */
@@ -1555,7 +1582,7 @@ html.dark .ffb-scope {
     position: relative;
     display: grid;
     /* The name takes what it needs first, and the team and bye get what is left. */
-    grid-template-columns: 34px minmax(0, max-content) minmax(0, 1fr);
+    grid-template-columns: 2.125rem minmax(0, max-content) minmax(0, 1fr);
     align-items: center;
     column-gap: var(--ffb-s2);
     min-width: 0;
@@ -1573,8 +1600,8 @@ html.dark .ffb-scope {
     background-repeat: no-repeat;
     background-size: 4px 100%;
   }
-  .ffb-slot-code { font-size: 13px; letter-spacing: 0.04em; }
-  .ffb-slot-name { overflow: hidden; color: var(--ffb-muted); font-size: 13px; font-weight: 500; text-overflow: ellipsis; }
+  .ffb-slot-code { font-size: 0.8125rem; letter-spacing: 0.04em; }
+  .ffb-slot-name { overflow: hidden; color: var(--ffb-muted); font-size: 0.8125rem; font-weight: 500; text-overflow: ellipsis; }
   /* The team and bye sit at the slot's right and drop out whole when they do not fit, so a bye
      week is never cut to its first digit. The line wraps under an empty first item and the
      wrapped line is clipped. A list slot sets the meta back to a block, where none of this applies. */
@@ -1585,16 +1612,16 @@ html.dark .ffb-scope {
     height: 1lh;
     overflow: hidden;
     color: var(--ffb-muted);
-    font-size: 10.5px;
+    font-size: 0.65625rem;
   }
   .ffb-slot-meta::before { content: ""; height: 1lh; }
   .ffb-slot.ffb-is-filled { background: var(--ffb-pos); box-shadow: none; color: var(--ffb-on-fill); }
   .ffb-slot.ffb-is-filled :is(.ffb-slot-name, .ffb-slot-meta) { color: inherit; }
-  .ffb-slot.ffb-is-filled .ffb-slot-name { font-size: 16px; }
+  .ffb-slot.ffb-is-filled .ffb-slot-name { font-size: 1rem; }
   /* Pick grid. Rounds down, slots across, my column on a highlighter band.
      Set --ffb-teams and --ffb-my-slot on .ffb-grid. */
   .ffb-grid {
-    --ffb-grid-lead: 34px;
+    --ffb-grid-lead: 2.125rem;
     --ffb-grid-col: calc((100% - var(--ffb-grid-lead) - var(--ffb-teams, 12) * 2px) / var(--ffb-teams, 12));
     position: relative;
     display: grid;
@@ -1612,7 +1639,7 @@ html.dark .ffb-scope {
   }
   .ffb-grid > * { position: relative; }
   .ffb-grid-slot,
-  .ffb-grid-round { color: var(--ffb-muted); font-size: 10.5px; letter-spacing: 0; }
+  .ffb-grid-round { color: var(--ffb-muted); font-size: 0.65625rem; letter-spacing: 0; }
   .ffb-grid-slot { height: 18px; overflow: hidden; line-height: 18px; text-align: center; }
   /* My column is headed "You". The cells of my column paint the highlighter themselves, and the band behind fills the gaps. */
   .ffb-grid-slot.ffb-is-mine { border-radius: var(--ffb-radius); background: var(--ffb-hi); color: var(--ffb-on-fill); font-weight: 800; }
@@ -1631,17 +1658,17 @@ html.dark .ffb-scope {
     border-radius: var(--ffb-radius);
     background: var(--ffb-sunk);
     color: var(--ffb-muted);
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     white-space: nowrap;
   }
   button.ffb-cell { cursor: pointer; }
-  .ffb-cell.ffb-is-made { background: var(--ffb-pos, var(--ffb-rule)); color: var(--ffb-on-fill); font-size: 12px; letter-spacing: 0; }
+  .ffb-cell.ffb-is-made { background: var(--ffb-pos, var(--ffb-rule)); color: var(--ffb-on-fill); font-size: 0.75rem; letter-spacing: 0; }
   .ffb-cell.ffb-is-mine:not(.ffb-is-made) { background: var(--ffb-hi); color: var(--ffb-on-fill); font-weight: 800; }
   .ffb-cell.ffb-is-live {
     background: var(--ffb-hi);
     color: var(--ffb-on-fill);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 800;
     outline: 2px solid var(--ffb-ink);
     outline-offset: -2px;
@@ -1653,10 +1680,10 @@ html.dark .ffb-scope {
     align-items: center;
     gap: var(--ffb-s2) var(--ffb-s3);
     margin-top: 10px;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 700;
   }
-  .ffb-tally-label { margin-inline-end: auto; color: var(--ffb-muted); font-size: 11px; }
+  .ffb-tally-label { margin-inline-end: auto; color: var(--ffb-muted); font-size: 0.6875rem; }
   .ffb-tally-item { display: flex; align-items: center; gap: 6px; }
 
   /* ========================================================================
@@ -1683,12 +1710,12 @@ html.dark .ffb-scope {
     border-inline-end: 1px solid var(--ffb-bug-rule);
     white-space: nowrap;
   }
-  .ffb-bug-label { color: var(--ffb-bug-muted); font-size: 10.5px; line-height: 1; letter-spacing: 0.08em; }
-  .ffb-bug-value { margin: 0; font-size: 24px; line-height: 0.9; text-transform: uppercase; }
+  .ffb-bug-label { color: var(--ffb-bug-muted); font-size: 0.65625rem; line-height: 1; letter-spacing: 0.08em; }
+  .ffb-bug-value { margin: 0; font-size: 1.5rem; line-height: 0.9; text-transform: uppercase; }
   .ffb-bug .ffb-bug-value small {
     margin-inline-start: 6px;
     color: var(--ffb-bug-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     font-weight: 600;
     font-stretch: 88%;
     text-transform: none;
@@ -1713,7 +1740,7 @@ html.dark .ffb-scope {
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
     .ffb-bug-live > .ffb-bug-value,
     .ffb-bug-live > .ffb-bug-note { inline-size: 8.5rem; }
   }
@@ -1721,7 +1748,7 @@ html.dark .ffb-scope {
   .ffb-bug-note {
     margin: 0;
     color: var(--ffb-bug-muted);
-    font-size: 11.5px;
+    font-size: 0.71875rem;
     font-weight: 600;
     font-stretch: 88%;
     line-height: 1;
@@ -1743,7 +1770,7 @@ html.dark .ffb-scope {
     border-radius: 0;
     background: transparent;
     color: var(--ffb-bug-ink);
-    font-size: 12px;
+    font-size: 0.75rem;
     white-space: nowrap;
     cursor: pointer;
   }
@@ -1756,7 +1783,7 @@ html.dark .ffb-scope {
     max-width: 96ch;
     padding-inline-start: 13px;
     border-inline-start: 3px solid var(--ffb-ink);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.45;
   }
   .ffb-notice > * + * { margin-top: 6px; }
@@ -1776,7 +1803,7 @@ html.dark .ffb-scope {
     height: 20px;
     padding-inline: 6px;
     border: 1px solid currentColor;
-    font-size: 10.5px;
+    font-size: 0.65625rem;
     line-height: 1;
     white-space: nowrap;
   }
@@ -1784,13 +1811,13 @@ html.dark .ffb-scope {
   .ffb-countbadge {
     display: inline-grid;
     place-items: center;
-    min-width: 22px;
-    height: 22px;
+    min-width: 1.375rem;
+    height: 1.375rem;
     padding-inline: 4px;
     border-radius: var(--ffb-radius);
     background: var(--ffb-hi);
     color: var(--ffb-on-fill);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     letter-spacing: 0;
     line-height: 1;
   }
@@ -1819,17 +1846,17 @@ html.dark .ffb-scope {
     padding-block: var(--ffb-s2);
     border-top: 1px solid var(--ffb-rule);
   }
-  .ffb-score-label { font-size: 14px; }
-  .ffb-score-value { color: var(--ffb-muted); font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+  .ffb-score-label { font-size: 0.875rem; }
+  .ffb-score-value { color: var(--ffb-muted); font-size: 0.78125rem; font-weight: 500; white-space: nowrap; }
   .ffb-score > .ffb-meter,
   .ffb-score-note { grid-column: 1 / -1; }
-  .ffb-score-note { color: var(--ffb-muted); font-size: 12.5px; line-height: 1.4; }
+  .ffb-score-note { color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.4; }
 
   /* The trade verdict's head, and the frame of the balance scale. */
   .ffb-verdict { display: grid; gap: var(--ffb-s2); }
   .ffb-verdict.ffb-notice > * + * { margin-top: 0; }
-  .ffb-verdict-title { font-size: 26px; line-height: 0.95; }
-  .ffb-verdict-body { font-size: 15px; line-height: 1.45; }
+  .ffb-verdict-title { font-size: 1.625rem; line-height: 0.95; }
+  .ffb-verdict-body { font-size: 0.9375rem; line-height: 1.45; }
   .ffb-scale { margin: 0; padding-block: var(--ffb-s3); color: var(--ffb-ink); }
   .ffb-scale > svg { display: block; width: 100%; height: auto; }
 
@@ -1888,6 +1915,12 @@ html.dark .ffb-scope {
   }
   /* One column that cannot be wider than the panel, whatever its widest block wants. */
   .ffb-panel-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ffb-s5); padding: var(--ffb-s4) var(--ffb-s5) var(--ffb-s5); }
+  /* A phone held sideways can have its camera over the drawer's right edge, or over either side of a sheet. */
+  @media (min-width: 48em) {
+    :is(.ffb-drawer, .ffb-sheet) > .ffb-panel-head { padding-right: max(var(--ffb-s4), env(safe-area-inset-right)); }
+    :is(.ffb-drawer, .ffb-sheet) > .ffb-panel-body { padding-right: max(var(--ffb-s5), env(safe-area-inset-right)); }
+    .ffb-sheet > :is(.ffb-panel-head, .ffb-panel-body) { padding-left: max(var(--ffb-s5), env(safe-area-inset-left)); }
+  }
 
   /* The compare tray: a band pinned to the bottom of the screen. */
   .ffb-tray {
@@ -1916,7 +1949,7 @@ html.dark .ffb-scope {
     translate: -50% 0;
     background: var(--ffb-ink);
     color: var(--ffb-board);
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.3;
   }
@@ -1970,43 +2003,43 @@ html.dark .ffb-scope {
     padding-block: var(--ffb-s5);
     border-top: 1px solid var(--ffb-rule);
   }
-  .ffb-empty-title { font-size: 18px; line-height: 1; }
+  .ffb-empty-title { font-size: 1.125rem; line-height: 1; }
   /* A muted paragraph, in an empty state or anywhere else. */
   .ffb-copy,
-  .ffb-empty-body { max-width: 62ch; color: var(--ffb-muted); font-size: 14px; line-height: 1.45; }
+  .ffb-empty-body { max-width: 62ch; color: var(--ffb-muted); font-size: 0.875rem; line-height: 1.45; }
 
   /* ========================================================================
    * 15. Prose
    * ====================================================================== */
-  .ffb-prose { max-width: 68ch; font-size: 15px; line-height: 1.5; }
+  .ffb-prose { max-width: 68ch; font-size: 0.9375rem; line-height: 1.5; }
   .ffb-prose > * + * { margin-top: var(--ffb-s3); }
   .ffb-prose a,
   .ffb-notice a,
   .ffb-method a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
   /* Questions and answers in columns. */
-  .ffb-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--ffb-s5) var(--ffb-s6); }
+  .ffb-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: var(--ffb-s5) var(--ffb-s6); }
   .ffb-faq > * { display: grid; align-content: start; gap: 6px; }
-  .ffb-faq p { color: var(--ffb-muted); font-size: 14px; line-height: 1.5; }
+  .ffb-faq p { color: var(--ffb-muted); font-size: 0.875rem; line-height: 1.5; }
   /* Field notes: a numbered or plain list of short entries. */
   .ffb-notes { display: grid; }
   .ffb-note {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
+    grid-template-columns: 1.75rem minmax(0, 1fr);
     gap: 4px var(--ffb-s2);
     padding-block: var(--ffb-s3);
     border-top: 1px solid var(--ffb-rule);
   }
   .ffb-note > :not(.ffb-note-num) { grid-column: 2; }
-  .ffb-note-num { grid-row: 1 / span 3; font-size: 20px; line-height: 1; }
-  .ffb-note p { color: var(--ffb-muted); font-size: 14px; line-height: 1.5; }
+  .ffb-note-num { grid-row: 1 / span 3; font-size: 1.25rem; line-height: 1; }
+  .ffb-note p { color: var(--ffb-muted); font-size: 0.875rem; line-height: 1.5; }
   /* The method footnote under a board. */
-  .ffb-method { max-width: 96ch; color: var(--ffb-muted); font-size: 12.5px; line-height: 1.5; }
+  .ffb-method { max-width: 62ch; color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.5; }
   /* A page's last line: its source or method sentence on a rule. */
   .ffb-method-ruled {
     max-width: none;
     padding-top: var(--ffb-s3);
     /* The rule runs the width of the column, and the padding holds the sentence to the method's measure. */
-    padding-inline-end: max(0px, calc(100% - 96ch));
+    padding-inline-end: max(0px, calc(100% - 62ch));
     border-top: 1px solid var(--ffb-rule);
   }
   /* The last line of a page: one sentence and links to the sibling tools. */
@@ -2019,7 +2052,7 @@ html.dark .ffb-scope {
     padding-top: var(--ffb-s3);
     border-top: 1px solid var(--ffb-rule);
     color: var(--ffb-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     line-height: 1.5;
   }
   .ffb-footlinks > :is(nav, ul, div) { display: flex; flex-wrap: wrap; gap: var(--ffb-s1) var(--ffb-s4); }
@@ -2035,7 +2068,7 @@ html.dark .ffb-scope {
 
   /* A board whose column heads are pinned on the ink rule (.ffb-sticky-ruled). The first tier's tab
      hangs from that rule, and whatever comes first under it drops its own rule. */
-  .ffb-board-ruled > .ffb-tier:first-of-type > .ffb-tier-head { height: 28px; border-top: 0; }
+  .ffb-board-ruled > .ffb-tier:first-of-type > .ffb-tier-head { height: 1.75rem; border-top: 0; }
   .ffb-board-ruled > * > .ffb-row:first-child,
   .ffb-board-ruled .ffb-empty,
   .ffb-board-ruled .ffb-skel-row:first-child { border-top: 0; }
@@ -2045,7 +2078,7 @@ html.dark .ffb-scope {
 
   /* A two-line row outside a board: the chip, the name over the team, one number, one action. */
   .ffb-row-two {
-    --ffb-cols: 46px minmax(0, 1fr) 44px var(--ffb-control);
+    --ffb-cols: 2.875rem minmax(0, 1fr) 2.75rem var(--ffb-control);
     grid-template-rows: auto auto;
     align-content: center;
     row-gap: 3px;
@@ -2057,20 +2090,20 @@ html.dark .ffb-scope {
   .ffb-row-two > .ffb-chip { grid-area: 1 / 1 / 3 / 2; justify-self: start; }
   .ffb-row-two > .ffb-c-name { grid-area: 1 / 2; }
   .ffb-row-two > .ffb-c-team { grid-area: 2 / 2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ffb-row-two > .ffb-c-num { grid-area: 1 / 3 / 3 / 4; font-size: 15px; }
+  .ffb-row-two > .ffb-c-num { grid-area: 1 / 3 / 3 / 4; font-size: 0.9375rem; }
   .ffb-row-two > :is(.ffb-iconbtn, .ffb-btn, .ffb-log, .ffb-star) { grid-area: 1 / 4 / 3 / 5; }
 
   /* A phone list that is a table reflowed. Each row is the player over his values, the values sit
      in columns that hold their place down the list, and one head names the columns. Set
      --ffb-pair-cols on the list's wrapper, and the head and every row read it. */
   .ffb-listhead {
-    --ffb-cols: 28px var(--ffb-pair-cols, repeat(3, minmax(0, 1fr)));
+    --ffb-cols: 1.75rem var(--ffb-pair-cols, repeat(3, minmax(0, 1fr)));
     column-gap: var(--ffb-s2);
     border-bottom: 2px solid var(--ffb-ink);
   }
   .ffb-listhead + .ffb-rows > .ffb-row:first-child { border-top: 0; }
   .ffb-row-stack {
-    --ffb-cols: 28px minmax(0, 1fr);
+    --ffb-cols: 1.75rem minmax(0, 1fr);
     align-items: start;
     column-gap: var(--ffb-s2);
     padding-block: var(--ffb-s2);
@@ -2079,7 +2112,7 @@ html.dark .ffb-scope {
   .ffb-listhead-plain { --ffb-cols: var(--ffb-pair-cols, repeat(3, minmax(0, 1fr))); }
   .ffb-row-stack-plain { --ffb-cols: minmax(0, 1fr); }
   .ffb-row-stack > .ffb-c-rank { line-height: 22px; }
-  .ffb-row-stack .ffb-namecell { min-height: 22px; font-size: 15px; font-weight: 600; }
+  .ffb-row-stack .ffb-namecell { min-height: 22px; font-size: 0.9375rem; font-weight: 600; }
   .ffb-pairs-cols {
     display: grid;
     grid-template-columns: var(--ffb-pair-cols, repeat(3, minmax(0, 1fr)));
@@ -2087,7 +2120,7 @@ html.dark .ffb-scope {
     margin-top: var(--ffb-s1);
   }
   .ffb-pairs-cols > div { display: block; min-width: 0; }
-  .ffb-pairs-cols dd { font-size: 14px; font-weight: 500; line-height: 18px; }
+  .ffb-pairs-cols dd { font-size: 0.875rem; font-weight: 500; line-height: 18px; }
   .ffb-pairs-cols dd.ffb-is-strong { font-weight: 700; }
 
   /* Load more beside a second button. */
@@ -2103,7 +2136,7 @@ html.dark .ffb-scope {
   .ffb-dotlist > * { white-space: nowrap; }
   .ffb-dotlist > :not(:last-child)::after { content: "·" / ""; margin-inline: 6px; }
   /* The freshness line is built the same way: each part holds together and takes its dot with it. */
-  @media (min-width: 768px) {
+  @media (min-width: 48em) {
     .ffb-fresh-part { white-space: nowrap; }
   }
 
@@ -2125,11 +2158,11 @@ html.dark .ffb-scope {
     justify-content: space-between;
     gap: var(--ffb-s2);
     color: var(--ffb-muted);
-    font-size: 12.5px;
+    font-size: 0.78125rem;
     font-weight: 500;
   }
   .ffb-plot-ends > .ffb-is-avg { color: var(--ffb-ink); font-weight: 600; }
-  .ffb-plot-none { color: var(--ffb-muted); font-size: 12.5px; }
+  .ffb-plot-none { color: var(--ffb-muted); font-size: 0.78125rem; }
 
   /* A sticker with a remove button inside it (a pinned player in the compare tray). */
   .ffb-sticker-pin {
@@ -2160,17 +2193,18 @@ html.dark .ffb-scope {
   /* A long and a short form of one text in the bar. Below 1300px six cells and three buttons fit
      one line only with the short forms. */
   .ffb-bug-short { display: none; }
-  @media (max-width: 1299.98px) {
+  @media (max-width: 81.24875em) {
     .ffb-bug-short { display: revert; }
     .ffb-bug-long { display: none; }
   }
 
-  /* The pick grid in a box that scrolls sideways, for a 14 or 16 team room in a narrow rail. */
+  /* The pick grid in a box that scrolls sideways, for a 14 or 16 team room in a narrow rail. Its
+     floor grows with the text, so a larger text size scrolls the grid and cuts no label. */
   /* The highlighter band runs 3px past my column on each side, so the scroller is 3px wider each
      way and the band stays inside it when my column is the last. */
   .ffb-gridwrap { margin-inline: -3px; padding-inline: 3px; overflow-x: auto; scrollbar-width: thin; }
-  .ffb-gridwrap > .ffb-grid { min-width: calc(var(--ffb-grid-lead) + var(--ffb-teams, 12) * 24px); }
-  .ffb-grid-tight .ffb-cell:not(.ffb-is-made) { font-size: 10px; }
+  .ffb-gridwrap > .ffb-grid { min-width: calc(var(--ffb-grid-lead) + var(--ffb-teams, 12) * 1.5rem); }
+  .ffb-grid-tight .ffb-cell:not(.ffb-is-made) { font-size: 0.625rem; }
 
   /* "Your pick is live": a highlighter tab hanging from an ink rule, then the facts side by side
      with no boxes. */
@@ -2184,14 +2218,14 @@ html.dark .ffb-scope {
   .ffb-strip-head > .ffb-turn-tab {
     border-start-start-radius: 0;
     border-start-end-radius: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 24px;
   }
   /* The floor is what one fact needs for a chip, a long name, and its Log button, so a fact a
      disclosure adds wraps to a new row and does not squeeze the first three. */
   .ffb-strip {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 248px), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
     column-gap: var(--ffb-s5);
     border-bottom: 1px solid var(--ffb-rule);
   }
@@ -2210,8 +2244,8 @@ html.dark .ffb-scope {
     min-height: var(--ffb-control);
   }
   .ffb-strip-line > .ffb-c-name { min-height: var(--ffb-control); }
-  .ffb-strip-value { display: flex; align-items: center; min-height: var(--ffb-control); font-size: 24px; line-height: 1; }
-  .ffb-strip-note { color: var(--ffb-muted); font-size: 12.5px; line-height: 1.4; }
+  .ffb-strip-value { display: flex; align-items: center; min-height: var(--ffb-control); font-size: 1.5rem; line-height: 1; }
+  .ffb-strip-note { color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.4; }
 
   /* Ruled entries: a title line and a muted note between hairlines (signals, a turn replay, position runs). */
   .ffb-entries { display: grid; }
@@ -2223,17 +2257,17 @@ html.dark .ffb-scope {
   }
   .ffb-entry:first-child { padding-top: 0; border-top: 0; }
   .ffb-entry-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ffb-s1) var(--ffb-s2); }
-  .ffb-entry-note { color: var(--ffb-muted); font-size: 12.5px; line-height: 1.45; }
+  .ffb-entry-note { color: var(--ffb-muted); font-size: 0.78125rem; line-height: 1.45; }
 
   /* ========================================================================
    * 16. Narrower desktops and tablets: the rail drops under the list
    * ====================================================================== */
-  @media (max-width: 1199.98px) {
+  @media (max-width: 74.99875em) {
     .ffb-work,
     .ffb-work-3 { grid-template-columns: minmax(0, 1fr); row-gap: var(--ffb-s6); }
     .ffb-rail {
       position: static;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
       column-gap: var(--ffb-s6);
       align-items: start;
       max-height: none;
@@ -2243,7 +2277,7 @@ html.dark .ffb-scope {
     /* The section marked .ffb-rail-lead moves above the list and the rest of the rail follows the
        list, in the columns the rail had. The rail is not a box here, so its sections are the grid's items. */
     .ffb-work-split {
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.75rem), 1fr));
       column-gap: var(--ffb-s6);
       row-gap: var(--ffb-s5);
     }
@@ -2257,14 +2291,14 @@ html.dark .ffb-scope {
        name of nine letters ("Stevenson"), so the sockets are 72px or more and the row wraps: eight
        and two at 768px, four across on a phone. Rows are added as the lineup needs them. */
     .ffb-rail-lead .ffb-slots {
-      grid-template-columns: repeat(auto-fit, minmax(62px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(3.875rem, 1fr));
       grid-template-rows: none;
-      grid-auto-rows: 44px;
+      grid-auto-rows: minmax(44px, auto);
       grid-auto-flow: row;
       gap: var(--ffb-s1);
     }
-    @media (max-width: 899.98px) {
-      .ffb-rail-lead .ffb-slots { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+    @media (max-width: 56.24875em) {
+      .ffb-rail-lead .ffb-slots { grid-template-columns: repeat(auto-fill, minmax(4.5rem, 1fr)); }
     }
     .ffb-rail-lead .ffb-slot {
       grid-template-columns: minmax(0, 1fr);
@@ -2273,12 +2307,12 @@ html.dark .ffb-scope {
       padding-inline: 10px 4px;
       line-height: 1;
     }
-    .ffb-rail-lead .ffb-slot-code { font-size: 12px; }
+    .ffb-rail-lead .ffb-slot-code { font-size: 0.75rem; }
     .ffb-rail-lead .ffb-slot-name,
-    .ffb-rail-lead .ffb-slot.ffb-is-filled .ffb-slot-name { font-size: 12px; }
+    .ffb-rail-lead .ffb-slot.ffb-is-filled .ffb-slot-name { font-size: 0.75rem; }
     .ffb-rail-lead .ffb-slot .ffb-slot-meta { display: none; }
     .ffb-rail-lead .ffb-slot-bench .ffb-slot-name { display: none; }
-    .ffb-rail-lead .ffb-slot.ffb-slot-bench .ffb-slot-meta { display: block; font-size: 11px; }
+    .ffb-rail-lead .ffb-slot.ffb-slot-bench .ffb-slot-meta { display: block; font-size: 0.6875rem; }
     /* A filled socket prints the last name alone, on up to two lines. The full name is the slot's title. */
     .ffb-rail-lead .ffb-slot-initial { display: none; }
     .ffb-rail-lead .ffb-slot.ffb-is-filled .ffb-slot-name {
@@ -2292,14 +2326,14 @@ html.dark .ffb-scope {
     .ffb-head-run { grid-template-columns: auto minmax(0, 1fr) auto; }
     .ffb-head > .ffb-fresh { grid-column: 1 / -1; grid-row: auto; justify-self: start; text-align: left; }
     .ffb-head-run > .ffb-lede { grid-column: 2 / 4; }
-    .ffb-head-setup .ffb-title { font-size: 46px; }
+    .ffb-head-setup .ffb-title { font-size: 2.875rem; }
   }
 
   /* ========================================================================
    * 16b. A phone, or a touch pointer at any width: the controls that do not read
    * --ffb-control take their 44px here
    * ====================================================================== */
-  @media (max-width: 767.98px), (pointer: coarse) {
+  @media (max-width: 47.99875em), (pointer: coarse) {
     .ffb-bar { height: 45px; }
     .ffb-bar-link { min-width: 44px; justify-content: center; }
     .ffb-seg-btn { height: 44px; }
@@ -2326,31 +2360,33 @@ html.dark .ffb-scope {
   /* ========================================================================
    * 17. Phones (below Tailwind's md)
    * ====================================================================== */
-  @media (max-width: 767.98px) {
+  @media (max-width: 47.99875em) {
 
     .ffb-bar-links { margin-inline-end: calc(-1 * var(--ffb-bleed)); padding-inline: var(--ffb-s1) var(--ffb-bleed); }
     /* The name tab sets its two words one over the other, and the links take 8px a side, so the
        current link has two whole neighbours, or a cut word says there are more. */
-    .ffb-bar-name { width: min-content; padding-inline: 10px; font-size: 12px; line-height: 1; white-space: normal; }
+    .ffb-bar-name { width: min-content; padding-inline: 10px; font-size: 0.75rem; line-height: 1; white-space: normal; }
     .ffb-bar-link { padding-inline: var(--ffb-s2); }
     .ffb-bar-link[aria-current="page"]::after { inset-inline: var(--ffb-s2); }
 
     .ffb-head,
     .ffb-head-run { grid-template-columns: minmax(0, 1fr); padding-block: var(--ffb-s4) var(--ffb-s2); }
-    .ffb-title { font-size: 34px; }
-    .ffb-lede { font-size: 14.5px; }
+    .ffb-title { font-size: min(2.125rem, 17vw); }
+    .ffb-lede { font-size: 0.90625rem; }
     .ffb-head > :is(.ffb-title, .ffb-lede, .ffb-fresh, .ffb-head-aside, .ffb-head-row) { grid-column: 1; grid-row: auto; }
     /* Stretch, so a wide child (a sideways scroller in the row) is held to the column. */
-    .ffb-head > .ffb-fresh { justify-self: stretch; font-size: 12px; text-align: left; }
+    .ffb-head > .ffb-fresh { justify-self: stretch; font-size: 0.75rem; text-align: left; }
+    /* A page's dates run to one line or two as the typeface and the data change, so it holds two. */
+    .ffb-head:not(.ffb-head-run, .ffb-head-setup) > .ffb-fresh { min-height: 2lh; }
     .ffb-head-aside { justify-content: flex-start; justify-self: start; }
-    .ffb-head-run .ffb-title { font-size: 26px; }
-    .ffb-head-setup .ffb-title { font-size: 40px; }
-    .ffb-head-setup .ffb-lede { font-size: 15.5px; }
+    .ffb-head-run .ffb-title { font-size: 1.625rem; }
+    .ffb-head-setup .ffb-title { font-size: min(2.5rem, 17vw); }
+    .ffb-head-setup .ffb-lede { font-size: 0.96875rem; }
 
     .ffb-toolbar { gap: var(--ffb-s2); }
     .ffb-toolbar > .ffb-seg { flex: 1 1 auto; }
     .ffb-toolbar > .ffb-seg > .ffb-seg-btn { flex: 1 1 auto; }
-    .ffb-seg-btn { padding-inline: 6px; font-size: 11.5px; }
+    .ffb-seg-btn { padding-inline: 6px; font-size: 0.71875rem; }
     /* Eight 44px targets do not fit 334px, so the position switch scrolls sideways off the right edge. */
     .ffb-toolbar > :is(.ffb-seg-pos, .ffb-seg-scroll),
     :is(.ffb-seg-pos, .ffb-seg-scroll) {
@@ -2362,24 +2398,28 @@ html.dark .ffb-scope {
     }
     .ffb-toolbar > :is(.ffb-seg-pos, .ffb-seg-scroll) > .ffb-seg-btn,
     :is(.ffb-seg-pos, .ffb-seg-scroll) > .ffb-seg-btn { flex: none; padding-inline: 10px; }
+    /* From 480px, where the toolbar is 422px wide, the switch and the search can share a row, so the switch
+       keeps to its own part of it and gives up the bleed. Its targets are the same size at every text size,
+       so this reads the toolbar's width and not an em query. */
+    .ffb-toolbar > .ffb-seg-pos { margin-inline-end: clamp(-1 * var(--ffb-bleed), (100% - 422px) * 99, 0px); }
     .ffb-toolbar > .ffb-search { flex: 1 1 160px; min-width: min(100%, 160px); }
-    .ffb-search-input { width: auto; flex-basis: 0; font-size: 16px; }
+    .ffb-search-input { width: auto; flex-basis: 0; font-size: 1rem; }
     .ffb-count { flex-basis: 100%; text-align: right; }
-    :is(.ffb-input, .ffb-select, .ffb-textarea) { font-size: 16px; }
+    :is(.ffb-input, .ffb-select, .ffb-textarea) { font-size: 1rem; }
     .ffb-btn-lg { height: 48px; }
     /* Three labels fit a 320px screen at this gap. */
     .ffb-tabs { gap: var(--ffb-s3); }
-    .ffb-log { width: 52px; }
+    .ffb-log { width: 3.25rem; }
 
     /* A row is two lines: the name over the chip, team, and bye, with one or two numbers at
        the right and the action at the edge. Mark the numbers a phone keeps with .ffb-m-top,
        .ffb-m-sub, or .ffb-m-meta. Everything else in the row drops out. */
-    .ffb-board-log { --ffb-act-cols: 52px; }
-    .ffb-board-star-log { --ffb-act-cols: 44px 52px; }
+    .ffb-board-log { --ffb-act-cols: 3.25rem; }
+    .ffb-board-star-log { --ffb-act-cols: 44px 3.25rem; }
     .ffb-board-plain { --ffb-act-cols: 0px; }
     .ffb-board :is(.ffb-colhead, .ffb-row) { column-gap: var(--ffb-s2); }
     .ffb-board .ffb-row {
-      grid-template-columns: 24px auto auto auto minmax(0, 1fr) auto var(--ffb-act-cols, 44px);
+      grid-template-columns: 1.5rem auto auto auto minmax(0, 1fr) auto var(--ffb-act-cols, 44px);
       grid-template-rows: auto auto;
       row-gap: 5px;
       align-content: center;
@@ -2394,10 +2434,10 @@ html.dark .ffb-scope {
     .ffb-board .ffb-row:has(> button.ffb-c-name) > :is(.ffb-chip, .ffb-c-team, .ffb-c-bye, .ffb-m-meta) { position: relative; pointer-events: none; }
     .ffb-board .ffb-row > .ffb-chip { grid-area: 2 / 2; }
     .ffb-board .ffb-c-team { grid-area: 2 / 3; }
-    .ffb-board .ffb-c-bye { grid-area: 2 / 4; font-size: 12px; text-align: left; }
+    .ffb-board .ffb-c-bye { grid-area: 2 / 4; font-size: 0.75rem; text-align: left; }
     .ffb-board .ffb-row > .ffb-c-num.ffb-m-top { display: block; grid-area: 1 / 6; }
     .ffb-board .ffb-row > .ffb-c-num.ffb-m-sub { display: block; grid-area: 2 / 6; }
-    .ffb-board .ffb-row > .ffb-c-num.ffb-m-meta { display: block; grid-area: 2 / 5; color: var(--ffb-muted); font-size: 12px; text-align: left; }
+    .ffb-board .ffb-row > .ffb-c-num.ffb-m-meta { display: block; grid-area: 2 / 5; color: var(--ffb-muted); font-size: 0.75rem; text-align: left; }
     .ffb-board .ffb-row > .ffb-star { grid-area: 1 / 7 / 3 / 8; }
     .ffb-board .ffb-row > .ffb-log { grid-area: 1 / -2 / 3 / -1; }
     .ffb-is-queued .ffb-c-rank { margin-inline: -2px; padding-inline: 2px; }
@@ -2419,13 +2459,13 @@ html.dark .ffb-scope {
     .ffb-bug::after { content: ""; order: -1; flex-basis: 100%; height: 0; }
     .ffb-bug-live {
       order: -2;
-      flex: 1 1 176px;
+      flex: 1 1 11rem;
       min-height: 56px;
       margin-block: -2px 0;
       padding-inline: var(--ffb-bleed) var(--ffb-s2);
     }
     .ffb-bug-actions { order: -1; flex: none; gap: 0; margin-inline-start: 0; padding-inline: var(--ffb-s1) var(--ffb-s2); }
-    .ffb-bug-btn { height: 44px; padding-inline: 9px; font-size: 11.5px; }
+    .ffb-bug-btn { height: 44px; padding-inline: 9px; font-size: 0.71875rem; }
     .ffb-bug-seg:not(.ffb-bug-live) {
       flex: 1 1 0;
       gap: 4px;
@@ -2436,10 +2476,10 @@ html.dark .ffb-scope {
     }
     .ffb-bug-seg:not(.ffb-bug-live):first-of-type,
     .ffb-bug-live + .ffb-bug-seg { padding-inline-start: var(--ffb-s3); }
-    .ffb-bug-label { font-size: 10px; letter-spacing: 0.05em; white-space: nowrap; }
-    .ffb-bug-value { font-size: 19px; white-space: nowrap; }
-    .ffb-bug .ffb-bug-value small { margin-inline-start: 3px; font-size: 11px; }
-    .ffb-bug-note { font-size: 10.5px; }
+    .ffb-bug-label { font-size: 0.625rem; letter-spacing: 0.05em; white-space: nowrap; }
+    .ffb-bug-value { font-size: 1.1875rem; white-space: nowrap; }
+    .ffb-bug .ffb-bug-value small { margin-inline-start: 3px; font-size: 0.6875rem; }
+    .ffb-bug-note { font-size: 0.65625rem; }
 
     .ffb-picks { grid-template-columns: minmax(0, 1fr); row-gap: var(--ffb-s2); padding-block: var(--ffb-s3); }
     .ffb-picks-list {
@@ -2450,7 +2490,7 @@ html.dark .ffb-scope {
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .ffb-picks-list > * { flex: 0 0 150px; }
+    .ffb-picks-list > * { flex: 0 0 9.375rem; }
     .ffb-picks-head {
       display: flex;
       align-items: baseline;
@@ -2460,16 +2500,16 @@ html.dark .ffb-scope {
     .ffb-picks-note { max-width: none; }
 
     .ffb-rail { grid-template-columns: minmax(0, 1fr); row-gap: var(--ffb-s5); }
-    .ffb-grid { --ffb-grid-lead: 30px; }
-    .ffb-cell.ffb-is-made { font-size: 10.5px; }
+    .ffb-grid { --ffb-grid-lead: 1.875rem; }
+    .ffb-cell.ffb-is-made { font-size: 0.65625rem; }
 
     /* The drawer and the modal come up from the bottom. */
     .ffb-overlay { align-items: flex-end; justify-content: center; }
     .ffb-overlay-modal { padding: 0; }
     .ffb-drawer,
     .ffb-modal { width: 100%; height: auto; max-height: 88dvh; border: 0; border-top: 2px solid var(--ffb-ink); }
-    .ffb-panel-head { padding-inline: var(--ffb-s4) var(--ffb-s2); }
-    .ffb-panel-body { padding-inline: var(--ffb-s4); }
+    .ffb-panel-head { padding-inline: max(var(--ffb-s4), env(safe-area-inset-left)) max(var(--ffb-s2), env(safe-area-inset-right)); }
+    .ffb-panel-body { padding-inline: max(var(--ffb-s4), env(safe-area-inset-left)) max(var(--ffb-s4), env(safe-area-inset-right)); }
     .ffb-toast { inset-inline: var(--ffb-s4); translate: none; max-width: none; }
     /* On a phone the urgent clock sits in the bar's second row, so it does not stand proud. */
     .ffb-bug-seg.ffb-is-urgent { margin-block: 0; }
@@ -2477,7 +2517,7 @@ html.dark .ffb-scope {
     .ffb-bar-links { scroll-snap-type: x mandatory; scroll-padding-inline-start: var(--ffb-s1); }
     .ffb-bar-links > li { scroll-snap-align: start; }
     .ffb-bar-links::after { content: ""; flex: none; width: 100%; }
-    .ffb-note { grid-template-columns: 24px minmax(0, 1fr); }
+    .ffb-note { grid-template-columns: 1.5rem minmax(0, 1fr); }
   }
 
   /* A number that reads as value at this pick takes the good ink and keeps its sign. It comes
@@ -2488,15 +2528,15 @@ html.dark .ffb-scope {
   /* A room's phone row with one more thing on its second line (a number with its label). It takes
      8px from the Log button's column, 2px from each gap, and 4px from the chip, and at 375px and
      under the second line sets a size smaller, which is the last 12px it needs. */
-  @media (max-width: 767.98px) {
-    .ffb-board.ffb-board-tight { --ffb-act-cols: 44px; }
-    .ffb-board.ffb-board-tight.ffb-board-star-log { --ffb-act-cols: 44px 44px; }
+  @media (max-width: 47.99875em) {
+    .ffb-board.ffb-board-tight { --ffb-act-cols: 2.75rem; }
+    .ffb-board.ffb-board-tight.ffb-board-star-log { --ffb-act-cols: 44px 2.75rem; }
     .ffb-board.ffb-board-tight .ffb-row { column-gap: 6px; }
-    .ffb-board.ffb-board-tight .ffb-row > .ffb-log { width: 44px; }
-    .ffb-board.ffb-board-tight .ffb-row > .ffb-chip { min-width: 42px; }
+    .ffb-board.ffb-board-tight .ffb-row > .ffb-log { width: 2.75rem; }
+    .ffb-board.ffb-board-tight .ffb-row > .ffb-chip { min-width: 2.625rem; }
   }
-  @media (max-width: 375.98px) {
-    .ffb-board.ffb-board-tight.ffb-board-tight .ffb-row > :is(.ffb-c-team, .ffb-c-bye, .ffb-m-meta) { font-size: 11px; }
+  @media (max-width: 23.49875em) {
+    .ffb-board.ffb-board-tight.ffb-board-tight .ffb-row > :is(.ffb-c-team, .ffb-c-bye, .ffb-m-meta) { font-size: 0.6875rem; }
   }
 
   /* Slots in one column at every width, with a meta line under the name and a value at the right
@@ -2509,26 +2549,26 @@ html.dark .ffb-scope {
     gap: var(--ffb-s1);
   }
   .ffb-slots-list > .ffb-slot {
-    grid-template-columns: 50px minmax(0, 1fr) auto;
+    grid-template-columns: 3.125rem minmax(0, 1fr) auto;
     align-content: center;
     row-gap: 3px;
     padding-inline: 12px 10px;
     line-height: 1.1;
   }
-  .ffb-slots-list > .ffb-slot > .ffb-slot-code { grid-row: 1 / span 2; font-size: 13px; }
-  .ffb-slots-list > .ffb-slot > .ffb-slot-name { display: block; grid-column: 2; font-size: 13px; }
+  .ffb-slots-list > .ffb-slot > .ffb-slot-code { grid-row: 1 / span 2; font-size: 0.8125rem; }
+  .ffb-slots-list > .ffb-slot > .ffb-slot-name { display: block; grid-column: 2; font-size: 0.8125rem; }
   /* An open slot has one line, which sits in the middle of the socket. */
   .ffb-slots-list > .ffb-slot:not(.ffb-is-filled) > .ffb-slot-name { grid-row: 1 / span 2; }
-  .ffb-slots-list > .ffb-slot.ffb-is-filled > .ffb-slot-name { font-size: 16px; }
+  .ffb-slots-list > .ffb-slot.ffb-is-filled > .ffb-slot-name { font-size: 1rem; }
   .ffb-slots-list > .ffb-slot > .ffb-slot-meta {
     display: block;
     grid-column: 2;
     overflow: hidden;
-    font-size: 10.5px;
+    font-size: 0.65625rem;
     text-overflow: ellipsis;
   }
-  .ffb-slot-value { grid-column: 3; grid-row: 1 / span 2; font-size: 16px; }
-  .ffb-slot-value small { margin-inline-start: 3px; font-size: 10.5px; }
+  .ffb-slot-value { grid-column: 3; grid-row: 1 / span 2; font-size: 1rem; }
+  .ffb-slot-value small { margin-inline-start: 3px; font-size: 0.65625rem; }
 
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     :is(.ffb-seg-btn, .ffb-btn, .ffb-log, .ffb-more, .ffb-bug-btn, .ffb-row, .ffb-iconbtn, .ffb-choice, .ffb-neighbor, .ffb-toggle) {
@@ -2539,7 +2579,7 @@ html.dark .ffb-scope {
 
 /* The 44px sizes of the tokens and of the frame exceptions above, on a phone and for a touch
    pointer at any width. */
-@media (max-width: 767.98px), (pointer: coarse) {
+@media (max-width: 47.99875em), (pointer: coarse) {
   .ffb-root { --ffb-control: 44px; }
   .ffb-root :is(.ffb-seg-btn, .ffb-iconbtn, .ffb-tab, .ffb-btn-quiet) { min-width: 44px; }
   .ffb-root .ffb-seg-pos > .ffb-seg-btn { min-width: 46px; }
@@ -2557,13 +2597,19 @@ html.dark .ffb-scope {
   /* Over a column of numbers the label stays at the right of its target, on the edge the numbers share. */
   .ffb-root .ffb-h-num [data-metric-trigger="text"] { justify-content: flex-end; }
 }
-@media (max-width: 767.98px) {
-  /* A cell is about 23px on a phone, so a made cell's label takes the narrow form there too. */
-  .ffb-root .ffb-grid .ffb-cell.ffb-is-made { font-size: 10px; font-stretch: 62%; letter-spacing: 0; }
+/* A cell can be 22px on a phone and in a rail under 1200px, so a made cell's label takes the narrow form there too,
+   and so does the number of the pick on the clock, which has three digits from pick 100.
+   A recap's grid is as wide as the page and takes it only on a phone. */
+@media (max-width: 74.99875em) {
+  .ffb-root .ffb-grid:not(.ffb-grid-names) .ffb-cell.ffb-is-made { font-size: 0.625rem; font-stretch: 62%; letter-spacing: 0; }
+  .ffb-root .ffb-grid:not(.ffb-grid-names) .ffb-cell.ffb-is-live { font-stretch: 62%; letter-spacing: 0; }
+}
+@media (max-width: 47.99875em) {
+  .ffb-root .ffb-grid-names .ffb-cell.ffb-is-made { font-size: 0.625rem; font-stretch: 62%; letter-spacing: 0; }
 }
 /* A compact roster's name takes the face's narrowest width, so the 50px a five-across socket leaves holds "G. Pickens".
    The type roles are unlayered, so this is too. */
-@media (max-width: 1199.98px) {
+@media (max-width: 74.99875em) {
   .ffb-root .ffb-rail-lead .ffb-slot.ffb-is-filled .ffb-slot-name { font-stretch: 62%; letter-spacing: 0; }
 }
 
@@ -2572,32 +2618,112 @@ html.dark .ffb-scope {
    colour and its last lines clear the tray. The tray's spacer in the page is what says one is
    up. A tray marked .ffb-tray-narrow shows only below 1200px (a room's bottom bar, where the
    rail is not beside the list). */
-@media (min-width: 1200px) {
+@media (min-width: 75em) {
   .ffb-root .ffb-tray-narrow { display: none; }
 }
 @media screen {
   .c97-page:has(.ffb-root .ffb-tray-space:not(.ffb-tray-narrow)) .c97-footer { border-bottom: 80px solid transparent; }
 }
-@media screen and (max-width: 1199.98px) {
+@media screen and (max-width: 74.99875em) {
   .c97-page:has(.ffb-root .ffb-tray-space) .c97-footer { border-bottom: 80px solid transparent; }
+}
+/* A tray covers the foot of the screen, over the build note and the footer as well as the tool, so
+   on a page with one whatever takes focus stops clear of it, as a row's controls do. */
+.c97-page:has(.ffb-tray) :where(a, button, summary, select, input) { scroll-margin-bottom: var(--ffb-pinned-bottom, 96px); }
+
+/* A phone held sideways is about 390px tall, so what pins to the top there scrolls with the page
+   instead, all but a draft room's scorebug. Two boards pin their tier heads from their own
+   unlayered sheets, so this is unlayered too. */
+@media screen and (max-height: 29.99875em) {
+  .ffb-root :is(.ffb-sticky:not(.ffb-bug-pin), .ffb-tier-head) { position: static; }
+}
+
+/* Under 376px a tier's head can run to a second line, so its box grows with it. */
+@media screen and (max-width: 23.49875em) {
+  .ffb-root .ffb-tier-head { height: auto; min-height: 1.875rem; }
+  .ffb-root .ffb-tier-name { flex-wrap: wrap; }
+}
+
+/* ==========================================================================
+ * 17a. A larger text size on a phone
+ * ======================================================================== */
+
+/* The same query as in catalog97.css. The product name, a rank, and a tier's count keep their words
+   whole, since each takes the least width it can and would break inside a word or a number. */
+@media screen and (max-width: 19.99em) {
+  .ffb-root :is(.ffb-bar-name, .ffb-c-rank, .ffb-tier-count, .ffb-board .ffb-c-team) { overflow-wrap: normal; }
+  .ffb-root :is(.ffb-c-name, .ffb-c-team, .ffb-c-num.ffb-m-meta) { white-space: normal; }
+  /* A name can take two lines here, so its button keeps to its own row and leaves the second line alone. */
+  .ffb-root .ffb-board button.ffb-c-name { grid-row: 1; padding-bottom: 0; }
+  /* In a room the labelled number has a line to itself and the star sits over the Log button, which
+     takes its narrower width, so the line with the chip keeps its words whole. */
+  .ffb-root .ffb-board-room { --ffb-act-cols: 2.75rem; }
+  .ffb-root .ffb-board-room .ffb-row > .ffb-log { width: 2.75rem; }
+  .ffb-root .ffb-board-room .ffb-row > .ffb-c-num.ffb-m-meta { grid-area: 3 / 2 / 4 / 6; }
+  /* The bye on the draft board and the matchup on the weekly one take a line of their own the same way,
+     and in a room the bye goes under that number. */
+  .ffb-root :is(.ffb-rk-board, .ffb-wk-board) .ffb-row > :is(.ffb-c-bye, .ffb-c-num.ffb-m-meta) { grid-area: 3 / 2 / 4 / 6; overflow-wrap: normal; }
+  .ffb-root .ffb-board-room .ffb-row > .ffb-c-bye { grid-area: 4 / 2 / 5 / 6; overflow-wrap: normal; }
+  .ffb-root .ffb-board-star-log .ffb-row > .ffb-star { grid-area: 1 / -2 / 2 / -1; }
+  .ffb-root .ffb-board-star-log .ffb-row > .ffb-log { grid-area: 2 / -2 / 4 / -1; }
+  .ffb-root .ffb-tier-head { white-space: normal; }
+  .ffb-root :is(.ffb-btn, .ffb-more, .ffb-bug-btn) { height: auto; min-height: var(--ffb-control); white-space: normal; }
+  /* A button and the tray's count break between words only, and the tray's buttons go under its count. */
+  .ffb-root :is(.ffb-btn, .ffb-ov-tray-text) { overflow-wrap: normal; }
+  .ffb-root .ffb-tray-row { flex-wrap: wrap; }
+  .ffb-root .ffb-tray-space { height: 120px; }
+  .c97-page:has(.ffb-root .ffb-tray-space) .c97-footer { border-bottom-width: 120px; }
+  /* The line before my next turn, the scorebug's live cell, and a status word wrap in place of losing their ends. */
+  .ffb-root .ffb-turnline { height: auto; flex-wrap: wrap; white-space: normal; }
+  .ffb-root :is(.ffb-bug-live > .ffb-bug-value, .ffb-bug-note, .ffb-bug-label) { white-space: normal; }
+  /* The scorebug's buttons, a filled switch, and the compact roster's sockets take another line when they need one. */
+  .ffb-root .ffb-bug-actions { flex: 0 1 auto; flex-wrap: wrap; }
+  .ffb-root .ffb-seg-fill { flex-wrap: wrap; }
+  .ffb-root .ffb-seg-fill > .ffb-seg-btn { min-width: max-content; }
+  .ffb-root .ffb-rail-lead .ffb-slot { padding-block: var(--ffb-s1); }
+  .ffb-root .ffb-badge { height: auto; min-height: 20px; white-space: normal; }
+  .ffb-root :is(dt, .ffb-fact > dd) { overflow-wrap: break-word; }
+  .ffb-root .ffb-fact { grid-template-columns: minmax(min-content, 1fr) auto; }
+  /* The reflowed table's columns are too narrow for their figures, so each figure prints its own label. */
+  .ffb-root .ffb-listhead { display: none; }
+  .ffb-root .ffb-pairs-cols { display: flex; gap: 2px var(--ffb-s4); }
+  .ffb-root .ffb-pairs-cols > div { display: flex; }
+  .ffb-root .ffb-pairs-cols dt { position: static; width: auto; height: auto; clip-path: none; }
+  /* A lineup's name takes a line of its own under the slot and the value, and a neighbour's name can take two. */
+  .ffb-root .ffb-slots-list > .ffb-slot { padding-block: var(--ffb-s1); white-space: normal; }
+  .ffb-root .ffb-slots-list > .ffb-slot > :is(.ffb-slot-code, .ffb-slot-value) { grid-row: 1; }
+  .ffb-root .ffb-slots-list > .ffb-slot > .ffb-slot-name { grid-area: 2 / 1 / 3 / -1; }
+  .ffb-root .ffb-slots-list > .ffb-slot > .ffb-slot-meta { grid-area: 3 / 1 / 4 / -1; height: auto; }
+  .ffb-root .ffb-neighbor-name { white-space: normal; }
+}
+/* At twice the text size on a small phone the chip needs its line, so the team goes under it. */
+@media screen and (max-width: 11.99em) {
+  .ffb-root .ffb-board .ffb-row > .ffb-c-team { grid-area: 5 / 2 / 6 / 6; }
 }
 
 /* ==========================================================================
  * 17b. Forced colours (Windows high contrast)
- * The system paints its own colours over every fill. The spread's marks and a queued star are
- * drawn with fills alone, so they take the text colour, and what is pressed or chosen takes the
- * system's selection pair. That pair needs forced-color-adjust: none, or the browser paints a
- * plate in the page colour behind the label and the label disappears into it.
+ * The system paints its own colours over every fill and drops every shadow. The spread's marks and
+ * a queued star are drawn with fills alone, so they take the text colour. The search box and the
+ * field with a unit draw their edge as a shadow, so they take a border. What is pressed or chosen,
+ * and the product bar's link to the current page, take the system's selection pair. That pair needs
+ * forced-color-adjust: none, or the browser paints a plate in the page colour behind the label
+ * and the label disappears into it.
  * ======================================================================== */
 @media (forced-colors: active) {
   .ffb-root :is(.ffb-spread-range, .ffb-spread-sd, .ffb-spread-avg, .ffb-key-range, .ffb-key-sd, .ffb-key-avg) { background-color: CanvasText; }
   .ffb-root .ffb-star[aria-pressed="true"] .ffb-star-icon { fill: CanvasText; stroke: CanvasText; }
+  .ffb-root :is(.ffb-search:not(:has(:disabled)), .ffb-affix) { border: 1px solid; }
   .ffb-root :is(.ffb-seg-btn, .ffb-tab, .ffb-toggle, .ffb-iconbtn):is([aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]),
-  .ffb-root .ffb-choice:is(:has(input:checked), [aria-pressed="true"], [aria-checked="true"]) {
+  .ffb-root .ffb-choice:is(:has(input:checked), [aria-pressed="true"], [aria-checked="true"]),
+  .ffb-root .ffb-bar-link[aria-current="page"] {
     forced-color-adjust: none;
     background-color: Highlight;
     color: HighlightText;
   }
+  /* An arrow is one painted border between clear ones, and the system would paint them all. */
+  .ffb-root .ffb-grid-dir,
+  .ffb-root .ffb-is-sorted::after { --ffb-ink: CanvasText; forced-color-adjust: none; color: CanvasText; }
 }
 
 /* ==========================================================================
@@ -2637,7 +2763,7 @@ html.dark .ffb-scope {
     /* The room at the foot keeps the site's next band off the page's last line. */
     padding-block: 0 var(--ffb-s5);
   }
-  .ffb-root :is(.ffb-chip, .ffb-sticker, .ffb-slot, .ffb-cell, .ffb-spread, .ffb-spread-range, .ffb-spread-sd, .ffb-spread-avg, .ffb-seg-btn, .ffb-tier-tab, .ffb-meter, .ffb-meter::before, .ffb-best, .ffb-bar-name) {
+  .ffb-root :is(.ffb-chip, .ffb-sticker, .ffb-slot, .ffb-cell, .ffb-spread, .ffb-spread-range, .ffb-spread-sd, .ffb-spread-avg, .ffb-key-range, .ffb-key-sd, .ffb-key-avg, .ffb-seg-btn, .ffb-tier-tab, .ffb-meter, .ffb-meter::before, .ffb-best, .ffb-bar-name) {
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
@@ -2660,5 +2786,10 @@ html.dark .ffb-scope {
   .ffb-root .ffb-is-queued .ffb-c-rank { text-decoration: underline; text-decoration-thickness: 2px; }
   .ffb-root :is(.ffb-row, .ffb-fact, .ffb-score, .ffb-note, .ffb-tier-head, .ffb-sticker, .ffb-slot) { break-inside: avoid; }
   .ffb-root .ffb-tier-head { break-after: avoid; }
-  .ffb-root .ffb-work { grid-template-columns: minmax(0, 1fr); row-gap: var(--ffb-s5); }
+  .ffb-root .ffb-work { display: block; }
+  .ffb-root .ffb-work > * + * { margin-top: var(--ffb-s5); }
+  .ffb-root .ffb-work-split { display: flex; flex-direction: column; align-items: stretch; row-gap: var(--ffb-s5); }
+  .ffb-root .ffb-work-split > * + * { margin-top: 0; }
+  /* A note's measure is for a screen, and on paper it can cost a sheet. */
+  .ffb-root .ffb-method { max-width: none; }
 }

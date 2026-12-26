@@ -1,4 +1,7 @@
+import { readFile } from "fs/promises";
+import path from "path";
 import { StructuredData } from "@/components/StructuredData";
+import { normalizeBestBallSnapshot } from "@/lib/bestBallSnapshot";
 import {
   absoluteUrl,
   constructMetadata,
@@ -8,11 +11,11 @@ import {
 } from "@/lib/seo";
 import { fantasySnapshotRevision } from "@/data/fantasySnapshotRevision.generated";
 
-import { BestBallClient } from "./best-ball-client";
+import { BestBallClient, type PublishedBestBallDates } from "./best-ball-client";
 import { normalizeBestBallState } from "./best-ball-state";
 
 // One date for the metadata and the structured data, so the two cannot disagree.
-const dateModified = laterDate(fantasySnapshotRevision.slice(0, 10), "2026-10-13");
+const dateModified = laterDate(fantasySnapshotRevision.slice(0, 10), "2026-12-25");
 
 export const metadata = constructMetadata({
   title: "Best Ball Rankings and Draft Strategy",
@@ -31,8 +34,31 @@ interface BestBallPageProps {
   }>;
 }
 
+/** The dates the notices are written from, so they are in the first paint. */
+async function readPublishedDates(): Promise<PublishedBestBallDates | null> {
+  try {
+    const { season, generatedAt, rankingSource, superflexSource, adpSource } = normalizeBestBallSnapshot(
+      JSON.parse(
+        await readFile(path.join(process.cwd(), "public", "data", "fantasy", "best-ball.json"), "utf8")
+      )
+    );
+    return {
+      season,
+      generatedAt,
+      rankingSource,
+      superflexSource,
+      adpSource,
+      refreshedAt: laterDate(fantasySnapshotRevision, generatedAt),
+    };
+  } catch {
+    // The board's own fetch reports a file that cannot be read.
+    return null;
+  }
+}
+
 export default async function BestBallPage({ searchParams }: BestBallPageProps) {
   const initialState = normalizeBestBallState(await searchParams);
+  const published = await readPublishedDates();
   const breadcrumbs = [
     { name: "Home", url: "/" },
     { name: "Fantasy Football", url: "/fantasy-football" },
@@ -78,7 +104,7 @@ export default async function BestBallPage({ searchParams }: BestBallPageProps) 
           offers: freeApplicationOffer,
         }}
       />
-      <BestBallClient initialState={initialState} />
+      <BestBallClient initialState={initialState} published={published} />
     </>
   );
 }

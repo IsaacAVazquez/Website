@@ -2,6 +2,7 @@
 
 import { Search } from "lucide-react";
 import { useId, useImperativeHandle, useMemo, useRef, useState, type Ref } from "react";
+import { flushSync } from "react-dom";
 import { normalizeAdpPlayerName, normalizeAdpTeam } from "@/lib/fantasyAdpMatcher";
 import { FANTASY_TRADE_MAX_PLAYERS_PER_SIDE } from "@/lib/fantasyTradePersistence";
 import type { Player } from "@/types";
@@ -115,7 +116,10 @@ export function TradePlayerCombobox({
           : selectableIndexes.length - 1
         : (currentSelectableIndex + direction + selectableIndexes.length) %
           selectableIndexes.length;
-    setActiveIndex(selectableIndexes[nextPosition]);
+    const next = selectableIndexes[nextPosition];
+    flushSync(() => setActiveIndex(next));
+    // The list can run past the bottom of the screen.
+    document.getElementById(`${listboxId}-option-${next}`)?.scrollIntoView?.({ block: "nearest" });
   };
 
   const addPlayer = (player: Player) => {
@@ -228,7 +232,11 @@ export function TradePlayerCombobox({
                     aria-selected={active}
                     aria-disabled={excluded}
                     disabled={excluded}
-                    onMouseEnter={() => !excluded && setActiveIndex(index)}
+                    onMouseMove={(event) => {
+                      // The arrow keys can scroll an option under a resting pointer, which fires
+                      // mouseenter, and in Safari a mousemove of no distance. Neither picks it.
+                      if (!excluded && (event.movementX || event.movementY)) setActiveIndex(index);
+                    }}
                     onMouseDown={(event) => event.preventDefault()}
                     onClick={() => addPlayer(player)}
                     className="ffb-tr-option"

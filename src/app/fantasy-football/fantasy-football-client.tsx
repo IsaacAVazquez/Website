@@ -4,12 +4,14 @@ import { useIsClient } from "@/hooks/useIsClient";
 import {
   startTransition,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Search, Star, X } from "lucide-react";
 import { useClientNow } from "@/hooks/useClientNow";
@@ -64,6 +66,7 @@ import {
   type FantasyVorpRankingEntry,
   type FantasyVorpTeamSize,
 } from "@/lib/fantasyVorp";
+import { keyboardIsAtOrPast } from "@/components/fantasy/keyboardIsAtOrPast";
 import { PositionFilterBar, type PositionFilterOption } from "@/components/fantasy/PositionFilterBar";
 import {
   FantasyRouteHeader,
@@ -79,7 +82,7 @@ import { fitRowsScale, fitSpreadScale, type SpreadScale } from "@/components/fan
 import { ExpertSpread, SpreadScaleLabels, TierSection } from "@/components/fantasy/TierSection";
 import { Player } from "@/types";
 import { FANTASY_FOOTBALL_FAQ } from "./fantasy-faq";
-import { buildFantasyHref, FantasySearchState, normalizeFantasyState } from "./fantasy-state";
+import { buildFantasyHref, FantasySearchState, normalizeFantasyQuery, normalizeFantasyState } from "./fantasy-state";
 import "@/components/fantasy/fantasy-rankings.css";
 import { IsaacScoutCard } from "@/components/fantasy/IsaacScoutCard";
 import { isScoutQuery } from "@/lib/siteDiscoveries";
@@ -614,6 +617,8 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
   const router = useRouter();
   const searchParams = useSearchParams();
   const [searchQuery, setSearchQuery] = useState(initialState.query);
+  // The state this page last asked the address for, or took from it.
+  const addressRef = useRef(initialState);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(() => initialState.query.length > 0);
   // Device-local view state, deliberately kept out of the URL: the queue only
   // exists in this browser, so a shared link must not imply a filtered board.
@@ -668,22 +673,23 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
     });
   }, [routeState, router, searchParams]);
 
-  useEffect(() => {
-    // Only adopt the URL's query when it genuinely differs from what is typed.
-    // normalizeFantasyQuery trims, so comparing raw values made a trailing space
-    // vanish from under the cursor once the URL write was debounced.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- browser Back/Forward can replace the URL-backed query
-    setSearchQuery((current) =>
-      current.replace(/\s+/g, " ").trim() === routeState.query ? current : routeState.query
-    );
-  }, [routeState.query]);
+  // The next two are layout effects, so no letter or press can fall between a render and its check.
+  useLayoutEffect(() => {
+    // A search this page wrote can reach the address after more typing or Clear search,
+    // so the field keeps its own text. Any other came from Back, Forward, or a link.
+    const asked = addressRef.current.query;
+    addressRef.current = routeState;
+    if (routeState.query !== asked) setSearchQuery(routeState.query);
+  }, [routeState]);
 
   // Every keystroke used to fire router.replace on a fully dynamic route, which
   // meant one uncacheable RSC round trip per character. The board still filters
   // on searchQuery, so only the shareable URL waits.
   const debouncedQuery = useDebounce(searchQuery, 200);
-  useEffect(() => {
-    if (debouncedQuery.replace(/\s+/g, " ").trim() === routeState.query) return;
+  useLayoutEffect(() => {
+    // Still typing, or cleared since.
+    if (debouncedQuery !== searchQuery) return;
+    if (normalizeFantasyQuery(debouncedQuery) === addressRef.current.query) return;
     updateRouteState({ query: debouncedQuery });
     // The settled query is the only trigger. Reacting to routeState.query as
     // well re-ran this with a stale debounced value whenever the URL changed
@@ -691,14 +697,16 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
     // a searched URL had its query stripped. updateRouteState is recreated
     // every render and is read, not subscribed to.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedQuery]);
+  }, [debouncedQuery, searchQuery]);
 
   function updateRouteState(nextState: Partial<FantasySearchState>) {
+    // From the state last asked for, so a press still on its way isn't lost to the next change.
     const nextRouteState = {
-      ...routeState,
+      ...addressRef.current,
       query: searchQuery,
       ...nextState,
     };
+    addressRef.current = { ...nextRouteState, query: normalizeFantasyQuery(nextRouteState.query) };
 
     startTransition(() => {
       // Filter state replaces rather than pushes. Pushing stacked one history
@@ -946,13 +954,13 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
     if (!hasMore || typeof IntersectionObserver === "undefined") return;
     // On narrow screens auto-extending the list keeps pushing the footer away
     // from someone scrolling toward it, so mobile uses the explicit Load more.
-    if (!window.matchMedia("(min-width: 1024px)").matches) return;
+    if (!window.matchMedia("(min-width: 64em)").matches) return;
     const el = sentinelRef.current;
     if (!el) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
+        if (!keyboardIsAtOrPast(el) && entries.some((entry) => entry.isIntersecting)) {
           setVisibleCount((count) => Math.min(count + RANKINGS_PAGE_SIZE, filteredPlayers.length));
         }
       },
@@ -1328,14 +1336,15 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
             </SeasonalScopeNote>
           ) : null}
 
-          {localToolsMemoryOnly && (
-            <div role="status" className="ffb-notice">
+          {/* Always in the page, so a save that fails later is read out. */}
+          <div role="status" className={localToolsMemoryOnly ? "ffb-notice" : "sr-only"}>
+            {localToolsMemoryOnly && (
               <p>
                 <strong>Browser storage is unavailable.</strong> Queue and notes still work in this tab, but they
                 will not survive a reload.
               </p>
-            </div>
-          )}
+            )}
+          </div>
 
           <div>
             <h2 className="sr-only">
@@ -1769,9 +1778,14 @@ export function FantasyFootballClient({ initialState, initialSnapshot = null }: 
                     <button
                       ref={sentinelRef}
                       type="button"
-                      onClick={() =>
-                        setVisibleCount((count) => Math.min(count + RANKINGS_PAGE_SIZE, filteredPlayers.length))
-                      }
+                      onClick={() => {
+                        flushSync(() =>
+                          setVisibleCount((count) => Math.min(count + RANKINGS_PAGE_SIZE, filteredPlayers.length)),
+                        );
+                        // The last press takes the button away, so focus goes to the first player it added.
+                        const rows = boardRef.current?.querySelectorAll<HTMLElement>(".ffb-row-open");
+                        rows?.[windowedPlayers.length]?.focus();
+                      }}
                       className="ffb-more"
                     >
                       Load more ({filteredPlayers.length - windowedPlayers.length} left)

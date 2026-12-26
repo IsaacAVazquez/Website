@@ -1,6 +1,5 @@
 "use client";
 
-import { useIsClient } from "@/hooks/useIsClient";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { MyTeamPanel } from "@/components/fantasy/MyTeamPanel";
@@ -47,12 +46,12 @@ import {
   FreshnessParts,
   type FreshnessPart,
 } from "@/components/fantasy/FantasyRouteHeader";
-import { formatStableDateTime } from "@/lib/date-formatters";
 import { computeWeeklyTiers, type WeeklyTier } from "@/lib/fantasyWeeklyTiers";
 import { PositionFilterBar, type PositionFilterOption } from "@/components/fantasy/PositionFilterBar";
 import { ExpertSpread, SpreadScaleLabels, TierSection } from "@/components/fantasy/TierSection";
 import { fitRowsScale, type SpreadScale } from "@/components/fantasy/spreadScale";
 import { positionClass } from "@/components/fantasy/positionClass";
+import { RetryButton } from "@/components/RetryButton";
 import { normalizeWeeklyBoard, type WeeklyRouteState } from "./weekly-state";
 import "@/components/fantasy/fantasy-weekly.css";
 
@@ -84,7 +83,7 @@ const VIEWS = {
 const TOOLBAR_SCROLL_GAP = 8;
 
 /** Tailwind's `md`, the width at which the tables fit without clipping. */
-const TABLE_LAYOUT_QUERY = "(min-width: 768px)";
+const TABLE_LAYOUT_QUERY = "(min-width: 48em)";
 
 function subscribeToTableLayout(onChange: () => void) {
   if (typeof window.matchMedia !== "function") return () => {};
@@ -118,22 +117,6 @@ function useTableLayout(): boolean {
     getTableLayout,
     getServerTableLayout,
   );
-}
-
-// The server renders in UTC and cannot know the visitor's timezone, so the
-// server and hydration renders print the stamp in UTC and local time follows.
-const UTC_STAMP_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  dateStyle: "medium",
-  timeStyle: "short",
-  timeZone: "UTC",
-});
-
-function formatSourceStamp(asOf: string, hydrated: boolean): string {
-  if (hydrated) return formatUpdatedAt(asOf);
-  const date = new Date(asOf);
-  return Number.isNaN(date.getTime())
-    ? "Unavailable"
-    : `${formatStableDateTime(UTC_STAMP_FORMATTER, date)} UTC`;
 }
 
 type WeeklyPositionFilter = "ALL" | "RB" | "WR" | "TE";
@@ -268,7 +251,6 @@ export function WeeklyBoardClient({
 }) {
   const { snapshot, notPublished, isLoading, error, retry } =
     useFantasyWeeklySnapshot(initialSnapshot);
-  const isHydrated = useIsClient();
   const viewConfig = VIEWS[view];
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -389,6 +371,7 @@ export function WeeklyBoardClient({
     count: number;
   } | null>(null);
   const countLineRef = useRef<HTMLParagraphElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
   // A search or a filter that shortens the board while the page is scrolled deep
@@ -472,15 +455,15 @@ export function WeeklyBoardClient({
                 ...(view === "waivers"
                   ? [
                       {
-                        label: `Flex updated ${formatSourceStamp(activeBoard.flexSource.asOf, isHydrated)}, ${activeBoard.flexSource.expertCount} experts`,
+                        label: `Flex updated ${formatUpdatedAt(activeBoard.flexSource.asOf)}, ${activeBoard.flexSource.expertCount} experts`,
                       },
                       {
-                        label: `QB updated ${formatSourceStamp(activeBoard.quarterbackSource.asOf, isHydrated)}, ${activeBoard.quarterbackSource.expertCount} experts`,
+                        label: `QB updated ${formatUpdatedAt(activeBoard.quarterbackSource.asOf)}, ${activeBoard.quarterbackSource.expertCount} experts`,
                       },
                       stalenessPart,
                     ]
                   : [
-                      { label: `Source updated ${formatSourceStamp(source.asOf, isHydrated)}` },
+                      { label: `Source updated ${formatUpdatedAt(source.asOf)}` },
                       stalenessPart,
                       { label: `${source.expertCount} experts` },
                     ]),
@@ -590,7 +573,7 @@ export function WeeklyBoardClient({
               <div className="ffb-wk-toolbar-end">
                 {/* Below 1200px My team sits under the board, so this is the way
                     to it. From 1200px it is in the rail and the link is not needed. */}
-                <a href="#my-team" className="ffb-btn min-[1200px]:hidden">
+                <a href="#my-team" className="ffb-btn min-[75rem]:hidden">
                   My team, {rosteredCount} {rosteredCount === 1 ? "player" : "players"}
                 </a>
                 {/* The count is the page's live region. It stays mounted across
@@ -645,9 +628,7 @@ export function WeeklyBoardClient({
           <div role="alert" className="ffb-notice ffb-notice-bad">
             <p>{error}</p>
             <div className="ffb-notice-actions">
-              <button type="button" onClick={retry} className="ffb-btn">
-                Try again
-              </button>
+              <RetryButton className="ffb-btn" onRetry={retry} />
             </div>
           </div>
         ) : null}
@@ -840,8 +821,12 @@ export function WeeklyBoardClient({
                     <button
                       type="button"
                       onClick={() => {
-                        setSearchQuery("");
-                        setPositionFilter("ALL");
+                        // This button leaves with the empty state, as Show all does below.
+                        flushSync(() => {
+                          setSearchQuery("");
+                          setPositionFilter("ALL");
+                        });
+                        countLineRef.current?.focus();
                       }}
                       className="ffb-btn"
                     >
@@ -849,7 +834,7 @@ export function WeeklyBoardClient({
                     </button>
                   </div>
                 ) : (
-                  <div role="region" aria-label={rankingsCaption} className="ffb-board ffb-board-ruled ffb-board-plain ffb-wk-board">
+                  <div ref={boardRef} role="region" aria-label={rankingsCaption} className="ffb-board ffb-board-ruled ffb-board-plain ffb-wk-board">
                     {/* The column heads pin as the table head did, so the numbers keep their names mid-scroll. */}
                     <div className="ffb-sticky ffb-sticky-ruled">
                       <div className="ffb-colhead" aria-hidden="true">
@@ -938,15 +923,26 @@ export function WeeklyBoardClient({
                   <div className="ffb-more-row">
                     <button
                       type="button"
-                      onClick={() =>
-                        setWindowState({
-                          key: windowKey,
-                          count: Math.min(
-                            visibleCount + FANTASY_RANKINGS_PAGE_SIZE,
-                            filteredPlayers.length,
-                          ),
-                        })
-                      }
+                      onClick={() => {
+                        flushSync(() =>
+                          setWindowState({
+                            key: windowKey,
+                            count: Math.min(
+                              visibleCount + FANTASY_RANKINGS_PAGE_SIZE,
+                              filteredPlayers.length,
+                            ),
+                          }),
+                        );
+                        // The last press takes the button away, so focus goes
+                        // to the first player it added. A row holds no control
+                        // of its own, so that one row is made focusable.
+                        const added =
+                          boardRef.current?.querySelectorAll<HTMLElement>(".ffb-row")[visibleCount];
+                        if (added) {
+                          added.tabIndex = -1;
+                          added.focus();
+                        }
+                      }}
                       className="ffb-more"
                     >
                       Load more ({remainingCount} left)
