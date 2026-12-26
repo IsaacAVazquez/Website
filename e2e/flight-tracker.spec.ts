@@ -110,7 +110,7 @@ test("looking up a flight shows the live position, both airports, and its past",
   await expect(page.getByText(/came in 15 or more minutes late/)).toBeVisible();
   const past = page.getByRole("region", { name: "Past flights" });
   await expect(past.getByRole("row")).not.toHaveCount(0);
-  await past.getByRole("button", { name: /^Add UA 1741/ }).first().click();
+  await past.getByRole("button", { name: /^Add to log, UA 1741/ }).first().click();
   await expect(past.getByText("In your log")).toBeVisible();
   expect(await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? "[]").length, LOG_KEY)).toBe(1);
 });

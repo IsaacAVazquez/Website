@@ -2,10 +2,9 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Representative coverage for the localStorage-backed personal-interest tools
- * (travel, wine-cellar, museum-log, recipe-finder, travel-deals; the food map
- * keeps its state in the URL and stores nothing). Their logic is unit-covered
- * in jsdom; this proves the real-browser persistence round-trip and SSR
- * hydration of a large client survive a full reload.
+ * (travel, wine-cellar, museum-log, recipe-finder, travel-deals). Their logic
+ * is unit-covered in jsdom; this proves the real-browser persistence round-trip
+ * and SSR hydration of a large client survive a full reload.
  */
 test.describe("Personal-interest tools persist state", () => {
   test("museum log remembers a logged visit across a reload", async ({ page }) => {

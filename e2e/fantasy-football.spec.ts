@@ -502,7 +502,7 @@ test.describe("Fantasy football draft tracker", () => {
 
     // Every logged pick keeps an undo entry on the "Last picks" tape, so the
     // tape is where the room says how many picks it is holding.
-    const loggedPicks = page.getByRole("button", { name: /^Undo back to pick / });
+    const loggedPicks = page.getByRole("button", { name: /, undo back to pick / });
     const board = page.getByRole("region", { name: "Draft board" });
     await board.getByRole("button", { name: /^Log / }).first().click();
     await expect(loggedPicks).toHaveCount(1);
@@ -539,8 +539,9 @@ test.describe("Fantasy football draft tracker", () => {
     // Leave the row above the screen, so that taking focus scrolls it back up to
     // the top, where the scorebug and the board's bar are pinned. The kit's
     // scroll margin is what stops it landing behind them, and nothing else
-    // measures that margin.
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    // measures that margin. The site's smooth scrolling would still be moving
+    // the page when the row takes focus, so this one is instant.
+    await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
     await row.focus();
     await expect
       .poll(() =>

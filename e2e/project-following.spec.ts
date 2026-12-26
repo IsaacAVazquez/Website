@@ -47,9 +47,9 @@ for (const theme of ["light", "dark"] as const) {
         .getByRole("button", { name: "Save shortlist", exact: true })
         .focus();
       await page.keyboard.press("Enter");
-      await expect(workspace.getByRole("status")).toContainText(
-        "Saved Terminal shortlist",
-      );
+      await expect(
+        workspace.getByRole("status").filter({ hasText: "Saved Terminal shortlist" }),
+      ).toBeVisible();
       await reloadTool(page);
       await workspace
         .getByRole("button", { name: "Load Terminal shortlist", exact: true })
@@ -75,7 +75,7 @@ for (const theme of ["light", "dark"] as const) {
           .selectOption(id);
       await expect(
         workspace.getByLabel("Add a tool", { exact: true }),
-      ).toBeDisabled();
+      ).toHaveText("Four tools selected");
       await expect(workspace.getByRole("table")).toContainText("Unknown");
     });
 
@@ -99,9 +99,9 @@ for (const theme of ["light", "dark"] as const) {
       await workspace
         .getByRole("button", { name: "Add funding round", exact: true })
         .click();
-      await expect(workspace.getByRole("status")).toContainText(
-        "Funding round saved",
-      );
+      await expect(
+        workspace.getByRole("status").filter({ hasText: "Funding round saved" }),
+      ).toBeVisible();
       await reloadTool(page);
       await expect(workspace.getByLabel("Research notes")).toHaveValue(
         "Read the product and compare the latest announcement.",
