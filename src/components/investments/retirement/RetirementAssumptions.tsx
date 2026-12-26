@@ -9,11 +9,15 @@ interface Props {
   result: RetirementResult;
 }
 
-/** One name per strategy, for the form's select and the record below it. */
-export const STRATEGY_LABEL: Record<WithdrawalStrategy, string> = {
-  "fixed-real": "Fixed real (4%-rule style)",
-  guardrails: "Dynamic guardrails (Guyton-Klinger)",
-  "fixed-percent": "Fixed % of balance",
+/**
+ * One name per strategy, for the form's select and the record below it. The two
+ * parts together are wider than a phone, so the select prints the name and puts
+ * the note under it, and the record prints both.
+ */
+export const STRATEGIES: Record<WithdrawalStrategy, { name: string; note?: string }> = {
+  "fixed-real": { name: "Fixed real", note: "4%-rule style" },
+  guardrails: { name: "Dynamic guardrails", note: "Guyton-Klinger" },
+  "fixed-percent": { name: "Fixed % of balance" },
 };
 
 /**
@@ -23,12 +27,13 @@ export const STRATEGY_LABEL: Record<WithdrawalStrategy, string> = {
  */
 export function RetirementAssumptions({ result }: Props) {
   const { assumptions, input } = result;
+  const strategy = STRATEGIES[input.assumptions.withdrawalStrategy];
   const rows: { label: string; value: string }[] = [
     { label: "Expected return (from allocation)", value: formatPercent(assumptions.expectedReturn, 1) + " nominal" },
     { label: "Return volatility", value: formatPercent(assumptions.volatility, 1) },
     { label: "Inflation", value: formatPercent(assumptions.inflation, 1) },
     { label: "Healthcare inflation (pre-65)", value: formatPercent(input.assumptions.healthcareInflation, 1) },
-    { label: "Withdrawal strategy", value: STRATEGY_LABEL[input.assumptions.withdrawalStrategy] },
+    { label: "Withdrawal strategy", value: strategy.note ? `${strategy.name} (${strategy.note})` : strategy.name },
     { label: "Safe withdrawal rate (target #)", value: formatPercent(result.safeWithdrawalRate, 1) },
     { label: "On-track threshold", value: formatPercent(assumptions.successThreshold, 0) },
     { label: "Monte Carlo trials", value: result.monteCarlo.simulations.toLocaleString("en-US") },
@@ -71,7 +76,7 @@ export function RetirementAssumptions({ result }: Props) {
               const cma = CAPITAL_MARKET_ASSUMPTIONS[id];
               return (
                 <tr key={id}>
-                  <td>{cma.label}</td>
+                  <th scope="row">{cma.label}</th>
                   <td>{formatPercent(cma.expectedReturn, 1)}</td>
                   <td>{formatPercent(cma.stdDev, 1)}</td>
                 </tr>

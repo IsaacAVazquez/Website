@@ -137,7 +137,7 @@
   order: 1;
 }
 
-@media screen and (min-width: 960px) {
+@media screen and (min-width: 60em) {
   .rvb-title {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
@@ -298,7 +298,8 @@
 }
 
 .rvb-row[data-size="large"] .rvb-cell input {
-  font-size: 1.375rem;
+  /* Stays large on a phone, over the 16px floor in globals.css. */
+  font-size: 1.375rem !important;
 }
 
 .rvb-row-note {
@@ -343,6 +344,7 @@
 }
 
 .rvb-group > summary span {
+  flex: none;
   margin-left: auto;
   color: var(--rvb-ink-2);
   font-size: 0.875rem;
@@ -526,6 +528,61 @@
 .rvb-swatch[data-series="renter"] {
   border-top-style: dashed;
   border-top-color: var(--rvb-renter);
+}
+
+/* A contrast theme paints over the tint that marks a cell you can edit. */
+@media (forced-colors: active) {
+  .rvb-cell:not([data-disabled]) {
+    border: 1px solid;
+  }
+}
+
+/* A larger text size on a phone, as in catalog97.css. Each label sits over its
+ * cell or its two figures, and the reset question wraps, since side by side a
+ * column here is narrower than its words. */
+@media screen and (max-width: 19.99em) {
+  .rvb-title h1 {
+    font-size: min(2rem, 13vw);
+  }
+
+  .rvb-section-head,
+  .rvb-reset-group {
+    flex-wrap: wrap;
+  }
+
+  .rvb-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--c97-sp-0);
+  }
+
+  .rvb-check {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rvb-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* Its only text is for a screen reader, so it keeps its place in the row and takes no room. */
+  .rvb-table thead th:first-child {
+    position: absolute;
+    border: 0;
+  }
+
+  .rvb-table th[scope="row"] {
+    grid-column: 1 / -1;
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+
+  .rvb-table :is(th, td):nth-child(2) {
+    padding-left: 0;
+  }
+
+  .rvb-total td {
+    border-top: 0;
+  }
 }
 
 /* Two classes, so the measure outranks the `.rvb p` reset above. */

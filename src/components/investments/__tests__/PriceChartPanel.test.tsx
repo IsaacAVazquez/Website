@@ -56,7 +56,12 @@ beforeEach(() => {
 });
 
 function priceSvg() {
-  return screen.getByRole("img") as unknown as SVGSVGElement;
+  return screen.getAllByRole("img")[0] as unknown as SVGSVGElement;
+}
+
+/** What a screen reader is given for the price chart and the volume chart. */
+function chartNames() {
+  return screen.getAllByRole("img").map((svg) => svg.getAttribute("aria-label"));
 }
 
 function volumeBars(container: HTMLElement) {
@@ -105,8 +110,9 @@ describe("PriceChartPanel chart", () => {
     store.AAPL = { data: series(300, (i) => 100 + i) };
     const { container } = render(<PriceChartPanel symbol="AAPL" />);
 
+    // Both drawings can scale to the sheet in a print.
+    expect(container.querySelectorAll("svg[viewBox]")).toHaveLength(2);
     const svg = priceSvg();
-    expect(svg).toHaveAttribute("aria-label", "AAPL price chart");
     expect(svg.querySelector("text[transform='rotate(-90)']")?.textContent).toBe("Price (USD)");
     // Area, close line, and 50-day average.
     const paths = svg.querySelectorAll("path:not(.domain)");
@@ -128,6 +134,23 @@ describe("PriceChartPanel chart", () => {
 
     fireEvent.click(button("6M"));
     expect(volumeBars(container)).toHaveLength(126);
+  });
+
+  it("says each chart's figures in its name, and follows the range", () => {
+    const rows = series(126, (i) => 100 + i, Date.UTC(2026, 0, 2)).map((row) => ({ ...row, volume: 2_000_000 }));
+    rows[10].volume = 144_632_000;
+    store.AAPL = { data: rows };
+    render(<PriceChartPanel symbol="AAPL" />);
+    expect(chartNames()).toEqual([
+      "AAPL closing price over 1 year, from $100.00 on Aug 30, 2025 to $225.00 on Jan 2, 2026, a change of +125.00%.",
+      "AAPL shares traded each day over 1 year. The average is 3.1 million, the most is 144.6 million on Sep 9, 2025, and the latest is 2 million on Jan 2, 2026.",
+    ]);
+
+    fireEvent.click(button("1M"));
+    expect(chartNames()).toEqual([
+      "AAPL closing price over 1 month, from $205.00 on Dec 13, 2025 to $225.00 on Jan 2, 2026, a change of +9.76%.",
+      "AAPL shares traded each day over 1 month. The average is 2 million, the most is 2 million on Dec 13, 2025, and the latest is 2 million on Jan 2, 2026.",
+    ]);
   });
 
   it("colours volume bars by the day's direction", () => {
@@ -198,6 +221,21 @@ describe("PriceChartPanel chart", () => {
     expect(tooltip.style.display).toBe("none");
   });
 
+  it("stops the tooltip at the chart's right edge", () => {
+    // The chart is 580px wide here, and the box is given 100.
+    const width = jest.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
+    store.AAPL = { data: series(30, (i) => 100 + i) };
+    const { container } = render(<PriceChartPanel symbol="AAPL" />);
+    const overlay = priceSvg().querySelector("rect[pointer-events='all']") as SVGRectElement;
+    const tooltip = container.querySelector("div.absolute") as HTMLDivElement;
+
+    fireEvent.mouseMove(overlay, { clientX: 200, clientY: 50 });
+    expect(tooltip.style.left).toBe("212px");
+    fireEvent.mouseMove(overlay, { clientX: 560, clientY: 50 });
+    expect(tooltip.style.left).toBe("480px");
+    width.mockRestore();
+  });
+
   it("warns when the history stops more than three days before today", () => {
     store.AAPL = { data: series(30, (i) => 100 + i, Date.UTC(2026, 0, 2)) };
     render(<PriceChartPanel symbol="AAPL" />);
@@ -227,18 +265,25 @@ describe("PriceChartPanel vs SPY", () => {
   });
 
   it("indexes both series to 100 and drops the dollar overlays", () => {
-    store.AAPL = { data: series(60, (i) => 200 + i) };
-    store.SPY = { data: series(60, (i) => 500 - i) };
+    store.AAPL = { data: series(60, (i) => 200 + i, Date.UTC(2026, 0, 2)) };
+    store.SPY = { data: series(60, (i) => 500 - i, Date.UTC(2026, 0, 2)) };
     const { container } = render(<PriceChartPanel symbol="aapl" costBasis={210} />);
+    // The dash that keys SPY's line. Before the line is drawn, only the overlays wear one.
+    const spyKey = () => button("vs SPY").querySelector(".border-dashed");
+    expect(spyKey()).toBeNull();
 
     fireEvent.click(button("vs SPY"));
+    expect(spyKey()).toBeInTheDocument();
     expect(requested).toContain("SPY");
     expect(button("vs SPY")).toHaveAttribute("aria-pressed", "true");
     expect(screen.queryByRole("button", { name: "50-day MA" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Cost basis" })).toBeNull();
 
     const svg = priceSvg();
-    expect(svg).toHaveAttribute("aria-label", "aapl price, indexed to 100 vs SPY");
+    expect(svg).toHaveAttribute(
+      "aria-label",
+      "aapl and SPY over 1 year, both set to 100 on Nov 4, 2025. On Jan 2, 2026 aapl is at 129.5, a change of +29.50%, and SPY is at 88.2, a change of −11.80%."
+    );
     expect(svg.querySelector("text[transform='rotate(-90)']")?.textContent).toBe("Indexed (start = 100)");
     // SPY line, area, and close line, with no moving average or cost line.
     expect(svg.querySelectorAll("path:not(.domain)")).toHaveLength(3);
@@ -252,7 +297,7 @@ describe("PriceChartPanel vs SPY", () => {
 
     // Switching back restores the absolute chart.
     fireEvent.click(button("vs SPY"));
-    expect(priceSvg()).toHaveAttribute("aria-label", "aapl price chart");
+    expect(priceSvg()).toHaveAccessibleName(/^aapl closing price over 1 year/);
   });
 
   it("explains and keeps absolute prices when SPY data is missing", () => {
@@ -262,7 +307,8 @@ describe("PriceChartPanel vs SPY", () => {
 
     fireEvent.click(button("vs SPY"));
     expect(screen.getByText(/SPY comparison data isn.t in this data build yet/)).toBeInTheDocument();
-    expect(priceSvg()).toHaveAttribute("aria-label", "AAPL price chart");
+    expect(priceSvg()).toHaveAccessibleName(/^AAPL closing price over 1 year/);
+    expect(button("vs SPY").querySelector(".border-dashed")).toBeNull();
   });
 
   it("offers no SPY comparison on SPY itself", () => {

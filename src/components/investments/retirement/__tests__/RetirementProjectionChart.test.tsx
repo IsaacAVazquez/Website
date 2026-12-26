@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { RetirementProjectionChart } from "../RetirementProjectionChart";
 import type { RetirementResult } from "@/lib/retirement";
 
@@ -50,25 +50,58 @@ function withTextWidth(width: number, run: () => void) {
 }
 
 describe("RetirementProjectionChart", () => {
-  it("summarises the projection for assistive tech in today's dollars", () => {
+  it("names the chart with the median after a year, at retirement, and at the end, and the range at the end", () => {
     render(<RetirementProjectionChart result={resultFor()} />);
     expect(screen.getByRole("figure", { name: "Projected balance over time" })).toBeInTheDocument();
     expect(svg()).toHaveAttribute(
       "aria-label",
-      "Projected portfolio balance from age 30 to 95, today's dollars. Median at retirement $1.2M, with a 10th–90th percentile range."
+      "Projected portfolio balance from age 30 to 95, today's dollars. The median is $100K at the end of the first year, $1.2M at retirement, and $2.7M at the end, up $2.6M from the first year. At 95 the 10th to 90th percentile range is $1.4M to $4.3M."
     );
-    expect(screen.getByText(/10–90th percentile/)).toBeInTheDocument();
   });
 
-  it("draws the two percentile bands and the median line", () => {
+  it.each([
+    [0, "$0 at the end, down $100K from the first year"],
+    [100_000, "$100K at the end, no change from the first year"],
+  ])("says how a median that ends at %d moved", (end, words) => {
+    const bands = bandsFor(30, 31);
+    bands[1].p50 = end;
+    render(<RetirementProjectionChart result={resultFor({ bands })} />);
+    expect(svg().getAttribute("aria-label")).toContain(words);
+  });
+
+  it("lists every year's percentiles in a table", () => {
+    render(<RetirementProjectionChart result={resultFor()} />);
+    const table = screen.getByRole("table", { name: "Projected balance at the end of each year, in today's dollars" });
+    const rows = within(table).getAllByRole("row");
+    expect(rows).toHaveLength(67); // the headings and ages 30 to 95
+    expect(within(rows[0]).getAllByRole("columnheader").map((cell) => cell.textContent)).toEqual([
+      "Age", "10th percentile", "25th percentile", "Median", "75th percentile", "90th percentile",
+    ]);
+    expect(within(rows[1]).getByRole("rowheader")).toHaveTextContent("30");
+    expect(within(rows[1]).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
+      "$50K", "$80K", "$100K", "$120K", "$160K",
+    ]);
+  });
+
+  it("draws both bands, a line on each edge of the outer one, and the median, and names all three", () => {
     render(<RetirementProjectionChart result={resultFor()} />);
     const paths = Array.from(svg().querySelectorAll("path"));
-    expect(paths).toHaveLength(3);
     for (const p of paths) {
       expect(p.getAttribute("d")).toMatch(/^M/);
       expect(p.getAttribute("d")).not.toMatch(/NaN/);
     }
-    expect(paths[2].getAttribute("fill")).toBe("none"); // the median is a line, not a band
+    // The bands are filled, and the median is the last and heaviest line.
+    expect(paths.map((p) => p.getAttribute("stroke-width"))).toEqual([null, null, "1.75", "1.75", "2.5"]);
+    expect(paths.map((p) => p.getAttribute("fill") === "none")).toEqual([false, false, true, true, true]);
+    // An area runs along its top edge, then back along its bottom one.
+    const [outer, , top, bottom] = paths.map((p) => p.getAttribute("d")!);
+    expect(outer.startsWith(top)).toBe(true);
+    expect(outer.endsWith(`${bottom.slice(1, bottom.indexOf("C"))}Z`)).toBe(true);
+
+    const key = document.querySelector(".invest-retire-chart-legend")!;
+    expect(Array.from(key.children).map((entry) => entry.textContent!.trim())).toEqual([
+      "10–90th percentile", "25–75th", "median",
+    ]);
   });
 
   it("labels balances in compact dollars from zero and ages as whole years", () => {
@@ -132,7 +165,7 @@ describe("RetirementProjectionChart", () => {
     const flat = bandsFor(30, 95).map((b) => ({ age: b.age, p10: 0, p25: 0, p50: 0, p75: 0, p90: 0 }));
     render(<RetirementProjectionChart result={resultFor({ bands: flat })} />);
     // The plot is 288 tall and y grows downward, so zero belongs at 288.
-    const median = svg().querySelectorAll("path")[2].getAttribute("d")!;
+    const median = svg().querySelector("path[stroke-width='2.5']")!.getAttribute("d")!;
     expect(median).toMatch(/^M0,288/);
     expect(median).not.toMatch(/,144/);
     expect(balanceLabels()).toEqual(["$0"]);
@@ -156,11 +189,11 @@ describe("RetirementProjectionChart", () => {
 
     try {
       const { unmount } = render(<RetirementProjectionChart result={resultFor()} />);
-      expect(window.matchMedia).toHaveBeenCalledWith("(max-width: 639px)");
+      expect(window.matchMedia).toHaveBeenCalledWith("(max-width: 39.9375em)");
       expect(listeners).toHaveLength(1);
 
       listeners[0]();
-      expect(svg().querySelectorAll("path")).toHaveLength(3);
+      expect(svg().querySelectorAll("path")).toHaveLength(5);
       expect(svg().querySelectorAll("text.is-marker")).toHaveLength(1);
 
       unmount();

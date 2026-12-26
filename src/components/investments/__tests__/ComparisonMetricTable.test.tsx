@@ -64,6 +64,23 @@ describe("ComparisonMetricTable", () => {
     expect(screen.queryByText("(better)")).not.toBeInTheDocument();
   });
 
+  it("names no winner on a price multiple at or below zero, and still does on growth", () => {
+    renderTable([
+      { label: "P/E (TTM)", valueA: "-1118.24", valueB: "23.61", higherIsBetter: false },
+      { label: "P/B ratio", valueA: "-583.00", valueB: "-15.38", higherIsBetter: false },
+      { label: "PEG ratio", valueA: "0.73", valueB: "0.00", higherIsBetter: false },
+      { label: "EPS YoY", valueA: "-4.00%", valueB: "-12.00%", higherIsBetter: true },
+    ]);
+
+    expect(screen.getAllByText("(better)")).toHaveLength(1);
+    expect(screen.getByRole("row", { name: "EPS YoY -4.00% (better) -12.00%" })).toBeInTheDocument();
+  });
+
+  it("names each row by its metric", () => {
+    renderTable([{ label: "ROE", valueA: 22.1, valueB: 35.6, higherIsBetter: true }]);
+    expect(screen.getByRole("rowheader", { name: "ROE" })).toBeInTheDocument();
+  });
+
   it("does not declare a winner when a value is non-numeric", () => {
     renderTable([
       { label: "Recommendation", valueA: "Buy", valueB: "Hold", higherIsBetter: true },

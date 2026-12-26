@@ -158,10 +158,11 @@ export function ComparisonRadarChart({ data, symbolA, symbolB }: Props) {
         ref={svgRef}
         viewBox="0 0 320 320"
         className="w-full max-w-[320px]"
+        role="img"
         aria-label={`Radar comparison chart: ${symbolA} vs ${symbolB}`}
       />
       {/* Legend (HTML context, so inline style can use the tokens directly) */}
-      <div className="flex items-center text-sm" style={{ gap: "var(--c97-sp-3)" }}>
+      <div className="invest-own-colors flex items-center text-sm" style={{ gap: "var(--c97-sp-3)", paddingInline: "var(--c97-sp-1)" }}>
         <span className="flex items-center" style={{ gap: "var(--c97-sp-0)" }}>
           <span
             className="inline-block h-3 w-3"

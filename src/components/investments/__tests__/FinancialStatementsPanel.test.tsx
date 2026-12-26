@@ -54,9 +54,10 @@ describe("FinancialStatementsPanel", () => {
     sections.income_statement = { data: income };
     render(<FinancialStatementsPanel symbol="AAPL" />);
 
-    expect(table()).toHaveAccessibleName("income statement statement");
+    expect(table()).toHaveAccessibleName("Income statement");
     const headers = within(table()).getAllByRole("columnheader").map((h) => h.textContent);
     expect(headers).toEqual(["Metric", "2026-06", "2026-03", "2025-12"]);
+    expect(within(table()).getAllByRole("rowheader").map((h) => h.textContent)).toEqual(["Revenue", "Net income", "EPS"]);
 
     const revenue = rowCells("Revenue").map((c) => c.textContent);
     expect(revenue).toEqual(["Revenue", "94.93B", "1.25T", "—"]);
@@ -91,7 +92,7 @@ describe("FinancialStatementsPanel", () => {
     fireEvent.click(balance);
     expect(balance).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Income statement" })).toHaveAttribute("aria-pressed", "false");
-    expect(table()).toHaveAccessibleName("balance sheet statement");
+    expect(table()).toHaveAccessibleName("Balance sheet");
     expect(rowCells("Total assets").map((c) => c.textContent)).toEqual(["Total assets", "6.00B"]);
     expect(calls).toContainEqual(["AAPL", "balance_sheet"]);
   });
@@ -101,7 +102,7 @@ describe("FinancialStatementsPanel", () => {
     render(<FinancialStatementsPanel symbol="AAPL" />);
     fireEvent.click(screen.getByRole("button", { name: "Cash flow" }));
     fireEvent.click(screen.getByRole("button", { name: "Annual" }));
-    expect(table()).toHaveAccessibleName("cash flow statement");
+    expect(table()).toHaveAccessibleName("Cash flow");
     expect(rowCells("Free cash flow").map((c) => c.textContent)).toEqual(["Free cash flow", "25.00M"]);
   });
 

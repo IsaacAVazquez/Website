@@ -113,7 +113,7 @@ export function ResearchPosition({ position }: Props) {
             </span>
           </div>
           <div
-            className="h-2 w-full overflow-hidden bg-[var(--c97-panel)]"
+            className="invest-own-colors h-2 w-full overflow-hidden bg-[var(--c97-panel)]"
             role="img"
             aria-label={`Allocation ${alloc.toFixed(1)} percent of portfolio`}
           >

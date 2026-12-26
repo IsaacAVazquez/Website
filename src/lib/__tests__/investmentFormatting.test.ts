@@ -2,6 +2,7 @@ import {
   formatBalance,
   formatSignedCurrency,
   formatPercent,
+  hasBetterSide,
   isLowerBetterMetric,
   isPercentMetric,
   formatComparisonMetricValue,
@@ -82,6 +83,19 @@ describe("industry-comparison metric helpers", () => {
       expect(isPercentMetric(label)).toBe(percent);
     }
   );
+
+  it("names no better side for a price multiple at or below zero", () => {
+    expect(hasBetterSide("P/E (TTM)", -1118.24, 23.61)).toBe(false);
+    expect(hasBetterSide("P/S Ratio", 4, 0)).toBe(false);
+    expect(hasBetterSide("P/B ratio", -583, -15.38)).toBe(false);
+    expect(hasBetterSide("PEG ratio", 0, 0.73)).toBe(false);
+    expect(hasBetterSide("ROE", -160.99, 29.65)).toBe(false);
+    expect(hasBetterSide("ROE", 141.47, 29.65)).toBe(true);
+    expect(hasBetterSide("P/E (TTM)", 23.61, 31.2)).toBe(true);
+    // Growth and margins still have a better side below zero.
+    expect(hasBetterSide("EPS YoY", -4, -12)).toBe(true);
+    expect(hasBetterSide("Net Margin", -4, 12)).toBe(true);
+  });
 });
 
 describe("formatComparisonMetricValue", () => {

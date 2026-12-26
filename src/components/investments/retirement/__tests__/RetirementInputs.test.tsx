@@ -1,5 +1,5 @@
 import React from "react";
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RetirementInputs } from "../RetirementInputs";
 import { NumberField } from "../RetirementFields";
@@ -39,6 +39,8 @@ function field(label: string, index = 0) {
   const caption = screen.getAllByText(label, { selector: ".invest-retire-field-label" })[index];
   return caption.closest("label")!.querySelector("input, select") as HTMLInputElement;
 }
+
+const press = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 
 function type(label: string, value: string, index = 0) {
   const input = field(label, index);
@@ -96,6 +98,12 @@ describe("RetirementInputs", () => {
     expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
 
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    // The later presses of a quick run go back to Cancel.
+    fireEvent.click(screen.getByRole("button", { name: "Reset plan?" }), { detail: 2 });
+    screen.getByRole("button", { name: "Cancel" }).blur();
+    fireEvent.click(screen.getByRole("button", { name: "Reset plan?" }), { detail: 3 });
+    expect(controller.reset).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Reset plan?" }));
     expect(controller.reset).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole("button", { name: "Reset plan?" })).toBeNull();
@@ -151,6 +159,11 @@ describe("RetirementInputs", () => {
     plan.accounts.push({ id: "roth-1", type: "roth", balance: 100000, annualContribution: 6500, employerMatch: 3000 });
     render(<RetirementInputs controller={controllerFor(plan)} result={null} />);
     expect(screen.getByText("Total across 2 accounts: $150K")).toBeInTheDocument();
+    // Each account's button says which one it removes.
+    expect(screen.getAllByRole("button", { name: /^Remove account/ }).map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Remove account 1, Traditional",
+      "Remove account 2, Roth",
+    ]);
     expect(screen.getByText("Total contributions: $19.5K")).toBeInTheDocument();
   });
 
@@ -164,7 +177,7 @@ describe("RetirementInputs", () => {
     expect(screen.queryByRole("button", { name: /Use my portfolio balance/ })).toBeNull();
   });
 
-  it("edits, adds, and removes accounts by tax type", () => {
+  it("edits and adds accounts by tax type", () => {
     const controller = controllerFor();
     render(<RetirementInputs controller={controller} result={null} />);
 
@@ -182,10 +195,24 @@ describe("RetirementInputs", () => {
     type("Contribution growth", "3");
     expect(controller.updateAccount).toHaveBeenLastCalledWith("primary", { contributionGrowth: 0.03 });
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove account" }));
-    expect(controller.removeAccount).toHaveBeenCalledWith("primary");
-    fireEvent.click(screen.getByRole("button", { name: "Add account" }));
+    press("Add account");
     expect(controller.addAccount).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks before removing an account, and leaves focus on the add button", () => {
+    const controller = controllerFor();
+    render(<RetirementInputs controller={controller} result={null} />);
+
+    press("Remove account 1, Traditional");
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    press("Cancel");
+    expect(screen.getByRole("button", { name: "Remove account 1, Traditional" })).toHaveFocus();
+    expect(controller.removeAccount).not.toHaveBeenCalled();
+
+    press("Remove account 1, Traditional");
+    press("Confirm remove account 1, Traditional");
+    expect(controller.removeAccount).toHaveBeenCalledWith("primary");
+    expect(screen.getByRole("button", { name: "Add account" })).toHaveFocus();
   });
 
   it("summarises the allocation's return and checks that the weights add up", () => {
@@ -255,11 +282,17 @@ describe("RetirementInputs", () => {
     type("At age", "20", 1);
     expect(controller.updateLumpyExpense).toHaveBeenLastCalledWith("blank", { age: 35 });
 
-    fireEvent.click(screen.getByRole("button", { name: "Remove Wedding expense" }));
+    // Each removal asks first, then hands focus to the row after it or the add button.
+    press("Remove Wedding expense");
+    expect(controller.removeLumpyExpense).not.toHaveBeenCalled();
+    press("Confirm remove Wedding expense");
     expect(controller.removeLumpyExpense).toHaveBeenCalledWith("wed");
-    fireEvent.click(screen.getByRole("button", { name: "Remove this expense" }));
-    expect(controller.removeLumpyExpense).toHaveBeenCalledWith("blank");
-    fireEvent.click(screen.getByRole("button", { name: "Add expense" }));
+    expect(screen.getAllByLabelText("Expense label")[1]).toHaveFocus();
+    press("Remove this expense");
+    press("Confirm remove this expense");
+    expect(controller.removeLumpyExpense).toHaveBeenLastCalledWith("blank");
+    expect(screen.getByRole("button", { name: "Add expense" })).toHaveFocus();
+    press("Add expense");
     expect(controller.addLumpyExpense).toHaveBeenCalledTimes(1);
   });
 
@@ -280,14 +313,27 @@ describe("RetirementInputs", () => {
     type("On-track threshold", "90");
     expect(controller.updateAssumptions).toHaveBeenLastCalledWith({ successThreshold: 0.9 });
 
-    // The select and the assumptions record under the form print one name.
-    expect(screen.getByRole("option", { name: "Dynamic guardrails (Guyton-Klinger)" })).toBeInTheDocument();
-
     const { taxRates } = createDefaultPlan().assumptions;
     type("Tax on traditional withdrawals", "22");
     expect(controller.updateAssumptions).toHaveBeenLastCalledWith({ taxRates: { ...taxRates, traditional: 0.22 } });
     type("Tax on taxable withdrawals", "15");
     expect(controller.updateAssumptions).toHaveBeenLastCalledWith({ taxRates: { ...taxRates, taxable: 0.15 } });
+  });
+
+  // A phone at 320px has room for eleven characters of an account type and
+  // eighteen of a strategy at the 16px a field takes there.
+  it("keeps the dropdown names short, and says the rest beside them", () => {
+    const plan = createDefaultPlan();
+    plan.assumptions.withdrawalStrategy = "guardrails";
+    render(<RetirementInputs controller={controllerFor(plan)} result={null} />);
+    const names = (select: HTMLElement) => within(select).getAllByRole("option").map((option) => option.textContent);
+
+    expect(names(field("Type"))).toEqual(["Taxable", "Traditional", "Roth", "HSA"]);
+    expect(screen.getByText(/traditional 401k or IRA, and Taxable is for a brokerage account/)).toBeInTheDocument();
+
+    const strategy = screen.getByRole("combobox", { name: "Withdrawal strategy" });
+    expect(names(strategy)).toEqual(["Fixed real", "Dynamic guardrails", "Fixed % of balance"]);
+    expect(strategy).toHaveAccessibleDescription("Guyton-Klinger");
   });
 
   it("says the withdrawal rate also sets the spend under fixed percent", () => {

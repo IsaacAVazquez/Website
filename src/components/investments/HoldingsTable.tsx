@@ -3,6 +3,7 @@
 import { Check, Pencil, Search, Trash2, X } from "lucide-react";
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useStockData } from "@/hooks/useStockData";
+import { isSecondPress } from "@/lib/doublePress";
 import { escapeCsvValue } from "@/lib/utils";
 import { downloadFile } from "@/lib/downloadFile";
 import {
@@ -30,7 +31,7 @@ interface Props {
 // The stylesheet hides .col-trend in print and at 1500px and under, and the
 // sparkline is all a row reads from the per-symbol snapshot, so a row only
 // downloads it where the column shows. Keep this in step with that rule.
-const TREND_COLUMN_QUERY = "screen and (min-width: 1501px)";
+const TREND_COLUMN_QUERY = "screen and (min-width: 93.8125em)";
 
 function subscribeToTrendColumn(onChange: () => void) {
   const query = window.matchMedia(TREND_COLUMN_QUERY);
@@ -63,7 +64,8 @@ interface RowProps {
 }
 
 function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch }: RowProps) {
-  const [editing, setEditing] = useState(false);
+  // What the fields held when Edit was pressed, and null while the row isn't being edited.
+  const [opened, setOpened] = useState<{ shares: string; cost: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   // Focus follows the remove confirmation so a keyboard user is not dropped
   // to the top of the page when the buttons swap out.
@@ -74,8 +76,8 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
   useEffect(() => {
     if (confirmDelete) cancelRef.current?.focus();
   }, [confirmDelete]);
-  const [editShares, setEditShares] = useState(String(holding.shares));
-  const [editCost, setEditCost] = useState(String(holding.averageCost));
+  const [editShares, setEditShares] = useState("");
+  const [editCost, setEditCost] = useState("");
   const [editError, setEditError] = useState<{ field: "shares" | "cost"; message: string } | null>(null);
   const editErrorId = `edit-error-${holding.symbol}`;
 
@@ -88,11 +90,18 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
   const dayPositive = holding.dayChangePercent >= 0;
   const plPositive = holding.gainLoss >= 0;
   const allocPct = holding.allocationPercent ?? 0;
-  const allocBarWidth = Math.min(100, allocPct * 4);
+
+  function openEditor() {
+    const shares = String(holding.shares);
+    const cost = String(holding.averageCost);
+    setEditShares(shares);
+    setEditCost(cost);
+    setOpened({ shares, cost });
+  }
 
   function closeEditor() {
     setEditError(null);
-    setEditing(false);
+    setOpened(null);
     setTimeout(() => editRef.current?.focus(), 0);
   }
 
@@ -108,13 +117,11 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
       setEditError({ field: "cost", message: "Average cost must be a positive number." });
       return;
     }
-    onUpdate(holding.symbol, { shares, averageCost: cost });
-    closeEditor();
-  }
-
-  function handleCancelEdit() {
-    setEditShares(String(holding.shares));
-    setEditCost(String(holding.averageCost));
+    // Only what was typed, so an edit from another tab keeps the other figure.
+    onUpdate(holding.symbol, {
+      ...(editShares !== opened?.shares && { shares }),
+      ...(editCost !== opened?.cost && { averageCost: cost }),
+    });
     closeEditor();
   }
 
@@ -124,11 +131,11 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
       handleSave();
     } else if (e.key === "Escape") {
       e.preventDefault();
-      handleCancelEdit();
+      closeEditor();
     }
   }
 
-  if (editing) {
+  if (opened) {
     return (
       <tr>
         <td colSpan={8} style={{ paddingBlock: "var(--c97-sp-2)" }}>
@@ -177,15 +184,13 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 className="invest-ghost is-primary"
                 onClick={handleSave}
               >
-                <Check size={14} aria-hidden="true" />
                 Save
               </button>
               <button
                 type="button"
                 className="invest-ghost"
-                onClick={handleCancelEdit}
+                onClick={closeEditor}
               >
-                <X size={14} aria-hidden="true" />
                 Cancel
               </button>
             </div>
@@ -202,7 +207,7 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
 
   return (
     <tr>
-      <td>
+      <th scope="row">
         <div className={styles.tick}>
           <span className={styles.tickBar} style={{ background: color }} aria-hidden="true" />
           <div>
@@ -212,7 +217,7 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
             </div>
           </div>
         </div>
-      </td>
+      </th>
       <td className="num">
         <div>{formatCurrency(holding.currentPrice)}</div>
         {holding.priceSource !== "live" ? (
@@ -257,7 +262,7 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
           <div className="invest-alloc-track">
             <div
               className="invest-alloc-fill"
-              style={{ width: `${allocBarWidth}%`, background: color }}
+              style={{ width: `${allocPct}%`, background: color }}
             />
           </div>
           <span className="invest-alloc-pct">{allocPct.toFixed(1)}%</span>
@@ -289,7 +294,12 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 type="button"
                 className="invest-ghost is-primary"
                 aria-label="Confirm remove holding"
-                onClick={() => {
+                onClick={(event) => {
+                  // A quick run of presses on Remove ends here, and Safari has moved focus by then.
+                  if (isSecondPress(event)) {
+                    cancelRef.current?.focus();
+                    return;
+                  }
                   onRemove(holding.symbol);
                   setConfirmDelete(false);
                 }}
@@ -324,7 +334,7 @@ function HoldingRow({ holding, color, showTrend, onUpdate, onRemove, onResearch 
                 type="button"
                 className="invest-ghost"
                 ref={editRef}
-                onClick={() => setEditing(true)}
+                onClick={openEditor}
                 aria-label={`Edit ${holding.symbol}`}
                 title={`Edit ${holding.symbol}`}
               >
@@ -449,14 +459,14 @@ export function HoldingsTable({ holdings, onUpdate, onRemove, onResearch, portfo
         <table className="invest-holdings">
           <thead>
             <tr>
-              <th>Asset</th>
-              <th className="num">Price</th>
-              <th className="num">Day</th>
-              <th className="col-trend">Trend (30d)</th>
-              <th className="num">Holdings</th>
-              <th>Allocation</th>
-              <th className="num">P/L</th>
-              <th><span className="sr-only">Row actions</span></th>
+              <th scope="col">Asset</th>
+              <th scope="col" className="num">Price</th>
+              <th scope="col" className="num">Day</th>
+              <th scope="col" className="col-trend">Trend (30d)</th>
+              <th scope="col" className="num">Holdings</th>
+              <th scope="col">Allocation</th>
+              <th scope="col" className="num">P/L</th>
+              <th scope="col"><span className="sr-only">Row actions</span></th>
             </tr>
           </thead>
           <tbody>

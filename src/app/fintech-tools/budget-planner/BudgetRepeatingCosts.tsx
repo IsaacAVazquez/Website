@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import type { BudgetMonth } from "@/types/budget";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { formatDollars } from "@/lib/utils";
 
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
     amount: number;
     day: number;
     note: string;
-  }) => void;
+  }) => string | undefined;
   onRemove: (id: string) => void;
   onRecord: () => void;
 }
@@ -30,7 +31,12 @@ export function BudgetRepeatingCosts({
   const [amount, setAmount] = useState("");
   const [day, setDay] = useState("1");
   const [note, setNote] = useState("");
+  const nameRef = useRef<HTMLInputElement>(null);
   const bills = month.recurringExpenses ?? [];
+  // Dropped with its month and checked against the list, so "Added" is never left standing in another month or once that bill is gone.
+  const [last, setLast] = useState<{ monthKey: string; id?: string; added: boolean; text: string }>();
+  if (last && last.monthKey !== month.monthKey) setLast(undefined);
+  const message = last && bills.some((bill) => bill.id === last.id) === last.added ? last : undefined;
   const categoryId = month.categories.some((c) => c.id === category)
     ? category
     : (month.categories[0]?.id ?? "");
@@ -42,7 +48,8 @@ export function BudgetRepeatingCosts({
     event.preventDefault();
     if (!categoryId || !Number.isFinite(Number(amount)) || Number(amount) <= 0)
       return;
-    onAdd({ categoryId, amount: Number(amount), day: Number(day), note });
+    const id = onAdd({ categoryId, amount: Number(amount), day: Number(day), note });
+    setLast({ monthKey: month.monthKey, id, added: true, text: `Added ${note.trim() || "Monthly bill"}.` });
     setAmount("");
     setNote("");
   }
@@ -55,11 +62,12 @@ export function BudgetRepeatingCosts({
           bills into an empty month. Categories checked for carry forward also
           bring their unused balance.
         </p>
+        {/* aria-disabled and not disabled, since a copy switches it off and the button would drop its focus. */}
         <button
           type="button"
           className="bp-link"
-          disabled={!canCopyPrevious}
-          onClick={onCopy}
+          aria-disabled={!canCopyPrevious || undefined}
+          onClick={canCopyPrevious ? onCopy : undefined}
         >
           Copy previous month’s plan
         </button>
@@ -77,10 +85,12 @@ export function BudgetRepeatingCosts({
           <label>
             Bill name
             <input
+              ref={nameRef}
               className="bp-field"
               value={note}
               maxLength={140}
               required
+              placeholder="Rent"
               onChange={(e) => setNote(e.target.value)}
             />
           </label>
@@ -106,6 +116,7 @@ export function BudgetRepeatingCosts({
               min="0.01"
               step="0.01"
               required
+              placeholder="1200"
               value={amount}
               onChange={(e) => setAmount(e.target.value)}
             />
@@ -126,12 +137,14 @@ export function BudgetRepeatingCosts({
             Save recurring bill
           </button>
         </form>
+        {/* Keyed to the bill, so two bills with one name are each read out. */}
+        <p role="status" className="c97-status bp-repeat-status">{message ? <span key={message.id}>{message.text}</span> : null}</p>
         {bills.length === 0 ? (
           <p>No recurring bills saved for this plan.</p>
         ) : (
           <ul className="bp-repeat-list">
             {bills.map((bill) => (
-              <li key={bill.id}>
+              <li key={`${month.monthKey}-${bill.id}`}>
                 <span>
                   {bill.note || "Monthly bill"} · {formatDollars(bill.amount)} ·
                   day {bill.day}
@@ -139,23 +152,26 @@ export function BudgetRepeatingCosts({
                     ? " · recorded"
                     : " · not recorded yet"}
                 </span>
-                <button
+                <ConfirmRemove
+                  name={`recurring bill ${bill.note}`}
+                  keepLabel="Cancel"
                   className="bp-link"
-                  type="button"
-                  aria-label={`Remove recurring bill ${bill.note}`}
-                  onClick={() => onRemove(bill.id)}
-                >
-                  Remove
-                </button>
+                  emptyFocusRef={nameRef}
+                  onConfirm={() => {
+                    onRemove(bill.id);
+                    setLast({ monthKey: month.monthKey, id: bill.id, added: false, text: `Removed ${bill.note || "Monthly bill"}.` });
+                  }}
+                />
               </li>
             ))}
           </ul>
         )}
+        {/* aria-disabled for the same reason, since recording the last bill switches it off. */}
         <button
           className="bp-link"
           type="button"
-          disabled={remaining.length === 0}
-          onClick={onRecord}
+          aria-disabled={remaining.length === 0 || undefined}
+          onClick={remaining.length > 0 ? onRecord : undefined}
         >
           Record this month’s bills
           {remaining.length > 0 ? ` (${remaining.length})` : ""}

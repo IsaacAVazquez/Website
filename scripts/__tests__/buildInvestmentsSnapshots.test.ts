@@ -4,7 +4,8 @@
 import os from "os";
 import path from "path";
 import { promises as fs } from "fs";
-import { sanitizeExistingSnapshot } from "../buildInvestmentsSnapshots";
+import { pricesFileOf, sanitizeExistingSnapshot } from "../buildInvestmentsSnapshots";
+import type { InvestmentPricesFile } from "../../src/lib/investmentsClientData";
 import type { InvestmentSnapshot } from "../../src/types/investment";
 
 const BUILT_AT = "2026-10-20T14:00:00.000Z";
@@ -22,6 +23,7 @@ const prior: InvestmentSnapshot = {
   sections: {
     price: [{ date: "2026-10-20", open: 9, high: 10, low: 8, close: 9, volume: 90 }],
     fundamentals: { ttmPe: 25 },
+    info: { shortName: "Apple Inc.", sector: "Technology", website: "https://www.apple.com" },
   },
 };
 
@@ -70,6 +72,12 @@ describe("sanitizeExistingSnapshot", () => {
     expect(result.sections.fundamentals).toEqual({ ttmPe: 25 });
     expect(result.freshness?.snapshotBuiltAt).toBe(BUILT_AT);
     expect(result.lastUpdated).toBe(BUILT_AT);
+    expect(JSON.parse(await fs.readFile(path.join(publicDir, "AAPL", "prices.json"), "utf8"))).toEqual({
+      shortName: "Apple Inc.",
+      sector: "Technology",
+      dates: ["2026-10-21", "2026-10-22"],
+      closes: [10, 10],
+    });
   });
 
   it("keeps the saved price when the bulk price is older than the age rule allows", async () => {
@@ -94,5 +102,30 @@ describe("sanitizeExistingSnapshot", () => {
     await expect(
       sanitizeExistingSnapshot("MSFT", ASSESSED_AT, rawDir, publicDir)
     ).rejects.toThrow("Missing retained snapshot for stale symbol MSFT");
+  });
+});
+
+// Before You Buy reads prices.json and the research panels read snapshot.json. A refresh that ran without
+// the prices.json step can leave the snapshot a few days ahead, so this compares the dates both files
+// hold. If it fails, `npx tsx scripts/buildInvestmentsSnapshots.ts` writes the price files again from the
+// committed snapshots, with no network.
+describe("the committed prices.json files", () => {
+  const publicDir = path.join(process.cwd(), "public", "data", "investments");
+  const readFile = async (...parts: string[]) =>
+    JSON.parse(await fs.readFile(path.join(publicDir, ...parts), "utf8"));
+
+  it("agree with the snapshot beside them for every symbol", async () => {
+    const { symbols } = (await readFile("index.json")) as { symbols: string[] };
+    expect(symbols.length).toBeGreaterThan(100);
+    for (const symbol of symbols) {
+      const { dates, closes, ...about } = (await readFile(symbol, "prices.json")) as InvestmentPricesFile;
+      const source = pricesFileOf(await readFile(symbol, "snapshot.json"));
+      const sourceClose = new Map(source.dates.map((date, i) => [date, source.closes[i]]));
+      const shared = dates.map((date, i) => ({ date, close: closes[i] })).filter(({ date }) => sourceClose.has(date));
+      expect({ symbol, ...about }).toEqual({ symbol, shortName: source.shortName, sector: source.sector });
+      expect({ symbol, wrong: shared.filter(({ date, close }) => sourceClose.get(date) !== close) }).toEqual({ symbol, wrong: [] });
+      expect(shared.length).toBeGreaterThan(dates.length * 0.9);
+      expect(closes).toHaveLength(dates.length);
+    }
   });
 });

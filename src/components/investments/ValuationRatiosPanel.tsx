@@ -5,6 +5,7 @@ import { TerminalPanel } from "./TerminalPanel";
 import { useStockData } from "@/hooks/useStockData";
 import {
   formatComparisonMetricValue,
+  hasBetterSide,
   isLowerBetterMetric,
 } from "@/lib/investmentFormatting";
 import type { BetaData, Fundamentals, IndustryData, WaccData } from "@/types/investment";
@@ -30,13 +31,13 @@ function CompareRow({ label, value, industryAvg }: { label: string; value: numbe
   const isEqual = hasComparison && value === industryAvg;
   // Favorable side depends on the metric: below-average P/E reads cheap, but
   // below-average ROE or margin is a weakness.
-  const favorable = hasComparison && !isEqual
+  const favorable = hasComparison && !isEqual && hasBetterSide(label, value, industryAvg)
     ? isLowerBetterMetric(label)
       ? !isAbove
       : value > industryAvg
     : null;
   return (
-    <div className="flex items-center border-b border-[var(--c97-rule)] last:border-0" style={{ gap: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}>
+    <div className="flex flex-wrap items-center border-b border-[var(--c97-rule)] last:border-0" style={{ gap: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}>
       <span className="text-sm text-[var(--c97-ink-2)] flex-1">{label}</span>
       <div className="flex items-center shrink-0" style={{ gap: "var(--c97-sp-2)" }}>
         <div className="text-right">

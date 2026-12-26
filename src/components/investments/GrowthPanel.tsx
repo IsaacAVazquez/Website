@@ -46,7 +46,8 @@ function GrowthChart({ data }: { data: { label: string; growth: number }[] }) {
     if (!svgRef.current || data.length === 0) return;
 
     const margin = { top: 10, right: 20, bottom: 60, left: 50 };
-    const width = svgRef.current.parentElement?.clientWidth ?? 400;
+    // The svg's own width, since its parent's takes in the panel's padding.
+    const width = svgRef.current.getBoundingClientRect().width;
     const height = 200;
     const innerW = width - margin.left - margin.right;
     const innerH = height - margin.top - margin.bottom;
@@ -54,6 +55,8 @@ function GrowthChart({ data }: { data: { label: string; growth: number }[] }) {
     select(svgRef.current).selectAll("*").remove();
 
     const svg = select(svgRef.current)
+      // With a viewBox the drawing scales to the sheet in print, which never remeasures it.
+      .attr("viewBox", `0 0 ${width} ${height}`)
       .attr("width", width)
       .attr("height", height)
       .attr("role", "img")
@@ -118,7 +121,7 @@ function GrowthChart({ data }: { data: { label: string; growth: number }[] }) {
       .attr("stroke-dasharray", "3,3");
   }, [data]);
 
-  return <svg ref={svgRef} className="w-full" />;
+  return <svg ref={svgRef} className="w-full overflow-visible print:h-auto" />;
 }
 
 export function GrowthPanel({ symbol }: Props) {

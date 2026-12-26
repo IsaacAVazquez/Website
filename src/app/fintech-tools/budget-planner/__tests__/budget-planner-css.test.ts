@@ -17,12 +17,12 @@ describe("budget-planner.css: ledger and month bar", () => {
   });
 
   it("wraps a long unbroken note", () => {
-    expect(css).toMatch(/\.bp-register td\[data-label="Note"\]\s*\{[^}]*overflow-wrap:\s*anywhere;/);
+    expect(css).toMatch(/^\.bp-register \[data-label="Note"\]\s*\{[^}]*overflow-wrap:\s*anywhere;/m);
   });
 
   it("puts the month bar on one row only from 1280px, where the summary has its full width", () => {
-    expect(css).toMatch(/@media screen and \(min-width: 1280px\)\s*\{\s*\.bp-month\s*\{/);
-    expect(css).not.toMatch(/@media screen and \(min-width: 1024px\)/);
+    expect(css).toMatch(/@media screen and \(min-width: 80em\)\s*\{\s*\.bp-month\s*\{/);
+    expect(css).not.toMatch(/@media screen and \(min-width: 64em\)/);
   });
 
   it("keeps a summary figure on one line, minus sign included", () => {

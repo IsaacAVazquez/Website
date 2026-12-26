@@ -91,6 +91,153 @@ describe("MetricTooltip", () => {
   });
 });
 
+describe("MetricTooltip bubble", () => {
+  it("stays open while the pointer rests on it, and closes when the pointer leaves it", async () => {
+    render(<MetricTooltip term="Market Cap" />);
+    const trigger = screen.getByRole("button", { name: "What is Market Cap?" });
+    fireEvent.mouseEnter(trigger);
+    const bubble = await screen.findByRole("tooltip");
+    await waitFor(() => expect(bubble).toHaveStyle({ opacity: "1" }));
+
+    // The pointer goes straight from one to the other.
+    fireEvent.mouseLeave(trigger, { relatedTarget: bubble });
+    expect(screen.getByRole("tooltip")).toBe(bubble);
+    expect(bubble).toHaveStyle({ opacity: "1" });
+
+    fireEvent.mouseLeave(bubble);
+    await waitFor(() => expect(screen.queryByRole("tooltip")).not.toBeInTheDocument());
+  });
+
+  it("waits for a pointer that crosses the page on its way to the bubble, and not for one on another term", () => {
+    jest.useFakeTimers();
+    render(
+      <>
+        <MetricTooltip term="Market Cap" />
+        <MetricTooltip term="Beta (5Y)" />
+      </>
+    );
+    const cap = screen.getByRole("button", { name: "What is Market Cap?" });
+    fireEvent.mouseEnter(cap);
+    const bubble = screen.getByRole("tooltip");
+    fireEvent.mouseLeave(cap);
+    act(() => jest.advanceTimersByTime(100));
+    fireEvent.mouseEnter(bubble);
+    act(() => jest.advanceTimersByTime(1000));
+    expect(screen.getByRole("tooltip")).toBe(bubble);
+
+    fireEvent.mouseLeave(bubble);
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Beta (5Y)?" }));
+    expect(screen.getByRole("tooltip")).toHaveTextContent(/^5-year beta/);
+    jest.useRealTimers();
+  });
+
+  it("keeps a press on the bubble from moving focus or reaching the row around the trigger", async () => {
+    const onRowClick = jest.fn();
+    render(
+      <div onClick={onRowClick}>
+        <MetricTooltip term="Market Cap" />
+      </div>
+    );
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Market Cap?" }));
+    const bubble = await screen.findByRole("tooltip");
+
+    // fireEvent returns false when the default action, which moves focus, was prevented.
+    expect(fireEvent.mouseDown(bubble)).toBe(false);
+    fireEvent.click(bubble);
+    expect(onRowClick).not.toHaveBeenCalled();
+  });
+
+  it("closes a hovered bubble on Escape wherever focus is, before a dialog behind it hears the key", async () => {
+    // A modal listens on the window, the way useModal does.
+    const onEscape = jest.fn();
+    window.addEventListener("keydown", onEscape);
+    try {
+      render(<MetricTooltip term="Market Cap" />);
+      fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Market Cap?" }));
+      expect(await screen.findByRole("tooltip")).toBeInTheDocument();
+      expect(document.body).toHaveFocus();
+
+      fireEvent.keyDown(document.body, { key: "Escape" });
+      expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+      expect(onEscape).not.toHaveBeenCalled();
+
+      fireEvent.keyDown(document.body, { key: "Escape" });
+      expect(onEscape).toHaveBeenCalledTimes(1);
+    } finally {
+      window.removeEventListener("keydown", onEscape);
+    }
+  });
+
+  it("stays closed when Escape takes it out from under a resting pointer", async () => {
+    render(<MetricTooltip term="Market Cap" />);
+    const trigger = screen.getByRole("button", { name: "What is Market Cap?" });
+    fireEvent.mouseEnter(trigger);
+    const bubble = await screen.findByRole("tooltip");
+    // jsdom has no pointer, so the bubble is told it is under one.
+    jest.spyOn(bubble, "matches").mockImplementation((selector) => selector === ":hover");
+    fireEvent.keyDown(document.body, { key: "Escape" });
+
+    // The browser reports the pointer entering what the bubble covered.
+    fireEvent.mouseEnter(trigger);
+    expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
+
+    fireEvent.mouseLeave(trigger);
+    fireEvent.mouseMove(document.body);
+    fireEvent.mouseEnter(trigger);
+    expect(await screen.findByRole("tooltip")).toBeInTheDocument();
+  });
+});
+
+describe("MetricTooltip placement", () => {
+  beforeEach(() => {
+    jest.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(208);
+    jest.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(100);
+    jest.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1024);
+  });
+  afterEach(() => jest.restoreAllMocks());
+
+  // The pointer can rest on the bubble, so a term under it could not be reached.
+  const box = (left: number, top: number) =>
+    ({ left, right: left + 80, width: 80, top, bottom: top + 14, height: 14 }) as DOMRect;
+  const above = box(300, 230);
+  const below = box(300, 330);
+  const beside = box(420, 300);
+
+  it.each([
+    { side: "above", others: [], at: { left: "236px", top: "192px" } },
+    { side: "below", others: [above], at: { left: "236px", top: "322px" } },
+    { side: "to the right", others: [above, below], at: { left: "388px", top: "297px" } },
+    { side: "to the left", others: [above, below, beside], at: { left: "84px", top: "297px" } },
+  ])("opens $side when that is the first side with no other term under it", async ({ others, at }) => {
+    render(
+      <>
+        <MetricTooltip term="Market Cap" />
+        {others.map((_, index) => (
+          <MetricTooltip key={index} term={`Term ${index}`} definition="Another term." />
+        ))}
+      </>
+    );
+    screen.getAllByRole("button").forEach((trigger, index) => {
+      jest.spyOn(trigger, "getBoundingClientRect").mockReturnValue([box(300, 300), ...others][index]);
+    });
+
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Market Cap?" }));
+    const bubble = await screen.findByRole("tooltip");
+    await waitFor(() => expect(bubble).toHaveStyle({ opacity: "1" }));
+    expect(bubble).toHaveStyle(at);
+  });
+
+  it("leaves the screen with a term that has scrolled off it", async () => {
+    render(<MetricTooltip term="Market Cap" />);
+    const trigger = screen.getByRole("button", { name: "What is Market Cap?" });
+    jest.spyOn(trigger, "getBoundingClientRect").mockReturnValue(box(300, -200));
+    fireEvent.mouseEnter(trigger);
+    const bubble = await screen.findByRole("tooltip");
+    await waitFor(() => expect(bubble).toHaveStyle({ opacity: "1" }));
+    expect(bubble).toHaveStyle({ left: "236px", top: "-178px" });
+  });
+});
+
 describe("MetricTooltip text trigger", () => {
   it("reveals the definition on hover over the label itself, with no icon", async () => {
     render(
@@ -144,6 +291,28 @@ describe("MetricTooltip token scope", () => {
     // The bubble sits outside the scope's own subtree, which is why the class has to travel with it.
     expect(bubble.closest("[data-tooltip-scope]")).toBeNull();
     expect(portalled).toHaveAttribute("data-c97-surface", "paper");
+  });
+
+  it("measures the bubble with that class on, since the route's type decides how tall it is", async () => {
+    const height = jest.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockImplementation(function (this: HTMLElement) {
+      return this.parentElement?.classList.contains("ffb-scope") ? 100 : 60;
+    });
+    try {
+      render(
+        <div data-tooltip-scope="ffb-scope">
+          <MetricTooltip term="Market ADP" definition="Where the market drafts him." />
+        </div>
+      );
+      const trigger = screen.getByRole("button", { name: "What is Market ADP?" });
+      jest.spyOn(trigger, "getBoundingClientRect").mockReturnValue({ top: 300, bottom: 320, left: 100, width: 40 } as DOMRect);
+
+      fireEvent.focus(trigger);
+
+      // 300 less the 100px bubble and the 8px gap, so it ends above its own term.
+      await waitFor(() => expect(screen.getByRole("tooltip")).toHaveStyle({ top: "192px" }));
+    } finally {
+      height.mockRestore();
+    }
   });
 
   it("adds no class when nothing above the trigger names a scope, so an Investments tooltip is unchanged", async () => {

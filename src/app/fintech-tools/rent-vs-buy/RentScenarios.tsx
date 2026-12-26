@@ -2,7 +2,10 @@
 
 import { useRef, useState } from "react";
 import { prefixedId } from "@/lib/utils";
+import { StorageNotice } from "@/components/StorageNotice";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
 import { useBrowserRecord } from "@/hooks/useBrowserRecord";
+import { useStatusLine } from "@/hooks/useStatusLine";
 import {
   RENT_SCENARIOS_KEY,
   parseRentScenarios,
@@ -14,16 +17,6 @@ import type { RentVsBuyInput } from "@/lib/rentVsBuy/types";
 import { formatCurrency } from "@/lib/retirement/format";
 import "@/components/project-workflows.css";
 
-/**
- * A removed row takes its focused button with it, so focus moves to the next
- * item's first control, the previous item's at the end, or the fallback once
- * the list is empty.
- */
-function focusNeighbour(item: Element | null, fallback: HTMLElement | null) {
-  const sibling = item?.nextElementSibling ?? item?.previousElementSibling;
-  (sibling?.querySelector<HTMLElement>("input:not(:disabled), button:not(:disabled)") ?? fallback)?.focus();
-}
-
 export function RentScenarios({
   input,
   onLoad,
@@ -34,7 +27,7 @@ export function RentScenarios({
   const store = useBrowserRecord(RENT_SCENARIOS_KEY, parseRentScenarios);
   const [name, setName] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useStatusLine();
   const nameRef = useRef<HTMLInputElement>(null);
   const compared = store.value
     .filter((item) => selected.includes(item.id))
@@ -61,7 +54,7 @@ export function RentScenarios({
     });
     setMessage(
       saved
-        ? `Saved ${name.trim()}.`
+        ? `Added ${name.trim()}.`
         : "Remove a scenario before saving another. The limit is 20.",
     );
     if (saved) setName("");
@@ -88,20 +81,21 @@ export function RentScenarios({
             className="c97-field"
             required
             maxLength={80}
+            placeholder="Oakland duplex"
             value={name}
             onChange={(event) => setName(event.target.value)}
           />
         </label>
-        <button
-          className="c97-btn"
-          type="submit"
-          disabled={store.value.length >= 20}
-        >
+        <button className="c97-btn" type="submit">
           Save current scenario
         </button>
       </form>
       {/* Under the Save button, so a save, load, or remove is confirmed where it happened. */}
       <p role="status">{message}</p>
+      <StorageNotice status={store.status}>
+        Browser storage is unavailable. These scenarios last only while this
+        tab is open.
+      </StorageNotice>
       {!store.value.length && <p>No saved scenarios yet.</p>}
       <ul className="project-workflow-list">
         {store.value.map((item) => (
@@ -132,14 +126,13 @@ export function RentScenarios({
               >
                 Load {item.name}
               </button>
-              <button
+              <ConfirmRemove
+                name={item.name}
+                printName
+                keepLabel="Cancel"
                 className="c97-btn-ghost"
-                type="button"
-                onClick={(event) => {
-                  focusNeighbour(
-                    event.currentTarget.closest("li"),
-                    nameRef.current,
-                  );
+                emptyFocusRef={nameRef}
+                onConfirm={() => {
                   store.update((latest) =>
                     latest.filter((row) => row.id !== item.id),
                   );
@@ -148,9 +141,7 @@ export function RentScenarios({
                   );
                   setMessage(`Removed ${item.name}.`);
                 }}
-              >
-                Remove {item.name}
-              </button>
+              />
             </div>
           </li>
         ))}
@@ -246,12 +237,6 @@ export function RentScenarios({
           </tbody>
         </table>
       </div>
-      {store.status === "memory-only" && (
-        <p role="status">
-          Browser storage is unavailable. These scenarios last only while this
-          tab is open.
-        </p>
-      )}
     </details>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { Plus, X } from "lucide-react";
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { ModernButton } from "@/components/ui/ModernButton";
 import { toLocalDateKey } from "@/lib/date-formatters";
 import { isValidSymbol } from "@/lib/investmentSymbol";
@@ -38,67 +39,62 @@ export function AddStockForm({ onAdd }: Props) {
   const [date, setDate] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [errorField, setErrorField] = useState<"symbol" | "shares" | "cost" | null>(null);
-  const [indexEntries, setIndexEntries] = useState<InvestmentIndexEntry[]>([]);
-  const [indexError, setIndexError] = useState(false);
+  // The ticker list, which is empty while it loads and null when it didn't load.
+  const [indexEntries, setIndexEntries] = useState<InvestmentIndexEntry[] | null>([]);
   // Closing the form unmounts it, so focus goes back to the toggle.
   const toggleRef = useRef<HTMLButtonElement>(null);
 
-  const supportedSymbols = useMemo(
-    () => new Set(indexEntries.map((entry) => entry.symbol)),
-    [indexEntries]
+  const loadIndex = useCallback(
+    () =>
+      getClientInvestmentsIndex()
+        .then((index) => index.entries ?? [], () => null)
+        .then((entries) => {
+          setIndexEntries(entries);
+          return entries;
+        }),
+    []
   );
 
   useEffect(() => {
-    let active = true;
-
-    getClientInvestmentsIndex()
-      .then((index) => {
-        if (!active) return;
-        setIndexEntries(index.entries ?? []);
-        setIndexError(false);
-      })
-      .catch(() => {
-        if (!active) return;
-        setIndexEntries([]);
-        setIndexError(true);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+    void loadIndex();
+  }, [loadIndex]);
 
   function clearError() {
     setError(null);
     setErrorField(null);
   }
 
-  function close() {
+  function close(waited = false) {
     clearError();
-    setOpen(false);
-    setTimeout(() => toggleRef.current?.focus(), 0);
+    flushSync(() => setOpen(false));
+    // A slow ticker list can finish after the visitor has moved on, and then focus and the page stay where
+    // they put them. In Safari a press leaves focus on something around the button and not on the body.
+    if (document.activeElement?.contains(toggleRef.current)) toggleRef.current?.focus({ preventScroll: waited });
   }
 
-  function validate(): { field: "symbol" | "shares" | "cost"; message: string } | null {
+  function validate(
+    entries: InvestmentIndexEntry[] | null,
+    { symbol, shares, cost }: Record<"symbol" | "shares" | "cost", string>
+  ): { field: "symbol" | "shares" | "cost"; message: string } | null {
     const sym = symbol.trim().toUpperCase();
     if (!sym) return { field: "symbol", message: "Symbol is required." };
     if (!isValidSymbol(sym)) return { field: "symbol", message: "Invalid symbol format (e.g. AAPL, BRK-B)." };
-    if (indexError) {
+    if (!entries) {
       return {
         field: "symbol",
         message: "Ticker coverage could not be checked. Try again in a moment.",
       };
     }
-    if (supportedSymbols.size === 0) {
+    if (entries.length === 0) {
       return {
         field: "symbol",
         message: "Ticker coverage is still loading. Try again in a moment.",
       };
     }
-    if (!supportedSymbols.has(sym)) {
+    if (!entries.some((entry) => entry.symbol === sym)) {
       return {
         field: "symbol",
-        message: `${sym} wasn't added, since it isn't one of the ${supportedSymbols.size} tickers this tracker covers. The Symbol box suggests them as you type.`,
+        message: `${sym} wasn't added, since it isn't one of the ${entries.length} tickers this tracker covers. The Symbol box suggests them as you type.`,
       };
     }
     const sh = parseFloat(shares);
@@ -108,23 +104,37 @@ export function AddStockForm({ onAdd }: Props) {
     return null;
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const err = validate();
+    const form = e.currentTarget;
+    let entries = indexEntries;
+    if (!entries) {
+      // The list didn't load, so this press asks for it again and then carries on. A press in
+      // the meantime hears that it's loading, and a form closed in the meantime adds nothing.
+      clearError();
+      setIndexEntries([]);
+      entries = await loadIndex();
+      if (!form.isConnected) return;
+    }
+    // Read off the form and not from state, since the visitor can type on while the list loads.
+    const read = (name: string) => String(new FormData(form).get(name) ?? "");
+    const typed = { symbol: read("add-symbol"), shares: read("add-shares"), cost: read("add-cost") };
+    const purchaseDate = read("add-date");
+    const err = validate(entries, typed);
     if (err) { setError(err.message); setErrorField(err.field); return; }
 
     onAdd({
-      symbol: symbol.trim().toUpperCase(),
-      shares: parseFloat(shares),
-      averageCost: parseFloat(cost),
-      ...(date ? { purchaseDate: date } : {}),
+      symbol: typed.symbol.trim().toUpperCase(),
+      shares: parseFloat(typed.shares),
+      averageCost: parseFloat(typed.cost),
+      ...(purchaseDate ? { purchaseDate } : {}),
     });
 
     setSymbol("");
     setShares("");
     setCost("");
     setDate("");
-    close();
+    close(!indexEntries);
   }
 
   if (!open) {
@@ -140,7 +150,7 @@ export function AddStockForm({ onAdd }: Props) {
       <div className="flex items-center justify-between" style={{ marginBottom: "var(--c97-sp-1)" }}>
         <h3 className="invest-rail-heading">New position</h3>
         <button
-          onClick={close}
+          onClick={() => close()}
           className="text-[var(--c97-label)] hover:text-[var(--c97-ink)] transition min-h-[44px] min-w-[44px] flex items-center justify-center"
           aria-label="Close add stock form"
         >
@@ -163,7 +173,7 @@ export function AddStockForm({ onAdd }: Props) {
             aria-describedby={errorField === "symbol" ? "add-form-error" : undefined}
           />
           <datalist id="add-symbol-options">
-            {indexEntries.map((entry) => (
+            {indexEntries?.map((entry) => (
               <option
                 key={entry.symbol}
                 value={entry.symbol}
@@ -222,7 +232,7 @@ export function AddStockForm({ onAdd }: Props) {
             type="button"
             variant="ghost"
             size="sm"
-            onClick={close}
+            onClick={() => close()}
             ariaLabel="Cancel"
           >
             Cancel

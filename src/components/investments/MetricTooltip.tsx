@@ -54,32 +54,62 @@ interface Props {
 
 const BUBBLE_WIDTH = 208; // px — the resting bubble width (clamped to viewport)
 const VIEWPORT_PAD = 8; // px — keep the bubble this far off any viewport edge
-const TRIGGER_GAP = 8; // px — gap between the trigger and the bubble
+const TRIGGER_GAP = 8; // px, between the trigger and the bubble, which the strip in SIDES spans
+const ARROW_INSET = 10; // px, the nearest the arrow comes to a corner of the bubble
 
-interface BubblePosition {
+// For each side of the trigger the bubble can sit on, the strip that covers the gap between them
+// and the arrow that points back at the trigger.
+const SIDES = {
+  top: {
+    strip: "before:inset-x-0 before:top-full before:h-2",
+    arrow: "top-full -translate-x-1/2 border-t-[var(--c97-ink)]",
+  },
+  bottom: {
+    strip: "before:inset-x-0 before:bottom-full before:h-2",
+    arrow: "bottom-full -translate-x-1/2 border-b-[var(--c97-ink)]",
+  },
+  right: {
+    strip: "before:inset-y-0 before:right-full before:w-2",
+    arrow: "right-full -translate-y-1/2 border-r-[var(--c97-ink)]",
+  },
+  left: {
+    strip: "before:inset-y-0 before:left-full before:w-2",
+    arrow: "left-full -translate-y-1/2 border-l-[var(--c97-ink)]",
+  },
+};
+
+interface Spot {
+  side: keyof typeof SIDES;
   left: number;
   top: number;
-  placement: "top" | "bottom";
-  arrowLeft: number;
-  /**
-   * The value of the nearest `data-tooltip-scope` above the trigger, added as
-   * a class on the portalled wrapper. The bubble renders on the page root,
-   * outside a route that keeps its own tokens, so the route names a class that
-   * carries those tokens with it (the fantasy layout sets `ffb-scope`).
-   */
-  scope: string | null;
 }
+
+const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
+/** How much two spans share. */
+const shared = (a: number, aEnd: number, b: number, bEnd: number) => Math.max(0, Math.min(aEnd, bEnd) - Math.max(a, b));
+
+// Set when Escape takes a bubble out from under the pointer. The browser then reports the pointer
+// entering whatever was beneath, often the same trigger, so hover waits for a real move.
+let hoverPaused = false;
+
+// Closes the bubble that the pointer has just left.
+let closeLeft: (() => void) | undefined;
 
 /**
  * A "?" affordance that reveals a definition on hover, keyboard focus, or tap.
  *
  * The bubble renders in a portal on the page root so it escapes any ancestor
  * with `overflow: hidden`/`clip` (dense list rows, dashboard cards) that would
- * otherwise clip it, and it is positioned in viewport coordinates: centered on
- * the trigger, clamped to the viewport horizontally, and flipped below the
- * trigger when there isn't room above. That makes it clip-proof regardless of
- * where the trigger sits, near a screen edge, deep in a scroll container, or
- * inside a transformed row.
+ * otherwise clip it, and it is positioned in viewport coordinates and clamped to
+ * the viewport. That makes it clip-proof regardless of where the trigger sits,
+ * near a screen edge, deep in a scroll container, or inside a transformed row.
+ *
+ * It opens above the trigger unless there isn't room or it would cover another
+ * term, and then it takes the side that covers the least of the other terms.
+ * The pointer can rest on the open bubble, so a term under it could not be reached.
+ *
+ * Escape closes the bubble wherever focus is, before a drawer or a row behind it
+ * sees the key.
  */
 export function MetricTooltip({ term, definition, children, focusable }: Props) {
   const text = definition ?? DEFINITIONS_BY_KEY.get(term.toLowerCase());
@@ -88,7 +118,7 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
   const bubbleRef = React.useRef<HTMLSpanElement>(null);
   const [hovered, setHovered] = React.useState(false);
   const [focused, setFocused] = React.useState(false);
-  const [pos, setPos] = React.useState<BubblePosition | null>(null);
+  const [pos, setPos] = React.useState<(Spot & { arrow: React.CSSProperties }) | null>(null);
   const reactId = React.useId();
   const bubbleId = `metric-tip-${reactId}`;
   const open = hovered || focused;
@@ -101,27 +131,52 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
     const trigger = triggerRef.current;
     const bubble = bubbleRef.current;
     if (!trigger || !bubble) return;
+    // The bubble renders on the page root, outside a route that keeps its own tokens and type, so
+    // the route names a class that carries them (the fantasy layout sets `ffb-scope`). It goes on
+    // before the bubble is measured, since the type decides how tall the bubble is.
+    const scope = trigger.closest("[data-tooltip-scope]")?.getAttribute("data-tooltip-scope");
+    if (scope) bubble.parentElement?.classList.add(scope);
+
     const tr = trigger.getBoundingClientRect();
     const bw = bubble.offsetWidth;
     const bh = bubble.offsetHeight;
     const vw = document.documentElement.clientWidth;
+    const vh = window.innerHeight;
+    const centerX = tr.left + tr.width / 2;
+    const centerY = tr.top + tr.height / 2;
+    const across = clamp(centerX - bw / 2, VIEWPORT_PAD, vw - bw - VIEWPORT_PAD);
+    const beside = clamp(centerY - ARROW_INSET, VIEWPORT_PAD, vh - bh - VIEWPORT_PAD);
 
-    const triggerCenter = tr.left + tr.width / 2;
-    const left = Math.max(
-      VIEWPORT_PAD,
-      Math.min(triggerCenter - bw / 2, vw - bw - VIEWPORT_PAD)
-    );
-
-    const placement: "top" | "bottom" =
-      tr.top >= bh + TRIGGER_GAP + VIEWPORT_PAD ? "top" : "bottom";
-    const top = placement === "top" ? tr.top - bh - TRIGGER_GAP : tr.bottom + TRIGGER_GAP;
+    const below: Spot = { side: "bottom", left: across, top: tr.bottom + TRIGGER_GAP };
+    const sides: Spot[] = [
+      { side: "top", left: across, top: tr.top - bh - TRIGGER_GAP },
+      below,
+      { side: "right", left: tr.right + TRIGGER_GAP, top: beside },
+      { side: "left", left: tr.left - bw - TRIGGER_GAP, top: beside },
+    ];
+    // A term that has scrolled off takes its bubble with it, so only the place below it is left.
+    const inView = tr.bottom > 0 && tr.top < vh;
+    const spots = sides.filter(({ side, left, top }) => {
+      const [start, end] = side === "top" || side === "bottom" ? [top, vh - bh] : [left, vw - bw];
+      return inView && start >= VIEWPORT_PAD && start <= end - VIEWPORT_PAD;
+    });
+    const terms = [...document.querySelectorAll("[data-metric-trigger]")]
+      .filter((element) => element !== trigger)
+      .map((element) => element.getBoundingClientRect());
+    const covered = ({ left, top }: Spot) =>
+      terms.reduce(
+        (area, t) => area + shared(left, left + bw, t.left, t.right) * shared(top, top + bh, t.top, t.bottom),
+        0
+      );
+    const spot = spots.reduce((best, next) => (covered(next) < covered(best) ? next : best), spots[0] ?? below);
 
     // Keep the arrow pointing at the trigger even after the bubble is clamped.
-    const arrowLeft = Math.max(10, Math.min(triggerCenter - left, bw - 10));
+    const arrow =
+      spot.side === "top" || spot.side === "bottom"
+        ? { left: clamp(centerX - spot.left, ARROW_INSET, bw - ARROW_INSET) }
+        : { top: clamp(centerY - spot.top, ARROW_INSET, bh - ARROW_INSET) };
 
-    const scope = trigger.closest("[data-tooltip-scope]")?.getAttribute("data-tooltip-scope") || null;
-
-    setPos({ left, top, placement, arrowLeft, scope });
+    setPos({ ...spot, arrow });
   }, []);
 
   // Measure once the bubble is in the DOM, and keep it pinned to the trigger
@@ -133,11 +188,28 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
 
     reposition();
     const handle = () => reposition();
+    // Escape closes the bubble and leaves focus where it is. It is caught on its way down from the
+    // window, so it works wherever focus is and a dialog behind the bubble never sees it.
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (bubbleRef.current?.matches(":hover")) {
+        hoverPaused = true;
+        window.addEventListener("mousemove", () => { hoverPaused = false; }, { once: true });
+      }
+      setHovered(false);
+      setFocused(false);
+    };
     window.addEventListener("scroll", handle, true);
     window.addEventListener("resize", handle);
+    window.addEventListener("keydown", onKeyDown, true);
     return () => {
       window.removeEventListener("scroll", handle, true);
       window.removeEventListener("resize", handle);
+      window.removeEventListener("keydown", onKeyDown, true);
+      // The next bubble stays invisible until it has been measured.
+      setPos(null);
     };
   }, [open, reposition]);
 
@@ -147,29 +219,42 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
   // stopped from bubbling to that parent.
   const swallow = (event: { stopPropagation: () => void }) => event.stopPropagation();
 
-  // Escape closes the bubble and leaves focus on the trigger, so a keyboard user keeps their
-  // place, and Enter or Space brings it back. An Escape with no bubble left to close is not
-  // stopped, so the dialog or row around the trigger gets it.
+  // Enter or Space brings back a bubble that Escape closed. An Escape that gets this far had no
+  // bubble to close, so it is not stopped and the dialog or row around the trigger gets it.
   const onTriggerKeyDown = (event: React.KeyboardEvent) => {
-    if (event.key === "Escape" && !open) return;
+    if (event.key === "Escape") return;
     swallow(event);
-    if (event.key === "Escape") {
-      setHovered(false);
-      setFocused(false);
-      setPos(null);
-    } else if (event.key === "Enter" || event.key === " ") {
-      setFocused(true);
-    }
+    if (event.key === "Enter" || event.key === " ") setFocused(true);
+  };
+
+  // Shared by the trigger and the bubble. A bubble the pointer has left stays for a moment, since the
+  // straight line to it can cross the page, and it closes at once when the pointer enters another term.
+  const hover = {
+    onMouseEnter: () => {
+      closeLeft?.();
+      if (!hoverPaused) setHovered(true);
+    },
+    onMouseLeave: () => {
+      const timer = setTimeout(() => setHovered(false), 150);
+      closeLeft = () => {
+        clearTimeout(timer);
+        setHovered(false);
+      };
+    },
   };
 
   const bubble =
     portalTarget && open
       ? createPortal(
-          <span data-c97-surface="paper" className={pos?.scope ?? undefined} style={{ display: "contents" }}>
+          <span data-c97-surface="paper" style={{ display: "contents" }}>
           <span
             ref={bubbleRef}
             role="tooltip"
             id={bubbleId}
+            {...hover}
+            onClick={swallow}
+            // A press on the bubble leaves focus where it is, which is often inside a dialog.
+            onMouseDown={(event) => event.preventDefault()}
             style={{
               padding: "var(--c97-sp-1)",
               position: "fixed",
@@ -180,23 +265,17 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
               // Over every overlay, since fantasy opens this inside its drawers and sheets.
               zIndex: "calc(var(--c97-z-sheet) + 1)",
             }}
-            className="pointer-events-none bg-[var(--c97-ink)] text-2xs leading-snug text-[var(--c97-surface)] motion-safe:transition-opacity motion-safe:duration-150"
+            // The strip over the gap keeps the bubble open while the pointer crosses to it.
+            className={`bg-[var(--c97-ink)] text-2xs leading-snug text-[var(--c97-surface)] before:absolute before:content-[''] motion-safe:transition-opacity motion-safe:duration-150 ${
+              SIDES[pos?.side ?? "top"].strip
+            }`}
           >
             {text}
             {pos && (
               <span
                 aria-hidden="true"
-                style={{
-                  position: "absolute",
-                  left: pos.arrowLeft,
-                  transform: "translateX(-50%)",
-                  ...(pos.placement === "top" ? { top: "100%" } : { bottom: "100%" }),
-                }}
-                className={
-                  pos.placement === "top"
-                    ? "border-4 border-transparent border-t-[var(--c97-ink)]"
-                    : "border-4 border-transparent border-b-[var(--c97-ink)]"
-                }
+                style={pos.arrow}
+                className={`absolute border-4 border-transparent ${SIDES[pos.side].arrow}`}
               />
             )}
           </span>
@@ -219,16 +298,9 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
             aria-label={`What is ${term}?`}
             aria-describedby={open ? bubbleId : undefined}
             onClick={swallow}
-            onMouseEnter={() => setHovered(true)}
-            onMouseLeave={() => {
-              setHovered(false);
-              if (!focused) setPos(null);
-            }}
+            {...hover}
             onFocus={() => setFocused(true)}
-            onBlur={() => {
-              setFocused(false);
-              if (!hovered) setPos(null);
-            }}
+            onBlur={() => setFocused(false)}
             onKeyDown={onTriggerKeyDown}
             className="relative m-0 cursor-help border-0 bg-transparent p-0 text-inherit underline decoration-dotted decoration-from-font underline-offset-[3px] after:absolute after:-inset-x-1 after:-inset-y-[14px] after:content-['']"
           >
@@ -245,11 +317,7 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
             triggerRef.current = element;
           }}
           className="cursor-help underline decoration-dotted decoration-from-font underline-offset-[3px]"
-          onMouseEnter={() => setHovered(true)}
-          onMouseLeave={() => {
-            setHovered(false);
-            setPos(null);
-          }}
+          {...hover}
         >
           {children}
         </span>
@@ -269,16 +337,9 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
         aria-label={`What is ${term}?`}
         aria-describedby={open ? bubbleId : undefined}
         onClick={swallow}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false);
-          if (!focused) setPos(null);
-        }}
+        {...hover}
         onFocus={() => setFocused(true)}
-        onBlur={() => {
-          setFocused(false);
-          if (!hovered) setPos(null);
-        }}
+        onBlur={() => setFocused(false)}
         onKeyDown={onTriggerKeyDown}
         className="pointer-events-auto absolute left-1/2 top-1/2 flex min-h-touch min-w-touch -translate-x-1/2 -translate-y-1/2 cursor-help items-center justify-center"
       >

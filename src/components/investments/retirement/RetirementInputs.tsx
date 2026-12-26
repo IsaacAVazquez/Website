@@ -3,9 +3,11 @@
 import { Plus, RefreshCw, Trash2, Wallet } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import type { UseRetirementPlanReturn } from "@/hooks/useRetirementPlan";
+import { ConfirmRemove } from "@/components/ui/ConfirmRemove";
+import { isSecondPress } from "@/lib/doublePress";
 import type { AccountType, RetirementResult, WithdrawalStrategy } from "@/lib/retirement";
 import { formatCompactCurrency, formatPercent } from "@/lib/retirement";
-import { STRATEGY_LABEL } from "./RetirementAssumptions";
+import { STRATEGIES } from "./RetirementAssumptions";
 import { Collapsible, NumberField, SelectField } from "./RetirementFields";
 
 interface Props {
@@ -15,16 +17,18 @@ interface Props {
   portfolioValue?: number;
 }
 
+// "Traditional" fills this select on a 320px screen, so the section's note says
+// what the names cover.
 const ACCOUNT_TYPES: { value: AccountType; label: string }[] = [
-  { value: "taxable", label: "Taxable brokerage" },
-  { value: "traditional", label: "Traditional 401k / IRA" },
+  { value: "taxable", label: "Taxable" },
+  { value: "traditional", label: "Traditional" },
   { value: "roth", label: "Roth" },
   { value: "hsa", label: "HSA" },
 ];
 
-const STRATEGIES = (Object.keys(STRATEGY_LABEL) as WithdrawalStrategy[]).map((value) => ({
+const STRATEGY_OPTIONS = (Object.keys(STRATEGIES) as WithdrawalStrategy[]).map((value) => ({
   value,
-  label: STRATEGY_LABEL[value],
+  label: STRATEGIES[value].name,
 }));
 
 export function RetirementInputs({ controller, result, portfolioValue }: Props) {
@@ -57,6 +61,8 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
     setConfirmReset(false);
     setTimeout(() => resetRef.current?.focus(), 0);
   }
+  const addAccountRef = useRef<HTMLButtonElement>(null);
+  const addExpenseRef = useRef<HTMLButtonElement>(null);
 
   const primary = plan.accounts[0];
   const totalBalance = plan.accounts.reduce((s, a) => s + (a.balance || 0), 0);
@@ -91,7 +97,11 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
             <button
               type="button"
               className="invest-retire-reset is-confirm"
-              onClick={() => {
+              onClick={(event) => {
+                if (isSecondPress(event)) {
+                  cancelResetRef.current?.focus();
+                  return;
+                }
                 reset();
                 closeResetConfirm();
               }}
@@ -146,15 +156,26 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
       {/* ── Accounts by tax type ── */}
       <Collapsible title="Accounts by tax type" summary="taxable · traditional · Roth · HSA">
         <div className="invest-retire-accounts">
-          {plan.accounts.map((account) => (
+          <span className="invest-retire-field-hint">
+            Traditional is for a traditional 401k or IRA, and Taxable is for a brokerage account.
+          </span>
+          {plan.accounts.map((account, i) => (
             <div key={account.id} className="invest-retire-account">
               <div className="invest-retire-account-head">
                 <SelectField label="Type" value={account.type} options={ACCOUNT_TYPES}
                   onChange={(v) => updateAccount(account.id, { type: v })} />
-                <button type="button" className="invest-retire-icon-btn" aria-label="Remove account"
-                  onClick={() => removeAccount(account.id)}>
-                  <Trash2 size={15} aria-hidden="true" />
-                </button>
+                <div className="invest-retire-remove">
+                  <ConfirmRemove
+                    name={`account ${i + 1}, ${ACCOUNT_TYPES.find(({ value }) => value === account.type)?.label}`}
+                    icon={<Trash2 size={15} aria-hidden="true" />}
+                    keepLabel="Cancel"
+                    className="invest-retire-icon-btn"
+                    askClassName="invest-retire-reset"
+                    row=".invest-retire-account"
+                    emptyFocusRef={addAccountRef}
+                    onConfirm={() => removeAccount(account.id)}
+                  />
+                </div>
               </div>
               <div className="invest-retire-grid-2">
                 <NumberField label="Balance" value={account.balance} prefix="$" min={0} step={1000}
@@ -169,7 +190,7 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
               </div>
             </div>
           ))}
-          <button type="button" className="invest-retire-add" onClick={addAccount}>
+          <button type="button" className="invest-retire-add" ref={addAccountRef} onClick={addAccount}>
             <Plus size={14} aria-hidden="true" /> Add account
           </button>
         </div>
@@ -229,13 +250,21 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
                 onChange={(v) => updateLumpyExpense(expense.id, { amount: v })} />
               <NumberField label="At age" value={expense.age} min={plan.currentAge} max={plan.horizonAge}
                 onChange={(v) => updateLumpyExpense(expense.id, { age: Math.round(v) })} />
-              <button type="button" className="invest-retire-icon-btn" aria-label={`Remove ${expense.label || "this"} expense`}
-                onClick={() => removeLumpyExpense(expense.id)}>
-                <Trash2 size={15} aria-hidden="true" />
-              </button>
+              <div className="invest-retire-remove">
+                <ConfirmRemove
+                  name={`${expense.label || "this"} expense`}
+                  icon={<Trash2 size={15} aria-hidden="true" />}
+                  keepLabel="Cancel"
+                  className="invest-retire-icon-btn"
+                  askClassName="invest-retire-reset"
+                  row=".invest-retire-lumpy-row"
+                  emptyFocusRef={addExpenseRef}
+                  onConfirm={() => removeLumpyExpense(expense.id)}
+                />
+              </div>
             </div>
           ))}
-          <button type="button" className="invest-retire-add" onClick={addLumpyExpense}>
+          <button type="button" className="invest-retire-add" ref={addExpenseRef} onClick={addLumpyExpense}>
             <Plus size={14} aria-hidden="true" /> Add expense
           </button>
         </div>
@@ -243,12 +272,14 @@ export function RetirementInputs({ controller, result, portfolioValue }: Props) 
 
       {/* ── Assumptions ── */}
       <Collapsible title="Assumptions" summary="returns, inflation, taxes, withdrawal rule">
+        {/* On a row of its own, since its names are wider than half of one. */}
+        <SelectField label="Withdrawal strategy" value={plan.assumptions.withdrawalStrategy} options={STRATEGY_OPTIONS}
+          onChange={(v) => updateAssumptions({ withdrawalStrategy: v })}
+          hint={STRATEGIES[plan.assumptions.withdrawalStrategy].note} />
         <div className="invest-retire-grid-2">
           {/* Filing status is intentionally not collected: taxes are modeled
               as flat effective rates (below), so a status select would imply
               bracket-level precision the engine doesn't have. */}
-          <SelectField label="Withdrawal strategy" value={plan.assumptions.withdrawalStrategy} options={STRATEGIES}
-            onChange={(v) => updateAssumptions({ withdrawalStrategy: v })} />
           <NumberField label="Inflation" value={plan.assumptions.inflation} suffix="%" min={0} max={10} step={0.1} asPercent
             onChange={(v) => updateAssumptions({ inflation: v })} />
           <NumberField label="Healthcare inflation" value={plan.assumptions.healthcareInflation} suffix="%" min={0} max={15} step={0.1} asPercent

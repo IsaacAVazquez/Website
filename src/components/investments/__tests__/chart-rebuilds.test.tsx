@@ -80,6 +80,18 @@ describe("investment charts", () => {
     expect(container.querySelector("svg rect")).toBe(bar);
   });
 
+  it("draws the growth bars at the drawing's own width, so none runs past it", () => {
+    const box = jest
+      .spyOn(SVGElement.prototype, "getBoundingClientRect")
+      .mockReturnValue({ width: 452 } as DOMRect);
+    try {
+      const { container } = render(<GrowthPanel symbol="AAPL" />);
+      expect(container.querySelector("svg")).toHaveAttribute("viewBox", "0 0 452 200");
+    } finally {
+      box.mockRestore();
+    }
+  });
+
   it("leaves out a growth row that carries no figure instead of printing 0%", () => {
     const data = mockGrowth.data;
     mockGrowth.data = [{ metric: "Revenue", yoyGrowth: 12.5 }, { metric: "FCF YoY" } as never];

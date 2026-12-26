@@ -136,11 +136,18 @@ export function SelectField<T extends string>({
   hint,
 }: SelectFieldProps<T>) {
   const id = useId();
+  const hintId = `${id}-hint`;
   return (
     <label className="invest-retire-field" htmlFor={id}>
-      <span className="invest-retire-field-label">{label}</span>
+      <span id={`${id}-label`} className="invest-retire-field-label">{label}</span>
       <span className="invest-retire-input-wrap">
-        <select id={id} value={value} onChange={(e) => onChange(e.target.value as T)}>
+        <select
+          id={id}
+          aria-labelledby={`${id}-label`}
+          aria-describedby={hint ? hintId : undefined}
+          value={value}
+          onChange={(e) => onChange(e.target.value as T)}
+        >
           {options.map((o) => (
             <option key={o.value} value={o.value}>
               {o.label}
@@ -148,7 +155,7 @@ export function SelectField<T extends string>({
           ))}
         </select>
       </span>
-      {hint ? <span className="invest-retire-field-hint">{hint}</span> : null}
+      {hint ? <span id={hintId} className="invest-retire-field-hint">{hint}</span> : null}
     </label>
   );
 }

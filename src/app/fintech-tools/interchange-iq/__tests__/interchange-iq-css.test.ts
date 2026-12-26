@@ -5,7 +5,7 @@ import path from "node:path";
 // mark only has width on the cheapest rows, so on the fee's line it would set
 // those fees left of the rest and leave the name less room than it needs.
 const css = fs.readFileSync(path.join(__dirname, "..", "interchange-iq.css"), "utf8");
-const start = css.indexOf("@media screen and (max-width: 639px)");
+const start = css.indexOf("@media screen and (max-width: 39.9375em)");
 const phone = css.slice(start, css.indexOf("Breakeven", start));
 
 describe("interchange-iq.css: statement rows under 640px", () => {

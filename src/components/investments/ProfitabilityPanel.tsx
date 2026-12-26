@@ -18,7 +18,7 @@ function Bar({ value, max = 100 }: { value: number | undefined; max?: number }) 
   const pct = Math.min(Math.max((value ?? 0) / max, 0), 1) * 100;
   const positive = (value ?? 0) >= 0;
   return (
-    <div className="h-1.5 bg-[var(--c97-rule)] overflow-hidden flex-1">
+    <div className="invest-own-colors h-1.5 bg-[var(--c97-rule)] overflow-hidden flex-1">
       <div
         className="h-full origin-left transition-transform duration-500"
         style={{
@@ -45,7 +45,7 @@ function MetricRow({
   const positive = (value ?? 0) >= 0;
   return (
     <div className="flex items-center border-b border-[var(--c97-rule)] last:border-0" style={{ gap: "var(--c97-sp-1)", paddingBlock: "var(--c97-sp-1)" }}>
-      <span className="flex items-center gap-0.5 text-sm text-[var(--c97-ink-2)] w-40 shrink-0">
+      <span className="flex items-center gap-0.5 text-sm text-[var(--c97-ink-2)] w-40">
         {label}
         <MetricTooltip term={label} />
       </span>

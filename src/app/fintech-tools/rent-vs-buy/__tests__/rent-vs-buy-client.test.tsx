@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { RentVsBuyClient } from "../rent-vs-buy-client";
 import { RENT_VS_BUY_STORAGE_KEY } from "@/lib/rentVsBuy/persistence";
 
@@ -55,13 +55,31 @@ describe("RentVsBuyClient", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
     expect(screen.getByLabelText("Home price")).toHaveValue(999000);
+    // A second Enter presses whatever has focus next, so Cancel has it.
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
     expect(screen.getByLabelText("Home price")).toHaveValue(999000);
 
     fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    // The second half of a double click on Reset.
+    fireEvent.click(screen.getByRole("button", { name: "Reset all inputs?" }), { detail: 2 });
+    expect(screen.getByLabelText("Home price")).toHaveValue(999000);
     fireEvent.click(screen.getByRole("button", { name: "Reset all inputs?" }));
     await waitFor(() => expect(screen.getByLabelText("Home price")).toHaveValue(450000));
     expect(screen.getByRole("button", { name: "Reset" })).toBeInTheDocument();
+  });
+
+  it("hands focus back to Reset when another tab's save closes the question", () => {
+    render(<RentVsBuyClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("button", { name: "Cancel" })).toHaveFocus();
+    const newValue = JSON.stringify({ homePrice: 600000 });
+    localStorage.setItem(RENT_VS_BUY_STORAGE_KEY, newValue);
+    act(() => {
+      window.dispatchEvent(new StorageEvent("storage", { key: RENT_VS_BUY_STORAGE_KEY, newValue }));
+    });
+    expect(screen.queryByRole("button", { name: "Cancel" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Reset" })).toHaveFocus();
   });
 
   // Typing a price from scratch passes through 8, 85, 850, and 8500, all
@@ -80,6 +98,15 @@ describe("RentVsBuyClient", () => {
 
     fireEvent.blur(price);
     expect(price).toHaveValue(10000);
+  });
+
+  // An iPhone's decimal keypad has no minus key.
+  it("asks for the decimal keypad only where a negative is out of range", () => {
+    render(<RentVsBuyClient />);
+    for (const label of ["Home appreciation", "Rent growth", "Investment return"]) {
+      expect(screen.getByLabelText(label)).not.toHaveAttribute("inputmode");
+    }
+    expect(screen.getByLabelText("Home price")).toHaveAttribute("inputmode", "decimal");
   });
 
   it("puts the five main inputs ahead of the result and keeps the full disclosure one link away", () => {

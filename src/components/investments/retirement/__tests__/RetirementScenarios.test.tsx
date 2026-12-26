@@ -20,9 +20,13 @@ it("saves, compares, restores, and removes named plans", () => {
   fireEvent.change(screen.getByLabelText("Plan name"), {
     target: { value: "Starting plan" },
   });
-  fireEvent.click(
-    screen.getByRole("button", { name: "Save current retirement plan" }),
-  );
+  const save = screen.getByRole("button", { name: "Save current retirement plan" });
+  fireEvent.click(save);
+  // The name is blank again, and a button that is really disabled would let go of the focus it has.
+  expect(save).toBeEnabled();
+  expect(save).toHaveAttribute("aria-disabled", "true");
+  // The second half of a double click isn't told to fill in the name that the first one cleared.
+  expect(fireEvent.click(save, { detail: 2 })).toBe(false);
   view.rerender(
     <RetirementScenarios
       plan={{ ...plan, desiredAnnualSpend: 20000 }}
