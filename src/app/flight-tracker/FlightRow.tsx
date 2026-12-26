@@ -106,7 +106,8 @@ export function FlightRow({ flight, reference, open, onToggle, onChange, onRemov
                   </select></div>
               </div>
               <div className="ft-field"><label htmlFor={`${panel}-notes`}>Notes</label><textarea id={`${panel}-notes`} rows={2} maxLength={2000} value={flight.notes} onChange={(event) => onChange({ notes: event.target.value })} /></div>
-              <button type="button" className="ft-button ft-button-quiet" onClick={onRemove}>Remove flight</button>
+              {/* Safari doesn't focus a clicked button, and what takes this one's place takes its focus too. */}
+              <button type="button" className="ft-button ft-button-quiet" onClick={(event) => { event.currentTarget.focus(); onRemove(); }}>Remove flight</button>
             </>
           ) : null}
         </div>

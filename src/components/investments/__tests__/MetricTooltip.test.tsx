@@ -227,6 +227,31 @@ describe("MetricTooltip placement", () => {
     expect(bubble).toHaveStyle(at);
   });
 
+  it("keeps the figure it explains in view, even where that means covering another term", async () => {
+    render(
+      <>
+        <div>
+          <p><MetricTooltip term="Market Cap" /></p>
+          <p>$12B</p>
+        </div>
+        {[above, beside, box(180, 300)].map((_, index) => (
+          <MetricTooltip key={index} term={`Term ${index}`} definition="Another term." />
+        ))}
+      </>
+    );
+    screen.getAllByRole("button").forEach((trigger, index) => {
+      jest.spyOn(trigger, "getBoundingClientRect").mockReturnValue([box(300, 300), above, beside, box(180, 300)][index]);
+    });
+    jest.spyOn(Range.prototype, "getBoundingClientRect").mockImplementation(function (this: Range) {
+      return this.startContainer.textContent === "$12B" ? below : new DOMRect();
+    });
+
+    fireEvent.mouseEnter(screen.getByRole("button", { name: "What is Market Cap?" }));
+    const bubble = await screen.findByRole("tooltip");
+    await waitFor(() => expect(bubble).toHaveStyle({ opacity: "1" }));
+    expect(bubble).toHaveStyle({ left: "236px", top: "192px" });
+  });
+
   it("leaves the screen with a term that has scrolled off it", async () => {
     render(<MetricTooltip term="Market Cap" />);
     const trigger = screen.getByRole("button", { name: "What is Market Cap?" });

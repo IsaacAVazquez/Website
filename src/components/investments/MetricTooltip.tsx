@@ -87,6 +87,12 @@ interface Spot {
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, max));
 /** How much two spans share. */
 const shared = (a: number, aEnd: number, b: number, bEnd: number) => Math.max(0, Math.min(aEnd, bEnd) - Math.max(a, b));
+/** Where an element's words are, without the empty space beside them. */
+const wordsIn = (element: Element) => {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  return range.getBoundingClientRect();
+};
 
 // Set when Escape takes a bubble out from under the pointer. The browser then reports the pointer
 // entering whatever was beneath, often the same trigger, so hover waits for a real move.
@@ -104,9 +110,10 @@ let closeLeft: (() => void) | undefined;
  * the viewport. That makes it clip-proof regardless of where the trigger sits,
  * near a screen edge, deep in a scroll container, or inside a transformed row.
  *
- * It opens above the trigger unless there isn't room or it would cover another
- * term, and then it takes the side that covers the least of the other terms.
- * The pointer can rest on the open bubble, so a term under it could not be reached.
+ * It opens above the trigger unless there isn't room or something is in the way,
+ * and then it takes the side that covers the least of its own label and figure,
+ * which it explains, and after that the least of the other terms. The pointer can
+ * rest on the open bubble, so a term under it could not be reached.
  *
  * Escape closes the bubble wherever focus is, before a drawer or a row behind it
  * sees the key.
@@ -163,12 +170,19 @@ export function MetricTooltip({ term, definition, children, focusable }: Props) 
     const terms = [...document.querySelectorAll("[data-metric-trigger]")]
       .filter((element) => element !== trigger)
       .map((element) => element.getBoundingClientRect());
-    const covered = ({ left, top }: Spot) =>
-      terms.reduce(
-        (area, t) => area + shared(left, left + bw, t.left, t.right) * shared(top, top + bh, t.top, t.bottom),
+    // The label the trigger sits in, and after it the figure that the label names.
+    let part: Element | null = trigger;
+    while (part && !part.nextElementSibling) part = part.parentElement;
+    const own: DOMRect[] = [];
+    for (; part; part = part.nextElementSibling) own.push(wordsIn(part));
+
+    const covered = ({ left, top }: Spot, boxes: DOMRect[]) =>
+      boxes.reduce(
+        (area, b) => area + shared(left, left + bw, b.left, b.right) * shared(top, top + bh, b.top, b.bottom),
         0
       );
-    const spot = spots.reduce((best, next) => (covered(next) < covered(best) ? next : best), spots[0] ?? below);
+    const least = (boxes: DOMRect[]) => (a: Spot, b: Spot) => covered(a, boxes) - covered(b, boxes);
+    const [spot = below] = spots.sort(least(terms)).sort(least(own));
 
     // Keep the arrow pointing at the trigger even after the bubble is clamped.
     const arrow =

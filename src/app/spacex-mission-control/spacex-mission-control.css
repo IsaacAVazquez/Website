@@ -594,7 +594,7 @@
   }
 }
 
-/* A larger text size on a phone, as in catalog97.css. */
+/* From a text size of about 28px, a 390px phone prints these lists in one column. */
 @media screen and (max-width: 13.99em) {
   .sx-card-meta,
   .sx-spec-list {

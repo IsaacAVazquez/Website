@@ -217,10 +217,12 @@ describe("the log", () => {
   const three = [flight("2026-01-03"), flight("2026-01-02"), flight("2026-01-01")];
 
   it("puts a removed flight's Undo in its place in the list", async () => {
-    await open("", three);
+    const { container } = await open("", three);
     const before = flights();
     fireEvent.click(screen.getAllByRole("button", { name: /^SFO to EWR/ })[1]);
-    button("Remove flight").focus();
+    // In Safari a press leaves focus on the page around the button.
+    container.tabIndex = -1;
+    container.focus();
     fireEvent.click(button("Remove flight"));
     expect(saved()).toEqual(["2026-01-03", "2026-01-01"]);
     const place = button("Undo").closest("li") as HTMLElement;

@@ -130,11 +130,10 @@
    */
   --c97-container: 67.5rem;
   /*
-   * The dense tools' column (the trade calculator, the best ball draft room,
-   * Investments, score pools, and the transit map), 1376px at the usual text
-   * size. `WIDE_TOOL_ROUTES` in catalog97Nav.ts marks those pages with
-   * data-c97-wide, and every shell on them takes this width, header and footer
-   * included, so the page keeps one edge.
+   * The dense tools' column, 1376px at the usual text size. `WIDE_TOOL_ROUTES`
+   * in catalog97Nav.ts marks those pages with data-c97-wide, and every shell on
+   * them takes this width, header and footer included, so the page keeps one
+   * edge.
    */
   --c97-container-wide: 86rem;
   /*
