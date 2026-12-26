@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T16:42:49.947Z",
+  "generatedAt": "2026-12-26T01:25:34.083Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -9,7 +9,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T19:18:00Z",
+      "dateUtc": "2026-12-26T20:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -36,7 +36,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T19:18:00Z",
+      "dateUtc": "2026-12-26T20:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-25T16:42:45.671Z"
+    "generatedAt": "2026-12-26T01:25:33.210Z"
   },
   "upcomingLaunches": [
     {
@@ -121,7 +121,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T19:18:00Z",
+      "dateUtc": "2026-12-26T20:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1421,7 +1421,7 @@
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2026-12-26T19:18:00Z",
+      "dateUtc": "2026-12-26T20:00:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -2891,6 +2891,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-25T16:42:49.619Z"
+    "generatedAt": "2026-12-26T01:25:33.979Z"
   }
 }
