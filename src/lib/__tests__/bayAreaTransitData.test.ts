@@ -4,6 +4,7 @@
 import {
   buildBayAreaTransitLiveSnapshotData,
   buildBayAreaTransitSnapshotData,
+  countElevatorOutages,
 } from "../bayAreaTransitData";
 import type {
   TransitSnapshot,
@@ -780,9 +781,116 @@ describe("buildBayAreaTransitSnapshotData", () => {
   });
 });
 
+describe("BART elevator counts", () => {
+  it("adds singular, plural and location-only notices without counting all-clear messages", () => {
+    const notices = [
+      "There is 1 elevator out of service at Lake Merritt.",
+      "THERE ARE 3 ELEVATORS out of service.",
+      "Station elevator at Embarcadero is unavailable.",
+      "There are 0 elevators out of service.",
+    ].map((description, index) => ({ id: String(index), description, posted: "" }));
+    expect(countElevatorOutages(notices)).toBe(5);
+    expect(countElevatorOutages([])).toBe(0);
+  });
+});
+
 describe("buildBayAreaTransitLiveSnapshotData", () => {
   afterEach(() => {
     jest.restoreAllMocks();
+  });
+
+  it.each([null, undefined, "", "  ", "TBD", "-1", "Not leaving", "2.5"])(
+    "does not present an invalid estimate %p as a departing train",
+    async (minutes) => {
+      const station = realStation("Lake Merritt", "LAKE", [
+        { minutes }, realEstimate(" 0 "), realEstimate("Leaving"), realEstimate("4"),
+      ]);
+      mockFetch(liveFetcher({ departures: () => jsonResponse(realEtdAll([station])) }));
+      const { summary, stationBoards } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+      expect(stationBoards.lake.departures.map((train) => train.minutes)).toEqual([null, 0, 4]);
+      expect(summary.heroStats.trainsTracked).toBe(3);
+    }
+  );
+
+  it("supports a single station, destination and estimate without optional fields", async () => {
+    const station = { abbr: "lake", etd: { estimate: { minutes: " 5 " } } };
+    mockFetch(liveFetcher({ departures: () => jsonResponse({ root: { station } }) }));
+    const { summary, stationBoards } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+    expect(summary.defaultStation).toBe("lake");
+    expect(summary.system?.feedTime).toBe("");
+    expect(stationBoards.lake).toMatchObject({
+      abbr: "LAKE", name: "",
+      departures: [{
+        minutes: 5, colorName: "Line", length: 0, delaySeconds: 0,
+        destination: "", destinationAbbr: "", platform: "", direction: "",
+      }],
+    });
+  });
+
+  it("keeps numeric estimates and ignores a missing estimate row without dropping the board", async () => {
+    const station = realStation("Lake Merritt", "LAKE", [null, { minutes: 5 }, { minutes: 0 }]);
+    mockFetch(liveFetcher({ departures: () => jsonResponse(realEtdAll([station])) }));
+    const { stationBoards } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+    expect(stationBoards.lake.departures.map(({ minutes }) => minutes)).toEqual([0, 5]);
+  });
+
+  it("selects a core station with service ahead of other boards and skips cancelled departures", async () => {
+    const stations = [
+      { name: "Missing code" },
+      realStation("Lake Merritt", "LAKE", [realEstimate("2")]),
+      realStation("Embarcadero", "EMBR", [realEstimate("Leaving", { cancelflag: "1" })]),
+      realStation("Montgomery", "MONT", [realEstimate("10")]),
+    ];
+    mockFetch(liveFetcher({ departures: () => jsonResponse(realEtdAll(stations)) }));
+    const { summary, stationBoards } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+    expect(summary.defaultStation).toBe("mont");
+    expect(summary.heroStats.trainsTracked).toBe(2);
+    expect(Object.keys(stationBoards).sort()).toEqual(["embr", "lake", "mont"]);
+  });
+
+  it("keeps an actual elevator warning alongside no-outage placeholders", async () => {
+    const bsa = [
+      { description: "There are no elevators out of service." },
+      { description: "No elevators are in service at Lake Merritt." },
+      { description: { "#cdata-section": "  There is 1 elevator out of service at Powell. " } },
+      { description: {} },
+    ];
+    mockFetch(liveFetcher({ elevators: () => jsonResponse({ root: { bsa } }) }));
+    const { summary } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+    expect(summary.elevator.map((notice) => notice.description)).toEqual([
+      "No elevators are in service at Lake Merritt.",
+      "There is 1 elevator out of service at Powell.",
+    ]);
+    expect(summary.heroStats.elevatorOutages).toBe(2);
+  });
+
+  it("retains a single notice, trims its fields and treats a blank station as system-wide", async () => {
+    const bsa = { description: "  Expect delays.  ", station: "  ", type: " DELAY " };
+    mockFetch(liveFetcher({ advisories: () => jsonResponse({ root: { bsa } }) }));
+    const { summary } = await buildBayAreaTransitLiveSnapshotData(makeFallbackSnapshot());
+    expect(summary.advisories).toMatchObject([{
+      description: "Expect delays.", station: null, type: "DELAY", posted: "",
+    }]);
+    expect(summary.heroStats.activeAdvisories).toBe(1);
+  });
+
+  it("replaces fresh notices independently when two feeds fail and the seed has no system metadata", async () => {
+    const fallback = makeFallbackSnapshot();
+    fallback.summary.system = null;
+    mockFetch(liveFetcher({
+      departures: () => jsonResponse({ root: { message: { error: {} } } }),
+      elevators: () => jsonResponse({}, 503),
+      advisories: () => jsonResponse({ root: { bsa: [] } }),
+    }));
+    const { summary, stationBoards } = await buildBayAreaTransitLiveSnapshotData(fallback);
+    expect(summary.system).toBeNull();
+    expect(stationBoards).toEqual(fallback.stationBoards);
+    expect(summary.elevator).toEqual(fallback.summary.elevator);
+    expect(summary.advisories).toEqual([]);
+    expect(summary.sectionStatus).toEqual({
+      departures: "stale-fallback", elevator: "stale-fallback", advisories: "fresh",
+    });
+    expect(fallback.summary.advisories).toHaveLength(1);
   });
 
   it("reads the three live feeds over the committed catalog", async () => {

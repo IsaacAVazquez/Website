@@ -5,6 +5,7 @@
  * to convert raw pre-fetched JSON into the shapes expected by UI components.
  */
 import { getCuratedCompanyName } from "@/lib/investmentCompanyNames";
+import { isRecord } from "@/lib/utils";
 
 type RawRecord = Record<string, unknown>;
 
@@ -45,17 +46,25 @@ function resolveCompanyName(
   return getCuratedCompanyName(normalizedSymbol);
 }
 
+/** Provider numbers may be strings. A blank or malformed observation is not zero. */
+function providerNumber(value: unknown): number | undefined {
+  const parsed = typeof value === "string" && value.trim() ? Number(value) : value;
+  return typeof parsed === "number" && Number.isFinite(parsed) ? parsed : undefined;
+}
+
+function percentage(value: unknown): number | undefined {
+  const fraction = providerNumber(value);
+  return fraction === undefined ? undefined : fraction * 100;
+}
+
 /** Return the most recent non-null value for a field in a time-series array */
 function latest(arr: unknown, field: string): number | undefined {
   if (!Array.isArray(arr)) return undefined;
-  const found = [...arr]
-    .reverse()
-    .find((r: RawRecord) => r[field] != null) as RawRecord | undefined;
-  if (!found) return undefined;
-  // Guard against dirty snapshot values (e.g. "N/A"): Number() would yield NaN,
-  // which slips past downstream `!= null` checks and renders as a broken figure.
-  const value = Number(found[field]);
-  return Number.isFinite(value) ? value : undefined;
+  for (let i = arr.length - 1; i >= 0; i--) {
+    const row = arr[i];
+    if (isRecord(row) && row[field] != null) return providerNumber(row[field]);
+  }
+  return undefined;
 }
 
 export function transformSection(section: string, raw: unknown): unknown {
@@ -132,22 +141,21 @@ export function transformSection(section: string, raw: unknown): unknown {
 
   // --- beta ---
   if (section === "beta") {
-    const arr = raw as { beta: number; period: string }[];
-    const by = (p: string) => arr.find((r) => r.period === p)?.beta;
+    const arr = Array.isArray(raw) ? raw.filter(isRecord) : [];
+    const by = (period: string) => providerNumber(arr.find((row) => row.period === period)?.beta);
     return { beta5y: by("5y"), beta3y: by("3y"), beta1y: by("1y") };
   }
 
   // --- wacc ---
   if (section === "wacc") {
-    const arr = raw as RawRecord[];
-    const rec = arr[arr.length - 1];
+    const rec = Array.isArray(raw) ? raw.at(-1) : undefined;
     return {
-      wacc: rec?.wacc != null ? Number(rec.wacc) * 100 : undefined,
-      costOfEquity: rec?.cost_of_equity != null ? Number(rec.cost_of_equity) * 100 : undefined,
-      costOfDebt: rec?.cost_of_debt != null ? Number(rec.cost_of_debt) * 100 : undefined,
-      taxRate: rec?.tax_rate_for_calcs != null ? Number(rec.tax_rate_for_calcs) * 100 : undefined,
-      beta: rec?.beta_5y,
-      marketCap: rec?.market_capitalization,
+      wacc: percentage(rec?.wacc),
+      costOfEquity: percentage(rec?.cost_of_equity),
+      costOfDebt: percentage(rec?.cost_of_debt),
+      taxRate: percentage(rec?.tax_rate_for_calcs),
+      beta: providerNumber(rec?.beta_5y),
+      marketCap: providerNumber(rec?.market_capitalization),
     };
   }
 

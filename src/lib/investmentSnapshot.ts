@@ -2,6 +2,7 @@ import { transformIndustryWithStockValues, transformSection } from "@/lib/invest
 import { buildInvestmentFreshness, getPriceAsOf } from "@/lib/investmentFreshness";
 import { buildInvestmentCapabilities } from "@/lib/investmentCapabilities";
 import { isStrictIsoCalendarDate } from "@/lib/investmentsPriceHealth";
+import { isRecord } from "@/lib/utils";
 import type {
   InvestmentSection,
   InvestmentSnapshot,
@@ -37,8 +38,8 @@ function normalizePriceRows(raw: unknown): PriceData | undefined {
   const dedupedRows = new Map<string, StockPrice>();
 
   raw
-    .map((entry) => {
-      const record = entry as JsonRecord;
+    .map((record) => {
+      if (!isRecord(record)) return null;
       const date = typeof record.report_date === "string"
         ? record.report_date
         : typeof record.date === "string"
@@ -90,7 +91,8 @@ function normalizePriceRows(raw: unknown): PriceData | undefined {
 }
 
 function normalizeNews(raw: unknown): NewsData | undefined {
-  const transformed = transformSection("news", raw);
+  if (!Array.isArray(raw)) return undefined;
+  const transformed = transformSection("news", raw.filter(isRecord));
   if (!Array.isArray(transformed)) {
     return hasErrorShape(transformed) ? undefined : (transformed as NewsData);
   }
@@ -108,8 +110,8 @@ function normalizeNews(raw: unknown): NewsData | undefined {
 function normalizeOfficers(raw: unknown): OfficerInfo[] | undefined {
   if (!Array.isArray(raw)) return undefined;
   const officers: OfficerInfo[] = [];
-  for (const entry of raw) {
-    const r = entry as Record<string, unknown>;
+  for (const r of raw) {
+    if (!isRecord(r)) continue;
     const name = typeof r.name === "string" ? r.name.replace(/\s{2,}/g, " ").trim() : undefined;
     const title = typeof r.title === "string" ? r.title : undefined;
     if (!name || !title) continue;

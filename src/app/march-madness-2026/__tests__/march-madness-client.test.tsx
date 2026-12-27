@@ -14,6 +14,13 @@ jest.mock("next/navigation", () => ({
 }));
 
 describe("MarchMadnessClient", () => {
+  const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+  afterEach(() => {
+    if (originalClipboard) Object.defineProperty(navigator, "clipboard", originalClipboard);
+    else Reflect.deleteProperty(navigator, "clipboard");
+    window.history.replaceState(null, "", "/");
+  });
+
   beforeEach(() => {
     mockReplace.mockReset();
     mockSearch = "";
@@ -53,6 +60,83 @@ describe("MarchMadnessClient", () => {
     fireEvent.click(screen.getByRole("tab", { name: "Injuries" }));
     expect(screen.getByRole("tabpanel", { name: "Analytics" })).toBeVisible();
     expect(screen.getByRole("tabpanel", { name: "Injuries" })).toBeVisible();
+  });
+
+  function moveTab(from: string, key: string, to: string) {
+    const current = screen.getByRole("tab", { name: from, selected: true });
+    current.focus();
+    expect(fireEvent.keyDown(current, { key })).toBe(false);
+    const next = screen.getByRole("tab", { name: to, selected: true });
+    expect(next).toHaveFocus();
+    expect(next).toHaveAttribute("tabindex", "0");
+    expect(current).toHaveAttribute("tabindex", "-1");
+    expect(screen.getByRole("tabpanel", { name: to })).toBeVisible();
+  }
+
+  it("wraps in both directions on the main tab list and returns to the bare bracket link", () => {
+    render(<MarchMadnessClient initialState={DEFAULT_MARCH_MADNESS_STATE} />);
+    moveTab("Bracket", "ArrowLeft", "Time zones");
+    expect(mockReplace).toHaveBeenLastCalledWith("/march-madness-2026?view=time-zones", { scroll: false });
+    moveTab("Time zones", "ArrowRight", "Bracket");
+    expect(mockReplace).toHaveBeenLastCalledWith("/march-madness-2026", { scroll: false });
+  });
+
+  it("keeps Home, End and arrow keys inside the region tab list", () => {
+    render(<MarchMadnessClient initialState={DEFAULT_MARCH_MADNESS_STATE} />);
+    moveTab("East", "ArrowRight", "West");
+    moveTab("West", "End", "Midwest");
+    moveTab("Midwest", "ArrowLeft", "South");
+    expect(mockReplace).toHaveBeenLastCalledWith("/march-madness-2026?region=south", { scroll: false });
+    moveTab("South", "Home", "East");
+    expect(screen.getByRole("tab", { name: "Bracket", selected: true })).toBeVisible();
+  });
+
+  it("keeps the selected region when navigating the nested analytics tabs", () => {
+    render(<MarchMadnessClient initialState={{ view: "analytics", region: "west", analytics: "rankings" }} />);
+    moveTab("Rankings", "ArrowLeft", "Injuries");
+    expect(mockReplace).toHaveBeenLastCalledWith(
+      "/march-madness-2026?view=analytics&region=west&analytics=injuries", { scroll: false }
+    );
+  });
+
+  it("leaves Tab and unrelated keys to the browser", () => {
+    render(<MarchMadnessClient initialState={DEFAULT_MARCH_MADNESS_STATE} />);
+    const tab = screen.getByRole("tab", { name: "East" });
+    for (const key of ["Tab", "ArrowDown", "Escape"]) {
+      expect(fireEvent.keyDown(tab, { key })).toBe(true);
+    }
+    expect(mockReplace).not.toHaveBeenCalled();
+  });
+
+  it("drops the open pick from the copied link after leaving the picks board", async () => {
+    mockSearch = "view=picks&pick=tz-0";
+    render(<MarchMadnessClient initialState={{ ...DEFAULT_MARCH_MADNESS_STATE, view: "picks" }} />);
+    moveTab("Picks", "ArrowRight", "Analytics");
+    fireEvent.click(screen.getByRole("button", { name: /copy current view link/i }));
+    expect(await screen.findByText("Deep link copied.")).toBeVisible();
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("http://localhost/march-madness-2026?view=analytics");
+  });
+
+  it("offers the address bar when copying fails and retries with the current region", async () => {
+    jest.mocked(navigator.clipboard.writeText).mockRejectedValueOnce(new Error("Denied"));
+    render(<MarchMadnessClient initialState={DEFAULT_MARCH_MADNESS_STATE} />);
+    const copy = screen.getByRole("button", { name: /copy current view link/i });
+    fireEvent.click(copy);
+    expect(await screen.findByText(/Clipboard blocked/)).toBeVisible();
+    fireEvent.click(screen.getByRole("tab", { name: "South" }));
+    expect(screen.queryByText(/Clipboard blocked/)).toBeNull();
+    fireEvent.click(copy);
+    expect(await screen.findByText("Deep link copied.")).toBeVisible();
+    expect(navigator.clipboard.writeText).toHaveBeenLastCalledWith("http://localhost/march-madness-2026?region=south");
+  });
+
+  it("honors Back when a region update is still pending", () => {
+    const { rerender } = render(<MarchMadnessClient initialState={DEFAULT_MARCH_MADNESS_STATE} />);
+    fireEvent.click(screen.getByRole("tab", { name: "West" }));
+    fireEvent(window, new PopStateEvent("popstate"));
+    rerender(<MarchMadnessClient initialState={{ ...DEFAULT_MARCH_MADNESS_STATE, region: "south" }} />);
+    expect(screen.getByRole("tab", { name: "South", selected: true })).toBeVisible();
+    expect(mockReplace).toHaveBeenCalledTimes(1);
   });
 
   it("explains every badge the picks board uses, CONFIRM included", () => {

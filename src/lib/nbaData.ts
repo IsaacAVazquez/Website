@@ -173,7 +173,7 @@ function statNumber(stat: EspnStat | null, fallback = 0): number {
     const parsed = Number(stat.value);
     if (Number.isFinite(parsed)) return parsed;
   }
-  if (stat.displayValue) {
+  if (typeof stat.displayValue === "string" && stat.displayValue.trim() !== "") {
     const parsed = Number(stat.displayValue);
     if (Number.isFinite(parsed)) return parsed;
   }
@@ -266,7 +266,7 @@ function normalizeFixture(event: EspnEvent | null | undefined): NbaFixture | nul
   if (isFinished) {
     if (homeRaw?.winner === true) winner = "HOME_TEAM";
     else if (awayRaw?.winner === true) winner = "AWAY_TEAM";
-    else if (homeScore !== null && awayScore !== null) {
+    else if (homeScore !== null && awayScore !== null && homeScore !== awayScore) {
       winner = homeScore > awayScore ? "HOME_TEAM" : "AWAY_TEAM";
     }
   }
@@ -300,7 +300,7 @@ function buildTeamFormSummary(teamIdValue: string, fixtures: NbaFixture[]): NbaF
     (summary, fixture) => {
       const isHome = fixture.homeTeam.id === teamIdValue;
       const isAway = fixture.awayTeam.id === teamIdValue;
-      if (!isHome && !isAway) return summary;
+      if ((!isHome && !isAway) || !fixture.score.winner) return summary;
       const pointsFor = isHome ? fixture.score.home ?? 0 : fixture.score.away ?? 0;
       const pointsAgainst = isHome ? fixture.score.away ?? 0 : fixture.score.home ?? 0;
       const won =
@@ -576,6 +576,7 @@ export function preservePriorFixtures(
             ...team,
             recentFixtures: priorTeam.recentFixtures,
             upcomingFixtures: priorTeam.upcomingFixtures,
+            form: priorTeam.form,
           }
         : team;
   }

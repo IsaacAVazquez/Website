@@ -86,6 +86,7 @@ const MODELS_DEV_PROVIDER_IDS: Record<string, FrontierProvider> = {
 };
 
 function toFiniteNumber(value: unknown): number | undefined {
+  if (typeof value === "string" && !value.trim()) return undefined;
   const parsed = typeof value === "string" ? Number(value) : value;
   return typeof parsed === "number" && Number.isFinite(parsed) && parsed >= 0
     ? parsed
@@ -127,11 +128,11 @@ interface ModelsDevModel {
 
 function parseModelsDev(payload: unknown): LiveFactsCatalog["byProvider"] {
   const byProvider: LiveFactsCatalog["byProvider"] = {};
-  if (!payload || typeof payload !== "object") {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     throw new Error("models.dev payload is not an object.");
   }
   const providers = Object.entries(payload as Record<string, unknown>).filter(
-    ([id]) => id in MODELS_DEV_PROVIDER_IDS
+    ([id]) => Object.hasOwn(MODELS_DEV_PROVIDER_IDS, id)
   );
   if (
     Object.keys(payload as Record<string, unknown>).length <
@@ -147,7 +148,7 @@ function parseModelsDev(payload: unknown): LiveFactsCatalog["byProvider"] {
         ? ((entry as { models?: Record<string, ModelsDevModel> }).models ?? {})
         : {};
     for (const model of Object.values(models)) {
-      if (!model?.name) continue;
+      if (typeof model?.name !== "string") continue;
       const key = normalizeModelName(model.name);
       if (!key) continue;
       const facts: LiveModelFacts = { source: "models.dev" };
@@ -196,9 +197,10 @@ function parseOpenRouter(payload: unknown): LiveFactsCatalog["byProvider"] {
   }
 
   for (const model of models) {
-    const idPrefix = model.id?.split("/")[0] ?? "";
+    if (typeof model?.id !== "string" || typeof model.name !== "string") continue;
+    const idPrefix = model.id.split("/")[0];
+    if (!Object.hasOwn(OPENROUTER_PROVIDER_PREFIXES, idPrefix)) continue;
     const provider = OPENROUTER_PROVIDER_PREFIXES[idPrefix];
-    if (!provider || !model.name) continue;
     // OpenRouter names read "Anthropic: Claude Opus 4.8" — drop the vendor
     // prefix before normalizing so it matches the curated display name.
     const bareName = model.name.includes(":")
@@ -234,7 +236,7 @@ function parseOpenRouter(payload: unknown): LiveFactsCatalog["byProvider"] {
     byProvider[provider] = byProvider[provider] ?? {};
     // models.dev wins when both catalogs know a model (richer metadata);
     // OpenRouter only fills gaps, so don't overwrite an existing entry here.
-    if (!byProvider[provider]![key]) {
+    if (!Object.hasOwn(byProvider[provider]!, key)) {
       byProvider[provider]![key] = facts;
     }
   }
@@ -288,8 +290,9 @@ export function applyLiveModelFacts(
   let curatedOnly = 0;
 
   const source: FrontierSourceModel[] = snapshot.models.map((model) => {
-    const facts =
-      catalog.byProvider[model.provider]?.[normalizeModelName(model.name)];
+    const models = catalog.byProvider[model.provider];
+    const name = normalizeModelName(model.name);
+    const facts = models && Object.hasOwn(models, name) ? models[name] : undefined;
     const {
       priceTier: _priceTier,
       providerLabel: _providerLabel,

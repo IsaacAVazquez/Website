@@ -1,5 +1,6 @@
 import {
   calculateRedraftDraftDecision,
+  describeRedraftNeed,
   describeRedraftTier,
   describeRedraftWait,
   getRedraftNextPickForTeam,
@@ -362,5 +363,127 @@ describe("league-size and market-band corrections", () => {
       kind: "measured",
       survivor: { pointsDrop: null },
     });
+  });
+});
+
+describe("redraft pick boundaries", () => {
+  it.each([[0, 12], [1.5, 12], [1, 1], [3, 2.5]])(
+    "rejects pick %p in an invalid pick or room combination with %p teams",
+    (pick, teams) => {
+      expect(getRedraftTeamAtPick(pick, teams, "snake")).toBeNull();
+    }
+  );
+
+  it.each([
+    { team: 0 }, { team: 2.5 }, { team: 13 }, { rounds: 0 }, { rounds: 1.5 },
+  ])("returns no next turn for invalid settings %j", (settings) => {
+    expect(getRedraftNextPickForTeam({
+      fromPick: 1, team: 3, teams: 12, rounds: 15, draftOrder: "snake", ...settings,
+    })).toBeNull();
+  });
+
+  it.each(["linear", "snake"] as const)("visits every team once per round in %s order", (draftOrder) => {
+    const teams = 5;
+    const rounds = 4;
+    for (let team = 1; team <= teams; team++) {
+      const turns = Array.from({ length: rounds }, (_, round) =>
+        getRedraftNextPickForTeam({ fromPick: round * teams + 1, team, teams, rounds, draftOrder })
+      );
+      expect(turns).toEqual(draftOrder === "linear"
+        ? [team, 5 + team, 10 + team, 15 + team]
+        : [team, 11 - team, 10 + team, 21 - team]);
+    }
+  });
+
+  it("keeps turn information but withholds recommendations when rankings are unusable", () => {
+    expect(report({ rankingUsable: false })).toMatchObject({
+      userOnClock: true, nextUserPick: 1, followingUserPick: 4,
+      guidanceAvailable: false, playerValues: [], positions: [], mostAtRisk: null,
+    });
+  });
+
+  it("does not wrap the last pick into another round", () => {
+    const final = report({ currentPick: 12 });
+    expect(final).toMatchObject({ userOnClock: true, nextUserPick: 12, followingUserPick: null });
+    expect(final.positions[0].wait).toMatchObject({ kind: "unmeasurable", reason: "no-next-pick" });
+    expect(describeRedraftWait(final.positions[0].wait)).toContain("final turn");
+    expect(report({ currentPick: 13 })).toMatchObject({
+      userOnClock: false, nextUserPick: null, followingUserPick: null,
+    });
+  });
+});
+
+describe("redraft guidance with incomplete boards", () => {
+  function quarterback(overrides: Partial<RedraftDraftDecisionInput> = {}) {
+    return roomReport(4, overrides).positions.find((entry) => entry.position === "QB")!;
+  }
+
+  it("distinguishes a missing positional board from missing overall ranks", () => {
+    const entry = quarterback({ positionBoards: {} });
+    expect(entry.tier).toMatchObject({ coverage: "unavailable", tier: null });
+    expect(describeRedraftTier(entry)).toContain("No positional tier");
+    expect(entry.wait.kind).toBe("measured");
+    expect(entry.bestAvailable?.player.id).toBe("qb-1");
+  });
+
+  it("removes the last drafted quarterback without filling another team's starter slot", () => {
+    const picks = roomFixture().players.filter((p) => p.position === "QB")
+      .map((player) => ({ player, teamNumber: 2 }));
+    const entry = quarterback({ picks });
+    expect(entry.bestAvailable).toBeNull();
+    expect(describeRedraftNeed(entry)).toBe("Starter open");
+    expect(entry.wait).toMatchObject({ kind: "unmeasurable", reason: "no-ranked-player" });
+    expect(describeRedraftWait(entry.wait)).toContain("enough overall ranks");
+  });
+
+  it("excludes unranked players even when they have current market prices", () => {
+    const players = roomFixture().players.map((p) =>
+      p.position === "QB" ? { ...p, rankEcr: undefined, averageRank: 0 } : p
+    );
+    const result = roomReport(4, { players });
+    expect(result.playerValues.some((value) => value.player.position === "QB")).toBe(false);
+    expect(result.mostAtRisk?.position).not.toBe("QB");
+    expect(quarterback({ players }).wait).toMatchObject({ reason: "no-ranked-player" });
+  });
+
+  it("reports limited coverage when the top candidate is missing a reliable price", () => {
+    const players = roomFixture().players.map((p) => p.id === "qb-1" ? { ...p, adp: undefined } : p);
+    expect(quarterback({ players }).wait).toMatchObject({
+      kind: "measured", coverage: "limited", survivor: { player: { id: "qb-2" } },
+    });
+  });
+
+  it("marks a needed position at maximum risk when every reliable range ends before the next pick", () => {
+    const players = roomFixture().players.map((p) => p.position === "QB" ? { ...p, adp: 1, adpStandardDeviation: 1 } : p);
+    const entry = quarterback({ players });
+    expect(entry.wait).toMatchObject({
+      kind: "no-priced-survivor", nextPick: 8, plausibleSurvivor: null, coverage: "supported",
+    });
+    expect(entry.scarcityScore).toBe(100);
+    expect(describeRedraftWait(entry.wait)).not.toContain("uncertainty band");
+  });
+
+  it("does not claim a free wait when the projected drop rounds to zero", () => {
+    const wait = quarterback({ vorpValues: new Map([
+      ["qb-1", { value: 40.1 }], ["qb-2", { value: 40 }],
+    ]) }).wait;
+    expect(wait).toMatchObject({ kind: "measured", survivor: { pointsDrop: 0.1 } });
+    expect(describeRedraftWait(wait)).toContain("less than one projected season point");
+  });
+
+  it("identifies the optimistic and safer options without inventing point projections", () => {
+    const players = roomFixture().players.map((p) => p.id === "qb-1" ? { ...p, adp: 3 } : p);
+    const text = describeRedraftWait(quarterback({ players }).wait);
+    expect(text).toContain("midpoint moves to qb-2");
+    expect(text).toContain("qb-3 is the safer bet");
+    expect(text).toContain("best case, qb-1");
+    expect(text).not.toContain("projected season points");
+  });
+
+  it("explains whether timing, freshness, or a thin sample prevents a wait estimate", () => {
+    const players = roomFixture().players.map((p) => ({ ...p, adpTimesDrafted: 0 }));
+    expect(describeRedraftWait(quarterback({ currentPick: 2 }).wait)).toContain("when your pick is live");
+    expect(describeRedraftWait(quarterback({ marketCurrent: false }).wait)).toContain("ADP is unavailable");
+    expect(describeRedraftWait(quarterback({ players }).wait)).toContain("no ADP sample large enough");
   });
 });

@@ -52,6 +52,14 @@ describe("/api/flights/live", () => {
     expect(response.status).toBe(502);
     expect(response.headers.get("Cache-Control")).toContain("no-store");
   });
+
+  it("distinguishes an unusable feed from a valid report of no position", async () => {
+    fetchMock.mockResolvedValueOnce(Response.json({ ac: null }));
+    const response = await live(ask("live?callsign=UAL1"));
+    expect(response.status).toBe(502);
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+    expect(await response.json()).not.toHaveProperty("position");
+  });
 });
 
 describe("/api/flights/live on Netlify", () => {
@@ -86,6 +94,23 @@ describe("/api/flights/live on Netlify", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
+  it("shares a missing position without renewing it when another flight updates the store", async () => {
+    fetchMock.mockResolvedValueOnce(Response.json({ ac: [] }));
+    const lookup = () => live(ask("live?callsign=UAL1"));
+    expect(await (await lookup()).json()).toEqual({ position: null, checkedAt: new Date(NOW).toISOString() });
+
+    jest.setSystemTime(NOW + 90_000);
+    await live(ask("live?callsign=UAL2"));
+    const cached = await lookup();
+    expect((await cached.json()).position).toBeNull();
+    expect(cached.headers.get("Netlify-CDN-Cache-Control")).toContain("s-maxage=30,");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    jest.setSystemTime(NOW + 120_000);
+    expect((await (await lookup()).json()).position).toMatchObject({ lat: 39.5, lon: -98 });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
   it("follows one plane for thirteen hours, then stops that client and nobody else", async () => {
     let now = NOW;
     const poll = async (i: number, ip?: string) => {
@@ -116,6 +141,7 @@ describe("/api/flights/live on Netlify", () => {
   it.each([
     ["no answer", null],
     ["an answer without a time", { position: null }],
+    ["a future timestamp", { position: null, checkedAt: new Date(NOW + 3_600_000).toISOString() }],
     ["an answer without a position", { checkedAt: new Date(NOW).toISOString() }],
     ["half a position", { position: { lat: 1 }, checkedAt: new Date(NOW).toISOString() }],
   ])("asks the feed when the saved record holds %s", async (_, saved) => {
@@ -179,6 +205,39 @@ describe("/api/flights/conditions", () => {
     const { conditions: found } = await (await conditions(ask("conditions?airports=KSFO"))).json();
     expect(found.KSFO.delays).toBeNull();
     expect(found.KSFO.weather.sky).toBe("fog");
+  });
+
+  it("keeps the FAA warning when the weather feed fails", async () => {
+    answer(Response.json(faa), new Response(null, { status: 503 }));
+    const response = await conditions(ask("conditions?airports=KSFO"));
+    expect(response.status).toBe(200);
+    const { KSFO } = (await response.json()).conditions;
+    expect(KSFO.delays[0]).toContain("Ground stop");
+    expect(KSFO.weather).toBeNull();
+  });
+
+  it("treats 204 as an empty report and requests each airport once", async () => {
+    answer(new Response(null, { status: 204 }), new Response(null, { status: 204 }));
+    const response = await conditions(ask("conditions?airports=ksfo,KSFO,kjfk"));
+    expect(response.status).toBe(200);
+    expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("ids=KSFO,KJFK&"), expect.anything());
+    expect((await response.json()).conditions).toEqual({
+      KSFO: { delays: [], weather: null },
+      KJFK: { delays: [], weather: null },
+    });
+  });
+
+  it("drops only the weather with an out-of-range observation time", async () => {
+    answer(Response.json(faa), Response.json([
+      { icaoId: "KSFO", obsTime: 1e20 },
+      { icaoId: "KJFK", obsTime: 1797897600, temp: 0, wspd: 0, visib: 0 },
+    ]));
+    const response = await conditions(ask("conditions?airports=KSFO,KJFK"));
+    expect(response.status).toBe(200);
+    const { KSFO, KJFK } = (await response.json()).conditions;
+    expect(KSFO.weather).toBeNull();
+    expect(KSFO.delays[0]).toContain("Ground stop");
+    expect(KJFK.weather).toMatchObject({ fahrenheit: 32, windMph: 0, visibilityMiles: "0" });
   });
 
   it("answers 502 when both feeds fail and 400 on a bad list", async () => {

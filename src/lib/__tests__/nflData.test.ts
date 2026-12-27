@@ -1,7 +1,7 @@
 /**
  * @jest-environment node
  */
-import { buildNflSnapshot, etToUtcIso } from "../nflData";
+import { buildNflSnapshot, etToUtcIso, parseCsv } from "../nflData";
 import {
   NFLVERSE_GAMES_CSV,
   NFLVERSE_STANDINGS_CSV,
@@ -117,7 +117,37 @@ function mockFetch(
     });
 }
 
+describe("NFLverse CSV rows", () => {
+  it.each(["", "\r\n\r\n", "team,player\n"])("returns no records for %p", (input) => {
+    expect(parseCsv(input)).toEqual([]);
+  });
+
+  it("preserves embedded commas and escaped quotes across CRLF and short rows", () => {
+    const input = [
+      "team,player,stat",
+      ' KC ,"Taylor, ""T.J.""", 0 ',
+      "",
+      'BUF,"Smith, Jr."',
+      "PHI,,12.5,extra",
+    ].join("\r\n");
+    expect(parseCsv(input)).toEqual([
+      { team: "KC", player: 'Taylor, "T.J."', stat: "0" },
+      { team: "BUF", player: "Smith, Jr.", stat: "" },
+      { team: "PHI", player: "", stat: "12.5" },
+    ]);
+  });
+});
+
 describe("etToUtcIso", () => {
+  it.each([
+    ["2026-03-07", "13:00", "2026-03-07T18:00:00Z"],
+    ["2026-03-08", "13:00", "2026-03-08T17:00:00Z"],
+    ["2026-11-01", " 9:30 ", "2026-11-01T14:30:00Z"],
+    ["2026-12-31", "20:15", "2027-01-01T01:15:00Z"],
+  ])("handles offset changes and rollover for %s at %s Eastern", (date, time, expected) => {
+    expect(etToUtcIso(date, time)).toBe(expected);
+  });
+
   // NFLverse `games.csv` records `gameday`/`gametime` as US/Eastern wall-clock
   // time, not UTC. America/New_York is UTC-5 in winter (EST) and UTC-4 during
   // daylight saving (EDT), so the correct UTC offset depends on the date.
@@ -149,7 +179,7 @@ describe("buildNflSnapshot", () => {
 
     const snapshot = await buildNflSnapshot({ skipTeamSnapshots: true });
 
-    // Season is selected as the one with the most games played.
+    // The latest season with games played supplies the standings.
     expect(snapshot.season).toBe(SEASON);
     expect(snapshot.sourceLabel).toBe("NFLverse");
 
@@ -484,5 +514,99 @@ describe("buildNflSnapshot against upstream rows", () => {
     // One of the six week 3 games in the file is final.
     expect(snapshot.recentFixtures[0].id).toBe("2026_03_ATL_GB");
     expect(snapshot.week).toBe(2);
+  });
+});
+
+describe("NFL snapshot boundaries", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const gameHeader = gamesCsv().split("\n")[0];
+  const standingsHeader = standingsCsv().split("\n")[0];
+
+  it("selects the newest season with a result, even if it has only one tie", async () => {
+    const standings = [
+      standingsCsv(),
+      "2026,KC,AFC,AFC West,1,0,0,1,.5,17,17,0,,",
+      "2027,KC,AFC,AFC West,1,0,0,0,0,0,0,0,,",
+      "unknown,BUF,AFC,AFC East,1,1,0,0,1,7,0,7,,",
+    ].join("\n");
+    mockFetch({ standings });
+    const snapshot = await buildNflSnapshot({ skipPlayerLeaders: true });
+    expect(snapshot.season).toBe("2026");
+    expect(snapshot.teams).toMatchObject([{ abbr: "KC", ties: 1, winPct: 0.5 }]);
+    expect(snapshot.recentFixtures).toEqual([]);
+    expect(snapshot.week).toBe(0);
+  });
+
+  it.each([
+    [".600", 20, ".500", 50, "KC"],
+    [".500", 10, ".500", 20, "BUF"],
+  ] as const)("ranks unseeded teams by winning percentage then differential (%s, %i vs %s, %i)", async (kcPct, kcNet, bufPct, bufNet, first) => {
+    const standings = [
+      standingsHeader,
+      "2025,KC,AFC,AFC West,1,6,4,0," + kcPct + ",200,180," + kcNet + ",,",
+      "2025,BUF,AFC,AFC East,1,5,5,0," + bufPct + ",190,170," + bufNet + ",,",
+      "2025,XXX,AFC,AFC East,1,10,0,0,1,210,70,140,,",
+      "2025,DAL,other,NFC East,1,10,0,0,1,210,70,140,,",
+      "2025,PHI,NFC,other,1,10,0,0,1,210,70,140,,",
+    ].join("\n");
+    mockFetch({ standings });
+    const snapshot = await buildNflSnapshot({ skipPlayerLeaders: true });
+    expect(snapshot.teams).toHaveLength(2);
+    expect(snapshot.teams[0]).toMatchObject({ abbr: first, conferenceRank: 1 });
+    expect(snapshot.teams[1].conferenceRank).toBe(2);
+  });
+
+  it("retains a shutout and a partial score without closing an unfinished week", async () => {
+    mockFetch({ games: [
+      gameHeader,
+      "2025,1,REG,KC,BUF,0,14,2025-09-07,13:00,shutout",
+      "2025,2,REG,PHI,DAL,7,0,2025-09-14,13:00,played",
+      "2025,2,REG,BUF,KC,0,NA,2025-09-14,,",
+      "2025,2,REG,,PHI,7,0,2025-09-14,16:00,no-home",
+      "2025,2,REG,DAL,PHI,0,7,,16:00,no-date",
+      "2025,3,PRE,DAL,PHI,0,7,2025-09-21,16:00,exhibition",
+    ].join("\n") });
+    const snapshot = await buildNflSnapshot({ skipPlayerLeaders: true });
+    expect(snapshot.week).toBe(1);
+    expect(snapshot.recentFixtures.map(({ id }) => id)).toEqual(["played", "shutout"]);
+    expect(snapshot.upcomingFixtures).toMatchObject([{
+      id: "2025-w2-KC-BUF", utcDate: "2025-09-14T17:00:00Z",
+      status: "SCHEDULED", score: { home: 0, away: null, winner: null },
+    }]);
+    expect(snapshot.teamSnapshots.buf.form).toEqual({
+      sequence: ["W"], wins: 1, losses: 0, ties: 0, pointsFor: 14, pointsAgainst: 0,
+    });
+  });
+
+  it("uses franchise aliases in fixtures even without matching team metadata", async () => {
+    mockFetch({ games: [
+      gameHeader,
+      "2025,1,REG,OAK,SD,7,14,2025-09-07,13:00,west",
+      "2025,2,REG,WSH,JAC,14,14,2025-09-14,13:00,east",
+    ].join("\n") });
+    const snapshot = await buildNflSnapshot({ skipPlayerLeaders: true });
+    expect(snapshot.recentFixtures).toMatchObject([
+      { homeTeam: { id: "was" }, awayTeam: { id: "jax" }, score: { winner: "TIE" } },
+      { homeTeam: { id: "lv", shortName: "LV", crest: null }, awayTeam: { id: "lac" } },
+    ]);
+  });
+
+  it("filters inactive and unassigned players, retains half sacks and ranks fallback names", async () => {
+    mockFetch({ stats: [
+      playerStatsCsv().split("\n")[0],
+      ',"Smith, Alex",OAK,QB,8,1320,0,0,0',
+      "Inactive,,BUF,QB,0,4200,700,0,0",
+      "Unassigned,,,QB,8,2000,0,0,0",
+      "Receiver,,KC,WR,9,1400,NA,500,0",
+      ",,PHI,LB,3,0,0,0,2.5",
+    ].join("\n") });
+    const { leaders } = await buildNflSnapshot();
+    expect(leaders.passing).toMatchObject([{ name: "Smith, Alex", teamId: "lv", total: 1320, rank: 1 }]);
+    expect(leaders.rushing).toEqual([]);
+    expect(leaders.receiving).toMatchObject([{ name: "Receiver", total: 500 }]);
+    expect(leaders.sacks).toMatchObject([{ name: "Unknown", total: 2.5 }]);
   });
 });

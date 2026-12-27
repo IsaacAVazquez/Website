@@ -224,27 +224,35 @@ function fixtureTeam(competitor: EspnCompetitor | undefined): WorldCupFixtureTea
   };
 }
 
+// A missing tally cannot decide a match, while a reported zero can.
+function parseGoals(value: EspnCompetitor["score"]): number | null {
+  if (value == null || (typeof value === "string" && !/^\d+$/.test(value.trim()))) {
+    return null;
+  }
+  const goals = Number(value);
+  return Number.isSafeInteger(goals) && goals >= 0 ? goals : null;
+}
+
 export function buildFixture(event: EspnEvent): WorldCupFixture | null {
   const competition = event.competitions?.[0];
   const competitors = competition?.competitors ?? [];
-  const home = competitors.find((c) => c.homeAway === "home") ?? competitors[0];
-  const away = competitors.find((c) => c.homeAway === "away") ?? competitors[1];
+  const unlabeled = competitors.filter((c) => !c.homeAway);
+  const home = competitors.find((c) => c.homeAway === "home") ?? unlabeled.shift();
+  const away = competitors.find((c) => c.homeAway === "away") ?? unlabeled.shift();
   if (!home || !away) return null;
 
   const status = normalizeStatus(
     competition?.status?.type ?? event.status?.type
   );
-  const homeScore = home.score != null ? toNumber(home.score) : null;
-  const awayScore = away.score != null ? toNumber(away.score) : null;
+  const homeScore = parseGoals(home.score);
+  const awayScore = parseGoals(away.score);
   // Penalty shootout tallies (null when absent, never 0-defaulted): a knockout
   // tie level after regulation and extra time is decided on penalties, and
   // ESPN reports each side's count here. Without them a "1-1" result with a
   // winner renders as a bare draw. Only home/away goals default to 0 elsewhere;
   // a missing shootout must stay null so we can tell "no shootout" from "0".
-  const homeShootout =
-    home.shootoutScore != null ? toNumber(home.shootoutScore) : null;
-  const awayShootout =
-    away.shootoutScore != null ? toNumber(away.shootoutScore) : null;
+  const homeShootout = parseGoals(home.shootoutScore);
+  const awayShootout = parseGoals(away.shootoutScore);
   const hasShootout = homeShootout != null || awayShootout != null;
   let winner: WorldCupFixture["score"]["winner"] = null;
   if (status === "FINISHED") {

@@ -919,3 +919,38 @@ describe("buildGolfSnapshotData cut line", () => {
     expect(summary.tournament?.cutLine).toBeNull();
   });
 });
+
+describe("cut score parsing", () => {
+  it.each([
+    [" E ", 0], ["e", 0], ["+3", 3], ["-2", -2], ["0", 0],
+  ] as const)("reads the displayed score %s when a numeric value is absent", (displayValue, expected) => {
+    expect(extractCutScore({ tournament: { cutScore: { displayValue } } })).toBe(expected);
+  });
+
+  it.each([
+    { displayValue: "TBD" },
+    { displayValue: "  " },
+    { displayValue: "—" },
+    { value: Number.NaN },
+    { value: Infinity },
+  ])("keeps a scheduled cut pending for an unusable feed value %p", (cutScore) => {
+    expect(deriveCutState({ tournament: { cutRound: 2, cutCount: 65, cutScore } })).toEqual({
+      cutLine: null, cutState: "pending", cutCount: null,
+    });
+  });
+
+  it("prefers a numeric even-par cut to conflicting display and status values", () => {
+    expect(extractCutScore({
+      tournament: { cutScore: { value: 0, displayValue: "+2" }, cutCount: 65 },
+      status: { cutLine: -3 },
+    })).toBe(0);
+  });
+
+  it("uses the event cut when both the tournament and competition have placeholders", () => {
+    expect(extractCutScore({
+      tournament: { cutScore: 0, cutCount: 0 },
+      competitions: [{ status: { cutLine: { displayValue: "TBD" } } }],
+      status: { cutLine: -1 },
+    })).toBe(-1);
+  });
+});

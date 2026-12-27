@@ -1,6 +1,7 @@
 import React from "react";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { fireEvent, within } from "@testing-library/react";
 import { SpaceXMissionControlClient } from "../spacex-mission-control-client";
 import { DEFAULT_MISSION_CONTROL_STATE } from "../spacex-mission-control-state";
 import type {
@@ -363,6 +364,108 @@ describe("SpaceXMissionControlClient", () => {
       `/spacex-mission-control?launch=${upcomingLaunch.id}`,
       { scroll: false }
     );
+  });
+
+  it("opens the vehicle comparison by keyboard and shows each named rocket once", async () => {
+    const launchDetails = {
+      first: detail,
+      repeat: { ...detail, id: "repeat" },
+      missing: { ...detail, id: "missing", rocket: null },
+      other: {
+        ...detail, id: "other",
+        rocket: {
+          ...detail.rocket!, name: "Test vehicle", active: false, type: null, company: null,
+          description: null, heightMeters: 35, diameterMeters: null, massKg: null,
+          successRatePct: 0, costPerLaunch: null, firstFlight: null,
+        },
+      },
+    };
+    await act(async () => root.render(
+      <SpaceXMissionControlClient initialState={DEFAULT_MISSION_CONTROL_STATE} initialData={createInitialData({ launchDetails })} />
+    ));
+    const page = within(container);
+    const manifest = page.getByRole("tab", { name: "Manifest" });
+    fireEvent.keyDown(manifest, { key: "ArrowRight" });
+    const vehicles = page.getByRole("tab", { name: "Vehicles" });
+    expect(vehicles).toHaveFocus();
+    const panel = within(page.getByRole("tabpanel", { name: "Vehicles" }));
+    expect(panel.getAllByRole("article")).toHaveLength(2);
+    expect(panel.getByRole("heading", { name: "Falcon 9" })).toBeVisible();
+    expect(panel.getByText("549.054 t")).toBeVisible();
+    expect(panel.getByText("Retired")).toBeVisible();
+    expect(panel.getByText("Manufacturer unlisted")).toBeVisible();
+    expect(panel.getByText("0%")).toBeVisible();
+    expect(panel.getAllByText("Unavailable")).toHaveLength(4);
+    const tall = panel.getByRole("img", { name: /Falcon 9 height silhouette, 70 meters/ });
+    const short = panel.getByRole("img", { name: /Test vehicle height silhouette, 35 meters/ });
+    expect(Number(tall.getAttribute("height"))).toBeGreaterThan(Number(short.getAttribute("height")));
+    fireEvent.keyDown(vehicles, { key: "ArrowRight" });
+    expect(manifest).toHaveFocus();
+    expect(page.getByRole("tabpanel", { name: "Manifest" })).toBeVisible();
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it("retries just the missing summary after a malformed reply without losing the manifest", async () => {
+    mockFetch.mockResolvedValueOnce({ ok: true, json: async () => null })
+      .mockResolvedValueOnce({ ok: true, json: async () => refreshedSummary });
+    await act(async () => root.render(
+      <SpaceXMissionControlClient initialState={DEFAULT_MISSION_CONTROL_STATE}
+        initialData={createInitialData({ summary: null, summaryError: "Summary unavailable" })} />
+    ));
+    const page = within(container);
+    const retry = () => page.getByRole("button", { name: "Retry live data" });
+    fireEvent.click(retry());
+    await flushPromises();
+    expect(page.getByTestId("mission-hero")).toHaveTextContent(/Check your connection/);
+    expect(page.getByTestId("mission-board")).toHaveTextContent(upcomingLaunch.name);
+    fireEvent.click(retry());
+    await flushPromises();
+    expect(page.getByTestId("mission-hero")).toHaveTextContent(refreshedUpcomingLaunch.name);
+    expect(mockFetch.mock.calls.map(([url]) => url)).toEqual(["/api/spacex/summary", "/api/spacex/summary"]);
+  });
+
+  it("pauses polling while hidden, combines resume signals and still allows manual refresh", async () => {
+    jest.useFakeTimers({ now: Date.parse("2026-04-30T12:00:00Z") });
+    documentVisibility = "hidden";
+    mockFetch.mockImplementation(async (url: string) => ({
+      ok: true, json: async () => url.endsWith("/summary") ? summary : { launches: [upcomingLaunch] },
+    }));
+    await act(async () => root.render(
+      <SpaceXMissionControlClient initialState={DEFAULT_MISSION_CONTROL_STATE} initialData={createInitialData()} />
+    ));
+    act(() => {
+      jest.advanceTimersByTime(300_000);
+      window.dispatchEvent(new Event("focus"));
+    });
+    expect(mockFetch).not.toHaveBeenCalled();
+    documentVisibility = "visible";
+    fireEvent(document, new Event("visibilitychange"));
+    await flushPromises();
+    fireEvent(window, new Event("focus"));
+    await flushPromises();
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    fireEvent.click(within(container).getByRole("button", { name: "Refresh data" }));
+    await flushPromises();
+    expect(mockFetch).toHaveBeenCalledTimes(4);
+  });
+
+  it("keeps the newest summary if an earlier request fails after a manual refresh", async () => {
+    let failOld!: (error: Error) => void;
+    const pending = new Promise<never>((_, reject) => { failOld = reject; });
+    mockFetch.mockImplementation(async (url: string) => ({
+      ok: true, json: async () => url.endsWith("/summary") ? refreshedSummary : { launches: [refreshedUpcomingLaunch] },
+    })).mockReturnValueOnce(pending);
+    await act(async () => root.render(
+      <SpaceXMissionControlClient initialState={DEFAULT_MISSION_CONTROL_STATE} />
+    ));
+    const page = within(container);
+    expect(mockFetch.mock.calls[0][0]).toBe("/api/spacex/summary");
+    fireEvent.click(page.getByRole("button", { name: "Refresh data" }));
+    await flushPromises();
+    expect(page.getByTestId("mission-hero")).toHaveTextContent(refreshedUpcomingLaunch.name);
+    await act(async () => failOld(new Error("Old request failed")));
+    expect(page.getByTestId("mission-hero")).toHaveTextContent(refreshedUpcomingLaunch.name);
+    expect(container).not.toHaveTextContent(/Countdown timers are intentionally suppressed/);
   });
 
   it("renders server-hydrated summary, board, and detail data without mount-time browser fetches", async () => {

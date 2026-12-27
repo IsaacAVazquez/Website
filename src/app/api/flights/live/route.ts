@@ -23,10 +23,12 @@ interface Answer { position: LivePosition | null; checkedAt: string }
 
 const ageSeconds = (answer: Answer) => (Date.now() - Date.parse(answer.checkedAt)) / 1000;
 
-const isReusable = (answer: Answer | null) =>
-  isRecord(answer) &&
-  (answer.position === null || (isFiniteNumber(answer.position?.lat) && isFiniteNumber(answer.position.lon))) &&
-  ageSeconds(answer) < ANSWER_SECONDS;
+function isReusable(answer: Answer | null) {
+  if (!isRecord(answer) || typeof answer.checkedAt !== "string") return false;
+  const age = ageSeconds(answer);
+  return age >= 0 && age < ANSWER_SECONDS &&
+    (answer.position === null || (isFiniteNumber(answer.position?.lat) && isFiniteNumber(answer.position.lon)));
+}
 
 /** The answers every instance can reuse, by callsign, without the expired or malformed ones. */
 async function readAnswers(): Promise<Record<string, Answer>> {

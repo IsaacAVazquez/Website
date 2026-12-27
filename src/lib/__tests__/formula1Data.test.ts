@@ -802,3 +802,132 @@ describe("buildFormula1SnapshotData with responses shaped like OpenF1's", () => 
     expect(requestCount).toBe(1);
   });
 });
+
+describe("Formula 1 snapshot with partial results", () => {
+  const meeting = {
+    meeting_key: 1, meeting_name: "Test Grand Prix",
+    date_start: "2026-04-03T12:00:00Z", date_end: "2026-04-05T15:00:00Z",
+  };
+  const race = {
+    meeting_key: 1, session_key: 10, session_name: "Race", session_type: "Race",
+    date_start: "2026-04-05T13:00:00Z", date_end: meeting.date_end,
+  };
+
+  function build(overrides: Record<string, unknown>, at = "2026-04-06T00:00:00Z") {
+    const feeds: Record<string, unknown> = {
+      meetings: [meeting], sessions: [race], session_result: [],
+      championship_drivers: [], championship_teams: [], drivers: [],
+      ...overrides,
+    };
+    const fetchImpl = createOpenF1Fetch((url) => {
+      const endpoint = url.pathname.split("/").at(-1)!;
+      if (!Object.hasOwn(feeds, endpoint)) throw new Error("Unexpected request " + url.pathname);
+      return feeds[endpoint];
+    });
+    return buildFormula1SnapshotData({ fetchImpl, now: new Date(at), minIntervalMs: 0 });
+  }
+
+  it("keeps race order, millisecond precision and lap gaps without a championship feed", async () => {
+    const snapshot = await build({ session_result: [
+      { driver_number: 7, position: 3, gap_to_leader: "  +1 LAP  " },
+      { driver_number: 44, position: 1, duration: 3599.9999, gap_to_leader: 0 },
+      { driver_number: 4, position: 2, duration: 65.012, gap_to_leader: 1.23456 },
+      { driver_number: 55, position: 4, gap_to_leader: " " },
+      { position: 1 },
+    ] });
+    expect(snapshot.standingsMeetingKey).toBeNull();
+    expect(snapshot.driverStandings).toEqual([]);
+    const round = snapshot.meetings[0];
+    expect(round.resultPublished).toBe(true);
+    expect(round.classification).toMatchObject([
+      { driverNumber: 44, driverName: "Driver 44", durationLabel: "1:00:00.000", gapToLeaderLabel: "Leader" },
+      { driverNumber: 4, durationLabel: "1:05.012", gapToLeaderLabel: "+1.235s" },
+      { driverNumber: 7, durationLabel: null, gapToLeaderLabel: "+1 LAP" },
+      { driverNumber: 55, durationLabel: null, gapToLeaderLabel: null },
+    ]);
+    expect(round.podium.map(({ driverNumber }) => driverNumber)).toEqual([44, 4, 7]);
+  });
+
+  it("orders unplaced drivers after finishers and prioritizes disqualification over retirement", async () => {
+    const snapshot = await build({ session_result: [
+      { driver_number: 55, dns: true },
+      { driver_number: 16, dnf: true, dsq: true },
+      { driver_number: 4, dnf: true, number_of_laps: 35 },
+      { driver_number: 63, position: 1 },
+    ] });
+    const round = snapshot.meetings[0];
+    expect(round.classification).toMatchObject([
+      { driverNumber: 63, status: "classified", statusLabel: "Finished" },
+      { driverNumber: 4, status: "dnf", statusLabel: "DNF", lapsCompleted: 35 },
+      { driverNumber: 16, status: "dsq", statusLabel: "DSQ", position: null },
+      { driverNumber: 55, status: "dns", statusLabel: "DNS", lapsCompleted: 0 },
+    ]);
+    expect(round.podium.map(({ driverNumber }) => driverNumber)).toEqual([63]);
+  });
+
+  it("keeps prior points when current points are missing, but respects an explicit zero", async () => {
+    const snapshot = await build({
+      session_result: [{ driver_number: 4, position: 1 }],
+      drivers: [{}, { driver_number: 4, full_name: " Alex ", team_name: " Team A " }],
+      championship_drivers: [
+        { driver_number: 7, position_current: 2, points_start: 6, points_current: 0 },
+        { driver_number: 4, position_current: 1, points_start: 20 },
+        { driver_number: 4 }, { position_current: 3 },
+      ],
+      championship_teams: [
+        { team_name: " ", position_current: 1 }, { team_name: "Unranked" },
+        { team_name: " Team A ", position_current: 1, points_start: 32 },
+        { team_name: "Team B", position_current: 2, points_current: 9 },
+      ],
+    });
+    expect(snapshot.driverStandings).toMatchObject([
+      { driverName: "Alex", teamName: "Team A", points: 20, pointsDelta: 0, previousPosition: null },
+      { driverName: "Driver 7", teamName: "Unknown team", points: 0, pointsDelta: -6 },
+    ]);
+    expect(snapshot.constructorStandings).toMatchObject([
+      { teamName: "Team A", points: 32, pointsDelta: 0 },
+      { teamName: "Team B", pointsBeforeRace: 0, points: 9, pointsDelta: 9 },
+    ]);
+  });
+
+  it("keeps the round and valid sessions when a result collection has the wrong shape", async () => {
+    const snapshot = await build({
+      sessions: [
+        { ...race, session_key: 1, session_name: " ", session_type: "Practice" },
+        { ...race, session_key: 2, session_name: "Practice", session_type: "Practice", date_end: "" },
+        { ...race, meeting_key: 2, session_key: 3 },
+        race,
+      ],
+      session_result: { detail: "Pending" },
+    });
+    expect(snapshot.meetings[0]).toMatchObject({
+      sessions: [{ key: "10", name: "Race" }], classification: [], podium: [], resultPublished: false,
+    });
+    expect(snapshot).toMatchObject({ standingsMeetingKey: null, driverStandings: [], constructorStandings: [] });
+  });
+
+  it.each([
+    ["2026-04-10T11:59:59Z", "upcoming", 1, 1],
+    ["2026-04-10T12:00:00Z", "live", 1, 0],
+    ["2026-04-12T15:00:00Z", "live", 1, 0],
+    ["2026-04-12T15:00:01Z", "completed", 2, 0],
+  ] as const)("selects the weekend and counts completed rounds at %s", async (at, status, completedRaces, upcomingRaces) => {
+    const next = {
+      meeting_key: 2, meeting_name: "Next", meeting_official_name: "NEXT GRAND PRIX",
+      date_start: "2026-04-10T12:00:00Z", date_end: "2026-04-12T15:00:00Z",
+    };
+    const snapshot = await build({ meetings: [next, meeting] }, at);
+    expect(snapshot.seasonMetrics).toMatchObject({ totalRaces: 2, completedRaces, upcomingRaces });
+    expect(snapshot.meetings[1].status).toBe(status);
+    expect(snapshot.defaultMeetingKey).toBe("2");
+    expect(snapshot.nextMeeting?.key ?? null).toBe(status === "completed" ? null : "2");
+    expect(snapshot.lastCompletedMeeting?.key).toBe(status === "completed" ? "2" : "1");
+  });
+
+  it("fails when every season contains only testing or cancelled rounds", async () => {
+    await expect(build({ meetings: [
+      { ...meeting, meeting_name: "Pre-Season Testing" },
+      { ...meeting, is_cancelled: true },
+    ] })).rejects.toMatchObject({ status: 502 });
+  });
+});

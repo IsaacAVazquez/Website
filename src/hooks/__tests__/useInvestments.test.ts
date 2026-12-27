@@ -148,8 +148,80 @@ describe("useInvestments derived calculations", () => {
   afterEach(() => {
     global.fetch = originalFetch;
     jest.restoreAllMocks();
+    jest.useRealTimers();
     resetBrowserStorageMemory();
     window.localStorage.clear();
+  });
+
+  it("merges a fractional purchase into the latest lot without fetching the same symbol again", async () => {
+    const lot = { symbol: "AAPL", shares: 1, averageCost: 100, notes: "Original lot" };
+    localStorage.setItem("portfolio_holdings", JSON.stringify([lot]));
+    global.fetch = jest.fn().mockResolvedValue({
+      ok: true, json: async () => ({ quotes: [validQuote("AAPL", 140)] }),
+    });
+    const { result } = renderHook(() => useInvestments());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    // Another tab saved more shares before its storage event reached this one.
+    localStorage.setItem("portfolio_holdings", JSON.stringify([{ ...lot, shares: 1.5 }]));
+    act(() => result.current.addHolding({ symbol: "AAPL", shares: 0.5, averageCost: 180 }));
+    expect(result.current.holdings).toEqual([{ ...lot, shares: 2, averageCost: 120 }]);
+    expect(JSON.parse(localStorage.getItem("portfolio_holdings")!)).toEqual(result.current.holdings);
+    expect(result.current.summary).toMatchObject({ totalValue: 280, totalCost: 240, totalGainLoss: 40 });
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("discards an in-flight quote after the last position is removed", async () => {
+    localStorage.setItem("portfolio_holdings", JSON.stringify([{ symbol: "AAPL", shares: 1, averageCost: 90 }]));
+    const pending = createDeferred<Response>();
+    global.fetch = jest.fn().mockReturnValue(pending.promise);
+    const { result } = renderHook(() => useInvestments());
+    expect(result.current.isLoading).toBe(true);
+    act(() => result.current.removeHolding("AAPL"));
+    expect(result.current.isLoading).toBe(false);
+    await act(async () => {
+      pending.resolve({ ok: true, json: async () => ({ quotes: [validQuote("AAPL")] }) } as Response);
+      await pending.promise;
+    });
+    expect(result.current.holdings).toEqual([]);
+    expect(result.current.summary.totalValue).toBe(0);
+    expect(result.current.lastUpdated).toBeNull();
+    expect(readStoredQuotes()).toEqual([]);
+    expect(result.current.snapshots).toEqual([]);
+    expect(global.fetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("backs off after an unreadable gateway response and an invalid success before recovering", async () => {
+    jest.useFakeTimers();
+    localStorage.setItem("portfolio_holdings", JSON.stringify([{ symbol: "AAPL", shares: 1, averageCost: 90 }]));
+    global.fetch = jest.fn()
+      .mockResolvedValueOnce({ ok: false, status: 502, json: async () => { throw new SyntaxError("HTML"); } })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ quotes: null }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({ quotes: [validQuote("AAPL", 115)] }) });
+    const { result } = renderHook(() => useInvestments());
+    const advance = (ms: number) => act(async () => { await jest.advanceTimersByTimeAsync(ms); });
+    await advance(999);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    await advance(2000);
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(result.current.snapshots).toEqual([]);
+    await advance(1);
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(result.current.error).toBeNull();
+    expect(result.current.enhancedHoldings[0]).toMatchObject({ priceSource: "live", currentPrice: 115 });
+  });
+
+  it("stops retrying an invalid quote response and leaves the position valued at cost", async () => {
+    jest.useFakeTimers();
+    localStorage.setItem("portfolio_holdings", JSON.stringify([{ symbol: "AAPL", shares: 2, averageCost: 90 }]));
+    global.fetch = jest.fn().mockResolvedValue({ ok: true, json: async () => ({}) });
+    const { result } = renderHook(() => useInvestments());
+    await act(async () => { await jest.advanceTimersByTimeAsync(30_000); });
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(result.current.error).toMatch(/invalid response/i);
+    expect(result.current.isLoading).toBe(false);
+    expect(result.current.enhancedHoldings[0]).toMatchObject({ priceSource: "costBasis", currentValue: 180 });
+    expect(readStoredQuotes()).toEqual([]);
   });
 
   it("falls back to average cost when a quote fetch returns an error placeholder", () => {

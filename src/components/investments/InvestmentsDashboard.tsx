@@ -186,6 +186,9 @@ export function InvestmentsDashboard({
   );
 
   const isEmpty = enhancedHoldings.length === 0;
+  // The filter disappears with the last holding, including a removal in
+  // another tab. Don't let a hidden query filter the next portfolio.
+  if (isEmpty && searchQuery) setSearchQuery("");
 
   // Quote tape uses only live/saved market prices. Cost basis is an accounting
   // input and should never masquerade as a quote.

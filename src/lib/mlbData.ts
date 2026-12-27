@@ -231,9 +231,9 @@ function normalizeGame(raw: StatsApiScheduleGame, teamLookup: Map<string, MlbTea
   if (isFinal && homeScore !== null && awayScore !== null) {
     if (homeScore > awayScore) winner = "HOME_TEAM";
     else if (awayScore > homeScore) winner = "AWAY_TEAM";
-  } else if (raw.teams?.home?.isWinner) {
+  } else if (isFinal && raw.teams?.home?.isWinner) {
     winner = "HOME_TEAM";
-  } else if (raw.teams?.away?.isWinner) {
+  } else if (isFinal && raw.teams?.away?.isWinner) {
     winner = "AWAY_TEAM";
   }
   return {
@@ -294,7 +294,7 @@ function normalizeStanding(
   const known = teamLookup.get(String(teamId));
   const wins = record.wins ?? 0;
   const losses = record.losses ?? 0;
-  const pct = Number.parseFloat(record.winningPercentage ?? "0");
+  const pct = Number.parseFloat(record.winningPercentage ?? "");
   return {
     id: String(teamId),
     code: known?.abbreviation ?? record.team?.abbreviation?.trim() ?? String(teamId),

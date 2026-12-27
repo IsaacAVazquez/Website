@@ -1,13 +1,15 @@
-import { act, cleanup, render, screen, fireEvent, within } from "@testing-library/react";
+import { act, cleanup, render, screen, fireEvent, waitFor, within } from "@testing-library/react";
+import { downloadFile } from "@/lib/downloadFile";
+
+jest.mock("@/lib/downloadFile", () => ({ downloadFile: jest.fn() }));
 
 // HoldingRow pulls historical prices through useStockData to draw a sparkline.
-// We don't exercise charting here, so stub the hook to an empty state — the row
-// then renders the "no trend" placeholder and stays deterministic.
+// Default to an empty history unless a test supplies closing prices.
 const mockUseStockData = jest.fn((symbol: string | null, section: string) => {
   void symbol;
   void section;
   return {
-    data: null,
+    data: null as { close: number }[] | null,
     isLoading: false,
     error: null,
     isNotFetched: false,
@@ -156,6 +158,19 @@ describe("HoldingsTable", () => {
     expect(trendCells.length).toBeGreaterThanOrEqual(1);
   });
 
+  it("draws a finite flat trend from only the last thirty closes", () => {
+    const history = [{ close: 1 }, ...Array.from({ length: 30 }, () => ({ close: 120 }))];
+    const empty = mockUseStockData(null, "price");
+    mockUseStockData.mockReturnValueOnce({ ...empty, data: history });
+    renderTable([makeHolding()]);
+    const path = screen.getByRole("table").querySelector("svg.invest-spark path");
+    const points = path?.getAttribute("d")?.split(" ") ?? [];
+    expect(points).toHaveLength(30);
+    const heights = points.map((point) => Number(point.split(",")[1]));
+    expect(heights.every(Number.isFinite)).toBe(true);
+    expect(new Set(heights).size).toBe(1);
+  });
+
   it("asks for a holding's price history only where the trend column shows", () => {
     // The stylesheet hides the column in print and at 1500px and under.
     mockUseStockData.mockClear();
@@ -298,6 +313,7 @@ describe("HoldingsTable", () => {
   });
 
   it("counts filtered rows against the whole book and keeps Export CSV", () => {
+    jest.mocked(downloadFile).mockClear();
     render(
       <HoldingsTable
         holdings={[]}
@@ -308,7 +324,60 @@ describe("HoldingsTable", () => {
       />
     );
     expect(screen.getByText(/^0 of 2 positions$/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Export CSV" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Export CSV" }));
+    expect(downloadFile).not.toHaveBeenCalled();
+  });
+
+  it("exports only visible positions in allocation order with safe names and numeric losses", () => {
+    jest.mocked(downloadFile).mockClear();
+    render(
+      <HoldingsTable
+        holdings={[
+          makeHolding({ symbol: "LOW", name: "=1+2", allocationPercent: 10, gainLoss: -12, gainLossPercent: -1 }),
+          makeHolding({ symbol: "HIGH", name: 'Acme, "A"', allocationPercent: 80 }),
+        ]}
+        portfolioSymbols={["LOW", "HIDDEN", "HIGH"]}
+        onUpdate={jest.fn()} onRemove={jest.fn()} onResearch={jest.fn()}
+      />
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Export CSV" }));
+    expect(downloadFile).toHaveBeenCalledTimes(1);
+    const [filename, csv, type] = jest.mocked(downloadFile).mock.calls[0];
+    expect(filename).toMatch(/^portfolio-holdings-\d{4}-\d{2}-\d{2}\.csv$/);
+    expect(type).toBe("text/csv;charset=utf-8");
+    expect(csv.split("\r\n")).toEqual([
+      "\uFEFFsymbol,name,shares,averageCost,currentPrice,currentValue,gainLoss,gainLossPercent",
+      'HIGH,"Acme, ""A""",10,150,198.12,1981.2,481.2,32.08',
+      "LOW,'=1+2,10,150,198.12,1981.2,-12,-1",
+    ]);
+  });
+
+  it("links a cost error to its field and accepts the correction with Enter", () => {
+    const { onUpdate } = renderTable([makeHolding()]);
+    fireEvent.click(screen.getByLabelText("Edit AAPL"));
+    const cost = screen.getByLabelText("Avg cost");
+    fireEvent.change(cost, { target: { value: "" } });
+    fireEvent.keyDown(cost, { key: "Enter" });
+    expect(cost).toBeInvalid();
+    expect(cost).toHaveAccessibleDescription("Average cost must be a positive number.");
+    expect(onUpdate).not.toHaveBeenCalled();
+    fireEvent.change(cost, { target: { value: "123.45" } });
+    expect(screen.queryByRole("alert")).toBeNull();
+    fireEvent.keyDown(cost, { key: "Enter" });
+    expect(onUpdate).toHaveBeenCalledWith("AAPL", { averageCost: 123.45 });
+  });
+
+  it("discards unsaved changes and returns focus to Edit on Escape", async () => {
+    const { onUpdate } = renderTable([makeHolding()]);
+    fireEvent.click(screen.getByLabelText("Edit AAPL"));
+    const shares = screen.getByLabelText("Shares");
+    fireEvent.change(shares, { target: { value: "40" } });
+    fireEvent.keyDown(shares, { key: "Escape" });
+    expect(onUpdate).not.toHaveBeenCalled();
+    const edit = screen.getByLabelText("Edit AAPL");
+    await waitFor(() => expect(edit).toHaveFocus());
+    fireEvent.click(edit);
+    expect(screen.getByLabelText("Shares")).toHaveValue(10);
   });
 
   it("requires a confirmation step before removing a holding", () => {

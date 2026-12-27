@@ -231,3 +231,134 @@ describe("generateItemListSchema", () => {
     expect(items[1].description).toBeUndefined();
   });
 });
+
+describe("profile structured data", () => {
+  it("combines expertise and declared topics in order without repeating names", () => {
+    const schema = generateEnhancedPersonSchema({
+      knowsAbout: ["Testing", "Product", "Testing"],
+      expertise: [{ name: "Product", yearsExperience: 2 }, { name: "Accessibility" }],
+    });
+    expect(schema.knowsAbout).toEqual(["Testing", "Product", "Accessibility"]);
+  });
+
+  it("preserves canonical profile data when optional collections are empty", () => {
+    expect(generateEnhancedPersonSchema({
+      knowsAbout: [], expertise: [], awards: [], alumniOf: [], affiliation: [], memberOf: [], hasOccupation: [],
+    })).toEqual(generateEnhancedPersonSchema({}));
+  });
+
+  it("attaches contact and identity fields to the canonical person in the profile", () => {
+    const person = {
+      name: "Example Author", alternateName: "EA", description: "Writer", jobTitle: "Editor",
+      image: "https://example.org/photo.jpg", sameAs: ["https://example.org/author"],
+      email: "editor@example.org", telephone: "+1 202 555 0100", address: { addressLocality: "Oakland" },
+      seeks: "Editorial work",
+    };
+    const page = generateProfilePageSchema({ person, description: "Author page" });
+    expect(page).toMatchObject({
+      description: "Author page", name: "Example Author | Professional Profile",
+      mainEntity: {
+        ...person, "@type": "Person", "@id": "https://isaacvazquez.com/about#person",
+        address: { "@type": "PostalAddress", addressLocality: "Oakland" },
+      },
+    });
+    expect(generateEnhancedPersonSchema({})).not.toHaveProperty("telephone");
+  });
+
+  it("keeps text and organizational awarders distinct and omits absent dates", () => {
+    const awarder = { name: "Local Foundation", "@type": "NonprofitOrganization" } as const;
+    const schema = generateEnhancedPersonSchema({
+      awards: [
+        { name: "First", awarder, dateAwarded: "2025-01-01" },
+        { name: "Second", awarder: "Readers" }, { name: "Third" },
+      ],
+    });
+    expect(JSON.parse(JSON.stringify(schema.award))).toEqual([
+      { "@type": "Award", name: "First", awarder, dateAwarded: "2025-01-01" },
+      { "@type": "Award", name: "Second", awarder: "Readers" },
+      { "@type": "Award", name: "Third" },
+    ]);
+  });
+
+  it("separates memberships, affiliations and the employer and retains explicit organization types", () => {
+    const school = { "@type": "CollegeOrUniversity", name: "University", url: "https://school.example.org" } as const;
+    const employer = {
+      name: "Example Company", description: "Publisher", url: "https://example.org",
+      address: { addressCountry: "US" },
+    };
+    const group = { name: "Writers", description: "Local group", url: "https://group.example.org" };
+    const schema = generateEnhancedPersonSchema({
+      affiliation: [school, group], worksFor: employer, memberOf: [group, school],
+      alumniOf: [{ ...school, address: { addressLocality: "Berkeley" }, degree: "BA" }],
+    });
+    expect(schema.worksFor).toEqual({ "@type": "Organization", ...employer });
+    expect(schema.affiliation).toEqual([school, { "@type": "Organization", ...group }]);
+    expect(schema.memberOf).toEqual([{ "@type": "Organization", ...group }, school]);
+    expect(schema.alumniOf).toEqual([{ ...school, address: { addressLocality: "Berkeley" } }]);
+  });
+
+  it("keeps employment dates and responsibilities on the role, leaving an ongoing role open", () => {
+    const role = {
+      "@type": "Role" as const, name: "Editor", skills: ["Editing"], responsibilities: ["Review"],
+      occupationLocation: { "@type": "City" as const, name: "Oakland" },
+      startDate: "2024-01", endDate: "2025-02", employer: { name: "Example Press" },
+    };
+    const schema = generateEnhancedPersonSchema({
+      hasOccupation: [role, { "@type": "Occupation", name: "Writer", startDate: "2025-03" }],
+    });
+    expect(JSON.parse(JSON.stringify(schema.hasOccupation))).toEqual([
+      role, { "@type": "Occupation", name: "Writer", startDate: "2025-03" },
+    ]);
+  });
+});
+
+describe("structured data defaults and explicit overrides", () => {
+  it("keeps an explicit access restriction, language and revision date on an article", () => {
+    const schema = generateArticleSchema({
+      headline: "Ensayo", inLanguage: "es", isAccessibleForFree: false,
+      image: "cover.jpg", datePublished: "2026-01-01", dateModified: "2026-04-15",
+      publisher: { name: "Example Press" },
+    });
+    expect(schema).toMatchObject({
+      inLanguage: "es", isAccessibleForFree: false, image: ["cover.jpg"],
+      datePublished: "2026-01-01", dateModified: "2026-04-15",
+    });
+    expect(schema.publisher).toEqual({ "@type": "Organization", name: "Example Press" });
+  });
+
+  it("keeps a known modification date without inventing publication details or empty topic lists", () => {
+    const schema = generateArticleSchema({
+      headline: "Archived", dateModified: "2025-01-01", mentions: [], about: [],
+    });
+    expect(schema.dateModified).toBe("2025-01-01");
+    expect(schema).not.toHaveProperty("datePublished");
+    expect(schema).not.toHaveProperty("mentions");
+    expect(schema).not.toHaveProperty("about");
+  });
+
+  it("distinguishes an omitted FAQ author from an unnamed or legacy text author", () => {
+    const faq = generateFAQSchema([
+      { question: "One?", answer: "First" },
+      { question: "Two?", answer: "Second", author: {} },
+      { question: "Three?", answer: "Third", author: stringAuthor("Guest") },
+    ]);
+    const answers = faq.mainEntity.map((item) => item.acceptedAnswer);
+    expect(answers[0]).not.toHaveProperty("author");
+    expect(answers[1].author).toEqual({ "@type": "Person", name: "Isaac Vazquez" });
+    expect(answers[2].author).toEqual({ "@type": "Person", name: "Guest" });
+  });
+
+  it("uses the site root for an empty breadcrumb trail", () => {
+    expect(generateBreadcrumbSchema([])).toMatchObject({
+      "@id": "https://isaacvazquez.com#breadcrumb", itemListElement: [],
+    });
+  });
+
+  it("preserves absolute list positions and collection URLs on paginated lists", () => {
+    const url = "https://example.org/archive?page=3";
+    const schema = generateItemListSchema({
+      name: "Archive", url, items: [{ name: "Entry", url: "https://example.org/entry", position: 21 }],
+    });
+    expect(schema).toMatchObject({ url, numberOfItems: 1, itemListElement: [{ position: 21, name: "Entry" }] });
+  });
+});

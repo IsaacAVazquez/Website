@@ -2,6 +2,8 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import type { EarthquakeSummary, QuakeEvent } from "@/types/earthquake";
 import { EarthquakeClient } from "../earthquake-client";
 import { DEFAULT_EARTHQUAKE_STATE } from "../earthquake-state";
+import { SAVED_PLACES_KEY } from "../savedPlaces";
+import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 
 const mockPush = jest.fn();
 const mockReplace = jest.fn();
@@ -366,6 +368,87 @@ describe("EarthquakeClient", () => {
     rerender(client(drawn));
     expect(screen.getByTestId("quake-inline-detail")).toBeInTheDocument();
     expect(scrollIntoView).toHaveBeenCalledTimes(1);
+  });
+
+  describe("saving places", () => {
+    const panel = () => within(document.getElementById("saved-places")!);
+    const field = (label: string, value: string) =>
+      fireEvent.change(panel().getByLabelText(label), { target: { value } });
+    const save = () => fireEvent.click(panel().getByRole("button", { name: "Save place" }));
+    function enterPlace(name: string) {
+      field("Place name", name);
+      field("Latitude", String(quake.latitude));
+      field("Longitude", String(quake.longitude));
+    }
+
+    beforeEach(() => {
+      localStorage.removeItem(SAVED_PLACES_KEY);
+      resetBrowserStorageMemory();
+    });
+    afterEach(() => {
+      localStorage.removeItem(SAVED_PLACES_KEY);
+      resetBrowserStorageMemory();
+    });
+
+    it("restores the saved thresholds, counts duplicate feed entries once and switches results by place", () => {
+      const overlapping = { ...summary, significant: [quake], feedStatus: "stale-fallback" as const };
+      const view = renderClient(overlapping);
+      enterPlace("  Fern Forest  ");
+      field("Radius in km", "1");
+      field("Minimum magnitude", "3.3");
+      save();
+      expect(panel().getByText("Saved Fern Forest.")).toHaveAttribute("role", "status");
+      expect(panel().getByLabelText("Place name")).toHaveValue("");
+      expect(panel().getByLabelText("Radius in km")).toHaveValue(100);
+      view.unmount();
+      renderClient(overlapping);
+      const picker = panel().getByLabelText("Saved place") as HTMLSelectElement;
+      const first = picker.value;
+      expect(picker).toHaveDisplayValue("Fern Forest");
+      expect(panel().getByText(/within 1 km · M3.3 and up/)).toHaveTextContent("saved fallback");
+      expect(panel().getAllByRole("button", { name: /Fern Forest, Hawaii/ })).toHaveLength(1);
+
+      enterPlace("Stronger only");
+      field("Minimum magnitude", "3.4");
+      save();
+      expect(picker).toHaveDisplayValue("Stronger only");
+      expect(panel().getByText(/No events in the supplied lists/)).toBeVisible();
+      field("Saved place", first);
+      expect(panel().getByRole("button", { name: /Fern Forest, Hawaii/ })).toBeVisible();
+    });
+
+    it("rejects a blank name without losing the coordinates already entered", () => {
+      renderClient();
+      enterPlace("   ");
+      save();
+      expect(panel().getByText(/Enter a name, valid coordinates/)).toHaveAttribute("role", "status");
+      expect(panel().getByLabelText("Latitude")).toHaveValue(quake.latitude);
+      expect(localStorage.getItem(SAVED_PLACES_KEY)).toBeNull();
+    });
+
+    it("preserves a twentieth place added in another tab before its storage event arrives", () => {
+      const places = Array.from({ length: 20 }, (_, i) => ({
+        id: `place-${i}`, name: `Place ${i}`, latitude: 0, longitude: i, radiusKm: 10, minMagnitude: 0,
+      }));
+      localStorage.setItem(SAVED_PLACES_KEY, JSON.stringify(places.slice(0, 19)));
+      renderClient();
+      enterPlace("My draft");
+      localStorage.setItem(SAVED_PLACES_KEY, JSON.stringify(places));
+      save();
+      expect(panel().getByText(/The limit is 20/)).toBeVisible();
+      expect(panel().getByLabelText("Place name")).toHaveValue("My draft");
+      expect(JSON.parse(localStorage.getItem(SAVED_PLACES_KEY)!)).toEqual(places);
+    });
+
+    it("keeps matches usable and warns when the browser refuses to save", () => {
+      renderClient();
+      jest.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });
+      enterPlace("Test location");
+      save();
+      expect(panel().getByText(/Browser storage is unavailable/)).toBeVisible();
+      expect(panel().getByRole("button", { name: /Fern Forest, Hawaii/ })).toBeVisible();
+      expect(localStorage.getItem(SAVED_PLACES_KEY)).toBeNull();
+    });
   });
 
   it("asks before a saved place is removed, then says it went and keeps focus in the panel", async () => {

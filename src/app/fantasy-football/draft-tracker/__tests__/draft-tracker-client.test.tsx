@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { FANTASY_NOTES_STORAGE_KEY } from "@/lib/fantasyLocal";
 import { DraftTrackerClient, waitCellReading } from "../draft-tracker-client";
 
 const mockUseDraftState = jest.fn();
@@ -59,12 +60,14 @@ jest.mock("../hooks/useDraftState", () => ({
 
 jest.mock("../components/DraftSetup", () => ({
   DraftSetup: ({
+    onSaveSettings,
     onPreviewScoring,
     onResume,
     onStartDraft,
     focusHeadingOnMount,
     storageBlocked,
   }: {
+    onSaveSettings: (settings: { totalTeams: number }) => boolean | void;
     onPreviewScoring?: (scoring: "STANDARD") => void;
     onResume?: () => void;
     onStartDraft?: () => void;
@@ -83,7 +86,9 @@ jest.mock("../components/DraftSetup", () => ({
       <button type="button" onClick={onResume}>
         Resume room
       </button>
-      <button type="button" onClick={onStartDraft}>
+      <button type="button" onClick={() => {
+        if (onSaveSettings({ totalTeams: 12 }) !== false) onStartDraft?.();
+      }}>
         Start mock draft
       </button>
     </div>
@@ -436,6 +441,9 @@ describe("DraftTrackerClient", () => {
     fireEvent.click(screen.getByRole("button", { name: "Log Sample Kicker" }));
 
     expect(screen.getByText(/A second kicker is a bold call\./)).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Dismiss note" }));
+    expect(screen.queryByText(/A second kicker/)).toBeNull();
+    expect(mockDraftPlayer).toHaveBeenCalledTimes(1);
   });
 
   it("does not focus board search when a pick was logged without a search", () => {
@@ -557,6 +565,76 @@ describe("DraftTrackerClient", () => {
       document.querySelector("#draft-decision-detail")?.querySelector('button[aria-label^="Log "]')
     ).toBeNull();
     expect(screen.getByRole("heading", { name: "What changes if you wait" })).toBeVisible();
+    fireEvent.click(screen.getByRole("button", { name: "Log Ja'Marr Chase as pick 2" }));
+    expect(mockDraftPlayer).toHaveBeenCalledTimes(1);
+    expect(mockDraftPlayer).toHaveBeenCalledWith(expect.objectContaining({ id: "wr-1" }));
+  });
+
+  it("logs the top recommendation once and routes Undo to the active room", () => {
+    const { undoLastPick } = mockUseDraftState();
+    render(<DraftTrackerClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Log Bijan Robinson as pick 2" }));
+    expect(mockDraftPlayer).toHaveBeenCalledTimes(1);
+    expect(mockDraftPlayer).toHaveBeenCalledWith(expect.objectContaining({ id: "rb-1" }));
+    fireEvent.click(screen.getByRole("button", { name: "Undo pick" }));
+    expect(undoLastPick).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps team names tied to draft slots and collapses the editor on request", () => {
+    const { setTeamName } = mockUseDraftState();
+    render(<DraftTrackerClient />);
+    const toggle = screen.getByRole("button", { name: /Name the teams/ });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const name = screen.getByRole("textbox", { name: "Slot 1 (you)" });
+    expect(name).toHaveAttribute("maxlength", "40");
+    fireEvent.change(name, { target: { value: "Oakland" } });
+    expect(setTeamName).toHaveBeenCalledWith(1, "Oakland");
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(name).not.toBeInTheDocument();
+  });
+
+  it("reads notes at export time and keeps the latest confirmation visible for its full duration", () => {
+    jest.useFakeTimers();
+    try {
+      render(<DraftTrackerClient />);
+      localStorage.setItem(FANTASY_NOTES_STORAGE_KEY, JSON.stringify({ "picked-1": "Starter" }));
+      fireEvent.click(screen.getByRole("button", { name: "Picks CSV" }));
+      expect(mockExportDraftResults).toHaveBeenLastCalledWith("csv", expect.objectContaining({
+        notes: { "picked-1": "Starter" },
+      }));
+      act(() => jest.advanceTimersByTime(2000));
+      localStorage.setItem(FANTASY_NOTES_STORAGE_KEY, JSON.stringify({ "picked-1": "Bench" }));
+      fireEvent.click(screen.getByRole("button", { name: "Recap CSV" }));
+      expect(mockExportDraftResults).toHaveBeenLastCalledWith("recap-csv", expect.objectContaining({
+        notes: { "picked-1": "Bench" },
+      }));
+      act(() => jest.advanceTimersByTime(3499));
+      expect(screen.getByText("Exported team recap CSV.")).toBeVisible();
+      act(() => jest.advanceTimersByTime(1));
+      expect(screen.queryByText("Exported team recap CSV.")).toBeNull();
+    } finally {
+      jest.useRealTimers();
+      localStorage.removeItem(FANTASY_NOTES_STORAGE_KEY);
+    }
+  });
+
+  it("preserves the parked room through Resume and resets it only when starting over", () => {
+    const { resetDraft, startDraft } = mockUseDraftState();
+    render(<DraftTrackerClient />);
+    const park = () => fireEvent.click(screen.getByRole("button", { name: "New room" }));
+    park();
+    fireEvent.click(screen.getByRole("button", { name: "Resume room" }));
+    expect(screen.getByText("#2 / 150")).toBeVisible();
+    expect(resetDraft).not.toHaveBeenCalled();
+    expect(mockUpdateSettings).not.toHaveBeenCalled();
+    park();
+    fireEvent.click(screen.getByRole("button", { name: "Start mock draft" }));
+    expect(resetDraft).toHaveBeenCalledTimes(1);
+    expect(mockUpdateSettings).toHaveBeenCalledWith({ totalTeams: 12 });
+    expect(resetDraft.mock.invocationCallOrder[0]).toBeLessThan(mockUpdateSettings.mock.invocationCallOrder[0]);
+    expect(startDraft).toHaveBeenCalledTimes(1);
   });
 
   it("keeps fascia undo available after the final pick", () => {

@@ -5,6 +5,7 @@ import { spawnSync } from "child_process";
 import { createHash } from "crypto";
 import os from "os";
 import path from "path";
+import { pathToFileURL } from "node:url";
 import { promises as fs } from "fs";
 
 import {
@@ -401,9 +402,10 @@ describe("buildArticleCoverImages", () => {
   // command. The project root has no articles, which fails the entry before
   // any network call.
   it("exits non-zero and prints the failed count when a planned cover fails", async () => {
+    // Load tsx in Node so the CLI test also runs where IPC sockets are unavailable.
     const run = spawnSync(
-      path.resolve("node_modules/.bin/tsx"),
-      [path.resolve("scripts/buildArticleCoverImages.ts"), "--only=a-history-of-horology"],
+      process.execPath,
+      ["--import", pathToFileURL(require.resolve("tsx")).href, path.resolve("scripts/buildArticleCoverImages.ts"), "--only=a-history-of-horology"],
       { cwd: await makeProjectRoot(), encoding: "utf8" }
     );
 

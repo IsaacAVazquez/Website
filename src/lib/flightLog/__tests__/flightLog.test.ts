@@ -231,6 +231,69 @@ describe("imports", () => {
     expect(result?.skipped).toEqual(["Row 3 has no full date."]);
   });
 
+  it.each([
+    ["UA", null], ["B6", null], ["", 7], ["", 42], ["", 1741],
+  ] as const)("preserves a partial flight identifier (%s, %p) through export and reimport", (carrier, number) => {
+    const saved = makeFlight({ date: "2026-06-01", from: "SFO", to: "JFK", carrier, number });
+    const imported = importCsv(exportCsv([saved]), reference)!;
+    expect(imported.flights).toEqual([saved]);
+    expect(mergeFlights([saved], imported.flights).added).toBe(0);
+  });
+
+  it("uses independent runway and gate times across midnight and withholds a diversion's arrival delay", () => {
+    const result = importCsv([
+      "Airline,Flight,From,To,Take off scheduled,Take off actual,Gate arrival scheduled,Gate arrival actual,Diverted to",
+      "UA,23,SFO,JFK,2026-12-31 23:55,2027-01-01 00:05,2027-01-01 08:30,2027-01-01 08:23,",
+      "UA,24,SFO,JFK,2026-12-30 23:55,,2026-12-31 08:30,2026-12-31 07:30,ORD",
+    ].join("\r\n"), reference);
+    expect(result?.flights).toMatchObject([
+      { date: "2026-12-31", schedDep: "23:55", schedArr: "08:30", depDelay: 10, arrDelay: -7 },
+      { status: "diverted", divertedTo: "ORD", depDelay: null, arrDelay: null },
+    ]);
+  });
+
+  it("reports unreadable dates and unknown airports without discarding valid neighboring rows", () => {
+    const result = importCsv([
+      "Date,From,To,Flight,Scheduled minutes,Source",
+      "2024-02-29,SFO,JFK,UA7,330,dot",
+      "2025-02-29,JFK,SFO,UA8,315,dot",
+      "2025-03-01,ZZZ,QQQ,UA9,315,dot",
+      "2025-03-02,SFO,JFK,UA10,invalid,other",
+    ].join("\n"), reference);
+    expect(result?.flights).toMatchObject([
+      { date: "2024-02-29", source: "dot", schedMinutes: 330 },
+      { date: "2025-03-02", source: "import", schedMinutes: null },
+    ]);
+    expect(result?.skipped).toEqual([
+      "Row 3 has no date I can read.",
+      "Row 4 names an airport I don't know (ZZZ, QQQ).",
+    ]);
+  });
+
+  it("uses the airline field when Flightradar24 has no flight number and preserves an unknown aircraft name", () => {
+    const result = importCsv([
+      "Date,Flight number,From,To,Dep time,Airline,Aircraft,Flight class,Flight reason",
+      "2025-03-04,,JFK,SFO,19:40,United (UA/UAL),Example aircraft (ZZZZ),4,2",
+      "2025-04,,JFK,SFO,19:40,United (UA/UAL),,,",
+    ].join("\n"), reference);
+    expect(result?.flights).toMatchObject([{
+      carrier: "UA", number: null, aircraft: "Example aircraft", cabin: "Premium economy", reason: "Business",
+    }]);
+    expect(result?.skipped).toEqual(["Row 3 has no full date."]);
+  });
+
+  it("imports the required tracker columns even when optional text and the flight code are absent", () => {
+    const result = importCsv("From,To,Date,Scheduled minutes\nSFO,ORD,2026-03-12,240", reference);
+    expect(result?.flights).toEqual([makeFlight({
+      from: "SFO", to: "ORD", date: "2026-03-12", schedMinutes: 240, source: "import",
+    })]);
+  });
+
+  it("does not turn an invalid zero flight number into a carrier", () => {
+    const result = importCsv("Date,Flight,From,To,Scheduled minutes\n2026-03-12,00,SFO,ORD,240", reference);
+    expect(result?.flights).toMatchObject([{ carrier: "", number: null, id: "2026-03-12__SFO_ORD" }]);
+  });
+
   it("round-trips its own export", () => {
     const log = [
       { ...fromRecord(record({ status: "diverted", divertedTo: "ORD" }), { name: "Boeing 737-900", built: 2012 }), seat: "12A", notes: 'Said "hello", twice\nand left' },

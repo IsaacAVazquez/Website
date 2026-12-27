@@ -171,6 +171,71 @@ describe("FantasyFormula1Client", () => {
     await waitFor(() => expect(mockReplace).not.toHaveBeenCalled());
   });
 
+  it("replaces a retired view and invalid sort while keeping the shared filter and unrelated parameters", () => {
+    currentSearchParams = new URLSearchParams("view=assets&sort=bad&focus=constructors&ref=weekly");
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+
+    expect(mockReplace).toHaveBeenCalledWith("/fantasy-formula-1?focus=constructors&ref=weekly", { scroll: false });
+    expect(mockPush).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Add Cadillac")).toBeVisible();
+    expect(screen.queryByLabelText("Add Valtteri Bottas")).toBeNull();
+  });
+
+  it("adds and clears a kind filter without losing the sort or unrelated parameters", async () => {
+    const user = userEvent.setup();
+    currentSearchParams = new URLSearchParams("ref=weekly&sort=price");
+    const props = { initialState: DEFAULT_FANTASY_FORMULA1_STATE, summary: createSummary() };
+    const { rerender } = render(<FantasyFormula1Client {...props} />);
+    const filters = within(screen.getByRole("group", { name: "Filter assets by kind" }));
+    await user.click(filters.getByRole("button", { name: "Drivers" }));
+    expect(mockPush).toHaveBeenLastCalledWith("/fantasy-formula-1?ref=weekly&sort=price&focus=drivers", { scroll: false });
+
+    currentSearchParams = new URLSearchParams("ref=weekly&sort=price&focus=drivers");
+    rerender(<FantasyFormula1Client {...props} />);
+    expect(screen.getByLabelText("Add Valtteri Bottas")).toBeVisible();
+    expect(screen.queryByLabelText("Add Cadillac")).toBeNull();
+    await user.click(filters.getByRole("button", { name: "Drivers", pressed: true }));
+    expect(mockPush).toHaveBeenLastCalledWith("/fantasy-formula-1?ref=weekly&sort=price", { scroll: false });
+  });
+
+  it.each(["Price", "Projection", "Form"])("orders the board by descending %s and clears the default sort from the URL", async (label) => {
+    const user = userEvent.setup();
+    currentSearchParams = new URLSearchParams(`focus=drivers&sort=${label.toLowerCase()}`);
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+    const board = within(screen.getByRole("region", { name: "Formula 1 fantasy asset board" }));
+    const column = board.getByRole<HTMLTableCellElement>("columnheader", { name: label }).cellIndex;
+    const values = board.getAllByRole<HTMLTableRowElement>("row").slice(1).map((row) =>
+      Number.parseFloat(row.cells[column].textContent!.replace(/^\$/, ""))
+    );
+    expect(values[0]).toBeGreaterThan(values.at(-1)!);
+    expect(values).toEqual([...values].sort((a, b) => b - a));
+
+    const sorts = within(screen.getByRole("group", { name: "Sort assets by" }));
+    expect(sorts.getByRole("button", { name: label, pressed: true })).toBeVisible();
+    await user.click(sorts.getByRole("button", { name: "Value" }));
+    expect(mockPush).toHaveBeenCalledWith("/fantasy-formula-1?focus=drivers", { scroll: false });
+  });
+
+  it("persists lock changes and removes a locked pick from both the slate and the saved team", async () => {
+    const user = userEvent.setup();
+    render(<FantasyFormula1Client initialState={DEFAULT_FANTASY_FORMULA1_STATE} summary={createSummary()} />);
+    const board = within(screen.getByRole("region", { name: "Formula 1 fantasy asset board" }));
+    const lineup = within(screen.getByTestId("fantasy-formula-1-lineup"));
+    const saved = () => JSON.parse(window.localStorage.getItem(getFantasyFormula1StorageKey(2026))!);
+
+    await user.click(board.getByLabelText("Add Valtteri Bottas"));
+    await user.click(board.getByLabelText("Add Cadillac"));
+    await user.click(lineup.getByLabelText("Lock Valtteri Bottas"));
+    expect(saved().lockedAssetIds).toEqual(["driver-77"]);
+    await user.click(lineup.getByLabelText("Unlock Valtteri Bottas"));
+    expect(saved().lockedAssetIds).toEqual([]);
+    await user.click(lineup.getByLabelText("Lock Cadillac"));
+    await user.click(board.getByLabelText("Remove Cadillac"));
+    expect(board.getByLabelText("Add Cadillac")).toBeEnabled();
+    expect(lineup.queryByLabelText("Unlock Cadillac")).toBeNull();
+    expect(saved()).toEqual({ driverIds: ["driver-77"], constructorIds: [], lockedAssetIds: [] });
+  });
+
   it("selects, removes, and persists lineup assets", async () => {
     const user = userEvent.setup();
     render(

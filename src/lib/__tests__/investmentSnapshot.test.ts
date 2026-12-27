@@ -143,3 +143,67 @@ describe("buildInvestmentSnapshot", () => {
     });
   });
 });
+
+describe("investment provider rows", () => {
+  const builtAt = "2026-10-02T21:00:00Z";
+  const price = { date: "2026-10-02", open: 12, high: 14, low: 10, close: 13, volume: 100 };
+
+  it("accepts zero volume, numeric strings and prices exactly on the day's limits", () => {
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, {
+      price: [{ ...price, open: "10", close: "14", volume: "0" }],
+    });
+    expect(snapshot.sections.price).toEqual([{ ...price, open: 10, close: 14, volume: 0 }]);
+    expect(snapshot.freshness?.sections.price).toBe(price.date);
+  });
+
+  it.each([
+    { date: null }, { open: 0 }, { high: 0 }, { low: -1 }, { close: 0 },
+    { volume: -1 }, { volume: "unknown" }, { low: 12.5 }, { high: 12.5 },
+  ])("rejects invalid price data %j without claiming coverage", (invalid) => {
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, { price: [{ ...price, ...invalid }] });
+    expect(snapshot.sections.price).toBeUndefined();
+    expect(snapshot.capabilities.price).toBe(false);
+    expect(snapshot.freshness?.sections.price).toBeUndefined();
+  });
+
+  it("keeps a valid price when a provider array also contains a missing row", () => {
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, { price: [null, price, {}] });
+    expect(snapshot.sections.price).toEqual([price]);
+  });
+
+  it("keeps only named officers with a title and normalizes both pay formats", () => {
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, {
+      officers: [
+        { name: "   ", title: "VP" },
+        { name: "Missing title" },
+        { name: "  Ana    Cruz ", title: "CEO", born: 1970, age: 56, pay: 100 },
+        { name: "Robin Lee", title: "CFO", yearBorn: 1981, pay: 0, totalPay: 120 },
+      ],
+    });
+    expect(snapshot.sections.officers).toEqual([
+      { name: "Ana Cruz", title: "CEO", yearBorn: 1970, age: 56, totalPay: 100 },
+      { name: "Robin Lee", title: "CFO", yearBorn: 1981, totalPay: 120 },
+    ]);
+    expect(snapshot.capabilities.officers).toBe(true);
+  });
+
+  it("ignores missing officer records without losing a valid officer or price", () => {
+    const officer = { name: "Ana Cruz", title: "CEO" };
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, { price: [price], officers: [null, officer] });
+    expect(snapshot.sections.officers).toEqual([officer]);
+    expect(snapshot.sections.price).toEqual([price]);
+  });
+
+  it("filters blank and missing news rows before applying the ten-story cap", () => {
+    const stories = Array.from({ length: 12 }, (_, i) => ({ title: `Story ${i}` }));
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, { news: [null, {}, { title: "   " }, ...stories] });
+    expect(snapshot.sections.news).toEqual(stories.slice(0, 10));
+  });
+
+  it("leaves malformed sections unavailable while keeping usable data", () => {
+    const snapshot = buildInvestmentSnapshot("TEST", builtAt, {
+      price: [price], news: { items: [] }, officers: [{ name: 42 }], fundamentals: { error: "timeout" },
+    });
+    expect(snapshot.capabilities).toMatchObject({ price: true, news: false, officers: false, fundamentals: false });
+  });
+});

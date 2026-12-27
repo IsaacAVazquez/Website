@@ -416,3 +416,72 @@ it("names a line button by its route as well as its colour", () => {
     screen.getByRole("button", { name: "Yellow line, Antioch to SFO/Millbrae" })
   ).toBeInTheDocument();
 });
+
+describe("nearest station", () => {
+  const original = Object.getOwnPropertyDescriptor(navigator, "geolocation");
+  const getCurrentPosition = jest.fn();
+
+  beforeEach(() => {
+    getCurrentPosition.mockClear();
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: { getCurrentPosition },
+    });
+  });
+
+  afterEach(() => {
+    if (original) Object.defineProperty(navigator, "geolocation", original);
+    else Reflect.deleteProperty(navigator, "geolocation");
+  });
+
+  function locate() {
+    fireEvent.click(screen.getByRole("button", { name: "Nearest station" }));
+  }
+
+  it.each([
+    [37.78, -122.4, "s2", "MONT", "0.0 mi"],
+    [38.79, -122.39, "s1", "EMBR", "69 mi"],
+  ] as const)("asks only on request and selects the closest station at %s, %s", (latitude, longitude, id, abbr, distance) => {
+    const onSelect = jest.fn();
+    renderSignature({ onSelect });
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    locate();
+    expect(screen.getByText(/Finding the closest station/)).toBeVisible();
+    expect(onSelect).not.toHaveBeenCalled();
+    const [success] = getCurrentPosition.mock.calls[0];
+    act(() => success({ coords: { latitude, longitude } }));
+    expect(onSelect).toHaveBeenCalledWith(id);
+    expect(screen.getByText(`${abbr} station is the closest station, about ${distance} away.`)).toBeVisible();
+  });
+
+  it("keeps manual selection available after a location denial", () => {
+    const onSelect = jest.fn();
+    const { container } = renderSignature({ onSelect });
+    locate();
+    const [, deny] = getCurrentPosition.mock.calls[0];
+    act(() => deny());
+    expect(screen.getByText(/Location is turned off/)).toBeVisible();
+    expect(onSelect).not.toHaveBeenCalled();
+    fireEvent.click(container.querySelectorAll('svg[role="img"] g')[1]);
+    expect(onSelect).toHaveBeenCalledWith("s2");
+  });
+
+  it("explains the manual path when the browser lacks geolocation", () => {
+    Reflect.deleteProperty(navigator, "geolocation");
+    const onSelect = jest.fn();
+    renderSignature({ onSelect });
+    locate();
+    expect(screen.getByText(/can't share a location.*pick a station/)).toBeVisible();
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+
+  it("clears the pending message if no stations can be matched", () => {
+    const onSelect = jest.fn();
+    renderSignature({ onSelect, stations: [], selectedStation: null, stationBoard: null });
+    locate();
+    const [success] = getCurrentPosition.mock.calls[0];
+    act(() => success({ coords: { latitude: 37.78, longitude: -122.4 } }));
+    expect(screen.queryByText(/closest station/)).toBeNull();
+    expect(onSelect).not.toHaveBeenCalled();
+  });
+});

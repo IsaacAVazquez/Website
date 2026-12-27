@@ -9,7 +9,7 @@ import type {
   WineTypeBreakdown,
 } from "@/types/wine";
 import { clamp, isRecord, prefixedId, roundTo } from "@/lib/utils";
-import { toLocalDateKey } from "@/lib/date-formatters";
+import { isLocalDateKey, toLocalDateKey } from "@/lib/date-formatters";
 
 export const WINE_CELLAR_STORAGE_KEY = "wine_cellar_entries_v1";
 
@@ -69,8 +69,7 @@ function sanitizeVintage(value: unknown): number | null {
 }
 
 function sanitizeIsoDate(value: unknown, fallback: string): string {
-  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return fallback;
-  return value;
+  return isLocalDateKey(value) ? value : fallback;
 }
 
 function sanitizeTimestamp(value: unknown, fallback: string): string {

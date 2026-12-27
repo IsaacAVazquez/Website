@@ -2,6 +2,7 @@ import { act, createEvent, fireEvent, render, screen, waitFor, within } from "@t
 import userEvent from "@testing-library/user-event";
 import { resetBrowserStorageMemory } from "@/lib/browserStorage";
 import { exportCsv } from "@/lib/flightLog/csv";
+import type { LivePosition } from "@/lib/flightLog/live";
 import type { FlightRecord, FlightSummary } from "@/lib/flightLog/history";
 import { FLIGHT_LOG_KEY, makeFlight, type LoggedFlight } from "@/lib/flightLog/log";
 import { findByNumber, loadMonth, loadReference, loadSummaries, type Airport, type Reference } from "@/lib/flightLog/reference";
@@ -46,6 +47,13 @@ async function open(query = "", log: LoggedFlight[] = []) {
   await waitFor(() => expect(screen.queryByText("Opening your log.")).toBeNull());
   return view;
 }
+
+const originalFetch = global.fetch;
+afterEach(() => {
+  global.fetch = originalFetch;
+  jest.useRealTimers();
+  jest.restoreAllMocks();
+});
 
 beforeEach(() => {
   localStorage.clear();
@@ -140,6 +148,104 @@ describe("the look up", () => {
     jest.mocked(loadReference).mockResolvedValue({ ...reference, airports });
     global.fetch = jest.fn((url: string) => (url.includes("/conditions") ? Promise.resolve(answers.shift()) : new Promise(() => {}))) as unknown as typeof fetch;
   };
+
+  it("shows delays and gusts separately from a missing FAA feed at the other airport", async () => {
+    const weather = {
+      fahrenheit: 45, sky: "rain", windMph: 14, gustMph: 26, visibilityMiles: "10+",
+    };
+    feeds({ ok: true, json: async () => ({ conditions: {
+      KSFO: { delays: ["Gate hold due to rain."], weather },
+      KEWR: { delays: null, weather: { ...weather, fahrenheit: 0, windMph: 0, visibilityMiles: "2" } },
+    } }) });
+    await open("view=lookup&flight=UA698");
+    expect(await screen.findByText("Gate hold due to rain.")).toBeVisible();
+    expect(screen.getByText("45°F, rain, wind 14 mph gusting to 26, visibility 10 miles or more.")).toBeVisible();
+    expect(screen.getByText("0°F, rain, calm wind, visibility 2 miles.")).toBeVisible();
+    expect(screen.getByText("The FAA delay feed isn't answering.")).toBeVisible();
+    expect(screen.queryByText("The FAA lists no delays here.")).toBeNull();
+  });
+
+  it("keeps the live lookup usable without a known route or on-time record", async () => {
+    jest.mocked(loadSummaries).mockResolvedValueOnce([]);
+    await open("view=lookup&flight=UA698");
+    expect(await screen.findByText(/I don't have a route for this number/)).toBeVisible();
+    expect(screen.getByText(/There is no on-time record for UA 698/)).toBeVisible();
+    expect(fetch).toHaveBeenCalledWith("/api/flights/live?callsign=UAL698");
+    expect(screen.queryByRole("region", { name: "Past flights" })).toBeNull();
+  });
+
+  it("uses the operating carrier's callsign and switches it when a different leg is chosen", async () => {
+    const airlines = new Map(reference.airlines);
+    airlines.set("OO", { name: "SkyWest", icao: "SKW" });
+    jest.mocked(loadReference).mockResolvedValue({ ...reference, airlines });
+    jest.mocked(loadSummaries).mockResolvedValue([summary, { ...summary, from: "ORD", operator: "OO" }]);
+    await open("view=lookup&flight=UA698");
+    fireEvent.click(await screen.findByRole("button", { name: "ORD to EWR" }));
+    expect(screen.getByText(/United Airlines, flown by SkyWest/)).toBeVisible();
+    expect(fetch).toHaveBeenLastCalledWith("/api/flights/live?callsign=SKW698");
+    expect(screen.getByRole("heading", { name: "UA 698, ORD to EWR" })).toBeVisible();
+  });
+
+  describe("live position", () => {
+    const cruising: LivePosition = {
+      lat: 41.98, lon: -87.9, altitude: 35012, speed: 450, track: 90, climb: 0, tail: "N12345", type: "A320",
+    };
+    const report = (position: LivePosition | null) => ({
+      ok: true, json: async () => ({ position, checkedAt: "2026-01-01T12:00:00Z" }),
+    } as Response);
+    const tick = () => act(async () => { await jest.advanceTimersByTimeAsync(240_000); });
+
+    it("reports distance and time at cruising speed and labels a retained position after failure", async () => {
+      jest.useFakeTimers();
+      jest.mocked(fetch).mockResolvedValueOnce(report(cruising)).mockRejectedValueOnce(new Error("offline"));
+      await open("view=lookup&flight=UA698");
+      const line = await screen.findByText(/in the air at 35,000 feet/);
+      expect(line).toHaveTextContent("518 mph");
+      expect(line).toHaveTextContent(/miles left to EWR, about .* at this speed/);
+      expect(line).toHaveTextContent("N12345, an Airbus A320");
+      await tick();
+      expect(line).toHaveTextContent("The last check failed");
+      expect(line).toHaveTextContent("35,000 feet");
+    });
+
+    it.each([
+      [{ altitude: null }, /UA 698 is on the ground/, /miles left/],
+      [{ altitude: 800, speed: 200 }, /in the air at 800 feet/, /at this speed/],
+      [{ lat: 1.3, lon: 103.8 }, /probably on another leg/, /miles left/],
+    ] as const)("avoids a misleading arrival estimate for %j", async (change, expected, excluded) => {
+      jest.mocked(fetch).mockResolvedValueOnce(report({ ...cruising, ...change }));
+      await open("view=lookup&flight=UA698");
+      expect(await screen.findByText(expected)).not.toHaveTextContent(excluded);
+    });
+
+    it("retries a failed first check but stops polling when receivers report no plane", async () => {
+      jest.useFakeTimers();
+      jest.mocked(fetch).mockRejectedValueOnce(new Error("offline")).mockResolvedValueOnce(report(null));
+      await open("view=lookup&flight=UA698");
+      expect(await screen.findByText(/position feed isn't answering/)).toBeVisible();
+      await tick();
+      expect(screen.getByText(/No receiver is picking up UA 698/)).toBeVisible();
+      await tick();
+      expect(fetch).toHaveBeenCalledTimes(2);
+    });
+
+    it("suspends checks in a hidden tab, refreshes on return and stops on unmount", async () => {
+      jest.useFakeTimers();
+      const visibility = jest.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      jest.mocked(fetch).mockResolvedValue(report(cruising));
+      const view = await open("view=lookup&flight=UA698");
+      await screen.findByText(/Checking whether UA 698/);
+      await tick();
+      expect(fetch).not.toHaveBeenCalled();
+      visibility.mockReturnValue("visible");
+      fireEvent(document, new Event("visibilitychange"));
+      expect(await screen.findByText(/in the air at 35,000 feet/)).toBeVisible();
+      view.unmount();
+      fireEvent(document, new Event("visibilitychange"));
+      await tick();
+      expect(fetch).toHaveBeenCalledTimes(1);
+    });
+  });
 
   it("asks the FAA and weather feeds again when the same flight is looked up after they failed", async () => {
     feeds(down, up);
@@ -386,6 +492,36 @@ describe("the log", () => {
     expect(screen.getByText(/this log only lasts until you close the tab/)).toBeInTheDocument();
     expect(screen.queryByText(/Your log is saved in this browser/)).toBeNull();
     refused.mockRestore();
+  });
+});
+
+describe("the totals", () => {
+  it("counts flown legs in the selected year and measures lateness only for recorded arrivals", async () => {
+    await open("view=stats&year=2025", [
+      makeFlight(record("2025-01-02")),
+      makeFlight({ ...record("2025-01-03"), arrDelay: 15, cause: "weather" }),
+      makeFlight({ ...record("2025-03-01"), status: "cancelled" }),
+      flight("2025-03-02"),
+      makeFlight({ ...record("2024-12-31"), arrDelay: 180 }),
+    ]);
+    const calendar = within(await screen.findByRole("region", { name: "Flights by month" }));
+    expect(calendar.queryByRole("rowheader", { name: "2024" })).toBeNull();
+    const cells = calendar.getAllByRole("cell").map((cell) => cell.textContent);
+    expect(cells.slice(0, 3)).toEqual(["2", "", "1"]);
+    expect(cells.at(-1)).toBe("3");
+    expect(screen.getByText(/1 cancelled flight is left out/)).toBeVisible();
+    expect(screen.getByText(/1 of the 2 arrivals/)).toHaveTextContent("15 min of waiting");
+    expect(screen.getByRole("img", { name: "2 arrivals from 5 min early to 15 min late" })).toBeVisible();
+    expect(screen.getByText(/weather on 1/)).toBeVisible();
+    expect(screen.getByText("Same plane twice")).toBeVisible();
+  });
+
+  it("shows no delay chart or arrival records when the log has no arrival times", async () => {
+    await open("view=stats", [flight("2025-01-02")]);
+    expect(await screen.findByRole("heading", { name: "Most flown" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "Early and late" })).toBeNull();
+    expect(screen.queryByText("Latest arrival")).toBeNull();
+    expect(screen.queryByText("Shortest")).toBeNull();
   });
 });
 

@@ -402,3 +402,79 @@ describe("investmentFreshness", () => {
     expect(merged.freshness?.retainedSections).toEqual(["price"]);
   });
 });
+
+describe("partial snapshot updates", () => {
+  function snapshot(sections: InvestmentSnapshot["sections"], day: string): InvestmentSnapshot {
+    return {
+      symbol: "TEST", source: "prefetched", lastUpdated: day, capabilities: {}, sections,
+      freshness: {
+        snapshotBuiltAt: day,
+        sections: {
+          ...(sections.industry ? { industry: day } : {}),
+          ...(sections.fundamentals ? { fundamentals: day } : {}),
+        },
+      },
+    };
+  }
+
+  it("finds the latest valid calendar date in a mixed, unordered history", () => {
+    expect(getPriceAsOf([
+      null, {}, { date: "2024-02-29" }, { report_date: "2026-02-30" }, { date: "2024-02-28" }, "invalid",
+    ])).toBe("2024-02-29");
+    expect(getPriceAsOf([{ date: "2025-02-29" }, { date: 0 }])).toBeNull();
+  });
+
+  it("matches industry rows by metric, keeps valid zeros and preserves the older section date", () => {
+    const prior = snapshot({ industry: [
+      { metric: "ROE", stockValue: 8, industryValue: 7 },
+      { metric: "PE", stockValue: 14, industryValue: 10 },
+      { metric: "PS", stockValue: 2, industryValue: 1 },
+    ] }, "2026-09-01");
+    const current = snapshot({ industry: [
+      { metric: "PE", stockValue: 15, industryValue: null },
+      { metric: "ROE", stockValue: 0, industryValue: 9 },
+      { metric: "PB", stockValue: 3, industryValue: 4 },
+    ] }, "2026-10-01");
+    const result = mergeInvestmentSnapshots(current, prior);
+    expect(result.sections.industry).toEqual([
+      { metric: "PE", stockValue: 15, industryValue: 10 },
+      { metric: "ROE", stockValue: 0, industryValue: 9 },
+      { metric: "PB", stockValue: 3, industryValue: 4 },
+      { metric: "PS", stockValue: 2, industryValue: 1 },
+    ]);
+    expect(result.freshness).toEqual({
+      snapshotBuiltAt: "2026-10-01", sections: { industry: "2026-09-01" }, retainedSections: ["industry"],
+    });
+    expect(current.sections.industry).toHaveLength(3);
+    expect(prior.sections.industry).toHaveLength(3);
+  });
+
+  it("fills empty or failed nested values without replacing a newer explicit zero", () => {
+    const prior = snapshot({ fundamentals: { ttmPe: 18, ttmEps: 9, marketCap: 12 } }, "2026-09-01");
+    const current = snapshot({ fundamentals: { ttmPe: "", ttmEps: 0, marketCap: { error: "timeout" } } }, "2026-10-01");
+    const result = mergeInvestmentSnapshots(current, prior);
+    expect(result.sections.fundamentals).toEqual({ ttmPe: 18, ttmEps: 0, marketCap: 12 });
+    expect(result.freshness?.sections.fundamentals).toBe("2026-09-01");
+    expect(result.freshness?.retainedSections).toEqual(["fundamentals"]);
+  });
+
+  it.each([
+    [19, 1, false],
+    [20, 15, true],
+    [20, 16, false],
+    [21, 16, true],
+    [21, 17, false],
+  ] as const)("checks the coverage threshold for %i prior and %i current price rows", (before, after, retain) => {
+    const prices = (count: number, month: string) => Array.from({ length: count }, (_, index) => ({
+      date: `2026-${month}-${String(index + 1).padStart(2, "0")}`, close: 100,
+    }));
+    const prior = snapshot({ price: prices(before, "09") }, "2026-09-30");
+    const current = snapshot({ price: prices(after, "10") }, "2026-10-31");
+    const expected = retain ? prior : current;
+    const merged = mergeInvestmentSnapshots(current, prior);
+    expect(merged.sections.price).toEqual(expected.sections.price);
+    expect(merged.freshness?.sections.price).toBe(getPriceAsOf(expected.sections.price));
+    expect(merged.freshness?.retainedSections).toEqual(retain ? ["price"] : undefined);
+    expect(replaceSnapshotPrice(prior, current).sections.price).toEqual(expected.sections.price);
+  });
+});

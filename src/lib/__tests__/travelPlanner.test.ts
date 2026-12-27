@@ -5,6 +5,7 @@ import {
   findActivityOverlaps,
   formatActivityTimeRange,
   getDayKeysBetween,
+  getDefaultActivityDate,
   parseTrips,
 } from "@/lib/travelPlanner";
 import type { Trip, TripActivity } from "@/types/travel";
@@ -40,6 +41,31 @@ function makeActivity(overrides: Partial<TripActivity> = {}): TripActivity {
 }
 
 describe("parseTrips", () => {
+  it.each([
+    ["2025-02-29", "2025-03-01", "2025-03-01"],
+    ["2024-02-29", "2024-02-30", "2024-02-29"],
+    ["2026-12-31", "2026-01-01", "2026-12-31"],
+  ])("repairs the stored range %s to %s into one real itinerary day", (startDate, endDate, expected) => {
+    const [trip] = parseTrips(JSON.stringify([makeTrip({ startDate, endDate })]));
+    expect(trip).toMatchObject({ id: "trip-1", startDate: expected, endDate: expected });
+    expect(calculateTripSummary(trip, expected).dayBuckets.map((day) => day.date)).toEqual([expected]);
+  });
+
+  it("repairs impossible calendar dates while keeping the stop and journal text", () => {
+    jest.useFakeTimers({ now: new Date(2026, 5, 13, 12) });
+    try {
+      const [trip] = parseTrips(JSON.stringify([{
+        ...makeTrip(),
+        activities: [null, { id: "a", date: "2026-06-31", title: "Museum", category: "unknown" }],
+        journal: [false, { id: "b", date: "2026-13-01", body: "Lunch by the river", mood: 42 }],
+      }]));
+      expect(trip.activities).toMatchObject([{ id: "a", date: "2026-06-13", title: "Museum", category: "other" }]);
+      expect(trip.journal).toMatchObject([{ id: "b", date: "2026-06-13", body: "Lunch by the river", mood: "neutral" }]);
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
   it("repairs a trip with a cleared start date instead of deleting it", () => {
     const stored = [
       {
@@ -156,6 +182,38 @@ describe("findActivityOverlaps", () => {
 });
 
 describe("calculateTripSummary", () => {
+  it.each([
+    ["2026-06-10", "planned", 2, 0, "2026-06-12"],
+    ["2026-06-12", "active", 0, 1, "2026-06-12"],
+    ["2026-06-13", "active", 0, 2, "2026-06-13"],
+    ["2026-06-14", "active", 0, 3, "2026-06-14"],
+    ["2026-06-15", "completed", 0, 3, "2026-06-14"],
+  ] as const)("counts inclusive days and suggests an in-range stop on %s", (today, status, daysUntilStart, daysElapsed, date) => {
+    const trip = makeTrip();
+    expect(calculateTripSummary(trip, today)).toMatchObject({ status, daysUntilStart, daysElapsed, daysTotal: 3 });
+    expect(getDefaultActivityDate(trip, today)).toBe(date);
+  });
+
+  it("orders timed stops first and assigns conflicts and completion counts to the right day", () => {
+    const trip = makeTrip({ activities: [
+      makeActivity({ id: "z", title: "Zoo" }),
+      makeActivity({ id: "b", time: "10:00", endTime: "11:00", completed: true }),
+      makeActivity({ id: "c", date: "2026-06-14", time: "10:00", completed: true }),
+      makeActivity({ id: "a", time: "09:30", endTime: "10:30" }),
+      makeActivity({ id: "m", title: "Museum" }),
+    ] });
+    const summary = calculateTripSummary(trip, "2026-06-12");
+    expect(summary).toMatchObject({ activitiesTotal: 5, activitiesCompleted: 2 });
+    expect(summary.dayBuckets.map(({ date, activities, completed, conflictIds }) => [
+      date, activities.map((activity) => activity.id), completed, conflictIds,
+    ])).toEqual([
+      ["2026-06-12", ["a", "b", "m", "z"], 1, ["a", "b"]],
+      ["2026-06-13", [], 0, []],
+      ["2026-06-14", ["c"], 1, []],
+    ]);
+    expect(trip.activities.map(({ id }) => id)).toEqual(["z", "b", "c", "a", "m"]);
+  });
+
   it("caps the rendered itinerary for absurd date spans and flags the truncation", () => {
     const trip = makeTrip({ startDate: "2026-06-12", endDate: "2126-06-12" });
     const summary = calculateTripSummary(trip, "2026-06-12");
@@ -171,6 +229,16 @@ describe("calculateTripSummary", () => {
 });
 
 describe("getDayKeysBetween", () => {
+  it.each([
+    ["2024-02-28", "2024-03-01", ["2024-02-28", "2024-02-29", "2024-03-01"]],
+    ["2026-03-07", "2026-03-09", ["2026-03-07", "2026-03-08", "2026-03-09"]],
+    ["2026-10-31", "2026-11-02", ["2026-10-31", "2026-11-01", "2026-11-02"]],
+    ["2026-04-31", "2026-05-01", []],
+    ["2026-10-02", "2026-10-01", []],
+  ] as const)("enumerates local days from %s through %s", (start, end, expected) => {
+    expect(getDayKeysBetween(start, end)).toEqual(expected);
+  });
+
   it("caps at MAX_ITINERARY_DAYS", () => {
     const keys = getDayKeysBetween("2026-01-01", "2126-01-01");
     expect(keys).toHaveLength(MAX_ITINERARY_DAYS);

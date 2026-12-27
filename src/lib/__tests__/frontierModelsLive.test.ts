@@ -118,6 +118,106 @@ describe("fetchLiveModelFacts", () => {
     expect(grok?.outputPricePerMTokens).toBeCloseTo(6);
   });
 
+  it.each([null, "offline", [1, 2, 3, 4, 5]])("rejects a malformed models.dev catalog %p", async (payload) => {
+    mockCatalogFetch(payload);
+    await expect(fetchLiveModelFacts()).rejects.toThrow(/models.dev payload/);
+  });
+
+  it("rejects a missing OpenRouter data array", async () => {
+    mockCatalogFetch(makeModelsDevPayload(), { error: "offline" });
+    await expect(fetchLiveModelFacts()).rejects.toThrow(/OpenRouter.*data array/);
+  });
+
+  it("reports the failing endpoint and status when a catalog request fails", async () => {
+    mockCatalogFetch().mockResolvedValueOnce(new Response(null, { status: 503 }));
+    await expect(fetchLiveModelFacts()).rejects.toThrow(/503.*models\.dev/);
+  });
+
+  it("accepts the minimum catalog sizes and converts per-token prices without rounding noise", async () => {
+    const providers = { openai: {}, google: {}, xai: {}, meta: {}, mistral: {} };
+    const data = [
+      ...makeOpenRouterPayload().data.slice(0, 49),
+      {
+        id: "meta-llama/test", name: "Test 2.0", context_length: 8192,
+        pricing: { prompt: "0.0000002", completion: "0" },
+        architecture: { input_modalities: ["TEXT", "vision", "image", "audio", null, "video"] },
+        supported_parameters: [],
+      },
+    ];
+    mockCatalogFetch(providers, { data });
+    const catalog = await fetchLiveModelFacts();
+    expect(catalog.byProvider.meta?.test20).toEqual({
+      source: "openrouter", contextWindow: 8192, inputPricePerMTokens: 0.2, outputPricePerMTokens: 0,
+      modalities: ["text", "vision", "audio"], reasoning: false,
+    });
+  });
+
+  it.each([null, { id: 12, name: "Bad ID" }, { id: "openai/test", name: 42 }])(
+    "skips malformed OpenRouter row %p while keeping valid models",
+    async (row) => {
+      mockCatalogFetch(makeModelsDevPayload(), { data: [row, ...makeOpenRouterPayload().data] });
+      const { byProvider } = await fetchLiveModelFacts();
+      expect(byProvider.xai?.grok45.contextWindow).toBe(500000);
+      expect(byProvider.openai).toBeUndefined();
+    }
+  );
+
+  it("ignores unusable names alongside valid models.dev entries", async () => {
+    mockCatalogFetch({
+      ...makeModelsDevPayload(),
+      openai: { models: {
+        bad: { name: 17 }, empty: { name: "..." }, missing: null,
+        good: { name: "Example", limit: { context: 0, output: 256 }, cost: { input: 0, output: -1 } },
+      } },
+    });
+    const { byProvider } = await fetchLiveModelFacts();
+    expect(byProvider.openai).toEqual({
+      example: { source: "models.dev", maxOutputTokens: 256, inputPricePerMTokens: 0 },
+    });
+  });
+
+  it("treats blank and invalid prices as unavailable in both catalogs", async () => {
+    mockCatalogFetch({
+      ...makeModelsDevPayload(),
+      google: { models: { a: { name: "A", cost: { input: " ", output: "NaN" }, limit: { context: 128 } } } },
+    }, { data: [
+      ...makeOpenRouterPayload().data,
+      { id: "google/b", name: "B", pricing: { prompt: "", completion: "-1" }, context_length: 256 },
+    ] });
+    const { byProvider } = await fetchLiveModelFacts();
+    expect(byProvider.google).toEqual({
+      a: { source: "models.dev", contextWindow: 128 },
+      b: { source: "openrouter", contextWindow: 256 },
+    });
+  });
+
+  it("accepts only explicitly mapped providers, even for names inherited from Object", async () => {
+    mockCatalogFetch({
+      ...makeModelsDevPayload(),
+      constructor: { models: { sample: { name: "Example" } } },
+    }, { data: [
+      ...makeOpenRouterPayload().data,
+      { id: "toString/fake", name: "Unknown" },
+      { id: "google/test", name: "Constructor", context_length: 1024 },
+    ] });
+    const { byProvider } = await fetchLiveModelFacts();
+    expect(Object.keys(byProvider).sort()).toEqual(["anthropic", "google", "xai"]);
+    expect(byProvider.google).toEqual({ constructor: { source: "openrouter", contextWindow: 1024 } });
+  });
+
+  it("keeps the first exact OpenRouter match and separates providers with identical names", async () => {
+    mockCatalogFetch(makeModelsDevPayload(), { data: [
+      ...makeOpenRouterPayload().data,
+      { id: "google/a", name: "Google: Example", context_length: 512 },
+      { id: "google/b", name: "Example", context_length: 2048 },
+      { id: "mistralai/c", name: "Example", context_length: 1024 },
+      { id: "mistralai/d", name: "Mistral: !!!" },
+    ] });
+    const { byProvider } = await fetchLiveModelFacts();
+    expect(byProvider.google?.example.contextWindow).toBe(512);
+    expect(byProvider.mistral).toEqual({ example: { source: "openrouter", contextWindow: 1024 } });
+  });
+
   it("throws on an implausibly small models.dev payload", async () => {
     mockCatalogFetch({ anthropic: { models: {} } });
 
@@ -220,6 +320,33 @@ describe("applyLiveModelFacts", () => {
       },
     },
   };
+
+  it.each([
+    "contextWindow", "maxOutputTokens", "inputPricePerMTokens", "outputPricePerMTokens", "knowledgeCutoff",
+  ] as const)("leaves pinned %s alone while updating other fields", (key) => {
+    const opus = snapshot.models.find((model) => model.provider === "anthropic")!;
+    const changed = {
+      contextWindow: 350000, maxOutputTokens: 32000, inputPricePerMTokens: 0,
+      outputPricePerMTokens: 20, knowledgeCutoff: "2026-05",
+    };
+    const input = { ...snapshot, models: [{ ...opus, pinnedFacts: [key] }] };
+    const next = applyLiveModelFacts(input, {
+      fetchedAt: catalog.fetchedAt,
+      byProvider: { anthropic: { claudeopus48: { ...changed, source: "models.dev" } } },
+    });
+    expect(next.models[0]).toMatchObject({ ...changed, [key]: opus[key], liveCheck: { status: "updated" } });
+    expect(input.models[0]).toEqual({ ...opus, pinnedFacts: [key] });
+    expect(next.liveFacts).toMatchObject({ updated: 1, confirmed: 0, curatedOnly: 0 });
+  });
+
+  it("does not mark an inherited name as confirmed when the catalog has no matching model", () => {
+    const model = { ...snapshot.models[0], name: "Constructor", provider: "google" as const };
+    const next = applyLiveModelFacts({ ...snapshot, models: [model] }, {
+      fetchedAt: catalog.fetchedAt, byProvider: { google: {} },
+    });
+    expect(next.models[0].liveCheck).toMatchObject({ status: "curated-only", source: null });
+    expect(next.liveFacts).toMatchObject({ confirmed: 0, updated: 0, curatedOnly: 1 });
+  });
 
   it("updates facts, preserves curation, and stamps per-model outcomes", () => {
     const next = applyLiveModelFacts(snapshot, catalog);

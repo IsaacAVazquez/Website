@@ -1,13 +1,19 @@
 import { act, createEvent, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MBAJobsClient } from "../mba-jobs-client";
-import { DEFAULT_MBA_JOBS_STATE } from "../mba-jobs-state";
+import { DEFAULT_MBA_JOBS_STATE, JOB_PAGE_SIZE } from "../mba-jobs-state";
+import MBAJobsPage from "../page";
+import { getMBAJobsData } from "@/lib/mbaJobsServer";
 import { MBA_COMPANIES } from "@/constants/mba-companies";
 import type { MBAJob, MBAJobCandidate, MBATrackedApplication } from "@/types/mba-jobs";
 import { useMBAJobs } from "@/hooks/useMBAJobs";
 import { useMBAApplications, useMBAJobCandidates } from "@/hooks/useMBAApplications";
 import { DISPLAY_TIME_ZONE, toLocalDateKey } from "@/lib/date-formatters";
 import { MBA_APPLICATIONS_STORAGE_KEY } from "@/lib/mba-applications";
+import { downloadFile } from "@/lib/downloadFile";
+
+jest.mock("@/lib/downloadFile", () => ({ downloadFile: jest.fn() }));
+jest.mock("@/lib/mbaJobsServer", () => ({ getMBAJobsData: jest.fn() }));
 
 // A YYYY-MM-DD key `days` from today, anchored at local noon so the calendar
 // day is stable regardless of the test machine's clock or DST.
@@ -169,6 +175,13 @@ jest.mock("@/hooks/useMBAApplications", () => ({
 }));
 
 describe("MBAJobsClient", () => {
+  const originalClipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+
+  afterEach(() => {
+    if (originalClipboard) Object.defineProperty(navigator, "clipboard", originalClipboard);
+    else Reflect.deleteProperty(navigator, "clipboard");
+  });
+
   beforeEach(() => {
     currentSearchParams = new URLSearchParams();
     mockPush.mockReset();
@@ -266,7 +279,7 @@ describe("MBAJobsClient", () => {
     expect(screen.getByRole("button", { name: "By fit", pressed: false })).toBeVisible();
   });
 
-  it("says so on the button when the browser refuses to copy a folder path", async () => {
+  function renderFolderPath() {
     currentSearchParams = new URLSearchParams("view=applications");
     const application = buildApplication({ materialsDir: "private/job-search/roles/stripe-pm" });
     mockUseMBAApplications.mockReturnValue(
@@ -274,9 +287,25 @@ describe("MBAJobsClient", () => {
     );
     render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
 
-    // jsdom has no clipboard, which is also what a page without permission meets.
-    fireEvent.click(screen.getByRole("button", { name: "Copy path" }));
+    return screen.getByRole("button", { name: "Copy path" });
+  }
+
+  it("reports a missing clipboard on the folder button", async () => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    fireEvent.click(renderFolderPath());
     expect(await screen.findByRole("button", { name: "Couldn't copy" })).toBeVisible();
+  });
+
+  it("allows retrying a failed folder copy without losing the path", async () => {
+    const writeText = jest.fn().mockRejectedValueOnce(new Error("Denied")).mockResolvedValueOnce(undefined);
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } });
+    const button = renderFolderPath();
+    fireEvent.click(button);
+    await waitFor(() => expect(button).toHaveAccessibleName("Couldn't copy"));
+    fireEvent.click(button);
+    await waitFor(() => expect(button).toHaveAccessibleName("Copied"));
+    expect(writeText).toHaveBeenCalledTimes(2);
+    expect(writeText).toHaveBeenLastCalledWith("private/job-search/roles/stripe-pm");
   });
 
   it("shows company names in the partial-failure banner and button-styled manual links", () => {
@@ -1617,12 +1646,156 @@ describe("MBAJobsClient", () => {
     expect(container.textContent?.match(/in this browser/g)).toHaveLength(1);
   });
 
+  it("shows archived roles only on request and combines the status and search filters", () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const active = buildApplication();
+    const archived = buildApplication({
+      id: "old", jobId: "old", status: "archived", archivedAt: active.updatedAt,
+      jobSnapshot: { ...active.jobSnapshot, id: "old", title: "Previous role" },
+    });
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({
+      applications: [active, archived], activeApplications: [active],
+    }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const status = screen.getByLabelText("Filter applications by status");
+    const search = screen.getByLabelText("Search applications");
+    expect(screen.queryByText("Previous role")).toBeNull();
+    fireEvent.change(status, { target: { value: "archived" } });
+    expect(screen.getByRole("heading", { name: "Previous role" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: active.jobSnapshot.title })).toBeNull();
+    fireEvent.change(search, { target: { value: active.jobSnapshot.title } });
+    expect(screen.getByText("No applications match.")).toBeVisible();
+    fireEvent.change(status, { target: { value: "all" } });
+    expect(screen.getByRole("heading", { name: active.jobSnapshot.title })).toBeVisible();
+  });
+
+  it("ranks scored roles first, breaks fit ties by priority and restores the original order", () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const role = (title: string, priority: MBATrackedApplication["priority"], score?: number) =>
+      buildApplication({
+        id: title, jobId: title, priority,
+        jobSnapshot: { ...buildApplication().jobSnapshot, id: title, title },
+        fit: score === undefined ? undefined : { score, rationale: "Test", scoredAt: "2026-12-01T00:00:00Z" },
+      });
+    const applications = [
+      role("Unscored", "high"),
+      role("Alpha", "low", 90),
+      role("Beta", "medium", 90),
+      role("Gamma", "medium", 70),
+    ];
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({ applications, activeApplications: applications }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const board = within(screen.getByRole("region", { name: "Pipeline columns" }));
+    const titles = () => board.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent);
+    const original = titles();
+    expect(original[0]).toBe("Unscored");
+    const toggle = screen.getByRole("button", { name: "By fit" });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(titles()).toEqual(["Beta", "Alpha", "Gamma", "Unscored"]);
+    fireEvent.click(toggle);
+    expect(titles()).toEqual(original);
+  });
+
+  it("distinguishes unreadable imports from empty imports and accepts a later valid backup", async () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const importApplications = jest.fn()
+      .mockReturnValueOnce({ imported: 0, total: 1 })
+      .mockReturnValueOnce({ imported: 2, total: 3 });
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({ importApplications }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const input = screen.getByLabelText("Import applications JSON");
+    const choose = (text: () => Promise<string>) => fireEvent.change(input, { target: { files: [{ text }] } });
+    choose(async () => { throw new Error("disk read failed"); });
+    expect(await screen.findByText("Could not read that import file.")).toHaveAttribute("role", "status");
+    expect(importApplications).not.toHaveBeenCalled();
+    choose(async () => "[]");
+    expect(await screen.findByText("No valid applications were found in that file.")).toBeVisible();
+    choose(async () => '[{"id":"a"},{"id":"b"}]');
+    expect(await screen.findByText("Imported 2 applications. 3 total now.")).toBeVisible();
+    expect(importApplications).toHaveBeenLastCalledWith('[{"id":"a"},{"id":"b"}]');
+  });
+
+  it("passes each backup to the browser with the corresponding file type and date", () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    jest.mocked(downloadFile).mockClear();
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({
+      exportJson: () => '{"applications":[]}', exportCsv: () => "company,title",
+    }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    const base = `mba-applications-${toLocalDateKey()}`;
+    fireEvent.click(screen.getByRole("button", { name: "JSON backup" }));
+    fireEvent.click(screen.getByRole("button", { name: "CSV" }));
+    expect(jest.mocked(downloadFile).mock.calls).toEqual([
+      [`${base}.json`, '{"applications":[]}', "application/json"],
+      [`${base}.csv`, "company,title", "text/csv"],
+    ]);
+  });
+
+  it("cancels a manual application without creating a record", () => {
+    currentSearchParams = new URLSearchParams("view=applications");
+    const addManualApplication = jest.fn();
+    mockUseMBAApplications.mockReturnValue(buildApplicationsHookValue({ addManualApplication }));
+    render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
+    fireEvent.click(screen.getByRole("button", { name: "Add application" }));
+    const dialog = screen.getByRole("dialog");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(addManualApplication).not.toHaveBeenCalled();
+  });
+
+  it("requests notification permission only on a click and reflects the browser's answer", () => {
+    const requestNotificationPermission = jest.fn();
+    const view = (permission: NotificationPermission) => {
+      mockUseMBAJobs.mockReturnValue(buildHookValue({ notificationPermission: permission, requestNotificationPermission }));
+      return <MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />;
+    };
+    const { rerender } = render(view("default"));
+    expect(requestNotificationPermission).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Enable notifications" }));
+    expect(requestNotificationPermission).toHaveBeenCalledTimes(1);
+    rerender(view("denied"));
+    expect(screen.getByText("Notifications blocked in browser")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Enable notifications" })).toBeNull();
+    rerender(view("granted"));
+    expect(screen.getByText("Notifications on")).toBeInTheDocument();
+    expect(requestNotificationPermission).toHaveBeenCalledTimes(1);
+  });
+
+  it("seeds one page of external leads and reports the full feed count before the browser refresh", async () => {
+    const jobs = Array.from({ length: JOB_PAGE_SIZE + 5 }, (_, i) => buildJob({ id: `role-${i}` }));
+    const body = { jobs, fetchedAt: "2026-12-01T12:00:00Z", errors: [], companiesRequested: ["stripe"] };
+    jest.mocked(getMBAJobsData).mockResolvedValueOnce({ body, isError: false, isDegraded: false, expiresAt: 0 });
+    currentSearchParams = new URLSearchParams("external=on");
+    mockUseMBAJobs.mockReturnValue(buildHookValue({ hasFetched: false }));
+    render(await MBAJobsPage({ searchParams: Promise.resolve({ external: "on" }) }));
+    expect(getMBAJobsData).toHaveBeenLastCalledWith(undefined, true);
+    expect(mockUseMBAJobs).toHaveBeenLastCalledWith({
+      externalLeads: true, initialData: { ...body, jobs: jobs.slice(0, JOB_PAGE_SIZE) },
+    });
+    expect(screen.getByText("Live roles tracked").parentElement).toHaveTextContent(String(JOB_PAGE_SIZE + 5));
+    expect(jobs).toHaveLength(JOB_PAGE_SIZE + 5);
+  });
+
+  it("leaves the browser to load the feed after a failed server read and ignores invalid external mode", async () => {
+    jest.mocked(getMBAJobsData).mockResolvedValueOnce({
+      body: { jobs: [buildJob()], fetchedAt: "2026-12-01T12:00:00Z", errors: [], companiesRequested: [] },
+      isError: true, isDegraded: true, expiresAt: 0,
+    });
+    render(await MBAJobsPage({ searchParams: Promise.resolve({ external: "invalid" }) }));
+    expect(getMBAJobsData).toHaveBeenLastCalledWith(undefined, false);
+    expect(mockUseMBAJobs).toHaveBeenLastCalledWith({ externalLeads: false, initialData: undefined });
+  });
+
   it("keeps the hidden import file input out of the tab order, since Import opens it", () => {
     currentSearchParams = new URLSearchParams("view=applications");
 
     render(<MBAJobsClient initialState={DEFAULT_MBA_JOBS_STATE} />);
 
-    expect(screen.getByRole("button", { name: "Import" })).toBeVisible();
-    expect(screen.getByLabelText("Import applications JSON")).toHaveAttribute("tabindex", "-1");
+    const input = screen.getByLabelText("Import applications JSON");
+    expect(input).toHaveAttribute("tabindex", "-1");
+    const open = jest.spyOn(input, "click");
+    fireEvent.click(screen.getByRole("button", { name: "Import" }));
+    expect(open).toHaveBeenCalledTimes(1);
   });
 });

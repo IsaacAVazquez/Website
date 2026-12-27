@@ -3,7 +3,7 @@
  */
 import { execFile, execFileSync } from "node:child_process";
 import fs from "node:fs";
-import { createServer, type Server } from "node:http";
+import { promisify } from "node:util";
 import path from "node:path";
 
 interface LedgerPayload {
@@ -12,101 +12,30 @@ interface LedgerPayload {
   deploymentCommit: string | null;
 }
 
-interface TestServer {
-  baseUrl: string;
-  close: () => Promise<void>;
-}
+type Reply = { body: string; status?: number; headers?: Record<string, string> } | { error: string };
+const ledger = (data: LedgerPayload): Reply => ({ body: JSON.stringify(data) });
 
-// `laterLedger` is what every read after the first one gets, which stands in
-// for a deploy that finishes propagating while the verifier polls.
-function startServer(
-  initialLedger: LedgerPayload,
-  laterLedger?: LedgerPayload
-): Promise<TestServer> {
-  let ledger = initialLedger;
-  const server: Server = createServer((request, response) => {
-    if (request.url?.startsWith("/ledger")) {
-      response.writeHead(200, { "Content-Type": "application/json" });
-      response.end(JSON.stringify(ledger));
-      if (laterLedger) ledger = laterLedger;
-      return;
-    }
-    if (request.url?.startsWith("/challenged")) {
-      response.writeHead(403, {
-        "Content-Type": "text/html",
-        Server: "cloudflare",
-        "cf-mitigated": "challenge",
-      });
-      response.end("<title>Just a moment...</title>");
-      return;
-    }
-    response.writeHead(404);
-    response.end();
-  });
-
-  return new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      if (!address || typeof address === "string") {
-        reject(new Error("Test publication server did not bind a TCP port."));
-        return;
-      }
-      resolve({
-        baseUrl: `http://127.0.0.1:${address.port}`,
-        close: () =>
-          new Promise<void>((closeResolve, closeReject) => {
-            server.close((error) => (error ? closeReject(error) : closeResolve()));
-          }),
-      });
-    });
-  });
-}
-
-function runVerifier(
-  server: TestServer,
-  expectedRevision: string,
-  expectedCommit: string,
-  ledgerUrlOverride?: string
-): Promise<{ stdout: string; stderr: string }> {
-  const script = path.join(
-    process.cwd(),
-    "scripts",
-    "ci",
-    "ensure-production-data-ledger.mjs"
-  );
-  return new Promise((resolve, reject) => {
-    execFile(
-      process.execPath,
-      [
-        script,
-        expectedRevision,
-        ledgerUrlOverride ?? `${server.baseUrl}/ledger`,
-        expectedCommit,
-      ],
-      {
-        cwd: process.cwd(),
-        env: {
-          ...process.env,
-          DATA_LEDGER_POLL_ATTEMPTS: "2",
-          DATA_LEDGER_POLL_INTERVAL_MS: "1",
-          DATA_LEDGER_REQUEST_TIMEOUT_MS: "2000",
-        },
-        timeout: 10_000,
+// Run the real CLI, including its exit status, polling and git comparisons. Only
+// the endpoint is simulated, so the suite needs no network access or open port.
+function runVerifier(expectedRevision: string, expectedCommit: string, ...replies: Reply[]) {
+  return promisify(execFile)(
+    process.execPath,
+    [
+      "--import", path.join(__dirname, "fixtures/ledger-fetch.mjs"),
+      path.resolve("scripts/ci/ensure-production-data-ledger.mjs"),
+      expectedRevision, "https://publication.test/ledger", expectedCommit,
+    ],
+    {
+      env: {
+        ...process.env,
+        TEST_LEDGER_REPLIES: JSON.stringify(replies),
+        DATA_LEDGER_POLL_ATTEMPTS: "2",
+        DATA_LEDGER_POLL_INTERVAL_MS: "1",
+        DATA_LEDGER_REQUEST_TIMEOUT_MS: "2000",
       },
-      (error, stdout, stderr) => {
-        if (error) {
-          reject(
-            Object.assign(error, {
-              message: `${error.message}\nstdout: ${stdout}\nstderr: ${stderr}`,
-            })
-          );
-          return;
-        }
-        resolve({ stdout, stderr });
-      }
-    );
-  });
+      timeout: 10_000,
+    }
+  );
 }
 
 describe("production data publication verifier", () => {
@@ -115,87 +44,81 @@ describe("production data publication verifier", () => {
     encoding: "utf8",
   }).trim();
 
+  const current = ledger({
+    revision: "b".repeat(64),
+    publicationRevision: expectedRevision,
+    deploymentCommit: null,
+  });
+  const stale = ledger({
+    revision: "b".repeat(64),
+    publicationRevision: "c".repeat(64),
+    deploymentCommit: null,
+  });
+
   it("ignores mutable runtime heartbeat state when committed data matches", async () => {
-    const server = await startServer({
-      revision: "b".repeat(64),
-      publicationRevision: expectedRevision,
-      deploymentCommit: null,
-    });
-    try {
-      const result = await runVerifier(server, expectedRevision, headCommit);
-      expect(result.stdout).toContain("expected committed data revision");
-    } finally {
-      await server.close();
-    }
+    const result = await runVerifier(expectedRevision, headCommit, current);
+    expect(result.stdout).toContain("already serves the expected committed data revision");
   });
 
   it("accepts a newer main deployment that contains the expected commit", async () => {
-    const expectedAncestor = execFileSync("git", ["rev-parse", "HEAD^"], {
-      encoding: "utf8",
-    }).trim();
-    const server = await startServer({
+    const expectedAncestor = execFileSync("git", ["rev-parse", "HEAD^"], { encoding: "utf8" }).trim();
+    const newer = ledger({
       revision: "b".repeat(64),
       publicationRevision: "c".repeat(64),
       deploymentCommit: headCommit,
     });
-    try {
-      const result = await runVerifier(
-        server,
-        expectedRevision,
-        expectedAncestor
-      );
-      expect(result.stdout).toContain("expected newer deployment commit");
-    } finally {
-      await server.close();
-    }
+    const result = await runVerifier(expectedRevision, expectedAncestor, newer);
+    expect(result.stdout).toContain("expected newer deployment commit");
   });
 
   it("polls until the published deploy serves the committed data", async () => {
-    const server = await startServer(
-      {
-        revision: "b".repeat(64),
-        publicationRevision: "c".repeat(64),
-        deploymentCommit: null,
-      },
-      {
-        revision: "d".repeat(64),
-        publicationRevision: expectedRevision,
-        deploymentCommit: headCommit,
-      }
-    );
-    try {
-      const result = await runVerifier(server, expectedRevision, headCommit);
-      expect(result.stdout).toContain("Deploy already published. Confirming ledger");
-      expect(result.stdout).toContain("Production serves the expected committed data revision");
-    } finally {
-      await server.close();
-    }
+    const published = ledger({
+      revision: "d".repeat(64),
+      publicationRevision: expectedRevision,
+      deploymentCommit: headCommit,
+    });
+    const result = await runVerifier(expectedRevision, headCommit, stale, published);
+    expect(result.stdout).toContain("Deploy already published. Confirming ledger");
+    expect(result.stdout).toContain("Production serves the expected committed data revision");
+  });
+
+  it("accepts the exact deployment commit when the publication revision is missing", async () => {
+    const deployed = ledger({
+      revision: "b".repeat(64),
+      publicationRevision: null,
+      deploymentCommit: headCommit,
+    });
+    const result = await runVerifier(expectedRevision, headCommit, deployed);
+    expect(result.stdout).toContain("already serves the expected deployment commit");
   });
 
   it("keeps polling when the ledger read is unreachable", async () => {
-    // A transport-level failure (request timeout, DNS failure, TLS reset) used to
-    // reject out of readProductionLedger and exit the run through main().catch on
-    // the first read. HTTP failure was already tolerated; transport failure was not.
-    const server = await startServer({
-      revision: "b".repeat(64),
+    await expect(runVerifier(expectedRevision, headCommit, { error: "connection reset" }))
+      .rejects.toMatchObject({
+        code: 1,
+        stdout: expect.stringMatching(/connection reset[\s\S]*Attempt 2\/2: HTTP 0/),
+        stderr: expect.stringContaining("Production did not serve data ledger"),
+      });
+  });
+
+  it("recovers from a temporary HTTP error and malformed JSON on successive reads", async () => {
+    const result = await runVerifier(expectedRevision, headCommit,
+      { status: 503, body: "busy" }, { body: "<html>" }, current);
+    expect(result.stdout).toContain("unparseable JSON");
+    expect(result.stdout).toContain("Production serves the expected committed data revision");
+  });
+
+  it("rejects a matching aggregate revision when the publication and deployment do not match", async () => {
+    const wrong = ledger({
+      revision: expectedRevision,
       publicationRevision: "c".repeat(64),
-      deploymentCommit: null,
+      deploymentCommit: "malformed",
     });
-    try {
-      // Port 1 is reserved and refuses immediately, so every ledger read throws.
-      // The run still fails, because production never confirmed the revision,
-      // but only after it has used both of its poll attempts.
-      await expect(
-        runVerifier(
-          server,
-          expectedRevision,
-          headCommit,
-          "http://127.0.0.1:1/ledger"
-        )
-      ).rejects.toThrow(/Attempt 2\/2: HTTP 0[\s\S]*Production did not serve data ledger/);
-    } finally {
-      await server.close();
-    }
+    await expect(runVerifier(expectedRevision, headCommit, wrong)).rejects.toMatchObject({
+      code: 1,
+      stdout: expect.stringContaining("Attempt 2/2: HTTP 200"),
+      stderr: expect.stringContaining("Production did not serve data ledger"),
+    });
   });
 
   it("is called with the revision, the endpoint, and the commit, in that order", () => {
@@ -210,24 +133,16 @@ describe("production data publication verifier", () => {
     );
   });
 
-  it("names the layer that answered when the check is rejected", async () => {
+  it("names the layer that rejected the check and stops polling immediately", async () => {
     // Incident #500 was a Cloudflare challenge, and the error said only HTTP 403.
-    const server = await startServer({
-      revision: "b".repeat(64),
-      publicationRevision: expectedRevision,
-      deploymentCommit: null,
+    const challenge = {
+      status: 403,
+      headers: { Server: "cloudflare", "cf-mitigated": "challenge" },
+      body: "<title>Just a moment...</title>",
+    };
+    await expect(runVerifier(expectedRevision, headCommit, challenge, current)).rejects.toMatchObject({
+      code: 1,
+      stderr: expect.stringContaining("HTTP 403 from cloudflare (cf-mitigated: challenge)"),
     });
-    try {
-      await expect(
-        runVerifier(
-          server,
-          expectedRevision,
-          headCommit,
-          `${server.baseUrl}/challenged`
-        )
-      ).rejects.toThrow(/HTTP 403 from cloudflare \(cf-mitigated: challenge\)/);
-    } finally {
-      await server.close();
-    }
   });
 });

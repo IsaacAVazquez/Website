@@ -672,6 +672,88 @@ describe("getNbaTeamSnapshot", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  describe("score and status fallbacks", () => {
+    const game = makeEvent({
+      id: "game", date: "2026-03-20T02:00:00Z", completed: true,
+      homeAbbr: "LAL", homeName: "Lakers", awayAbbr: "BOS", awayName: "Celtics",
+    });
+
+    async function load(events: unknown[]) {
+      const schedule = { events, team: { abbreviation: "LAL", name: "Lakers" } };
+      jest.spyOn(global, "fetch").mockImplementation((url) => {
+        if (String(url).includes("seasontype=3")) return Promise.resolve(jsonResponse({ events: [] }));
+        return routeTeamFetch({ schedule, detail: {} })(url);
+      });
+      return getNbaTeamSnapshot("lal", "west", 2026);
+    }
+
+    function withScores(home: unknown, away: unknown) {
+      const [first, second] = game.competitions[0].competitors;
+      return {
+        ...game,
+        competitions: [{ competitors: [{ ...second, score: away }, { ...first, score: home }] }],
+      };
+    }
+
+    it.each([
+      ["105", "100", 105, 100, "HOME_TEAM", "W"],
+      [{ value: 99 }, { displayValue: "101" }, 99, 101, "AWAY_TEAM", "L"],
+      [{ value: "0", displayValue: "1" }, "95", 0, 95, "AWAY_TEAM", "L"],
+      [{ value: "TBD", displayValue: "110" }, "109", 110, 109, "HOME_TEAM", "W"],
+    ] as const)("reads the home and away scores %p and %p even in reverse order", async (a, b, home, away, winner, result) => {
+      const snapshot = await load([withScores(a, b)]);
+      expect(snapshot.recentFixtures[0].score).toEqual({ home, away, winner });
+      expect(snapshot.form).toMatchObject({ sequence: [result], pointsFor: home, pointsAgainst: away });
+    });
+
+    it.each([
+      ["100", "100"],
+      [null, "98"],
+      ["", null],
+      [{ displayValue: "   " }, "97"],
+    ] as const)("keeps an unresolved final %p to %p out of the team's record", async (home, away) => {
+      const snapshot = await load([withScores(home, away)]);
+      expect(snapshot.recentFixtures[0].score.winner).toBeNull();
+      expect(snapshot.form).toEqual({ sequence: [], wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 });
+    });
+
+    it("uses an explicit winner even when the points are missing", async () => {
+      const [home, away] = game.competitions[0].competitors;
+      const snapshot = await load([{
+        ...game, competitions: [{ competitors: [home, { ...away, winner: true }] }],
+      }]);
+      expect(snapshot.recentFixtures[0].score).toEqual({ home: null, away: null, winner: "AWAY_TEAM" });
+      expect(snapshot.form).toMatchObject({ sequence: ["L"], losses: 1 });
+    });
+
+    it("keeps a live game out of form even with a provisional winner flag", async () => {
+      const [home, away] = game.competitions[0].competitors;
+      const snapshot = await load([{
+        ...game, status: undefined, seasonType: { type: 5 },
+        competitions: [{
+          status: { type: { name: "STATUS_IN_PROGRESS", completed: false } },
+          competitors: [{ ...home, score: "80", winner: true }, { ...away, score: "70" }],
+        }],
+      }]);
+      expect(snapshot.upcomingFixtures).toMatchObject([{
+        status: "STATUS_IN_PROGRESS", stage: "Play-In", score: { home: 80, away: 70, winner: null },
+      }]);
+      expect(snapshot.form.sequence).toEqual([]);
+    });
+
+    it("drops incomplete events and keeps the schedule profile when the detail is empty", async () => {
+      const [home, away] = game.competitions[0].competitors;
+      const snapshot = await load([
+        null, { ...game, id: "" }, { ...game, date: " " }, { ...game, competitions: [] },
+        { ...game, competitions: [{ competitors: [home] }] },
+        { ...game, competitions: [{ competitors: [home, { ...away, team: {} }] }] },
+        withScores("98", "100"),
+      ]);
+      expect(snapshot.team).toMatchObject({ id: "lal", name: "Lakers", conference: "west" });
+      expect(snapshot.recentFixtures.map(({ id }) => id)).toEqual(["game"]);
+    });
+  });
+
   it("normalizes the profile, splits fixtures, and derives form from wins", async () => {
     const detail = {
       team: {
@@ -852,6 +934,29 @@ describe("preservePriorFixtures (off-season fixtures guard)", () => {
     expect(merged.teamSnapshots.lal.recentFixtures).toHaveLength(1);
     // Non-fixture fields still come from the fresh build.
     expect(merged.season).toBe("2025-26");
+  });
+
+  it("keeps team form with the carried results and leaves fresh team schedules intact", () => {
+    const earlier = teamSnapshot([fixture("old")], []);
+    earlier.form = { sequence: ["W"], wins: 1, losses: 0, pointsFor: 100, pointsAgainst: 98 };
+    const previous = {
+      ...createEmptyNbaSnapshot(),
+      recentFixtures: earlier.recentFixtures,
+      teamSnapshots: { "1": earlier, "2": teamSnapshot([fixture("old")], []) },
+    };
+    const next = {
+      ...createEmptyNbaSnapshot(),
+      teamSnapshots: {
+        "1": { ...teamSnapshot([], []), generatedAt: "2026-07-01T00:00:00Z" },
+        "2": teamSnapshot([], [{ ...fixture("new"), status: "STATUS_SCHEDULED" }]),
+        "3": teamSnapshot([], []),
+      },
+    };
+    const merged = preservePriorFixtures(next, previous);
+    expect(merged.teamSnapshots["1"]).toEqual({ ...earlier, generatedAt: next.teamSnapshots["1"].generatedAt });
+    expect(merged.teamSnapshots["2"]).toEqual(next.teamSnapshots["2"]);
+    expect(merged.teamSnapshots["3"]).toEqual(next.teamSnapshots["3"]);
+    expect(next.teamSnapshots["1"].recentFixtures).toEqual([]);
   });
 
   it("keeps the fresh fixtures when the new build has its own", () => {

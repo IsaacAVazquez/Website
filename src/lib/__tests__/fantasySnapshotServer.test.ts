@@ -7,7 +7,7 @@ import {
 } from "@/lib/fantasy";
 import fs from "fs";
 import fsPromises from "fs/promises";
-import { loadFantasySnapshot, loadFantasySnapshotSeed } from "@/lib/fantasySnapshotServer";
+import { loadFantasyBoardDates, loadFantasySnapshot, loadFantasySnapshotSeed } from "@/lib/fantasySnapshotServer";
 import { normalizeFantasyWeeklySnapshot } from "@/lib/fantasyWeeklySnapshot";
 import { getCurrentDraftSeason } from "@/lib/fantasyUtils";
 import { buildFantasyVorpIndex, sortPlayersByVorpRank } from "@/lib/fantasyVorp";
@@ -16,6 +16,22 @@ import type { Player } from "@/types";
 const ids = (players: readonly Player[]) => players.map((player) => player.id);
 
 describe("fantasySnapshotServer", () => {
+  it("dates the draft room from the overall board, falling back to the snapshot date", async () => {
+    const snapshot = await loadFantasySnapshot("ppr");
+    const overall = snapshot.sliceMetadata.overall;
+    const updatedAt = "2026-08-01T12:00:00.000Z";
+    const stamp = jest.replaceProperty(overall, "updatedAt", updatedAt);
+    try {
+      expect(await loadFantasyBoardDates("ppr")).toMatchObject({
+        season: snapshot.season, week: snapshot.week, upstreamUpdatedAt: updatedAt, adpSource: snapshot.adpSource,
+      });
+      stamp.replaceValue(null);
+      expect((await loadFantasyBoardDates("ppr")).upstreamUpdatedAt).toBe(snapshot.upstreamUpdatedAt);
+    } finally {
+      stamp.restore();
+    }
+  });
+
   it("serves the parsed snapshot from cache within the TTL", async () => {
     const first = await loadFantasySnapshot("ppr");
     const second = await loadFantasySnapshot("ppr");
@@ -126,6 +142,43 @@ describe("loadFantasyWeeklySeed", () => {
 
   afterEach(() => {
     jest.restoreAllMocks();
+    jest.useRealTimers();
+  });
+
+  it("shares the weekly file across formats and reads the new week at five minutes", async () => {
+    jest.useFakeTimers({ now: Date.parse("2026-10-01T12:00:00Z") });
+    const fixture = JSON.parse(fs.readFileSync("public/data/fantasy/weekly.json", "utf8"));
+    const read = jest.spyOn(fsPromises, "readFile")
+      .mockResolvedValueOnce(JSON.stringify({ ...fixture, season: 2026, week: 4 }))
+      .mockResolvedValueOnce(JSON.stringify({ ...fixture, season: 2026, week: 5 }));
+    expect((await loadFantasyWeeklySeed("ppr"))?.week).toBe(4);
+    jest.advanceTimersByTime(299_999);
+    const standard = await loadFantasyWeeklySeed("standard");
+    expect(standard?.week).toBe(4);
+    expect(Object.keys(standard!.boards)).toEqual(["standard"]);
+    expect(read).toHaveBeenCalledTimes(1);
+    jest.advanceTimersByTime(1);
+    expect((await loadFantasyWeeklySeed("ppr"))?.week).toBe(5);
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+
+  it("retires last season's board at the March rollover even on a cache hit", async () => {
+    jest.useFakeTimers({ now: Date.parse("2027-02-28T23:59:59Z") });
+    const fixture = JSON.parse(fs.readFileSync("public/data/fantasy/weekly.json", "utf8"));
+    const read = jest.spyOn(fsPromises, "readFile").mockResolvedValue(JSON.stringify({ ...fixture, season: 2026 }));
+    expect((await loadFantasyWeeklySeed("ppr"))?.season).toBe(2026);
+    jest.advanceTimersByTime(1000);
+    await expect(loadFantasyWeeklySeed("ppr")).resolves.toBeNull();
+    expect(read).toHaveBeenCalledTimes(1);
+  });
+
+  it("surfaces a disk error instead of reporting an unpublished week and retries the next read", async () => {
+    const denied = Object.assign(new Error("denied"), { code: "EACCES" });
+    jest.spyOn(fsPromises, "readFile")
+      .mockRejectedValueOnce(denied)
+      .mockRejectedValueOnce(Object.assign(new Error("missing"), { code: "ENOENT" }));
+    await expect(loadFantasyWeeklySeed("ppr")).rejects.toBe(denied);
+    await expect(loadFantasyWeeklySeed("ppr")).resolves.toBeNull();
   });
 
   it("seeds the complete boards for the requested scoring format and no other", async () => {

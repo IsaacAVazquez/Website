@@ -1017,3 +1017,158 @@ describe("schedule and leader rows from the live API", () => {
   });
 });
 
+
+describe("MLB summaries with partial provider data", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  function summary({ teams = [], standings = [], leaders = [] }: {
+    teams?: unknown[];
+    standings?: unknown[];
+    leaders?: unknown[];
+  }) {
+    jest.spyOn(global, "fetch").mockImplementation(async (input) => {
+      const url = new URL(String(input));
+      switch (url.pathname.split("/").at(-1)) {
+        case "teams": return jsonResponse({ teams });
+        case "standings": return jsonResponse({ records: standings });
+        case "leaders": return jsonResponse({ leagueLeaders: [{ leaders }] });
+        case "schedule": return jsonResponse({});
+        default: throw new Error("Unexpected endpoint " + url.pathname);
+      }
+    });
+    return getMlbSummary();
+  }
+
+  it.each([
+    [undefined, 0.75], [null, 0.75], ["—", 0.75], [".746", 0.746], ["0", 0],
+  ] as const)("uses the record when the supplied winning percentage %p is missing or invalid", async (winningPercentage, pct) => {
+    const result = await summary({ standings: [{
+      league: { id: AL_LEAGUE_ID },
+      teamRecords: [{ team: { id: 147 }, wins: 9, losses: 3, winningPercentage }],
+    }] });
+    expect(result.standings[0].pct).toBe(pct);
+  });
+
+  it("keeps partial standings, ignoring unsupported leagues and records without IDs", async () => {
+    const result = await summary({ standings: [
+      { league: { id: 999 }, teamRecords: [{ team: { id: 1 } }] },
+      { league: { id: NL_LEAGUE_ID }, division: { name: "National League West" }, teamRecords: [
+        {}, { team: { id: 119 }, wildCardGamesBack: " +1.5 ", divisionGamesBack: "—", leagueRank: " " },
+        {
+          team: { id: 137, name: " Giants ", abbreviation: " SF " }, divisionRank: "2",
+          wildCardRank: "unranked", divisionGamesBack: "1.5", records: { splitRecords: [{ type: "lastTen", wins: 2 }] },
+        },
+      ] },
+    ] });
+    expect(result.standings).toMatchObject([
+      { id: "119", name: "Team 119", code: "119", division: "NL West", leagueRank: 0, pct: 0, gamesBack: 0, wildCardGamesBack: -1.5 },
+      { id: "137", name: "Giants", code: "SF", last10: "2-0", gamesBack: 1.5, wildCardRank: null, wildCardGamesBack: null },
+    ]);
+  });
+
+  it("uses available team names and skips non-MLB teams before building the directory", async () => {
+    const league = { id: NL_LEAGUE_ID };
+    const result = await summary({ teams: [
+      { id: 7, league, shortName: " Braves " }, { id: 3, league, locationName: " Atlanta " },
+      { id: 5, league }, { id: 42 }, { league }, { id: 9, league: { id: 0 } },
+    ] });
+    expect(result.teams).toMatchObject([
+      { id: "3", shortName: "Atlanta" },
+      { id: "7", shortName: "Braves" },
+      { id: "5", shortName: "Team", name: "Team 5", abbreviation: "5", division: "", venue: null },
+    ]);
+  });
+
+  it("discards incomplete leaders before applying the ten-player limit", async () => {
+    const rows = Array.from({ length: 12 }, (_, index) => ({
+      rank: index + 1, person: { fullName: " Player " + index }, team: { id: 100 + index }, value: String(40 - index),
+    }));
+    const result = await summary({ leaders: [
+      { person: { fullName: "Missing team" } }, { team: { id: 4 }, person: { fullName: " " } },
+      { person: { fullName: " Unknown " }, team: { id: 99, abbreviation: " ABC " }, value: "—" },
+      ...rows,
+    ] });
+    const leaders = result.hittingLeaders.homeRuns;
+    expect(leaders).toHaveLength(10);
+    expect(leaders[0]).toMatchObject({ name: "Unknown", teamCode: "ABC", total: 0 });
+    expect(leaders[9]).toMatchObject({ name: "Player 8", teamCode: "108", total: 32 });
+  });
+});
+
+describe("MLB team schedule reconciliation", () => {
+  afterEach(() => {
+    jest.restoreAllMocks();
+  });
+
+  const game = {
+    gamePk: 1, gameDate: "2026-07-01T19:00:00Z", status: { abstractGameState: "Final" },
+    teams: { home: { team: { id: 147 }, score: 0 }, away: { team: { id: 111 }, score: 3 } },
+  };
+
+  function load(games: unknown[]) {
+    const feed = { dates: [{}, { games }] };
+    jest.spyOn(global, "fetch").mockImplementation(makeTeamRouter({
+      detail: { teams: [{ id: 147, league: { id: AL_LEAGUE_ID } }] },
+      recent: feed, upcoming: feed,
+    }));
+    return getMlbTeamSnapshot("147", new Map());
+  }
+
+  it.each([true, false])("prefers a scored result over a later placeholder, scored row first = %s", async (first) => {
+    const placeholder = {
+      ...game, status: {}, gameDate: "2026-07-02T19:00:00Z",
+      teams: { home: { team: { id: 147 } }, away: { team: { id: 111 } } },
+    };
+    const snapshot = await load(first ? [game, placeholder] : [placeholder, game]);
+    expect(snapshot.recentGames).toMatchObject([{ id: "1", utcDate: game.gameDate, score: { home: 0, away: 3, winner: "AWAY_TEAM" } }]);
+    expect(snapshot.upcomingGames).toEqual([]);
+    expect(snapshot.form).toEqual({ sequence: ["L"], wins: 0, losses: 1, runsFor: 0, runsAgainst: 3 });
+  });
+
+  it("uses the later result when both copies have scores and counts it only once", async () => {
+    const later = {
+      ...game, gameDate: "2026-07-02T19:00:00Z",
+      teams: { ...game.teams, home: { ...game.teams.home, score: 4 } },
+    };
+    const snapshot = await load([game, later, game]);
+    expect(snapshot.recentGames).toMatchObject([{ utcDate: later.gameDate, score: { winner: "HOME_TEAM" } }]);
+    expect(snapshot.form).toMatchObject({ sequence: ["W"], runsFor: 4, runsAgainst: 3 });
+  });
+
+  it("drops incomplete or cancelled games and resolves missing team names from IDs", async () => {
+    const snapshot = await load([
+      {}, { ...game, gamePk: 2, gameDate: " " }, { ...game, gamePk: 3, teams: { home: game.teams.home } },
+      { ...game, gamePk: 4, status: { detailedState: "Cancelled: Rain" } }, game,
+    ]);
+    expect(snapshot.recentGames).toMatchObject([{
+      homeTeam: { id: "147", name: "Team 147", abbreviation: "147" },
+      awayTeam: { id: "111", shortName: "Team 111" },
+    }]);
+    expect(snapshot.upcomingGames).toEqual([]);
+    expect(snapshot.team?.founded).toBeNull();
+  });
+
+  it.each([
+    ["home", "HOME_TEAM"], ["away", "AWAY_TEAM"],
+  ] as const)("uses the confirmed %s winner when a final lacks scores", async (side, winner) => {
+    const snapshot = await load([{
+      ...game,
+      teams: {
+        home: { team: { id: 147 }, isWinner: side === "home" },
+        away: { team: { id: 111 }, isWinner: side === "away" },
+      },
+    }]);
+    expect(snapshot.recentGames[0].score).toEqual({ home: null, away: null, winner });
+  });
+
+  it.each(["home", "away"] as const)("ignores a provisional %s winner while play continues", async (side) => {
+    const snapshot = await load([{
+      ...game, status: { abstractGameState: "Live", detailedState: "In Progress" },
+      teams: { ...game.teams, [side]: { ...game.teams[side], isWinner: true } },
+    }]);
+    expect(snapshot.upcomingGames).toMatchObject([{ status: "In Progress", score: { winner: null } }]);
+    expect(snapshot.form.sequence).toEqual([]);
+  });
+});

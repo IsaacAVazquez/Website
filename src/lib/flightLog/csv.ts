@@ -86,14 +86,22 @@ function fromFlightradar(row: Row, reference: Reference): LoggedFlight | string 
 }
 
 function fromOwn(row: Row, reference: Reference): LoggedFlight | string {
-  const code = parseFlightCode(row.flight, reference.airlines);
+  // A log entry can carry only the airline or only the flight number. Both
+  // contribute to its ID, so dropping either creates a duplicate on reimport.
+  const flight = (row.flight ?? "").toUpperCase();
+  const code = parseFlightCode(flight, reference.airlines);
+  const numberOnly = /^[1-9]\d{0,3}$/.test(flight);
+  const carrierOnly = /^[A-Z0-9]{2}$/.test(flight) && /[A-Z]/.test(flight);
   return makeFlight({
-    date: row.date, from: row.from, to: row.to, carrier: code?.carrier ?? "", number: code?.number ?? null,
+    date: row.date, from: row.from, to: row.to,
+    carrier: code?.carrier ?? (carrierOnly ? flight : ""),
+    number: code?.number ?? (numberOnly ? Number(flight) : null),
     status: row.status === "cancelled" || row.status === "diverted" ? row.status : "flown", divertedTo: row.diverted_to || null,
     schedDep: clock(row.scheduled_departure), schedArr: clock(row.scheduled_arrival), schedMinutes: integer(row.scheduled_minutes),
     depDelay: integer(row.departure_delay), arrDelay: integer(row.arrival_delay), cause: DELAY_CAUSES.find((cause) => cause === row.delay_cause) ?? null,
     operator: row.operator || null, tail: row.tail_number || null, aircraft: row.aircraft || null, built: integer(row.year_built),
-    seat: row.seat, cabin: row.cabin, reason: row.reason, notes: row.notes, source: row.source === "dot" || row.source === "manual" ? row.source : "import",
+    seat: row.seat ?? "", cabin: row.cabin ?? "", reason: row.reason ?? "", notes: row.notes ?? "",
+    source: row.source === "dot" || row.source === "manual" ? row.source : "import",
   });
 }
 

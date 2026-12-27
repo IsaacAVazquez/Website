@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { isLocalDateKey } from "@/lib/date-formatters";
 import { flightCode, makeFlight, type LoggedFlight } from "@/lib/flightLog/log";
 import { COVERAGE, findByNumber, findByRoute, loadRoute, loadSummaries, parseFlightCode, type FlightCode, type Reference } from "@/lib/flightLog/reference";
@@ -32,12 +32,21 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
   const find = useRef<HTMLButtonElement>(null);
   const answer = useRef<HTMLDivElement>(null);
 
+  // A lookup can add a single match directly. Ignore its result after an edit
+  // or leaving the log, even if the next search has the same inputs.
+  const revision = useRef(0);
+  useEffect(() => () => { revision.current++; }, []);
+
   const dateProblem = !isLocalDateKey(date) ? "Pick the day the flight left." : date < "1930-01-01" ? "That year looks mistyped." : null;
 
-  function clear() {
+  function clear(dateChanged = false) {
+    revision.current++;
+    setBusy(false);
     setProblem(null);
     setChoices(null);
-    setManual(null);
+    // A corrected date keeps the hand-entered airports and times, but the
+    // explanation of why the original date had no match no longer applies.
+    setManual((draft) => dateChanged && draft ? { ...draft, why: "" } : null);
     setTried(false);
   }
 
@@ -56,11 +65,12 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
   }
 
   /** The form for a flight the records don't have, started from the last schedule or the route table. */
-  async function byHand(code: FlightCode) {
+  async function byHand(code: FlightCode, request: number) {
     const [[last], stops] = await Promise.all([
       loadSummaries(code).catch(() => []),
       loadRoute(code).catch((): string[] => []),
     ]);
+    if (request !== revision.current) return;
     const known = last ? { from: last.from, to: last.to, dep: last.schedDep, arr: last.schedArr } : { from: stops[0] ?? "", to: stops[1] ?? "", dep: "", arr: "" };
     const month = date.slice(0, 7);
     const why = !(code.carrier in COVERAGE.carriers)
@@ -79,20 +89,23 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
     if (busy) return;
     clear();
     if (dateProblem) return setProblem(dateProblem);
+    const request = revision.current;
     setBusy(true);
     try {
       if (mode === "number") {
         const code = parseFlightCode(flight, airlines);
         if (!code) return setProblem("Enter an airline code and number, such as UA 1741.");
         const found = await findByNumber(code, date);
+        if (request !== revision.current) return;
         if (found.length === 1) add(found);
         else if (found.length) offer(found);
-        else await byHand(code);
+        else await byHand(code, request);
       } else {
         const [start, end] = [airportFrom(from, airports), airportFrom(to, airports)];
         if (!carrier) return setProblem("Pick the airline.");
         if (!start || !end) { setTried(true); return setProblem("Pick both airports."); }
         const found = await findByRoute(carrier, start, end, date);
+        if (request !== revision.current) return;
         if (found.length) offer(found);
         else setProblem(
           date > COVERAGE.coveredThrough || date.slice(0, 7) < COVERAGE.months[0]
@@ -101,9 +114,10 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
         );
       }
     } catch {
+      if (request !== revision.current) return;
       setProblem("The flight records didn't load. Check your connection and try again.");
     } finally {
-      setBusy(false);
+      if (request === revision.current) setBusy(false);
     }
   }
 
@@ -125,7 +139,12 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
   const upcoming = manual && date && !hasLeft({ date, from: airportFrom(manual.from, airports) ?? "", schedDep: manual.dep || null }, airports, now);
   return (
     <section className="ft-add" aria-label="Add a flight">
-      <form onSubmit={submit} className="ft-form" noValidate>
+      <form
+        onSubmit={submit}
+        onChange={(event) => clear(event.target instanceof HTMLInputElement && event.target.type === "date")}
+        className="ft-form"
+        noValidate
+      >
         <div className="ft-switch" role="group" aria-label="Find the flight by">
           {([["number", "By flight number"], ["route", "By route"]] as const).map(([value, text]) => (
             <button key={value} type="button" aria-pressed={mode === value} onClick={() => { setMode(value); clear(); }}>{text}</button>
@@ -173,7 +192,7 @@ export function AddFlight({ reference, now, onAdd }: AddFlightProps) {
             </ul>
           </div>
         ) : null}
-        {manual ? <p className="ft-why">{manual.why} You can add it by hand.</p> : null}
+        {manual?.why ? <p className="ft-why">{manual.why} You can add it by hand.</p> : null}
       </div>
       {manual ? (
         <form onSubmit={addManual} className="ft-form" noValidate>

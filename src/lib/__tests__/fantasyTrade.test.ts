@@ -413,6 +413,85 @@ describe("evaluateFantasyTrade", () => {
     expect(result.verdict).toBe("insufficient");
   });
 
+  it.each([
+    [{ teams: 9 }, /supports .* teams/],
+    [{ rosterSize: 12 }, /roster sizes/],
+    [{ lineup: { ...LEAGUE.lineup, WR: 5 } }, /lineup is outside/],
+    [{ lineup: { QB: 1, RB: 3, WR: 4, TE: 2, FLEX: 3, K: 1, DST: 1 } }, /larger than the roster/],
+  ] as const)("withholds a verdict for unsupported league settings %j", (settings, warning) => {
+    // Simulate a restored league that bypassed the settings controls.
+    const league = { ...LEAGUE, ...settings } as FantasyTradeLeagueSettings;
+    const result = evaluateFantasyTrade(input(["RB-1"], ["RB-30"], { league }));
+    expect(result).toMatchObject({
+      coverage: "insufficient", verdict: "insufficient", winner: null, relativeGap: null,
+    });
+    expect(result.warnings.join(" ")).toMatch(warning);
+  });
+
+  it.each([
+    [[], ["RB-1"]],
+    [["RB-1"], []],
+  ])("withholds a winner for an incomplete trade %j versus %j", (sideA, sideB) => {
+    const result = evaluateFantasyTrade(input(sideA, sideB));
+    expect(result).toMatchObject({ verdict: "insufficient", winner: null });
+    expect(result.warnings.join(" ")).toContain("at least one player");
+  });
+
+  it("does not substitute position boards for a missing overall board", () => {
+    const snapshot = { ...buildSnapshot(), overall: [] };
+    const result = evaluateFantasyTrade(input(["RB-1"], ["RB-30"], { snapshot }));
+    expect(result).toMatchObject({ verdict: "insufficient", winner: null });
+    expect(result.warnings.join(" ")).toContain("no overall expert board");
+  });
+
+  it("limits the verdict when ADP is aging but still usable", () => {
+    const snapshot = buildSnapshot();
+    snapshot.adpSource = { ...snapshot.adpSource!, asOf: "2026-08-07T12:00:00.000Z" };
+    const result = evaluateFantasyTrade(input(["RB-1"], ["RB-30"], { snapshot }));
+    expect(result.sources.market).toMatchObject({ freshness: "aging", usable: true });
+    expect(result.coverage).toBe("limited");
+    expect(result.verdict).toBe("leans-side-a");
+    expect(result.warnings.join(" ")).toContain("market ADP source is aging");
+  });
+
+  describe("ranking uncertainty", () => {
+    function pricePlayer(changes: Partial<Player>) {
+      const snapshot = replaceOverallPlayer(buildSnapshot(), "RB-3", changes);
+      return evaluateFantasyTrade(input(["RB-3"], ["WR-3"], { snapshot })).sideA.players[0];
+    }
+
+    it("uses one quarter of each observed rank range when deviations are missing", () => {
+      const inferred = pricePlayer({
+        standardDeviation: undefined, minRank: 7, maxRank: 19,
+        adpStandardDeviation: undefined, adpHigh: 6, adpLow: 22,
+      });
+      const reported = pricePlayer({ standardDeviation: 3, adpStandardDeviation: 4 });
+      expect(inferred.coverage).toBe("supported");
+      expect(inferred.range).toEqual(reported.range);
+    });
+
+    it("falls back to the distance between the average and consensus ranks", () => {
+      const { expertRank } = pricePlayer({});
+      const inferred = pricePlayer({
+        standardDeviation: undefined, minRank: undefined, maxRank: undefined,
+        rankAverage: expertRank! - 3,
+      });
+      expect(inferred.coverage).toBe("supported");
+      expect(inferred.range).toEqual(pricePlayer({ standardDeviation: 3 }).range);
+    });
+
+    it("flags both missing spreads while retaining the point estimate", () => {
+      const player = pricePlayer({
+        standardDeviation: undefined, minRank: undefined, maxRank: undefined, rankAverage: undefined,
+        adpStandardDeviation: undefined, adpHigh: undefined, adpLow: undefined,
+      });
+      expect(player.coverage).toBe("limited");
+      expect(player.blendedValue).toBeGreaterThan(0);
+      expect(player.range).toEqual({ low: player.blendedValue, high: player.blendedValue });
+      expect(player.warnings.filter((warning) => warning.includes("usable spread"))).toHaveLength(2);
+    });
+  });
+
   it("rejects duplicate assets and scoring-mismatched snapshots", () => {
     const duplicate = evaluateFantasyTrade(input(["RB-1"], ["RB-1"]));
     expect(duplicate.coverage).toBe("insufficient");

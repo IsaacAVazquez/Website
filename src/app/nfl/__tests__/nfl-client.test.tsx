@@ -31,6 +31,7 @@ jest.mock("next/navigation", () => ({
 }));
 
 describe("NflClient", () => {
+  const originalFetch = global.fetch;
   beforeEach(() => {
     currentSearchParams = new URLSearchParams();
     mockPush.mockReset();
@@ -38,6 +39,7 @@ describe("NflClient", () => {
   });
 
   afterEach(() => {
+    global.fetch = originalFetch;
     jest.restoreAllMocks();
   });
 
@@ -114,6 +116,84 @@ describe("NflClient", () => {
       "true"
     );
     expect(screen.getByRole("heading", { level: 3, name: "Top passing yards" })).toBeVisible();
+  });
+
+  it("shows half sacks without rounding and clears the board for an empty category", async () => {
+    const summary = await getNflSummarySnapshot();
+    const leaders = {
+      ...summary.leaders,
+      sacks: [{ rank: 1, name: "Test Defender", position: "DE", teamId: "den", teamCode: "DEN", total: 12.5 }],
+      receiving: [],
+    };
+    render(<NflClient
+      initialState={DEFAULT_NFL_STATE}
+      summary={{ ...summary, leaders }}
+      initialTeamSnapshot={await getNflTeamSnapshot(DEFAULT_NFL_STATE.team)}
+    />);
+    fireEvent.click(screen.getByRole("tab", { name: "Stat leaders" }));
+    const category = within(screen.getByRole("group", { name: "Leader category" }));
+    fireEvent.click(category.getByRole("button", { name: "Sacks" }));
+    expect(screen.getByRole("heading", { name: "Top sacks" })).toBeVisible();
+    expect(screen.getByText("Test Defender (DE)")).toBeVisible();
+    expect(screen.getByText("12.5")).toBeVisible();
+    fireEvent.click(category.getByRole("button", { name: "Receiving yards" }));
+    expect(screen.getByText("No leaders are in this snapshot yet.")).toBeVisible();
+    expect(screen.queryByText("Test Defender (DE)")).toBeNull();
+  });
+
+  // Use the real team identities with fixed division and conference standings
+  // so the assertions hold before and after the next snapshot refresh.
+  async function openPlayoffTeam(index: number, wins: number, playoffResult: string | null = null) {
+    const summary = await getNflSummarySnapshot();
+    const conference = summary.teams.filter((team) => team.conference === "AFC");
+    const teams = conference.map((team, i) => ({
+      ...team,
+      seed: null,
+      conferenceRank: i + 1,
+      divisionRank: Math.floor(i / 4) + 1,
+      wins: i === index ? wins : 16 - i,
+      losses: i === index ? 16 - wins : i,
+      ties: 1,
+      playoffResult: i === index ? playoffResult : null,
+    }));
+    const team = teams[index];
+    currentSearchParams = new URLSearchParams({ team: team.id });
+    render(<NflClient
+      initialState={{ ...DEFAULT_NFL_STATE, team: team.id }}
+      summary={{ ...summary, teams }}
+      initialTeamSnapshot={await getNflTeamSnapshot(team.id)}
+    />);
+    return within(screen.getByRole("dialog", { name: `${team.name} detail` }));
+  }
+
+  it("identifies the last wild card without a provider seed and includes ties in the record", async () => {
+    const drawer = await openPlayoffTeam(6, 10);
+    expect(drawer.getByText("Wild card")).toBeVisible();
+    expect(drawer.getByText("Seed 7")).toBeVisible();
+    expect(drawer.getByText(/wild card spot at #7 \(10-6-1\).*2nd in the/)).toBeVisible();
+  });
+
+  it.each([
+    [10, "tied with the last team in the picture on wins"],
+    [9, "1 win short of the seventh seed"],
+    [8, "2 wins short of the seventh seed"],
+  ] as const)("explains the gap for an unseeded team with %i wins", async (wins, message) => {
+    const drawer = await openPlayoffTeam(7, wins);
+    expect(drawer.getByText("Outside the picture")).toBeVisible();
+    expect(drawer.getByText("Seed –")).toBeVisible();
+    expect(drawer.getByText(message, { exact: false })).toBeVisible();
+  });
+
+  it.each([
+    ["WonSB", "Super Bowl champion"],
+    ["LostSB", "Super Bowl runner-up"],
+    ["LostCC", "Lost conference championship"],
+    ["LostDV", "Lost divisional round"],
+    ["LostWC", "Lost wild card round"],
+    ["Eliminated", "Eliminated"],
+  ])("renders postseason result %s in the linked team's drawer", async (code, label) => {
+    const drawer = await openPlayoffTeam(0, 14, code);
+    expect(drawer.getByText(`Postseason result: ${label}.`)).toBeVisible();
   });
 
   it("calls the regular season over once week 18 is complete, with playoff games still to come", async () => {

@@ -222,12 +222,13 @@ function findStat(
 function parseCutLine(cut: EspnCompetitionStatus["cutLine"]): number | null {
   if (cut == null) return null;
   if (typeof cut === "number") return Number.isFinite(cut) ? cut : null;
-  if (typeof cut.value === "number") return cut.value;
-  if (cut.displayValue) {
-    const parsed = parseToPar(cut.displayValue);
-    return Number.isFinite(parsed) ? parsed : null;
-  }
-  return null;
+  if (typeof cut.value === "number" && Number.isFinite(cut.value)) return cut.value;
+  // An unpublished cut must stay distinct from even par.
+  const display = typeof cut.displayValue === "string" ? cut.displayValue.trim() : "";
+  if (!display) return null;
+  if (/^e$/i.test(display)) return 0;
+  const score = Number(display);
+  return Number.isFinite(score) ? score : null;
 }
 
 /**
@@ -249,9 +250,8 @@ export function extractCutScore(
       ? null
       : parseCutLine(event.tournament?.cutScore ?? null);
   if (fromTournament != null) return fromTournament;
-  return parseCutLine(
-    firstCompetition(event)?.status?.cutLine ?? event.status?.cutLine ?? null
-  );
+  return parseCutLine(firstCompetition(event)?.status?.cutLine)
+    ?? parseCutLine(event.status?.cutLine);
 }
 
 /**

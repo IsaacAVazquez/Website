@@ -119,13 +119,14 @@ function readCdata(value: Cdata): string {
   return (value["#cdata-section"] ?? "").trim();
 }
 
-/** BART returns "Leaving" or a numeric minutes string. */
-function parseMinutes(value: string | null | undefined): number | null {
-  if (value == null) return null;
-  const trimmed = value.trim();
-  if (trimmed === "" || /leaving/i.test(trimmed)) return null;
+/** Only "Leaving" maps to null. Skip unusable estimates instead of announcing them. */
+function parseMinutes(value: unknown): number | null | undefined {
+  if (typeof value !== "string" && typeof value !== "number") return undefined;
+  const trimmed = String(value).trim();
+  if (/^leaving$/i.test(trimmed)) return null;
+  if (!/^\d+$/.test(trimmed)) return undefined;
   const parsed = Number(trimmed);
-  return Number.isFinite(parsed) ? parsed : null;
+  return Number.isSafeInteger(parsed) ? parsed : undefined;
 }
 
 /** Normalizes BART's "single object or array" into an array. */
@@ -153,7 +154,7 @@ function isPlaceholderNotice(description: string): boolean {
     text.startsWith("no delays") ||
     text.startsWith("no advisories") ||
     text.includes("all elevators are in service") ||
-    text.includes("no elevators")
+    /\bno elevators? (?:are |is )?out of service\b/.test(text)
   );
 }
 
@@ -228,11 +229,13 @@ function parseDepartures(etdStation: BartEtdStation): TransitDeparture[] {
   const departures: TransitDeparture[] = [];
   for (const etd of asArray(etdStation.etd)) {
     for (const estimate of asArray(etd.estimate)) {
-      if (estimate.cancelflag === "1") continue;
+      if (estimate?.cancelflag === "1") continue;
+      const minutes = parseMinutes(estimate?.minutes);
+      if (minutes === undefined) continue;
       departures.push({
         destination: (etd.destination ?? "").trim(),
         destinationAbbr: (etd.abbreviation ?? "").trim(),
-        minutes: parseMinutes(estimate.minutes),
+        minutes,
         platform: (estimate.platform ?? "").trim(),
         direction: (estimate.direction ?? "").trim(),
         length: toNumber(estimate.length),

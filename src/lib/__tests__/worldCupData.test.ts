@@ -106,14 +106,14 @@ function makeEvent(opts: {
   homeAbbr: string;
   awayName: string;
   awayAbbr: string;
-  homeScore?: number | null;
-  awayScore?: number | null;
+  homeScore?: number | string | null;
+  awayScore?: number | string | null;
   state?: string; // "pre" | "in" | "post"
   completed?: boolean;
   homeWinner?: boolean;
   awayWinner?: boolean;
-  homeShootout?: number | null;
-  awayShootout?: number | null;
+  homeShootout?: number | string | null;
+  awayShootout?: number | string | null;
 }) {
   const statusType = {
     state: opts.state ?? "post",
@@ -577,5 +577,82 @@ describe("buildWorldCupSnapshotData", () => {
     const finalRound = snapshot.knockout.find((r) => r.id === "final");
     expect(finalRound).toBeDefined();
     expect(finalRound?.fixtures.some((f) => f.id === "evt-final")).toBe(true);
+  });
+});
+
+describe("World Cup fixture outcomes", () => {
+  const matchup = {
+    id: "test-match", date: "2026-06-28T18:00:00Z",
+    homeName: "Spain", homeAbbr: "ESP", awayName: "Portugal", awayAbbr: "POR",
+  };
+
+  it.each(["home", "away"])("rejects a fixture with only the %s competitor", (side) => {
+    const event = makeEvent(matchup);
+    const competition = event.competitions[0];
+    competition.competitors = competition.competitors.filter((team) => team.homeAway === side);
+    expect(buildFixture(event)).toBeNull();
+  });
+
+  it("rejects two competitors claiming the same side", () => {
+    const event = makeEvent(matchup);
+    event.competitions[0].competitors[1].homeAway = "home";
+    expect(buildFixture(event)).toBeNull();
+  });
+
+  it.each([
+    ["", "", "ESP", "POR"],
+    ["away", "", "POR", "ESP"],
+    ["", "home", "POR", "ESP"],
+  ])("fills missing sides for labels '%s' and '%s' without reusing a team", (first, second, home, away) => {
+    const event = makeEvent(matchup);
+    const sides = event.competitions[0].competitors;
+    sides[0].homeAway = first;
+    sides[1].homeAway = second;
+    expect(buildFixture(event)).toMatchObject({
+      homeTeam: { code: home },
+      awayTeam: { code: away },
+    });
+  });
+
+  it("uses home and away labels when the provider reverses the teams", () => {
+    const event = makeEvent({ ...matchup, homeScore: 1, awayScore: 1, awayWinner: true });
+    event.competitions[0].competitors.reverse();
+    expect(buildFixture(event)).toMatchObject({
+      homeTeam: { code: "ESP" }, awayTeam: { code: "POR" },
+      score: { home: 1, away: 1, winner: "AWAY_TEAM" },
+    });
+  });
+
+  it.each([
+    ["pre", "SCHEDULED"], ["in", "IN_PLAY"],
+  ] as const)("does not declare a winner from a provisional %s feed", (state, status) => {
+    const event = makeEvent({ ...matchup, state, completed: false, homeScore: 3, awayScore: 0, homeWinner: true });
+    expect(buildFixture(event)).toMatchObject({ status, score: { winner: null } });
+  });
+
+  it.each([
+    [0, 0, "DRAW"], [2, 1, "HOME_TEAM"], [0, 1, "AWAY_TEAM"], [null, 0, null],
+  ] as const)("infers the result from %s to %s only when both scores are present", (homeScore, awayScore, winner) => {
+    const fixture = buildFixture(makeEvent({ ...matchup, homeScore, awayScore }));
+    expect(fixture?.score).toEqual({ home: homeScore, away: awayScore, winner });
+  });
+
+  it.each(["  ", "TBD", -1, 1.5, NaN])("does not infer a result from an invalid score %p", (homeScore) => {
+    const fixture = buildFixture(makeEvent({ ...matchup, homeScore, awayScore: "0" }));
+    expect(fixture?.score).toEqual({ home: null, away: 0, winner: null });
+  });
+
+  it("omits placeholder penalties while preserving string scores", () => {
+    const fixture = buildFixture(makeEvent({
+      ...matchup, homeScore: " 2 ", awayScore: "2", homeShootout: "", awayShootout: "—",
+    }));
+    expect(fixture?.score).toEqual({ home: 2, away: 2, winner: "DRAW" });
+  });
+
+  it("distinguishes a shootout shutout from missing penalty data", () => {
+    const fixture = buildFixture(makeEvent({
+      ...matchup, homeScore: 0, awayScore: 0, homeShootout: 0, awayShootout: 3,
+    }));
+    expect(fixture?.score).toEqual({ home: 0, away: 0, shootoutHome: 0, shootoutAway: 3, winner: "AWAY_TEAM" });
   });
 });

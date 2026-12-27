@@ -39,12 +39,14 @@ export async function GET(request: NextRequest) {
   const list = (result: PromiseSettledResult<unknown>) => (result.status === "fulfilled" && Array.isArray(result.value) ? result.value.filter(isRecord) : null);
   const conditions = Object.fromEntries(airports.map((icao): [string, AirportConditions] => {
     const report = list(reports)?.find((entry) => entry.icaoId === icao);
+    // Date.toJSON returns null for an out-of-range date, preserving the other reports.
+    const observedAt = isFiniteNumber(report?.obsTime) ? new Date(report.obsTime * 1000).toJSON() : null;
     const mph = (knots: unknown) => (isFiniteNumber(knots) ? Math.round(knots * 1.15078) : null);
     return [icao, {
       // The FAA names a US airport by the last three letters of its ICAO code.
       delays: list(events) && describeEvents(list(events)?.find((entry) => entry.airportId === icao.slice(1))),
-      weather: report && isFiniteNumber(report.obsTime) ? {
-        observedAt: new Date(report.obsTime * 1000).toISOString(),
+      weather: report && observedAt ? {
+        observedAt,
         fahrenheit: isFiniteNumber(report.temp) ? Math.round(report.temp * 1.8 + 32) : null,
         windMph: mph(report.wspd), gustMph: mph(report.wgst),
         visibilityMiles: report.visib === undefined || report.visib === null ? null : String(report.visib),
