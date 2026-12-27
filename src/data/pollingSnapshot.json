@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:58:48.008Z",
+  "generatedAt": "2026-12-27T12:10:25.537Z",
   "sourceAsOf": "2026-12-14",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
@@ -4557,15 +4557,15 @@
       "candidates": [
         {
           "name": "Ben Ray Luján",
-          "support": 54
+          "support": 54.3
         },
         {
           "name": "Larry Marker",
-          "support": 37
+          "support": 36.7
         }
       ],
-      "margin": 17,
-      "pollCount": 4,
+      "margin": 17.6,
+      "pollCount": 3,
       "lastPolled": "2026-11-02",
       "polls": [
         {
@@ -4627,27 +4627,6 @@
             {
               "name": "Larry Marker",
               "support": 36
-            }
-          ]
-        },
-        {
-          "id": "us-202resf47cceea",
-          "pollster": "Research & Polling Inc.",
-          "sponsor": "Albuquerque Journal",
-          "startDate": "2026-08-21",
-          "endDate": "2026-08-28",
-          "sampleSize": 516,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Ben Ray Luján",
-              "support": 53
-            },
-            {
-              "name": "Larry Marker",
-              "support": 38
             }
           ]
         }
@@ -10270,15 +10249,15 @@
       "candidates": [
         {
           "name": "Debra Haaland",
-          "support": 48.3
+          "support": 48
         },
         {
           "name": "Gregg Hull",
-          "support": 42
+          "support": 41.5
         }
       ],
-      "margin": 6.3,
-      "pollCount": 3,
+      "margin": 6.5,
+      "pollCount": 2,
       "lastPolled": "2026-10-09",
       "polls": [
         {
@@ -10320,27 +10299,6 @@
             {
               "name": "Gregg Hull",
               "support": 41
-            }
-          ]
-        },
-        {
-          "id": "gov202res602d861a",
-          "pollster": "Research & Polling",
-          "sponsor": "Albuquerque Journal",
-          "startDate": "2026-08-21",
-          "endDate": "2026-08-28",
-          "sampleSize": 516,
-          "sampleType": "LV",
-          "moe": null,
-          "methodology": "unknown",
-          "candidates": [
-            {
-              "name": "Debra Haaland",
-              "support": 49
-            },
-            {
-              "name": "Gregg Hull",
-              "support": 43
             }
           ]
         }
