@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "generatedAt": "2026-12-28T06:57:13.069Z",
+  "generatedAt": "2026-12-28T19:14:23.083Z",
   "updatedAt": "2026-12-28",
   "sourceLabel": "ESPN",
   "sourceUrls": {
@@ -725,9 +725,9 @@
       "name": "Giannis Antetokounmpo",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 789,
-      "appearances": 29,
-      "perGame": 27.206896
+      "total": 816,
+      "appearances": 30,
+      "perGame": 27.2
     },
     {
       "rank": 7,
@@ -743,27 +743,27 @@
       "name": "Jamal Murray",
       "teamId": "den",
       "teamAbbreviation": "DEN",
-      "total": 732,
-      "appearances": 28,
-      "perGame": 26.142857
+      "total": 770,
+      "appearances": 29,
+      "perGame": 26.551723
     },
     {
       "rank": 9,
       "name": "Jalen Brunson",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 771,
-      "appearances": 30,
-      "perGame": 25.7
+      "total": 798,
+      "appearances": 31,
+      "perGame": 25.741936
     },
     {
       "rank": 10,
       "name": "Austin Reaves",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 628,
-      "appearances": 25,
-      "perGame": 25.12
+      "total": 668,
+      "appearances": 26,
+      "perGame": 25.692308
     }
   ],
   "rebounders": [
@@ -772,18 +772,18 @@
       "name": "Karl-Anthony Towns",
       "teamId": "ny",
       "teamAbbreviation": "NY",
-      "total": 388,
-      "appearances": 29,
-      "perGame": 13.379311
+      "total": 401,
+      "appearances": 30,
+      "perGame": 13.366667
     },
     {
       "rank": 2,
       "name": "Domantas Sabonis",
       "teamId": "sac",
       "teamAbbreviation": "SAC",
-      "total": 356,
-      "appearances": 28,
-      "perGame": 12.714286
+      "total": 368,
+      "appearances": 29,
+      "perGame": 12.689655
     },
     {
       "rank": 3,
@@ -799,27 +799,27 @@
       "name": "Giannis Antetokounmpo",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 360,
-      "appearances": 29,
-      "perGame": 12.413794
+      "total": 370,
+      "appearances": 30,
+      "perGame": 12.333333
     },
     {
       "rank": 5,
-      "name": "Anthony Davis",
-      "teamId": "wsh",
-      "teamAbbreviation": "WSH",
-      "total": 294,
-      "appearances": 26,
-      "perGame": 11.307693
-    },
-    {
-      "rank": 6,
       "name": "Walker Kessler",
       "teamId": "lal",
       "teamAbbreviation": "LAL",
-      "total": 339,
-      "appearances": 30,
-      "perGame": 11.3
+      "total": 350,
+      "appearances": 31,
+      "perGame": 11.290322
+    },
+    {
+      "rank": 6,
+      "name": "Anthony Davis",
+      "teamId": "wsh",
+      "teamAbbreviation": "WSH",
+      "total": 304,
+      "appearances": 27,
+      "perGame": 11.259259
     },
     {
       "rank": 7,
@@ -835,27 +835,27 @@
       "name": "Donovan Clingan",
       "teamId": "por",
       "teamAbbreviation": "POR",
-      "total": 336,
-      "appearances": 31,
-      "perGame": 10.83871
+      "total": 346,
+      "appearances": 32,
+      "perGame": 10.8125
     },
     {
       "rank": 9,
       "name": "Rudy Gobert",
       "teamId": "min",
       "teamAbbreviation": "MIN",
-      "total": 316,
-      "appearances": 30,
-      "perGame": 10.533334
+      "total": 330,
+      "appearances": 31,
+      "perGame": 10.645162
     },
     {
       "rank": 10,
       "name": "Ivica Zubac",
       "teamId": "ind",
       "teamAbbreviation": "IND",
-      "total": 268,
-      "appearances": 26,
-      "perGame": 10.307693
+      "total": 279,
+      "appearances": 27,
+      "perGame": 10.333333
     }
   ],
   "assistLeaders": [
@@ -864,18 +864,18 @@
       "name": "Nikola Jokic",
       "teamId": "den",
       "teamAbbreviation": "DEN",
-      "total": 263,
-      "appearances": 29,
-      "perGame": 9.068966
+      "total": 275,
+      "appearances": 30,
+      "perGame": 9.166667
     },
     {
       "rank": 2,
       "name": "Trae Young",
       "teamId": "wsh",
       "teamAbbreviation": "WSH",
-      "total": 286,
-      "appearances": 32,
-      "perGame": 8.9375
+      "total": 299,
+      "appearances": 33,
+      "perGame": 9.060606
     },
     {
       "rank": 3,
@@ -891,9 +891,9 @@
       "name": "Davion Mitchell",
       "teamId": "mia",
       "teamAbbreviation": "MIA",
-      "total": 260,
-      "appearances": 30,
-      "perGame": 8.666667
+      "total": 266,
+      "appearances": 31,
+      "perGame": 8.580646
     },
     {
       "rank": 5,
@@ -927,27 +927,27 @@
       "name": "Andrew Nembhard",
       "teamId": "ind",
       "teamAbbreviation": "IND",
-      "total": 204,
-      "appearances": 27,
-      "perGame": 7.5555553
+      "total": 211,
+      "appearances": 28,
+      "perGame": 7.535714
     },
     {
       "rank": 9,
-      "name": "Alperen Sengun",
-      "teamId": "hou",
-      "teamAbbreviation": "HOU",
-      "total": 199,
-      "appearances": 27,
-      "perGame": 7.3703704
+      "name": "Keyonte George",
+      "teamId": "utah",
+      "teamAbbreviation": "UTAH",
+      "total": 233,
+      "appearances": 32,
+      "perGame": 7.28125
     },
     {
       "rank": 10,
-      "name": "Darius Acuff Jr.",
-      "teamId": "sac",
-      "teamAbbreviation": "SAC",
-      "total": 211,
-      "appearances": 29,
-      "perGame": 7.275862
+      "name": "Alperen Sengun",
+      "teamId": "hou",
+      "teamAbbreviation": "HOU",
+      "total": 203,
+      "appearances": 28,
+      "perGame": 7.25
     }
   ],
   "recentFixtures": [
@@ -2067,7 +2067,7 @@
         "pointsFor": 549,
         "pointsAgainst": 560
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "mil": {
       "team": {
@@ -2359,7 +2359,7 @@
         "pointsFor": 505,
         "pointsAgainst": 570
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "chi": {
       "team": {
@@ -2651,7 +2651,7 @@
         "pointsFor": 589,
         "pointsAgainst": 588
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "cle": {
       "team": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 583,
         "pointsAgainst": 549
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "bos": {
       "team": {
@@ -3235,7 +3235,7 @@
         "pointsFor": 619,
         "pointsAgainst": 547
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "lac": {
       "team": {
@@ -3527,7 +3527,7 @@
         "pointsFor": 543,
         "pointsAgainst": 608
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "mem": {
       "team": {
@@ -3819,7 +3819,7 @@
         "pointsFor": 559,
         "pointsAgainst": 509
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 541,
         "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "mia": {
       "team": {
@@ -4403,7 +4403,7 @@
         "pointsFor": 565,
         "pointsAgainst": 632
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "cha": {
       "team": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 584,
         "pointsAgainst": 559
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 607,
         "pointsAgainst": 612
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "sac": {
       "team": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 561,
         "pointsAgainst": 606
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "ny": {
       "team": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 525,
         "pointsAgainst": 541
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 547,
         "pointsAgainst": 570
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "orl": {
       "team": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 548,
         "pointsAgainst": 507
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 598,
         "pointsAgainst": 556
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "bkn": {
       "team": {
@@ -6739,7 +6739,7 @@
         "pointsFor": 526,
         "pointsAgainst": 516
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 605,
         "pointsAgainst": 522
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "ind": {
       "team": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 571,
         "pointsAgainst": 554
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "no": {
       "team": {
@@ -7615,7 +7615,7 @@
         "pointsFor": 506,
         "pointsAgainst": 555
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "det": {
       "team": {
@@ -7907,7 +7907,7 @@
         "pointsFor": 563,
         "pointsAgainst": 567
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "tor": {
       "team": {
@@ -8199,7 +8199,7 @@
         "pointsFor": 513,
         "pointsAgainst": 562
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "hou": {
       "team": {
@@ -8491,7 +8491,7 @@
         "pointsFor": 585,
         "pointsAgainst": 539
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "sa": {
       "team": {
@@ -8783,7 +8783,7 @@
         "pointsFor": 546,
         "pointsAgainst": 476
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "phx": {
       "team": {
@@ -9075,7 +9075,7 @@
         "pointsFor": 534,
         "pointsAgainst": 550
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 578,
         "pointsAgainst": 544
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "min": {
       "team": {
@@ -9659,7 +9659,7 @@
         "pointsFor": 544,
         "pointsAgainst": 565
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "por": {
       "team": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 528,
         "pointsAgainst": 554
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "gs": {
       "team": {
@@ -10243,7 +10243,7 @@
         "pointsFor": 556,
         "pointsAgainst": 563
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     },
     "wsh": {
       "team": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 550,
         "pointsAgainst": 568
       },
-      "generatedAt": "2026-12-28T06:57:13.069Z"
+      "generatedAt": "2026-12-28T19:14:23.083Z"
     }
   }
 }
