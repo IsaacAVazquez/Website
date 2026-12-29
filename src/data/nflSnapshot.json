@@ -1,8 +1,8 @@
 {
   "season": "2026",
-  "week": 15,
-  "updatedAt": "2026-12-28",
-  "generatedAt": "2026-12-28T21:04:16.918Z",
+  "week": 16,
+  "updatedAt": "2026-12-29",
+  "generatedAt": "2026-12-29T18:15:20.430Z",
   "sourceLabel": "NFLverse",
   "sourceUrls": {
     "standings": "https://github.com/nflverse/nfldata/raw/master/data/standings.csv",
@@ -354,25 +354,6 @@
       "playoffResult": null
     },
     {
-      "id": "nyg",
-      "abbr": "NYG",
-      "name": "New York Giants",
-      "shortName": "Giants",
-      "conference": "NFC",
-      "division": "NFC East",
-      "divisionRank": 1,
-      "conferenceRank": 3,
-      "wins": 8,
-      "losses": 5,
-      "ties": 1,
-      "winPct": 0.607143,
-      "pointsFor": 314,
-      "pointsAgainst": 328,
-      "pointDifferential": -14,
-      "seed": 3,
-      "playoffResult": null
-    },
-    {
       "id": "car",
       "abbr": "CAR",
       "name": "Carolina Panthers",
@@ -380,7 +361,7 @@
       "conference": "NFC",
       "division": "NFC South",
       "divisionRank": 1,
-      "conferenceRank": 4,
+      "conferenceRank": 3,
       "wins": 9,
       "losses": 6,
       "ties": 0,
@@ -388,6 +369,25 @@
       "pointsFor": 422,
       "pointsAgainst": 380,
       "pointDifferential": 42,
+      "seed": 3,
+      "playoffResult": null
+    },
+    {
+      "id": "nyg",
+      "abbr": "NYG",
+      "name": "New York Giants",
+      "shortName": "Giants",
+      "conference": "NFC",
+      "division": "NFC East",
+      "divisionRank": 1,
+      "conferenceRank": 4,
+      "wins": 8,
+      "losses": 6,
+      "ties": 1,
+      "winPct": 0.566667,
+      "pointsFor": 324,
+      "pointsAgainst": 345,
+      "pointDifferential": -21,
       "seed": 4,
       "playoffResult": null
     },
@@ -400,13 +400,13 @@
       "division": "NFC North",
       "divisionRank": 2,
       "conferenceRank": 5,
-      "wins": 11,
+      "wins": 12,
       "losses": 3,
       "ties": 0,
-      "winPct": 0.785714,
-      "pointsFor": 401,
-      "pointsAgainst": 319,
-      "pointDifferential": 82,
+      "winPct": 0.8,
+      "pointsFor": 418,
+      "pointsAgainst": 329,
+      "pointDifferential": 89,
       "seed": 5,
       "playoffResult": null
     },
@@ -656,6 +656,14 @@
       },
       {
         "rank": 5,
+        "name": "Jared Goff",
+        "teamId": "det",
+        "teamCode": "DET",
+        "position": "QB",
+        "total": 4015
+      },
+      {
+        "rank": 6,
         "name": "Dak Prescott",
         "teamId": "dal",
         "teamCode": "DAL",
@@ -663,7 +671,7 @@
         "total": 4001
       },
       {
-        "rank": 6,
+        "rank": 7,
         "name": "C.J. Stroud",
         "teamId": "hou",
         "teamCode": "HOU",
@@ -671,20 +679,12 @@
         "total": 3843
       },
       {
-        "rank": 7,
+        "rank": 8,
         "name": "Patrick Mahomes",
         "teamId": "kc",
         "teamCode": "KC",
         "position": "QB",
         "total": 3746
-      },
-      {
-        "rank": 8,
-        "name": "Jared Goff",
-        "teamId": "det",
-        "teamCode": "DET",
-        "position": "QB",
-        "total": 3740
       },
       {
         "rank": 9,
@@ -706,6 +706,14 @@
     "rushing": [
       {
         "rank": 1,
+        "name": "Jahmyr Gibbs",
+        "teamId": "det",
+        "teamCode": "DET",
+        "position": "RB",
+        "total": 1564
+      },
+      {
+        "rank": 2,
         "name": "James Cook",
         "teamId": "buf",
         "teamCode": "BUF",
@@ -713,20 +721,12 @@
         "total": 1497
       },
       {
-        "rank": 2,
+        "rank": 3,
         "name": "Chuba Hubbard",
         "teamId": "car",
         "teamCode": "CAR",
         "position": "RB",
         "total": 1478
-      },
-      {
-        "rank": 3,
-        "name": "Jahmyr Gibbs",
-        "teamId": "det",
-        "teamCode": "DET",
-        "position": "RB",
-        "total": 1470
       },
       {
         "rank": 4,
@@ -836,19 +836,19 @@
       },
       {
         "rank": 7,
+        "name": "Amon-Ra St. Brown",
+        "teamId": "det",
+        "teamCode": "DET",
+        "position": "WR",
+        "total": 1229
+      },
+      {
+        "rank": 8,
         "name": "Matthew Golden",
         "teamId": "gb",
         "teamCode": "GB",
         "position": "WR",
         "total": 1225
-      },
-      {
-        "rank": 8,
-        "name": "Amon-Ra St. Brown",
-        "teamId": "det",
-        "teamCode": "DET",
-        "position": "WR",
-        "total": 1125
       },
       {
         "rank": 9,
@@ -951,6 +951,31 @@
     ]
   },
   "recentFixtures": [
+    {
+      "id": "2026_16_NYG_DET",
+      "utcDate": "2026-12-29T01:15:00Z",
+      "status": "FINISHED",
+      "week": 16,
+      "matchday": 16,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "det",
+        "abbr": "DET",
+        "shortName": "Lions",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+      },
+      "awayTeam": {
+        "id": "nyg",
+        "abbr": "NYG",
+        "shortName": "Giants",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+      },
+      "score": {
+        "winner": "HOME_TEAM",
+        "home": 17,
+        "away": 10
+      }
+    },
     {
       "id": "2026_16_JAX_DAL",
       "utcDate": "2026-12-28T01:20:00Z",
@@ -1125,59 +1150,9 @@
         "home": 41,
         "away": 16
       }
-    },
-    {
-      "id": "2026_16_NE_NYJ",
-      "utcDate": "2026-12-27T18:00:00Z",
-      "status": "FINISHED",
-      "week": 16,
-      "matchday": 16,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "nyj",
-        "abbr": "NYJ",
-        "shortName": "Jets",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
-      },
-      "awayTeam": {
-        "id": "ne",
-        "abbr": "NE",
-        "shortName": "Patriots",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 34,
-        "away": 0
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "2026_16_NYG_DET",
-      "utcDate": "2026-12-29T01:15:00Z",
-      "status": "SCHEDULED",
-      "week": 16,
-      "matchday": 16,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "det",
-        "abbr": "DET",
-        "shortName": "Lions",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
-      },
-      "awayTeam": {
-        "id": "nyg",
-        "abbr": "NYG",
-        "shortName": "Giants",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "2026_17_BAL_CIN",
       "utcDate": "2027-01-01T01:15:00Z",
@@ -1346,6 +1321,31 @@
         "abbr": "NYG",
         "shortName": "Giants",
         "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "2026_17_BUF_MIA",
+      "utcDate": "2027-01-03T18:00:00Z",
+      "status": "SCHEDULED",
+      "week": 17,
+      "matchday": 17,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "mia",
+        "abbr": "MIA",
+        "shortName": "Dolphins",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png"
+      },
+      "awayTeam": {
+        "id": "buf",
+        "abbr": "BUF",
+        "shortName": "Bills",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
       },
       "score": {
         "winner": null,
@@ -1981,7 +1981,7 @@
         "pointsFor": 135,
         "pointsAgainst": 121
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "den": {
       "team": {
@@ -2191,7 +2191,7 @@
         "pointsFor": 121,
         "pointsAgainst": 113
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "jax": {
       "team": {
@@ -2401,7 +2401,7 @@
         "pointsFor": 119,
         "pointsAgainst": 90
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "cin": {
       "team": {
@@ -2611,7 +2611,7 @@
         "pointsFor": 120,
         "pointsAgainst": 124
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "kc": {
       "team": {
@@ -2821,7 +2821,7 @@
         "pointsFor": 87,
         "pointsAgainst": 85
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "pit": {
       "team": {
@@ -3031,7 +3031,7 @@
         "pointsFor": 68,
         "pointsAgainst": 71
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "ne": {
       "team": {
@@ -3241,7 +3241,7 @@
         "pointsFor": 93,
         "pointsAgainst": 98
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "cle": {
       "team": {
@@ -3451,7 +3451,7 @@
         "pointsFor": 100,
         "pointsAgainst": 83
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "hou": {
       "team": {
@@ -3661,7 +3661,7 @@
         "pointsFor": 82,
         "pointsAgainst": 87
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "nyj": {
       "team": {
@@ -3871,7 +3871,7 @@
         "pointsFor": 141,
         "pointsAgainst": 74
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "lv": {
       "team": {
@@ -4081,7 +4081,7 @@
         "pointsFor": 104,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "bal": {
       "team": {
@@ -4291,7 +4291,7 @@
         "pointsFor": 124,
         "pointsAgainst": 127
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "ind": {
       "team": {
@@ -4501,7 +4501,7 @@
         "pointsFor": 97,
         "pointsAgainst": 121
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "ten": {
       "team": {
@@ -4711,7 +4711,7 @@
         "pointsFor": 101,
         "pointsAgainst": 118
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "lac": {
       "team": {
@@ -4921,7 +4921,7 @@
         "pointsFor": 106,
         "pointsAgainst": 124
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "mia": {
       "team": {
@@ -5131,7 +5131,7 @@
         "pointsFor": 72,
         "pointsAgainst": 143
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "sf": {
       "team": {
@@ -5341,7 +5341,7 @@
         "pointsFor": 120,
         "pointsAgainst": 93
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "chi": {
       "team": {
@@ -5551,242 +5551,7 @@
         "pointsFor": 144,
         "pointsAgainst": 120
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
-    },
-    "nyg": {
-      "team": {
-        "id": "nyg",
-        "abbr": "NYG",
-        "name": "New York Giants",
-        "shortName": "Giants",
-        "location": "New York",
-        "nickname": "Giants",
-        "conference": "NFC",
-        "division": "NFC East",
-        "primaryColor": "#0B2265",
-        "secondaryColor": "#A71930",
-        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
-        "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/NYG.png"
-      },
-      "recentFixtures": [
-        {
-          "id": "2026_15_CLE_NYG",
-          "utcDate": "2026-12-20T18:00:00Z",
-          "status": "FINISHED",
-          "week": 15,
-          "matchday": 15,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "awayTeam": {
-            "id": "cle",
-            "abbr": "CLE",
-            "shortName": "Browns",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 21,
-            "away": 13
-          }
-        },
-        {
-          "id": "2026_14_NYG_SEA",
-          "utcDate": "2026-12-13T21:25:00Z",
-          "status": "FINISHED",
-          "week": 14,
-          "matchday": 14,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "sea",
-            "abbr": "SEA",
-            "shortName": "Seahawks",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
-          },
-          "awayTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 38,
-            "away": 10
-          }
-        },
-        {
-          "id": "2026_13_SF_NYG",
-          "utcDate": "2026-12-06T18:00:00Z",
-          "status": "FINISHED",
-          "week": 13,
-          "matchday": 13,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "awayTeam": {
-            "id": "sf",
-            "abbr": "SF",
-            "shortName": "49ers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 23,
-            "away": 33
-          }
-        },
-        {
-          "id": "2026_12_NYG_IND",
-          "utcDate": "2026-11-29T18:00:00Z",
-          "status": "FINISHED",
-          "week": 12,
-          "matchday": 12,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "ind",
-            "abbr": "IND",
-            "shortName": "Colts",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
-          },
-          "awayTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "home": 30,
-            "away": 34
-          }
-        },
-        {
-          "id": "2026_11_JAX_NYG",
-          "utcDate": "2026-11-22T21:25:00Z",
-          "status": "FINISHED",
-          "week": 11,
-          "matchday": 11,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "awayTeam": {
-            "id": "jax",
-            "abbr": "JAX",
-            "shortName": "Jaguars",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 23,
-            "away": 18
-          }
-        }
-      ],
-      "upcomingFixtures": [
-        {
-          "id": "2026_16_NYG_DET",
-          "utcDate": "2026-12-29T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 16,
-          "matchday": 16,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "det",
-            "abbr": "DET",
-            "shortName": "Lions",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
-          },
-          "awayTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
-        {
-          "id": "2026_17_NYG_DAL",
-          "utcDate": "2027-01-03T18:00:00Z",
-          "status": "SCHEDULED",
-          "week": 17,
-          "matchday": 17,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "dal",
-            "abbr": "DAL",
-            "shortName": "Cowboys",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
-          },
-          "awayTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
-        {
-          "id": "2026_18_PHI_NYG",
-          "utcDate": "2027-01-10T18:00:00Z",
-          "status": "SCHEDULED",
-          "week": 18,
-          "matchday": 18,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "awayTeam": {
-            "id": "phi",
-            "abbr": "PHI",
-            "shortName": "Eagles",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        }
-      ],
-      "form": {
-        "sequence": [
-          "W",
-          "L",
-          "L",
-          "W",
-          "W"
-        ],
-        "wins": 3,
-        "ties": 0,
-        "losses": 2,
-        "pointsFor": 111,
-        "pointsAgainst": 132
-      },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "car": {
       "team": {
@@ -5996,7 +5761,217 @@
         "pointsFor": 168,
         "pointsAgainst": 111
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
+    },
+    "nyg": {
+      "team": {
+        "id": "nyg",
+        "abbr": "NYG",
+        "name": "New York Giants",
+        "shortName": "Giants",
+        "location": "New York",
+        "nickname": "Giants",
+        "conference": "NFC",
+        "division": "NFC East",
+        "primaryColor": "#0B2265",
+        "secondaryColor": "#A71930",
+        "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png",
+        "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/NYG.png"
+      },
+      "recentFixtures": [
+        {
+          "id": "2026_16_NYG_DET",
+          "utcDate": "2026-12-29T01:15:00Z",
+          "status": "FINISHED",
+          "week": 16,
+          "matchday": 16,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "det",
+            "abbr": "DET",
+            "shortName": "Lions",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          },
+          "awayTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 17,
+            "away": 10
+          }
+        },
+        {
+          "id": "2026_15_CLE_NYG",
+          "utcDate": "2026-12-20T18:00:00Z",
+          "status": "FINISHED",
+          "week": 15,
+          "matchday": 15,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "awayTeam": {
+            "id": "cle",
+            "abbr": "CLE",
+            "shortName": "Browns",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 21,
+            "away": 13
+          }
+        },
+        {
+          "id": "2026_14_NYG_SEA",
+          "utcDate": "2026-12-13T21:25:00Z",
+          "status": "FINISHED",
+          "week": 14,
+          "matchday": 14,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "sea",
+            "abbr": "SEA",
+            "shortName": "Seahawks",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png"
+          },
+          "awayTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 38,
+            "away": 10
+          }
+        },
+        {
+          "id": "2026_13_SF_NYG",
+          "utcDate": "2026-12-06T18:00:00Z",
+          "status": "FINISHED",
+          "week": 13,
+          "matchday": 13,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "awayTeam": {
+            "id": "sf",
+            "abbr": "SF",
+            "shortName": "49ers",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 23,
+            "away": 33
+          }
+        },
+        {
+          "id": "2026_12_NYG_IND",
+          "utcDate": "2026-11-29T18:00:00Z",
+          "status": "FINISHED",
+          "week": 12,
+          "matchday": 12,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "ind",
+            "abbr": "IND",
+            "shortName": "Colts",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png"
+          },
+          "awayTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "home": 30,
+            "away": 34
+          }
+        }
+      ],
+      "upcomingFixtures": [
+        {
+          "id": "2026_17_NYG_DAL",
+          "utcDate": "2027-01-03T18:00:00Z",
+          "status": "SCHEDULED",
+          "week": 17,
+          "matchday": 17,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "dal",
+            "abbr": "DAL",
+            "shortName": "Cowboys",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png"
+          },
+          "awayTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
+        },
+        {
+          "id": "2026_18_PHI_NYG",
+          "utcDate": "2027-01-10T18:00:00Z",
+          "status": "SCHEDULED",
+          "week": 18,
+          "matchday": 18,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "awayTeam": {
+            "id": "phi",
+            "abbr": "PHI",
+            "shortName": "Eagles",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
+        }
+      ],
+      "form": {
+        "sequence": [
+          "L",
+          "W",
+          "L",
+          "L",
+          "W"
+        ],
+        "wins": 2,
+        "ties": 0,
+        "losses": 3,
+        "pointsFor": 98,
+        "pointsAgainst": 131
+      },
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "det": {
       "team": {
@@ -6014,6 +5989,31 @@
         "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/DET.png"
       },
       "recentFixtures": [
+        {
+          "id": "2026_16_NYG_DET",
+          "utcDate": "2026-12-29T01:15:00Z",
+          "status": "FINISHED",
+          "week": 16,
+          "matchday": 16,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "det",
+            "abbr": "DET",
+            "shortName": "Lions",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
+          },
+          "awayTeam": {
+            "id": "nyg",
+            "abbr": "NYG",
+            "shortName": "Giants",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 17,
+            "away": 10
+          }
+        },
         {
           "id": "2026_15_DET_MIN",
           "utcDate": "2026-12-21T01:20:00Z",
@@ -6113,59 +6113,9 @@
             "home": 35,
             "away": 39
           }
-        },
-        {
-          "id": "2026_11_TB_DET",
-          "utcDate": "2026-11-22T18:00:00Z",
-          "status": "FINISHED",
-          "week": 11,
-          "matchday": 11,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "det",
-            "abbr": "DET",
-            "shortName": "Lions",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
-          },
-          "awayTeam": {
-            "id": "tb",
-            "abbr": "TB",
-            "shortName": "Buccaneers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 31,
-            "away": 21
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "2026_16_NYG_DET",
-          "utcDate": "2026-12-29T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 16,
-          "matchday": 16,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "det",
-            "abbr": "DET",
-            "shortName": "Lions",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/det.png"
-          },
-          "awayTeam": {
-            "id": "nyg",
-            "abbr": "NYG",
-            "shortName": "Giants",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyg.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "2026_17_DET_CHI",
           "utcDate": "2027-01-03T21:25:00Z",
@@ -6222,16 +6172,16 @@
           "W",
           "W",
           "W",
-          "L",
-          "W"
+          "W",
+          "L"
         ],
         "wins": 4,
         "ties": 0,
         "losses": 1,
-        "pointsFor": 144,
-        "pointsAgainst": 120
+        "pointsFor": 130,
+        "pointsAgainst": 109
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "min": {
       "team": {
@@ -6441,7 +6391,7 @@
         "pointsFor": 102,
         "pointsAgainst": 84
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "sea": {
       "team": {
@@ -6651,7 +6601,7 @@
         "pointsFor": 136,
         "pointsAgainst": 70
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "la": {
       "team": {
@@ -6861,7 +6811,7 @@
         "pointsFor": 91,
         "pointsAgainst": 100
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "gb": {
       "team": {
@@ -7071,7 +7021,7 @@
         "pointsFor": 130,
         "pointsAgainst": 114
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "was": {
       "team": {
@@ -7281,7 +7231,7 @@
         "pointsFor": 107,
         "pointsAgainst": 95
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "tb": {
       "team": {
@@ -7491,7 +7441,7 @@
         "pointsFor": 119,
         "pointsAgainst": 123
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "dal": {
       "team": {
@@ -7701,7 +7651,7 @@
         "pointsFor": 146,
         "pointsAgainst": 165
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "no": {
       "team": {
@@ -7911,7 +7861,7 @@
         "pointsFor": 137,
         "pointsAgainst": 140
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "phi": {
       "team": {
@@ -8121,7 +8071,7 @@
         "pointsFor": 107,
         "pointsAgainst": 146
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "atl": {
       "team": {
@@ -8331,7 +8281,7 @@
         "pointsFor": 70,
         "pointsAgainst": 122
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     },
     "ari": {
       "team": {
@@ -8541,7 +8491,7 @@
         "pointsFor": 93,
         "pointsAgainst": 175
       },
-      "generatedAt": "2026-12-28T21:04:16.918Z"
+      "generatedAt": "2026-12-29T18:15:20.430Z"
     }
   }
 }
