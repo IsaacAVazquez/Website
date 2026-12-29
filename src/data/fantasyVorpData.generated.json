@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-27T21:29:10.265Z",
+  "generatedAt": "2026-12-29T01:08:23.590Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-27T21:29:11.099Z",
+        "accessedAt": "2026-12-29T01:08:24.604Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -2017,7 +2017,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 224,
@@ -4834,7 +4834,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 537,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-27T21:29:11.736Z",
+        "accessedAt": "2026-12-29T01:08:25.008Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -7361,7 +7361,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 222,
@@ -10223,7 +10223,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 540,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-27T21:29:12.495Z",
+        "accessedAt": "2026-12-29T01:08:25.698Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -12435,7 +12435,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 190,
@@ -15576,7 +15576,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 539,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-27T21:29:13.021Z",
+        "accessedAt": "2026-12-29T01:08:26.551Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -18312,7 +18312,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 247,
@@ -20661,7 +20661,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 508,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-27T21:29:13.545Z",
+        "accessedAt": "2026-12-29T01:08:27.153Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -23296,7 +23296,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 205,
@@ -26284,7 +26284,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 537,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-27T21:29:13.964Z",
+        "accessedAt": "2026-12-29T01:08:27.743Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -28721,7 +28721,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 212,
@@ -31655,7 +31655,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 538,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-27T21:29:14.949Z",
+        "accessedAt": "2026-12-29T01:08:28.565Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -34319,7 +34319,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 238,
@@ -36830,7 +36830,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 517,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-27T21:29:15.373Z",
+        "accessedAt": "2026-12-29T01:08:29.196Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -39627,7 +39627,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 232,
@@ -42165,7 +42165,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 514,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-27T21:29:16.038Z",
+        "accessedAt": "2026-12-29T01:08:29.787Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -44539,7 +44539,7 @@
           {
             "playerId": "fp-19590",
             "name": "Jauan Jennings",
-            "team": "FA",
+            "team": "WAS",
             "position": "WR",
             "positionRank": 68,
             "rank": 182,
@@ -47725,7 +47725,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "MIA",
+            "team": "FA",
             "position": "TE",
             "positionRank": 112,
             "rank": 536,
