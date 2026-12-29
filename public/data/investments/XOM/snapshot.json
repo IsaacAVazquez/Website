@@ -1,10 +1,10 @@
 {
   "symbol": "XOM",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.7294,
-      "ttmPe": 16.46,
-      "marketCap": 658577920000,
-      "psRatio": 1.7,
-      "pbRatio": 2.48,
+      "ttmPe": 16.59,
+      "marketCap": 663676800000,
+      "psRatio": 1.71,
+      "pbRatio": 2.5,
       "pegRatio": 0.15
     },
     "profitability": {
@@ -5378,21 +5378,13 @@
       "costOfEquity": 6.61,
       "costOfDebt": 0.53,
       "taxRate": 25,
-      "beta": 0.2003,
-      "marketCap": 658577920000
+      "beta": 0.2008,
+      "marketCap": 663676800000
     },
     "beta": {
-      "beta5y": 0.2003
+      "beta5y": 0.2008
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 119.33,
-        "high": 120.05,
-        "low": 119.12,
-        "close": 119.22,
-        "volume": 6137400
-      },
       {
         "date": "2025-12-26",
         "open": 118.89,
@@ -7400,23 +7392,31 @@
         "low": 159.27,
         "close": 160.16,
         "volume": 4939000
+      },
+      {
+        "date": "2026-12-28",
+        "open": 161.3,
+        "high": 161.56,
+        "low": 160.4,
+        "close": 161.4,
+        "volume": 10271200
       }
     ],
     "news": [
-      {
-        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
-        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-12",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
-        "type": "STORY"
-      },
       {
         "uuid": "112b9ed0-72fc-39b4-b756-ca1c14975bc9",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Netflix, Alibaba and CSP",
         "publisher": "Zacks",
         "reportDate": "2025-03-12",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-133900108.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "32e2a5fe-6ef7-331b-afc2-15421e1baba5",
+        "title": "Top Analyst Reports for Exxon Mobil, Netflix & Alibaba",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-12",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-exxon-mobil-201700695.html",
         "type": "STORY"
       },
       {
@@ -7436,19 +7436,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
-        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
         "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
+        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
         "type": "STORY"
       },
       {
@@ -7460,19 +7460,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "455e64a8-8e8e-3019-8c69-a0a13994ef31",
-        "title": "ExxonMobil Begins Installing Fourth FPSO to Tap Guyana's Reserves",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/exxonmobil-begins-installing-fourth-fpso-120500291.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3a9cec62-7b2a-3b13-9156-c2910a14e7e0",
         "title": "StoneCo   and RH have been highlighted as Zacks Bull and Bear of the Day",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/stoneco-rh-highlighted-zacks-bull-104000245.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "455e64a8-8e8e-3019-8c69-a0a13994ef31",
+        "title": "ExxonMobil Begins Installing Fourth FPSO to Tap Guyana's Reserves",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/exxonmobil-begins-installing-fourth-fpso-120500291.html",
         "type": "STORY"
       },
       {
@@ -7551,18 +7551,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.46,
-        "industryAvg": 9.14
+        "value": 16.59,
+        "industryAvg": 9.26
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.7,
-        "industryAvg": 0.9
+        "value": 1.71,
+        "industryAvg": 0.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.48,
-        "industryAvg": 1.57
+        "value": 2.5,
+        "industryAvg": 1.59
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 31.34,
-      "marketCap": 67196429604,
-      "psRatio": 3.47,
-      "pbRatio": 15.48,
+      "ttmPe": 31.13,
+      "marketCap": 66728503030.69,
+      "psRatio": 3.45,
+      "pbRatio": 15.37,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -5323,21 +5323,13 @@
       "costOfEquity": 12.19,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9127,
-      "marketCap": 67196429604
+      "beta": 0.9131,
+      "marketCap": 66728503030.69
     },
     "beta": {
-      "beta5y": 0.9127
+      "beta5y": 0.9131
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 1021.79,
-        "high": 1032.79,
-        "low": 1019.18,
-        "close": 1030.73,
-        "volume": 83700
-      },
       {
         "date": "2025-12-26",
         "open": 1032.03,
@@ -7345,6 +7337,14 @@
         "low": 1420.65,
         "close": 1433.16,
         "volume": 73000
+      },
+      {
+        "date": "2026-12-28",
+        "open": 1434.26,
+        "high": 1437.46,
+        "low": 1420.39,
+        "close": 1423.1801,
+        "volume": 194700
       }
     ],
     "news": [
@@ -7389,19 +7389,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
-        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e70770cb-4bce-39f8-bf9d-63bbef571d8e",
         "title": "Is W.W. Grainger, Inc. (NYSE:GWW) Worth US$1.0k Based On Its Intrinsic Value?",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/w-w-grainger-inc-nyse-110018632.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "efa58763-404b-39af-9eb4-0e734065d4a0",
+        "title": "Q1 Earnings Outperformers: VSE Corporation (NASDAQ:VSEC) And The Rest Of The Maintenance and Repair Distributors Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/q1-earnings-outperformers-vse-corporation-033134363.html",
         "type": "STORY"
       },
       {
@@ -7497,17 +7497,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.34,
+        "value": 31.13,
         "industryAvg": 26.23
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.47,
+        "value": 3.45,
         "industryAvg": 1.66
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.48,
+        "value": 15.37,
         "industryAvg": 4.83
       },
       {

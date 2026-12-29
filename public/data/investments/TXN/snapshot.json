@@ -1,10 +1,10 @@
 {
   "symbol": "TXN",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 7.7074,
-      "ttmPe": 38.1,
-      "marketCap": 268432660000,
-      "psRatio": 12.93,
-      "pbRatio": 13.99,
+      "ttmPe": 38.3,
+      "marketCap": 269803660000,
+      "psRatio": 12.99,
+      "pbRatio": 14.06,
       "pegRatio": 0.5
     },
     "profitability": {
@@ -5771,25 +5771,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.310000000000002,
+      "wacc": 15.32,
       "costOfEquity": 16.04,
       "costOfDebt": 1.04,
       "taxRate": 14.000000000000002,
-      "beta": 1.4054,
-      "marketCap": 268432660000
+      "beta": 1.4051,
+      "marketCap": 269803660000
     },
     "beta": {
-      "beta5y": 1.4054
+      "beta5y": 1.4051
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 177.34,
-        "high": 178.02,
-        "low": 176.8,
-        "close": 177.13,
-        "volume": 1266500
-      },
       {
         "date": "2025-12-26",
         "open": 177.72,
@@ -7797,6 +7789,14 @@
         "low": 291.52,
         "close": 293.69,
         "volume": 2066400
+      },
+      {
+        "date": "2026-12-28",
+        "open": 293.59,
+        "high": 296.57,
+        "low": 290.55,
+        "close": 295.19,
+        "volume": 3115900
       }
     ],
     "news": [
@@ -7806,6 +7806,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-04-12",
         "link": "https://finance.yahoo.com/news/top-midday-decliners-182911186.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cdf39a7b-8070-39cb-ae8b-f4edd3620d03",
+        "title": "MACOM (MTSI) Reports Earnings Tomorrow: What To Expect",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/macom-mtsi-reports-earnings-tomorrow-071223901.html",
         "type": "STORY"
       },
       {
@@ -7822,14 +7830,6 @@
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/himax-himx-q1-earnings-report-103324368.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "cdf39a7b-8070-39cb-ae8b-f4edd3620d03",
-        "title": "MACOM (MTSI) Reports Earnings Tomorrow: What To Expect",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/macom-mtsi-reports-earnings-tomorrow-071223901.html",
         "type": "STORY"
       },
       {
@@ -7873,11 +7873,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "aef3881f-6223-3d99-9975-d3c24cfd8228",
-        "title": "Why the Market Dipped But Texas Instruments (TXN) Gained Today",
-        "publisher": "Zacks",
+        "uuid": "7b2cc4bf-9dd6-3dd1-8f5f-d7f25e81db45",
+        "title": "Texas Instruments Insiders Sell US$5.5m Of Stock, Possibly Signalling Caution",
+        "publisher": "Simply Wall St.",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/why-market-dipped-texas-instruments-215009732.html",
+        "link": "https://finance.yahoo.com/news/texas-instruments-insiders-sell-us-130022300.html",
         "type": "STORY"
       }
     ],
@@ -7944,18 +7944,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.1,
-        "industryAvg": 18.79
+        "value": 38.3,
+        "industryAvg": 18.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.93,
-        "industryAvg": 9.2
+        "value": 12.99,
+        "industryAvg": 9.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.99,
-        "industryAvg": 8.25
+        "value": 14.06,
+        "industryAvg": 8.21
       },
       {
         "metric": "ROE",

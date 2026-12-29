@@ -1,10 +1,10 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 28.5733,
-      "ttmPe": 12.7,
-      "marketCap": 139977429320,
-      "psRatio": 2.24,
-      "pbRatio": 1.91,
-      "pegRatio": 2.8
+      "ttmPe": 12.73,
+      "marketCap": 140289792860,
+      "psRatio": 2.25,
+      "pbRatio": 1.92,
+      "pegRatio": 2.81
     },
     "profitability": {
       "roe": 3.83,
@@ -5728,25 +5728,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.35,
-      "costOfEquity": 7.08,
+      "wacc": 6.36,
+      "costOfEquity": 7.090000000000001,
       "costOfDebt": 1.09,
       "taxRate": 20,
-      "beta": 0.261,
-      "marketCap": 139977429320
+      "beta": 0.262,
+      "marketCap": 140289792860
     },
     "beta": {
-      "beta5y": 0.261
+      "beta5y": 0.262
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 312.6,
-        "high": 314.4,
-        "low": 312.46,
-        "close": 313.32,
-        "volume": 488200
-      },
       {
         "date": "2025-12-26",
         "open": 313.84,
@@ -7754,23 +7746,31 @@
         "low": 360,
         "close": 362.98,
         "volume": 383900
+      },
+      {
+        "date": "2026-12-28",
+        "open": 364.25,
+        "high": 365.55,
+        "low": 363.04,
+        "close": 363.79,
+        "volume": 817500
       }
     ],
     "news": [
-      {
-        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
-        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
-        "type": "STORY"
-      },
       {
         "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
         "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
+        "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
         "type": "STORY"
       },
       {
@@ -7798,19 +7798,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7157263e-9335-325f-9342-9023ba098971",
-        "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c50f9178-bc22-3ab0-a07c-8cb31d7541f4",
         "title": "Zacks Industry Outlook Highlights Berkshire Hathaway, The Progressive, Chubb, The Travelers Companies and The Allstate",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-berkshire-132800117.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7157263e-9335-325f-9342-9023ba098971",
+        "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
         "type": "STORY"
       },
       {
@@ -7822,19 +7822,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
-        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "23c03313-94ba-3621-96f0-9965660917fe",
         "title": "Chubb rejigs investment and asset management leadership",
         "publisher": "Life Insurance International",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/m/23c03313-94ba-3621-96f0-9965660917fe/chubb-rejigs-investment-and.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e0386e5c-a689-3da9-ab64-e98e3b7d4b91",
+        "title": "Chubb Facing Slowing Growth, Peaking Margins, Deutsche Bank Says",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/chubb-facing-slowing-growth-peaking-142113074.html",
         "type": "STORY"
       }
     ],
@@ -7902,18 +7902,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.7,
-        "industryAvg": 31.85
+        "value": 12.73,
+        "industryAvg": 31.8
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.24,
-        "industryAvg": 3.86
+        "value": 2.25,
+        "industryAvg": 3.89
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.91,
-        "industryAvg": 5.27
+        "value": 1.92,
+        "industryAvg": 5.26
       },
       {
         "metric": "ROE",

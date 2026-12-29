@@ -1,10 +1,10 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 26.4,
-      "marketCap": 115673177076,
+      "ttmPe": 26.39,
+      "marketCap": 115637249266,
       "psRatio": 16.59,
-      "pbRatio": 4.36,
+      "pbRatio": 4.35,
       "pegRatio": 1.63
     },
     "profitability": {
@@ -5615,21 +5615,13 @@
       "costOfEquity": 6.39,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1723,
-      "marketCap": 115673177076
+      "beta": 0.1721,
+      "marketCap": 115637249266
     },
     "beta": {
-      "beta5y": 0.1723
+      "beta5y": 0.1721
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 274.99,
-        "high": 277,
-        "low": 274.99,
-        "close": 276.38,
-        "volume": 580000
-      },
       {
         "date": "2025-12-26",
         "open": 276.56,
@@ -7637,6 +7629,14 @@
         "low": 319,
         "close": 321.96,
         "volume": 420500
+      },
+      {
+        "date": "2026-12-28",
+        "open": 322.45,
+        "high": 323.58,
+        "low": 321.75,
+        "close": 321.86,
+        "volume": 775300
       }
     ],
     "news": [
@@ -7657,19 +7657,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
-        "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
-        "publisher": "CoinDesk",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/m/3d0293bd-a346-3599-9053-cd40e908fe56/cme%27s-xrp-futures-have-pulled.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "cf97f164-4dda-30e2-a6f8-936336ee902f",
         "title": "XRP futures bag $19M on launch day",
         "publisher": "TheStreet",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/m/cf97f164-4dda-30e2-a6f8-936336ee902f/xrp-futures-bag-%2419m-on.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3d0293bd-a346-3599-9053-cd40e908fe56",
+        "title": "CME's XRP Futures Have Pulled In Nearly $30M Since Debut, Fueling XRP ETF Hopes",
+        "publisher": "CoinDesk",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/m/3d0293bd-a346-3599-9053-cd40e908fe56/cme%27s-xrp-futures-have-pulled.html",
         "type": "STORY"
       },
       {
@@ -7787,17 +7787,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.4,
-        "industryAvg": 26.78
+        "value": 26.39,
+        "industryAvg": 26.79
       },
       {
         "metric": "P/S Ratio",
         "value": 16.59,
-        "industryAvg": 8.19
+        "industryAvg": 8.18
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.36,
+        "value": 4.35,
         "industryAvg": 4.62
       },
       {

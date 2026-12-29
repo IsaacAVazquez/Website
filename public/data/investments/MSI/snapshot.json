@@ -1,10 +1,10 @@
 {
   "symbol": "MSI",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.3707,
-      "ttmPe": 60.69,
-      "marketCap": 94119850000,
-      "psRatio": 7.47,
-      "pbRatio": 30.67,
+      "ttmPe": 60.81,
+      "marketCap": 94301900000,
+      "psRatio": 7.48,
+      "pbRatio": 30.73,
       "pegRatio": 3.66
     },
     "profitability": {
@@ -6877,25 +6877,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.32,
+      "wacc": 10.33,
       "costOfEquity": 11.4,
       "costOfDebt": 1.09,
       "taxRate": 24,
-      "beta": 0.8127,
-      "marketCap": 94119850000
+      "beta": 0.8123,
+      "marketCap": 94301900000
     },
     "beta": {
-      "beta5y": 0.8127
+      "beta5y": 0.8123
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 377.13,
-        "high": 377.56,
-        "low": 375.74,
-        "close": 376.48,
-        "volume": 253400
-      },
       {
         "date": "2025-12-26",
         "open": 375.97,
@@ -8903,6 +8895,14 @@
         "low": 563.6,
         "close": 568.7,
         "volume": 348600
+      },
+      {
+        "date": "2026-12-28",
+        "open": 570,
+        "high": 573.98,
+        "low": 568,
+        "close": 569.8,
+        "volume": 461500
       }
     ],
     "news": [
@@ -8915,19 +8915,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "646dee3d-cf1d-3f8c-8f86-1576c7dbca83",
+        "title": "Motorola Solutions Nears $4.5 Billion Deal for Radio Maker Silvus",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-21",
+        "link": "https://finance.yahoo.com/news/motorola-solutions-nears-4-5-125240937.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "3c05c150-f971-3199-a3ff-0338d2fdaa96",
         "title": "National Law Enforcement Community Engagement Training Conference To Take Place in Chicago, June 4–8, 2025",
         "publisher": "ACCESS Newswire",
         "reportDate": "2025-05-21",
         "link": "https://finance.yahoo.com/news/national-law-enforcement-community-engagement-163000839.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "f603d4c0-9c31-31dd-a858-dbb715dcdfd7",
-        "title": "Market Chatter: Motorola Solutions Reportedly in Advanced Talks to Acquire Silvus for $4.5 Billion",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/market-chatter-motorola-solutions-reportedly-131403183.html",
         "type": "STORY"
       },
       {
@@ -8939,11 +8939,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "646dee3d-cf1d-3f8c-8f86-1576c7dbca83",
-        "title": "Motorola Solutions Nears $4.5 Billion Deal for Radio Maker Silvus",
-        "publisher": "Bloomberg",
+        "uuid": "f603d4c0-9c31-31dd-a858-dbb715dcdfd7",
+        "title": "Market Chatter: Motorola Solutions Reportedly in Advanced Talks to Acquire Silvus for $4.5 Billion",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/motorola-solutions-nears-4-5-125240937.html",
+        "link": "https://finance.yahoo.com/news/market-chatter-motorola-solutions-reportedly-131403183.html",
         "type": "STORY"
       },
       {
@@ -8971,11 +8971,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "e5cfdc65-d24d-3cc6-81aa-bae9f462c029",
-        "title": "Motorola Agrees to Acquire Radio Maker Silvus for $4.4 Billion",
-        "publisher": "Bloomberg",
+        "uuid": "9a003668-8e19-382f-b2db-8eccdea595a0",
+        "title": "Motorola Solutions bolsters communications segment with $4.4 billion deal for Silvus",
+        "publisher": "Reuters",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/motorola-agrees-acquire-radio-maker-210344797.html",
+        "link": "https://finance.yahoo.com/news/motorola-solutions-buy-silvus-technologies-202403265.html",
         "type": "STORY"
       },
       {
@@ -9055,18 +9055,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 60.69,
-        "industryAvg": 26.83
+        "value": 60.81,
+        "industryAvg": 26.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.47,
-        "industryAvg": 4.22
+        "value": 7.48,
+        "industryAvg": 4.19
       },
       {
         "metric": "P/B Ratio",
-        "value": 30.67,
-        "industryAvg": 5.73
+        "value": 30.73,
+        "industryAvg": 5.69
       },
       {
         "metric": "ROE",

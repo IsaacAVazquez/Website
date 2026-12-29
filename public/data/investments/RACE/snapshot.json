@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 37.66,
-      "marketCap": 73059218085,
-      "psRatio": 8.62,
-      "pbRatio": 16.49,
-      "pegRatio": 3.1
+      "ttmPe": 37.43,
+      "marketCap": 72611906010,
+      "psRatio": 8.57,
+      "pbRatio": 16.39,
+      "pegRatio": 3.08
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6240,21 +6240,13 @@
       "costOfEquity": 12.06,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8969,
-      "marketCap": 73059218085
+      "beta": 0.8965,
+      "marketCap": 72611906010
     },
     "beta": {
-      "beta5y": 0.8969
+      "beta5y": 0.8965
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 375.06,
-        "high": 377.95,
-        "low": 375.05,
-        "close": 376.34,
-        "volume": 123000
-      },
       {
         "date": "2025-12-26",
         "open": 376.64,
@@ -8262,6 +8254,14 @@
         "low": 412.85,
         "close": 416.49,
         "volume": 139800
+      },
+      {
+        "date": "2026-12-28",
+        "open": 410.8,
+        "high": 414.29,
+        "low": 410.8,
+        "close": 413.94,
+        "volume": 192700
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
-        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
+        "uuid": "c796803b-a3a1-3476-bacc-b8126594a359",
+        "title": "Are Consumer Discretionary Stocks Lagging  Atour Lifestyle Holdings Limited Sponsored ADR (ATAT) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
+        "link": "https://finance.yahoo.com/news/consumer-discretionary-stocks-lagging-atour-134003456.html",
         "type": "STORY"
       },
       {
-        "uuid": "bad8b102-1dfc-3b76-9374-02a496d137e8",
-        "title": "Are Aerospace Stocks Lagging  CurtissWright (CW) This Year?",
+        "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
+        "title": "Zacks.com featured highlights Intuit and Ferrari",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/aerospace-stocks-lagging-curtisswright-cw-134004780.html",
+        "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
         "type": "STORY"
       }
     ],
@@ -8409,18 +8409,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.66,
-        "industryAvg": 30.88
+        "value": 37.43,
+        "industryAvg": 30.4
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.62,
-        "industryAvg": 1.28
+        "value": 8.57,
+        "industryAvg": 1.26
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.49,
-        "industryAvg": 2.36
+        "value": 16.39,
+        "industryAvg": 2.31
       },
       {
         "metric": "ROE",

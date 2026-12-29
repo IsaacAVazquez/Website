@@ -1,10 +1,10 @@
 {
   "symbol": "HON",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 23.4105,
-      "ttmPe": 10.02,
-      "marketCap": 74414221080,
-      "psRatio": 2.42,
-      "pbRatio": 3.32,
+      "ttmPe": 10.03,
+      "marketCap": 74547511650,
+      "psRatio": 2.43,
+      "pbRatio": 3.33,
       "pegRatio": 0.08
     },
     "profitability": {
@@ -6707,21 +6707,13 @@
       "costOfEquity": 11.16,
       "costOfDebt": 0.86,
       "taxRate": 6,
-      "beta": 0.7816,
-      "marketCap": 74414221080
+      "beta": 0.7812,
+      "marketCap": 74547511650
     },
     "beta": {
-      "beta5y": 0.7816
+      "beta5y": 0.7812
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 205.0341,
-        "high": 206.7541,
-        "low": 204.5202,
-        "close": 206.5338,
-        "volume": 1411275
-      },
       {
         "date": "2025-12-26",
         "open": 206.3241,
@@ -8729,6 +8721,14 @@
         "low": 231.07,
         "close": 234.48,
         "volume": 783500
+      },
+      {
+        "date": "2026-12-28",
+        "open": 234.29,
+        "high": 235.93,
+        "low": 233.67,
+        "close": 234.9,
+        "volume": 1193900
       }
     ],
     "news": [
@@ -8874,18 +8874,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.02,
-        "industryAvg": 19.93
+        "value": 10.03,
+        "industryAvg": 19.99
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.42,
+        "value": 2.43,
         "industryAvg": 1.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.32,
-        "industryAvg": 2.66
+        "value": 3.33,
+        "industryAvg": 2.67
       },
       {
         "metric": "ROE",

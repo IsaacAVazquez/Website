@@ -1,10 +1,10 @@
 {
   "symbol": "V",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.0196,
-      "ttmPe": 37.22,
-      "marketCap": 857088751434,
-      "psRatio": 18.67,
-      "pbRatio": 23.73,
+      "ttmPe": 37.2,
+      "marketCap": 856456581192,
+      "psRatio": 18.66,
+      "pbRatio": 23.72,
       "pegRatio": 2.63
     },
     "profitability": {
@@ -5789,21 +5789,13 @@
       "costOfEquity": 10.86,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 18,
-      "beta": 0.7435,
-      "marketCap": 857088751434
+      "beta": 0.743,
+      "marketCap": 856456581192
     },
     "beta": {
-      "beta5y": 0.7435
+      "beta5y": 0.743
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 353.38,
-        "high": 355.99,
-        "low": 353.01,
-        "close": 355.14,
-        "volume": 2023600
-      },
       {
         "date": "2025-12-26",
         "open": 355.1,
@@ -7811,23 +7803,31 @@
         "low": 442.02,
         "close": 447.41,
         "volume": 1999900
+      },
+      {
+        "date": "2026-12-28",
+        "open": 446.66,
+        "high": 448.63,
+        "low": 445.96,
+        "close": 447.08,
+        "volume": 3209000
       }
     ],
     "news": [
-      {
-        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
-        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
-        "type": "STORY"
-      },
       {
         "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
         "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
+        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
         "type": "STORY"
       },
       {
@@ -7887,11 +7887,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "cf658ae7-f28a-323b-b442-3e9242d8c9c9",
-        "title": "The Zacks Analyst Blog Highlights Alphabet, Berkshire Hathaway, Visa and bioAffinity Technologies",
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
         "publisher": "Zacks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-alphabet-130500593.html",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       }
     ],
@@ -7963,23 +7963,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.22,
-        "industryAvg": 23.77
+        "value": 37.2,
+        "industryAvg": 23.71
       },
       {
         "metric": "P/S Ratio",
-        "value": 18.67,
-        "industryAvg": 5.6
+        "value": 18.66,
+        "industryAvg": 5.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 23.73,
-        "industryAvg": 6.14
+        "value": 23.72,
+        "industryAvg": 6.12
       },
       {
         "metric": "ROE",
         "value": 16.3,
-        "industryAvg": 15.21
+        "industryAvg": 15.2
       },
       {
         "metric": "ROA",

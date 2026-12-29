@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 110.8028,
-      "ttmPe": 6.86,
-      "marketCap": 862815650000,
-      "psRatio": 6.48,
-      "pbRatio": 6.24,
+      "ttmPe": 6.74,
+      "marketCap": 847005100000,
+      "psRatio": 6.36,
+      "pbRatio": 6.12,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,25 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24.01,
+      "wacc": 24,
       "costOfEquity": 24.15,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.4411,
-      "marketCap": 862815650000
+      "beta": 2.4403,
+      "marketCap": 847005100000
     },
     "beta": {
-      "beta5y": 2.4411
+      "beta5y": 2.4403
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 278,
-        "high": 289.3,
-        "low": 277.25,
-        "close": 286.68,
-        "volume": 18592600
-      },
       {
         "date": "2025-12-26",
         "open": 290.84,
@@ -7990,6 +7982,14 @@
         "low": 755.28,
         "close": 760.19,
         "volume": 15601300
+      },
+      {
+        "date": "2026-12-28",
+        "open": 725.78,
+        "high": 752.88,
+        "low": 725.32,
+        "close": 746.26,
+        "volume": 24139400
       }
     ],
     "news": [
@@ -8026,6 +8026,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
+        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
+        "publisher": "GlobeNewswire",
+        "reportDate": "2025-06-03",
+        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "792df1c6-501c-30ea-a2f4-b6631c2bb7db",
         "title": "The Zacks Analyst Blog Highlights NVIDIA, Advanced Micro Devices, Micron Technology and Broadcom",
         "publisher": "Zacks",
@@ -8034,11 +8042,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f9f8f9a3-3f03-3f30-87b2-8899197b3e99",
-        "title": "Micron Ships World’s First 1γ (1-Gamma)-Based LPDDR5X, Enabling Rich Mobile AI Experiences",
-        "publisher": "GlobeNewswire",
-        "reportDate": "2025-06-03",
-        "link": "https://finance.yahoo.com/news/micron-ships-world-first-1-130000724.html",
+        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
+        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-05",
+        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       },
       {
@@ -8055,14 +8063,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-06-05",
         "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
-        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       },
       {
@@ -8140,18 +8140,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 6.86,
-        "industryAvg": 18.79
+        "value": 6.74,
+        "industryAvg": 18.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.48,
-        "industryAvg": 9.2
+        "value": 6.36,
+        "industryAvg": 9.02
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.24,
-        "industryAvg": 8.25
+        "value": 6.12,
+        "industryAvg": 8.21
       },
       {
         "metric": "ROE",

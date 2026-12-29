@@ -1,10 +1,10 @@
 {
   "symbol": "NOC",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 31.7658,
-      "ttmPe": 18.33,
-      "marketCap": 82715401584,
-      "psRatio": 1.9,
-      "pbRatio": 4.43,
-      "pegRatio": 6.17
+      "ttmPe": 18.27,
+      "marketCap": 82434114666,
+      "psRatio": 1.89,
+      "pbRatio": 4.41,
+      "pegRatio": 6.15
     },
     "profitability": {
       "roe": 6.15,
@@ -5569,21 +5569,13 @@
       "costOfEquity": 3.83,
       "costOfDebt": 0.95,
       "taxRate": 13,
-      "beta": -0.1541,
-      "marketCap": 82715401584
+      "beta": -0.1547,
+      "marketCap": 82434114666
     },
     "beta": {
-      "beta5y": -0.1541
+      "beta5y": -0.1547
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 581.23,
-        "high": 587.29,
-        "low": 581.14,
-        "close": 582.35,
-        "volume": 202600
-      },
       {
         "date": "2025-12-26",
         "open": 582.71,
@@ -7591,6 +7583,14 @@
         "low": 577.03,
         "close": 582.24,
         "volume": 189200
+      },
+      {
+        "date": "2026-12-28",
+        "open": 588.79,
+        "high": 591,
+        "low": 579.24,
+        "close": 580.26,
+        "volume": 402300
       }
     ],
     "news": [
@@ -7627,19 +7627,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b0ec7ab8-76a5-3663-8030-1647a6673ace",
-        "title": "Northrop's EW Suite Achieves New Milestone: Time to Buy the Stock?",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/northrops-ew-suite-achieves-milestone-152100346.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "2eb0ffd3-1e17-31a3-8eea-e9efed35334a",
         "title": "Top Analyst Reports for Novo Nordisk, Honeywell & American Tower",
         "publisher": "Zacks",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/top-analyst-reports-novo-nordisk-204700487.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b0ec7ab8-76a5-3663-8030-1647a6673ace",
+        "title": "Northrop's EW Suite Achieves New Milestone: Time to Buy the Stock?",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/northrops-ew-suite-achieves-milestone-152100346.html",
         "type": "STORY"
       },
       {
@@ -7738,18 +7738,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.33,
-        "industryAvg": 34.6
+        "value": 18.27,
+        "industryAvg": 34.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.9,
-        "industryAvg": 6.06
+        "value": 1.89,
+        "industryAvg": 6.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.43,
-        "industryAvg": 7.98
+        "value": 4.41,
+        "industryAvg": 7.95
       },
       {
         "metric": "ROE",

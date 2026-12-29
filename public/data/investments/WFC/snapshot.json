@@ -1,10 +1,10 @@
 {
   "symbol": "WFC",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,9 +40,9 @@
     },
     "fundamentals": {
       "ttmEps": 7.0962,
-      "ttmPe": 11.25,
-      "marketCap": 239650849776,
-      "psRatio": 2.75,
+      "ttmPe": 11.22,
+      "marketCap": 238960472829,
+      "psRatio": 2.74,
       "pbRatio": 1.36,
       "pegRatio": 0.87
     },
@@ -6679,24 +6679,16 @@
     },
     "wacc": {
       "wacc": 8.49,
-      "costOfEquity": 12.34,
+      "costOfEquity": 12.35,
       "costOfDebt": 5.1499999999999995,
       "taxRate": 16,
-      "beta": 0.9324,
-      "marketCap": 239650849776
+      "beta": 0.9331,
+      "marketCap": 238960472829
     },
     "beta": {
-      "beta5y": 0.9324
+      "beta5y": 0.9331
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 94.65,
-        "high": 95.85,
-        "low": 94.47,
-        "close": 95.3,
-        "volume": 5506800
-      },
       {
         "date": "2025-12-26",
         "open": 95.36,
@@ -8704,6 +8696,14 @@
         "low": 79.32,
         "close": 79.84,
         "volume": 3560000
+      },
+      {
+        "date": "2026-12-28",
+        "open": 79.48,
+        "high": 79.82,
+        "low": 79.33,
+        "close": 79.61,
+        "volume": 7267400
       }
     ],
     "news": [
@@ -8748,19 +8748,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
-        "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "36289b94-02ed-32e4-9796-d2be8c79a593",
         "title": "‘Sell America’ Is Back as Moody’s Pushes 30-Year Yield to 5%",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/sell-america-back-moody-pushes-063431943.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "89f7579a-37b1-3c61-9291-53bcc75da0db",
+        "title": "Mini ‘Sell America’ Trade Revived After Moody’s Downgrades US",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/investors-await-another-monday-jolt-145946996.html",
         "type": "STORY"
       },
       {
@@ -8856,18 +8856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.25,
-        "industryAvg": 11.53
+        "value": 11.22,
+        "industryAvg": 11.47
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.75,
-        "industryAvg": 3.19
+        "value": 2.74,
+        "industryAvg": 3.15
       },
       {
         "metric": "P/B Ratio",
         "value": 1.36,
-        "industryAvg": 1.45
+        "industryAvg": 1.44
       },
       {
         "metric": "ROE",

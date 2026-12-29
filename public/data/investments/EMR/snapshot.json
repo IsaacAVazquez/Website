@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 34.4,
-      "marketCap": 91696742000,
-      "psRatio": 4.83,
-      "pbRatio": 4.42,
+      "ttmPe": 34.48,
+      "marketCap": 91908706000,
+      "psRatio": 4.84,
+      "pbRatio": 4.43,
       "pegRatio": 1.91
     },
     "profitability": {
@@ -6487,25 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.620000000000001,
+      "wacc": 12.629999999999999,
       "costOfEquity": 14.31,
       "costOfDebt": 0.8,
       "taxRate": 25,
       "beta": 1.1845,
-      "marketCap": 91696742000
+      "marketCap": 91908706000
     },
     "beta": {
       "beta5y": 1.1845
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 135.46,
-        "high": 137.25,
-        "low": 135.46,
-        "close": 136.3,
-        "volume": 916100
-      },
       {
         "date": "2025-12-26",
         "open": 136.14,
@@ -8513,6 +8505,14 @@
         "low": 163.01,
         "close": 164.39,
         "volume": 795400
+      },
+      {
+        "date": "2026-12-28",
+        "open": 164.01,
+        "high": 165.04,
+        "low": 163.91,
+        "close": 164.77,
+        "volume": 1198000
       }
     ],
     "news": [
@@ -8549,6 +8549,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
+        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f44a5d74-eee0-35fb-91c8-4031e59968f9",
         "title": "Mizuho Adjusts Price Target on Emerson Electric to $150 From $135, Maintains Outperform Rating",
         "publisher": "MT Newswires",
@@ -8565,14 +8573,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
-        "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/rbc-raises-price-target-emerson-111804220.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "818f6acd-b246-3fe0-80c9-8362811fc57f",
         "title": "Emerson Electric Co. (NYSE:EMR) is a favorite amongst institutional investors who own 83%",
         "publisher": "Simply Wall St.",
@@ -8581,11 +8581,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f6a1359b-cb8a-30d0-a8d1-682ec7309443",
-        "title": "Emerson's 'Project Beyond' to Modernize and Seamlessly Integrate the Industrial Automation Technology Stack",
-        "publisher": "PR Newswire",
+        "uuid": "56b05011-a182-3513-8c8f-bee1946466a1",
+        "title": "3 Large-Cap Stocks in Hot Water",
+        "publisher": "StockStory",
         "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/emersons-project-beyond-modernize-seamlessly-130000736.html",
+        "link": "https://finance.yahoo.com/news/3-large-cap-stocks-hot-043310857.html",
         "type": "STORY"
       },
       {
@@ -8665,17 +8665,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.4,
-        "industryAvg": 26.55
+        "value": 34.48,
+        "industryAvg": 26.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.83,
+        "value": 4.84,
         "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.42,
+        "value": 4.43,
         "industryAvg": 5.87
       },
       {

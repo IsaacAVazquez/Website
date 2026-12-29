@@ -1,10 +1,10 @@
 {
   "symbol": "AXP",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 17.7575,
-      "ttmPe": 17.27,
-      "marketCap": 205768860000,
+      "ttmPe": 17.28,
+      "marketCap": 205903060000,
       "psRatio": 2.65,
       "pbRatio": 5.75,
       "pegRatio": 0.56
@@ -5979,25 +5979,17 @@
       ]
     },
     "wacc": {
-      "wacc": 10.92,
-      "costOfEquity": 13.34,
+      "wacc": 10.93,
+      "costOfEquity": 13.350000000000001,
       "costOfDebt": 3.2,
       "taxRate": 18,
-      "beta": 1.0598,
-      "marketCap": 205768860000
+      "beta": 1.0607,
+      "marketCap": 205903060000
     },
     "beta": {
-      "beta5y": 1.0598
+      "beta5y": 1.0607
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 382.19,
-        "high": 384.73,
-        "low": 380.74,
-        "close": 383.11,
-        "volume": 817100
-      },
       {
         "date": "2025-12-26",
         "open": 382.33,
@@ -8005,6 +7997,14 @@
         "low": 302.55,
         "close": 306.66,
         "volume": 1095600
+      },
+      {
+        "date": "2026-12-28",
+        "open": 305.61,
+        "high": 307.57,
+        "low": 304.7,
+        "close": 306.86,
+        "volume": 2094400
       }
     ],
     "news": [
@@ -8049,19 +8049,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5cb5d8a8-80a8-36da-b95e-575adcad8fb8",
-        "title": "Stock Market Turmoil: Buy These 3 Dividend Stocks for Less Than $1,000 Right Now",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/m/5cb5d8a8-80a8-36da-b95e-575adcad8fb8/stock-market-turmoil%3A-buy.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0672dd26-9686-35f8-a29e-b98a620ba84b",
         "title": "West Japan Railway and a.k.a. Brands have been highlighted as Zacks Bull and Bear of the Day",
         "publisher": "Zacks",
         "reportDate": "2025-04-24",
         "link": "https://finance.yahoo.com/news/west-japan-railway-k-brands-122200264.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5cb5d8a8-80a8-36da-b95e-575adcad8fb8",
+        "title": "Stock Market Turmoil: Buy These 3 Dividend Stocks for Less Than $1,000 Right Now",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/m/5cb5d8a8-80a8-36da-b95e-575adcad8fb8/stock-market-turmoil%3A-buy.html",
         "type": "STORY"
       },
       {
@@ -8073,19 +8073,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
-        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "6aab8472-3560-3f6a-86f5-e5c442ddc1a3",
         "title": "The Zacks Analyst Blog Highlights Costco, American Express, Goldman Sachs, Willis Lease Finance and CPS Technologies",
         "publisher": "Zacks",
         "reportDate": "2025-04-25",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-costco-084900829.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
+        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-25",
+        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
         "type": "STORY"
       }
     ],
@@ -8158,23 +8158,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.27,
-        "industryAvg": 23.77
+        "value": 17.28,
+        "industryAvg": 23.71
       },
       {
         "metric": "P/S Ratio",
         "value": 2.65,
-        "industryAvg": 5.6
+        "industryAvg": 5.59
       },
       {
         "metric": "P/B Ratio",
         "value": 5.75,
-        "industryAvg": 6.14
+        "industryAvg": 6.12
       },
       {
         "metric": "ROE",
         "value": 10.41,
-        "industryAvg": 15.21
+        "industryAvg": 15.2
       },
       {
         "metric": "ROA",

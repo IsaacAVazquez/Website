@@ -1,10 +1,10 @@
 {
   "symbol": "MRSH",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.3469,
-      "ttmPe": 25.67,
-      "marketCap": 101875844619,
-      "psRatio": 3.58,
-      "pbRatio": 6.94,
-      "pegRatio": 2.22
+      "ttmPe": 25.73,
+      "marketCap": 102089779614,
+      "psRatio": 3.59,
+      "pbRatio": 6.96,
+      "pegRatio": 2.23
     },
     "profitability": {
       "roe": 5.41,
@@ -3682,21 +3682,13 @@
       "costOfEquity": 8.84,
       "costOfDebt": 1.11,
       "taxRate": 21,
-      "beta": 0.485,
-      "marketCap": 101875844619
+      "beta": 0.4851,
+      "marketCap": 102089779614
     },
     "beta": {
-      "beta5y": 0.485
+      "beta5y": 0.4851
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 185.75,
-        "high": 188.12,
-        "low": 185.46,
-        "close": 187.6,
-        "volume": 973500
-      },
       {
         "date": "2025-12-26",
         "open": 187.34,
@@ -5704,9 +5696,25 @@
         "low": 211.44,
         "close": 214.29,
         "volume": 578400
+      },
+      {
+        "date": "2026-12-28",
+        "open": 214.1,
+        "high": 215.77,
+        "low": 212.96,
+        "close": 214.74,
+        "volume": 775000
       }
     ],
     "news": [
+      {
+        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
+        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2026-01-19",
+        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
+        "type": "STORY"
+      },
       {
         "uuid": "cb38c028-4465-3a17-b3b6-be65defe0342",
         "title": "2 Oversold Stocks Primed to Rebound and 1 Facing Challenges",
@@ -5716,12 +5724,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "dbc13d65-21f1-3f0b-ad2a-366e91da0177",
-        "title": "Marsh & McLennan Companies' (NYSE:MRSH) investors will be pleased with their decent 75% return over the last five years",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2026-01-19",
-        "link": "https://finance.yahoo.com/news/marsh-mclennan-companies-nyse-mrsh-110019060.html",
-        "type": "STORY"
+        "uuid": "ef250809-3645-32b5-9e89-0b369b45f9f7",
+        "title": "Marsh CEO John Doyle Lays Out the Biggest Risks of 2026",
+        "publisher": "WSJ",
+        "reportDate": "2026-01-20",
+        "link": "https://finance.yahoo.com/video/marsh-mclennan-ceo-john-doyle-212200870.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "1b73dc6d-96c0-3aea-ad80-1fcdfc702642",
@@ -5740,22 +5748,6 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "ef250809-3645-32b5-9e89-0b369b45f9f7",
-        "title": "Marsh CEO John Doyle Lays Out the Biggest Risks of 2026",
-        "publisher": "WSJ",
-        "reportDate": "2026-01-20",
-        "link": "https://finance.yahoo.com/video/marsh-mclennan-ceo-john-doyle-212200870.html",
-        "type": "VIDEO"
-      },
-      {
-        "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
-        "title": "Deep Shifts in Human Sentiment Are Redefining Economic, Health, and Workplace Norms, Oliver Wyman Forum Report Finds",
-        "publisher": "Business Wire",
-        "reportDate": "2026-01-21",
-        "link": "https://finance.yahoo.com/news/deep-shifts-human-sentiment-redefining-174300915.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "171d5505-dc56-3308-a908-b956a0833613",
         "title": "Assessing Marsh & McLennan (MRSH) Valuation After Recent Share Price Weakness",
         "publisher": "Simply Wall St.",
@@ -5769,6 +5761,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2026-01-21",
         "link": "https://finance.yahoo.com/news/changing-price-targets-reshaping-story-060821141.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "38d5cad9-749a-3c03-b859-a8c0721b6a96",
+        "title": "Deep Shifts in Human Sentiment Are Redefining Economic, Health, and Workplace Norms, Oliver Wyman Forum Report Finds",
+        "publisher": "Business Wire",
+        "reportDate": "2026-01-21",
+        "link": "https://finance.yahoo.com/news/deep-shifts-human-sentiment-redefining-174300915.html",
         "type": "STORY"
       },
       {
@@ -5856,18 +5856,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.67,
-        "industryAvg": 24.61
+        "value": 25.73,
+        "industryAvg": 24.68
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.58,
+        "value": 3.59,
         "industryAvg": 3.45
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.94,
-        "industryAvg": 4.38
+        "value": 6.96,
+        "industryAvg": 4.4
       },
       {
         "metric": "ROE",

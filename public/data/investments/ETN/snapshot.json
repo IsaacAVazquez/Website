@@ -1,10 +1,10 @@
 {
   "symbol": "ETN",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.0061,
-      "ttmPe": 33.51,
-      "marketCap": 130256280000,
-      "psRatio": 4.07,
-      "pbRatio": 6.21,
-      "pegRatio": 4.88
+      "ttmPe": 33.59,
+      "marketCap": 130563195000,
+      "psRatio": 4.08,
+      "pbRatio": 6.22,
+      "pegRatio": 4.89
     },
     "profitability": {
       "roe": 5.2299999999999995,
@@ -5430,25 +5430,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.18,
+      "wacc": 12.19,
       "costOfEquity": 14.02,
       "costOfDebt": 0.95,
       "taxRate": 21,
       "beta": 1.1473,
-      "marketCap": 130256280000
+      "marketCap": 130563195000
     },
     "beta": {
       "beta5y": 1.1473
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 323.42,
-        "high": 324.07,
-        "low": 321.15,
-        "close": 323.67,
-        "volume": 766500
-      },
       {
         "date": "2025-12-26",
         "open": 323.28,
@@ -7456,17 +7448,17 @@
         "low": 334.12,
         "close": 335.28,
         "volume": 596100
+      },
+      {
+        "date": "2026-12-28",
+        "open": 333.01,
+        "high": 336.19,
+        "low": 330.17,
+        "close": 336.07,
+        "volume": 1450000
       }
     ],
     "news": [
-      {
-        "uuid": "9b20d6b4-283b-3bb9-a8a2-f6cba8273f1a",
-        "title": "Top Analyst Reports for Roche, Comcast & Eaton",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-25",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-roche-comcast-202300635.html",
-        "type": "STORY"
-      },
       {
         "uuid": "03806763-35db-3fdf-9e5a-7b5d25c48ca0",
         "title": "The Zacks Analyst Blog Roche Holding, Comcast, Eaton Corp and National Presto Industries",
@@ -7476,11 +7468,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "7b1f9a32-8f98-3e6c-a815-862c5aae8bdb",
-        "title": "Eaton Reports Record First Quarter 2025 Results, with Accelerating Organic Growth; Raises Full-Year Organic Growth Guidance",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/eaton-reports-record-first-quarter-103000345.html",
+        "uuid": "9b20d6b4-283b-3bb9-a8a2-f6cba8273f1a",
+        "title": "Top Analyst Reports for Roche, Comcast & Eaton",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-25",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-roche-comcast-202300635.html",
         "type": "STORY"
       },
       {
@@ -7492,19 +7484,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "7b1f9a32-8f98-3e6c-a815-862c5aae8bdb",
+        "title": "Eaton Reports Record First Quarter 2025 Results, with Accelerating Organic Growth; Raises Full-Year Organic Growth Guidance",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/eaton-reports-record-first-quarter-103000345.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "2532544e-b84d-3cd4-8c6d-d91282a2b05a",
         "title": "Eaton Corp PLC (ETN) Q1 2025 Earnings Call Highlights: Record Revenue and Raised Growth Outlook",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/news/eaton-corp-plc-etn-q1-070710850.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
-        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-03",
-        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
         "type": "STORY"
       },
       {
@@ -7514,6 +7506,14 @@
         "reportDate": "2025-05-03",
         "link": "https://finance.yahoo.com/video/latest-companies-warning-tariffs-204022408.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "9f379c9d-fcdf-3d28-a66c-eeeae8c6b97a",
+        "title": "Eaton Q1 Earnings and Revenues Surpass Estimates, Organic Sales Rise",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-03",
+        "link": "https://finance.yahoo.com/news/eaton-q1-earnings-revenues-surpass-161100450.html",
+        "type": "STORY"
       },
       {
         "uuid": "f5675682-9157-39e7-9a91-2a6739ec90d0",
@@ -7601,17 +7601,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.51,
-        "industryAvg": 26.55
+        "value": 33.59,
+        "industryAvg": 26.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.07,
+        "value": 4.08,
         "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.21,
+        "value": 6.22,
         "industryAvg": 5.87
       },
       {

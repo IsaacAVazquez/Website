@@ -1,10 +1,10 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 49.54,
-      "marketCap": 598432770000,
-      "psRatio": 16.49,
-      "pbRatio": 88.62,
+      "ttmPe": 49.29,
+      "marketCap": 595394730000,
+      "psRatio": 16.41,
+      "pbRatio": 88.17,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5645,21 +5645,13 @@
       "costOfEquity": 10.68,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7206,
-      "marketCap": 598432770000
+      "beta": 0.7203,
+      "marketCap": 595394730000
     },
     "beta": {
-      "beta5y": 0.7206
+      "beta5y": 0.7203
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 577.25,
-        "high": 582.29,
-        "low": 577,
-        "close": 579.45,
-        "volume": 1058900
-      },
       {
         "date": "2025-12-26",
         "open": 579.75,
@@ -7667,6 +7659,14 @@
         "low": 675.03,
         "close": 685.49,
         "volume": 970300
+      },
+      {
+        "date": "2026-12-28",
+        "open": 684.55,
+        "high": 686,
+        "low": 680.76,
+        "close": 682.01,
+        "volume": 1398600
       }
     ],
     "news": [
@@ -7695,19 +7695,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "484110ff-a690-397a-aa34-0318000b0bcc",
-        "title": "The Zacks Analyst Blog Highlights Microsoft, Amazon.com, Mastercard and CBL & Associates",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-130600270.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5b9dcc4b-b056-3ada-bc95-f86c8ba1a7bd",
         "title": "Top Stock Reports for Microsoft, Amazon.com & Mastercard",
         "publisher": "Zacks",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/top-stock-reports-microsoft-amazon-204300431.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "484110ff-a690-397a-aa34-0318000b0bcc",
+        "title": "The Zacks Analyst Blog Highlights Microsoft, Amazon.com, Mastercard and CBL & Associates",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-130600270.html",
         "type": "STORY"
       },
       {
@@ -7735,19 +7735,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
-        "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
         "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
         "publisher": "MT Newswires",
         "reportDate": "2025-06-04",
         "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
+        "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-04",
+        "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
         "type": "STORY"
       }
     ],
@@ -7817,23 +7817,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 49.54,
-        "industryAvg": 23.77
+        "value": 49.29,
+        "industryAvg": 23.71
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.49,
-        "industryAvg": 5.6
+        "value": 16.41,
+        "industryAvg": 5.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 88.62,
-        "industryAvg": 6.14
+        "value": 88.17,
+        "industryAvg": 6.12
       },
       {
         "metric": "ROE",
         "value": 74.86,
-        "industryAvg": 15.21
+        "industryAvg": 15.2
       },
       {
         "metric": "ROA",

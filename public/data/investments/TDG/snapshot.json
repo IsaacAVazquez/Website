@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 36.52,
-      "marketCap": 70858331278,
-      "psRatio": 6.71,
-      "pbRatio": -7.09,
-      "pegRatio": 1.1
+      "ttmPe": 36.69,
+      "marketCap": 71180337200.18,
+      "psRatio": 6.74,
+      "pbRatio": -7.12,
+      "pegRatio": 1.11
     },
     "profitability": {
       "roe": -5.94,
@@ -6472,24 +6472,16 @@
     },
     "wacc": {
       "wacc": 8.540000000000001,
-      "costOfEquity": 12.16,
+      "costOfEquity": 12.15,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.9096,
-      "marketCap": 70858331278
+      "beta": 0.9081,
+      "marketCap": 71180337200.18
     },
     "beta": {
-      "beta5y": 0.9096
+      "beta5y": 0.9081
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 1311.5,
-        "high": 1319.89,
-        "low": 1310.86,
-        "close": 1313.5699,
-        "volume": 72700
-      },
       {
         "date": "2025-12-26",
         "open": 1309.48,
@@ -8497,6 +8489,14 @@
         "low": 1287.01,
         "close": 1298.29,
         "volume": 127100
+      },
+      {
+        "date": "2026-12-28",
+        "open": 1298,
+        "high": 1307.3101,
+        "low": 1292.5,
+        "close": 1304.1899,
+        "volume": 202000
       }
     ],
     "news": [
@@ -8533,11 +8533,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "b91afbf1-0770-39ad-afd0-ca8f771ece38",
-        "title": "Transdigm Group Insider Sold Shares Worth $6,751,660, According to a Recent SEC Filing",
+        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
+        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
+        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
         "type": "STORY"
       },
       {
@@ -8549,11 +8549,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "102c50e6-9cbd-357c-b4bc-000159fe857b",
-        "title": "Transdigm Group Insider Sold Shares Worth $4,303,050, According to a Recent SEC Filing",
+        "uuid": "b91afbf1-0770-39ad-afd0-ca8f771ece38",
+        "title": "Transdigm Group Insider Sold Shares Worth $6,751,660, According to a Recent SEC Filing",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204309384.html",
+        "link": "https://finance.yahoo.com/news/transdigm-group-insider-sold-shares-204345034.html",
         "type": "STORY"
       },
       {
@@ -8640,18 +8640,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.52,
-        "industryAvg": 34.6
+        "value": 36.69,
+        "industryAvg": 34.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.71,
-        "industryAvg": 6.06
+        "value": 6.74,
+        "industryAvg": 6.04
       },
       {
         "metric": "P/B Ratio",
-        "value": -7.09,
-        "industryAvg": 7.98
+        "value": -7.12,
+        "industryAvg": 7.95
       },
       {
         "metric": "ROE",

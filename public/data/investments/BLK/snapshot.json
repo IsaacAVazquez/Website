@@ -1,10 +1,10 @@
 {
   "symbol": "BLK",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 42.7592,
-      "ttmPe": 26.71,
-      "marketCap": 185237266000,
+      "ttmPe": 26.7,
+      "marketCap": 185156166000,
       "psRatio": 6.49,
       "pbRatio": 3.19,
       "pegRatio": 0.84
@@ -5663,21 +5663,13 @@
       "costOfEquity": 15.72,
       "costOfDebt": 0.89,
       "taxRate": 27,
-      "beta": 1.3638,
-      "marketCap": 185237266000
+      "beta": 1.3643,
+      "marketCap": 185156166000
     },
     "beta": {
-      "beta5y": 1.3638
+      "beta5y": 1.3643
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 1089.8199,
-        "high": 1094.33,
-        "low": 1084,
-        "close": 1088.96,
-        "volume": 195100
-      },
       {
         "date": "2025-12-26",
         "open": 1090.72,
@@ -7685,6 +7677,14 @@
         "low": 1130.6,
         "close": 1142.03,
         "volume": 197200
+      },
+      {
+        "date": "2026-12-28",
+        "open": 1139.3,
+        "high": 1141.83,
+        "low": 1136,
+        "close": 1141.53,
+        "volume": 405600
       }
     ],
     "news": [
@@ -7705,19 +7705,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "38f2120e-db4d-3997-87f2-8c51f5e8ddb7",
-        "title": "A Public Company Boasting Trump's Sons on Advisory Board Is Buying BlackRock Bitcoin ETFs",
-        "publisher": "CoinDesk",
-        "reportDate": "2025-03-28",
-        "link": "https://finance.yahoo.com/m/38f2120e-db4d-3997-87f2-8c51f5e8ddb7/a-public-company-boasting.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9d188eb0-9b83-38ac-80c0-8a4c35f543a8",
         "title": "A Public Company Boasting Trump's Sons on Advisory Board Is Buying BlackRock Bitcoin ETFs",
         "publisher": "CoinDesk",
         "reportDate": "2025-03-28",
         "link": "https://finance.yahoo.com/m/9d188eb0-9b83-38ac-80c0-8a4c35f543a8/a-public-company-boasting.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "38f2120e-db4d-3997-87f2-8c51f5e8ddb7",
+        "title": "A Public Company Boasting Trump's Sons on Advisory Board Is Buying BlackRock Bitcoin ETFs",
+        "publisher": "CoinDesk",
+        "reportDate": "2025-03-28",
+        "link": "https://finance.yahoo.com/m/38f2120e-db4d-3997-87f2-8c51f5e8ddb7/a-public-company-boasting.html",
         "type": "STORY"
       },
       {
@@ -7834,8 +7834,8 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.71,
-        "industryAvg": 18.48
+        "value": 26.7,
+        "industryAvg": 18.47
       },
       {
         "metric": "P/S Ratio",

@@ -1,10 +1,10 @@
 {
   "symbol": "SPGI",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 16.812,
-      "ttmPe": 27.97,
-      "marketCap": 136296485000,
+      "ttmPe": 27.99,
+      "marketCap": 136426940000,
       "psRatio": 8.57,
       "pbRatio": 6.92,
       "pegRatio": 2.77
@@ -5935,25 +5935,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.86,
-      "costOfEquity": 12.98,
+      "wacc": 11.85,
+      "costOfEquity": 12.97,
       "costOfDebt": 0.65,
       "taxRate": 25,
-      "beta": 1.0135,
-      "marketCap": 136296485000
+      "beta": 1.0133,
+      "marketCap": 136426940000
     },
     "beta": {
-      "beta5y": 1.0135
+      "beta5y": 1.0133
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 497.228,
-        "high": 499.1296,
-        "low": 495.9319,
-        "close": 497.3888,
-        "volume": 469837
-      },
       {
         "date": "2025-12-26",
         "open": 496.4238,
@@ -7961,6 +7953,14 @@
         "low": 466.34,
         "close": 470.15,
         "volume": 322800
+      },
+      {
+        "date": "2026-12-28",
+        "open": 470.65,
+        "high": 473.13,
+        "low": 469.57,
+        "close": 470.6,
+        "volume": 759600
       }
     ],
     "news": [
@@ -8109,13 +8109,13 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.97,
-        "industryAvg": 26.78
+        "value": 27.99,
+        "industryAvg": 26.79
       },
       {
         "metric": "P/S Ratio",
         "value": 8.57,
-        "industryAvg": 8.19
+        "industryAvg": 8.18
       },
       {
         "metric": "P/B Ratio",

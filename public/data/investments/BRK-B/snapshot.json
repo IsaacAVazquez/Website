@@ -1,10 +1,10 @@
 {
   "symbol": "BRK-B",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 39.7715,
-      "ttmPe": 14.78,
-      "marketCap": 1262409325760,
+      "ttmPe": 14.81,
+      "marketCap": 1265308503410,
       "psRatio": 2.88,
       "pbRatio": 1.66,
       "pegRatio": 0.14
@@ -4700,21 +4700,13 @@
       "costOfEquity": 9.29,
       "costOfDebt": 1.04,
       "taxRate": 18,
-      "beta": 0.5429,
-      "marketCap": 1262409325760
+      "beta": 0.5427,
+      "marketCap": 1265308503410
     },
     "beta": {
-      "beta5y": 0.5429
+      "beta5y": 0.5427
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 500.29,
-        "high": 501.51,
-        "low": 499.25,
-        "close": 501.34,
-        "volume": 2000200
-      },
       {
         "date": "2025-12-26",
         "open": 500.45,
@@ -6722,6 +6714,14 @@
         "low": 585.76,
         "close": 587.84,
         "volume": 1252000
+      },
+      {
+        "date": "2026-12-28",
+        "open": 588.33,
+        "high": 591.53,
+        "low": 588.33,
+        "close": 589.19,
+        "volume": 3226500
       }
     ],
     "news": [
@@ -6758,11 +6758,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
-        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
-        "publisher": "Yahoo Finance",
+        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
+        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
+        "publisher": "Zacks",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
         "type": "STORY"
       },
       {
@@ -6774,11 +6774,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "fcc675df-ce20-34ed-8261-3770cb2bc99c",
-        "title": "Top Stock Reports for Alphabet, Berkshire Hathaway & Visa",
-        "publisher": "Zacks",
+        "uuid": "03a69758-d01e-4cb7-bb25-47b066e8c7ef",
+        "title": "Bill Ackman on his move to recreate Warren Buffett's Berkshire Hathaway",
+        "publisher": "Yahoo Finance",
         "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-alphabet-berkshire-202300946.html",
+        "link": "https://finance.yahoo.com/news/bill-ackman-on-his-move-to-recreate-warren-buffetts-berkshire-hathaway-185906487.html",
         "type": "STORY"
       },
       {
@@ -6866,13 +6866,13 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 14.78,
-        "industryAvg": 15.88
+        "value": 14.81,
+        "industryAvg": 15.92
       },
       {
         "metric": "P/S Ratio",
         "value": 2.88,
-        "industryAvg": 2.73
+        "industryAvg": 2.74
       },
       {
         "metric": "P/B Ratio",

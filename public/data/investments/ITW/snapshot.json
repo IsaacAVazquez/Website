@@ -1,10 +1,10 @@
 {
   "symbol": "ITW",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.2185,
-      "ttmPe": 25.06,
-      "marketCap": 80060128000,
-      "psRatio": 4.81,
-      "pbRatio": 25.49,
-      "pegRatio": 3.8
+      "ttmPe": 25.19,
+      "marketCap": 80467392000,
+      "psRatio": 4.83,
+      "pbRatio": 25.62,
+      "pegRatio": 3.82
     },
     "profitability": {
       "roe": 28.33,
@@ -6334,21 +6334,13 @@
       "costOfEquity": 12.139999999999999,
       "costOfDebt": 0.89,
       "taxRate": 24,
-      "beta": 0.9064,
-      "marketCap": 80060128000
+      "beta": 0.9068,
+      "marketCap": 80467392000
     },
     "beta": {
-      "beta5y": 0.9064
+      "beta5y": 0.9068
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 251.83,
-        "high": 252.67,
-        "low": 251.1,
-        "close": 251.95,
-        "volume": 291700
-      },
       {
         "date": "2025-12-26",
         "open": 251.59,
@@ -8356,6 +8348,14 @@
         "low": 278.85,
         "close": 281.11,
         "volume": 304900
+      },
+      {
+        "date": "2026-12-28",
+        "open": 280.93,
+        "high": 283.46,
+        "low": 279.81,
+        "close": 282.54,
+        "volume": 878200
       }
     ],
     "news": [
@@ -8400,19 +8400,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
-        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d4dcfc3a-dd7b-30fd-bd95-f92a9a333c07",
         "title": "ITW Board of Directors Declares Quarterly Dividend",
         "publisher": "GlobeNewswire",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/itw-board-directors-declares-quarterly-151300939.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "807b67ac-aa01-344a-8dc8-66df6e282df5",
+        "title": "Illinois Tool Works First Quarter 2025 Earnings: In Line With Expectations",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/illinois-tool-works-first-quarter-104349017.html",
         "type": "STORY"
       },
       {
@@ -8424,19 +8424,19 @@
         "type": "STORY"
       },
       {
+        "uuid": "1771a0f3-2da7-3f95-84dc-bf2313156b30",
+        "title": "BofA Downgrades Illinois Tool Works to Underperform From Neutral, Price Target is $220",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/bofa-downgrades-illinois-tool-works-113704841.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "bba3ec84-f34c-38a2-a622-52d7620b5e43",
         "title": "AMD upgraded, Electronic Arts downgraded: Wall Street's top analyst calls",
         "publisher": "The Fly",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/amd-upgraded-electronic-arts-downgraded-133848313.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "bb123e11-c5fd-3977-a73d-496abb4ad87d",
-        "title": "Implied Volatility Surging for Illinois Tool Works Stock Options",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/implied-volatility-surging-illinois-tool-134000247.html",
         "type": "STORY"
       }
     ],
@@ -8508,17 +8508,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.06,
-        "industryAvg": 26.55
+        "value": 25.19,
+        "industryAvg": 26.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.81,
+        "value": 4.83,
         "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.49,
+        "value": 25.62,
         "industryAvg": 5.87
       },
       {

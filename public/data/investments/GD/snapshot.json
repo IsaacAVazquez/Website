@@ -1,10 +1,10 @@
 {
   "symbol": "GD",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 17.007,
-      "ttmPe": 22.42,
-      "marketCap": 103168871504,
-      "psRatio": 1.83,
-      "pbRatio": 3.78,
+      "ttmPe": 22.38,
+      "marketCap": 102976775892,
+      "psRatio": 1.82,
+      "pbRatio": 3.77,
       "pegRatio": 1.44
     },
     "profitability": {
@@ -5315,21 +5315,13 @@
       "costOfEquity": 7.24,
       "costOfDebt": 0.5,
       "taxRate": 17,
-      "beta": 0.2816,
-      "marketCap": 103168871504
+      "beta": 0.2809,
+      "marketCap": 102976775892
     },
     "beta": {
-      "beta5y": 0.2816
+      "beta5y": 0.2809
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 343.53,
-        "high": 346.27,
-        "low": 343.51,
-        "close": 345.39,
-        "volume": 314000
-      },
       {
         "date": "2025-12-26",
         "open": 344.87,
@@ -7337,6 +7329,14 @@
         "low": 378.03,
         "close": 381.32,
         "volume": 408300
+      },
+      {
+        "date": "2026-12-28",
+        "open": 384.03,
+        "high": 384.89,
+        "low": 380.12,
+        "close": 380.61,
+        "volume": 590500
       }
     ],
     "news": [
@@ -7413,11 +7413,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "1d128de7-3263-3e78-b95b-a2df852a3d02",
-        "title": "Trump to make Golden Dome announcement Tuesday, Reuters reports",
-        "publisher": "TipRanks",
+        "uuid": "6842be06-cb66-36b9-9b89-805d5cda23bc",
+        "title": "Northrop Grumman Rewards Shareholders With 12% Dividend Hike",
+        "publisher": "Zacks",
         "reportDate": "2025-05-21",
-        "link": "https://finance.yahoo.com/m/1d128de7-3263-3e78-b95b-a2df852a3d02/trump-to-make-golden-dome.html",
+        "link": "https://finance.yahoo.com/news/northrop-grumman-rewards-shareholders-12-152200138.html",
         "type": "STORY"
       }
     ],
@@ -7491,18 +7491,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.42,
-        "industryAvg": 34.6
+        "value": 22.38,
+        "industryAvg": 34.49
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.83,
-        "industryAvg": 6.06
+        "value": 1.82,
+        "industryAvg": 6.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.78,
-        "industryAvg": 7.98
+        "value": 3.77,
+        "industryAvg": 7.95
       },
       {
         "metric": "ROE",

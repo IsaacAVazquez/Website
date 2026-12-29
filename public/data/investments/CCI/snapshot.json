@@ -1,10 +1,10 @@
 {
   "symbol": "CCI",
-  "lastUpdated": "2026-12-25T16:17:58.330593+00:00",
+  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-25T16:17:58.330593+00:00",
+    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
     "sections": {
-      "price": "2026-12-24"
+      "price": "2026-12-28"
     }
   },
   "source": "prefetched",
@@ -40,9 +40,9 @@
     },
     "fundamentals": {
       "ttmEps": 3.9334,
-      "ttmPe": 23.36,
-      "marketCap": 39145140000,
-      "psRatio": 9.59,
+      "ttmPe": 23.35,
+      "marketCap": 39119580000,
+      "psRatio": 9.58,
       "pbRatio": -11.43,
       "pegRatio": 0.45
     },
@@ -5862,25 +5862,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.75,
-      "costOfEquity": 11.86,
+      "wacc": 7.739999999999999,
+      "costOfEquity": 11.85,
       "costOfDebt": 0.75,
       "taxRate": 2,
-      "beta": 0.8714,
-      "marketCap": 39145140000
+      "beta": 0.8698,
+      "marketCap": 39119580000
     },
     "beta": {
-      "beta5y": 0.8714
+      "beta5y": 0.8698
     },
     "price": [
-      {
-        "date": "2025-12-24",
-        "open": 87.42,
-        "high": 88.59,
-        "low": 86.17,
-        "close": 87.85,
-        "volume": 912500
-      },
       {
         "date": "2025-12-26",
         "open": 87.92,
@@ -7888,6 +7880,14 @@
         "low": 90.32,
         "close": 91.89,
         "volume": 1042500
+      },
+      {
+        "date": "2026-12-28",
+        "open": 91.92,
+        "high": 92.03,
+        "low": 91.2,
+        "close": 91.83,
+        "volume": 1805900
       }
     ],
     "news": [
@@ -7908,6 +7908,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "f734f670-1f48-3b82-928d-dab535236e9b",
+        "title": "Citigroup Adjusts Crown Castle Price Target to $124 From $108",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/citigroup-adjusts-crown-castle-price-130821194.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "9a376742-5bed-36c3-93c5-1c5c7bfa4241",
         "title": "RBC Raises Price Target on Crown Castle to $112 From $107",
         "publisher": "MT Newswires",
@@ -7924,27 +7932,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "f734f670-1f48-3b82-928d-dab535236e9b",
-        "title": "Citigroup Adjusts Crown Castle Price Target to $124 From $108",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/citigroup-adjusts-crown-castle-price-130821194.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0722e51b-eef8-3670-97af-b1556e1fabbd",
         "title": "BMO Capital Adjusts Price Target on Crown Castle to $112 From $108, Maintains Market Perform Rating",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-05",
         "link": "https://finance.yahoo.com/news/bmo-capital-adjusts-price-target-141331038.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "d86f16e8-2322-30ca-a1f5-fb5ffaca9456",
-        "title": "Crown Castle Insider Sold Shares Worth $300,389, According to a Recent SEC Filing",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-213118856.html",
         "type": "STORY"
       },
       {
@@ -7961,6 +7953,14 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-212235953.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d86f16e8-2322-30ca-a1f5-fb5ffaca9456",
+        "title": "Crown Castle Insider Sold Shares Worth $300,389, According to a Recent SEC Filing",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/crown-castle-insider-sold-shares-213118856.html",
         "type": "STORY"
       },
       {
@@ -8035,18 +8035,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.36,
-        "industryAvg": 37.15
+        "value": 23.35,
+        "industryAvg": 37.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 9.59,
-        "industryAvg": 6.88
+        "value": 9.58,
+        "industryAvg": 6.9
       },
       {
         "metric": "P/B Ratio",
         "value": -11.43,
-        "industryAvg": 4.41
+        "industryAvg": 4.42
       },
       {
         "metric": "ROE",
