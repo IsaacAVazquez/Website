@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:08:21.822Z",
+  "generatedAt": "2026-12-29T22:44:47.692Z",
   "data": {
     "PPR": {
       "entries": [
@@ -7,10 +7,10 @@
           "name": "Jahmyr Gibbs",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 13.4,
-          "median": 27.8,
-          "average": 29.5,
+          "median": 26.3,
+          "average": 29.1,
           "high": 48.2
         },
         {
@@ -167,10 +167,10 @@
           "name": "Amon-Ra St. Brown",
           "team": "DET",
           "position": "WR",
-          "games": 14,
+          "games": 15,
           "low": 6.4,
-          "median": 16.1,
-          "average": 18.8,
+          "median": 15.5,
+          "average": 18.6,
           "high": 35.2
         },
         {
@@ -214,16 +214,6 @@
           "high": 39.5
         },
         {
-          "name": "Jared Goff",
-          "team": "DET",
-          "position": "QB",
-          "games": 14,
-          "low": 5.3,
-          "median": 18.7,
-          "average": 18,
-          "high": 29.8
-        },
-        {
           "name": "Brock Bowers",
           "team": "LV",
           "position": "TE",
@@ -242,6 +232,16 @@
           "median": 16.8,
           "average": 17.7,
           "high": 32.7
+        },
+        {
+          "name": "Jared Goff",
+          "team": "DET",
+          "position": "QB",
+          "games": 15,
+          "low": 5.3,
+          "median": 18,
+          "average": 17.6,
+          "high": 29.8
         },
         {
           "name": "Tetairoa McMillan",
@@ -504,6 +504,16 @@
           "high": 27.7
         },
         {
+          "name": "Isaiah Likely",
+          "team": "NYG",
+          "position": "TE",
+          "games": 15,
+          "low": 3.2,
+          "median": 16.3,
+          "average": 15.3,
+          "high": 32.4
+        },
+        {
           "name": "Jonah Coleman",
           "team": "DEN",
           "position": "RB",
@@ -542,26 +552,6 @@
           "median": 15.7,
           "average": 14.9,
           "high": 26.2
-        },
-        {
-          "name": "Isaiah Likely",
-          "team": "NYG",
-          "position": "TE",
-          "games": 14,
-          "low": 3.2,
-          "median": 14.9,
-          "average": 14.8,
-          "high": 32.4
-        },
-        {
-          "name": "Malik Nabers",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 1.1,
-          "median": 13.3,
-          "average": 14.8,
-          "high": 29.1
         },
         {
           "name": "Drake London",
@@ -647,11 +637,21 @@
           "name": "Jameson Williams",
           "team": "DET",
           "position": "WR",
-          "games": 14,
+          "games": 15,
           "low": 3.4,
-          "median": 13.9,
-          "average": 14.1,
+          "median": 14,
+          "average": 14.2,
           "high": 31.5
+        },
+        {
+          "name": "Malik Nabers",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 1.1,
+          "median": 12.9,
+          "average": 14.2,
+          "high": 29.1
         },
         {
           "name": "Kyren Williams",
@@ -914,16 +914,6 @@
           "high": 24.1
         },
         {
-          "name": "Cam Skattebo",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 5.8,
-          "median": 9.5,
-          "average": 12.4,
-          "high": 27.2
-        },
-        {
           "name": "Kyler Murray",
           "team": "MIN",
           "position": "QB",
@@ -1002,6 +992,16 @@
           "median": 10.1,
           "average": 11.7,
           "high": 33.8
+        },
+        {
+          "name": "Cam Skattebo",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 4.3,
+          "median": 8.6,
+          "average": 11.7,
+          "high": 27.2
         },
         {
           "name": "Stefon Diggs",
@@ -1087,9 +1087,9 @@
           "name": "J.J. McCarthy",
           "team": "NYG",
           "position": "QB",
-          "games": 10,
+          "games": 11,
           "low": 0.2,
-          "median": 12.4,
+          "median": 12.1,
           "average": 11.3,
           "high": 17.1
         },
@@ -1314,16 +1314,6 @@
           "high": 22.5
         },
         {
-          "name": "Sam LaPorta",
-          "team": "DET",
-          "position": "TE",
-          "games": 14,
-          "low": 2.6,
-          "median": 7.3,
-          "average": 9.8,
-          "high": 22.4
-        },
-        {
           "name": "Justice Hill",
           "team": "BAL",
           "position": "RB",
@@ -1362,6 +1352,16 @@
           "median": 9.7,
           "average": 9.5,
           "high": 21.8
+        },
+        {
+          "name": "Sam LaPorta",
+          "team": "DET",
+          "position": "TE",
+          "games": 15,
+          "low": 2.6,
+          "median": 7.2,
+          "average": 9.5,
+          "high": 22.4
         },
         {
           "name": "Jaylin Noel",
@@ -1974,26 +1974,6 @@
           "high": 21.5
         },
         {
-          "name": "Malachi Fields",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 0,
-          "median": 4.5,
-          "average": 7,
-          "high": 24
-        },
-        {
-          "name": "Jameis Winston",
-          "team": "NYG",
-          "position": "QB",
-          "games": 13,
-          "low": -1.9,
-          "median": 6.3,
-          "average": 7,
-          "high": 25.7
-        },
-        {
           "name": "Jalon Daniels",
           "team": "TB",
           "position": "QB",
@@ -2132,6 +2112,26 @@
           "median": 5.1,
           "average": 6.6,
           "high": 15.7
+        },
+        {
+          "name": "Malachi Fields",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 0,
+          "median": 4.5,
+          "average": 6.6,
+          "high": 24
+        },
+        {
+          "name": "Jameis Winston",
+          "team": "NYG",
+          "position": "QB",
+          "games": 14,
+          "low": -1.9,
+          "median": 6.3,
+          "average": 6.5,
+          "high": 25.7
         },
         {
           "name": "Tyler Higbee",
@@ -2454,6 +2454,16 @@
           "high": 15.5
         },
         {
+          "name": "Tyrone Tracy Jr.",
+          "team": "NYG",
+          "position": "RB",
+          "games": 10,
+          "low": -0.6,
+          "median": 3.6,
+          "average": 5.4,
+          "high": 18.5
+        },
+        {
           "name": "Ty Johnson",
           "team": "BUF",
           "position": "RB",
@@ -2482,26 +2492,6 @@
           "median": 3.5,
           "average": 5.2,
           "high": 14.7
-        },
-        {
-          "name": "Devin Singletary",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 0,
-          "median": 2.9,
-          "average": 5.2,
-          "high": 14.5
-        },
-        {
-          "name": "Tyrone Tracy Jr.",
-          "team": "NYG",
-          "position": "RB",
-          "games": 9,
-          "low": -0.6,
-          "median": 2.2,
-          "average": 5.2,
-          "high": 18.5
         },
         {
           "name": "Chimere Dike",
@@ -2544,6 +2534,16 @@
           "high": 18.1
         },
         {
+          "name": "Devin Singletary",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 0,
+          "median": 2.5,
+          "average": 4.8,
+          "high": 14.5
+        },
+        {
           "name": "Brevyn Spann-Ford",
           "team": "DAL",
           "position": "TE",
@@ -2562,16 +2562,6 @@
           "median": 2.2,
           "average": 4.8,
           "high": 17.8
-        },
-        {
-          "name": "Xavier Gipson",
-          "team": "NYG",
-          "position": "WR",
-          "games": 5,
-          "low": 0,
-          "median": 2.2,
-          "average": 4.8,
-          "high": 16.9
         },
         {
           "name": "Tank Bigsby",
@@ -2824,6 +2814,16 @@
           "high": 11.4
         },
         {
+          "name": "Xavier Gipson",
+          "team": "NYG",
+          "position": "WR",
+          "games": 6,
+          "low": 0,
+          "median": 1.9,
+          "average": 4.2,
+          "high": 16.9
+        },
+        {
           "name": "Tanner Hudson",
           "team": "CIN",
           "position": "TE",
@@ -2884,6 +2884,16 @@
           "high": 13.7
         },
         {
+          "name": "Sione Vaki",
+          "team": "DET",
+          "position": "RB",
+          "games": 14,
+          "low": 0.5,
+          "median": 3.8,
+          "average": 4,
+          "high": 8
+        },
+        {
           "name": "Brian Thomas Jr.",
           "team": "JAX",
           "position": "WR",
@@ -2922,16 +2932,6 @@
           "median": 3.2,
           "average": 3.9,
           "high": 16.4
-        },
-        {
-          "name": "Sione Vaki",
-          "team": "DET",
-          "position": "RB",
-          "games": 13,
-          "low": 0.5,
-          "median": 3.5,
-          "average": 3.9,
-          "high": 8
         },
         {
           "name": "Tez Johnson",
@@ -3614,16 +3614,6 @@
           "high": 3.8
         },
         {
-          "name": "Brock Wright",
-          "team": "DET",
-          "position": "TE",
-          "games": 9,
-          "low": 0,
-          "median": 1.8,
-          "average": 2.1,
-          "high": 6.2
-        },
-        {
           "name": "Jared Wayne",
           "team": "MIA",
           "position": "WR",
@@ -3662,6 +3652,16 @@
           "median": 2,
           "average": 2.1,
           "high": 4.6
+        },
+        {
+          "name": "Brock Wright",
+          "team": "DET",
+          "position": "TE",
+          "games": 10,
+          "low": 0,
+          "median": 1.6,
+          "average": 2,
+          "high": 6.2
         },
         {
           "name": "Jalen Royals",
@@ -3852,6 +3852,16 @@
           "median": 1.4,
           "average": 1.6,
           "high": 6.8
+        },
+        {
+          "name": "Jalin Hyatt",
+          "team": "NYG",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 0,
+          "average": 1.6,
+          "high": 6.5
         },
         {
           "name": "John Bates",
@@ -4564,16 +4574,6 @@
           "high": 1.4
         },
         {
-          "name": "Jalin Hyatt",
-          "team": "NYG",
-          "position": "WR",
-          "games": 4,
-          "low": 0,
-          "median": 0,
-          "average": 0.3,
-          "high": 1.4
-        },
-        {
           "name": "Quintin Morris",
           "team": "JAX",
           "position": "TE",
@@ -4587,7 +4587,7 @@
           "name": "Jacob Saylors",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 0,
           "median": 0,
           "average": 0.2,
@@ -4875,10 +4875,10 @@
           "name": "Jahmyr Gibbs",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 13.4,
-          "median": 25.8,
-          "average": 27.2,
+          "median": 24.8,
+          "average": 26.9,
           "high": 45.7
         },
         {
@@ -5025,10 +5025,10 @@
           "name": "Jared Goff",
           "team": "DET",
           "position": "QB",
-          "games": 14,
+          "games": 15,
           "low": 5.3,
-          "median": 18.7,
-          "average": 18,
+          "median": 18,
+          "average": 17.6,
           "high": 29.8
         },
         {
@@ -5202,16 +5202,6 @@
           "high": 31.9
         },
         {
-          "name": "Amon-Ra St. Brown",
-          "team": "DET",
-          "position": "WR",
-          "games": 14,
-          "low": 4.9,
-          "median": 12.4,
-          "average": 15.4,
-          "high": 30.7
-        },
-        {
           "name": "Jonathan Taylor",
           "team": "IND",
           "position": "RB",
@@ -5230,6 +5220,16 @@
           "median": 13.2,
           "average": 15.3,
           "high": 31.8
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "team": "DET",
+          "position": "WR",
+          "games": 15,
+          "low": 4.9,
+          "median": 12.6,
+          "average": 15.2,
+          "high": 30.7
         },
         {
           "name": "Christian Watson",
@@ -5502,6 +5502,16 @@
           "high": 23.7
         },
         {
+          "name": "Isaiah Likely",
+          "team": "NYG",
+          "position": "TE",
+          "games": 15,
+          "low": 2.2,
+          "median": 13.8,
+          "average": 12.7,
+          "high": 26.9
+        },
+        {
           "name": "Andy Dalton",
           "team": "ATL",
           "position": "QB",
@@ -5572,16 +5582,6 @@
           "high": 22.1
         },
         {
-          "name": "Isaiah Likely",
-          "team": "NYG",
-          "position": "TE",
-          "games": 14,
-          "low": 2.2,
-          "median": 11.9,
-          "average": 12.2,
-          "high": 26.9
-        },
-        {
           "name": "Josh Jacobs",
           "team": "GB",
           "position": "RB",
@@ -5615,9 +5615,9 @@
           "name": "Jameson Williams",
           "team": "DET",
           "position": "WR",
-          "games": 14,
+          "games": 15,
           "low": 2.9,
-          "median": 10.9,
+          "median": 11,
           "average": 12.1,
           "high": 28.5
         },
@@ -5630,16 +5630,6 @@
           "median": 10.8,
           "average": 11.9,
           "high": 27.7
-        },
-        {
-          "name": "Malik Nabers",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 0.6,
-          "median": 10,
-          "average": 11.8,
-          "high": 23.6
         },
         {
           "name": "Garrett Wilson",
@@ -5702,16 +5692,6 @@
           "high": 26.3
         },
         {
-          "name": "Cam Skattebo",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 4.3,
-          "median": 7.5,
-          "average": 11.5,
-          "high": 25.7
-        },
-        {
           "name": "Michael Penix Jr.",
           "team": "ATL",
           "position": "QB",
@@ -5752,12 +5732,22 @@
           "high": 33.8
         },
         {
+          "name": "Malik Nabers",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 0.6,
+          "median": 9.9,
+          "average": 11.3,
+          "high": 23.6
+        },
+        {
           "name": "J.J. McCarthy",
           "team": "NYG",
           "position": "QB",
-          "games": 10,
+          "games": 11,
           "low": 0.2,
-          "median": 12.4,
+          "median": 12.1,
           "average": 11.3,
           "high": 17.1
         },
@@ -5840,6 +5830,16 @@
           "median": 12.1,
           "average": 10.8,
           "high": 20.7
+        },
+        {
+          "name": "Cam Skattebo",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 3.3,
+          "median": 7.3,
+          "average": 10.8,
+          "high": 25.7
         },
         {
           "name": "Travis Kelce",
@@ -6282,16 +6282,6 @@
           "high": 19
         },
         {
-          "name": "Sam LaPorta",
-          "team": "DET",
-          "position": "TE",
-          "games": 14,
-          "low": 2.1,
-          "median": 5.6,
-          "average": 7.8,
-          "high": 18.4
-        },
-        {
           "name": "Keenan Allen",
           "team": "SF",
           "position": "WR",
@@ -6330,6 +6320,16 @@
           "median": 5,
           "average": 7.6,
           "high": 25.2
+        },
+        {
+          "name": "Sam LaPorta",
+          "team": "DET",
+          "position": "TE",
+          "games": 15,
+          "low": 2.1,
+          "median": 5.2,
+          "average": 7.6,
+          "high": 18.4
         },
         {
           "name": "Devaughn Vele",
@@ -6532,16 +6532,6 @@
           "high": 16.2
         },
         {
-          "name": "Jameis Winston",
-          "team": "NYG",
-          "position": "QB",
-          "games": 13,
-          "low": -1.9,
-          "median": 6.3,
-          "average": 7,
-          "high": 25.7
-        },
-        {
           "name": "Alvin Kamara",
           "team": "NO",
           "position": "RB",
@@ -6710,6 +6700,16 @@
           "median": 4.9,
           "average": 6.5,
           "high": 22.5
+        },
+        {
+          "name": "Jameis Winston",
+          "team": "NYG",
+          "position": "QB",
+          "games": 14,
+          "low": -1.9,
+          "median": 6.3,
+          "average": 6.5,
+          "high": 25.7
         },
         {
           "name": "Sean Tucker",
@@ -6882,16 +6882,6 @@
           "high": 17.3
         },
         {
-          "name": "Malachi Fields",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 0,
-          "median": 3.5,
-          "average": 5.9,
-          "high": 22
-        },
-        {
           "name": "Jadarian Price",
           "team": "SEA",
           "position": "RB",
@@ -6950,6 +6940,16 @@
           "median": 3,
           "average": 5.6,
           "high": 18.3
+        },
+        {
+          "name": "Malachi Fields",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 0,
+          "median": 3.5,
+          "average": 5.6,
+          "high": 22
         },
         {
           "name": "Kalif Raymond",
@@ -7165,10 +7165,10 @@
           "name": "Tyrone Tracy Jr.",
           "team": "NYG",
           "position": "RB",
-          "games": 9,
+          "games": 10,
           "low": -0.6,
-          "median": 1.7,
-          "average": 4.9,
+          "median": 2.9,
+          "average": 5,
           "high": 17.5
         },
         {
@@ -7252,16 +7252,6 @@
           "high": 10.5
         },
         {
-          "name": "Devin Singletary",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 0,
-          "median": 2.9,
-          "average": 4.6,
-          "high": 13
-        },
-        {
           "name": "A.J. Brown",
           "team": "NE",
           "position": "WR",
@@ -7322,16 +7312,6 @@
           "high": 9.3
         },
         {
-          "name": "Xavier Gipson",
-          "team": "NYG",
-          "position": "WR",
-          "games": 5,
-          "low": 0,
-          "median": 1.7,
-          "average": 4.5,
-          "high": 16.9
-        },
-        {
           "name": "Colby Parkinson",
           "team": "LA",
           "position": "TE",
@@ -7358,6 +7338,16 @@
           "games": 14,
           "low": 0,
           "median": 3.5,
+          "average": 4.3,
+          "high": 13
+        },
+        {
+          "name": "Devin Singletary",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 0,
+          "median": 2.2,
           "average": 4.3,
           "high": 13
         },
@@ -7500,6 +7490,16 @@
           "median": 1.9,
           "average": 3.9,
           "high": 16.5
+        },
+        {
+          "name": "Xavier Gipson",
+          "team": "NYG",
+          "position": "WR",
+          "games": 6,
+          "low": 0,
+          "median": 1.4,
+          "average": 3.9,
+          "high": 16.9
         },
         {
           "name": "Noah Fant",
@@ -7732,6 +7732,16 @@
           "high": 8.3
         },
         {
+          "name": "Sione Vaki",
+          "team": "DET",
+          "position": "RB",
+          "games": 14,
+          "low": 0.5,
+          "median": 2.8,
+          "average": 3.4,
+          "high": 7.5
+        },
+        {
           "name": "Brian Thomas Jr.",
           "team": "JAX",
           "position": "WR",
@@ -7800,16 +7810,6 @@
           "median": 3.3,
           "average": 3.3,
           "high": 8
-        },
-        {
-          "name": "Sione Vaki",
-          "team": "DET",
-          "position": "RB",
-          "games": 13,
-          "low": 0.5,
-          "median": 2.5,
-          "average": 3.3,
-          "high": 7.5
         },
         {
           "name": "Tez Johnson",
@@ -8572,16 +8572,6 @@
           "high": 2.8
         },
         {
-          "name": "Brock Wright",
-          "team": "DET",
-          "position": "TE",
-          "games": 9,
-          "low": 0,
-          "median": 1.3,
-          "average": 1.5,
-          "high": 5.2
-        },
-        {
           "name": "Kenny Pickett",
           "team": "CAR",
           "position": "QB",
@@ -8650,6 +8640,16 @@
           "median": 1.1,
           "average": 1.4,
           "high": 4.3
+        },
+        {
+          "name": "Brock Wright",
+          "team": "DET",
+          "position": "TE",
+          "games": 10,
+          "low": 0,
+          "median": 1.1,
+          "average": 1.4,
+          "high": 5.2
         },
         {
           "name": "Bo Melton",
@@ -8760,6 +8760,16 @@
           "median": 1.4,
           "average": 1.3,
           "high": 2.3
+        },
+        {
+          "name": "Jalin Hyatt",
+          "team": "NYG",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 0,
+          "average": 1.3,
+          "high": 5.5
         },
         {
           "name": "John Bates",
@@ -9415,7 +9425,7 @@
           "name": "Jacob Saylors",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 0,
           "median": 0,
           "average": 0.2,
@@ -9445,16 +9455,6 @@
           "name": "Scott Matlock",
           "team": "LAC",
           "position": "RB",
-          "games": 4,
-          "low": 0,
-          "median": 0,
-          "average": 0.2,
-          "high": 0.9
-        },
-        {
-          "name": "Jalin Hyatt",
-          "team": "NYG",
-          "position": "WR",
           "games": 4,
           "low": 0,
           "median": 0,
@@ -9743,10 +9743,10 @@
           "name": "Jahmyr Gibbs",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 12.3,
-          "median": 23.8,
-          "average": 25,
+          "median": 23.3,
+          "average": 24.7,
           "high": 43.2
         },
         {
@@ -9873,10 +9873,10 @@
           "name": "Jared Goff",
           "team": "DET",
           "position": "QB",
-          "games": 14,
+          "games": 15,
           "low": 5.3,
-          "median": 18.7,
-          "average": 18,
+          "median": 18,
+          "average": 17.6,
           "high": 29.8
         },
         {
@@ -10310,16 +10310,6 @@
           "high": 31.5
         },
         {
-          "name": "Amon-Ra St. Brown",
-          "team": "DET",
-          "position": "WR",
-          "games": 14,
-          "low": 3.4,
-          "median": 9.1,
-          "average": 12,
-          "high": 26.2
-        },
-        {
           "name": "Matthew Golden",
           "team": "GB",
           "position": "WR",
@@ -10338,6 +10328,16 @@
           "median": 10.3,
           "average": 11.9,
           "high": 27.5
+        },
+        {
+          "name": "Amon-Ra St. Brown",
+          "team": "DET",
+          "position": "WR",
+          "games": 15,
+          "low": 3.4,
+          "median": 9.7,
+          "average": 11.9,
+          "high": 26.2
         },
         {
           "name": "Tetairoa McMillan",
@@ -10373,9 +10373,9 @@
           "name": "J.J. McCarthy",
           "team": "NYG",
           "position": "QB",
-          "games": 10,
+          "games": 11,
           "low": 0.2,
-          "median": 12.4,
+          "median": 12.1,
           "average": 11.3,
           "high": 17.1
         },
@@ -10460,16 +10460,6 @@
           "high": 26.7
         },
         {
-          "name": "Cam Skattebo",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 2.8,
-          "median": 6.6,
-          "average": 10.6,
-          "high": 24.2
-        },
-        {
           "name": "Zach Charbonnet",
           "team": "SEA",
           "position": "RB",
@@ -10503,9 +10493,9 @@
           "name": "Jameson Williams",
           "team": "DET",
           "position": "WR",
-          "games": 14,
+          "games": 15,
           "low": 2.4,
-          "median": 7.9,
+          "median": 8,
           "average": 10.1,
           "high": 25.5
         },
@@ -10518,6 +10508,16 @@
           "median": 11.6,
           "average": 10.1,
           "high": 23.5
+        },
+        {
+          "name": "Isaiah Likely",
+          "team": "NYG",
+          "position": "TE",
+          "games": 15,
+          "low": 1.2,
+          "median": 11.3,
+          "average": 10,
+          "high": 21.4
         },
         {
           "name": "Zay Flowers",
@@ -10558,6 +10558,16 @@
           "median": 7.7,
           "average": 9.9,
           "high": 30.8
+        },
+        {
+          "name": "Cam Skattebo",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 2.3,
+          "median": 6.4,
+          "average": 9.9,
+          "high": 24.2
         },
         {
           "name": "Ollie Gordon II",
@@ -10608,16 +10618,6 @@
           "median": 9.2,
           "average": 9.7,
           "high": 24
-        },
-        {
-          "name": "Isaiah Likely",
-          "team": "NYG",
-          "position": "TE",
-          "games": 14,
-          "low": 1.2,
-          "median": 8.9,
-          "average": 9.6,
-          "high": 21.4
         },
         {
           "name": "George Kittle",
@@ -10730,16 +10730,6 @@
           "high": 17.1
         },
         {
-          "name": "Malik Nabers",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 0.1,
-          "median": 7.3,
-          "average": 8.8,
-          "high": 18.1
-        },
-        {
           "name": "Breece Hall",
           "team": "NYJ",
           "position": "RB",
@@ -10828,6 +10818,16 @@
           "median": 4.9,
           "average": 8.4,
           "high": 31.1
+        },
+        {
+          "name": "Malik Nabers",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 0.1,
+          "median": 6.9,
+          "average": 8.4,
+          "high": 18.1
         },
         {
           "name": "Luther Burden III",
@@ -11030,16 +11030,6 @@
           "high": 15.7
         },
         {
-          "name": "Jameis Winston",
-          "team": "NYG",
-          "position": "QB",
-          "games": 13,
-          "low": -1.9,
-          "median": 6.3,
-          "average": 7,
-          "high": 25.7
-        },
-        {
           "name": "Justice Hill",
           "team": "BAL",
           "position": "RB",
@@ -11148,6 +11138,16 @@
           "median": 4.9,
           "average": 6.5,
           "high": 15.5
+        },
+        {
+          "name": "Jameis Winston",
+          "team": "NYG",
+          "position": "QB",
+          "games": 14,
+          "low": -1.9,
+          "median": 6.3,
+          "average": 6.5,
+          "high": 25.7
         },
         {
           "name": "Rashee Rice",
@@ -11290,16 +11290,6 @@
           "high": 13.8
         },
         {
-          "name": "Sam LaPorta",
-          "team": "DET",
-          "position": "TE",
-          "games": 14,
-          "low": 1.3,
-          "median": 4,
-          "average": 5.9,
-          "high": 14.8
-        },
-        {
           "name": "Adonai Mitchell",
           "team": "NYJ",
           "position": "WR",
@@ -11378,6 +11368,16 @@
           "median": 2.8,
           "average": 5.7,
           "high": 16.6
+        },
+        {
+          "name": "Sam LaPorta",
+          "team": "DET",
+          "position": "TE",
+          "games": 15,
+          "low": 1.3,
+          "median": 3.5,
+          "average": 5.7,
+          "high": 14.8
         },
         {
           "name": "Devaughn Vele",
@@ -11760,16 +11760,6 @@
           "high": 14.8
         },
         {
-          "name": "Malachi Fields",
-          "team": "NYG",
-          "position": "WR",
-          "games": 14,
-          "low": 0,
-          "median": 2.5,
-          "average": 4.7,
-          "high": 20
-        },
-        {
           "name": "Raheim Sanders",
           "team": "CLE",
           "position": "RB",
@@ -11823,9 +11813,9 @@
           "name": "Tyrone Tracy Jr.",
           "team": "NYG",
           "position": "RB",
-          "games": 9,
+          "games": 10,
           "low": -0.6,
-          "median": 1.2,
+          "median": 2.1,
           "average": 4.5,
           "high": 16.5
         },
@@ -11838,6 +11828,16 @@
           "median": 2.6,
           "average": 4.5,
           "high": 15.3
+        },
+        {
+          "name": "Malachi Fields",
+          "team": "NYG",
+          "position": "WR",
+          "games": 15,
+          "low": 0,
+          "median": 2.5,
+          "average": 4.5,
+          "high": 20
         },
         {
           "name": "Kimani Vidal",
@@ -11940,16 +11940,6 @@
           "high": 14.7
         },
         {
-          "name": "Xavier Gipson",
-          "team": "NYG",
-          "position": "WR",
-          "games": 5,
-          "low": 0,
-          "median": 1.2,
-          "average": 4.2,
-          "high": 16.9
-        },
-        {
           "name": "Ja'Kobi Lane",
           "team": "BAL",
           "position": "WR",
@@ -11988,16 +11978,6 @@
           "median": 3.3,
           "average": 4,
           "high": 14
-        },
-        {
-          "name": "Devin Singletary",
-          "team": "NYG",
-          "position": "RB",
-          "games": 11,
-          "low": 0,
-          "median": 2.9,
-          "average": 4,
-          "high": 11.5
         },
         {
           "name": "Rashod Bateman",
@@ -12068,6 +12048,16 @@
           "median": 2.9,
           "average": 3.8,
           "high": 7.5
+        },
+        {
+          "name": "Devin Singletary",
+          "team": "NYG",
+          "position": "RB",
+          "games": 12,
+          "low": 0,
+          "median": 2.1,
+          "average": 3.8,
+          "high": 11.5
         },
         {
           "name": "Devontez Walker",
@@ -12178,6 +12168,16 @@
           "median": 2.1,
           "average": 3.5,
           "high": 10.8
+        },
+        {
+          "name": "Xavier Gipson",
+          "team": "NYG",
+          "position": "WR",
+          "games": 6,
+          "low": 0,
+          "median": 0.9,
+          "average": 3.5,
+          "high": 16.9
         },
         {
           "name": "Xavier Worthy",
@@ -12503,7 +12503,7 @@
           "name": "Sione Vaki",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 0.5,
           "median": 2,
           "average": 2.8,
@@ -13530,16 +13530,6 @@
           "high": 3.3
         },
         {
-          "name": "Brock Wright",
-          "team": "DET",
-          "position": "TE",
-          "games": 9,
-          "low": 0,
-          "median": 0.7,
-          "average": 1,
-          "high": 4.2
-        },
-        {
           "name": "Luke Farrell",
           "team": "SF",
           "position": "TE",
@@ -13630,6 +13620,16 @@
           "high": 3
         },
         {
+          "name": "Jalin Hyatt",
+          "team": "NYG",
+          "position": "WR",
+          "games": 5,
+          "low": 0,
+          "median": 0,
+          "average": 1,
+          "high": 4.5
+        },
+        {
           "name": "KhaDarel Hodge",
           "team": "SF",
           "position": "WR",
@@ -13648,6 +13648,16 @@
           "median": 0.1,
           "average": 0.9,
           "high": 6.5
+        },
+        {
+          "name": "Brock Wright",
+          "team": "DET",
+          "position": "TE",
+          "games": 10,
+          "low": 0,
+          "median": 0.6,
+          "average": 0.9,
+          "high": 4.2
         },
         {
           "name": "Blake Whiteheart",
@@ -14303,7 +14313,7 @@
           "name": "Jacob Saylors",
           "team": "DET",
           "position": "RB",
-          "games": 13,
+          "games": 14,
           "low": 0,
           "median": 0,
           "average": 0.1,
@@ -14333,16 +14343,6 @@
           "name": "Scott Matlock",
           "team": "LAC",
           "position": "RB",
-          "games": 4,
-          "low": 0,
-          "median": 0,
-          "average": 0.1,
-          "high": 0.4
-        },
-        {
-          "name": "Jalin Hyatt",
-          "team": "NYG",
-          "position": "WR",
           "games": 4,
           "low": 0,
           "median": 0,

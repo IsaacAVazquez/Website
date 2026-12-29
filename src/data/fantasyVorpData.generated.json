@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T01:08:23.590Z",
+  "generatedAt": "2026-12-29T22:44:49.333Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T01:08:24.604Z",
+        "accessedAt": "2026-12-29T22:44:49.969Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -3979,7 +3979,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 442,
@@ -4834,7 +4834,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 537,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-29T01:08:25.008Z",
+        "accessedAt": "2026-12-29T22:44:50.371Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -9179,7 +9179,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 424,
@@ -10223,7 +10223,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 540,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T01:08:25.698Z",
+        "accessedAt": "2026-12-29T22:44:50.730Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -14604,7 +14604,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 150,
             "rank": 431,
@@ -15576,7 +15576,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 539,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T01:08:26.551Z",
+        "accessedAt": "2026-12-29T22:44:51.549Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -20310,7 +20310,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 469,
@@ -20661,7 +20661,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 508,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-29T01:08:27.153Z",
+        "accessedAt": "2026-12-29T22:44:51.945Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -25294,7 +25294,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 427,
@@ -26284,7 +26284,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 537,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T01:08:27.743Z",
+        "accessedAt": "2026-12-29T22:44:52.337Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -30683,7 +30683,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 430,
@@ -31655,7 +31655,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 538,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T01:08:28.565Z",
+        "accessedAt": "2026-12-29T22:44:52.681Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -36299,7 +36299,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 458,
@@ -36830,7 +36830,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 517,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-29T01:08:29.196Z",
+        "accessedAt": "2026-12-29T22:44:53.023Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -41688,7 +41688,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 461,
@@ -42165,7 +42165,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 514,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T01:08:29.787Z",
+        "accessedAt": "2026-12-29T22:44:54.103Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -46753,7 +46753,7 @@
           {
             "playerId": "fp-25668",
             "name": "Malik Heath",
-            "team": "WAS",
+            "team": "FA",
             "position": "WR",
             "positionRank": 151,
             "rank": 428,
@@ -47725,7 +47725,7 @@
           {
             "playerId": "fp-28079",
             "name": "Justin Joly",
-            "team": "FA",
+            "team": "TEN",
             "position": "TE",
             "positionRank": 112,
             "rank": 536,
