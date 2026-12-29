@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-28T14:53:45.702Z",
-  "sourceAsOf": "2026-12-14",
+  "generatedAt": "2026-12-29T14:01:19.372Z",
+  "sourceAsOf": "2026-12-21",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
-    "approve": 36.7,
-    "disapprove": 60.7,
+    "approve": 36.8,
+    "disapprove": 60.8,
     "net": -24
   },
   "approvalTrend": [
@@ -65,11 +65,64 @@
     },
     {
       "date": "2026-12-15",
-      "approve": 37,
+      "approve": 36.8,
       "disapprove": 60.8
     }
   ],
   "approvalPolls": [
+    {
+      "id": "appdonyou6372187e",
+      "pollster": "YouGov",
+      "sponsor": "The Economist",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-21",
+      "sampleSize": 1398,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 36,
+      "disapprove": 62,
+      "unsure": 2
+    },
+    {
+      "id": "appdonmor8af14b46",
+      "pollster": "Morning Consult",
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-20",
+      "sampleSize": 2209,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 42,
+      "disapprove": 56,
+      "unsure": 2
+    },
+    {
+      "id": "appdoname2a9b3741",
+      "pollster": "American Research Group",
+      "startDate": "2026-12-16",
+      "endDate": "2026-12-20",
+      "sampleSize": 1001,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 29,
+      "disapprove": 69,
+      "unsure": 2
+    },
+    {
+      "id": "appdonhig3f386de3",
+      "pollster": "High Point University Survey Research Center",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-18",
+      "sampleSize": 794,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 36,
+      "disapprove": 56,
+      "unsure": 8
+    },
     {
       "id": "appdonbead2938366",
       "pollster": "Beacon Research/Shaw & Co. Research",
@@ -418,61 +471,6 @@
       "approve": 34,
       "disapprove": 63,
       "unsure": 3
-    },
-    {
-      "id": "appdonrmgbb354cbc",
-      "pollster": "RMG Research",
-      "sponsor": "Napolitan Institute",
-      "startDate": "2026-11-09",
-      "endDate": "2026-11-16",
-      "sampleSize": 2000,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 39,
-      "disapprove": 58,
-      "unsure": 3
-    },
-    {
-      "id": "appdoneme80339688",
-      "pollster": "Emerson College",
-      "startDate": "2026-11-14",
-      "endDate": "2026-11-16",
-      "sampleSize": 1000,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 37.3,
-      "disapprove": 54.1,
-      "unsure": 8.6
-    },
-    {
-      "id": "appdonyou6913201b",
-      "pollster": "YouGov",
-      "sponsor": "The Economist",
-      "startDate": "2026-11-13",
-      "endDate": "2026-11-16",
-      "sampleSize": 1628,
-      "sampleType": "A",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 35,
-      "disapprove": 61,
-      "unsure": 4
-    },
-    {
-      "id": "appdonips45a4215e",
-      "pollster": "Ipsos",
-      "sponsor": "Reuters",
-      "startDate": "2026-11-13",
-      "endDate": "2026-11-16",
-      "sampleSize": 1521,
-      "sampleType": "A",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 32,
-      "disapprove": 66,
-      "unsure": 2
     }
   ],
   "genericBallotAvg": {
