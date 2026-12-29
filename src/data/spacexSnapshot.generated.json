@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:12:49.506Z",
+  "generatedAt": "2026-12-29T03:47:43.087Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "133",
+        "value": "136",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-28T20:12:47.512Z"
+    "generatedAt": "2026-12-29T03:47:40.580Z"
   },
   "upcomingLaunches": [
     {
@@ -363,7 +363,7 @@
       "flightNumber": null,
       "upcoming": true,
       "success": null,
-      "details": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface. This mission also includes a rideshare possibility due to available excess capacity on the launch vehicle.",
+      "details": "This is the third mission to the Moon for Intuitive Machines with its Nova-C lunar lander. It is to deliver 130 kg of payloads to the lunar surface.\r\n\r\nThe launch will also carry Altus-1, Intuitive Machines' first lunar data‑relay satellite designed to relay data between Earth and landers on the Moon's surface. It will also carry 3 NASA payloads.",
       "dateUtc": "2027-03-31T00:00:00Z",
       "datePrecision": "quarter",
       "tbd": true,
@@ -2814,6 +2814,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-28T20:12:49.211Z"
+    "generatedAt": "2026-12-29T03:47:42.771Z"
   }
 }
