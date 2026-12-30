@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T22:44:49.333Z",
+  "generatedAt": "2026-12-30T22:48:49.026Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T22:44:49.969Z",
+        "accessedAt": "2026-12-30T22:48:49.667Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -3826,7 +3826,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 425,
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-29T22:44:50.371Z",
+        "accessedAt": "2026-12-30T22:48:50.337Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -8783,7 +8783,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 380,
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T22:44:50.730Z",
+        "accessedAt": "2026-12-30T22:48:51.022Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -14037,7 +14037,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 368,
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T22:44:51.549Z",
+        "accessedAt": "2026-12-30T22:48:51.933Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -19536,7 +19536,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 383,
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-29T22:44:51.945Z",
+        "accessedAt": "2026-12-30T22:48:52.809Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -25033,7 +25033,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 398,
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T22:44:52.337Z",
+        "accessedAt": "2026-12-30T22:48:53.394Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -30062,7 +30062,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 361,
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-29T22:44:52.681Z",
+        "accessedAt": "2026-12-30T22:48:54.193Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -35903,7 +35903,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 414,
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-29T22:44:53.023Z",
+        "accessedAt": "2026-12-30T22:48:55.119Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -41202,7 +41202,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 407,
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-29T22:44:54.103Z",
+        "accessedAt": "2026-12-30T22:48:55.742Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -46303,7 +46303,7 @@
           {
             "playerId": "fp-22921",
             "name": "Jerome Ford",
-            "team": "ARI",
+            "team": "FA",
             "position": "RB",
             "positionRank": 129,
             "rank": 378,
