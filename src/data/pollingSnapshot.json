@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T14:01:19.372Z",
-  "sourceAsOf": "2026-12-21",
+  "generatedAt": "2026-12-30T13:13:08.035Z",
+  "sourceAsOf": "2026-12-27",
   "sourceLabel": "VoteHub Polling API, CC BY 4.0",
   "approvalAvg": {
-    "approve": 36.8,
-    "disapprove": 60.8,
-    "net": -24
+    "approve": 36.9,
+    "disapprove": 60.5,
+    "net": -23.6
   },
   "approvalTrend": [
     {
@@ -71,6 +71,19 @@
   ],
   "approvalPolls": [
     {
+      "id": "appdonmor89e1a5bb",
+      "pollster": "Morning Consult",
+      "startDate": "2026-12-25",
+      "endDate": "2026-12-27",
+      "sampleSize": 2201,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 40,
+      "disapprove": 57,
+      "unsure": 3
+    },
+    {
       "id": "appdonyou6372187e",
       "pollster": "YouGov",
       "sponsor": "The Economist",
@@ -122,6 +135,20 @@
       "approve": 36,
       "disapprove": 56,
       "unsure": 8
+    },
+    {
+      "id": "appdonfab2116f47b",
+      "pollster": "Fabrizio Ward/Impact Research",
+      "sponsor": "AARP",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-15",
+      "sampleSize": 1000,
+      "sampleType": "RV",
+      "moe": null,
+      "methodology": "unknown",
+      "approve": 33,
+      "disapprove": 64,
+      "unsure": 3
     },
     {
       "id": "appdonbead2938366",
@@ -443,33 +470,6 @@
       "methodology": "unknown",
       "approve": 40,
       "disapprove": 57,
-      "unsure": 3
-    },
-    {
-      "id": "appdoname6dda3669",
-      "pollster": "American Research Group",
-      "startDate": "2026-11-16",
-      "endDate": "2026-11-21",
-      "sampleSize": 1001,
-      "sampleType": "RV",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 30,
-      "disapprove": 70,
-      "unsure": 0
-    },
-    {
-      "id": "appdonyou2a1bbff1",
-      "pollster": "YouGov",
-      "sponsor": "Winthrop University Center for Public Opinion & Policy Research",
-      "startDate": "2026-11-11",
-      "endDate": "2026-11-16",
-      "sampleSize": 1500,
-      "sampleType": "A",
-      "moe": null,
-      "methodology": "unknown",
-      "approve": 34,
-      "disapprove": 63,
       "unsure": 3
     }
   ],
