@@ -1,58 +1,58 @@
 {
-  "generatedAt": "2026-12-29T17:26:36.806Z",
+  "generatedAt": "2026-12-30T01:58:55.977Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-30T01:28:11Z",
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2027-01-02T17:38:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       }
     },
     "nextLaunch": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-30T01:28:11Z",
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2027-01-02T17:38:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       }
     },
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "136",
+        "value": "137",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,40 +111,13 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-29T17:26:34.518Z"
+    "generatedAt": "2026-12-30T01:58:54.755Z"
   },
   "upcomingLaunches": [
     {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
-      "flightNumber": 761,
-      "upcoming": true,
-      "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-30T01:28:11Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      }
-    },
-    {
       "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
       "name": "Starlink Group 15-19",
-      "flightNumber": 762,
+      "flightNumber": 761,
       "upcoming": true,
       "success": null,
       "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
@@ -169,6 +142,60 @@
       }
     },
     {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "USSF-494",
+      "flightNumber": 762,
+      "upcoming": true,
+      "success": null,
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2027-01-04T00:11:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+        "article": "https://www.spacex.com/launches/ussf494",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "presskit": null
+      }
+    },
+    {
+      "id": "cde8d0ac-6b26-4da7-8c96-58666b0ab26d",
+      "name": "NROL-159",
+      "flightNumber": 762,
+      "upcoming": true,
+      "success": null,
+      "details": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
+      "dateUtc": "2027-01-12T18:20:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2LPVyKPjVJqlvv",
+        "article": "https://www.spacex.com/launches/nrol159",
+        "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
+        "presskit": null
+      }
+    },
+    {
       "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
       "name": "NROL-195",
       "flightNumber": null,
@@ -182,7 +209,7 @@
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/4b68ceb67c83d734.png",
+      "patchImage": null,
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
       "payloadCount": null,
       "coreCount": 1,
@@ -715,33 +742,6 @@
       "upcoming": true,
       "success": null,
       "details": "Tranche 1 Tracking Layer A is one of five missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Tracking Layer constellation, which will provide global indications, warning, tracking, and targeting of advanced missile threats, including hypersonic missile systems.",
-      "dateUtc": "2027-06-30T00:00:00Z",
-      "datePrecision": "half",
-      "tbd": true,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": false,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": null,
-        "article": null,
-        "wikipedia": "https://en.wikipedia.org/wiki/Space_Development_Agency",
-        "presskit": null
-      }
-    },
-    {
-      "id": "4541ce85-0e38-42ac-a9a0-20474bb5f2cd",
-      "name": "SDA Tranche 1 Transport Layer D",
-      "flightNumber": null,
-      "upcoming": true,
-      "success": null,
-      "details": "Tranche 1 Transport Layer D is one of six missions by the United States Space Force Space Development Agency (SDA) for the Proliferated Warfighter Space Architecture (PWSA) Tranche 1 Transport Layer constellation, which will provide assured, resilient, low-latency military data and connectivity worldwide to the full range of warfighter platforms from Low Earth Orbit satellites.\r\n\r\nThe constellation will be interconnected with Optical Inter-Satellite Links (OISLs) which have significantly increased performance over existing radio frequency crosslinks. It is expected to operate over Ka band, have stereo coverage and be dynamically networked for simpler hand-offs, greater bandwidth and fault tolerance.",
       "dateUtc": "2027-06-30T00:00:00Z",
       "datePrecision": "half",
       "tbd": true,
@@ -1414,30 +1414,30 @@
     }
   ],
   "launchDetails": {
-    "0825dab9-0f0f-4855-818e-3e88038d5799": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+    "935c53f8-218c-425f-9644-6d083e9aa2fc": {
+      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
+      "name": "Starlink Group 15-19",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2026-12-30T01:28:11Z",
+      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
+      "dateUtc": "2027-01-02T17:38:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
+      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
+      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
+      "payloadCount": 27,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
+        "article": "https://www.spacex.com/launches/sl-15-19",
+        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
         "presskit": null
       },
       "staticFireDateUtc": null,
@@ -1460,7 +1460,7 @@
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
           "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
+          "/data/spacex/images/b317ff9ea04bd623.png"
         ]
       },
       "launchpad": {
@@ -1477,11 +1477,11 @@
       "crew": [],
       "payloads": [
         {
-          "id": "7933",
-          "name": "USSF-494",
-          "type": "Government/Top Secret",
+          "id": "7920",
+          "name": "Starlink Group 15-19",
+          "type": "Communications",
           "customers": [
-            "United States Space Force"
+            "SpaceX"
           ],
           "manufacturers": [
             "SpaceX"
@@ -1498,9 +1498,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "199",
-          "serial": "B1097",
-          "flight": 16,
+          "id": "125",
+          "serial": "B1082",
+          "flight": 28,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -1551,7 +1551,7 @@
           "event": "Liftoff"
         },
         {
-          "label": "T+1:07",
+          "label": "T+1:08",
           "event": "Max-Q"
         },
         {
@@ -1559,7 +1559,7 @@
           "event": "MECO"
         },
         {
-          "label": "T+2:30",
+          "label": "T+2:34",
           "event": "Stage 2 Separation"
         },
         {
@@ -1585,6 +1585,22 @@
         {
           "label": "T+8:23",
           "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:39",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+53:01",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+53:03",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+1:01:53",
+          "event": "Starlink Deployment"
         }
       ]
     },
@@ -2004,30 +2020,30 @@
         }
       ]
     },
-    "935c53f8-218c-425f-9644-6d083e9aa2fc": {
-      "id": "935c53f8-218c-425f-9644-6d083e9aa2fc",
-      "name": "Starlink Group 15-19",
+    "0825dab9-0f0f-4855-818e-3e88038d5799": {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "USSF-494",
       "flightNumber": 762,
       "upcoming": true,
       "success": null,
-      "details": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system.",
-      "dateUtc": "2027-01-02T17:38:00Z",
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2027-01-04T00:11:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
       "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": "/data/spacex/images/1927035cad14a77c.png",
-      "vehicleImage": "/data/spacex/images/b317ff9ea04bd623.png",
-      "payloadCount": 27,
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2LPlgaVYRjNkQa",
-        "article": "https://www.spacex.com/launches/sl-15-19",
-        "wikipedia": "https://en.wikipedia.org/wiki/Starlink",
+        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+        "article": "https://www.spacex.com/launches/ussf494",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       },
       "staticFireDateUtc": null,
@@ -2050,7 +2066,7 @@
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
           "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/b317ff9ea04bd623.png"
+          "/data/spacex/images/11492e0a09c1640e.jpg"
         ]
       },
       "launchpad": {
@@ -2067,11 +2083,11 @@
       "crew": [],
       "payloads": [
         {
-          "id": "7920",
-          "name": "Starlink Group 15-19",
-          "type": "Communications",
+          "id": "7933",
+          "name": "USSF-494",
+          "type": "Government/Top Secret",
           "customers": [
-            "SpaceX"
+            "United States Space Force"
           ],
           "manufacturers": [
             "SpaceX"
@@ -2088,9 +2104,9 @@
       "capsules": [],
       "cores": [
         {
-          "id": "125",
-          "serial": "B1082",
-          "flight": 28,
+          "id": "199",
+          "serial": "B1097",
+          "flight": 16,
           "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
@@ -2141,7 +2157,7 @@
           "event": "Liftoff"
         },
         {
-          "label": "T+1:08",
+          "label": "T+1:07",
           "event": "Max-Q"
         },
         {
@@ -2149,7 +2165,7 @@
           "event": "MECO"
         },
         {
-          "label": "T+2:34",
+          "label": "T+2:30",
           "event": "Stage 2 Separation"
         },
         {
@@ -2175,35 +2191,19 @@
         {
           "label": "T+8:23",
           "event": "Stage 1 Landing"
-        },
-        {
-          "label": "T+8:39",
-          "event": "SECO-1"
-        },
-        {
-          "label": "T+53:01",
-          "event": "SES-2"
-        },
-        {
-          "label": "T+53:03",
-          "event": "SECO-2"
-        },
-        {
-          "label": "T+1:01:53",
-          "event": "Starlink Deployment"
         }
       ]
     },
-    "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49": {
-      "id": "56ca6058-7ccc-4ec0-b1b0-fb49f3bfee49",
-      "name": "NROL-195",
-      "flightNumber": null,
+    "cde8d0ac-6b26-4da7-8c96-58666b0ab26d": {
+      "id": "cde8d0ac-6b26-4da7-8c96-58666b0ab26d",
+      "name": "NROL-159",
+      "flightNumber": 762,
       "upcoming": true,
       "success": null,
       "details": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities.",
-      "dateUtc": "2027-01-31T00:00:00Z",
-      "datePrecision": "month",
-      "tbd": true,
+      "dateUtc": "2027-01-12T18:20:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
       "launchpadName": "Space Launch Complex 4E",
@@ -2212,16 +2212,16 @@
       "vehicleImage": "/data/spacex/images/d82eada65c0c22d6.jpg",
       "payloadCount": null,
       "coreCount": 1,
-      "hasExactTime": false,
+      "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": null,
+        "webcast": "https://x.com/i/broadcasts/2LPVyKPjVJqlvv",
+        "article": "https://www.spacex.com/launches/nrol159",
         "wikipedia": "https://en.wikipedia.org/wiki/National_Reconnaissance_Office",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 0,
+      "window": 1800,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -2257,8 +2257,8 @@
       "crew": [],
       "payloads": [
         {
-          "id": "7882",
-          "name": "NROL-195",
+          "id": "7974",
+          "name": "NROL-159",
           "type": "Government/Top Secret",
           "customers": [
             "National Reconnaissance Office"
@@ -2278,10 +2278,10 @@
       "capsules": [],
       "cores": [
         {
-          "id": "106",
-          "serial": "Unknown F9",
-          "flight": null,
-          "reused": null,
+          "id": "153",
+          "serial": "B1088",
+          "flight": 22,
+          "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Return to Launch Site",
@@ -2289,7 +2289,92 @@
           "landpadLocation": "Vandenberg SFB, CA, USA"
         }
       ],
-      "timeline": []
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:02",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:11",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:15",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:23",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:28",
+          "event": "Booster Boostback Burn Startup"
+        },
+        {
+          "label": "T+3:01",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+3:22",
+          "event": "Booster Boostback Burn Shutdown"
+        },
+        {
+          "label": "T+5:58",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:12",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:10",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+7:25",
+          "event": "Stage 1 Landing"
+        }
+      ]
     },
     "82873f6f-dc68-46bd-a3cb-456a3871ed27": {
       "id": "82873f6f-dc68-46bd-a3cb-456a3871ed27",
@@ -2814,6 +2899,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-29T17:26:36.500Z"
+    "generatedAt": "2026-12-30T01:58:55.687Z"
   }
 }
