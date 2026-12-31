@@ -1,10 +1,10 @@
 {
   "symbol": "CRWD",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.0357,
-      "ttmPe": 7272.83,
-      "marketCap": 265831115800,
-      "psRatio": 49.26,
-      "pbRatio": 52.11,
-      "pegRatio": 67.81
+      "ttmPe": 7370.59,
+      "marketCap": 269404334850,
+      "psRatio": 49.93,
+      "pbRatio": 52.81,
+      "pegRatio": 68.72
     },
     "profitability": {
       "roe": 0.11,
@@ -6028,25 +6028,17 @@
       ]
     },
     "wacc": {
-      "wacc": 14.31,
-      "costOfEquity": 14.35,
+      "wacc": 13.930000000000001,
+      "costOfEquity": 13.969999999999999,
       "costOfDebt": 0.74,
       "taxRate": 40,
-      "beta": 1.1896,
-      "marketCap": 265831115800
+      "beta": 1.1407,
+      "marketCap": 269404334850
     },
     "beta": {
-      "beta5y": 1.1896
+      "beta5y": 1.1407
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 119.25,
-        "high": 120.5387,
-        "low": 118.7875,
-        "close": 120.2975,
-        "volume": 4602800
-      },
       {
         "date": "2025-12-29",
         "open": 119.5738,
@@ -8053,7 +8045,15 @@
         "high": 259.69,
         "low": 252.73,
         "close": 259.28,
-        "volume": 4845900
+        "volume": 4863300
+      },
+      {
+        "date": "2026-12-29",
+        "open": 263.915,
+        "high": 266.9,
+        "low": 260.42,
+        "close": 263.13,
+        "volume": 6293300
       }
     ],
     "news": [
@@ -8114,19 +8114,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "afdc966c-3c94-3ea3-9b6e-e5fa8d70f65f",
-        "title": "1 S&P 500 Stock on Our Buy List and 2 to Brush Off",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-26",
-        "link": "https://finance.yahoo.com/news/1-p-500-stock-buy-043515117.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "ef528610-24d6-3366-b150-fe969e479439",
         "title": "3 Top Cybersecurity Stocks to Buy in May",
         "publisher": "Motley Fool",
         "reportDate": "2025-05-26",
         "link": "https://finance.yahoo.com/m/ef528610-24d6-3366-b150-fe969e479439/3-top-cybersecurity-stocks-to.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "afdc966c-3c94-3ea3-9b6e-e5fa8d70f65f",
+        "title": "1 S&P 500 Stock on Our Buy List and 2 to Brush Off",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-26",
+        "link": "https://finance.yahoo.com/news/1-p-500-stock-buy-043515117.html",
         "type": "STORY"
       },
       {
@@ -8196,18 +8196,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 7272.83,
-        "industryAvg": 30.59
+        "value": 7370.59,
+        "industryAvg": 30.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 49.26,
-        "industryAvg": 7.1
+        "value": 49.93,
+        "industryAvg": 7.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 52.11,
-        "industryAvg": 7.66
+        "value": 52.81,
+        "industryAvg": 7.8
       },
       {
         "metric": "ROE",

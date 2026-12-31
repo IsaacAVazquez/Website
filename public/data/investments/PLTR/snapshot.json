@@ -1,10 +1,10 @@
 {
   "symbol": "PLTR",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.4267,
-      "ttmPe": 145.9,
-      "marketCap": 501489288480,
-      "psRatio": 68.81,
-      "pbRatio": 44.66,
+      "ttmPe": 146.16,
+      "marketCap": 502380675090,
+      "psRatio": 68.93,
+      "pbRatio": 44.74,
       "pegRatio": 1.07
     },
     "profitability": {
@@ -5301,25 +5301,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.310000000000002,
-      "costOfEquity": 18.32,
+      "wacc": 17.37,
+      "costOfEquity": 17.380000000000003,
       "costOfDebt": 0.06,
       "taxRate": 9,
-      "beta": 1.6964,
-      "marketCap": 501489288480
+      "beta": 1.5779,
+      "marketCap": 502380675090
     },
     "beta": {
-      "beta5y": 1.6964
+      "beta5y": 1.5779
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 195.015,
-        "high": 196.35,
-        "low": 188.62,
-        "close": 188.71,
-        "volume": 26262000
-      },
       {
         "date": "2025-12-29",
         "open": 186.85,
@@ -7326,7 +7318,15 @@
         "high": 207.65,
         "low": 203.05,
         "close": 206.82,
-        "volume": 13009000
+        "volume": 13038200
+      },
+      {
+        "date": "2026-12-29",
+        "open": 207,
+        "high": 209.923,
+        "low": 206.84,
+        "close": 208.53,
+        "volume": 11368100
       }
     ],
     "news": [
@@ -7395,20 +7395,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
-        "title": "Nebius Group Stock Earns 84 RS Rating",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5f3936c2-86dc-3310-a7c4-553590e3dde3",
         "title": "Palantir declines, Lemonade lifts guidance, Celsius Q1 miss",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/video/palantir-declines-lemonade-lifts-guidance-151158298.html",
         "type": "VIDEO"
+      },
+      {
+        "uuid": "da78ab04-9824-38ae-919d-0f45264f5e66",
+        "title": "Nebius Group Stock Earns 84 RS Rating",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/m/da78ab04-9824-38ae-919d-0f45264f5e66/nebius-group-stock-earns-84.html",
+        "type": "STORY"
       }
     ],
     "officers": [
@@ -7479,18 +7479,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 145.9,
-        "industryAvg": 30.59
+        "value": 146.16,
+        "industryAvg": 30.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 68.81,
-        "industryAvg": 7.1
+        "value": 68.93,
+        "industryAvg": 7.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.66,
-        "industryAvg": 7.66
+        "value": 44.74,
+        "industryAvg": 7.8
       },
       {
         "metric": "ROE",

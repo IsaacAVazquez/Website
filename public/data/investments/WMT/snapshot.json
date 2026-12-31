@@ -1,10 +1,10 @@
 {
   "symbol": "WMT",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.6132,
-      "ttmPe": 47.72,
+      "ttmPe": 47.68,
       "pegRatio": 2,
-      "marketCap": 990446820000,
-      "psRatio": 1.35,
-      "pbRatio": 10.08
+      "marketCap": 989652620000,
+      "psRatio": 1.34,
+      "pbRatio": 10.07
     },
     "profitability": {
       "roe": 6.61,
@@ -5465,25 +5465,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.37,
-      "costOfEquity": 8.97,
+      "wacc": 8.309999999999999,
+      "costOfEquity": 8.91,
       "costOfDebt": 0.36,
       "taxRate": 19,
-      "beta": 0.5015,
-      "marketCap": 990446820000
+      "beta": 0.4929,
+      "marketCap": 989652620000
     },
     "beta": {
-      "beta5y": 0.5015
+      "beta5y": 0.4929
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 111.72,
-        "high": 111.97,
-        "low": 111.36,
-        "close": 111.74,
-        "volume": 9003800
-      },
       {
         "date": "2025-12-29",
         "open": 111.59,
@@ -7490,7 +7482,15 @@
         "high": 125.61,
         "low": 124.12,
         "close": 124.33,
-        "volume": 18383800
+        "volume": 18398700
+      },
+      {
+        "date": "2026-12-29",
+        "open": 124.08,
+        "high": 124.64,
+        "low": 123.81,
+        "close": 124.61,
+        "volume": 11971700
       }
     ],
     "news": [
@@ -7527,19 +7527,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "cc9c84eb-0edf-300d-a59e-9b3e157e3bd3",
-        "title": "The Zacks Analyst Blog Highlights Walmart, Coca-Cola, HSBC and Friedman Industries",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-09",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-walmart-105900588.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1bbc894c-6864-3966-9b1b-1fbfb23a4223",
         "title": "Top Stock Reports for Walmart, Coca-Cola & HSBC",
         "publisher": "Zacks",
         "reportDate": "2025-04-09",
         "link": "https://finance.yahoo.com/news/top-stock-reports-walmart-coca-203100481.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cc9c84eb-0edf-300d-a59e-9b3e157e3bd3",
+        "title": "The Zacks Analyst Blog Highlights Walmart, Coca-Cola, HSBC and Friedman Industries",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-09",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-walmart-105900588.html",
         "type": "STORY"
       },
       {
@@ -7641,18 +7641,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.72,
-        "industryAvg": 40.08
+        "value": 47.68,
+        "industryAvg": 40.39
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.35,
-        "industryAvg": 1.35
+        "value": 1.34,
+        "industryAvg": 1.33
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.08,
-        "industryAvg": 9.64
+        "value": 10.07,
+        "industryAvg": 9.63
       },
       {
         "metric": "ROE",

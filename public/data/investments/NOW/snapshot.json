@@ -1,10 +1,10 @@
 {
   "symbol": "NOW",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 1.3877,
-      "ttmPe": 57.84,
-      "marketCap": 83303218339.74,
+      "ttmPe": 57.83,
+      "marketCap": 83292839169.75,
       "psRatio": 5.4,
       "pbRatio": 6.36,
       "pegRatio": 22.53
@@ -5623,25 +5623,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.89,
-      "costOfEquity": 13.020000000000001,
+      "wacc": 11.799999999999999,
+      "costOfEquity": 12.920000000000002,
       "costOfDebt": 0.96,
       "taxRate": 25,
-      "beta": 1.0195,
-      "marketCap": 83303218339.74
+      "beta": 1.0063,
+      "marketCap": 83292839169.75
     },
     "beta": {
-      "beta5y": 1.0195
+      "beta5y": 1.0063
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 152.5,
-        "high": 154.48,
-        "low": 152.21,
-        "close": 153.89,
-        "volume": 5450500
-      },
       {
         "date": "2025-12-29",
         "open": 153.07,
@@ -7648,7 +7640,15 @@
         "high": 80.09,
         "low": 78.6,
         "close": 79.62,
-        "volume": 10959800
+        "volume": 10978200
+      },
+      {
+        "date": "2026-12-29",
+        "open": 80.01,
+        "high": 80.87,
+        "low": 79.27,
+        "close": 80.25,
+        "volume": 12537800
       }
     ],
     "news": [
@@ -7669,19 +7669,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
-        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-22",
-        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e3daf31a-2695-3357-ba2d-3bfe949cf310",
         "title": "The Zacks Analyst Blog Highlights Visa, ServiceNow, The Progressive, The Monarch Cement and Precipio",
         "publisher": "Zacks",
         "reportDate": "2025-04-22",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-125900502.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3d018e47-3ca3-3120-a73e-e863c577b5fe",
+        "title": "Top Research Reports for Visa, ServiceNow & Progressive",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-22",
+        "link": "https://finance.yahoo.com/news/top-research-reports-visa-servicenow-204900265.html",
         "type": "STORY"
       },
       {
@@ -7796,18 +7796,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 57.84,
-        "industryAvg": 25.95
+        "value": 57.83,
+        "industryAvg": 25.91
       },
       {
         "metric": "P/S Ratio",
         "value": 5.4,
-        "industryAvg": 4.46
+        "industryAvg": 4.44
       },
       {
         "metric": "P/B Ratio",
         "value": 6.36,
-        "industryAvg": 4.62
+        "industryAvg": 4.73
       },
       {
         "metric": "ROE",

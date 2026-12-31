@@ -1,10 +1,10 @@
 {
   "symbol": "ADBE",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "info"
@@ -43,10 +43,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.4743,
-      "ttmPe": 15.53,
-      "marketCap": 81836300000,
-      "psRatio": 3.15,
-      "pbRatio": 6.96,
+      "ttmPe": 15.21,
+      "marketCap": 80158910000,
+      "psRatio": 3.09,
+      "pbRatio": 6.81,
       "pegRatio": 1.24
     },
     "profitability": {
@@ -6063,25 +6063,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.14,
-      "costOfEquity": 16.33,
+      "wacc": 15.290000000000001,
+      "costOfEquity": 16.520000000000003,
       "costOfDebt": 0.98,
       "taxRate": 22,
-      "beta": 1.4423,
-      "marketCap": 81836300000
+      "beta": 1.4679,
+      "marketCap": 80158910000
     },
     "beta": {
-      "beta5y": 1.4423
+      "beta5y": 1.4679
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 352.5,
-        "high": 356.23,
-        "low": 352.28,
-        "close": 353.8,
-        "volume": 1455100
-      },
       {
         "date": "2025-12-29",
         "open": 353.37,
@@ -8089,6 +8081,14 @@
         "low": 206.25,
         "close": 207.25,
         "volume": 2834800
+      },
+      {
+        "date": "2026-12-29",
+        "open": 207.19,
+        "high": 208.03,
+        "low": 203.19,
+        "close": 205.01,
+        "volume": 3097400
       }
     ],
     "news": [
@@ -8141,14 +8141,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "59b99a57-d7ad-34d0-856d-87429aba674f",
-        "title": "3 Tech Stocks You Can Buy and Hold for the Next Decade",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-30",
-        "link": "https://finance.yahoo.com/m/59b99a57-d7ad-34d0-856d-87429aba674f/3-tech-stocks-you-can-buy-and.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b77d1727-4d59-3130-983d-a06105fa7081",
         "title": "Should You Invest in Adobe (ADBE) Based on Bullish Wall Street Views?",
         "publisher": "Zacks",
@@ -8165,11 +8157,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
-        "title": "5 Brilliant Stocks to Buy in June",
+        "uuid": "59b99a57-d7ad-34d0-856d-87429aba674f",
+        "title": "3 Tech Stocks You Can Buy and Hold for the Next Decade",
         "publisher": "Motley Fool",
+        "reportDate": "2025-05-30",
+        "link": "https://finance.yahoo.com/m/59b99a57-d7ad-34d0-856d-87429aba674f/3-tech-stocks-you-can-buy-and.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "99b5f820-1ff1-32d4-a77d-7c54708c0fc8",
+        "title": "Why The 39% Return On Capital At Adobe (NASDAQ:ADBE) Should Have Your Attention",
+        "publisher": "Simply Wall St.",
         "reportDate": "2025-06-01",
-        "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
+        "link": "https://finance.yahoo.com/news/why-39-return-capital-adobe-130012134.html",
         "type": "STORY"
       }
     ],
@@ -8235,18 +8235,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.53,
-        "industryAvg": 25.95
+        "value": 15.21,
+        "industryAvg": 25.91
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.15,
-        "industryAvg": 4.46
+        "value": 3.09,
+        "industryAvg": 4.44
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.96,
-        "industryAvg": 4.62
+        "value": 6.81,
+        "industryAvg": 4.73
       },
       {
         "metric": "ROE",

@@ -1,10 +1,10 @@
 {
   "symbol": "USB",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "industry"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1397,
-      "ttmPe": 10.42,
-      "marketCap": 83446480000,
-      "psRatio": 2.76,
-      "pbRatio": 1.26,
-      "pegRatio": 0.99
+      "ttmPe": 10.37,
+      "marketCap": 83072560000,
+      "psRatio": 2.75,
+      "pbRatio": 1.25,
+      "pegRatio": 0.98
     },
     "profitability": {
       "roe": 3.1300000000000003,
@@ -5833,25 +5833,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.63,
-      "costOfEquity": 13.05,
+      "wacc": 8.85,
+      "costOfEquity": 13.489999999999998,
       "costOfDebt": 4.53,
       "taxRate": 21,
-      "beta": 1.0232,
-      "marketCap": 83446480000
+      "beta": 1.0789,
+      "marketCap": 83072560000
     },
     "beta": {
-      "beta5y": 1.0232
+      "beta5y": 1.0789
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 54.95,
-        "high": 55.04,
-        "low": 54.63,
-        "close": 54.99,
-        "volume": 3905300
-      },
       {
         "date": "2025-12-29",
         "open": 54.98,
@@ -7859,6 +7851,14 @@
         "low": 53.26,
         "close": 53.47,
         "volume": 5205000
+      },
+      {
+        "date": "2026-12-29",
+        "open": 53.5,
+        "high": 53.63,
+        "low": 53.26,
+        "close": 53.32,
+        "volume": 5286800
       }
     ],
     "news": [

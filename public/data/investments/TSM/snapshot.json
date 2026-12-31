@@ -1,10 +1,10 @@
 {
   "symbol": "TSM",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5375,
-      "ttmPe": 22.4,
-      "marketCap": 1805463464140,
-      "psRatio": 11.64,
-      "pbRatio": 8.22,
-      "pegRatio": 0.39
+      "ttmPe": 22.05,
+      "marketCap": 1776834127660,
+      "psRatio": 11.45,
+      "pbRatio": 8.09,
+      "pegRatio": 0.38
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -7175,25 +7175,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.17,
-      "costOfEquity": 16.46,
+      "wacc": 16.520000000000003,
+      "costOfEquity": 16.830000000000002,
       "costOfDebt": 0.3,
       "taxRate": 16,
-      "beta": 1.4588,
-      "marketCap": 1805463464140
+      "beta": 1.5082,
+      "marketCap": 1776834127660
     },
     "beta": {
-      "beta5y": 1.4588
+      "beta5y": 1.5082
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 299.9,
-        "high": 303.38,
-        "low": 298.52,
-        "close": 302.84,
-        "volume": 5125900
-      },
       {
         "date": "2025-12-29",
         "open": 301.78,
@@ -9200,7 +9192,15 @@
         "high": 349.21,
         "low": 341.39,
         "close": 348.03,
-        "volume": 8292200
+        "volume": 8317600
+      },
+      {
+        "date": "2026-12-29",
+        "open": 346.5,
+        "high": 347.7,
+        "low": 342.37,
+        "close": 342.59,
+        "volume": 8040200
       }
     ],
     "news": [
@@ -9261,19 +9261,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "5104baf1-a7b2-3c68-af66-0a502166bcb2",
-        "title": "TSMC Stock Maintains High-Conviction AI Play Status With $220 Price Target",
-        "publisher": "TipRanks",
-        "reportDate": "2025-06-01",
-        "link": "https://finance.yahoo.com/news/tsmc-stock-maintains-high-conviction-183500555.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "55c8b36c-2510-38f3-854f-062fb0af6334",
         "title": "5 Brilliant Stocks to Buy in June",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-01",
         "link": "https://finance.yahoo.com/m/55c8b36c-2510-38f3-854f-062fb0af6334/5-brilliant-stocks-to-buy-in.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "5104baf1-a7b2-3c68-af66-0a502166bcb2",
+        "title": "TSMC Stock Maintains High-Conviction AI Play Status With $220 Price Target",
+        "publisher": "TipRanks",
+        "reportDate": "2025-06-01",
+        "link": "https://finance.yahoo.com/news/tsmc-stock-maintains-high-conviction-183500555.html",
         "type": "STORY"
       },
       {
@@ -9332,18 +9332,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.4,
-        "industryAvg": 18.42
+        "value": 22.05,
+        "industryAvg": 18.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 11.64,
-        "industryAvg": 9.01
+        "value": 11.45,
+        "industryAvg": 9.04
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.22,
-        "industryAvg": 8.17
+        "value": 8.09,
+        "industryAvg": 8.11
       },
       {
         "metric": "ROE",

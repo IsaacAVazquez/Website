@@ -1,10 +1,10 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 38.52,
-      "marketCap": 5023365968530,
-      "psRatio": 10.49,
-      "pbRatio": 44.81,
-      "pegRatio": 2.83
+      "ttmPe": 38.26,
+      "marketCap": 4990377740600,
+      "psRatio": 10.42,
+      "pbRatio": 44.52,
+      "pegRatio": 2.82
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,25 +5486,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.04,
-      "costOfEquity": 13.309999999999999,
+      "wacc": 13.19,
+      "costOfEquity": 13.469999999999999,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0558,
-      "marketCap": 5023365968530
+      "beta": 1.0767,
+      "marketCap": 4990377740600
     },
     "beta": {
-      "beta5y": 1.0558
+      "beta5y": 1.0767
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 274.16,
-        "high": 275.37,
-        "low": 272.86,
-        "close": 273.4,
-        "volume": 21521800
-      },
       {
         "date": "2025-12-29",
         "open": 272.69,
@@ -7511,7 +7503,15 @@
         "high": 347.99,
         "low": 342.7,
         "close": 343.76,
-        "volume": 22979000
+        "volume": 22996200
+      },
+      {
+        "date": "2026-12-29",
+        "open": 344.31,
+        "high": 345.18,
+        "low": 341.63,
+        "close": 343.4,
+        "volume": 20664300
       }
     ],
     "news": [
@@ -7588,11 +7588,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "6e50f65f-5aca-390e-8e7f-f69216aa062f",
-        "title": "Apple upgraded, Wayfair downgraded: Wall Street's top analyst calls",
-        "publisher": "The Fly",
+        "uuid": "14994a53-0cf2-37e2-adcc-a14ff49a9edd",
+        "title": "Top Premarket Gainers",
+        "publisher": "MT Newswires",
         "reportDate": "2025-04-14",
-        "link": "https://finance.yahoo.com/news/apple-upgraded-wayfair-downgraded-wall-134329732.html",
+        "link": "https://finance.yahoo.com/news/top-premarket-gainers-124855383.html",
         "type": "STORY"
       }
     ],
@@ -7662,18 +7662,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.52,
-        "industryAvg": 38
+        "value": 38.26,
+        "industryAvg": 37.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.49,
-        "industryAvg": 8.02
+        "value": 10.42,
+        "industryAvg": 7.97
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.81,
-        "industryAvg": 23.06
+        "value": 44.52,
+        "industryAvg": 22.91
       },
       {
         "metric": "ROE",

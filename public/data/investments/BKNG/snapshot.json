@@ -1,10 +1,10 @@
 {
   "symbol": "BKNG",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 9.2735,
-      "ttmPe": 16.5,
-      "marketCap": 114138000000,
-      "psRatio": 4.06,
-      "pbRatio": -10.97,
-      "pegRatio": 2.4
+      "ttmPe": 16.09,
+      "marketCap": 111295740000,
+      "psRatio": 3.96,
+      "pbRatio": -10.69,
+      "pegRatio": 2.34
     },
     "profitability": {
       "roe": -25.64,
@@ -5747,25 +5747,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.76,
-      "costOfEquity": 13.66,
+      "wacc": 11.99,
+      "costOfEquity": 13.99,
       "costOfDebt": 1.51,
       "taxRate": 21,
-      "beta": 1.1006,
-      "marketCap": 114138000000
+      "beta": 1.1439,
+      "marketCap": 111295740000
     },
     "beta": {
-      "beta5y": 1.1006
+      "beta5y": 1.1439
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 217.4512,
-        "high": 219.48,
-        "low": 216.6,
-        "close": 217.6056,
-        "volume": 1740000
-      },
       {
         "date": "2025-12-29",
         "open": 217.7356,
@@ -7773,6 +7765,14 @@
         "low": 150.25,
         "close": 151.58,
         "volume": 3552900
+      },
+      {
+        "date": "2026-12-29",
+        "open": 150.68,
+        "high": 151.5,
+        "low": 148.22,
+        "close": 149.19,
+        "volume": 3544500
       }
     ],
     "news": [
@@ -7833,6 +7833,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "7172e463-3278-3fa5-8bd0-83418a32168f",
+        "title": "Why Booking Holdings (BKNG) is a Top Growth Stock for the Long-Term",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/why-booking-holdings-bkng-top-134507660.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "f9d36917-6c20-368c-92bf-d17a00b1dd8c",
         "title": "KAYAK and Affirm expand exclusive partnership into Canada",
         "publisher": "Business Wire",
@@ -7846,14 +7854,6 @@
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/m/ff6c2457-0f15-3617-85ab-08dd2d4b0dcc/makemytrip-projected-to-have.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "7172e463-3278-3fa5-8bd0-83418a32168f",
-        "title": "Why Booking Holdings (BKNG) is a Top Growth Stock for the Long-Term",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/why-booking-holdings-bkng-top-134507660.html",
         "type": "STORY"
       }
     ],
@@ -7918,18 +7918,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.5,
-        "industryAvg": 16.73
+        "value": 16.09,
+        "industryAvg": 17.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.06,
-        "industryAvg": 3.33
+        "value": 3.96,
+        "industryAvg": 3.29
       },
       {
         "metric": "P/B Ratio",
-        "value": -10.97,
-        "industryAvg": 4.13
+        "value": -10.69,
+        "industryAvg": 5.08
       },
       {
         "metric": "ROE",

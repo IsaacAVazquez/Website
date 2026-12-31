@@ -1,10 +1,10 @@
 {
   "symbol": "INTU",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.5043,
-      "ttmPe": 16.25,
-      "marketCap": 75240949910,
-      "psRatio": 3.43,
-      "pbRatio": 4.13,
-      "pegRatio": 0.26
+      "ttmPe": 15.87,
+      "marketCap": 73505495350,
+      "psRatio": 3.35,
+      "pbRatio": 4.03,
+      "pegRatio": 0.25
     },
     "profitability": {
       "roe": 3.73,
@@ -6818,25 +6818,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.540000000000001,
-      "costOfEquity": 12.65,
+      "wacc": 11.24,
+      "costOfEquity": 12.35,
       "costOfDebt": 0.9299999999999999,
       "taxRate": 28.000000000000004,
-      "beta": 0.9723,
-      "marketCap": 75240949910
+      "beta": 0.9329,
+      "marketCap": 73505495350
     },
     "beta": {
-      "beta5y": 0.9723
+      "beta5y": 0.9329
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 674.34,
-        "high": 678.13,
-        "low": 673.23,
-        "close": 676.55,
-        "volume": 555000
-      },
       {
         "date": "2025-12-29",
         "open": 672.8,
@@ -8844,6 +8836,14 @@
         "low": 279.19,
         "close": 279.92,
         "volume": 2076100
+      },
+      {
+        "date": "2026-12-29",
+        "open": 281.64,
+        "high": 283.04,
+        "low": 274.54,
+        "close": 277.85,
+        "volume": 1929800
       }
     ],
     "news": [
@@ -8880,22 +8880,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "99a5b781-cc62-3939-ae81-f87ab95339fa",
-        "title": "Nuclear rally, Deckers Outdoor, Intuit gains: Trending Tickers",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/video/nuclear-rally-deckers-outdoor-intuit-195330148.html",
-        "type": "VIDEO"
-      },
-      {
-        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
-        "title": "Morning Movers: Apple slips following President Trump tariff threat",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-24",
-        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "c3246dd1-b5ee-35cf-a98e-0a19e0048374",
         "title": "Stocks to Watch: Apple, Booz Allen,  Constellation Energy, Intuit",
         "publisher": "The Wall Street Journal",
@@ -8909,6 +8893,22 @@
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-24",
         "link": "https://finance.yahoo.com/m/319684ea-ed04-3cd3-abf1-dde606bed5e9/a-nuclear-power-play-and.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "99a5b781-cc62-3939-ae81-f87ab95339fa",
+        "title": "Nuclear rally, Deckers Outdoor, Intuit gains: Trending Tickers",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/video/nuclear-rally-deckers-outdoor-intuit-195330148.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "22e9d305-bd7c-306e-820a-25234c2b03d9",
+        "title": "Morning Movers: Apple slips following President Trump tariff threat",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-24",
+        "link": "https://finance.yahoo.com/news/morning-movers-apple-slips-following-131522487.html",
         "type": "STORY"
       },
       {
@@ -8994,18 +8994,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.25,
-        "industryAvg": 25.95
+        "value": 15.87,
+        "industryAvg": 25.91
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.43,
-        "industryAvg": 4.46
+        "value": 3.35,
+        "industryAvg": 4.44
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.13,
-        "industryAvg": 4.62
+        "value": 4.03,
+        "industryAvg": 4.73
       },
       {
         "metric": "ROE",

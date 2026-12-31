@@ -1,10 +1,10 @@
 {
   "symbol": "CVS",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,9 +43,9 @@
     },
     "fundamentals": {
       "ttmEps": 8.6027,
-      "ttmPe": 9.35,
+      "ttmPe": 9.34,
       "pegRatio": 0.06,
-      "marketCap": 102950400000,
+      "marketCap": 102899200000,
       "psRatio": 0.24,
       "pbRatio": 1.28
     },
@@ -5798,25 +5798,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.71,
-      "costOfEquity": 9.34,
+      "wacc": 5.88,
+      "costOfEquity": 9.64,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 24,
-      "beta": 0.5487,
-      "marketCap": 102950400000
+      "beta": 0.5854,
+      "marketCap": 102899200000
     },
     "beta": {
-      "beta5y": 0.5487
+      "beta5y": 0.5854
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 79.02,
-        "high": 79.69,
-        "low": 79.02,
-        "close": 79.61,
-        "volume": 3236500
-      },
       {
         "date": "2025-12-29",
         "open": 79.63,
@@ -7824,23 +7816,31 @@
         "low": 79.72,
         "close": 79.99,
         "volume": 6482700
+      },
+      {
+        "date": "2026-12-29",
+        "open": 79.9,
+        "high": 80.92,
+        "low": 79.68,
+        "close": 80.39,
+        "volume": 5396500
       }
     ],
     "news": [
-      {
-        "uuid": "51553283-f460-34be-9ced-b04dec0abc5b",
-        "title": "Why Eli Lilly, Viking Therapeutics, and Novo Nordisk Stocks All Popped Friday",
-        "publisher": "Motley Fool",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/m/51553283-f460-34be-9ced-b04dec0abc5b/why-eli-lilly%2C-viking.html",
-        "type": "STORY"
-      },
       {
         "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
         "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "51553283-f460-34be-9ced-b04dec0abc5b",
+        "title": "Why Eli Lilly, Viking Therapeutics, and Novo Nordisk Stocks All Popped Friday",
+        "publisher": "Motley Fool",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/m/51553283-f460-34be-9ced-b04dec0abc5b/why-eli-lilly%2C-viking.html",
         "type": "STORY"
       },
       {
@@ -7868,14 +7868,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "85dc8dd6-94c5-3bdf-bfcc-5fc0c17ef9ac",
-        "title": "AVNS Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/avns-stock-gains-post-q1-165000634.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "d683abdc-c490-3754-ab14-e0891e03c8e6",
         "title": "MASI Stock Slips Despite Q1 Earnings and Revenue Beat, Margins Expand",
         "publisher": "Zacks",
@@ -7884,11 +7876,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "72fc7b97-1dc2-33b1-8fef-05e1bcd2ecb9",
-        "title": "INGN Stock Gains Following Q1 Earnings Beat, Revenues Up Y/Y",
+        "uuid": "85dc8dd6-94c5-3bdf-bfcc-5fc0c17ef9ac",
+        "title": "AVNS Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
         "publisher": "Zacks",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/news/ingn-stock-gains-following-q1-160600707.html",
+        "reportDate": "2025-05-08",
+        "link": "https://finance.yahoo.com/news/avns-stock-gains-post-q1-165000634.html",
         "type": "STORY"
       },
       {
@@ -7900,11 +7892,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "05c0ea41-f713-3abc-bac5-4735abe28c53",
-        "title": "TMDX Stock Gains Post Q1 Earnings & Revenue Beat, Gross Margin Down",
+        "uuid": "72fc7b97-1dc2-33b1-8fef-05e1bcd2ecb9",
+        "title": "INGN Stock Gains Following Q1 Earnings Beat, Revenues Up Y/Y",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/news/ingn-stock-gains-following-q1-160600707.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "cf7dda7f-04f4-38a3-8e64-6923ae47ece8",
+        "title": "AMN Stock Gains Following Q1 Earnings & Revenue Beat, Margins Down",
         "publisher": "Zacks",
         "reportDate": "2025-05-10",
-        "link": "https://finance.yahoo.com/news/tmdx-stock-gains-post-q1-160300345.html",
+        "link": "https://finance.yahoo.com/news/amn-stock-gains-following-q1-160100419.html",
         "type": "STORY"
       }
     ],
@@ -7978,18 +7978,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.35,
-        "industryAvg": 16.1
+        "value": 9.34,
+        "industryAvg": 16.26
       },
       {
         "metric": "P/S Ratio",
         "value": 0.24,
-        "industryAvg": 0.38
+        "industryAvg": 0.39
       },
       {
         "metric": "P/B Ratio",
         "value": 1.28,
-        "industryAvg": 2.17
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",

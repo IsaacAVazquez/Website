@@ -1,10 +1,10 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 9.98,
+      "ttmPe": 10.15,
       "pegRatio": 0.13,
-      "marketCap": 132530247385,
-      "psRatio": 2.62,
-      "pbRatio": 4.02
+      "marketCap": 134872362335,
+      "psRatio": 2.67,
+      "pbRatio": 4.09
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,25 +6359,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.13,
-      "costOfEquity": 10.39,
+      "wacc": 8.92,
+      "costOfEquity": 10.13,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6836,
-      "marketCap": 132530247385
+      "beta": 0.6486,
+      "marketCap": 134872362335
     },
     "beta": {
-      "beta5y": 0.6836
+      "beta5y": 0.6486
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 53.02,
-        "high": 53.03,
-        "low": 51.7,
-        "close": 52.4,
-        "volume": 13255600
-      },
       {
         "date": "2025-12-29",
         "open": 51.56,
@@ -8385,6 +8377,14 @@
         "low": 39.89,
         "close": 40.55,
         "volume": 10084500
+      },
+      {
+        "date": "2026-12-29",
+        "open": 40.1,
+        "high": 40.39,
+        "low": 40,
+        "close": 40.31,
+        "volume": 6215600
       }
     ],
     "news": [
@@ -8429,14 +8429,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "37f312c0-b1a2-341e-8db3-6e35681e8002",
-        "title": "Novo Nordisk Inks Its Second Big Obesity Deal In A Week — And It's Not For A GLP-1",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-03-29",
-        "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5f09b787-e949-3a08-babf-84e7425b5e17",
         "title": "Novo Nordisk strikes $1bn deal for Lexicon’s oral obesity drug",
         "publisher": "Pharmaceutical Technology",
@@ -8445,11 +8437,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
-        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
+        "uuid": "37f312c0-b1a2-341e-8db3-6e35681e8002",
+        "title": "Novo Nordisk Inks Its Second Big Obesity Deal In A Week — And It's Not For A GLP-1",
         "publisher": "Investor's Business Daily",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
+        "reportDate": "2025-03-29",
+        "link": "https://finance.yahoo.com/m/37f312c0-b1a2-341e-8db3-6e35681e8002/novo-nordisk-inks-its-second.html",
         "type": "STORY"
       },
       {
@@ -8458,6 +8450,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/news/lxrx-stock-moves-30-week-141800883.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
+        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
         "type": "STORY"
       },
       {
@@ -8536,18 +8536,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 9.98,
-        "industryAvg": 29.45
+        "value": 10.15,
+        "industryAvg": 29.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.62,
-        "industryAvg": 5.03
+        "value": 2.67,
+        "industryAvg": 5.05
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.02,
-        "industryAvg": 6.14
+        "value": 4.09,
+        "industryAvg": 6.16
       },
       {
         "metric": "ROE",

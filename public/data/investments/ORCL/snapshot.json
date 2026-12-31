@@ -1,10 +1,10 @@
 {
   "symbol": "ORCL",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.8587,
-      "ttmPe": 20.49,
-      "marketCap": 363000960000,
-      "psRatio": 5.06,
-      "pbRatio": 5.44,
+      "ttmPe": 19.67,
+      "marketCap": 348546240000,
+      "psRatio": 4.86,
+      "pbRatio": 5.22,
       "pegRatio": 0.31
     },
     "profitability": {
@@ -6182,25 +6182,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.71,
-      "costOfEquity": 19.27,
+      "wacc": 13.61,
+      "costOfEquity": 19.35,
       "costOfDebt": 0.9199999999999999,
       "taxRate": 15,
-      "beta": 1.8176,
-      "marketCap": 363000960000
+      "beta": 1.8305,
+      "marketCap": 348546240000
     },
     "beta": {
-      "beta5y": 1.8176
+      "beta5y": 1.8305
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 198.06,
-        "high": 200.37,
-        "low": 196.11,
-        "close": 197.99,
-        "volume": 11262000
-      },
       {
         "date": "2025-12-29",
         "open": 194.16,
@@ -8207,7 +8199,15 @@
         "high": 117.85,
         "low": 115.45,
         "close": 117.71,
-        "volume": 15560900
+        "volume": 15622700
+      },
+      {
+        "date": "2026-12-29",
+        "open": 118.15,
+        "high": 118.97,
+        "low": 114.79,
+        "close": 115.26,
+        "volume": 21091600
       }
     ],
     "news": [
@@ -8276,19 +8276,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ca06a274-32e3-3e67-865f-0b228b4d8f22",
-        "title": "White House calls out Boeing, GE Vernova exports in Saudi Arabia pact",
-        "publisher": "TipRanks",
-        "reportDate": "2025-05-14",
-        "link": "https://finance.yahoo.com/news/white-house-calls-boeing-ge-142742667.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "df3945aa-0fd1-34d9-8a4f-aa0c9a0cdb45",
         "title": "Trump and MBS Tout $1 Trillion Pledge as Details Remain Elusive",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-14",
         "link": "https://finance.yahoo.com/news/trump-mbs-tout-1-trillion-174902305.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ca06a274-32e3-3e67-865f-0b228b4d8f22",
+        "title": "White House calls out Boeing, GE Vernova exports in Saudi Arabia pact",
+        "publisher": "TipRanks",
+        "reportDate": "2025-05-14",
+        "link": "https://finance.yahoo.com/news/white-house-calls-boeing-ge-142742667.html",
         "type": "STORY"
       }
     ],
@@ -8367,18 +8367,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.49,
-        "industryAvg": 30.59
+        "value": 19.67,
+        "industryAvg": 30.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.06,
-        "industryAvg": 7.1
+        "value": 4.86,
+        "industryAvg": 7.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.44,
-        "industryAvg": 7.66
+        "value": 5.22,
+        "industryAvg": 7.8
       },
       {
         "metric": "ROE",

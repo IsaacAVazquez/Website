@@ -1,10 +1,10 @@
 {
   "symbol": "GOOGL",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 19.1588,
-      "ttmPe": 15.29,
-      "marketCap": 3601035540000,
-      "psRatio": 7.64,
-      "pbRatio": 5.31,
+      "ttmPe": 14.9,
+      "marketCap": 3510551700000,
+      "psRatio": 7.45,
+      "pbRatio": 5.18,
       "pegRatio": 0.06
     },
     "profitability": {
@@ -6098,25 +6098,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.88,
-      "costOfEquity": 14.399999999999999,
+      "wacc": 13.84,
+      "costOfEquity": 14.38,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 18,
-      "beta": 1.196,
-      "marketCap": 3601035540000
+      "beta": 1.1933,
+      "marketCap": 3510551700000
     },
     "beta": {
-      "beta5y": 1.196
+      "beta5y": 1.1933
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 314.48,
-        "high": 315.09,
-        "low": 312.28,
-        "close": 313.51,
-        "volume": 10899000
-      },
       {
         "date": "2025-12-29",
         "open": 311.37,
@@ -8123,7 +8115,15 @@
         "high": 291.13,
         "low": 287.11,
         "close": 290.16,
-        "volume": 17022400
+        "volume": 17073300
+      },
+      {
+        "date": "2026-12-29",
+        "open": 289.37,
+        "high": 290.4,
+        "low": 284.55,
+        "close": 285.55,
+        "volume": 22901800
       }
     ],
     "news": [
@@ -8141,6 +8141,14 @@
         "publisher": "Zacks",
         "reportDate": "2025-06-17",
         "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-124900266.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
+        "title": "Top Research Reports for Alphabet, IBM & RTX",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-17",
+        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
         "type": "STORY"
       },
       {
@@ -8168,11 +8176,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "0cd3518a-5a9f-38ba-bfd6-367caceadf00",
-        "title": "Top Research Reports for Alphabet, IBM & RTX",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-17",
-        "link": "https://finance.yahoo.com/news/top-research-reports-alphabet-ibm-202800489.html",
+        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
+        "title": "Sector Update: Consumer",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-18",
+        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
         "type": "STORY"
       },
       {
@@ -8184,27 +8192,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "677e87f7-6d9d-30bd-a846-ca2e9cd5608e",
-        "title": "Sector Update: Consumer",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-18",
-        "link": "https://finance.yahoo.com/news/sector-consumer-192818246.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "39f83f45-7225-377c-98bd-298bd43e5330",
-        "title": "2 Ad Tech Stocks That Could Help Make You a Fortune",
+        "uuid": "4d7fe1de-6ce8-3bad-a565-20d668edb258",
+        "title": "3 Growth Stocks to Buy and Forget About",
         "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/m/39f83f45-7225-377c-98bd-298bd43e5330/2-ad-tech-stocks-that-could.html",
+        "link": "https://finance.yahoo.com/m/4d7fe1de-6ce8-3bad-a565-20d668edb258/3-growth-stocks-to-buy-and.html",
         "type": "STORY"
       },
       {
-        "uuid": "58844064-6ec3-3b70-b13a-3eee7607b6b5",
-        "title": "Adobe vs. Apple: Which AI-Driven Tech Stock is a Better Buy Now?",
-        "publisher": "Zacks",
+        "uuid": "5aaffa19-4a82-37d7-9153-92797cff77b1",
+        "title": "Down 25%, Is Now the Time to Pounce on IonQ Stock for Just $40?",
+        "publisher": "Motley Fool",
         "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/news/adobe-vs-apple-ai-driven-172200197.html",
+        "link": "https://finance.yahoo.com/m/5aaffa19-4a82-37d7-9153-92797cff77b1/down-25%25%2C-is-now-the-time-to.html",
         "type": "STORY"
       }
     ],
@@ -8278,18 +8278,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.29,
-        "industryAvg": 16.69
+        "value": 14.9,
+        "industryAvg": 16.3
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.64,
-        "industryAvg": 7.08
+        "value": 7.45,
+        "industryAvg": 6.95
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.31,
-        "industryAvg": 5.15
+        "value": 5.18,
+        "industryAvg": 5.06
       },
       {
         "metric": "ROE",

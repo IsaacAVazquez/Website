@@ -1,10 +1,10 @@
 {
   "symbol": "GEHC",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7333,
-      "ttmPe": 16.82,
+      "ttmPe": 16.89,
       "pegRatio": 0.43,
-      "marketCap": 36003510050,
-      "psRatio": 1.66,
-      "pbRatio": 3.1
+      "marketCap": 36152714600,
+      "psRatio": 1.67,
+      "pbRatio": 3.11
     },
     "profitability": {
       "roe": 5.45,
@@ -6441,25 +6441,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.219999999999999,
-      "costOfEquity": 10.31,
+      "wacc": 8.25,
+      "costOfEquity": 10.35,
       "costOfDebt": 1.17,
       "taxRate": 17,
-      "beta": 0.6731,
-      "marketCap": 36003510050
+      "beta": 0.6764,
+      "marketCap": 36152714600
     },
     "beta": {
-      "beta5y": 0.6731
+      "beta5y": 0.6764
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 83.55,
-        "high": 83.985,
-        "low": 83.27,
-        "close": 83.61,
-        "volume": 1462500
-      },
       {
         "date": "2025-12-29",
         "open": 83.57,
@@ -8467,17 +8459,17 @@
         "low": 79.43,
         "close": 80.4,
         "volume": 1996500
+      },
+      {
+        "date": "2026-12-29",
+        "open": 80.3,
+        "high": 80.34,
+        "low": 79.43,
+        "close": 79.96,
+        "volume": 1551000
       }
     ],
     "news": [
-      {
-        "uuid": "3a8a0cd7-61db-3a85-96ee-ff05c2acb719",
-        "title": "GE HealthCare reports first quarter 2025 financial results",
-        "publisher": "Business Wire",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/ge-healthcare-reports-first-quarter-102000941.html",
-        "type": "STORY"
-      },
       {
         "uuid": "1d6650b7-877d-3eb1-9d7a-65084f0cea49",
         "title": "GE Healthcare Hit by Tariffs, But Stock Still Rises",
@@ -8487,12 +8479,12 @@
         "type": "STORY"
       },
       {
-        "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
-        "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/video/stellantis-guidance-seagate-q3-beat-183539547.html",
-        "type": "VIDEO"
+        "uuid": "3a8a0cd7-61db-3a85-96ee-ff05c2acb719",
+        "title": "GE HealthCare reports first quarter 2025 financial results",
+        "publisher": "Business Wire",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/ge-healthcare-reports-first-quarter-102000941.html",
+        "type": "STORY"
       },
       {
         "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
@@ -8508,6 +8500,14 @@
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/video/etsys-tariff-concerns-ge-healthcare-195743035.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "b4181dbd-1414-3f77-9e5b-744cddb5c6f9",
+        "title": "Stellantis guidance, Seagate Q3 beat, GE Healthcare trims outlook",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/video/stellantis-guidance-seagate-q3-beat-183539547.html",
         "type": "VIDEO"
       },
       {
@@ -8615,18 +8615,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.82,
-        "industryAvg": 25.97
+        "value": 16.89,
+        "industryAvg": 25.73
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.66,
-        "industryAvg": 3.28
+        "value": 1.67,
+        "industryAvg": 3.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.1,
-        "industryAvg": 3.18
+        "value": 3.11,
+        "industryAvg": 3.15
       },
       {
         "metric": "ROE",

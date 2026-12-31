@@ -1,10 +1,10 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1108,
-      "ttmPe": 103.56,
-      "marketCap": 81112208250,
-      "psRatio": 8.61,
-      "pbRatio": 2.6,
+      "ttmPe": 102.09,
+      "marketCap": 79955721500,
+      "psRatio": 8.49,
+      "pbRatio": 2.57,
       "pegRatio": 0.93
     },
     "profitability": {
@@ -6282,25 +6282,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.8,
-      "costOfEquity": 14.38,
+      "wacc": 12.45,
+      "costOfEquity": 14.000000000000002,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1926,
-      "marketCap": 81112208250
+      "beta": 1.1443,
+      "marketCap": 79955721500
     },
     "beta": {
-      "beta5y": 1.1926
+      "beta5y": 1.1443
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 474.96,
-        "high": 478.59,
-        "low": 472.33,
-        "close": 477.14,
-        "volume": 724100
-      },
       {
         "date": "2025-12-29",
         "open": 473.88,
@@ -8308,6 +8300,14 @@
         "low": 416.36,
         "close": 420.43,
         "volume": 1346000
+      },
+      {
+        "date": "2026-12-29",
+        "open": 418.63,
+        "high": 421.99,
+        "low": 415.36,
+        "close": 419.66,
+        "volume": 1142000
       }
     ],
     "news": [
@@ -8360,19 +8360,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
-        "title": "US Tightens China Chip Curbs by Targeting Design Software",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
         "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
         "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "8e48b696-e22a-3e7f-bdbd-a48a315aab69",
+        "title": "US Tightens China Chip Curbs by Targeting Design Software",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/us-tightens-china-chip-curbs-045811794.html",
         "type": "STORY"
       },
       {
@@ -8453,18 +8453,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 103.56,
-        "industryAvg": 30.59
+        "value": 102.09,
+        "industryAvg": 30.29
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.61,
-        "industryAvg": 7.1
+        "value": 8.49,
+        "industryAvg": 7.24
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.6,
-        "industryAvg": 7.66
+        "value": 2.57,
+        "industryAvg": 7.8
       },
       {
         "metric": "ROE",

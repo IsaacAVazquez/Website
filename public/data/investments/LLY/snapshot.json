@@ -1,10 +1,10 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
     "sections": {
-      "price": "2026-12-28"
+      "price": "2026-12-29"
     },
     "retainedSections": [
       "fundamentals"
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 58.14,
+      "ttmPe": 58.16,
       "pegRatio": 1.54,
-      "marketCap": 1270441266120,
-      "psRatio": 14.69,
-      "pbRatio": 31.55
+      "marketCap": 1270987068000,
+      "psRatio": 14.7,
+      "pbRatio": 31.56
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,25 +6202,17 @@
       ]
     },
     "wacc": {
-      "wacc": 7.720000000000001,
-      "costOfEquity": 7.969999999999999,
+      "wacc": 7.28,
+      "costOfEquity": 7.51,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.3745,
-      "marketCap": 1270441266120
+      "beta": 0.313,
+      "marketCap": 1270987068000
     },
     "beta": {
-      "beta5y": 0.3745
+      "beta5y": 0.313
     },
     "price": [
-      {
-        "date": "2025-12-26",
-        "open": 1076.98,
-        "high": 1081.39,
-        "low": 1068.3,
-        "close": 1077.75,
-        "volume": 1014600
-      },
       {
         "date": "2025-12-29",
         "open": 1077.95,
@@ -8228,6 +8220,14 @@
         "low": 1340.0699,
         "close": 1346.24,
         "volume": 1384000
+      },
+      {
+        "date": "2026-12-29",
+        "open": 1342,
+        "high": 1354,
+        "low": 1338.61,
+        "close": 1350.39,
+        "volume": 1437400
       }
     ],
     "news": [
@@ -8256,19 +8256,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
-        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
         "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
         "publisher": "MT Newswires",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
+        "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
         "type": "STORY"
       },
       {
@@ -8304,11 +8304,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "25da5773-f641-3465-b822-ea6b73672626",
-        "title": "How to Play the Biotech Meltdown in the Age of RFK Jr. and Tariffs",
-        "publisher": "The Wall Street Journal",
+        "uuid": "4ac38fff-46ac-34a8-b27b-f8adbf604532",
+        "title": "The Zacks Analyst Blog Highlights Eli Lilly, American Express, Thermo Fisher, Steel Partners and Oil-Dri",
+        "publisher": "Zacks",
         "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/m/25da5773-f641-3465-b822-ea6b73672626/how-to-play-the-biotech.html",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-eli-105300304.html",
         "type": "STORY"
       }
     ],
@@ -8379,18 +8379,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 58.14,
-        "industryAvg": 29.45
+        "value": 58.16,
+        "industryAvg": 29.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.69,
-        "industryAvg": 5.03
+        "value": 14.7,
+        "industryAvg": 5.05
       },
       {
         "metric": "P/B Ratio",
-        "value": 31.55,
-        "industryAvg": 6.14
+        "value": 31.56,
+        "industryAvg": 6.16
       },
       {
         "metric": "ROE",
