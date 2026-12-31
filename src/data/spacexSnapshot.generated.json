@@ -1,58 +1,58 @@
 {
-  "generatedAt": "2026-12-30T17:11:26.839Z",
+  "generatedAt": "2026-12-31T01:46:56.966Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Amazon Leo (LF-05)",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2027-01-04T00:11:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+      "dateUtc": "2027-01-07T23:49:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": null,
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
     "nextLaunch": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Amazon Leo (LF-05)",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2027-01-04T00:11:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+      "dateUtc": "2027-01-07T23:49:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": null,
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
     },
@@ -111,40 +111,13 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-30T17:11:24.749Z"
+    "generatedAt": "2026-12-31T01:46:55.633Z"
   },
   "upcomingLaunches": [
     {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
-      "flightNumber": 761,
-      "upcoming": true,
-      "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2027-01-04T00:11:00Z",
-      "datePrecision": "hour",
-      "tbd": false,
-      "net": true,
-      "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
-      "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
-      "payloadCount": null,
-      "coreCount": 1,
-      "hasExactTime": true,
-      "isStaleSchedule": false,
-      "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
-        "presskit": null
-      }
-    },
-    {
       "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
       "name": "Amazon Leo (LF-05)",
-      "flightNumber": 762,
+      "flightNumber": 761,
       "upcoming": true,
       "success": null,
       "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
@@ -165,6 +138,33 @@
         "webcast": null,
         "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "presskit": null
+      }
+    },
+    {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "USSF-494",
+      "flightNumber": 762,
+      "upcoming": true,
+      "success": null,
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2027-01-08T23:02:00Z",
+      "datePrecision": "hour",
+      "tbd": false,
+      "net": true,
+      "rocketName": "Falcon 9 Block 5",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "patchImage": null,
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "payloadCount": null,
+      "coreCount": 1,
+      "hasExactTime": true,
+      "isStaleSchedule": false,
+      "links": {
+        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+        "article": "https://www.spacex.com/launches/ussf494",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       }
     },
@@ -1414,34 +1414,34 @@
     }
   ],
   "launchDetails": {
-    "0825dab9-0f0f-4855-818e-3e88038d5799": {
-      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
-      "name": "USSF-494",
+    "c277ebf9-3ce3-49d6-b212-2f350a2b89ee": {
+      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
+      "name": "Amazon Leo (LF-05)",
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
-      "dateUtc": "2027-01-04T00:11:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
+      "dateUtc": "2027-01-07T23:49:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 4E",
-      "launchpadLocation": "Vandenberg SFB, CA, USA",
+      "launchpadName": "Space Launch Complex 40",
+      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
+      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
-        "article": "https://www.spacex.com/launches/ussf494",
-        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
+        "webcast": null,
+        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 14400,
+      "window": 11820,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -1459,29 +1459,28 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg",
-          "/data/spacex/images/11492e0a09c1640e.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg"
         ]
       },
       "launchpad": {
-        "id": "16",
-        "name": "Space Launch Complex 4E",
-        "fullName": "Space Launch Complex 4E",
-        "locality": "Vandenberg SFB, CA, USA",
+        "id": "80",
+        "name": "Space Launch Complex 40",
+        "fullName": "Space Launch Complex 40",
+        "locality": "Cape Canaveral SFS, FL, USA",
         "region": null,
-        "timezone": "America/Los_Angeles",
+        "timezone": "America/New_York",
         "status": null,
-        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
-        "image": "/data/spacex/images/b752567507d74cae.jpg"
+        "details": "",
+        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "7933",
-          "name": "USSF-494",
-          "type": "Government/Top Secret",
+          "id": "7643",
+          "name": "Amazon Leo (LF-05)",
+          "type": "Communications",
           "customers": [
-            "United States Space Force"
+            "Amazon Leo"
           ],
           "manufacturers": [
             "SpaceX"
@@ -1498,95 +1497,18 @@
       "capsules": [],
       "cores": [
         {
-          "id": "199",
-          "serial": "B1097",
-          "flight": 16,
-          "reused": true,
+          "id": "106",
+          "serial": "Unknown F9",
+          "flight": null,
+          "reused": null,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "Of Course I Still Love You",
+          "landpadName": "A Shortfall of Gravitas",
           "landpadLocation": null
         }
       ],
-      "timeline": [
-        {
-          "label": "T-38:00",
-          "event": "GO for Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Prop Load"
-        },
-        {
-          "label": "T-35:00",
-          "event": "Stage 1 LOX Load"
-        },
-        {
-          "label": "T-16:00",
-          "event": "Stage 2 LOX Load"
-        },
-        {
-          "label": "T-7:00",
-          "event": "Engine Chill"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Startup"
-        },
-        {
-          "label": "T-1:00",
-          "event": "Tank Press"
-        },
-        {
-          "label": "T-0:45",
-          "event": "GO for Launch"
-        },
-        {
-          "label": "T-0:03",
-          "event": "Ignition"
-        },
-        {
-          "label": "T-0:00",
-          "event": "Liftoff"
-        },
-        {
-          "label": "T+1:07",
-          "event": "Max-Q"
-        },
-        {
-          "label": "T+2:26",
-          "event": "MECO"
-        },
-        {
-          "label": "T+2:30",
-          "event": "Stage 2 Separation"
-        },
-        {
-          "label": "T+2:36",
-          "event": "SES-1"
-        },
-        {
-          "label": "T+2:56",
-          "event": "Fairing Separation"
-        },
-        {
-          "label": "T+6:04",
-          "event": "Entry Burn Startup"
-        },
-        {
-          "label": "T+6:26",
-          "event": "Entry Burn Shutdown"
-        },
-        {
-          "label": "T+8:01",
-          "event": "Stage 1 Landing Burn"
-        },
-        {
-          "label": "T+8:23",
-          "event": "Stage 1 Landing"
-        }
-      ]
+      "timeline": []
     },
     "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
@@ -2004,34 +1926,34 @@
         }
       ]
     },
-    "c277ebf9-3ce3-49d6-b212-2f350a2b89ee": {
-      "id": "c277ebf9-3ce3-49d6-b212-2f350a2b89ee",
-      "name": "Amazon Leo (LF-05)",
+    "0825dab9-0f0f-4855-818e-3e88038d5799": {
+      "id": "0825dab9-0f0f-4855-818e-3e88038d5799",
+      "name": "USSF-494",
       "flightNumber": 762,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-07T23:49:00Z",
+      "details": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program.\r\n\r\nThe Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity, and low-latency data transport for the Joint Force. The SDN Backbone works alongside the Space Development Agency’s (SDA) Transport Layer and will be responsible for high throughput, low latency data backhaul. Together, these systems will form a unified and open architecture to provide critical data transport for current and future Department of War missions.",
+      "dateUtc": "2027-01-08T23:02:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
       "rocketName": "Falcon 9 Block 5",
-      "launchpadName": "Space Launch Complex 40",
-      "launchpadLocation": "Cape Canaveral SFS, FL, USA",
+      "launchpadName": "Space Launch Complex 4E",
+      "launchpadLocation": "Vandenberg SFB, CA, USA",
       "patchImage": null,
-      "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
+      "vehicleImage": "/data/spacex/images/11492e0a09c1640e.jpg",
       "payloadCount": null,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
-        "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
+        "webcast": "https://x.com/i/broadcasts/2VNzaXJAnLvKld",
+        "article": "https://www.spacex.com/launches/ussf494",
+        "wikipedia": "https://en.wikipedia.org/wiki/United_States_Space_Force",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 11820,
+      "window": 14400,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -2049,28 +1971,29 @@
         "massKg": 549000,
         "image": "/data/spacex/images/83daf3ce21b64d93.jpg",
         "flickrImages": [
-          "/data/spacex/images/83daf3ce21b64d93.jpg"
+          "/data/spacex/images/83daf3ce21b64d93.jpg",
+          "/data/spacex/images/11492e0a09c1640e.jpg"
         ]
       },
       "launchpad": {
-        "id": "80",
-        "name": "Space Launch Complex 40",
-        "fullName": "Space Launch Complex 40",
-        "locality": "Cape Canaveral SFS, FL, USA",
+        "id": "16",
+        "name": "Space Launch Complex 4E",
+        "fullName": "Space Launch Complex 4E",
+        "locality": "Vandenberg SFB, CA, USA",
         "region": null,
-        "timezone": "America/New_York",
+        "timezone": "America/Los_Angeles",
         "status": null,
-        "details": "",
-        "image": "/data/spacex/images/9b1f5cf5035d37b9.jpg"
+        "details": "Space Launch Complex 4 East (SLC-4E) is a launch site at Vandenberg Space Force Base, California, U.S.\r\n\r\nThe pad was previously used by Atlas and Titan rockets between 1963 and 2005. The pad was built for use by Atlas-Agena rockets, but was later rebuilt to handle Titan rockets.",
+        "image": "/data/spacex/images/b752567507d74cae.jpg"
       },
       "crew": [],
       "payloads": [
         {
-          "id": "7643",
-          "name": "Amazon Leo (LF-05)",
-          "type": "Communications",
+          "id": "7933",
+          "name": "USSF-494",
+          "type": "Government/Top Secret",
           "customers": [
-            "Amazon Leo"
+            "United States Space Force"
           ],
           "manufacturers": [
             "SpaceX"
@@ -2087,18 +2010,95 @@
       "capsules": [],
       "cores": [
         {
-          "id": "106",
-          "serial": "Unknown F9",
-          "flight": null,
-          "reused": null,
+          "id": "199",
+          "serial": "B1097",
+          "flight": 16,
+          "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Autonomous Spaceport Drone Ship",
-          "landpadName": "A Shortfall of Gravitas",
+          "landpadName": "Of Course I Still Love You",
           "landpadLocation": null
         }
       ],
-      "timeline": []
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:07",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:36",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+2:56",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:04",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:26",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+8:01",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:23",
+          "event": "Stage 1 Landing"
+        }
+      ]
     },
     "5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb": {
       "id": "5ec63207-4b41-4a8c-ad8b-1d8f1d9031fb",
@@ -2720,6 +2720,6 @@
       }
     ],
     "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-30T17:11:26.394Z"
+    "generatedAt": "2026-12-31T01:46:56.683Z"
   }
 }
