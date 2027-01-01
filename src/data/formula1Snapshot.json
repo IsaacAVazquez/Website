@@ -10,7 +10,7 @@
     "constructorStandings": "https://api.openf1.org/v1/championship_teams?session_key=11436"
   },
   "season": 2026,
-  "generatedAt": "2027-01-01T17:16:49.970Z",
+  "generatedAt": "2027-01-01T23:29:25.526Z",
   "defaultMeetingKey": "1302",
   "standingsMeetingKey": "1302",
   "meetings": [
