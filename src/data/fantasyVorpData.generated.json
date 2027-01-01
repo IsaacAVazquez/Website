@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-31T22:42:31.695Z",
+  "generatedAt": "2027-01-01T22:42:29.559Z",
   "data": {
     "PPR": {
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-31T22:42:32.279Z",
+        "accessedAt": "2027-01-01T22:42:30.379Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -5367,7 +5367,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php",
-        "accessedAt": "2026-12-31T22:42:32.741Z",
+        "accessedAt": "2027-01-01T22:42:31.070Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -10729,7 +10729,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-31T22:42:33.200Z",
+        "accessedAt": "2027-01-01T22:42:31.722Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -16093,7 +16093,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=10",
-        "accessedAt": "2026-12-31T22:42:33.847Z",
+        "accessedAt": "2027-01-01T22:42:32.557Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -21455,7 +21455,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php",
-        "accessedAt": "2026-12-31T22:42:34.884Z",
+        "accessedAt": "2027-01-01T22:42:33.213Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -26817,7 +26817,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/half-ppr-vorp.php?team_size=14",
-        "accessedAt": "2026-12-31T22:42:35.460Z",
+        "accessedAt": "2027-01-01T22:42:33.848Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -32181,7 +32181,7 @@
       "10": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=10",
-        "accessedAt": "2026-12-31T22:42:36.093Z",
+        "accessedAt": "2027-01-01T22:42:34.695Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -37543,7 +37543,7 @@
       "12": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php",
-        "accessedAt": "2026-12-31T22:42:36.553Z",
+        "accessedAt": "2027-01-01T22:42:35.284Z",
         "players": [
           {
             "playerId": "fp-22968",
@@ -42905,7 +42905,7 @@
       "14": {
         "season": 2026,
         "sourceUrl": "https://www.fantasypros.com/nfl/rankings/vorp.php?team_size=14",
-        "accessedAt": "2026-12-31T22:42:37.161Z",
+        "accessedAt": "2027-01-01T22:42:35.922Z",
         "players": [
           {
             "playerId": "fp-22968",
