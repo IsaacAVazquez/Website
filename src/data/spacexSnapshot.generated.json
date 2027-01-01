@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T17:23:38.384Z",
+  "generatedAt": "2027-01-01T01:57:22.478Z",
   "sourceLabel": "launch-library-2 snapshot",
   "summary": {
     "heroLaunch": {
@@ -8,8 +8,8 @@
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-07T23:49:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2027-01-07T23:59:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -18,13 +18,13 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "webcast": "https://x.com/i/broadcasts/2ReNZvEprgWVBZ",
+        "article": "https://www.spacex.com/launches/lf-05",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
@@ -35,8 +35,8 @@
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-07T23:49:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2027-01-07T23:59:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -45,13 +45,13 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "webcast": "https://x.com/i/broadcasts/2ReNZvEprgWVBZ",
+        "article": "https://www.spacex.com/launches/lf-05",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
@@ -89,7 +89,7 @@
       {
         "id": "upcoming",
         "label": "Upcoming queue",
-        "value": "136",
+        "value": "137",
         "description": "currently published future SpaceX missions from Launch Library 2"
       },
       {
@@ -111,7 +111,7 @@
         "description": "rocket families with pending SpaceX missions in the current feed"
       }
     ],
-    "generatedAt": "2026-12-31T17:23:36.429Z"
+    "generatedAt": "2027-01-01T01:57:21.201Z"
   },
   "upcomingLaunches": [
     {
@@ -120,8 +120,8 @@
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-07T23:49:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2027-01-07T23:59:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -130,13 +130,13 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "webcast": "https://x.com/i/broadcasts/2ReNZvEprgWVBZ",
+        "article": "https://www.spacex.com/launches/lf-05",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       }
@@ -1420,8 +1420,8 @@
       "flightNumber": 761,
       "upcoming": true,
       "success": null,
-      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.",
-      "dateUtc": "2027-01-07T23:49:00Z",
+      "details": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98 orbital planes in three orbital layers, one at 590 km, 610 km and 630 km altitude.\r\n\r\nThis launch will carry 24 satellites to orbit.",
+      "dateUtc": "2027-01-07T23:59:00Z",
       "datePrecision": "hour",
       "tbd": false,
       "net": true,
@@ -1430,18 +1430,18 @@
       "launchpadLocation": "Cape Canaveral SFS, FL, USA",
       "patchImage": null,
       "vehicleImage": "/data/spacex/images/83daf3ce21b64d93.jpg",
-      "payloadCount": null,
+      "payloadCount": 24,
       "coreCount": 1,
       "hasExactTime": true,
       "isStaleSchedule": false,
       "links": {
-        "webcast": null,
-        "article": "https://en.wikipedia.org/wiki/Kuiper_Systems",
+        "webcast": "https://x.com/i/broadcasts/2ReNZvEprgWVBZ",
+        "article": "https://www.spacex.com/launches/lf-05",
         "wikipedia": "https://aboutamazon.com/what-we-do/devices-services/project-kuiper",
         "presskit": null
       },
       "staticFireDateUtc": null,
-      "window": 11820,
+      "window": 15060,
       "failures": [],
       "rocket": {
         "id": "164",
@@ -1497,10 +1497,10 @@
       "capsules": [],
       "cores": [
         {
-          "id": "106",
-          "serial": "Unknown F9",
-          "flight": null,
-          "reused": null,
+          "id": "123",
+          "serial": "B1080",
+          "flight": 31,
+          "reused": true,
           "landingAttempt": true,
           "landingSuccess": null,
           "landingType": "Autonomous Spaceport Drone Ship",
@@ -1508,7 +1508,104 @@
           "landpadLocation": null
         }
       ],
-      "timeline": []
+      "timeline": [
+        {
+          "label": "T-38:00",
+          "event": "GO for Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Prop Load"
+        },
+        {
+          "label": "T-35:00",
+          "event": "Stage 1 LOX Load"
+        },
+        {
+          "label": "T-16:00",
+          "event": "Stage 2 LOX Load"
+        },
+        {
+          "label": "T-7:00",
+          "event": "Engine Chill"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Startup"
+        },
+        {
+          "label": "T-1:00",
+          "event": "Tank Press"
+        },
+        {
+          "label": "T-0:45",
+          "event": "GO for Launch"
+        },
+        {
+          "label": "T-0:03",
+          "event": "Ignition"
+        },
+        {
+          "label": "T-0:00",
+          "event": "Liftoff"
+        },
+        {
+          "label": "T+1:13",
+          "event": "Max-Q"
+        },
+        {
+          "label": "T+2:26",
+          "event": "MECO"
+        },
+        {
+          "label": "T+2:30",
+          "event": "Stage 2 Separation"
+        },
+        {
+          "label": "T+2:37",
+          "event": "SES-1"
+        },
+        {
+          "label": "T+3:25",
+          "event": "Fairing Separation"
+        },
+        {
+          "label": "T+6:02",
+          "event": "Entry Burn Startup"
+        },
+        {
+          "label": "T+6:30",
+          "event": "Entry Burn Shutdown"
+        },
+        {
+          "label": "T+7:59",
+          "event": "Stage 1 Landing Burn"
+        },
+        {
+          "label": "T+8:24",
+          "event": "Stage 1 Landing"
+        },
+        {
+          "label": "T+8:30",
+          "event": "SECO-1"
+        },
+        {
+          "label": "T+52:49",
+          "event": "SES-2"
+        },
+        {
+          "label": "T+52:52",
+          "event": "SECO-2"
+        },
+        {
+          "label": "T+58:25",
+          "event": "Payload Deployment Sequence Start"
+        },
+        {
+          "label": "T+1:06:07",
+          "event": "Payload Deployment Sequence End"
+        }
+      ]
     },
     "edede59d-b2c5-4596-8f5a-78230d7aca4b": {
       "id": "edede59d-b2c5-4596-8f5a-78230d7aca4b",
@@ -2659,11 +2756,6 @@
   "cadence": {
     "points": [
       {
-        "monthKey": "2026-01",
-        "label": "Jan 26",
-        "count": 13
-      },
-      {
         "monthKey": "2026-02",
         "label": "Feb 26",
         "count": 12
@@ -2717,9 +2809,14 @@
         "monthKey": "2026-12",
         "label": "Dec 26",
         "count": 9
+      },
+      {
+        "monthKey": "2027-01",
+        "label": "Jan 27",
+        "count": 0
       }
     ],
-    "rangeLabel": "Jan 26 – Dec 26",
-    "generatedAt": "2026-12-31T17:23:37.426Z"
+    "rangeLabel": "Feb 26 – Jan 27",
+    "generatedAt": "2027-01-01T01:57:22.142Z"
   }
 }
