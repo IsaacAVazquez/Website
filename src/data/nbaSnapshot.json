@@ -1,6 +1,6 @@
 {
   "season": "2026-27",
-  "generatedAt": "2027-01-01T12:57:30.809Z",
+  "generatedAt": "2027-01-01T22:20:22.977Z",
   "updatedAt": "2027-01-01",
   "sourceLabel": "ESPN",
   "sourceUrls": {
@@ -1216,7 +1216,7 @@
     {
       "id": "401910235",
       "utcDate": "2027-01-01T22:00Z",
-      "status": "STATUS_SCHEDULED",
+      "status": "STATUS_IN_PROGRESS",
       "matchday": null,
       "stage": "Regular Season",
       "homeTeam": {
@@ -1235,8 +1235,8 @@
       },
       "score": {
         "winner": null,
-        "home": 0,
-        "away": 0
+        "home": 15,
+        "away": 12
       }
     },
     {
@@ -2067,7 +2067,7 @@
         "pointsFor": 587,
         "pointsAgainst": 553
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "mil": {
       "team": {
@@ -2359,7 +2359,7 @@
         "pointsFor": 506,
         "pointsAgainst": 579
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "chi": {
       "team": {
@@ -2651,7 +2651,7 @@
         "pointsFor": 582,
         "pointsAgainst": 580
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "cle": {
       "team": {
@@ -2943,7 +2943,7 @@
         "pointsFor": 610,
         "pointsAgainst": 573
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "bos": {
       "team": {
@@ -3235,7 +3235,7 @@
         "pointsFor": 605,
         "pointsAgainst": 524
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "lac": {
       "team": {
@@ -3527,7 +3527,7 @@
         "pointsFor": 572,
         "pointsAgainst": 605
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "mem": {
       "team": {
@@ -3819,7 +3819,7 @@
         "pointsFor": 567,
         "pointsAgainst": 527
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "atl": {
       "team": {
@@ -4111,7 +4111,7 @@
         "pointsFor": 572,
         "pointsAgainst": 567
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "mia": {
       "team": {
@@ -4403,7 +4403,7 @@
         "pointsFor": 526,
         "pointsAgainst": 632
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "cha": {
       "team": {
@@ -4695,7 +4695,7 @@
         "pointsFor": 564,
         "pointsAgainst": 538
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "utah": {
       "team": {
@@ -4987,7 +4987,7 @@
         "pointsFor": 589,
         "pointsAgainst": 583
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "sac": {
       "team": {
@@ -5279,7 +5279,7 @@
         "pointsFor": 521,
         "pointsAgainst": 632
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "ny": {
       "team": {
@@ -5571,7 +5571,7 @@
         "pointsFor": 537,
         "pointsAgainst": 558
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "lal": {
       "team": {
@@ -5863,7 +5863,7 @@
         "pointsFor": 571,
         "pointsAgainst": 580
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "orl": {
       "team": {
@@ -6155,7 +6155,7 @@
         "pointsFor": 535,
         "pointsAgainst": 517
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "dal": {
       "team": {
@@ -6447,7 +6447,7 @@
         "pointsFor": 605,
         "pointsAgainst": 544
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "bkn": {
       "team": {
@@ -6739,7 +6739,7 @@
         "pointsFor": 556,
         "pointsAgainst": 556
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "den": {
       "team": {
@@ -7031,7 +7031,7 @@
         "pointsFor": 597,
         "pointsAgainst": 547
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "ind": {
       "team": {
@@ -7323,7 +7323,7 @@
         "pointsFor": 561,
         "pointsAgainst": 574
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "no": {
       "team": {
@@ -7615,7 +7615,7 @@
         "pointsFor": 511,
         "pointsAgainst": 560
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "det": {
       "team": {
@@ -7907,7 +7907,7 @@
         "pointsFor": 563,
         "pointsAgainst": 546
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "tor": {
       "team": {
@@ -8199,7 +8199,7 @@
         "pointsFor": 511,
         "pointsAgainst": 539
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "hou": {
       "team": {
@@ -8491,7 +8491,7 @@
         "pointsFor": 550,
         "pointsAgainst": 561
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "sa": {
       "team": {
@@ -8642,7 +8642,7 @@
         {
           "id": "401910235",
           "utcDate": "2027-01-01T22:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -8783,7 +8783,7 @@
         "pointsFor": 557,
         "pointsAgainst": 474
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "phx": {
       "team": {
@@ -9075,7 +9075,7 @@
         "pointsFor": 545,
         "pointsAgainst": 554
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "okc": {
       "team": {
@@ -9367,7 +9367,7 @@
         "pointsFor": 571,
         "pointsAgainst": 520
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "min": {
       "team": {
@@ -9659,7 +9659,7 @@
         "pointsFor": 542,
         "pointsAgainst": 539
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "por": {
       "team": {
@@ -9951,7 +9951,7 @@
         "pointsFor": 541,
         "pointsAgainst": 564
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "gs": {
       "team": {
@@ -10243,7 +10243,7 @@
         "pointsFor": 535,
         "pointsAgainst": 549
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     },
     "wsh": {
       "team": {
@@ -10394,7 +10394,7 @@
         {
           "id": "401910235",
           "utcDate": "2027-01-01T22:00Z",
-          "status": "STATUS_SCHEDULED",
+          "status": "STATUS_IN_PROGRESS",
           "matchday": null,
           "stage": "Regular Season",
           "homeTeam": {
@@ -10535,7 +10535,7 @@
         "pointsFor": 548,
         "pointsAgainst": 576
       },
-      "generatedAt": "2027-01-01T12:57:30.809Z"
+      "generatedAt": "2027-01-01T22:20:22.977Z"
     }
   }
 }
