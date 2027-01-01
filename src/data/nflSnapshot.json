@@ -1,8 +1,8 @@
 {
   "season": "2026",
   "week": 16,
-  "updatedAt": "2026-12-31",
-  "generatedAt": "2026-12-31T18:03:33.787Z",
+  "updatedAt": "2027-01-01",
+  "generatedAt": "2027-01-01T18:27:50.933Z",
   "sourceLabel": "NFLverse",
   "sourceUrls": {
     "standings": "https://github.com/nflverse/nfldata/raw/master/data/standings.csv",
@@ -77,13 +77,13 @@
       "division": "AFC North",
       "divisionRank": 1,
       "conferenceRank": 4,
-      "wins": 10,
+      "wins": 11,
       "losses": 5,
       "ties": 0,
-      "winPct": 0.666667,
-      "pointsFor": 418,
-      "pointsAgainst": 339,
-      "pointDifferential": 79,
+      "winPct": 0.6875,
+      "pointsFor": 455,
+      "pointsAgainst": 369,
+      "pointDifferential": 86,
       "seed": 4,
       "playoffResult": null
     },
@@ -230,12 +230,12 @@
       "divisionRank": 4,
       "conferenceRank": 12,
       "wins": 5,
-      "losses": 9,
+      "losses": 10,
       "ties": 1,
-      "winPct": 0.366667,
-      "pointsFor": 333,
-      "pointsAgainst": 386,
-      "pointDifferential": -53,
+      "winPct": 0.34375,
+      "pointsFor": 363,
+      "pointsAgainst": 423,
+      "pointDifferential": -60,
       "seed": null,
       "playoffResult": null
     },
@@ -624,19 +624,19 @@
     "passing": [
       {
         "rank": 1,
+        "name": "Joe Burrow",
+        "teamId": "cin",
+        "teamCode": "CIN",
+        "position": "QB",
+        "total": 4543
+      },
+      {
+        "rank": 2,
         "name": "Jordan Love",
         "teamId": "gb",
         "teamCode": "GB",
         "position": "QB",
         "total": 4147
-      },
-      {
-        "rank": 2,
-        "name": "Joe Burrow",
-        "teamId": "cin",
-        "teamCode": "CIN",
-        "position": "QB",
-        "total": 4133
       },
       {
         "rank": 3,
@@ -778,11 +778,11 @@
       },
       {
         "rank": 10,
-        "name": "Braelon Allen",
-        "teamId": "nyj",
-        "teamCode": "NYJ",
+        "name": "Derrick Henry",
+        "teamId": "bal",
+        "teamCode": "BAL",
         "position": "RB",
-        "total": 1020
+        "total": 1075
       }
     ],
     "receiving": [
@@ -796,6 +796,14 @@
       },
       {
         "rank": 2,
+        "name": "Ja'Marr Chase",
+        "teamId": "cin",
+        "teamCode": "CIN",
+        "position": "WR",
+        "total": 1512
+      },
+      {
+        "rank": 3,
         "name": "CeeDee Lamb",
         "teamId": "dal",
         "teamCode": "DAL",
@@ -803,20 +811,12 @@
         "total": 1434
       },
       {
-        "rank": 3,
+        "rank": 4,
         "name": "Chris Olave",
         "teamId": "no",
         "teamCode": "NO",
         "position": "WR",
         "total": 1333
-      },
-      {
-        "rank": 4,
-        "name": "Ja'Marr Chase",
-        "teamId": "cin",
-        "teamCode": "CIN",
-        "position": "WR",
-        "total": 1327
       },
       {
         "rank": 5,
@@ -852,36 +852,36 @@
       },
       {
         "rank": 9,
+        "name": "Zay Flowers",
+        "teamId": "bal",
+        "teamCode": "BAL",
+        "position": "WR",
+        "total": 1222
+      },
+      {
+        "rank": 10,
         "name": "Drake London",
         "teamId": "atl",
         "teamCode": "ATL",
         "position": "WR",
         "total": 1123
-      },
-      {
-        "rank": 10,
-        "name": "Zay Flowers",
-        "teamId": "bal",
-        "teamCode": "BAL",
-        "position": "WR",
-        "total": 1102
       }
     ],
     "sacks": [
       {
         "rank": 1,
-        "name": "T.J. Watt",
-        "teamId": "pit",
-        "teamCode": "PIT",
-        "position": "OLB",
-        "total": 13.5
-      },
-      {
-        "rank": 2,
         "name": "Boye Mafe",
         "teamId": "cin",
         "teamCode": "CIN",
         "position": "DE",
+        "total": 14.5
+      },
+      {
+        "rank": 2,
+        "name": "T.J. Watt",
+        "teamId": "pit",
+        "teamCode": "PIT",
+        "position": "OLB",
         "total": 13.5
       },
       {
@@ -951,6 +951,31 @@
     ]
   },
   "recentFixtures": [
+    {
+      "id": "2026_17_BAL_CIN",
+      "utcDate": "2027-01-01T01:15:00Z",
+      "status": "FINISHED",
+      "week": 17,
+      "matchday": 17,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "cin",
+        "abbr": "CIN",
+        "shortName": "Bengals",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+      },
+      "awayTeam": {
+        "id": "bal",
+        "abbr": "BAL",
+        "shortName": "Ravens",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+      },
+      "score": {
+        "winner": "HOME_TEAM",
+        "home": 37,
+        "away": 30
+      }
+    },
     {
       "id": "2026_16_NYG_DET",
       "utcDate": "2026-12-29T01:15:00Z",
@@ -1125,59 +1150,9 @@
         "home": 20,
         "away": 22
       }
-    },
-    {
-      "id": "2026_16_ARI_NO",
-      "utcDate": "2026-12-27T18:00:00Z",
-      "status": "FINISHED",
-      "week": 16,
-      "matchday": 16,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "no",
-        "abbr": "NO",
-        "shortName": "Saints",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
-      },
-      "awayTeam": {
-        "id": "ari",
-        "abbr": "ARI",
-        "shortName": "Cardinals",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
-      },
-      "score": {
-        "winner": "HOME_TEAM",
-        "home": 41,
-        "away": 16
-      }
     }
   ],
   "upcomingFixtures": [
-    {
-      "id": "2026_17_BAL_CIN",
-      "utcDate": "2027-01-01T01:15:00Z",
-      "status": "SCHEDULED",
-      "week": 17,
-      "matchday": 17,
-      "gameType": "REG",
-      "homeTeam": {
-        "id": "cin",
-        "abbr": "CIN",
-        "shortName": "Bengals",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
-      },
-      "awayTeam": {
-        "id": "bal",
-        "abbr": "BAL",
-        "shortName": "Ravens",
-        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
-      },
-      "score": {
-        "winner": null,
-        "home": null,
-        "away": null
-      }
-    },
     {
       "id": "2026_17_WAS_JAX",
       "utcDate": "2027-01-02T21:30:00Z",
@@ -1346,6 +1321,31 @@
         "abbr": "BUF",
         "shortName": "Bills",
         "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
+      },
+      "score": {
+        "winner": null,
+        "home": null,
+        "away": null
+      }
+    },
+    {
+      "id": "2026_17_MIN_NYJ",
+      "utcDate": "2027-01-03T18:00:00Z",
+      "status": "SCHEDULED",
+      "week": 17,
+      "matchday": 17,
+      "gameType": "REG",
+      "homeTeam": {
+        "id": "nyj",
+        "abbr": "NYJ",
+        "shortName": "Jets",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png"
+      },
+      "awayTeam": {
+        "id": "min",
+        "abbr": "MIN",
+        "shortName": "Vikings",
+        "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png"
       },
       "score": {
         "winner": null,
@@ -1981,7 +1981,7 @@
         "pointsFor": 135,
         "pointsAgainst": 121
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "den": {
       "team": {
@@ -2191,7 +2191,7 @@
         "pointsFor": 121,
         "pointsAgainst": 113
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "jax": {
       "team": {
@@ -2401,7 +2401,7 @@
         "pointsFor": 119,
         "pointsAgainst": 90
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "cin": {
       "team": {
@@ -2419,6 +2419,31 @@
         "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/CIN.png"
       },
       "recentFixtures": [
+        {
+          "id": "2026_17_BAL_CIN",
+          "utcDate": "2027-01-01T01:15:00Z",
+          "status": "FINISHED",
+          "week": 17,
+          "matchday": 17,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "cin",
+            "abbr": "CIN",
+            "shortName": "Bengals",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          },
+          "awayTeam": {
+            "id": "bal",
+            "abbr": "BAL",
+            "shortName": "Ravens",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 37,
+            "away": 30
+          }
+        },
         {
           "id": "2026_16_CIN_IND",
           "utcDate": "2026-12-26T21:30:00Z",
@@ -2518,59 +2543,9 @@
             "home": 27,
             "away": 10
           }
-        },
-        {
-          "id": "2026_12_NO_CIN",
-          "utcDate": "2026-11-29T18:00:00Z",
-          "status": "FINISHED",
-          "week": 12,
-          "matchday": 12,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "cin",
-            "abbr": "CIN",
-            "shortName": "Bengals",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
-          },
-          "awayTeam": {
-            "id": "no",
-            "abbr": "NO",
-            "shortName": "Saints",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 19,
-            "away": 9
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "2026_17_BAL_CIN",
-          "utcDate": "2027-01-01T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 17,
-          "matchday": 17,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "cin",
-            "abbr": "CIN",
-            "shortName": "Bengals",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
-          },
-          "awayTeam": {
-            "id": "bal",
-            "abbr": "BAL",
-            "shortName": "Ravens",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "2026_18_CLE_CIN",
           "utcDate": "2027-01-10T18:00:00Z",
@@ -2600,18 +2575,18 @@
       "form": {
         "sequence": [
           "W",
-          "L",
           "W",
           "L",
-          "W"
+          "W",
+          "L"
         ],
         "wins": 3,
         "ties": 0,
         "losses": 2,
-        "pointsFor": 120,
-        "pointsAgainst": 124
+        "pointsFor": 138,
+        "pointsAgainst": 145
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "kc": {
       "team": {
@@ -2821,7 +2796,7 @@
         "pointsFor": 87,
         "pointsAgainst": 85
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "pit": {
       "team": {
@@ -3031,7 +3006,7 @@
         "pointsFor": 68,
         "pointsAgainst": 71
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "ne": {
       "team": {
@@ -3241,7 +3216,7 @@
         "pointsFor": 93,
         "pointsAgainst": 98
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "cle": {
       "team": {
@@ -3451,7 +3426,7 @@
         "pointsFor": 100,
         "pointsAgainst": 83
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "hou": {
       "team": {
@@ -3661,7 +3636,7 @@
         "pointsFor": 82,
         "pointsAgainst": 87
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "nyj": {
       "team": {
@@ -3871,7 +3846,7 @@
         "pointsFor": 141,
         "pointsAgainst": 74
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "lv": {
       "team": {
@@ -4081,7 +4056,7 @@
         "pointsFor": 104,
         "pointsAgainst": 133
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "bal": {
       "team": {
@@ -4099,6 +4074,31 @@
         "wordmark": "https://github.com/nflverse/nflverse-pbp/raw/master/wordmarks/BAL.png"
       },
       "recentFixtures": [
+        {
+          "id": "2026_17_BAL_CIN",
+          "utcDate": "2027-01-01T01:15:00Z",
+          "status": "FINISHED",
+          "week": 17,
+          "matchday": 17,
+          "gameType": "REG",
+          "homeTeam": {
+            "id": "cin",
+            "abbr": "CIN",
+            "shortName": "Bengals",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
+          },
+          "awayTeam": {
+            "id": "bal",
+            "abbr": "BAL",
+            "shortName": "Ravens",
+            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 37,
+            "away": 30
+          }
+        },
         {
           "id": "2026_16_CLE_BAL",
           "utcDate": "2026-12-27T18:00:00Z",
@@ -4198,59 +4198,9 @@
             "home": 26,
             "away": 23
           }
-        },
-        {
-          "id": "2026_11_BAL_CAR",
-          "utcDate": "2026-11-22T18:00:00Z",
-          "status": "FINISHED",
-          "week": 11,
-          "matchday": 11,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "car",
-            "abbr": "CAR",
-            "shortName": "Panthers",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
-          },
-          "awayTeam": {
-            "id": "bal",
-            "abbr": "BAL",
-            "shortName": "Ravens",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "home": 35,
-            "away": 33
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "2026_17_BAL_CIN",
-          "utcDate": "2027-01-01T01:15:00Z",
-          "status": "SCHEDULED",
-          "week": 17,
-          "matchday": 17,
-          "gameType": "REG",
-          "homeTeam": {
-            "id": "cin",
-            "abbr": "CIN",
-            "shortName": "Bengals",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
-          },
-          "awayTeam": {
-            "id": "bal",
-            "abbr": "BAL",
-            "shortName": "Ravens",
-            "crest": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "2026_18_PIT_BAL",
           "utcDate": "2027-01-10T18:00:00Z",
@@ -4279,19 +4229,19 @@
       ],
       "form": {
         "sequence": [
+          "L",
           "W",
           "T",
-          "L",
           "L",
           "L"
         ],
         "wins": 1,
         "ties": 1,
         "losses": 3,
-        "pointsFor": 124,
-        "pointsAgainst": 127
+        "pointsFor": 121,
+        "pointsAgainst": 129
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "ind": {
       "team": {
@@ -4501,7 +4451,7 @@
         "pointsFor": 97,
         "pointsAgainst": 121
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "ten": {
       "team": {
@@ -4711,7 +4661,7 @@
         "pointsFor": 101,
         "pointsAgainst": 118
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "lac": {
       "team": {
@@ -4921,7 +4871,7 @@
         "pointsFor": 106,
         "pointsAgainst": 124
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "mia": {
       "team": {
@@ -5131,7 +5081,7 @@
         "pointsFor": 72,
         "pointsAgainst": 143
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "sf": {
       "team": {
@@ -5341,7 +5291,7 @@
         "pointsFor": 120,
         "pointsAgainst": 93
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "chi": {
       "team": {
@@ -5551,7 +5501,7 @@
         "pointsFor": 144,
         "pointsAgainst": 120
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "car": {
       "team": {
@@ -5761,7 +5711,7 @@
         "pointsFor": 168,
         "pointsAgainst": 111
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "nyg": {
       "team": {
@@ -5971,7 +5921,7 @@
         "pointsFor": 98,
         "pointsAgainst": 131
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "det": {
       "team": {
@@ -6181,7 +6131,7 @@
         "pointsFor": 130,
         "pointsAgainst": 109
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "min": {
       "team": {
@@ -6391,7 +6341,7 @@
         "pointsFor": 102,
         "pointsAgainst": 84
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "sea": {
       "team": {
@@ -6601,7 +6551,7 @@
         "pointsFor": 136,
         "pointsAgainst": 70
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "la": {
       "team": {
@@ -6811,7 +6761,7 @@
         "pointsFor": 91,
         "pointsAgainst": 100
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "gb": {
       "team": {
@@ -7021,7 +6971,7 @@
         "pointsFor": 130,
         "pointsAgainst": 114
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "was": {
       "team": {
@@ -7231,7 +7181,7 @@
         "pointsFor": 107,
         "pointsAgainst": 95
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "tb": {
       "team": {
@@ -7441,7 +7391,7 @@
         "pointsFor": 119,
         "pointsAgainst": 123
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "dal": {
       "team": {
@@ -7651,7 +7601,7 @@
         "pointsFor": 146,
         "pointsAgainst": 165
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "no": {
       "team": {
@@ -7861,7 +7811,7 @@
         "pointsFor": 137,
         "pointsAgainst": 140
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "phi": {
       "team": {
@@ -8071,7 +8021,7 @@
         "pointsFor": 107,
         "pointsAgainst": 146
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "atl": {
       "team": {
@@ -8281,7 +8231,7 @@
         "pointsFor": 70,
         "pointsAgainst": 122
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     },
     "ari": {
       "team": {
@@ -8491,7 +8441,7 @@
         "pointsFor": 93,
         "pointsAgainst": 175
       },
-      "generatedAt": "2026-12-31T18:03:33.787Z"
+      "generatedAt": "2027-01-01T18:27:50.933Z"
     }
   }
 }
