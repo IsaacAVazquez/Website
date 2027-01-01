@@ -79,6 +79,26 @@
       },
       {
         "position": 4,
+        "playedGames": 19,
+        "won": 9,
+        "draw": 6,
+        "lost": 4,
+        "points": 33,
+        "goalsFor": 30,
+        "goalsAgainst": 15,
+        "goalDifference": 15,
+        "team": {
+          "id": "341",
+          "name": "Leeds United FC",
+          "shortName": "Leeds United",
+          "tla": "LEE",
+          "crest": "https://crests.football-data.org/341.png",
+          "venue": null,
+          "accentColor": "#1D428A"
+        }
+      },
+      {
+        "position": 5,
         "playedGames": 18,
         "won": 9,
         "draw": 6,
@@ -95,26 +115,6 @@
           "crest": "https://crests.football-data.org/64.png",
           "venue": null,
           "accentColor": "#C8102E"
-        }
-      },
-      {
-        "position": 5,
-        "playedGames": 18,
-        "won": 8,
-        "draw": 6,
-        "lost": 4,
-        "points": 30,
-        "goalsFor": 27,
-        "goalsAgainst": 14,
-        "goalDifference": 13,
-        "team": {
-          "id": "341",
-          "name": "Leeds United FC",
-          "shortName": "Leeds United",
-          "tla": "LEE",
-          "crest": "https://crests.football-data.org/341.png",
-          "venue": null,
-          "accentColor": "#1D428A"
         }
       },
       {
@@ -279,14 +279,14 @@
       },
       {
         "position": 14,
-        "playedGames": 18,
+        "playedGames": 19,
         "won": 4,
         "draw": 7,
-        "lost": 7,
+        "lost": 8,
         "points": 19,
-        "goalsFor": 18,
-        "goalsAgainst": 25,
-        "goalDifference": -7,
+        "goalsFor": 19,
+        "goalsAgainst": 28,
+        "goalDifference": -9,
         "team": {
           "id": "62",
           "name": "Everton FC",
@@ -1035,9 +1035,9 @@
         "name": "Dominic Calvert-Lewin",
         "teamId": "341",
         "teamName": "Leeds United",
-        "goals": 10,
-        "assists": 2,
-        "appearances": 18
+        "goals": 11,
+        "assists": 3,
+        "appearances": 19
       },
       {
         "rank": 3,
@@ -1100,7 +1100,7 @@
         "teamName": "Everton",
         "goals": 7,
         "assists": 2,
-        "appearances": 18
+        "appearances": 19
       },
       {
         "rank": 10,
@@ -1186,7 +1186,7 @@
         "totalGoals": 33
       }
     ],
-    "generatedAt": "2027-01-01T12:52:28.910Z"
+    "generatedAt": "2027-01-01T22:16:59.623Z"
   },
   "teamSnapshots": {
     "57": {
@@ -1483,7 +1483,7 @@
         "goalsFor": 11,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "58": {
       "team": {
@@ -1779,7 +1779,7 @@
         "goalsFor": 15,
         "goalsAgainst": 8
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "61": {
       "team": {
@@ -2075,7 +2075,7 @@
         "goalsFor": 13,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "62": {
       "team": {
@@ -2093,6 +2093,32 @@
         "manager": null
       },
       "recentFixtures": [
+        {
+          "id": "560724",
+          "utcDate": "2027-01-01T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 19,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "341",
+            "name": "Leeds United FC",
+            "shortName": "Leeds United",
+            "tla": "LEE",
+            "crest": "https://crests.football-data.org/341.png"
+          },
+          "awayTeam": {
+            "id": "62",
+            "name": "Everton FC",
+            "shortName": "Everton",
+            "tla": "EVE",
+            "crest": "https://crests.football-data.org/62.png"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "home": 3,
+            "away": 1
+          }
+        },
         {
           "id": "560720",
           "utcDate": "2026-12-29T20:15:00Z",
@@ -2196,61 +2222,9 @@
             "home": 2,
             "away": 1
           }
-        },
-        {
-          "id": "560681",
-          "utcDate": "2026-12-06T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "62",
-            "name": "Everton FC",
-            "shortName": "Everton",
-            "tla": "EVE",
-            "crest": "https://crests.football-data.org/62.png"
-          },
-          "awayTeam": {
-            "id": "63",
-            "name": "Fulham FC",
-            "shortName": "Fulham",
-            "tla": "FUL",
-            "crest": "https://crests.football-data.org/63.png"
-          },
-          "score": {
-            "winner": "DRAW",
-            "home": 2,
-            "away": 2
-          }
         }
       ],
       "upcomingFixtures": [
-        {
-          "id": "560724",
-          "utcDate": "2027-01-01T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 19,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "341",
-            "name": "Leeds United FC",
-            "shortName": "Leeds United",
-            "tla": "LEE",
-            "crest": "https://crests.football-data.org/341.png"
-          },
-          "awayTeam": {
-            "id": "62",
-            "name": "Everton FC",
-            "shortName": "Everton",
-            "tla": "EVE",
-            "crest": "https://crests.football-data.org/62.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
         {
           "id": "560738",
           "utcDate": "2027-01-05T19:30:00Z",
@@ -2354,24 +2328,50 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "560777",
+          "utcDate": "2027-02-07T14:00:00Z",
+          "status": "TIMED",
+          "matchday": 24,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "62",
+            "name": "Everton FC",
+            "shortName": "Everton",
+            "tla": "EVE",
+            "crest": "https://crests.football-data.org/62.png"
+          },
+          "awayTeam": {
+            "id": "67",
+            "name": "Newcastle United FC",
+            "shortName": "Newcastle",
+            "tla": "NEW",
+            "crest": "https://crests.football-data.org/67.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
         "sequence": [
+          "L",
           "D",
           "L",
           "L",
-          "L",
-          "D"
+          "L"
         ],
         "wins": 0,
-        "draws": 2,
-        "losses": 3,
-        "points": 2,
-        "goalsFor": 4,
-        "goalsAgainst": 8
+        "draws": 1,
+        "losses": 4,
+        "points": 1,
+        "goalsFor": 3,
+        "goalsAgainst": 9
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "63": {
       "team": {
@@ -2667,7 +2667,7 @@
         "goalsFor": 3,
         "goalsAgainst": 13
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "64": {
       "team": {
@@ -2963,7 +2963,7 @@
         "goalsFor": 8,
         "goalsAgainst": 7
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "65": {
       "team": {
@@ -3259,7 +3259,7 @@
         "goalsFor": 8,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "66": {
       "team": {
@@ -3555,7 +3555,7 @@
         "goalsFor": 10,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "67": {
       "team": {
@@ -3851,7 +3851,7 @@
         "goalsFor": 10,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "71": {
       "team": {
@@ -4147,7 +4147,7 @@
         "goalsFor": 7,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "73": {
       "team": {
@@ -4443,7 +4443,7 @@
         "goalsFor": 4,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "322": {
       "team": {
@@ -4739,7 +4739,7 @@
         "goalsFor": 6,
         "goalsAgainst": 8
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "341": {
       "team": {
@@ -4890,32 +4890,6 @@
       ],
       "upcomingFixtures": [
         {
-          "id": "560724",
-          "utcDate": "2027-01-01T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 19,
-          "stage": "REGULAR_SEASON",
-          "homeTeam": {
-            "id": "341",
-            "name": "Leeds United FC",
-            "shortName": "Leeds United",
-            "tla": "LEE",
-            "crest": "https://crests.football-data.org/341.png"
-          },
-          "awayTeam": {
-            "id": "62",
-            "name": "Everton FC",
-            "shortName": "Everton",
-            "tla": "EVE",
-            "crest": "https://crests.football-data.org/62.png"
-          },
-          "score": {
-            "winner": null,
-            "home": null,
-            "away": null
-          }
-        },
-        {
           "id": "560733",
           "utcDate": "2027-01-06T20:15:00Z",
           "status": "TIMED",
@@ -5018,6 +4992,32 @@
             "home": null,
             "away": null
           }
+        },
+        {
+          "id": "560779",
+          "utcDate": "2027-02-05T20:00:00Z",
+          "status": "TIMED",
+          "matchday": 24,
+          "stage": "REGULAR_SEASON",
+          "homeTeam": {
+            "id": "341",
+            "name": "Leeds United FC",
+            "shortName": "Leeds United",
+            "tla": "LEE",
+            "crest": "https://crests.football-data.org/341.png"
+          },
+          "awayTeam": {
+            "id": "1044",
+            "name": "AFC Bournemouth",
+            "shortName": "Bournemouth",
+            "tla": "BOU",
+            "crest": "https://crests.football-data.org/bournemouth.png"
+          },
+          "score": {
+            "winner": null,
+            "home": null,
+            "away": null
+          }
         }
       ],
       "form": {
@@ -5035,7 +5035,7 @@
         "goalsFor": 10,
         "goalsAgainst": 3
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "349": {
       "team": {
@@ -5331,7 +5331,7 @@
         "goalsFor": 1,
         "goalsAgainst": 13
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "351": {
       "team": {
@@ -5627,7 +5627,7 @@
         "goalsFor": 6,
         "goalsAgainst": 7
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "354": {
       "team": {
@@ -5923,7 +5923,7 @@
         "goalsFor": 8,
         "goalsAgainst": 9
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "397": {
       "team": {
@@ -6219,7 +6219,7 @@
         "goalsFor": 11,
         "goalsAgainst": 2
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "402": {
       "team": {
@@ -6515,7 +6515,7 @@
         "goalsFor": 7,
         "goalsAgainst": 6
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "1044": {
       "team": {
@@ -6811,7 +6811,7 @@
         "goalsFor": 4,
         "goalsAgainst": 8
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     },
     "1076": {
       "team": {
@@ -7107,7 +7107,7 @@
         "goalsFor": 4,
         "goalsAgainst": 16
       },
-      "generatedAt": "2027-01-01T12:52:28.910Z"
+      "generatedAt": "2027-01-01T22:16:59.623Z"
     }
   }
 }
