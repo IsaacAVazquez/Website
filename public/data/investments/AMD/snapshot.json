@@ -1,10 +1,10 @@
 {
   "symbol": "AMD",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5991,
-      "ttmPe": 105.27,
-      "marketCap": 790100160000,
-      "psRatio": 17.39,
-      "pbRatio": 11.55,
-      "pegRatio": 1.14
+      "ttmPe": 101.4,
+      "marketCap": 761115840000,
+      "psRatio": 16.75,
+      "pbRatio": 11.13,
+      "pegRatio": 1.09
     },
     "profitability": {
       "roe": 3.58,
@@ -6209,33 +6209,17 @@
       ]
     },
     "wacc": {
-      "wacc": 25.25,
-      "costOfEquity": 25.53,
+      "wacc": 24.48,
+      "costOfEquity": 24.759999999999998,
       "costOfDebt": 0.7000000000000001,
       "taxRate": 40,
-      "beta": 2.6167,
-      "marketCap": 790100160000
+      "beta": 2.5526,
+      "marketCap": 761115840000
     },
     "beta": {
-      "beta5y": 2.6167
+      "beta5y": 2.5526
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 211.58,
-        "high": 216.05,
-        "low": 209.24,
-        "close": 215.61,
-        "volume": 20326900
-      },
-      {
-        "date": "2025-12-30",
-        "open": 215.87,
-        "high": 216.82,
-        "low": 214.33,
-        "close": 215.34,
-        "volume": 16409600
-      },
       {
         "date": "2025-12-31",
         "open": 215.82,
@@ -8234,7 +8218,23 @@
         "high": 483.75,
         "low": 474.5,
         "close": 476.95,
-        "volume": 10882800
+        "volume": 10910400
+      },
+      {
+        "date": "2026-12-30",
+        "open": 479.73,
+        "high": 487.99,
+        "low": 469.06,
+        "close": 473.05,
+        "volume": 13033900
+      },
+      {
+        "date": "2026-12-31",
+        "open": 469.51,
+        "high": 473.77,
+        "low": 459.07,
+        "close": 466.37,
+        "volume": 15765300
       }
     ],
     "news": [
@@ -8323,20 +8323,20 @@
       {
         "name": "Dr. Fei-Fei Li Ph.D.",
         "title": "Executive VP & Chief Scientist",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
         "name": "Dr. Lisa T. Su Ph.D.",
         "title": "Chair & CEO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 4540876
       },
       {
         "name": "Mr. Forrest E. Norrod",
         "title": "Executive VP of Networking & Systems Strategy",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 1939077
       },
@@ -8351,27 +8351,27 @@
       {
         "name": "Mr. Mark D. Papermaster",
         "title": "President & CTO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 2165455
       },
       {
         "name": "Mr. Paul Darren Grasby",
         "title": "Executive VP, Chief Sales Officer & President of EMEA",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2180902
       },
       {
         "name": "Ms. Emily Ellis",
         "title": "Corporate VP, Chief Accounting Officer & Principal Accounting Officer",
-        "age": 42,
+        "age": 43,
         "yearBorn": 1983
       },
       {
         "name": "Ms. Jean X. Hu Ph.D.",
         "title": "Executive VP, CFO & Treasurer",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 1976642
       },
@@ -8383,43 +8383,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 105.27,
-        "industryAvg": 18.42
+        "value": 101.4,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 17.39,
-        "industryAvg": 9.02
+        "value": 16.75,
+        "industryAvg": 8.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 11.55,
-        "industryAvg": 8.21
+        "value": 11.13,
+        "industryAvg": 7.98
       },
       {
         "metric": "ROE",
         "value": 3.58,
-        "industryAvg": 59.63
+        "industryAvg": 58.75
       },
       {
         "metric": "ROA",
         "value": 2.71,
-        "industryAvg": 42.54
+        "industryAvg": 41.839999999999996
       },
       {
         "metric": "Gross Margin",
         "value": 53.900000000000006,
-        "industryAvg": 68.31
+        "industryAvg": 68.19
       },
       {
         "metric": "EBITDA Margin",
         "value": 20.21,
-        "industryAvg": 81.51
+        "industryAvg": 81.13
       },
       {
         "metric": "Net Margin",
         "value": 18.15,
-        "industryAvg": 56.76
+        "industryAvg": 56.55
       }
     ]
   }

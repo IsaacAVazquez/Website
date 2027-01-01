@@ -1,10 +1,10 @@
 {
   "symbol": "CB",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -41,7 +41,7 @@
     "fundamentals": {
       "ttmEps": 28.5733,
       "ttmPe": 12.73,
-      "marketCap": 140289792860,
+      "marketCap": 140270511160,
       "psRatio": 2.25,
       "pbRatio": 1.92,
       "pegRatio": 2.81
@@ -5728,33 +5728,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.36,
-      "costOfEquity": 7.090000000000001,
+      "wacc": 6.6000000000000005,
+      "costOfEquity": 7.37,
       "costOfDebt": 1.09,
       "taxRate": 20,
-      "beta": 0.262,
-      "marketCap": 140289792860
+      "beta": 0.2825,
+      "marketCap": 140270511160
     },
     "beta": {
-      "beta5y": 0.262
+      "beta5y": 0.2825
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 314.36,
-        "high": 315.08,
-        "low": 313,
-        "close": 314.45,
-        "volume": 938500
-      },
-      {
-        "date": "2025-12-30",
-        "open": 314.46,
-        "high": 315.05,
-        "low": 312.89,
-        "close": 314.14,
-        "volume": 732700
-      },
       {
         "date": "2025-12-31",
         "open": 313.84,
@@ -7754,23 +7738,39 @@
         "low": 362.88,
         "close": 365.1,
         "volume": 836000
+      },
+      {
+        "date": "2026-12-30",
+        "open": 364.44,
+        "high": 366.44,
+        "low": 363,
+        "close": 364.23,
+        "volume": 1219100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 363.08,
+        "high": 364.42,
+        "low": 362.89,
+        "close": 363.74,
+        "volume": 1081300
       }
     ],
     "news": [
-      {
-        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
-        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-03",
-        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
-        "type": "STORY"
-      },
       {
         "uuid": "fd4f80af-5519-3ab3-90f3-9d5976e9486e",
         "title": "The Zacks Analyst Blog Highlights Exxon Mobil, Bristol-Myers Squibb, Chubb and Hamilton Beach Brands",
         "publisher": "Zacks",
         "reportDate": "2025-04-03",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-exxon-145000755.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "05a0ef3f-3a4e-3300-ad29-88aba4207891",
+        "title": "Top Research Reports for Exxon Mobil, Bristol-Myers Squibb & Chubb",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-03",
+        "link": "https://finance.yahoo.com/news/top-research-reports-exxon-mobil-202600539.html",
         "type": "STORY"
       },
       {
@@ -7798,19 +7798,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c50f9178-bc22-3ab0-a07c-8cb31d7541f4",
-        "title": "Zacks Industry Outlook Highlights Berkshire Hathaway, The Progressive, Chubb, The Travelers Companies and The Allstate",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-berkshire-132800117.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "7157263e-9335-325f-9342-9023ba098971",
         "title": "5 Stocks to Watch From the Prospering P&C Insurance Industry",
         "publisher": "Zacks",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/5-stocks-watch-prospering-p-192300678.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "c50f9178-bc22-3ab0-a07c-8cb31d7541f4",
+        "title": "Zacks Industry Outlook Highlights Berkshire Hathaway, The Progressive, Chubb, The Travelers Companies and The Allstate",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/zacks-industry-outlook-highlights-berkshire-132800117.html",
         "type": "STORY"
       },
       {
@@ -7846,7 +7846,7 @@
       {
         "name": "Mr. Evan G. Greenberg",
         "title": "Chairman & CEO",
-        "age": 70,
+        "age": 71,
         "yearBorn": 1955,
         "totalPay": 14330454
       },
@@ -7861,41 +7861,41 @@
       {
         "name": "Mr. John W. Keogh",
         "title": "Chairman of North America Insurance, President & COO",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 6082297
       },
       {
         "name": "Mr. Joseph F. Wayland J.D.",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958
       },
       {
         "name": "Mr. Juan Luis Ortega Guarderas",
         "title": "Executive VP of Chubb Group & President of North America Insurance",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 3609533
       },
       {
         "name": "Mr. Peter C. Enns C.F.A.",
         "title": "Executive VP & CFO",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 3432728
       },
       {
         "name": "Mr. Sean Ringsted",
         "title": "EVP of Chubb Group, Chief Scientist, Chief Digital Business & Chief Analytics Officer",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 4361934
       },
       {
         "name": "Ms. Susan P. Spivak Bernstein",
         "title": "Senior Vice President of Investor Relations",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       }
     ],
@@ -7903,27 +7903,27 @@
       {
         "metric": "P/E (TTM)",
         "value": 12.73,
-        "industryAvg": 31.8
+        "industryAvg": 32.8
       },
       {
         "metric": "P/S Ratio",
         "value": 2.25,
-        "industryAvg": 3.89
+        "industryAvg": 4.29
       },
       {
         "metric": "P/B Ratio",
         "value": 1.92,
-        "industryAvg": 5.26
+        "industryAvg": 5.98
       },
       {
         "metric": "ROE",
         "value": 3.83,
-        "industryAvg": 20.39
+        "industryAvg": 6.17
       },
       {
         "metric": "ROA",
         "value": 1.01,
-        "industryAvg": 4.81
+        "industryAvg": 1.28
       },
       {
         "metric": "Gross Margin",
@@ -7936,7 +7936,7 @@
       {
         "metric": "Net Margin",
         "value": 17.41,
-        "industryAvg": 13.3
+        "industryAvg": 4.7
       }
     ]
   }

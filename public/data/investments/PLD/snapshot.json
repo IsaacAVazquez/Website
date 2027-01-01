@@ -1,10 +1,10 @@
 {
   "symbol": "PLD",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.5335,
-      "ttmPe": 29.38,
-      "marketCap": 124285729260,
-      "psRatio": 13.27,
-      "pbRatio": 2.22,
-      "pegRatio": 5.65
+      "ttmPe": 28.2,
+      "marketCap": 119275487040,
+      "psRatio": 12.74,
+      "pbRatio": 2.13,
+      "pegRatio": 5.42
     },
     "profitability": {
       "roe": 1.49,
@@ -5711,33 +5711,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.61,
-      "costOfEquity": 14.84,
+      "wacc": 11.459999999999999,
+      "costOfEquity": 14.78,
       "costOfDebt": 0.7799999999999999,
       "taxRate": 10,
-      "beta": 1.2511,
-      "marketCap": 124285729260
+      "beta": 1.2493,
+      "marketCap": 119275487040
     },
     "beta": {
-      "beta5y": 1.2511
+      "beta5y": 1.2493
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 129.18,
-        "high": 129.65,
-        "low": 128.03,
-        "close": 128.48,
-        "volume": 2637800
-      },
-      {
-        "date": "2025-12-30",
-        "open": 128.48,
-        "high": 129.14,
-        "low": 128.23,
-        "close": 129.01,
-        "volume": 1757500
-      },
       {
         "date": "2025-12-31",
         "open": 129.1,
@@ -7737,6 +7721,22 @@
         "low": 131.58,
         "close": 131.64,
         "volume": 2243800
+      },
+      {
+        "date": "2026-12-30",
+        "open": 131.69,
+        "high": 132.58,
+        "low": 129.55,
+        "close": 129.58,
+        "volume": 2485000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 128.96,
+        "high": 129.29,
+        "low": 127.53,
+        "close": 127.84,
+        "volume": 3043000
       }
     ],
     "news": [
@@ -7825,21 +7825,21 @@
       {
         "name": "Mr. Carter H. Andrus",
         "title": "Chief Operating Officer",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 1655500
       },
       {
         "name": "Mr. Daniel Stephen Letter",
         "title": "CEO & Director",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 2689635
       },
       {
         "name": "Mr. Hamid R. Moghadam",
         "title": "Co-Founder & Executive Chairman",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 1630001
       },
@@ -7854,14 +7854,14 @@
       {
         "name": "Mr. Timothy D. Arndt",
         "title": "Chief Financial Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 2073192
       },
       {
         "name": "Ms. Deborah K. Briones",
         "title": "Chief Legal Officer & General Counsel",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 1279635
       },
@@ -7876,25 +7876,25 @@
       {
         "name": "Ms. Trisha Burns",
         "title": "Chief Accounting Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 29.38,
-        "industryAvg": 30.19
+        "value": 28.2,
+        "industryAvg": 29.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 13.27,
-        "industryAvg": 8.93
+        "value": 12.74,
+        "industryAvg": 8.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.22,
-        "industryAvg": 2.34
+        "value": 2.13,
+        "industryAvg": 2.25
       },
       {
         "metric": "ROE",

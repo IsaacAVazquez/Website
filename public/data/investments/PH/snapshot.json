@@ -1,10 +1,10 @@
 {
   "symbol": "PH",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 22.1957,
-      "ttmPe": 43.17,
-      "marketCap": 120729420000,
-      "psRatio": 5.39,
-      "pbRatio": 7.56,
+      "ttmPe": 41.94,
+      "marketCap": 117285840000,
+      "psRatio": 5.23,
+      "pbRatio": 7.35,
       "pegRatio": 1.76
     },
     "profitability": {
@@ -6531,33 +6531,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.13,
-      "costOfEquity": 13.79,
+      "wacc": 12.139999999999999,
+      "costOfEquity": 13.850000000000001,
       "costOfDebt": 0.84,
       "taxRate": 22,
-      "beta": 1.117,
-      "marketCap": 120729420000
+      "beta": 1.1279,
+      "marketCap": 117285840000
     },
     "beta": {
-      "beta5y": 1.117
+      "beta5y": 1.1279
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 887.14,
-        "high": 893.14,
-        "low": 886.01,
-        "close": 890.55,
-        "volume": 439500
-      },
-      {
-        "date": "2025-12-30",
-        "open": 891.79,
-        "high": 896.01,
-        "low": 887.28,
-        "close": 888.82,
-        "volume": 329500
-      },
       {
         "date": "2025-12-31",
         "open": 888.32,
@@ -8557,6 +8541,22 @@
         "low": 952.6,
         "close": 959.06,
         "volume": 385500
+      },
+      {
+        "date": "2026-12-30",
+        "open": 955.69,
+        "high": 959.19,
+        "low": 945.88,
+        "close": 950.96,
+        "volume": 296300
+      },
+      {
+        "date": "2026-12-31",
+        "open": 947.08,
+        "high": 948.86,
+        "low": 925.59,
+        "close": 930.84,
+        "volume": 318000
       }
     ],
     "news": [
@@ -8585,19 +8585,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
-        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-06",
-        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b783bf9d-8274-3b27-be46-969837c2a60d",
         "title": "Parker-Hannifin Third Quarter 2025 Earnings: EPS Beats Expectations",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-06",
         "link": "https://finance.yahoo.com/news/parker-hannifin-third-quarter-2025-110055439.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "53e30e6f-eaff-39cd-a7de-14dbca17e0a3",
+        "title": "Argus Adjusts Price Target on Parker-Hannifin to $680 From $780",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-06",
+        "link": "https://finance.yahoo.com/news/argus-adjusts-price-target-parker-120843597.html",
         "type": "STORY"
       },
       {
@@ -8653,14 +8653,14 @@
       {
         "name": "Mr. Andrew D. Ross",
         "title": "President & COO",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 3464219
       },
       {
         "name": "Mr. Dinu J. Parel",
         "title": "VP and Chief Digital & Information Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       },
       {
@@ -8670,34 +8670,34 @@
       {
         "name": "Mr. Joseph R. Leonti J.D.",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 2643602
       },
       {
         "name": "Mr. Mark T. Czaja",
         "title": "VP and Chief Technology & Innovation Officer",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962
       },
       {
         "name": "Mr. Matthew A. Jacobson",
         "title": "VP & President of Filtration Group",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979,
         "totalPay": 1759614
       },
       {
         "name": "Mr. Todd M. Leombruno",
         "title": "Executive VP & CFO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3170113
       },
       {
         "name": "Ms. Jennifer A. Parmentier",
         "title": "Chairman of the Board & CEO",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 7332331
       }
@@ -8705,43 +8705,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 43.17,
-        "industryAvg": 26.56
+        "value": 41.94,
+        "industryAvg": 25.83
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.39,
-        "industryAvg": 3.22
+        "value": 5.23,
+        "industryAvg": 3.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.56,
-        "industryAvg": 5.87
+        "value": 7.35,
+        "industryAvg": 5.61
       },
       {
         "metric": "ROE",
         "value": 5.64,
-        "industryAvg": 19.81
+        "industryAvg": 16.34
       },
       {
         "metric": "ROA",
         "value": 2.4299999999999997,
-        "industryAvg": 6.79
+        "industryAvg": 8.709999999999999
       },
       {
         "metric": "Gross Margin",
         "value": 37.730000000000004,
-        "industryAvg": 29.360000000000003
+        "industryAvg": 30.159999999999997
       },
       {
         "metric": "EBITDA Margin",
         "value": 26.179999999999996,
-        "industryAvg": 16.7
+        "industryAvg": 19.71
       },
       {
         "metric": "Net Margin",
         "value": 14.75,
-        "industryAvg": 10.72
+        "industryAvg": 13.59
       }
     ]
   }

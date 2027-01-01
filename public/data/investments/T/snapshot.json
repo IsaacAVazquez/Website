@@ -1,10 +1,10 @@
 {
   "symbol": "T",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 1.8546,
-      "ttmPe": 13.18,
-      "marketCap": 165249588712,
-      "psRatio": 1.28,
-      "pbRatio": 1.55,
+      "ttmPe": 13.09,
+      "marketCap": 164100143946,
+      "psRatio": 1.27,
+      "pbRatio": 1.54,
       "pegRatio": 1.17
     },
     "profitability": {
@@ -6549,33 +6549,17 @@
       ]
     },
     "wacc": {
-      "wacc": 3.66,
-      "costOfEquity": 6.890000000000001,
+      "wacc": 3.7699999999999996,
+      "costOfEquity": 7.13,
       "costOfDebt": 1.11,
       "taxRate": 40,
-      "beta": 0.2368,
-      "marketCap": 165249588712
+      "beta": 0.2505,
+      "marketCap": 164100143946
     },
     "beta": {
-      "beta5y": 0.2368
+      "beta5y": 0.2505
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 24.68,
-        "high": 24.94,
-        "low": 24.68,
-        "close": 24.77,
-        "volume": 30322100
-      },
-      {
-        "date": "2025-12-30",
-        "open": 24.77,
-        "high": 24.86,
-        "low": 24.73,
-        "close": 24.81,
-        "volume": 21047900
-      },
       {
         "date": "2025-12-31",
         "open": 24.79,
@@ -8575,6 +8559,22 @@
         "low": 24.32,
         "close": 24.41,
         "volume": 21875900
+      },
+      {
+        "date": "2026-12-30",
+        "open": 24.4,
+        "high": 24.42,
+        "low": 24.14,
+        "close": 24.21,
+        "volume": 24396000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 24.14,
+        "high": 24.3,
+        "low": 24.03,
+        "close": 24.27,
+        "volume": 25333600
       }
     ],
     "news": [
@@ -8643,19 +8643,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
-        "title": "Charter is in talks to combine with rival Cox Communications",
-        "publisher": "Bloomberg",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "52572ff0-8db9-302d-b5b4-509603ed432f",
         "title": "Wireless, Cable and Satellite Stocks Q1 Earnings Review: Comcast (NASDAQ:CMCSA) Shines",
         "publisher": "StockStory",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/wireless-cable-satellite-stocks-q1-033338038.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "62915b2d-3052-35f6-8dc8-9c24a69041f4",
+        "title": "Charter is in talks to combine with rival Cox Communications",
+        "publisher": "Bloomberg",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/charter-talks-combine-rival-cox-074559244.html",
         "type": "STORY"
       }
     ],
@@ -8667,21 +8667,21 @@
       {
         "name": "Mr. David R. McAtee II",
         "title": "Senior EVP & General Counsel",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 4934039
       },
       {
         "name": "Mr. Jeffery Scott McElfresh",
         "title": "Chief Operating Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 4612074
       },
       {
         "name": "Mr. John T. Stankey",
         "title": "CEO, President & Chairman",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 8909937
       },
@@ -8690,78 +8690,77 @@
         "title": "Chief Communications Officer"
       },
       {
-        "name": "Mr. Pascal Desroches CPA",
-        "title": "Senior EVP & CFO",
-        "age": 61,
-        "yearBorn": 1964,
-        "totalPay": 5144684
-      },
-      {
         "name": "Mr. Rick Moore",
         "title": "Senior Vice President of Corporate Development",
-        "age": 73,
+        "age": 74,
         "yearBorn": 1952
+      },
+      {
+        "name": "Ms. Darcie M. Cakaric",
+        "title": "Senior EVP & Chief Human Resources Officer",
+        "age": 54,
+        "yearBorn": 1972
       },
       {
         "name": "Ms. Kellyn Smith Kenny M.B.A.",
         "title": "Chief Marketing & Growth Officer",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
         "name": "Ms. Lori M. Lee",
         "title": "Global Marketing Officer & Senior Executive VP of International",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 2840429
       },
       {
         "name": "Ms. Sabrina Sanders",
         "title": "Senior VP, Chief Accounting Officer & Controller",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.18,
-        "industryAvg": 13.73
+        "value": 13.09,
+        "industryAvg": 12.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.28,
-        "industryAvg": 1.24
+        "value": 1.27,
+        "industryAvg": 1.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.55,
-        "industryAvg": 1.68
+        "value": 1.54,
+        "industryAvg": 1.67
       },
       {
         "metric": "ROE",
         "value": 0.79,
-        "industryAvg": 8.16
+        "industryAvg": 10.08
       },
       {
         "metric": "ROA",
         "value": 0.2,
-        "industryAvg": 1.9900000000000002
+        "industryAvg": 2.5100000000000002
       },
       {
         "metric": "Gross Margin",
         "value": 61.51,
-        "industryAvg": 62.970000000000006
+        "industryAvg": 66.49000000000001
       },
       {
         "metric": "EBITDA Margin",
         "value": 29.87,
-        "industryAvg": 33.879999999999995
+        "industryAvg": 35.260000000000005
       },
       {
         "metric": "Net Margin",
         "value": 2.65,
-        "industryAvg": 5.88
+        "industryAvg": 8.85
       }
     ]
   }

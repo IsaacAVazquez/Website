@@ -1,10 +1,10 @@
 {
   "symbol": "TDG",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 35.55,
-      "ttmPe": 36.69,
-      "marketCap": 71180337200.18,
-      "psRatio": 6.74,
-      "pbRatio": -7.12,
-      "pegRatio": 1.11
+      "ttmPe": 35.54,
+      "marketCap": 68952460534,
+      "psRatio": 6.53,
+      "pbRatio": -6.9,
+      "pegRatio": 1.07
     },
     "profitability": {
       "roe": -5.94,
@@ -6471,33 +6471,17 @@
       ]
     },
     "wacc": {
-      "wacc": 8.540000000000001,
-      "costOfEquity": 12.15,
+      "wacc": 8.44,
+      "costOfEquity": 12.11,
       "costOfDebt": 1.54,
       "taxRate": 25,
-      "beta": 0.9081,
-      "marketCap": 71180337200.18
+      "beta": 0.9006,
+      "marketCap": 68952460534
     },
     "beta": {
-      "beta5y": 0.9081
+      "beta5y": 0.9006
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 1310,
-        "high": 1320.67,
-        "low": 1310,
-        "close": 1315.96,
-        "volume": 205700
-      },
-      {
-        "date": "2025-12-30",
-        "open": 1312.67,
-        "high": 1319.88,
-        "low": 1304.39,
-        "close": 1316.45,
-        "volume": 149200
-      },
       {
         "date": "2025-12-31",
         "open": 1326.59,
@@ -8497,6 +8481,22 @@
         "low": 1287.72,
         "close": 1302,
         "volume": 199700
+      },
+      {
+        "date": "2026-12-30",
+        "open": 1298.45,
+        "high": 1304.41,
+        "low": 1288.73,
+        "close": 1293.24,
+        "volume": 242200
+      },
+      {
+        "date": "2026-12-31",
+        "open": 1288.78,
+        "high": 1289,
+        "low": 1252.71,
+        "close": 1263.37,
+        "volume": 230100
       }
     ],
     "news": [
@@ -8593,7 +8593,7 @@
       {
         "name": "Mr. Armani Vadiee",
         "title": "General Counsel, Chief Compliance Officer & Secretary",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980
       },
       {
@@ -8603,7 +8603,7 @@
       {
         "name": "Mr. Joel B. Reiss",
         "title": "Co-Chief Operating Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 31053671
       },
@@ -8614,14 +8614,14 @@
       {
         "name": "Mr. Michael J. Lisman",
         "title": "CEO, President & Director",
-        "age": 42,
+        "age": 43,
         "yearBorn": 1983,
         "totalPay": 28530024
       },
       {
         "name": "Mr. Patrick Joseph Murphy",
         "title": "Co-Chief Operating Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 13843634
       },
@@ -8632,7 +8632,7 @@
       {
         "name": "Ms. Sarah Louise Wynne",
         "title": "Chief Financial Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 11399291
       }
@@ -8640,43 +8640,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 36.69,
-        "industryAvg": 34.49
+        "value": 35.54,
+        "industryAvg": 33.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.74,
-        "industryAvg": 6.04
+        "value": 6.53,
+        "industryAvg": 5.92
       },
       {
         "metric": "P/B Ratio",
-        "value": -7.12,
-        "industryAvg": 7.95
+        "value": -6.9,
+        "industryAvg": 7.85
       },
       {
         "metric": "ROE",
         "value": -5.94,
-        "industryAvg": 13.34
+        "industryAvg": 13.79
       },
       {
         "metric": "ROA",
         "value": 2.15,
-        "industryAvg": 5
+        "industryAvg": 4.99
       },
       {
         "metric": "Gross Margin",
         "value": 59,
-        "industryAvg": 23.419999999999998
+        "industryAvg": 23.29
       },
       {
         "metric": "EBITDA Margin",
         "value": 48.06,
-        "industryAvg": 16.39
+        "industryAvg": 16.61
       },
       {
         "metric": "Net Margin",
         "value": 19.68,
-        "industryAvg": 8.95
+        "industryAvg": 9.180000000000001
       }
     ]
   }

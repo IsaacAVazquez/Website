@@ -1,10 +1,10 @@
 {
   "symbol": "VZ",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9198,
-      "ttmPe": 13.08,
-      "marketCap": 212597050000,
-      "psRatio": 1.53,
-      "pbRatio": 2.01,
-      "pegRatio": 1.92
+      "ttmPe": 13.05,
+      "marketCap": 212058200000,
+      "psRatio": 1.52,
+      "pbRatio": 2,
+      "pegRatio": 1.91
     },
     "profitability": {
       "roe": 4.95,
@@ -4447,33 +4447,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.03,
-      "costOfEquity": 6.9,
+      "wacc": 4.109999999999999,
+      "costOfEquity": 7.049999999999999,
       "costOfDebt": 1.03,
       "taxRate": 22,
-      "beta": 0.2374,
-      "marketCap": 212597050000
+      "beta": 0.2402,
+      "marketCap": 212058200000
     },
     "beta": {
-      "beta5y": 0.2374
+      "beta5y": 0.2402
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 40.51,
-        "high": 40.7,
-        "low": 40.38,
-        "close": 40.48,
-        "volume": 16846700
-      },
-      {
-        "date": "2025-12-30",
-        "open": 40.48,
-        "high": 40.77,
-        "low": 40.42,
-        "close": 40.7,
-        "volume": 15581300
-      },
       {
         "date": "2025-12-31",
         "open": 40.71,
@@ -6473,6 +6457,22 @@
         "low": 51.16,
         "close": 51.45,
         "volume": 11114900
+      },
+      {
+        "date": "2026-12-30",
+        "open": 51.39,
+        "high": 51.58,
+        "low": 51.1,
+        "close": 51.23,
+        "volume": 11844700
+      },
+      {
+        "date": "2026-12-31",
+        "open": 51.1,
+        "high": 51.18,
+        "low": 50.69,
+        "close": 51.16,
+        "volume": 11096500
       }
     ],
     "news": [
@@ -6485,19 +6485,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b4401fae-303e-3049-8618-fe2694977919",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0b88b861-0db2-33ec-be05-8461213e5f27",
         "title": "Top Research Reports for Verizon, The Southern Co. & Blackstone",
         "publisher": "Zacks",
         "reportDate": "2025-04-08",
         "link": "https://finance.yahoo.com/news/top-research-reports-verizon-southern-204500579.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b4401fae-303e-3049-8618-fe2694977919",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, The Southern Company, Blackstone, Utah Medical Products and The Eastern Company",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-08",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-102100646.html",
         "type": "STORY"
       },
       {
@@ -6525,11 +6525,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
-        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
+        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
+        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
+        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
         "type": "STORY"
       },
       {
@@ -6541,11 +6541,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5c1d73cc-606a-3af4-8404-18be018b6c71",
-        "title": "Top Research Reports for Verizon Communications, Bristol-Myers Squibb & Canadian Pacific",
+        "uuid": "9c25d44b-7c94-3b1f-b560-33b3efaa33a6",
+        "title": "The Zacks Analyst Blog Highlights Verizon Communications, Bristol-Myers Squibb, Canadian  Pacific and Nova LifeStyle",
         "publisher": "Zacks",
         "reportDate": "2025-05-08",
-        "link": "https://finance.yahoo.com/news/top-research-reports-verizon-communications-212400011.html",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-verizon-100400847.html",
         "type": "STORY"
       },
       {
@@ -6561,21 +6561,21 @@
       {
         "name": "Mr. Anthony T. Skiadas CPA",
         "title": "Executive VP & CFO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 3006860
       },
       {
         "name": "Mr. Daniel H. Schulman",
         "title": "Director & CEO",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958,
         "totalPay": 2890221
       },
       {
         "name": "Mr. Kyle Malady",
         "title": "Executive VP & CEO of Verizon Business Group",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 3007531
       },
@@ -6590,7 +6590,7 @@
       {
         "name": "Ms. Colleen Ostrowski",
         "title": "Senior Vice President of Investor Relations",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
@@ -6604,13 +6604,13 @@
       {
         "name": "Ms. Mary-Lee Stillwell",
         "title": "Senior VP of Accounting & External Reporting and Controller",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Ms. Vandana Venkatesh",
         "title": "Executive VP & Chief Legal Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 2426257
       }
@@ -6618,43 +6618,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.08,
-        "industryAvg": 13.73
+        "value": 13.05,
+        "industryAvg": 12.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.53,
-        "industryAvg": 1.24
+        "value": 1.52,
+        "industryAvg": 1.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.01,
-        "industryAvg": 1.68
+        "value": 2,
+        "industryAvg": 1.67
       },
       {
         "metric": "ROE",
         "value": 4.95,
-        "industryAvg": 8.16
+        "industryAvg": 10.08
       },
       {
         "metric": "ROA",
         "value": 1.26,
-        "industryAvg": 1.9900000000000002
+        "industryAvg": 2.5100000000000002
       },
       {
         "metric": "Gross Margin",
         "value": 61.86000000000001,
-        "industryAvg": 62.970000000000006
+        "industryAvg": 66.49000000000001
       },
       {
         "metric": "EBITDA Margin",
         "value": 40.400000000000006,
-        "industryAvg": 33.879999999999995
+        "industryAvg": 35.260000000000005
       },
       {
         "metric": "Net Margin",
         "value": 15.15,
-        "industryAvg": 5.88
+        "industryAvg": 8.85
       }
     ]
   }

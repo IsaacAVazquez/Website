@@ -1,10 +1,10 @@
 {
   "symbol": "QCOM",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 12.6978,
-      "ttmPe": 12.95,
-      "marketCap": 176247520000,
-      "psRatio": 4.09,
-      "pbRatio": 5.8,
+      "ttmPe": 12.47,
+      "marketCap": 169676160000,
+      "psRatio": 3.93,
+      "pbRatio": 5.58,
       "pegRatio": 0.09
     },
     "profitability": {
@@ -6188,33 +6188,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.169999999999998,
-      "costOfEquity": 18.59,
+      "wacc": 17.299999999999997,
+      "costOfEquity": 18.78,
       "costOfDebt": 1.1199999999999999,
       "taxRate": 40,
-      "beta": 1.7309,
-      "marketCap": 176247520000
+      "beta": 1.7711,
+      "marketCap": 169676160000
     },
     "beta": {
-      "beta5y": 1.7309
+      "beta5y": 1.7711
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 174.01,
-        "high": 175.19,
-        "low": 172.79,
-        "close": 173.43,
-        "volume": 3978400
-      },
-      {
-        "date": "2025-12-30",
-        "open": 174.06,
-        "high": 174.4,
-        "low": 173.34,
-        "close": 173.65,
-        "volume": 3429300
-      },
       {
         "date": "2025-12-31",
         "open": 173.61,
@@ -8214,6 +8198,22 @@
         "low": 162.17,
         "close": 163.08,
         "volume": 4101600
+      },
+      {
+        "date": "2026-12-30",
+        "open": 164.11,
+        "high": 164.49,
+        "low": 159.39,
+        "close": 160.38,
+        "volume": 5145100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 159.83,
+        "high": 160.7,
+        "low": 156.31,
+        "close": 158.28,
+        "volume": 5630500
       }
     ],
     "news": [
@@ -8302,28 +8302,28 @@
       {
         "name": "Dr. Baaziz Achour",
         "title": "Executive VP & Chief Technology Officer of Qualcomm Technologies, Inc.",
-        "age": 64,
+        "age": 65,
         "yearBorn": 1961,
         "totalPay": 2707484
       },
       {
         "name": "Mr. Akash Palkhiwala",
         "title": "Executive VP, CFO & COO",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 2629426
       },
       {
         "name": "Mr. Alexander H. Rogers J.D.",
         "title": "Executive VP, President of Qualcomm Technology Licensing (QTL) & Global Affairs",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 2349262
       },
       {
         "name": "Mr. Brett William Simpson",
         "title": "Senior Vice President of Investor Relations",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
@@ -8333,7 +8333,7 @@
       {
         "name": "Mr. Cristiano Renno Amon",
         "title": "CEO, President & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 5539054
       },
@@ -8344,64 +8344,64 @@
       {
         "name": "Ms. Ann N. Cathcart Chaplin",
         "title": "Executive VP, General Counsel & Corporate Secretary",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1912775
       },
       {
         "name": "Ms. Heather Ace J.D.",
         "title": "Executive VP & Chief Human Resources Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2952043
       },
       {
         "name": "Ms. Patricia Y. Grech",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 12.95,
-        "industryAvg": 18.42
+        "value": 12.47,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.09,
-        "industryAvg": 9.02
+        "value": 3.93,
+        "industryAvg": 8.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.8,
-        "industryAvg": 8.21
+        "value": 5.58,
+        "industryAvg": 7.98
       },
       {
         "metric": "ROE",
         "value": 4.31,
-        "industryAvg": 59.63
+        "industryAvg": 58.75
       },
       {
         "metric": "ROA",
         "value": 2.12,
-        "industryAvg": 42.54
+        "industryAvg": 41.839999999999996
       },
       {
         "metric": "Gross Margin",
         "value": 50.74999999999999,
-        "industryAvg": 68.31
+        "industryAvg": 68.19
       },
       {
         "metric": "EBITDA Margin",
         "value": 17.16,
-        "industryAvg": 81.51
+        "industryAvg": 81.13
       },
       {
         "metric": "Net Margin",
         "value": 12.120000000000001,
-        "industryAvg": 56.76
+        "industryAvg": 56.55
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "RTX",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.1551,
-      "ttmPe": 34.16,
-      "marketCap": 283719865125,
-      "psRatio": 2.96,
-      "pbRatio": 4.1,
-      "pegRatio": 1.01
+      "ttmPe": 33.74,
+      "marketCap": 280224814230,
+      "psRatio": 2.92,
+      "pbRatio": 4.05,
+      "pegRatio": 1
     },
     "profitability": {
       "roe": 3.81,
@@ -6059,33 +6059,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.460000000000001,
-      "costOfEquity": 7.23,
+      "wacc": 6.7,
+      "costOfEquity": 7.51,
       "costOfDebt": 1.06,
       "taxRate": 18,
-      "beta": 0.28,
-      "marketCap": 283719865125
+      "beta": 0.2998,
+      "marketCap": 280224814230
     },
     "beta": {
-      "beta5y": 0.28
+      "beta5y": 0.2998
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 185.17,
-        "high": 185.6,
-        "low": 184.18,
-        "close": 184.42,
-        "volume": 2027200
-      },
-      {
-        "date": "2025-12-30",
-        "open": 184.93,
-        "high": 185,
-        "low": 183.7,
-        "close": 184.01,
-        "volume": 1812000
-      },
       {
         "date": "2025-12-31",
         "open": 184.1,
@@ -8085,6 +8069,22 @@
         "low": 208.32,
         "close": 208.96,
         "volume": 3259200
+      },
+      {
+        "date": "2026-12-30",
+        "open": 208.28,
+        "high": 210.27,
+        "low": 207.39,
+        "close": 209.3,
+        "volume": 4303300
+      },
+      {
+        "date": "2026-12-31",
+        "open": 209.05,
+        "high": 209.41,
+        "low": 206.07,
+        "close": 207.66,
+        "volume": 3084500
       }
     ],
     "news": [
@@ -8173,7 +8173,7 @@
       {
         "name": "Mr. Christopher T. Calio J.D.",
         "title": "Chairman & CEO",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 7169269
       },
@@ -8184,41 +8184,41 @@
       {
         "name": "Mr. Neil G. Mitchill Jr.",
         "title": "Executive VP & CFO",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 3925302
       },
       {
         "name": "Mr. Philip J. Jasper",
         "title": "President of Raytheon",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 2597293
       },
       {
         "name": "Mr. Ramsaran Maharajh Jr., J.D.",
         "title": "Executive VP & General Counsel",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Mr. Shane G. Eddy",
         "title": "President of Pratt & Whitney",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 2489045
       },
       {
         "name": "Mr. Troy D. Brunk",
         "title": "President of Collins Aerospace",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2272771
       },
       {
         "name": "Ms. Amy L. Johnson",
         "title": "Senior VP & Controller",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
@@ -8233,43 +8233,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.16,
-        "industryAvg": 34.49
+        "value": 33.74,
+        "industryAvg": 33.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.96,
-        "industryAvg": 6.04
+        "value": 2.92,
+        "industryAvg": 5.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.1,
-        "industryAvg": 7.95
+        "value": 4.05,
+        "industryAvg": 7.85
       },
       {
         "metric": "ROE",
         "value": 3.81,
-        "industryAvg": 13.34
+        "industryAvg": 13.79
       },
       {
         "metric": "ROA",
         "value": 1.47,
-        "industryAvg": 5
+        "industryAvg": 4.99
       },
       {
         "metric": "Gross Margin",
         "value": 23.25,
-        "industryAvg": 23.419999999999998
+        "industryAvg": 23.29
       },
       {
         "metric": "EBITDA Margin",
         "value": 19.15,
-        "industryAvg": 16.39
+        "industryAvg": 16.61
       },
       {
         "metric": "Net Margin",
         "value": 10.35,
-        "industryAvg": 8.95
+        "industryAvg": 9.180000000000001
       }
     ]
   }

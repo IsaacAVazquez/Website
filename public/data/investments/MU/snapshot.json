@@ -1,10 +1,10 @@
 {
   "symbol": "MU",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 110.8028,
-      "ttmPe": 6.74,
-      "marketCap": 847005100000,
-      "psRatio": 6.36,
-      "pbRatio": 6.12,
+      "ttmPe": 6.14,
+      "marketCap": 771834050000,
+      "psRatio": 5.8,
+      "pbRatio": 5.58,
       "pegRatio": 0.01
     },
     "profitability": {
@@ -5964,33 +5964,17 @@
       ]
     },
     "wacc": {
-      "wacc": 24,
-      "costOfEquity": 24.15,
+      "wacc": 23.69,
+      "costOfEquity": 23.849999999999998,
       "costOfDebt": 0,
       "taxRate": 15,
-      "beta": 2.4403,
-      "marketCap": 847005100000
+      "beta": 2.433,
+      "marketCap": 771834050000
     },
     "beta": {
-      "beta5y": 2.4403
+      "beta5y": 2.433
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 280.33,
-        "high": 294.5,
-        "low": 278.5,
-        "close": 294.37,
-        "volume": 26642900
-      },
-      {
-        "date": "2025-12-30",
-        "open": 294.7,
-        "high": 298.83,
-        "low": 292.01,
-        "close": 292.63,
-        "volume": 23056400
-      },
       {
         "date": "2025-12-31",
         "open": 293.17,
@@ -7989,7 +7973,23 @@
         "high": 746.87,
         "low": 708.87,
         "close": 712.35,
-        "volume": 28677700
+        "volume": 28843500
+      },
+      {
+        "date": "2026-12-30",
+        "open": 716.28,
+        "high": 720.25,
+        "low": 694.16,
+        "close": 698.22,
+        "volume": 25215400
+      },
+      {
+        "date": "2026-12-31",
+        "open": 685.67,
+        "high": 698,
+        "low": 672.47,
+        "close": 680.03,
+        "volume": 26664600
       }
     ],
     "news": [
@@ -8042,11 +8042,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
-        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
-        "publisher": "Zacks",
+        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
+        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
+        "publisher": "MT Newswires",
         "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
+        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
         "type": "STORY"
       },
       {
@@ -8058,11 +8058,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "3586c61d-c3b7-314a-b5c1-0def620b8629",
-        "title": "UBS Adjusts Price Target on Micron Technology to $120 From $92, Maintains Buy Rating",
-        "publisher": "MT Newswires",
+        "uuid": "2597d508-c469-363d-9fcf-1a336c3d42b1",
+        "title": "Micron (MU) Beats Stock Market Upswing: What Investors Need to Know",
+        "publisher": "Zacks",
         "reportDate": "2025-06-05",
-        "link": "https://finance.yahoo.com/news/ubs-adjusts-price-target-micron-143845185.html",
+        "link": "https://finance.yahoo.com/news/micron-mu-beats-stock-market-214515197.html",
         "type": "STORY"
       },
       {
@@ -8078,7 +8078,7 @@
       {
         "name": "Dr. Scott J. DeBoer Ph.D.",
         "title": "President & Chief Technology and Products Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 3115660
       },
@@ -8089,33 +8089,33 @@
       {
         "name": "Mr. Manish H. Bhatia",
         "title": "President & COO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 3653648
       },
       {
         "name": "Mr. Mark J. Murphy",
         "title": "Executive VP & CFO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 3506506
       },
       {
         "name": "Mr. Michael Charles Ray Ph.D.",
         "title": "Senior VP, Chief Legal Officer & Corporate Secretary",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Mr. Michael D. Cordano",
         "title": "Executive VP of Worldwide Sales",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964
       },
       {
         "name": "Mr. Sanjay Mehrotra",
         "title": "CEO & Chairman",
-        "age": 66,
+        "age": 67,
         "yearBorn": 1959,
         "totalPay": 9723800
       },
@@ -8126,13 +8126,13 @@
       {
         "name": "Mr. Scott R. Allen",
         "title": "Corporate VP & Chief Accounting Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Mr. Sumit Sadana",
         "title": "Senior Advisor to the CEO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 3816400
       }
@@ -8140,43 +8140,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 6.74,
-        "industryAvg": 18.42
+        "value": 6.14,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.36,
-        "industryAvg": 9.02
+        "value": 5.8,
+        "industryAvg": 8.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.12,
-        "industryAvg": 8.21
+        "value": 5.58,
+        "industryAvg": 7.98
       },
       {
         "metric": "ROE",
         "value": 31.540000000000003,
-        "industryAvg": 59.63
+        "industryAvg": 58.75
       },
       {
         "metric": "ROA",
         "value": 22.85,
-        "industryAvg": 42.54
+        "industryAvg": 41.839999999999996
       },
       {
         "metric": "Gross Margin",
         "value": 86.76,
-        "industryAvg": 68.31
+        "industryAvg": 68.19
       },
       {
         "metric": "EBITDA Margin",
         "value": 86.45,
-        "industryAvg": 81.51
+        "industryAvg": 81.13
       },
       {
         "metric": "Net Margin",
         "value": 69.52000000000001,
-        "industryAvg": 56.76
+        "industryAvg": 56.55
       }
     ]
   }

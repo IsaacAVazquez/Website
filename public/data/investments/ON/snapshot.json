@@ -1,10 +1,10 @@
 {
   "symbol": "ON",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 1.718,
-      "ttmPe": 40.27,
-      "marketCap": 26932795615,
-      "psRatio": 4.23,
-      "pbRatio": 3.56,
-      "pegRatio": 1.52
+      "ttmPe": 38.1,
+      "marketCap": 25480861410,
+      "psRatio": 4,
+      "pbRatio": 3.37,
+      "pegRatio": 1.44
     },
     "profitability": {
       "roe": 4.25,
@@ -6084,33 +6084,17 @@
       ]
     },
     "wacc": {
-      "wacc": 18.63,
-      "costOfEquity": 21.69,
+      "wacc": 18.279999999999998,
+      "costOfEquity": 21.46,
       "costOfDebt": 0.31,
       "taxRate": 21,
-      "beta": 2.126,
-      "marketCap": 26932795615
+      "beta": 2.1209,
+      "marketCap": 25480861410
     },
     "beta": {
-      "beta5y": 2.126
+      "beta5y": 2.1209
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 54.6,
-        "high": 55.02,
-        "low": 53.5,
-        "close": 54.02,
-        "volume": 3665000
-      },
-      {
-        "date": "2025-12-30",
-        "open": 54.34,
-        "high": 54.67,
-        "low": 54.1,
-        "close": 54.24,
-        "volume": 3055300
-      },
       {
         "date": "2025-12-31",
         "open": 54.24,
@@ -8110,6 +8094,22 @@
         "low": 67.26,
         "close": 67.55,
         "volume": 4899100
+      },
+      {
+        "date": "2026-12-30",
+        "open": 68,
+        "high": 68.23,
+        "low": 65.94,
+        "close": 66.52,
+        "volume": 6142000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 65.95,
+        "high": 66.62,
+        "low": 64.37,
+        "close": 65.46,
+        "volume": 5714800
       }
     ],
     "news": [
@@ -8138,19 +8138,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "a4599899-8a99-374c-aab0-f8c7baab98e7",
-        "title": "Some May Be Optimistic About ON Semiconductor's (NASDAQ:ON) Earnings",
-        "publisher": "Simply Wall St.",
-        "reportDate": "2025-05-12",
-        "link": "https://finance.yahoo.com/news/may-optimistic-semiconductors-nasdaq-earnings-103833748.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e9dbc5dc-5d28-32bb-b602-ed73bf763d85",
         "title": "ON Semiconductor (ON): Among Billionaire Glenn Russell Dubin’s Stock Picks with Huge Upside Potential",
         "publisher": "Insider Monkey",
         "reportDate": "2025-05-12",
         "link": "https://finance.yahoo.com/news/semiconductor-among-billionaire-glenn-russell-203717214.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "a4599899-8a99-374c-aab0-f8c7baab98e7",
+        "title": "Some May Be Optimistic About ON Semiconductor's (NASDAQ:ON) Earnings",
+        "publisher": "Simply Wall St.",
+        "reportDate": "2025-05-12",
+        "link": "https://finance.yahoo.com/news/may-optimistic-semiconductors-nasdaq-earnings-103833748.html",
         "type": "STORY"
       },
       {
@@ -8210,14 +8210,14 @@
       {
         "name": "Mr. Hassane S. El-Khoury",
         "title": "President, CEO & Director",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 1242399
       },
       {
         "name": "Mr. Jon Imperato",
         "title": "Senior Vice President of Sales & Applications",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
@@ -8231,14 +8231,14 @@
       {
         "name": "Mr. S. Thad Trent",
         "title": "Executive VP, CFO, Treasurer & Principal Accounting Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 1188542
       },
       {
         "name": "Mr. Sudhir Gopalswamy",
         "title": "Group President of Intelligent Sensing & Analog and Mixed Signal Group",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1007662
       },
@@ -8250,43 +8250,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.27,
-        "industryAvg": 18.42
+        "value": 38.1,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.23,
-        "industryAvg": 9.02
+        "value": 4,
+        "industryAvg": 8.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.56,
-        "industryAvg": 8.21
+        "value": 3.37,
+        "industryAvg": 7.98
       },
       {
         "metric": "ROE",
         "value": 4.25,
-        "industryAvg": 59.63
+        "industryAvg": 58.75
       },
       {
         "metric": "ROA",
         "value": 2.29,
-        "industryAvg": 42.54
+        "industryAvg": 41.839999999999996
       },
       {
         "metric": "Gross Margin",
         "value": 41.4,
-        "industryAvg": 68.31
+        "industryAvg": 68.19
       },
       {
         "metric": "EBITDA Margin",
         "value": 31.830000000000002,
-        "industryAvg": 81.51
+        "industryAvg": 81.13
       },
       {
         "metric": "Net Margin",
         "value": 18.23,
-        "industryAvg": 56.76
+        "industryAvg": 56.55
       }
     ]
   }

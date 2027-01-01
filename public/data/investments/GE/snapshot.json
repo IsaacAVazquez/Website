@@ -1,14 +1,11 @@
 {
   "symbol": "GE",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
-    },
-    "retainedSections": [
-      "industry"
-    ]
+      "price": "2026-12-31"
+    }
   },
   "source": "prefetched",
   "capabilities": {
@@ -43,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.6566,
-      "ttmPe": 41.6,
-      "marketCap": 372130685867.88,
-      "psRatio": 7.08,
-      "pbRatio": 21.24,
-      "pegRatio": 4.88
+      "ttmPe": 39.39,
+      "marketCap": 352331663483.04,
+      "psRatio": 6.7,
+      "pbRatio": 20.11,
+      "pegRatio": 4.62
     },
     "profitability": {
       "roe": 13.01,
@@ -7108,33 +7105,17 @@
       ]
     },
     "wacc": {
-      "wacc": 15.299999999999999,
-      "costOfEquity": 16.04,
+      "wacc": 15.35,
+      "costOfEquity": 16.14,
       "costOfDebt": 1.2,
       "taxRate": 14.000000000000002,
-      "beta": 1.405,
-      "marketCap": 372130685867.88
+      "beta": 1.4274,
+      "marketCap": 352331663483.04
     },
     "beta": {
-      "beta5y": 1.405
+      "beta5y": 1.4274
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 313.34,
-        "high": 314,
-        "low": 311.25,
-        "close": 311.58,
-        "volume": 2773200
-      },
-      {
-        "date": "2025-12-30",
-        "open": 311.94,
-        "high": 312.93,
-        "low": 310.56,
-        "close": 311.79,
-        "volume": 3155100
-      },
       {
         "date": "2025-12-31",
         "open": 312.14,
@@ -9134,6 +9115,22 @@
         "low": 352.51,
         "close": 354.47,
         "volume": 3109800
+      },
+      {
+        "date": "2026-12-30",
+        "open": 353.51,
+        "high": 355.5,
+        "low": 349.42,
+        "close": 351.43,
+        "volume": 3597000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 347.88,
+        "high": 348.22,
+        "low": 338.6,
+        "close": 340.96,
+        "volume": 3675100
       }
     ],
     "news": [
@@ -9162,19 +9159,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "7cea8e87-7aed-3f2d-bbc4-b640c0bea25f",
-        "title": "Dow Jones Futures Rise As Trump Says 80% China Tariff 'Seems Right'; Robinhood Leads 6 New Buys",
-        "publisher": "Investor's Business Daily",
-        "reportDate": "2025-05-09",
-        "link": "https://finance.yahoo.com/m/7cea8e87-7aed-3f2d-bbc4-b640c0bea25f/dow-jones-futures-rise-as.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "60c8b30b-fb84-30f1-bb0d-808be867ee93",
         "title": "GE Vernova: What's Energizing This General Electric Spinoff? Eye-Popping Growth For Starters",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-05-09",
         "link": "https://finance.yahoo.com/m/60c8b30b-fb84-30f1-bb0d-808be867ee93/ge-vernova%3A-what%27s-energizing.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7cea8e87-7aed-3f2d-bbc4-b640c0bea25f",
+        "title": "Dow Jones Futures Rise As Trump Says 80% China Tariff 'Seems Right'; Robinhood Leads 6 New Buys",
+        "publisher": "Investor's Business Daily",
+        "reportDate": "2025-05-09",
+        "link": "https://finance.yahoo.com/m/7cea8e87-7aed-3f2d-bbc4-b640c0bea25f/dow-jones-futures-rise-as.html",
         "type": "STORY"
       },
       {
@@ -9222,14 +9219,14 @@
       {
         "name": "Mr. Christian E. Meisner",
         "title": "Chief Human Resources Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2267604
       },
       {
         "name": "Mr. Christoph A. Pereira",
         "title": "CEO of Software, Strategy & Sustainability",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
@@ -9239,41 +9236,41 @@
       {
         "name": "Mr. H. Lawrence Culp Jr.",
         "title": "Chairman & CEO",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 10262962
       },
       {
         "name": "Mr. John R. Phillips III",
         "title": "Senior VP, General Counsel & Secretary",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 2419640
       },
       {
         "name": "Mr. Mohamed Ali",
         "title": "President & CEO of Commercial Engines and Services",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2355842
       },
       {
         "name": "Mr. Rahul Ghai",
         "title": "Senior VP & CFO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 3251678
       },
       {
         "name": "Mr. Riccardo Procacci Ph.D.",
         "title": "President and CEO of Propulsion & Additive Technologies",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Mr. Robert M. Giglietti",
         "title": "VP, Chief Accounting Officer, Controller & Treasurer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
@@ -9284,43 +9281,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 40.34,
-        "industryAvg": 34.04
+        "value": 39.39,
+        "industryAvg": 33.67
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.86,
-        "industryAvg": 5.95
+        "value": 6.7,
+        "industryAvg": 5.92
       },
       {
         "metric": "P/B Ratio",
-        "value": 20.6,
-        "industryAvg": 7.84
+        "value": 20.11,
+        "industryAvg": 7.85
       },
       {
         "metric": "ROE",
         "value": 13.01,
-        "industryAvg": 13.34
+        "industryAvg": 13.79
       },
       {
         "metric": "ROA",
         "value": 1.7999999999999998,
-        "industryAvg": 5
+        "industryAvg": 4.99
       },
       {
         "metric": "Gross Margin",
         "value": 28.349999999999998,
-        "industryAvg": 23.419999999999998
+        "industryAvg": 23.29
       },
       {
         "metric": "EBITDA Margin",
         "value": 23.880000000000003,
-        "industryAvg": 16.39
+        "industryAvg": 16.61
       },
       {
         "metric": "Net Margin",
         "value": 16.21,
-        "industryAvg": 8.95
+        "industryAvg": 9.180000000000001
       }
     ]
   }

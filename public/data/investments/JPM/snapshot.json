@@ -1,10 +1,10 @@
 {
   "symbol": "JPM",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.8359,
-      "ttmPe": 13.07,
-      "marketCap": 827006952000,
-      "psRatio": 4.16,
-      "pbRatio": 2.22,
-      "pegRatio": 1.35
+      "ttmPe": 12.81,
+      "marketCap": 810728124000,
+      "psRatio": 4.08,
+      "pbRatio": 2.18,
+      "pegRatio": 1.32
     },
     "profitability": {
       "roe": 4,
@@ -6408,33 +6408,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.47,
+      "wacc": 9.43,
       "costOfEquity": 13.170000000000002,
       "costOfDebt": 4.9,
       "taxRate": 24,
-      "beta": 1.0378,
-      "marketCap": 827006952000
+      "beta": 1.0394,
+      "marketCap": 810728124000
     },
     "beta": {
-      "beta5y": 1.0378
+      "beta5y": 1.0394
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 327,
-        "high": 327.77,
-        "low": 323.53,
-        "close": 323.75,
-        "volume": 8635300
-      },
-      {
-        "date": "2025-12-30",
-        "open": 324.81,
-        "high": 324.94,
-        "low": 322.49,
-        "close": 323.42,
-        "volume": 7904300
-      },
       {
         "date": "2025-12-31",
         "open": 324.34,
@@ -8434,6 +8418,22 @@
         "low": 310.56,
         "close": 311.19,
         "volume": 5222400
+      },
+      {
+        "date": "2026-12-30",
+        "open": 311.21,
+        "high": 311.5,
+        "low": 307.69,
+        "close": 308.22,
+        "volume": 6545600
+      },
+      {
+        "date": "2026-12-31",
+        "open": 307.58,
+        "high": 307.77,
+        "low": 303.75,
+        "close": 305.29,
+        "volume": 5365600
       }
     ],
     "news": [
@@ -8520,70 +8520,67 @@
     ],
     "officers": [
       {
-        "name": "Mr. Daniel Eduardo Pinto",
-        "title": "Vice Chairman",
-        "age": 62,
-        "yearBorn": 1963,
-        "totalPay": 6616871
-      },
-      {
         "name": "Mr. Douglas B. Petno",
         "title": "CEO of the Commercial & Investment Bank and Co-President",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 11631825
       },
       {
         "name": "Mr. James Dimon",
         "title": "Chairman & CEO",
-        "age": 69,
+        "age": 70,
         "yearBorn": 1956,
         "totalPay": 8087852
       },
       {
         "name": "Mr. Jeremy Barnum",
         "title": "Executive VP & CFO",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 8400000
       },
       {
+        "name": "Mr. Mikael Grubb",
+        "title": "Head of Investor Relations"
+      },
+      {
         "name": "Mr. Todd Anthony Combs M.B.A.",
         "title": "Head Strategic Investment Group of Security & Resiliency Initiative",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 147717
       },
       {
         "name": "Mr. Troy Larry Rohrbaugh",
         "title": "CEO of Consumer & Community Banking and Co-President",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 11608676
       },
       {
         "name": "Ms. Elena A. Korablina",
         "title": "MD, Firmwide Controller & Principal Accounting Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Ms. Jennifer A. Piepszak",
         "title": "Chief Operating Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 7855000
       },
       {
         "name": "Ms. Lori Ann Beer",
         "title": "Global Chief Information Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Ms. Mary Callahan Erdoes",
         "title": "Chief Executive Officer of Asset & Wealth Management and Executive VP",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 13000000
       }
@@ -8591,33 +8588,33 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.07,
-        "industryAvg": 11.58
+        "value": 12.81,
+        "industryAvg": 11.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.16,
-        "industryAvg": 3.15
+        "value": 4.08,
+        "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.22,
-        "industryAvg": 1.46
+        "value": 2.18,
+        "industryAvg": 1.48
       },
       {
         "metric": "ROE",
         "value": 4,
-        "industryAvg": 12.559999999999999
+        "industryAvg": 11.360000000000001
       },
       {
         "metric": "ROA",
         "value": 0.3,
-        "industryAvg": 0.9299999999999999
+        "industryAvg": 0.65
       },
       {
         "metric": "Net Margin",
         "value": 29.770000000000003,
-        "industryAvg": 27.67
+        "industryAvg": 26.900000000000002
       }
     ]
   }

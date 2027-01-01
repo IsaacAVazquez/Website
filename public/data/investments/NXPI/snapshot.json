@@ -1,10 +1,10 @@
 {
   "symbol": "NXPI",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.7184,
-      "ttmPe": 21.38,
-      "marketCap": 68545541400,
-      "psRatio": 4.97,
-      "pbRatio": 5.67,
-      "pegRatio": 0.53
+      "ttmPe": 20.58,
+      "marketCap": 65982172560,
+      "psRatio": 4.78,
+      "pbRatio": 5.46,
+      "pegRatio": 0.51
     },
     "profitability": {
       "roe": 7.53,
@@ -6139,33 +6139,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.869999999999997,
-      "costOfEquity": 19.439999999999998,
+      "wacc": 16.63,
+      "costOfEquity": 19.259999999999998,
       "costOfDebt": 0.98,
       "taxRate": 20,
-      "beta": 1.8391,
-      "marketCap": 68545541400
+      "beta": 1.8336,
+      "marketCap": 65982172560
     },
     "beta": {
-      "beta5y": 1.8391
+      "beta5y": 1.8336
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 222.46,
-        "high": 224.11,
-        "low": 219.14,
-        "close": 220.46,
-        "volume": 2498400
-      },
-      {
-        "date": "2025-12-30",
-        "open": 221.17,
-        "high": 223.39,
-        "low": 219.78,
-        "close": 219.98,
-        "volume": 1746100
-      },
       {
         "date": "2025-12-31",
         "open": 219.62,
@@ -8165,6 +8149,22 @@
         "low": 267.01,
         "close": 269.14,
         "volume": 2199400
+      },
+      {
+        "date": "2026-12-30",
+        "open": 271.75,
+        "high": 272.53,
+        "low": 264.85,
+        "close": 266.3,
+        "volume": 2203000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 265.8,
+        "high": 266.82,
+        "low": 258.8,
+        "close": 261.78,
+        "volume": 1998600
       }
     ],
     "news": [
@@ -8177,19 +8177,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
-        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
-        "publisher": "Investopedia",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "56967fcf-b27d-3760-9b88-11540dff348b",
         "title": "Closing Bell Movers: NXP Semi slips 7% after earnings",
         "publisher": "TipRanks",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/closing-bell-movers-nxp-semi-224521310.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "bf516d5d-637d-3db5-978c-5163ffd50ea1",
+        "title": "S&P 500 Gains and Losses Today: NXP Semiconductors Stock Falls as CEO Plans Departure",
+        "publisher": "Investopedia",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/m/bf516d5d-637d-3db5-978c-5163ffd50ea1/s%26p-500-gains-and-losses.html",
         "type": "STORY"
       },
       {
@@ -8253,20 +8253,20 @@
       {
         "name": "Mr. Andrew Hardy",
         "title": "Executive VP & Chief Sales Officer",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977
       },
       {
         "name": "Mr. Andrew J. Micallef",
         "title": "Executive VP & Chief Operations and Manufacturing Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 759138
       },
       {
         "name": "Mr. Christopher L. Jensen",
         "title": "Executive VP &  Chief Human Resources Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 709116
       },
@@ -8277,7 +8277,7 @@
       {
         "name": "Mr. Lars Reger M.B.A.",
         "title": "Executive VP & CTO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
@@ -8291,21 +8291,21 @@
       {
         "name": "Mr. Rafael Sotomayor",
         "title": "CEO, President & Executive Director",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 1352533
       },
       {
         "name": "Mr. William J. Betz",
         "title": "Executive VP & CFO",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 906088
       },
       {
         "name": "Ms. Jennifer B. Wuamett",
         "title": "Executive VP & Advisor",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 771436
       }
@@ -8313,43 +8313,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 21.38,
-        "industryAvg": 18.42
+        "value": 20.58,
+        "industryAvg": 17.46
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.97,
-        "industryAvg": 9.02
+        "value": 4.78,
+        "industryAvg": 8.74
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.67,
-        "industryAvg": 8.21
+        "value": 5.46,
+        "industryAvg": 7.98
       },
       {
         "metric": "ROE",
         "value": 7.53,
-        "industryAvg": 59.63
+        "industryAvg": 58.75
       },
       {
         "metric": "ROA",
         "value": 3.26,
-        "industryAvg": 42.54
+        "industryAvg": 41.839999999999996
       },
       {
         "metric": "Gross Margin",
         "value": 57.82000000000001,
-        "industryAvg": 68.31
+        "industryAvg": 68.19
       },
       {
         "metric": "EBITDA Margin",
         "value": 37.8,
-        "industryAvg": 81.51
+        "industryAvg": 81.13
       },
       {
         "metric": "Net Margin",
         "value": 23.35,
-        "industryAvg": 56.76
+        "industryAvg": 56.55
       }
     ]
   }

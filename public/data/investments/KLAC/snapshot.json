@@ -1,10 +1,10 @@
 {
   "symbol": "KLAC",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.0009,
-      "ttmPe": 35.43,
-      "marketCap": 185277910080,
-      "psRatio": 12.77,
-      "pbRatio": 28.4,
-      "pegRatio": 0.9
+      "ttmPe": 33.55,
+      "marketCap": 175449397920,
+      "psRatio": 12.1,
+      "pbRatio": 26.9,
+      "pegRatio": 0.85
     },
     "profitability": {
       "roe": 24.060000000000002,
@@ -6461,33 +6461,17 @@
       ]
     },
     "wacc": {
-      "wacc": 16.17,
-      "costOfEquity": 16.66,
+      "wacc": 16.05,
+      "costOfEquity": 16.56,
       "costOfDebt": 1.13,
       "taxRate": 15,
-      "beta": 1.4846,
-      "marketCap": 185277910080
+      "beta": 1.4811,
+      "marketCap": 175449397920
     },
     "beta": {
-      "beta5y": 1.4846
+      "beta5y": 1.4811
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 127.309,
-        "high": 128.607,
-        "low": 125.673,
-        "close": 126.039,
-        "volume": 6415000
-      },
-      {
-        "date": "2025-12-30",
-        "open": 126.679,
-        "high": 126.761,
-        "low": 124.123,
-        "close": 124.365,
-        "volume": 3843000
-      },
       {
         "date": "2025-12-31",
         "open": 124.365,
@@ -8487,6 +8471,22 @@
         "low": 138.73,
         "close": 139.43,
         "volume": 5664600
+      },
+      {
+        "date": "2026-12-30",
+        "open": 140.14,
+        "high": 140.14,
+        "low": 135.94,
+        "close": 137.29,
+        "volume": 5146100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 136.2,
+        "high": 137.46,
+        "low": 132.72,
+        "close": 134.24,
+        "volume": 6266200
       }
     ],
     "news": [
@@ -8563,11 +8563,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "5eeeacf1-26d3-3d4d-a281-9c0a18bbbb13",
-        "title": "KLA Corporation (NASDAQ:KLAC) Posts Better-Than-Expected Sales In Q1, Provides Encouraging Quarterly Revenue Guidance",
-        "publisher": "StockStory",
+        "uuid": "7b284d14-6b62-3ee7-a618-c21dd56b00bc",
+        "title": "KLA Corp (KLAC) Q3 2025 Earnings Call Highlights: Surpassing Revenue Expectations and Strategic ...",
+        "publisher": "GuruFocus.com",
         "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/kla-corporation-nasdaq-klac-posts-202749386.html",
+        "link": "https://finance.yahoo.com/news/kla-corp-klac-q3-2025-071854024.html",
         "type": "STORY"
       }
     ],
@@ -8575,28 +8575,28 @@
       {
         "name": "Dr. Ben Bin-Ming Tsai",
         "title": "CTO & Executive VP of Corporate Alliances",
-        "age": 66,
+        "age": 67,
         "yearBorn": 1959,
         "totalPay": 998019
       },
       {
         "name": "Mr. Ahmad A. Khan",
         "title": "President of Semiconductor Products & Customers",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 2822174
       },
       {
         "name": "Mr. Bren D. Higgins",
         "title": "Executive VP & CFO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2829313
       },
       {
         "name": "Mr. Brian W. Lorig",
         "title": "Executive Vice President of KLA Global Services",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1792407
       },
@@ -8611,21 +8611,21 @@
       {
         "name": "Mr. Richard P. Wallace",
         "title": "President, CEO & Executive Director",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 6480589
       },
       {
         "name": "Mr. Virendra A. Kirloskar",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 455182
       },
       {
         "name": "Ms. Mary Beth Wilkinson",
         "title": "Executive VP, Chief Legal Officer & Corporate Secretary",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1374819
       },
@@ -8637,43 +8637,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 35.43,
-        "industryAvg": 31.9
+        "value": 33.55,
+        "industryAvg": 30.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.77,
-        "industryAvg": 9.42
+        "value": 12.1,
+        "industryAvg": 9.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 28.4,
-        "industryAvg": 13.08
+        "value": 26.9,
+        "industryAvg": 12.78
       },
       {
         "metric": "ROE",
         "value": 24.060000000000002,
-        "industryAvg": 43.18
+        "industryAvg": 37.14
       },
       {
         "metric": "ROA",
         "value": 8.52,
-        "industryAvg": 21.18
+        "industryAvg": 22.67
       },
       {
         "metric": "Gross Margin",
         "value": 61.85000000000001,
-        "industryAvg": 50.32
+        "industryAvg": 51.11
       },
       {
         "metric": "EBITDA Margin",
         "value": 48.1,
-        "industryAvg": 37.93
+        "industryAvg": 43.9
       },
       {
         "metric": "Net Margin",
         "value": 37.44,
-        "industryAvg": 28.68
+        "industryAvg": 27.79
       }
     ]
   }

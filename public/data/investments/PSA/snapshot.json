@@ -1,10 +1,10 @@
 {
   "symbol": "PSA",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 9.5547,
-      "ttmPe": 34.08,
-      "marketCap": 60841751216,
-      "psRatio": 12.09,
-      "pbRatio": 4.2,
+      "ttmPe": 33.13,
+      "marketCap": 59147083392,
+      "psRatio": 11.75,
+      "pbRatio": 4.08,
       "pegRatio": 0.6
     },
     "profitability": {
@@ -5198,33 +5198,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.55,
-      "costOfEquity": 11.360000000000001,
+      "wacc": 9.59,
+      "costOfEquity": 11.459999999999999,
       "costOfDebt": 0.84,
       "taxRate": 40,
-      "beta": 0.8068,
-      "marketCap": 60841751216
+      "beta": 0.8161,
+      "marketCap": 59147083392
     },
     "beta": {
-      "beta5y": 0.8068
+      "beta5y": 0.8161
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 261.23,
-        "high": 262.34,
-        "low": 258.38,
-        "close": 259.32,
-        "volume": 986700
-      },
-      {
-        "date": "2025-12-30",
-        "open": 259.33,
-        "high": 261.35,
-        "low": 258.8,
-        "close": 261.13,
-        "volume": 923500
-      },
       {
         "date": "2025-12-31",
         "open": 261.04,
@@ -7224,6 +7208,22 @@
         "low": 323.84,
         "close": 325.34,
         "volume": 454500
+      },
+      {
+        "date": "2026-12-30",
+        "open": 324.98,
+        "high": 325.58,
+        "low": 320.6,
+        "close": 321.7,
+        "volume": 459100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 320.47,
+        "high": 321.08,
+        "low": 315.88,
+        "close": 316.56,
+        "volume": 530300
       }
     ],
     "news": [
@@ -7320,20 +7320,20 @@
       {
         "name": "Mr. H. Thomas Boyle III",
         "title": "CEO & Trustee",
-        "age": 41,
+        "age": 42,
         "yearBorn": 1984,
         "totalPay": 2035590
       },
       {
         "name": "Mr. Joseph D. Fisher CFA",
         "title": "President & CFO",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980
       },
       {
         "name": "Mr. Joseph D. Russell Jr.",
         "title": "Consultant",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 3019823
       },
@@ -7344,7 +7344,7 @@
       {
         "name": "Mr. Samuel Wade Sheek",
         "title": "Chief Legal Officer & Corporate Secretary",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977
       },
       {
@@ -7354,7 +7354,7 @@
       {
         "name": "Ms. Natalia N. Johnson",
         "title": "President and Chief Digital & Transformation Officer",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 1496794
       },
@@ -7366,18 +7366,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.08,
-        "industryAvg": 30.19
+        "value": 33.13,
+        "industryAvg": 29.09
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.09,
-        "industryAvg": 8.93
+        "value": 11.75,
+        "industryAvg": 8.59
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.2,
-        "industryAvg": 2.34
+        "value": 4.08,
+        "industryAvg": 2.25
       },
       {
         "metric": "ROE",

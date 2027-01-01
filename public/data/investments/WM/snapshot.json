@@ -1,10 +1,10 @@
 {
   "symbol": "WM",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.624,
-      "ttmPe": 31.87,
-      "marketCap": 96637471044,
-      "psRatio": 3.71,
-      "pbRatio": 9.79,
-      "pegRatio": 0.85
+      "ttmPe": 31.51,
+      "marketCap": 95535792738,
+      "psRatio": 3.66,
+      "pbRatio": 9.68,
+      "pegRatio": 0.84
     },
     "profitability": {
       "roe": 8.290000000000001,
@@ -5681,33 +5681,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.47,
-      "costOfEquity": 7.84,
+      "wacc": 6.29,
+      "costOfEquity": 7.630000000000001,
       "costOfDebt": 1.01,
       "taxRate": 22,
-      "beta": 0.3577,
-      "marketCap": 96637471044
+      "beta": 0.3162,
+      "marketCap": 95535792738
     },
     "beta": {
-      "beta5y": 0.3577
+      "beta5y": 0.3162
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 221.39,
-        "high": 223,
-        "low": 221.28,
-        "close": 222.29,
-        "volume": 1187500
-      },
-      {
-        "date": "2025-12-30",
-        "open": 221.43,
-        "high": 222.8,
-        "low": 221.09,
-        "close": 222.12,
-        "volume": 995200
-      },
       {
         "date": "2025-12-31",
         "open": 222.08,
@@ -7707,6 +7691,22 @@
         "low": 241.47,
         "close": 243.42,
         "volume": 1079100
+      },
+      {
+        "date": "2026-12-30",
+        "open": 242.73,
+        "high": 243.74,
+        "low": 240.7,
+        "close": 240.8,
+        "volume": 978100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 240.46,
+        "high": 241.63,
+        "low": 239.37,
+        "close": 240.21,
+        "volume": 948500
       }
     ],
     "news": [
@@ -7795,7 +7795,7 @@
       {
         "name": "Mr. Charles C. Boettcher J.D.",
         "title": "Executive VP of Corporate Development & Chief Legal Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1357356
       },
@@ -7806,7 +7806,7 @@
       {
         "name": "Mr. David L. Reed",
         "title": "CFO & Executive VP",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 973849
       },
@@ -7817,39 +7817,39 @@
       {
         "name": "Mr. James C. Fish Jr.",
         "title": "CEO & Director",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 4242287
       },
       {
         "name": "Mr. John A. Carroll",
         "title": "VP & Chief Accounting Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Mr. John J. Morris Jr.",
         "title": "President",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2344000
       },
       {
         "name": "Mr. Johnson Varkey",
         "title": "Senior VP & Chief Information Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Ms. Kimberly G. Stith",
         "title": "Senior VP & Chief Human Resources Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966
       },
       {
         "name": "Ms. Tara J. Hemmer",
         "title": "Executive VP & COO",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1507213
       }
@@ -7857,18 +7857,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.87,
-        "industryAvg": 33.15
+        "value": 31.51,
+        "industryAvg": 32.84
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.71,
-        "industryAvg": 3.72
+        "value": 3.66,
+        "industryAvg": 3.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.79,
-        "industryAvg": 5.83
+        "value": 9.68,
+        "industryAvg": 5.77
       },
       {
         "metric": "ROE",

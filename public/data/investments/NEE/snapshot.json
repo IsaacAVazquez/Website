@@ -1,10 +1,10 @@
 {
   "symbol": "NEE",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 5.5559,
-      "ttmPe": 15.14,
-      "marketCap": 176441580000,
-      "psRatio": 6.12,
-      "pbRatio": 2.87,
+      "ttmPe": 14.8,
+      "marketCap": 172478250000,
+      "psRatio": 5.98,
+      "pbRatio": 2.8,
       "pegRatio": 0.16
     },
     "profitability": {
@@ -6068,33 +6068,17 @@
       ]
     },
     "wacc": {
-      "wacc": 5.96,
-      "costOfEquity": 9.51,
+      "wacc": 5.64,
+      "costOfEquity": 9.08,
       "costOfDebt": 0.44,
       "taxRate": 40,
-      "beta": 0.5705,
-      "marketCap": 176441580000
+      "beta": 0.5055,
+      "marketCap": 172478250000
     },
     "beta": {
-      "beta5y": 0.5705
+      "beta5y": 0.5055
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 80.42,
-        "high": 81.25,
-        "low": 80.22,
-        "close": 80.27,
-        "volume": 5854600
-      },
-      {
-        "date": "2025-12-30",
-        "open": 80.2,
-        "high": 80.67,
-        "low": 80.15,
-        "close": 80.53,
-        "volume": 4075900
-      },
       {
         "date": "2025-12-31",
         "open": 80.69,
@@ -8094,6 +8078,22 @@
         "low": 83.59,
         "close": 84.15,
         "volume": 6063800
+      },
+      {
+        "date": "2026-12-30",
+        "open": 83.99,
+        "high": 84.15,
+        "low": 83.03,
+        "close": 83.12,
+        "volume": 5061100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 83.01,
+        "high": 83.03,
+        "low": 82.01,
+        "close": 82.25,
+        "volume": 7163500
       }
     ],
     "news": [
@@ -8154,19 +8154,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
-        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
-        "publisher": "Zacks",
-        "reportDate": "2025-06-19",
-        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4f71c377-d695-3cb2-a196-7bcde1c2d0c4",
         "title": "NextEra Energy price target lowered to $94 from $95 at Morgan Stanley",
         "publisher": "TipRanks",
         "reportDate": "2025-06-19",
         "link": "https://finance.yahoo.com/news/nextera-energy-price-target-lowered-132104119.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "472f7e64-e595-3e23-99fc-3238bef5acc2",
+        "title": "Is NEE Building Sustainable Growth Through Capital Spending?",
+        "publisher": "Zacks",
+        "reportDate": "2025-06-19",
+        "link": "https://finance.yahoo.com/news/nee-building-sustainable-growth-capital-155900607.html",
         "type": "STORY"
       },
       {
@@ -8182,21 +8182,21 @@
       {
         "name": "Mr. Armando Pimentel Jr.",
         "title": "Vice Chairman",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 3408271
       },
       {
         "name": "Mr. Brian W. Bolster",
         "title": "President & CEO of NextEra Energy Resources",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 2936842
       },
       {
         "name": "Mr. Charles E. Sieving J.D.",
         "title": "Executive VP and Chief Legal, Environmental & Federal Regulatory Affairs Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 3666743
       },
@@ -8211,14 +8211,14 @@
       {
         "name": "Mr. John W. Ketchum J.D.",
         "title": "President, CEO & Chairman",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 7241427
       },
       {
         "name": "Mr. Mark E. Hickson",
         "title": "Executive Vice President of Corporate Development & Strategy",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
@@ -8228,57 +8228,57 @@
       {
         "name": "Mr. Michael H. Dunne",
         "title": "CFO & Executive VP of Finance",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 2127377
       },
       {
         "name": "Mr. William John Gough",
         "title": "VP, Controller and Chief Accounting Officer",
-        "age": 38,
+        "age": 39,
         "yearBorn": 1987
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.14,
-        "industryAvg": 15.87
+        "value": 14.8,
+        "industryAvg": 15.54
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.12,
-        "industryAvg": 2.23
+        "value": 5.98,
+        "industryAvg": 2.11
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.87,
-        "industryAvg": 1.74
+        "value": 2.8,
+        "industryAvg": 1.71
       },
       {
         "metric": "ROE",
         "value": 8.05,
-        "industryAvg": 11.87
+        "industryAvg": 11.74
       },
       {
         "metric": "ROA",
         "value": 2,
-        "industryAvg": 3.2399999999999998
+        "industryAvg": 3.2199999999999998
       },
       {
         "metric": "Gross Margin",
         "value": 61.35,
-        "industryAvg": 46.07
+        "industryAvg": 46.46
       },
       {
         "metric": "EBITDA Margin",
         "value": 54.279999999999994,
-        "industryAvg": 44.07
+        "industryAvg": 44.11
       },
       {
         "metric": "Net Margin",
         "value": 59.019999999999996,
-        "industryAvg": 16.81
+        "industryAvg": 16.74
       }
     ]
   }

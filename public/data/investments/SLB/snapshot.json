@@ -1,10 +1,10 @@
 {
   "symbol": "SLB",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 2.0536,
-      "ttmPe": 23.08,
-      "marketCap": 69962400000,
-      "psRatio": 1.9,
-      "pbRatio": 2.69,
+      "ttmPe": 22.72,
+      "marketCap": 68855400000,
+      "psRatio": 1.87,
+      "pbRatio": 2.64,
       "pegRatio": 74.83
     },
     "profitability": {
@@ -6210,33 +6210,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.81,
-      "costOfEquity": 11.459999999999999,
+      "wacc": 11.05,
+      "costOfEquity": 12.959999999999999,
       "costOfDebt": 1.04,
       "taxRate": 23,
-      "beta": 0.8205,
-      "marketCap": 69962400000
+      "beta": 1.0113,
+      "marketCap": 68855400000
     },
     "beta": {
-      "beta5y": 0.8205
+      "beta5y": 1.0113
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 37.85,
-        "high": 38.14,
-        "low": 37.69,
-        "close": 37.9,
-        "volume": 6806000
-      },
-      {
-        "date": "2025-12-30",
-        "open": 38,
-        "high": 38.73,
-        "low": 38,
-        "close": 38.55,
-        "volume": 7774500
-      },
       {
         "date": "2025-12-31",
         "open": 38.55,
@@ -8236,6 +8220,22 @@
         "low": 47.1,
         "close": 47.66,
         "volume": 5936900
+      },
+      {
+        "date": "2026-12-30",
+        "open": 47.48,
+        "high": 47.61,
+        "low": 46.81,
+        "close": 47.07,
+        "volume": 5780600
+      },
+      {
+        "date": "2026-12-31",
+        "open": 47.51,
+        "high": 47.97,
+        "low": 46.38,
+        "close": 46.65,
+        "volume": 15155900
       }
     ],
     "news": [
@@ -8328,33 +8328,33 @@
       {
         "name": "Mr. Abdellah Merad",
         "title": "Executive Vice President of Core Services & Equipment",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1897794
       },
       {
         "name": "Mr. Demosthenis Pafitis",
-        "title": "Chief Technology Officer",
-        "age": 57,
+        "title": "Advisor",
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 1224750
       },
       {
         "name": "Mr. Howard Guild",
         "title": "Chief Accounting Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Mr. James R. McDonald",
         "title": "Senior Vice President of Investor Relations & Industry Affairs",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Mr. Olivier Le Peuch",
         "title": "CEO & Director",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 4058208
       },
@@ -8365,20 +8365,20 @@
       {
         "name": "Mr. Stephane Biguet",
         "title": "Executive VP & CFO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 1837839
       },
       {
         "name": "Ms. Agnieszka Kmieciak",
         "title": "Chief People Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Ms. Dianne B. Ralston J.D.",
         "title": "Chief Legal Officer & Secretary",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 1632502
       }
@@ -8386,23 +8386,23 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.08,
-        "industryAvg": 18.81
+        "value": 22.72,
+        "industryAvg": 18.55
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.9,
-        "industryAvg": 1.64
+        "value": 1.87,
+        "industryAvg": 1.61
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.69,
-        "industryAvg": 2.36
+        "value": 2.64,
+        "industryAvg": 2.33
       },
       {
         "metric": "ROE",
         "value": 2.82,
-        "industryAvg": 11.63
+        "industryAvg": 11.64
       },
       {
         "metric": "ROA",

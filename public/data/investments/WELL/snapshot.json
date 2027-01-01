@@ -1,10 +1,10 @@
 {
   "symbol": "WELL",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     },
     "retainedSections": [
       "profitability",
@@ -45,9 +45,9 @@
     "fundamentals": {
       "ttmEps": -0.5799,
       "ttmPe": 141.68,
-      "marketCap": 194198379620,
-      "psRatio": 16.76,
-      "pbRatio": 4,
+      "marketCap": 188130137754,
+      "psRatio": 16.24,
+      "pbRatio": 3.87,
       "pegRatio": 3.5
     },
     "profitability": {
@@ -5559,33 +5559,17 @@
       ]
     },
     "wacc": {
-      "wacc": 9.99,
-      "costOfEquity": 10.979999999999999,
+      "wacc": 10.08,
+      "costOfEquity": 11.110000000000001,
       "costOfDebt": 0.91,
       "taxRate": 2,
-      "beta": 0.7584,
-      "marketCap": 194198379620
+      "beta": 0.7697,
+      "marketCap": 188130137754
     },
     "beta": {
-      "beta5y": 0.7584
+      "beta5y": 0.7697
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 188.86,
-        "high": 189.77,
-        "low": 188.03,
-        "close": 189.64,
-        "volume": 1660500
-      },
-      {
-        "date": "2025-12-30",
-        "open": 190.43,
-        "high": 190.84,
-        "low": 187.74,
-        "close": 188,
-        "volume": 1668800
-      },
       {
         "date": "2025-12-31",
         "open": 188.25,
@@ -7585,6 +7569,22 @@
         "low": 262.77,
         "close": 263.08,
         "volume": 3071100
+      },
+      {
+        "date": "2026-12-30",
+        "open": 262.89,
+        "high": 264.66,
+        "low": 261.5,
+        "close": 261.72,
+        "volume": 1968900
+      },
+      {
+        "date": "2026-12-31",
+        "open": 260.23,
+        "high": 261.55,
+        "low": 256.88,
+        "close": 257.01,
+        "volume": 2777400
       }
     ],
     "news": [
@@ -7621,14 +7621,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
-        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bc41e0cd-3b1b-3c8d-a2da-6519281550c3",
         "title": "Terreno Realty Expands Portfolio With Property Buyout in Redmond",
         "publisher": "Zacks",
@@ -7637,11 +7629,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
-        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
+        "uuid": "d1906480-47aa-351e-b484-79678bc4e3bc",
+        "title": "Why Camden Property Remains a Solid Hold in the Current Market",
         "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/why-camden-property-remains-solid-153900499.html",
         "type": "STORY"
       },
       {
@@ -7653,11 +7645,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "4f40111d-551f-37eb-97c5-15cf5acf2705",
-        "title": "Welltower's Q1 FFO & Revenues Beat Estimates, Same Store NOI Rises",
+        "uuid": "928aaddf-8d20-3bc3-90bc-fb29be9ea4b4",
+        "title": "Here's What Key Metrics Tell Us About Welltower (WELL) Q1 Earnings",
         "publisher": "Zacks",
-        "reportDate": "2025-04-30",
-        "link": "https://finance.yahoo.com/news/welltowers-q1-ffo-revenues-beat-162300193.html",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/heres-key-metrics-tell-us-220008553.html",
         "type": "STORY"
       },
       {
@@ -7666,6 +7658,14 @@
         "publisher": "Simply Wall St.",
         "reportDate": "2025-04-30",
         "link": "https://finance.yahoo.com/news/welltower-nyse-well-increases-dividend-174407979.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d330e486-d14e-3b8d-b368-dfbe97bf79d9",
+        "title": "Welltower Inc (WELL) Q1 2025 Earnings Call Highlights: Strong FFO Growth and Strategic ...",
+        "publisher": "GuruFocus.com",
+        "reportDate": "2025-04-30",
+        "link": "https://finance.yahoo.com/news/welltower-inc-well-q1-2025-071314978.html",
         "type": "STORY"
       }
     ],
@@ -7681,41 +7681,41 @@
       {
         "name": "Mr. John F. Burkart",
         "title": "Vice Chairman & COO",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 2976500
       },
       {
         "name": "Mr. Joshua T. Fieweger",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       },
       {
         "name": "Mr. Matthew Grant McQueen J.D.",
         "title": "Chief Legal Officer, General Counsel & Corporate Secretary",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 2551500
       },
       {
         "name": "Mr. Nikhil Chaudhri",
         "title": "Co-President & Chief Investment Officer",
-        "age": 37,
+        "age": 38,
         "yearBorn": 1988,
         "totalPay": 3551850
       },
       {
         "name": "Mr. Shankh S. Mitra",
         "title": "CEO & Director",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981,
         "totalPay": 7911537
       },
       {
         "name": "Mr. Timothy G. McHugh C.F.A.",
         "title": "Co-President & CFO",
-        "age": 40,
+        "age": 41,
         "yearBorn": 1985,
         "totalPay": 3201500
       },
@@ -7732,17 +7732,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 141.68,
-        "industryAvg": 63.08
+        "industryAvg": 62.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.76,
-        "industryAvg": 9.46
+        "value": 16.24,
+        "industryAvg": 9.14
       },
       {
         "metric": "P/B Ratio",
-        "value": 4,
-        "industryAvg": 2.69
+        "value": 3.87,
+        "industryAvg": 2.6
       },
       {
         "metric": "ROE",

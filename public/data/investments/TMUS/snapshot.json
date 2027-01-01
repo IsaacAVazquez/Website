@@ -1,10 +1,10 @@
 {
   "symbol": "TMUS",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 10.3707,
-      "ttmPe": 16.67,
-      "marketCap": 183755323917,
-      "psRatio": 1.96,
-      "pbRatio": 3.26,
-      "pegRatio": 0.49
+      "ttmPe": 16.28,
+      "marketCap": 179429543546,
+      "psRatio": 1.91,
+      "pbRatio": 3.19,
+      "pegRatio": 0.48
     },
     "profitability": {
       "roe": 6.140000000000001,
@@ -5899,33 +5899,17 @@
       ]
     },
     "wacc": {
-      "wacc": 4.99,
-      "costOfEquity": 7.7700000000000005,
+      "wacc": 4.88,
+      "costOfEquity": 7.66,
       "costOfDebt": 0.8699999999999999,
       "taxRate": 24,
-      "beta": 0.3481,
-      "marketCap": 183755323917
+      "beta": 0.3194,
+      "marketCap": 179429543546
     },
     "beta": {
-      "beta5y": 0.3481
+      "beta5y": 0.3194
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 201.7,
-        "high": 204.18,
-        "low": 201.43,
-        "close": 203.15,
-        "volume": 4402000
-      },
-      {
-        "date": "2025-12-30",
-        "open": 202.07,
-        "high": 204.21,
-        "low": 201.68,
-        "close": 203.8,
-        "volume": 3037800
-      },
       {
         "date": "2025-12-31",
         "open": 202.5,
@@ -7925,6 +7909,22 @@
         "low": 170,
         "close": 171.6,
         "volume": 2187600
+      },
+      {
+        "date": "2026-12-30",
+        "open": 171.02,
+        "high": 171.76,
+        "low": 167.92,
+        "close": 168.08,
+        "volume": 2500100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 168.6,
+        "high": 169.25,
+        "low": 167.8,
+        "close": 168.82,
+        "volume": 1769600
       }
     ],
     "news": [
@@ -8013,20 +8013,20 @@
       {
         "name": "Dr. John C. B. Saw Ph.D.",
         "title": "President of Technology & CTO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962
       },
       {
         "name": "Mr. André Almeida",
         "title": "Chief Marketing, Brand & Broadband Officer",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 117301
       },
       {
         "name": "Mr. Daniel J. Drobac",
         "title": "VP & Chief Accounting Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
@@ -8036,35 +8036,35 @@
       {
         "name": "Mr. Jonathan A. Freier",
         "title": "Chief Operating Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 4160630
       },
       {
         "name": "Mr. Mark W. Nelson Esq., J.D.",
         "title": "Chief Legal Officer & General Counsel",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 4050013
       },
       {
         "name": "Mr. Michael J. Katz",
         "title": "Strategic Advisor",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979,
         "totalPay": 4180034
       },
       {
         "name": "Mr. Peter Osvaldik",
         "title": "Executive VP & CFO",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 4132150
       },
       {
         "name": "Mr. Srinivasan Gopalan",
         "title": "CEO, President & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 8325344
       },
@@ -8076,43 +8076,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.67,
-        "industryAvg": 13.73
+        "value": 16.28,
+        "industryAvg": 12.56
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.96,
-        "industryAvg": 1.24
+        "value": 1.91,
+        "industryAvg": 1.2
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.26,
-        "industryAvg": 1.68
+        "value": 3.19,
+        "industryAvg": 1.67
       },
       {
         "metric": "ROE",
         "value": 6.140000000000001,
-        "industryAvg": 8.16
+        "industryAvg": 10.08
       },
       {
         "metric": "ROA",
         "value": 1.6199999999999999,
-        "industryAvg": 1.9900000000000002
+        "industryAvg": 2.5100000000000002
       },
       {
         "metric": "Gross Margin",
         "value": 64.17,
-        "industryAvg": 62.970000000000006
+        "industryAvg": 66.49000000000001
       },
       {
         "metric": "EBITDA Margin",
         "value": 38.26,
-        "industryAvg": 33.879999999999995
+        "industryAvg": 35.260000000000005
       },
       {
         "metric": "Net Margin",
         "value": 14.649999999999999,
-        "industryAvg": 5.88
+        "industryAvg": 8.85
       }
     ]
   }

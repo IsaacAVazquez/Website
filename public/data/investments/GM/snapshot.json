@@ -1,10 +1,10 @@
 {
   "symbol": "GM",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.3632,
-      "ttmPe": 20.82,
-      "marketCap": 77114670000,
+      "ttmPe": 20.7,
+      "marketCap": 76673190000,
       "psRatio": 0.41,
-      "pbRatio": 1.23,
+      "pbRatio": 1.22,
       "pegRatio": 0.12
     },
     "profitability": {
@@ -5859,33 +5859,17 @@
       ]
     },
     "wacc": {
-      "wacc": 6.13,
-      "costOfEquity": 16.18,
+      "wacc": 6,
+      "costOfEquity": 15.879999999999999,
       "costOfDebt": 0.13,
       "taxRate": 14.000000000000002,
-      "beta": 1.4222,
-      "marketCap": 77114670000
+      "beta": 1.3925,
+      "marketCap": 76673190000
     },
     "beta": {
-      "beta5y": 1.4222
+      "beta5y": 1.3925
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 83.07,
-        "high": 83.36,
-        "low": 82.5,
-        "close": 82.93,
-        "volume": 4759400
-      },
-      {
-        "date": "2025-12-30",
-        "open": 83.17,
-        "high": 83.21,
-        "low": 82.18,
-        "close": 82.33,
-        "volume": 3240500
-      },
       {
         "date": "2025-12-31",
         "open": 82.25,
@@ -7885,6 +7869,22 @@
         "low": 90.42,
         "close": 90.62,
         "volume": 3575700
+      },
+      {
+        "date": "2026-12-30",
+        "open": 90.68,
+        "high": 91.15,
+        "low": 89.94,
+        "close": 90.63,
+        "volume": 4609100
+      },
+      {
+        "date": "2026-12-31",
+        "open": 90.39,
+        "high": 90.72,
+        "low": 89.41,
+        "close": 90.31,
+        "volume": 4562800
       }
     ],
     "news": [
@@ -7973,65 +7973,65 @@
       {
         "name": "Mr. Ashish Kohli C.F.A.",
         "title": "Vice President of Investor Relations",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Mr. Christopher T. Hatto",
         "title": "VP of Global Business Solutions & Chief Accounting Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Mr. Grant M. Dixton",
         "title": "Executive VP, Chief Legal & Public Policy Officer and Corporate Secretary",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Mr. Mark L. Reuss",
         "title": "President",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 4415769
       },
       {
         "name": "Mr. Paul A. Jacobson",
         "title": "Executive VP & CFO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 3233870
       },
       {
         "name": "Mr. Rory V. Harvey",
         "title": "Executive VP & President of Global Markets",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 2291093
       },
       {
         "name": "Mr. Sterling J. Anderson",
         "title": "Executive VP of Global Product & Chief Product Officer",
-        "age": 42,
+        "age": 43,
         "yearBorn": 1983,
         "totalPay": 5153618
       },
       {
         "name": "Ms. Arden McIntyre Hoffman",
         "title": "Executive VP & Chief People Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Ms. Lin-Hua Wu",
         "title": "Executive VP, Chief Marketing & Communications Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Ms. Mary T. Barra",
         "title": "Chairman & CEO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 8271898
       }
@@ -8039,43 +8039,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 20.82,
-        "industryAvg": 30.4
+        "value": 20.7,
+        "industryAvg": 45.42
       },
       {
         "metric": "P/S Ratio",
         "value": 0.41,
-        "industryAvg": 1.26
+        "industryAvg": 1.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.23,
-        "industryAvg": 2.31
+        "value": 1.22,
+        "industryAvg": 2.97
       },
       {
         "metric": "ROE",
         "value": 5.3,
-        "industryAvg": 3.7800000000000002
+        "industryAvg": 6.69
       },
       {
         "metric": "ROA",
         "value": 1.16,
-        "industryAvg": 1.23
+        "industryAvg": 2.37
       },
       {
         "metric": "Gross Margin",
         "value": 11.25,
-        "industryAvg": 14.829999999999998
+        "industryAvg": 16.21
       },
       {
         "metric": "EBITDA Margin",
         "value": 8.21,
-        "industryAvg": 8.7
+        "industryAvg": 11.360000000000001
       },
       {
         "metric": "Net Margin",
         "value": 6.61,
-        "industryAvg": 2.01
+        "industryAvg": 4.130000000000001
       }
     ]
   }

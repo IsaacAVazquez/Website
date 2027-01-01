@@ -1,10 +1,10 @@
 {
   "symbol": "FTNT",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.0755,
-      "ttmPe": 65.94,
-      "marketCap": 148766744000,
-      "psRatio": 18.88,
-      "pbRatio": 66.21,
-      "pegRatio": 1.73
+      "ttmPe": 69.47,
+      "marketCap": 156748312000,
+      "psRatio": 19.89,
+      "pbRatio": 69.77,
+      "pegRatio": 1.82
     },
     "profitability": {
       "roe": 33.47,
@@ -5905,33 +5905,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.690000000000001,
-      "costOfEquity": 12.73,
+      "wacc": 11.469999999999999,
+      "costOfEquity": 11.51,
       "costOfDebt": 0.6,
       "taxRate": 16,
-      "beta": 0.9822,
-      "marketCap": 148766744000
+      "beta": 0.8224,
+      "marketCap": 156748312000
     },
     "beta": {
-      "beta5y": 0.9822
+      "beta5y": 0.8224
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 81.28,
-        "high": 81.79,
-        "low": 80.42,
-        "close": 80.82,
-        "volume": 4864300
-      },
-      {
-        "date": "2025-12-30",
-        "open": 80.61,
-        "high": 80.87,
-        "low": 80.28,
-        "close": 80.31,
-        "volume": 2493900
-      },
       {
         "date": "2025-12-31",
         "open": 80.12,
@@ -7931,6 +7915,22 @@
         "low": 203.5,
         "close": 208.01,
         "volume": 4321200
+      },
+      {
+        "date": "2026-12-30",
+        "open": 212.25,
+        "high": 219,
+        "low": 211,
+        "close": 214.82,
+        "volume": 5434000
+      },
+      {
+        "date": "2026-12-31",
+        "open": 215,
+        "high": 217.9,
+        "low": 209.57,
+        "close": 213.67,
+        "volume": 4577400
       }
     ],
     "news": [
@@ -8039,21 +8039,21 @@
       {
         "name": "Mr. John Whittle J.D.",
         "title": "Chief Operating Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 960000
       },
       {
         "name": "Mr. Ken Xie",
         "title": "Co-Founder, Chairman & CEO",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 1302937
       },
       {
         "name": "Mr. Michael Xie",
         "title": "Co-Founder, President, CTO & Director",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 773876
       },
@@ -8064,7 +8064,7 @@
       {
         "name": "Ms. Christiane Ohlgart",
         "title": "Chief Accounting Officer, CFO and Principal Financial & Accounting Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 774515
       }
@@ -8072,17 +8072,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 65.94,
-        "industryAvg": 30.28
+        "value": 69.47,
+        "industryAvg": 30.16
       },
       {
         "metric": "P/S Ratio",
-        "value": 18.88,
-        "industryAvg": 7.23
+        "value": 19.89,
+        "industryAvg": 7.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 66.21,
+        "value": 69.77,
         "industryAvg": 7.8
       },
       {

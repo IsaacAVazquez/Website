@@ -1,10 +1,10 @@
 {
   "symbol": "AMAT",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6201,
-      "ttmPe": 24.09,
-      "marketCap": 241245673626,
-      "psRatio": 7.82,
-      "pbRatio": 9.41,
-      "pegRatio": 0.56
+      "ttmPe": 22.68,
+      "marketCap": 227159319776,
+      "psRatio": 7.37,
+      "pbRatio": 8.86,
+      "pegRatio": 0.53
     },
     "profitability": {
       "roe": 10.25,
@@ -6401,33 +6401,17 @@
       ]
     },
     "wacc": {
-      "wacc": 17.69,
-      "costOfEquity": 18.17,
+      "wacc": 17.560000000000002,
+      "costOfEquity": 18.060000000000002,
       "costOfDebt": 2.29,
       "taxRate": 13,
-      "beta": 1.6769,
-      "marketCap": 241245673626
+      "beta": 1.6773,
+      "marketCap": 227159319776
     },
     "beta": {
-      "beta5y": 1.6769
+      "beta5y": 1.6773
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 260.82,
-        "high": 264.65,
-        "low": 260,
-        "close": 263.05,
-        "volume": 2601600
-      },
-      {
-        "date": "2025-12-30",
-        "open": 264.19,
-        "high": 265.01,
-        "low": 259.78,
-        "close": 259.97,
-        "volume": 2185100
-      },
       {
         "date": "2025-12-31",
         "open": 261.47,
@@ -8427,6 +8411,22 @@
         "low": 295.55,
         "close": 298.04,
         "volume": 4685500
+      },
+      {
+        "date": "2026-12-30",
+        "open": 299.42,
+        "high": 299.81,
+        "low": 288.44,
+        "close": 291.13,
+        "volume": 5018700
+      },
+      {
+        "date": "2026-12-31",
+        "open": 290.35,
+        "high": 292.56,
+        "low": 283.4,
+        "close": 286.24,
+        "volume": 5413700
       }
     ],
     "news": [
@@ -8479,19 +8479,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1240d72c-3206-3a07-af7d-a9d81c958fbc",
-        "title": "Unlocking Applied Materials (AMAT) International Revenues: Trends, Surprises, and Prospects",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-19",
-        "link": "https://finance.yahoo.com/news/unlocking-applied-materials-amat-international-131507193.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "aeb72ce4-73b5-3db8-bc2f-cd372814c483",
         "title": "Applied Materials (AMAT) Falls on Revenue Miss, China Sales Slump",
         "publisher": "GuruFocus.com",
         "reportDate": "2025-05-19",
         "link": "https://finance.yahoo.com/news/applied-materials-amat-falls-revenue-121217985.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1240d72c-3206-3a07-af7d-a9d81c958fbc",
+        "title": "Unlocking Applied Materials (AMAT) International Revenues: Trends, Surprises, and Prospects",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-19",
+        "link": "https://finance.yahoo.com/news/unlocking-applied-materials-amat-international-131507193.html",
         "type": "STORY"
       },
       {
@@ -8515,40 +8515,40 @@
       {
         "name": "Dr. Omkaram Nalamasu Ph.D.",
         "title": "SVP, CTO, President Applied Ventures, LLC & Chair of the Growth Technical Advisory Board",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958,
         "totalPay": 1443365
       },
       {
         "name": "Dr. Prabu G. Raja Ph.D.",
         "title": "President of Semiconductor Products Group",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 1872993
       },
       {
         "name": "Mr. Adam Sanders",
         "title": "VP, Corporate Controller & Chief Accounting Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Mr. Brice A. Hill",
         "title": "Senior VP, CFO & Global Information Services",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 1774802
       },
       {
         "name": "Mr. Charles W. Read",
         "title": "Corporate VP of Business Units & Operations CFO",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966
       },
       {
         "name": "Mr. Gary E. Dickerson",
         "title": "President, CEO & Executive Director",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 2704357
       },
@@ -8559,20 +8559,20 @@
       {
         "name": "Mr. Timothy M. Deane",
         "title": "Senior Vice President of Applied Global Services",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 1614256
       },
       {
         "name": "Ms. Joji Sekhon Gill",
         "title": "Senior VP & Chief Human Resources Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
         "name": "Ms. Teri A. Little J.D.",
         "title": "Senior VP, Chief Legal Officer & Corporate Secretary",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 2699177
       }
@@ -8580,43 +8580,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 24.09,
-        "industryAvg": 31.9
+        "value": 22.68,
+        "industryAvg": 30.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.82,
-        "industryAvg": 9.42
+        "value": 7.37,
+        "industryAvg": 9.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.41,
-        "industryAvg": 13.08
+        "value": 8.86,
+        "industryAvg": 12.78
       },
       {
         "metric": "ROE",
         "value": 10.25,
-        "industryAvg": 43.18
+        "industryAvg": 37.14
       },
       {
         "metric": "ROA",
         "value": 6.0600000000000005,
-        "industryAvg": 21.18
+        "industryAvg": 22.67
       },
       {
         "metric": "Gross Margin",
         "value": 50.31,
-        "industryAvg": 50.32
+        "industryAvg": 51.11
       },
       {
         "metric": "EBITDA Margin",
         "value": 35.39,
-        "industryAvg": 37.93
+        "industryAvg": 43.9
       },
       {
         "metric": "Net Margin",
         "value": 27.839999999999996,
-        "industryAvg": 28.68
+        "industryAvg": 27.79
       }
     ]
   }

@@ -1,10 +1,10 @@
 {
   "symbol": "RACE",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 11.0597,
-      "ttmPe": 37.43,
-      "marketCap": 72611906010,
-      "psRatio": 8.57,
-      "pbRatio": 16.39,
-      "pegRatio": 3.08
+      "ttmPe": 36.93,
+      "marketCap": 71638344435,
+      "psRatio": 8.45,
+      "pbRatio": 16.17,
+      "pegRatio": 3.04
     },
     "profitability": {
       "roe": 11.360000000000001,
@@ -6236,33 +6236,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.51,
-      "costOfEquity": 12.06,
+      "wacc": 11.24,
+      "costOfEquity": 11.78,
       "costOfDebt": 0.27999999999999997,
       "taxRate": 23,
-      "beta": 0.8965,
-      "marketCap": 72611906010
+      "beta": 0.8582,
+      "marketCap": 71638344435
     },
     "beta": {
-      "beta5y": 0.8965
+      "beta5y": 0.8582
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 377.12,
-        "high": 377.59,
-        "low": 373.8,
-        "close": 375.75,
-        "volume": 418600
-      },
-      {
-        "date": "2025-12-30",
-        "open": 375.68,
-        "high": 376.5,
-        "low": 371.679,
-        "close": 372.48,
-        "volume": 348300
-      },
       {
         "date": "2025-12-31",
         "open": 371.6,
@@ -8262,6 +8246,22 @@
         "low": 411.11,
         "close": 411.94,
         "volume": 197600
+      },
+      {
+        "date": "2026-12-30",
+        "open": 412.75,
+        "high": 413.21,
+        "low": 409.62,
+        "close": 411.61,
+        "volume": 172900
+      },
+      {
+        "date": "2026-12-31",
+        "open": 410.65,
+        "high": 410.65,
+        "low": 405,
+        "close": 408.39,
+        "volume": 216600
       }
     ],
     "news": [
@@ -8330,19 +8330,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "c796803b-a3a1-3476-bacc-b8126594a359",
-        "title": "Are Consumer Discretionary Stocks Lagging  Atour Lifestyle Holdings Limited Sponsored ADR (ATAT) This Year?",
+        "uuid": "e4b46a0d-e375-352e-a0ea-f191583bf366",
+        "title": "Are Business Services Stocks Lagging  GORILLA TECH GP (GRRR) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/consumer-discretionary-stocks-lagging-atour-134003456.html",
+        "link": "https://finance.yahoo.com/news/business-services-stocks-lagging-gorilla-134006668.html",
         "type": "STORY"
       },
       {
-        "uuid": "38a3dd12-b37f-360d-9752-a56e694e265f",
-        "title": "Zacks.com featured highlights Intuit and Ferrari",
+        "uuid": "bad8b102-1dfc-3b76-9374-02a496d137e8",
+        "title": "Are Aerospace Stocks Lagging  CurtissWright (CW) This Year?",
         "publisher": "Zacks",
         "reportDate": "2025-06-24",
-        "link": "https://finance.yahoo.com/news/zacks-com-featured-highlights-intuit-073100968.html",
+        "link": "https://finance.yahoo.com/news/aerospace-stocks-lagging-curtisswright-cw-134004780.html",
         "type": "STORY"
       }
     ],
@@ -8350,39 +8350,39 @@
       {
         "name": "Mr. Antonio Picca Piccon",
         "title": "Chief Financial Officer",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964
       },
       {
         "name": "Mr. Benedetto Vigna",
         "title": "CEO & Executive Director",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 8925266
       },
       {
         "name": "Mr. Carlo Daneo",
         "title": "General Counsel",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Mr. Flavio Manzoni",
         "title": "Chief Design Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
         "name": "Mr. John Jacob Philip Elkann",
         "title": "Executive Chairman",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 1694357
       },
       {
         "name": "Mr. Marco Lovati",
         "title": "Chief Internal Audit, Risk and Compliance Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
@@ -8392,13 +8392,13 @@
       {
         "name": "Mr. Michele Antoniazzi",
         "title": "Chief Human Resources Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Ms. Maria Conti",
         "title": "Chief Communication Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
@@ -8409,43 +8409,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 37.43,
-        "industryAvg": 30.4
+        "value": 36.93,
+        "industryAvg": 45.42
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.57,
-        "industryAvg": 1.26
+        "value": 8.45,
+        "industryAvg": 1.56
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.39,
-        "industryAvg": 2.31
+        "value": 16.17,
+        "industryAvg": 2.97
       },
       {
         "metric": "ROE",
         "value": 11.360000000000001,
-        "industryAvg": 3.7800000000000002
+        "industryAvg": 6.69
       },
       {
         "metric": "ROA",
         "value": 4.17,
-        "industryAvg": 1.23
+        "industryAvg": 2.37
       },
       {
         "metric": "Gross Margin",
         "value": 52.410000000000004,
-        "industryAvg": 14.829999999999998
+        "industryAvg": 16.21
       },
       {
         "metric": "EBITDA Margin",
         "value": 39.92,
-        "industryAvg": 8.7
+        "industryAvg": 11.360000000000001
       },
       {
         "metric": "Net Margin",
         "value": 22.67,
-        "industryAvg": 2.01
+        "industryAvg": 4.130000000000001
       }
     ]
   }

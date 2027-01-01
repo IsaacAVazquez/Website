@@ -1,10 +1,10 @@
 {
   "symbol": "SAP",
-  "lastUpdated": "2026-12-26T15:27:33.781847+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-26T15:27:33.781847+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,8 +40,8 @@
     },
     "fundamentals": {
       "ttmEps": 8.1792,
-      "ttmPe": 25.07,
-      "marketCap": 231477639820,
+      "ttmPe": 25.09,
+      "marketCap": 231714728560,
       "psRatio": 5.19,
       "pbRatio": 4.45,
       "pegRatio": 2.23
@@ -6276,33 +6276,17 @@
       ]
     },
     "wacc": {
-      "wacc": 13.03,
-      "costOfEquity": 13.600000000000001,
+      "wacc": 12.809999999999999,
+      "costOfEquity": 13.370000000000001,
       "costOfDebt": 2.71,
       "taxRate": 24,
-      "beta": 1.0927,
-      "marketCap": 231477639820
+      "beta": 1.0657,
+      "marketCap": 231714728560
     },
     "beta": {
-      "beta5y": 1.0927
+      "beta5y": 1.0657
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 245.63,
-        "high": 246.55,
-        "low": 244.77,
-        "close": 246.04,
-        "volume": 821000
-      },
-      {
-        "date": "2025-12-30",
-        "open": 244.61,
-        "high": 245.95,
-        "low": 244.51,
-        "close": 244.59,
-        "volume": 648600
-      },
       {
         "date": "2025-12-31",
         "open": 244.46,
@@ -8302,6 +8286,22 @@
         "low": 205.11,
         "close": 206.49,
         "volume": 722200
+      },
+      {
+        "date": "2026-12-30",
+        "open": 206.34,
+        "high": 209.31,
+        "low": 205.7,
+        "close": 206.68,
+        "volume": 633500
+      },
+      {
+        "date": "2026-12-31",
+        "open": 207.36,
+        "high": 207.36,
+        "low": 203.5,
+        "close": 205.24,
+        "volume": 550400
       }
     ],
     "news": [
@@ -8346,19 +8346,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
-        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-20",
-        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0753f84c-94d3-3f5e-80a5-3d9416e94ec1",
         "title": "Tariff-Driven Dollar Woes Help Brighten First-Quarter Earnings",
         "publisher": "Bloomberg",
         "reportDate": "2025-05-20",
         "link": "https://finance.yahoo.com/news/tariff-driven-dollar-woes-help-120000170.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "2d4fc7f6-3a2e-3462-89e4-fd95fa911e69",
+        "title": "Accenture and SAP Join Forces to Help Companies Enable Connected Intelligence Across the Enterprise to Drive Speed and Agility in the AI Era",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-20",
+        "link": "https://finance.yahoo.com/news/accenture-sap-join-forces-help-122900476.html",
         "type": "STORY"
       },
       {
@@ -8390,70 +8390,70 @@
       {
         "name": "Jakub Cerny",
         "title": "Demand Manager & Works Council Europe Representative Member of Supervisory Board",
-        "age": 43,
+        "age": 44,
         "yearBorn": 1982,
         "totalPay": 264004
       },
       {
         "name": "Mr. Andreas Hahn",
         "title": "Chairperson of Works Council Europe & Works Council Europe Rep Member of Supervisory Board",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 264004
       },
       {
         "name": "Mr. Christian Klein",
         "title": "CEO & Member of Executive Board",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 5912559
       },
       {
         "name": "Mr. Dominik Asam",
         "title": "CFO & Member of Executive Board",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 2842253
       },
       {
         "name": "Mr. Lars Lamade",
         "title": "Head of Global Sponsorships & Deputy Chairperson of the Supervisory Board",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 325792
       },
       {
         "name": "Mr. Muhammad Alam",
         "title": "Product Experience & Advisory and Member of Executive Board",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 2522078
       },
       {
         "name": "Mr. Pascal Demat",
         "title": "Solution Advisor HCM & Works Council Europe Representative Member of Supervisory Board",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 264004
       },
       {
         "name": "Mr. Sebastian Steinhaeuser",
         "title": "Chief Strategy Officer & COO and Member of Executive Board",
-        "age": 39,
+        "age": 40,
         "yearBorn": 1986,
         "totalPay": 2392885
       },
       {
         "name": "Mr. Thomas Saueressig",
         "title": "Member of Executive Board & Chief Customer Officer",
-        "age": 40,
+        "age": 41,
         "yearBorn": 1985,
         "totalPay": 2802933
       },
       {
         "name": "Ms. Gina Vargiu-Breuer",
         "title": "Chief People Officer, Labor Director & Member of Executive Board",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 2836636
       }
@@ -8461,43 +8461,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.07,
-        "industryAvg": 25.95
+        "value": 25.09,
+        "industryAvg": 25.69
       },
       {
         "metric": "P/S Ratio",
         "value": 5.19,
-        "industryAvg": 4.46
+        "industryAvg": 4.42
       },
       {
         "metric": "P/B Ratio",
         "value": 4.45,
-        "industryAvg": 4.62
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",
         "value": 4.96,
-        "industryAvg": -0.67
+        "industryAvg": 6.13
       },
       {
         "metric": "ROA",
         "value": 2.96,
-        "industryAvg": -0.38
+        "industryAvg": 3.9699999999999998
       },
       {
         "metric": "Gross Margin",
         "value": 73.13,
-        "industryAvg": 63.519999999999996
+        "industryAvg": 66.63
       },
       {
         "metric": "EBITDA Margin",
         "value": 35.27,
-        "industryAvg": 17.349999999999998
+        "industryAvg": 27.91
       },
       {
         "metric": "Net Margin",
         "value": 21.9,
-        "industryAvg": -0.91
+        "industryAvg": 11.020000000000001
       }
     ]
   }

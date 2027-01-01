@@ -1,10 +1,10 @@
 {
   "symbol": "GWW",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 45.7228,
-      "ttmPe": 31.13,
-      "marketCap": 66728503030.69,
-      "psRatio": 3.45,
-      "pbRatio": 15.37,
+      "ttmPe": 30.5,
+      "marketCap": 65382375443,
+      "psRatio": 3.38,
+      "pbRatio": 15.06,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -5319,33 +5319,17 @@
       ]
     },
     "wacc": {
-      "wacc": 11.68,
-      "costOfEquity": 12.19,
+      "wacc": 11.690000000000001,
+      "costOfEquity": 12.21,
       "costOfDebt": 0.6799999999999999,
       "taxRate": 24,
-      "beta": 0.9131,
-      "marketCap": 66728503030.69
+      "beta": 0.9134,
+      "marketCap": 65382375443
     },
     "beta": {
-      "beta5y": 0.9131
+      "beta5y": 0.9134
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 1025.53,
-        "high": 1029.48,
-        "low": 1017.92,
-        "close": 1026.3101,
-        "volume": 223700
-      },
-      {
-        "date": "2025-12-30",
-        "open": 1022.36,
-        "high": 1026.92,
-        "low": 1013.58,
-        "close": 1021.09,
-        "volume": 254300
-      },
       {
         "date": "2025-12-31",
         "open": 1021,
@@ -7345,6 +7329,22 @@
         "low": 1419,
         "close": 1433.09,
         "volume": 202300
+      },
+      {
+        "date": "2026-12-30",
+        "open": 1427.36,
+        "high": 1433.14,
+        "low": 1412.49,
+        "close": 1419.45,
+        "volume": 160300
+      },
+      {
+        "date": "2026-12-31",
+        "open": 1414.28,
+        "high": 1430.65,
+        "low": 1390.27,
+        "close": 1394.47,
+        "volume": 186800
       }
     ],
     "news": [
@@ -7433,26 +7433,26 @@
       {
         "name": "Mr. Barry Greenhouse",
         "title": "Senior Vice President of Brand, Online Experience & Assortment",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Mr. Brian Charles Walker",
         "title": "Senior Vice President of Sales & Onsite Services",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
         "name": "Mr. Donald G. Macpherson",
         "title": "Chairman & CEO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 3157689
       },
       {
         "name": "Mr. Jonny LeRoy",
         "title": "Senior VP &  CTO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 1152721
       },
@@ -7463,33 +7463,33 @@
       {
         "name": "Mr. Masaya Suzuki",
         "title": "Managing Director of Endless Assortment Business",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Ms. Laurie R. Thomson",
         "title": "Interim CFO, VP, Controller & Principal Accounting Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Ms. Melanie J. Tinto",
         "title": "Senior VP & Chief Human Resources Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1271983
       },
       {
         "name": "Ms. Nancy L. Berardinelli-Krantz",
         "title": "Senior VP & Chief Legal Officer",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 1246641
       },
       {
         "name": "Ms. Paige K. Robbins",
         "title": "Senior VP & President of Grainger Business Unit",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 1533647
       }
@@ -7497,43 +7497,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 31.13,
-        "industryAvg": 26.23
+        "value": 30.5,
+        "industryAvg": 25.79
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.45,
-        "industryAvg": 1.66
+        "value": 3.38,
+        "industryAvg": 1.62
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.37,
-        "industryAvg": 4.83
+        "value": 15.06,
+        "industryAvg": 4.77
       },
       {
         "metric": "ROE",
         "value": 13.86,
-        "industryAvg": 12.82
+        "industryAvg": 12.45
       },
       {
         "metric": "ROA",
         "value": 5.949999999999999,
-        "industryAvg": 5.67
+        "industryAvg": 5.609999999999999
       },
       {
         "metric": "Gross Margin",
         "value": 38.81,
-        "industryAvg": 29.12
+        "industryAvg": 28.99
       },
       {
         "metric": "EBITDA Margin",
         "value": 17.41,
-        "industryAvg": 10.47
+        "industryAvg": 10.84
       },
       {
         "metric": "Net Margin",
         "value": 11.33,
-        "industryAvg": 4.8
+        "industryAvg": 5.07
       }
     ]
   }

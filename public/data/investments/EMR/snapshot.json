@@ -1,10 +1,10 @@
 {
   "symbol": "EMR",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7791,
-      "ttmPe": 34.48,
-      "marketCap": 91908706000,
-      "psRatio": 4.84,
-      "pbRatio": 4.43,
-      "pegRatio": 1.91
+      "ttmPe": 33.36,
+      "marketCap": 88941210000,
+      "psRatio": 4.69,
+      "pbRatio": 4.29,
+      "pegRatio": 1.85
     },
     "profitability": {
       "roe": 3.65,
@@ -6487,33 +6487,17 @@
       ]
     },
     "wacc": {
-      "wacc": 12.629999999999999,
-      "costOfEquity": 14.31,
+      "wacc": 12.73,
+      "costOfEquity": 14.49,
       "costOfDebt": 0.8,
       "taxRate": 25,
-      "beta": 1.1845,
-      "marketCap": 91908706000
+      "beta": 1.2119,
+      "marketCap": 88941210000
     },
     "beta": {
-      "beta5y": 1.1845
+      "beta5y": 1.2119
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 135.31,
-        "high": 136.23,
-        "low": 135,
-        "close": 135.22,
-        "volume": 1006400
-      },
-      {
-        "date": "2025-12-30",
-        "open": 135.01,
-        "high": 135.95,
-        "low": 134.5,
-        "close": 135.29,
-        "volume": 2246400
-      },
       {
         "date": "2025-12-31",
         "open": 135.35,
@@ -8513,6 +8497,22 @@
         "low": 164.06,
         "close": 164.95,
         "volume": 1236500
+      },
+      {
+        "date": "2026-12-30",
+        "open": 164.72,
+        "high": 165.79,
+        "low": 161.78,
+        "close": 162.81,
+        "volume": 1194400
+      },
+      {
+        "date": "2026-12-31",
+        "open": 162.32,
+        "high": 162.5,
+        "low": 158.43,
+        "close": 159.45,
+        "volume": 1468500
       }
     ],
     "news": [
@@ -8549,6 +8549,14 @@
         "type": "STORY"
       },
       {
+        "uuid": "c836c773-8e11-3036-9ef2-ef666517922d",
+        "title": "JPMorgan Adjusts Price Target on Emerson Electric to $133 From $113, Maintains Neutral Rating",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-05-16",
+        "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-emerson-103847764.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "651066b8-616a-357d-aeaa-f617312eff1b",
         "title": "RBC Raises Price Target on Emerson Electric to $145 From $124, Keeps Outperform Rating",
         "publisher": "MT Newswires",
@@ -8562,14 +8570,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-05-16",
         "link": "https://finance.yahoo.com/news/mizuho-adjusts-price-target-emerson-103840563.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "c836c773-8e11-3036-9ef2-ef666517922d",
-        "title": "JPMorgan Adjusts Price Target on Emerson Electric to $133 From $113, Maintains Neutral Rating",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-05-16",
-        "link": "https://finance.yahoo.com/news/jpmorgan-adjusts-price-target-emerson-103847764.html",
         "type": "STORY"
       },
       {
@@ -8605,103 +8605,103 @@
       {
         "name": "Mr. Michael Tang",
         "title": "Senior VP, Secretary & Chief Legal Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1876236
       },
       {
         "name": "Mr. Michael J. Baughman",
         "title": "Executive VP, Chief Accounting Officer & CFO",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 2496652
       },
       {
         "name": "Mr. Nick J. Piazza",
         "title": "Senior VP & Chief People Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Mr. Ram R. Krishnan",
         "title": "Executive VP & COO",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 3062401
       },
       {
         "name": "Mr. Rudy Sengupta",
         "title": "Senior VP and Chief Technology & AI Officer",
-        "age": 42,
+        "age": 43,
         "yearBorn": 1983
       },
       {
         "name": "Mr. Sabyasachi Mitra",
         "title": "Group President of Systems & Software",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 1972523
       },
       {
         "name": "Mr. Surendralal Lanca Karsanbhai",
         "title": "President, CEO & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 6273307
       },
       {
         "name": "Ms. Lisa A. Flavin",
         "title": "Senior VP, Chief Transformation & Chief Compliance Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
         "name": "Ms. Vidya Ramnath",
         "title": "Senior VP & Chief Marketing Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 34.48,
-        "industryAvg": 26.56
+        "value": 33.36,
+        "industryAvg": 25.83
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.84,
-        "industryAvg": 3.22
+        "value": 4.69,
+        "industryAvg": 3.37
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.43,
-        "industryAvg": 5.87
+        "value": 4.29,
+        "industryAvg": 5.61
       },
       {
         "metric": "ROE",
         "value": 3.65,
-        "industryAvg": 19.81
+        "industryAvg": 16.34
       },
       {
         "metric": "ROA",
         "value": 1.79,
-        "industryAvg": 6.79
+        "industryAvg": 8.709999999999999
       },
       {
         "metric": "Gross Margin",
         "value": 52.68000000000001,
-        "industryAvg": 29.360000000000003
+        "industryAvg": 30.159999999999997
       },
       {
         "metric": "EBITDA Margin",
         "value": 28.48,
-        "industryAvg": 16.7
+        "industryAvg": 19.71
       },
       {
         "metric": "Net Margin",
         "value": 14.42,
-        "industryAvg": 10.72
+        "industryAvg": 13.59
       }
     ]
   }

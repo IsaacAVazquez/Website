@@ -1,10 +1,10 @@
 {
   "symbol": "LRCX",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-01T17:14:27.808445+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-01T17:14:27.808445+00:00",
     "sections": {
-      "price": "2026-12-29"
+      "price": "2026-12-31"
     }
   },
   "source": "prefetched",
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.7183,
-      "ttmPe": 27.68,
-      "marketCap": 232253529850,
-      "psRatio": 8.89,
-      "pbRatio": 16.7,
-      "pegRatio": 0.36
+      "ttmPe": 25.64,
+      "marketCap": 215215192050,
+      "psRatio": 8.24,
+      "pbRatio": 15.47,
+      "pegRatio": 0.33
     },
     "profitability": {
       "roe": 20.87,
@@ -5781,33 +5781,17 @@
       ]
     },
     "wacc": {
-      "wacc": 20.599999999999998,
-      "costOfEquity": 20.919999999999998,
+      "wacc": 20.23,
+      "costOfEquity": 20.57,
       "costOfDebt": 0.98,
       "taxRate": 17,
-      "beta": 2.0281,
-      "marketCap": 232253529850
+      "beta": 2.0048,
+      "marketCap": 215215192050
     },
     "beta": {
-      "beta5y": 2.0281
+      "beta5y": 2.0048
     },
     "price": [
-      {
-        "date": "2025-12-29",
-        "open": 176.5,
-        "high": 179.23,
-        "low": 174.75,
-        "close": 175.87,
-        "volume": 6663300
-      },
-      {
-        "date": "2025-12-30",
-        "open": 176.54,
-        "high": 177.36,
-        "low": 173.59,
-        "close": 173.78,
-        "volume": 5670800
-      },
       {
         "date": "2025-12-31",
         "open": 174.49,
@@ -7807,6 +7791,22 @@
         "low": 180.4,
         "close": 181.22,
         "volume": 7990000
+      },
+      {
+        "date": "2026-12-30",
+        "open": 181.57,
+        "high": 182.26,
+        "low": 174.77,
+        "close": 175.84,
+        "volume": 9389400
+      },
+      {
+        "date": "2026-12-31",
+        "open": 174.88,
+        "high": 176.4,
+        "low": 170.61,
+        "close": 172.29,
+        "volume": 8594600
       }
     ],
     "news": [
@@ -7859,19 +7859,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3fd416d3-44c0-32de-a211-5ceed23a66c3",
-        "title": "Zacks Investment Ideas feature highlights: CyberArk, Lam Research and monday.com",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-091900222.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "af0d9419-10be-3fc3-95c2-7602b7866c4f",
         "title": "3 Reasons Growth Investors Will Love Lam Research (LRCX)",
         "publisher": "Zacks",
         "reportDate": "2025-05-29",
         "link": "https://finance.yahoo.com/news/3-reasons-growth-investors-love-164507608.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3fd416d3-44c0-32de-a211-5ceed23a66c3",
+        "title": "Zacks Investment Ideas feature highlights: CyberArk, Lam Research and monday.com",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-29",
+        "link": "https://finance.yahoo.com/news/zacks-investment-ideas-feature-highlights-091900222.html",
         "type": "STORY"
       },
       {
@@ -7895,14 +7895,14 @@
       {
         "name": "Mr. Douglas R. Bettinger",
         "title": "Executive VP & CFO",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 2550227
       },
       {
         "name": "Mr. Neil J. Fernandes",
         "title": "Senior VP of Global Customer Operations",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 1851968
       },
@@ -7913,7 +7913,7 @@
       {
         "name": "Mr. Seshasayee Varadarajan",
         "title": "Executive VP & COO",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 2333347
       },
@@ -7924,77 +7924,77 @@
       {
         "name": "Mr. Timothy M. Archer",
         "title": "President, CEO & Director",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 6815065
       },
       {
         "name": "Mr. Vahid Vahedi Ph.D.",
         "title": "Senior VP, Chief Technology & Sustainability Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 1884313
       },
       {
         "name": "Ms. Ava A. Harter J.D.",
         "title": "Senior VP, Chief Legal Officer & Secretary",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1685283
       },
       {
         "name": "Ms. Christina C. Correia",
         "title": "Chief Accounting Officer & Group VP",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
         "name": "Ms. Mary Teresa Hassett",
         "title": "Senior VP & Chief Human Resources Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.68,
-        "industryAvg": 31.9
+        "value": 25.64,
+        "industryAvg": 30.77
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.89,
-        "industryAvg": 9.42
+        "value": 8.24,
+        "industryAvg": 9.03
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.7,
-        "industryAvg": 13.08
+        "value": 15.47,
+        "industryAvg": 12.78
       },
       {
         "metric": "ROE",
         "value": 20.87,
-        "industryAvg": 43.18
+        "industryAvg": 37.14
       },
       {
         "metric": "ROA",
         "value": 11.04,
-        "industryAvg": 21.18
+        "industryAvg": 22.67
       },
       {
         "metric": "Gross Margin",
         "value": 52.300000000000004,
-        "industryAvg": 50.32
+        "industryAvg": 51.11
       },
       {
         "metric": "EBITDA Margin",
         "value": 42.230000000000004,
-        "industryAvg": 37.93
+        "industryAvg": 43.9
       },
       {
         "metric": "Net Margin",
         "value": 33.5,
-        "industryAvg": 28.68
+        "industryAvg": 27.79
       }
     ]
   }
