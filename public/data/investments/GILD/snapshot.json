@@ -1,8 +1,8 @@
 {
   "symbol": "GILD",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -45,9 +45,9 @@
       "ttmEps": -3.1503,
       "ttmPe": 17.19,
       "pegRatio": 0.32,
-      "marketCap": 205869490000,
-      "psRatio": 6.64,
-      "pbRatio": 15.79
+      "marketCap": 203325440000,
+      "psRatio": 6.56,
+      "pbRatio": 15.59
     },
     "profitability": {
       "roe": 19.54,
@@ -5974,15 +5974,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.92,
-      "costOfEquity": 7.7,
+      "wacc": 7.07,
+      "costOfEquity": 7.88,
       "costOfDebt": 1.03,
       "taxRate": 21,
-      "beta": 0.3377,
-      "marketCap": 205869490000
+      "beta": 0.3491,
+      "marketCap": 203325440000
     },
     "beta": {
-      "beta5y": 0.3377
+      "beta5y": 0.3491
     },
     "price": [
       {
@@ -8088,7 +8088,7 @@
       {
         "name": "Dr. Dietmar P. Berger M.D., Ph.D.",
         "title": "Chief Medical Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 5923077
       },
@@ -8099,27 +8099,27 @@
       {
         "name": "Dr. Linda Slanec Higgins Ph.D.",
         "title": "Senior Vice President of Research, Innovation & Portfolio",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962
       },
       {
         "name": "Mr. Andrew D. Dickinson",
         "title": "Executive VP & CFO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3143899
       },
       {
         "name": "Mr. Daniel Patrick O'Day",
         "title": "Chairman & CEO",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 8698736
       },
       {
         "name": "Ms. Erin E. Burkhart",
         "title": "Senior VP, Controller & Chief Accounting Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
@@ -8129,20 +8129,20 @@
       {
         "name": "Ms. Johanna Mercier",
         "title": "Chief Commercial & Corporate Affairs Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3436150
       },
       {
         "name": "Ms. Jyoti K. Mehra",
         "title": "Executive Vice President of Human Resources",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
         "name": "Ms. Keeley M. Cain Wettan",
         "title": "Executive VP, General Counsel of Legal & Compliance and Secretary",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       }
     ],
@@ -8150,42 +8150,42 @@
       {
         "metric": "P/E (TTM)",
         "value": 17.19,
-        "industryAvg": 29.55
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.64,
-        "industryAvg": 5.05
+        "value": 6.56,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 15.79,
-        "industryAvg": 6.16
+        "value": 15.59,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 19.54,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 4.82,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 81.07,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 49.059999999999995,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 29.270000000000003,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "WMT",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.6132,
-      "ttmPe": 47.68,
+      "ttmPe": 47.15,
       "pegRatio": 2,
-      "marketCap": 989652620000,
-      "psRatio": 1.34,
-      "pbRatio": 10.07
+      "marketCap": 978533820000,
+      "psRatio": 1.33,
+      "pbRatio": 9.96
     },
     "profitability": {
       "roe": 6.61,
@@ -5465,15 +5465,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.309999999999999,
-      "costOfEquity": 8.91,
+      "wacc": 8.450000000000001,
+      "costOfEquity": 9.06,
       "costOfDebt": 0.36,
       "taxRate": 19,
-      "beta": 0.4929,
-      "marketCap": 989652620000
+      "beta": 0.5021,
+      "marketCap": 978533820000
     },
     "beta": {
-      "beta5y": 0.4929
+      "beta5y": 0.5021
     },
     "price": [
       {
@@ -7579,21 +7579,21 @@
       {
         "name": "Mr. Carl Douglas McMillon",
         "title": "Executive Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 5974047
       },
       {
         "name": "Mr. Daniel Danker",
         "title": "Executive Vice President of AI Acceleration, Product & Design",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981,
         "totalPay": 6391483
       },
       {
         "name": "Mr. Dwayne M. Milum",
         "title": "Senior VP, Controller & Principal Accounting Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
@@ -7603,34 +7603,34 @@
       {
         "name": "Mr. John David Rainey Jr.",
         "title": "Executive VP & CFO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3389258
       },
       {
         "name": "Mr. John R. Furner",
         "title": "President, CEO & Director",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 4563578
       },
       {
         "name": "Mr. Suresh Kumar Ph.D.",
         "title": "Executive VP, Global CTO & Chief Development Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 3536455
       },
       {
         "name": "Ms. Donna Catherine Morris",
         "title": "Executive VP & Chief People Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Ms. Erin Nealy Cox J.D.",
         "title": "Executive VP of Global Governance, Chief Legal Officer & Corporate Secretary",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
@@ -7641,43 +7641,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 47.68,
-        "industryAvg": 40.39
+        "value": 47.15,
+        "industryAvg": 40.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.34,
-        "industryAvg": 1.33
+        "value": 1.33,
+        "industryAvg": 1.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.07,
-        "industryAvg": 9.63
+        "value": 9.96,
+        "industryAvg": 9.59
       },
       {
         "metric": "ROE",
         "value": 6.61,
-        "industryAvg": 24.87
+        "industryAvg": 17.48
       },
       {
         "metric": "ROA",
         "value": 2.18,
-        "industryAvg": 8.18
+        "industryAvg": 7.06
       },
       {
         "metric": "Gross Margin",
         "value": 26.14,
-        "industryAvg": 23.13
+        "industryAvg": 28.63
       },
       {
         "metric": "EBITDA Margin",
         "value": 6.49,
-        "industryAvg": 6.65
+        "industryAvg": 8.17
       },
       {
         "metric": "Net Margin",
         "value": 3.39,
-        "industryAvg": 3.34
+        "industryAvg": 4.01
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "HCA",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 30.1817,
-      "ttmPe": 16.97,
-      "pegRatio": 3.77,
-      "marketCap": 111669137489,
-      "psRatio": 1.42,
-      "pbRatio": -13.83
+      "ttmPe": 16.86,
+      "pegRatio": 3.75,
+      "marketCap": 110891008508,
+      "psRatio": 1.41,
+      "pbRatio": -13.73
     },
     "profitability": {
       "roe": -21.46,
@@ -5109,15 +5109,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.21,
-      "costOfEquity": 13.11,
+      "wacc": 9.15,
+      "costOfEquity": 13.05,
       "costOfDebt": 1.16,
       "taxRate": 22,
-      "beta": 1.0302,
-      "marketCap": 111669137489
+      "beta": 1.0234,
+      "marketCap": 110891008508
     },
     "beta": {
-      "beta5y": 1.0302
+      "beta5y": 1.0234
     },
     "price": [
       {
@@ -7223,14 +7223,14 @@
       {
         "name": "Dr. Michael S. Cuffe M.B.A., M.D.",
         "title": "Executive Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 3160812
       },
       {
         "name": "Dr. Thomas F. Frist Jr., M.D.",
         "title": "Founder & Chairman Emeritus",
-        "age": 86,
+        "age": 87,
         "yearBorn": 1939,
         "totalPay": 17973
       },
@@ -7241,7 +7241,7 @@
       {
         "name": "Mr. Christopher F. Wyatt",
         "title": "Senior VP, Principal Accounting Officer & Controller",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
@@ -7251,28 +7251,28 @@
       {
         "name": "Mr. Jon Mack Foster",
         "title": "Executive VP & COO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 3755736
       },
       {
         "name": "Mr. Michael A. Marks",
         "title": "CFO & Executive VP",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3489035
       },
       {
         "name": "Mr. Michael R. McAlevey",
         "title": "Executive VP and Chief Legal & Administrative Officer",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 3166950
       },
       {
         "name": "Mr. Samuel N. Hazen",
         "title": "CEO & Director",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 7533573
       },
@@ -7284,43 +7284,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.97,
-        "industryAvg": 15.54
+        "value": 16.86,
+        "industryAvg": 15.25
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.42,
-        "industryAvg": 1.05
+        "value": 1.41,
+        "industryAvg": 1.06
       },
       {
         "metric": "P/B Ratio",
-        "value": -13.83,
-        "industryAvg": 1.9
+        "value": -13.73,
+        "industryAvg": 2.23
       },
       {
         "metric": "ROE",
         "value": -21.46,
-        "industryAvg": 18.94
+        "industryAvg": 21.959999999999997
       },
       {
         "metric": "ROA",
         "value": 2.4899999999999998,
-        "industryAvg": 5.04
+        "industryAvg": 7.55
       },
       {
         "metric": "Gross Margin",
         "value": 42.55,
-        "industryAvg": 41.65
+        "industryAvg": 43.25
       },
       {
         "metric": "EBITDA Margin",
         "value": 19.8,
-        "industryAvg": 16.35
+        "industryAvg": 19.56
       },
       {
         "metric": "Net Margin",
         "value": 7.960000000000001,
-        "industryAvg": 5.62
+        "industryAvg": 8.72
       }
     ]
   }

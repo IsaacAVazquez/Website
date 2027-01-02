@@ -1,8 +1,8 @@
 {
   "symbol": "MCO",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.4085,
-      "ttmPe": 29.62,
-      "marketCap": 83815355010,
-      "psRatio": 10.25,
-      "pbRatio": 25.65,
-      "pegRatio": 1.67
+      "ttmPe": 28.91,
+      "marketCap": 81796268799,
+      "psRatio": 10,
+      "pbRatio": 25.03,
+      "pegRatio": 1.63
     },
     "profitability": {
       "roe": 23.330000000000002,
@@ -6632,15 +6632,15 @@
       ]
     },
     "wacc": {
-      "wacc": 14.000000000000002,
-      "costOfEquity": 15.2,
+      "wacc": 13.74,
+      "costOfEquity": 14.940000000000001,
       "costOfDebt": 0.84,
       "taxRate": 24,
-      "beta": 1.2973,
-      "marketCap": 83815355010
+      "beta": 1.2705,
+      "marketCap": 81796268799
     },
     "beta": {
-      "beta5y": 1.2973
+      "beta5y": 1.2705
     },
     "price": [
       {
@@ -8750,7 +8750,7 @@
       {
         "name": "Mr. Jason Phillips",
         "title": "Chief Accounting Officer & Corporate Controller",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977
       },
       {
@@ -8760,21 +8760,21 @@
       {
         "name": "Mr. Michael L. West",
         "title": "Chief Executive Officer of Moody's Ratings",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 2299671
       },
       {
         "name": "Mr. Richard Steele",
         "title": "Senior VP & Chief Legal Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1205813
       },
       {
         "name": "Mr. Robert Scott Fauber",
         "title": "President, CEO & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 3368212
       },
@@ -8785,13 +8785,13 @@
       {
         "name": "Ms. Maral Kazanjian",
         "title": "Senior VP & Chief People Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Ms. Noemie Clemence Heuland CPA",
         "title": "Senior VP & CFO",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 1894500
       },
@@ -8803,43 +8803,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 29.62,
-        "industryAvg": 26.79
+        "value": 28.91,
+        "industryAvg": 26.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.25,
-        "industryAvg": 8.18
+        "value": 10,
+        "industryAvg": 8.12
       },
       {
         "metric": "P/B Ratio",
-        "value": 25.65,
-        "industryAvg": 4.62
+        "value": 25.03,
+        "industryAvg": 4.56
       },
       {
         "metric": "ROE",
         "value": 23.330000000000002,
-        "industryAvg": 19.12
+        "industryAvg": 23.400000000000002
       },
       {
         "metric": "ROA",
         "value": 4.9799999999999995,
-        "industryAvg": 4.279999999999999
+        "industryAvg": 4.05
       },
       {
         "metric": "Gross Margin",
         "value": 74.1,
-        "industryAvg": 64.75
+        "industryAvg": 68.83
       },
       {
         "metric": "EBITDA Margin",
         "value": 57.089999999999996,
-        "industryAvg": 51.38
+        "industryAvg": 67.21000000000001
       },
       {
         "metric": "Net Margin",
         "value": 36.28,
-        "industryAvg": 30.23
+        "industryAvg": 39.82
       }
     ]
   }

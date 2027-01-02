@@ -1,8 +1,8 @@
 {
   "symbol": "PEP",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.9572,
-      "ttmPe": 17.83,
-      "pegRatio": 1.02,
-      "marketCap": 193483400000,
-      "psRatio": 1.97,
-      "pbRatio": 8.68
+      "ttmPe": 17.5,
+      "pegRatio": 1,
+      "marketCap": 189950640000,
+      "psRatio": 1.93,
+      "pbRatio": 8.52
     },
     "profitability": {
       "roe": 13.73,
@@ -6068,15 +6068,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.8999999999999995,
-      "costOfEquity": 7.380000000000001,
+      "wacc": 5.970000000000001,
+      "costOfEquity": 7.5,
       "costOfDebt": 0.47000000000000003,
       "taxRate": 21,
-      "beta": 0.2964,
-      "marketCap": 193483400000
+      "beta": 0.2986,
+      "marketCap": 189950640000
     },
     "beta": {
-      "beta5y": 0.2964
+      "beta5y": 0.2986
     },
     "price": [
       {
@@ -8186,34 +8186,34 @@
       {
         "name": "Mr. Eugene Willemsen",
         "title": "Chief Executive Officer of International Beverages",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Mr. Ramon Luis Laguarta",
         "title": "Chairman & CEO",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 8227970
       },
       {
         "name": "Mr. Silviu Yeugeniu Popovici",
         "title": "Chief Executive Officer of Europe, Middle East & Africa",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 3613570
       },
       {
         "name": "Mr. Stephen T. Schmitt",
         "title": "Executive Vice President & CFO",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 3196609
       },
       {
         "name": "Mr. Steven C. Williams",
         "title": "Executive VP, Vice Chairman & Global Chief Commercial Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 2634533
       },
@@ -8224,13 +8224,13 @@
       {
         "name": "Ms. Jane Caroline Wakely",
         "title": "Executive VP, Chief Consumer & Marketing Officer and Chief Growth Officer of International Foods",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Ms. Rebecca Schmitt",
         "title": "Executive VP & Chief People Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 3894654
       },
@@ -8242,43 +8242,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.83,
-        "industryAvg": 23.72
+        "value": 17.5,
+        "industryAvg": 23.6
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.97,
-        "industryAvg": 3.23
+        "value": 1.93,
+        "industryAvg": 3.31
       },
       {
         "metric": "P/B Ratio",
-        "value": 8.68,
-        "industryAvg": 6.15
+        "value": 8.52,
+        "industryAvg": 6.26
       },
       {
         "metric": "ROE",
         "value": 13.73,
-        "industryAvg": 28.49
+        "industryAvg": 22.02
       },
       {
         "metric": "ROA",
         "value": 2.7199999999999998,
-        "industryAvg": 9.07
+        "industryAvg": 8.559999999999999
       },
       {
         "metric": "Gross Margin",
         "value": 54.42,
-        "industryAvg": 51.959999999999994
+        "industryAvg": 48.870000000000005
       },
       {
         "metric": "EBITDA Margin",
         "value": 20.66,
-        "industryAvg": 23.22
+        "industryAvg": 18.85
       },
       {
         "metric": "Net Margin",
         "value": 12.06,
-        "industryAvg": 13.55
+        "industryAvg": 10.79
       }
     ]
   }

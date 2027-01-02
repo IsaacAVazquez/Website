@@ -1,8 +1,8 @@
 {
   "symbol": "MDT",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.1952,
-      "ttmPe": 17.97,
+      "ttmPe": 17.82,
       "pegRatio": 0.17,
-      "marketCap": 119505178584,
-      "psRatio": 3.18,
-      "pbRatio": 2.38
+      "marketCap": 118532342940,
+      "psRatio": 3.16,
+      "pbRatio": 2.36
     },
     "profitability": {
       "roe": 2.9499999999999997,
@@ -5946,15 +5946,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.960000000000001,
-      "costOfEquity": 9.71,
+      "wacc": 8.01,
+      "costOfEquity": 9.78,
       "costOfDebt": 0.66,
       "taxRate": 16,
-      "beta": 0.5955,
-      "marketCap": 119505178584
+      "beta": 0.5969,
+      "marketCap": 118532342940
     },
     "beta": {
-      "beta5y": 0.5955
+      "beta5y": 0.5969
     },
     "price": [
       {
@@ -8060,7 +8060,7 @@
       {
         "name": "Dr. Laura Mauri M.D., M.Sc.",
         "title": "Senior VP and Chief Scientific & Medical Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
@@ -8070,20 +8070,20 @@
       {
         "name": "Mr. Geoffrey Straub Martha",
         "title": "Chairman of the Board & CEO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 4092494
       },
       {
         "name": "Mr. Matthew R. Walter",
         "title": "Senior Vice President of Human Resources, IT and Global Communications & Corporate Marketing",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Mr. Michael Marinaro",
         "title": "President",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1915981
       },
@@ -8094,7 +8094,7 @@
       {
         "name": "Mr. Thierry Pieton",
         "title": "Executive VP & CFO",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 4216777
       },
@@ -8109,7 +8109,7 @@
       {
         "name": "Ms. Michelle Quinn",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 2487488
       }
@@ -8117,43 +8117,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.97,
-        "industryAvg": 25.73
+        "value": 17.82,
+        "industryAvg": 25.66
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.18,
-        "industryAvg": 3.24
+        "value": 3.16,
+        "industryAvg": 3.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.38,
-        "industryAvg": 3.15
+        "value": 2.36,
+        "industryAvg": 3.2
       },
       {
         "metric": "ROE",
         "value": 2.9499999999999997,
-        "industryAvg": 9.5
+        "industryAvg": 9.49
       },
       {
         "metric": "ROA",
         "value": 1.58,
-        "industryAvg": 4.68
+        "industryAvg": 4.6899999999999995
       },
       {
         "metric": "Gross Margin",
         "value": 64.99000000000001,
-        "industryAvg": 54.08
+        "industryAvg": 54.290000000000006
       },
       {
         "metric": "EBITDA Margin",
         "value": 27.51,
-        "industryAvg": 20.49
+        "industryAvg": 20.54
       },
       {
         "metric": "Net Margin",
         "value": 15.07,
-        "industryAvg": 9.16
+        "industryAvg": 9.19
       }
     ]
   }

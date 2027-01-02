@@ -1,8 +1,8 @@
 {
   "symbol": "BAC",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -44,10 +44,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1938,
-      "ttmPe": 11.26,
-      "marketCap": 326958899019,
-      "psRatio": 2.77,
-      "pbRatio": 1.1,
+      "ttmPe": 11.09,
+      "marketCap": 321836104497,
+      "psRatio": 2.73,
+      "pbRatio": 1.08,
       "pegRatio": 0.37
     },
     "profitability": {
@@ -5757,15 +5757,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.61,
-      "costOfEquity": 14.45,
+      "wacc": 8.77,
+      "costOfEquity": 14.879999999999999,
       "costOfDebt": 4.68,
       "taxRate": 23,
-      "beta": 1.2013,
-      "marketCap": 326958899019
+      "beta": 1.262,
+      "marketCap": 321836104497
     },
     "beta": {
-      "beta5y": 1.2013
+      "beta5y": 1.262
     },
     "price": [
       {
@@ -7871,21 +7871,21 @@
       {
         "name": "Mr. Alastair M. Borthwick",
         "title": "Executive VP & CFO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 6750273
       },
       {
         "name": "Mr. Brian Thomas Moynihan",
         "title": "Chairman & CEO",
-        "age": 66,
+        "age": 67,
         "yearBorn": 1959,
         "totalPay": 2071793
       },
       {
         "name": "Mr. Dean C. Athanasia",
         "title": "Co-President",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 8560177
       },
@@ -7896,72 +7896,72 @@
       {
         "name": "Mr. Hari Gopalkrishnan",
         "title": "Chief Technology & Information Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Mr. James P. DeMare",
         "title": "Co-President",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 10072530
       },
       {
         "name": "Mr. Johnbull E. Okpara",
         "title": "Chief Accounting Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Mr. Matthew M. Koder",
         "title": "President of Global Corporate & Investment Banking",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 7349082
       },
       {
         "name": "Mr. Thomas M. Scrivener",
         "title": "Chief Operations Executive",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Ms. Lauren A. Mogensen J.D.",
         "title": "Global General Counsel",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.26,
-        "industryAvg": 11.47
+        "value": 11.09,
+        "industryAvg": 11.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.77,
-        "industryAvg": 3.15
+        "value": 2.73,
+        "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.1,
-        "industryAvg": 1.46
+        "value": 1.08,
+        "industryAvg": 1.5
       },
       {
         "metric": "ROE",
         "value": 2.7,
-        "industryAvg": 12.559999999999999
+        "industryAvg": 11.360000000000001
       },
       {
         "metric": "ROA",
         "value": 0.24,
-        "industryAvg": 0.9299999999999999
+        "industryAvg": 0.65
       },
       {
         "metric": "Net Margin",
         "value": 21.83,
-        "industryAvg": 27.67
+        "industryAvg": 26.900000000000002
       }
     ]
   }

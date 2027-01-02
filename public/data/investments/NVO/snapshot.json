@@ -1,8 +1,8 @@
 {
   "symbol": "NVO",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.9699,
-      "ttmPe": 10.15,
+      "ttmPe": 10,
       "pegRatio": 0.13,
-      "marketCap": 134872362335,
-      "psRatio": 2.67,
-      "pbRatio": 4.09
+      "marketCap": 132831376450,
+      "psRatio": 2.63,
+      "pbRatio": 4.02
     },
     "profitability": {
       "roe": 7.630000000000001,
@@ -6359,15 +6359,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.92,
-      "costOfEquity": 10.13,
+      "wacc": 8.97,
+      "costOfEquity": 10.209999999999999,
       "costOfDebt": 1.17,
       "taxRate": 22,
-      "beta": 0.6486,
-      "marketCap": 134872362335
+      "beta": 0.6522,
+      "marketCap": 132831376450
     },
     "beta": {
-      "beta5y": 0.6486
+      "beta5y": 0.6522
     },
     "price": [
       {
@@ -8413,19 +8413,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "1ff404cb-1787-3b95-9a69-2a731fe8b761",
-        "title": "Novo gains Lexicon obesity drug; CRISPR COO to step down",
-        "publisher": "BioPharma Dive",
-        "reportDate": "2025-03-28",
-        "link": "https://finance.yahoo.com/m/1ff404cb-1787-3b95-9a69-2a731fe8b761/novo-gains-lexicon-obesity.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4d2bbcd6-b191-3dbc-8487-70b5b09eb0a4",
         "title": "Lexicon Pharmaceuticals Enters License Agreement With Novo Nordisk for Obesity Drug; Shares Jump",
         "publisher": "MT Newswires",
         "reportDate": "2025-03-28",
         "link": "https://finance.yahoo.com/news/lexicon-pharmaceuticals-enters-license-agreement-121107728.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "1ff404cb-1787-3b95-9a69-2a731fe8b761",
+        "title": "Novo gains Lexicon obesity drug; CRISPR COO to step down",
+        "publisher": "BioPharma Dive",
+        "reportDate": "2025-03-28",
+        "link": "https://finance.yahoo.com/m/1ff404cb-1787-3b95-9a69-2a731fe8b761/novo-gains-lexicon-obesity.html",
         "type": "STORY"
       },
       {
@@ -8473,106 +8473,103 @@
       {
         "name": "Dr. Martin Holst Lange",
         "title": "EVP of R&D, Chief Scientific Officer and Member of the Management Board",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1833379
       },
       {
         "name": "Mr. Emil Kongshoej Larsen",
         "title": "EVP of International Operations & Member of Management Board",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Mr. Jamey Millar",
         "title": "Executive VP of US Operations & Member of Management Board",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
-        "name": "Mr. Karsten Munk Knudsen",
-        "title": "Executive VP, CFO & Member of the Management Board",
-        "age": 54,
-        "yearBorn": 1971,
-        "totalPay": 2584764
+        "name": "Mr. Luigi La Corte",
+        "title": "Chief Financial Officer"
       },
       {
         "name": "Mr. Maziar Mike Doustdar B.A.",
         "title": "President, CEO & Member of the Management Board",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
         "name": "Mr. Thomas Rask Nielsen",
         "title": "SVP of Legal, Ethics & Comp, Bus Assu., IP & Security, Group Gen Coun and Member of Mgmt. Boar",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
         "name": "Ms. Elin Jager",
         "title": "SVP, Chief of Staff to CEO, Transformation & Sustainability and Member of Management Board",
-        "age": 39,
+        "age": 40,
         "yearBorn": 1986
       },
       {
         "name": "Ms. Hong Chow",
         "title": "Executive VP of Product & Portfolio Strategy and Member of Management Board",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Ms. Tania Sabroe",
         "title": "EVP of People, Organisation and Corporate Affairs & Member of Management Board",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977
       },
       {
         "name": "Ms. Thilde Hummel Bogebjerg",
         "title": "Executive VP of Enterprise IT & Quality and Member of Management Board",
-        "age": 43,
+        "age": 44,
         "yearBorn": 1982
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 10.15,
-        "industryAvg": 29.55
+        "value": 10,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.67,
-        "industryAvg": 5.05
+        "value": 2.63,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.09,
-        "industryAvg": 6.16
+        "value": 4.02,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 7.630000000000001,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 2.8000000000000003,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 76.97,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 47.199999999999996,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 21.14,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

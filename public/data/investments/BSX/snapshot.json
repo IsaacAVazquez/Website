@@ -1,8 +1,8 @@
 {
   "symbol": "BSX",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 2.3613,
-      "ttmPe": 19.49,
+      "ttmPe": 19.44,
       "pegRatio": 1.17,
-      "marketCap": 66562929257,
-      "psRatio": 3.16,
-      "pbRatio": 2.6
+      "marketCap": 66403791630,
+      "psRatio": 3.15,
+      "pbRatio": 2.59
     },
     "profitability": {
       "roe": 2.3,
@@ -6853,15 +6853,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.04,
-      "costOfEquity": 9.370000000000001,
+      "wacc": 8.06,
+      "costOfEquity": 9.39,
       "costOfDebt": 0.84,
       "taxRate": 21,
-      "beta": 0.551,
-      "marketCap": 66562929257
+      "beta": 0.5457,
+      "marketCap": 66403791630
     },
     "beta": {
-      "beta5y": 0.551
+      "beta5y": 0.5457
     },
     "price": [
       {
@@ -8899,19 +8899,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
-        "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-27",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "a042a14e-e4f0-3fab-bde6-907c05b8f8ff",
         "title": "Intelligent Bio Solutions Stock Drops Despite Key U.S. Patent Win",
         "publisher": "Zacks",
         "reportDate": "2025-03-27",
         "link": "https://finance.yahoo.com/news/intelligent-bio-solutions-stock-drops-144800234.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "d78ee080-3dfe-3cef-a098-70895a1e8223",
+        "title": "The Zacks Analyst Blog Highlights Tesla, The Home Depot, Boston Scientific, Frequency Electronics and Bridger Aerospace",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-27",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-tesla-090000244.html",
         "type": "STORY"
       },
       {
@@ -8975,97 +8975,95 @@
       {
         "name": "Mr. Arthur Crosswell Butcher",
         "title": "Executive VP and Group President of MedSurg & Asia Pacific",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1976990
       },
       {
         "name": "Mr. Jonathan R. Monson",
         "title": "Executive VP & CFO",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1470301
       },
       {
         "name": "Mr. Joseph M. Fitzgerald",
         "title": "Executive VP & Group President of Cardiovascular",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 2396262
       },
       {
         "name": "Mr. Michael F. Mahoney",
         "title": "Chairman, President & CEO",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 5732403
       },
       {
-        "name": "Mr. Paudie A. O'Connor",
-        "title": "Executive Vice President of Global Operations",
-        "age": 57,
-        "yearBorn": 1968
-      },
-      {
         "name": "Mr. Vance R. Brown J.D.",
         "title": "EVP, General Counsel & Corporate Secretary",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1602123
       },
       {
         "name": "Ms. Emily M. Woodworth",
         "title": "Senior VP, Global Controller & Chief Accounting Officer",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
         "name": "Ms. Miriam O'sullivan",
         "title": "Senior VP & Chief Human Resources Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
+      },
+      {
+        "name": "Prof. John Mark Morgan",
+        "title": "Chief Medical Officer & Medical Director for Rhythm Management in Europe"
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 19.49,
-        "industryAvg": 25.73
+        "value": 19.44,
+        "industryAvg": 25.66
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.16,
-        "industryAvg": 3.24
+        "value": 3.15,
+        "industryAvg": 3.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.6,
-        "industryAvg": 3.15
+        "value": 2.59,
+        "industryAvg": 3.2
       },
       {
         "metric": "ROE",
         "value": 2.3,
-        "industryAvg": 9.5
+        "industryAvg": 9.49
       },
       {
         "metric": "ROA",
         "value": 1.28,
-        "industryAvg": 4.68
+        "industryAvg": 4.6899999999999995
       },
       {
         "metric": "Gross Margin",
         "value": 66.72,
-        "industryAvg": 54.08
+        "industryAvg": 54.290000000000006
       },
       {
         "metric": "EBITDA Margin",
         "value": 23.24,
-        "industryAvg": 20.49
+        "industryAvg": 20.54
       },
       {
         "metric": "Net Margin",
         "value": 11.33,
-        "industryAvg": 9.16
+        "industryAvg": 9.19
       }
     ]
   }

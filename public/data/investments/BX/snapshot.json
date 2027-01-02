@@ -1,8 +1,8 @@
 {
   "symbol": "BX",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4872,
-      "ttmPe": 25.69,
-      "marketCap": 143314894878,
-      "psRatio": 10.4,
-      "pbRatio": 16.22,
-      "pegRatio": 6.92
+      "ttmPe": 24.84,
+      "marketCap": 138565086632,
+      "psRatio": 10.05,
+      "pbRatio": 15.68,
+      "pegRatio": 6.7
     },
     "profitability": {
       "roe": 7.42,
@@ -2554,15 +2554,15 @@
       ]
     },
     "wacc": {
-      "wacc": 16.05,
-      "costOfEquity": 17.560000000000002,
+      "wacc": 15.98,
+      "costOfEquity": 17.54,
       "costOfDebt": 0.9400000000000001,
       "taxRate": 17,
-      "beta": 1.6012,
-      "marketCap": 143314894878
+      "beta": 1.6092,
+      "marketCap": 138565086632
     },
     "beta": {
-      "beta5y": 1.6012
+      "beta5y": 1.6092
     },
     "price": [
       {
@@ -4668,21 +4668,21 @@
       {
         "name": "Mr. John Gary Finley J.D.",
         "title": "Chief Legal Officer",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 6924775
       },
       {
         "name": "Mr. Jonathan D. Gray CIMA",
         "title": "President, COO & Director",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 59274602
       },
       {
         "name": "Mr. Joseph Patrick Baratta",
         "title": "Global Head of Private Equity Strategies & Director",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
@@ -4696,7 +4696,7 @@
       {
         "name": "Mr. Michael S. Chae J.D.",
         "title": "CFO & Vice Chairman",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 8436779
       },
@@ -4707,13 +4707,13 @@
       {
         "name": "Mr. Seth A. Meisel",
         "title": "Senior Managing Director of Private Equity - New York",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Mr. Stephen Allen Schwarzman B.A., M.B.A.",
         "title": "Co-Founder, Chairman & CEO",
-        "age": 78,
+        "age": 79,
         "yearBorn": 1947,
         "totalPay": 125641824
       },
@@ -4726,18 +4726,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 25.69,
-        "industryAvg": 18.42
+        "value": 24.84,
+        "industryAvg": 17.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.4,
-        "industryAvg": 3.26
+        "value": 10.05,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 16.22,
-        "industryAvg": 2.68
+        "value": 15.68,
+        "industryAvg": 2.64
       },
       {
         "metric": "ROE",

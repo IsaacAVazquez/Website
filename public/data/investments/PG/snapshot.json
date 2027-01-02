@@ -1,8 +1,8 @@
 {
   "symbol": "PG",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.6361,
-      "ttmPe": 26.42,
-      "pegRatio": 31.83,
-      "marketCap": 407385378000,
-      "psRatio": 4.63,
-      "pbRatio": 7.39
+      "ttmPe": 26.01,
+      "pegRatio": 31.34,
+      "marketCap": 401157594000,
+      "psRatio": 4.56,
+      "pbRatio": 7.28
     },
     "profitability": {
       "roe": 8.53,
@@ -5955,15 +5955,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.79,
-      "costOfEquity": 7.3999999999999995,
+      "wacc": 6.88,
+      "costOfEquity": 7.5,
       "costOfDebt": 0.5700000000000001,
       "taxRate": 21,
-      "beta": 0.2984,
-      "marketCap": 407385378000
+      "beta": 0.2985,
+      "marketCap": 401157594000
     },
     "beta": {
-      "beta5y": 0.2984
+      "beta5y": 0.2985
     },
     "price": [
       {
@@ -8069,14 +8069,14 @@
       {
         "name": "Mr. Andre Schulten",
         "title": "Chief Financial Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1960010
       },
       {
         "name": "Mr. Damon D. Jones",
         "title": "Chief Communications Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
@@ -8086,14 +8086,14 @@
       {
         "name": "Mr. Marc S. Pritchard",
         "title": "Chief Brand Officer",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 1755334
       },
       {
         "name": "Mr. Matthew W. Janzaruk",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
@@ -8103,45 +8103,45 @@
       {
         "name": "Mr. Shailesh G. Jejurikar",
         "title": "CEO, President & Chairman",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 3412523
       },
       {
         "name": "Mr. Sundar G. Raman",
         "title": "CEO of Fabric & Home Care, and Executive Sponsor for Corporate Sustainability",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 2203225
       },
       {
         "name": "Ms. Melinda Sherwood",
         "title": "President of North America & Chief Sales Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Ms. Susan Street Whaley",
         "title": "Chief Legal Officer & Secretary",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.42,
-        "industryAvg": 26.03
+        "value": 26.01,
+        "industryAvg": 25.59
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.63,
-        "industryAvg": 3.34
+        "value": 4.56,
+        "industryAvg": 3.25
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.39,
-        "industryAvg": 6.98
+        "value": 7.28,
+        "industryAvg": 6.91
       },
       {
         "metric": "ROE",

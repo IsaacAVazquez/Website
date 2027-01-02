@@ -1,8 +1,8 @@
 {
   "symbol": "GS",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 69.5502,
-      "ttmPe": 11.75,
-      "marketCap": 241614572000,
-      "psRatio": 3.47,
-      "pbRatio": 1.93,
+      "ttmPe": 11.46,
+      "marketCap": 235599112000,
+      "psRatio": 3.38,
+      "pbRatio": 1.89,
       "pegRatio": 0.3
     },
     "profitability": {
@@ -6535,15 +6535,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.1,
-      "costOfEquity": 15.22,
+      "wacc": 7.01,
+      "costOfEquity": 15.17,
       "costOfDebt": 3.9600000000000004,
       "taxRate": 24,
-      "beta": 1.2999,
-      "marketCap": 241614572000
+      "beta": 1.3001,
+      "marketCap": 235599112000
     },
     "beta": {
-      "beta5y": 1.2999
+      "beta5y": 1.3001
     },
     "price": [
       {
@@ -8649,14 +8649,14 @@
       {
         "name": "Mr. David M. Solomon",
         "title": "Chairman & CEO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 13603719
       },
       {
         "name": "Mr. Denis P. Coleman III",
         "title": "Chief Financial Officer",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 11829259
       },
@@ -8671,14 +8671,14 @@
       {
         "name": "Mr. John E. Waldron",
         "title": "President, COO & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 16957886
       },
       {
         "name": "Mr. John F. W. Rogers",
         "title": "Executive VP, Lead Director & Secretary to the Board of Directors",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 8431660
       },
@@ -8697,48 +8697,48 @@
       {
         "name": "Ms. Sheara J. Fredman",
         "title": "Controller & Chief Accounting Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.75,
-        "industryAvg": 13.45
+        "value": 11.46,
+        "industryAvg": 13.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.47,
-        "industryAvg": 1.87
+        "value": 3.38,
+        "industryAvg": 1.8
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.93,
-        "industryAvg": 2.17
+        "value": 1.89,
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",
         "value": 4.12,
-        "industryAvg": 15.9
+        "industryAvg": 9.98
       },
       {
         "metric": "ROA",
         "value": 0.24,
-        "industryAvg": 1.18
+        "industryAvg": 0.6
       },
       {
         "metric": "Gross Margin",
-        "industryAvg": 15.14
+        "industryAvg": 17.46
       },
       {
         "metric": "EBITDA Margin",
-        "industryAvg": 6.43
+        "industryAvg": 0.67
       },
       {
         "metric": "Net Margin",
         "value": 27.33,
-        "industryAvg": 20.32
+        "industryAvg": 17.119999999999997
       }
     ]
   }

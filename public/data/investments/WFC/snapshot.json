@@ -1,8 +1,8 @@
 {
   "symbol": "WFC",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 7.0962,
-      "ttmPe": 11.22,
-      "marketCap": 238960472829,
-      "psRatio": 2.74,
-      "pbRatio": 1.36,
-      "pegRatio": 0.87
+      "ttmPe": 11,
+      "marketCap": 234307932534,
+      "psRatio": 2.69,
+      "pbRatio": 1.33,
+      "pegRatio": 0.86
     },
     "profitability": {
       "roe": 3.2,
@@ -6678,15 +6678,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.49,
-      "costOfEquity": 12.35,
+      "wacc": 8.83,
+      "costOfEquity": 13.08,
       "costOfDebt": 5.1499999999999995,
       "taxRate": 16,
-      "beta": 0.9331,
-      "marketCap": 238960472829
+      "beta": 1.0277,
+      "marketCap": 234307932534
     },
     "beta": {
-      "beta5y": 0.9331
+      "beta5y": 1.0277
     },
     "price": [
       {
@@ -8792,7 +8792,7 @@
       {
         "name": "Mr. Charles W. Scharf",
         "title": "CEO & Chairman",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 12595544
       },
@@ -8803,7 +8803,7 @@
       {
         "name": "Mr. Fernando S. Rivas",
         "title": "Senior EVP & CEO of Corporate & Investment Banking",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 7996000
       },
@@ -8814,75 +8814,75 @@
       {
         "name": "Mr. Kleber R. Santos",
         "title": "Senior EVP and CEO of Consumer Banking & Lending",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 8271000
       },
       {
         "name": "Mr. Michael P. Santomassimo",
         "title": "Senior EVP & CFO",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 6646000
       },
       {
         "name": "Mr. Scott E. Powell",
         "title": "Senior EVP & COO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 4616050
       },
       {
         "name": "Ms. Bridget E. Engle",
         "title": "Senior EVP & Head of Technology",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 3740947
       },
       {
         "name": "Ms. Ellen Reilly Patterson Esq., J.D.",
         "title": "Senior EVP & General Counsel",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 5571000
       },
       {
         "name": "Ms. Muneera S. Carr",
         "title": "Chief Accounting Officer, Executive VP & Controller",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 11.22,
-        "industryAvg": 11.47
+        "value": 11,
+        "industryAvg": 11.75
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.74,
-        "industryAvg": 3.15
+        "value": 2.69,
+        "industryAvg": 3.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.36,
-        "industryAvg": 1.44
+        "value": 1.33,
+        "industryAvg": 1.5
       },
       {
         "metric": "ROE",
         "value": 3.2,
-        "industryAvg": 12.559999999999999
+        "industryAvg": 11.360000000000001
       },
       {
         "metric": "ROA",
         "value": 0.25,
-        "industryAvg": 0.9299999999999999
+        "industryAvg": 0.65
       },
       {
         "metric": "Net Margin",
         "value": 26.08,
-        "industryAvg": 27.67
+        "industryAvg": 26.900000000000002
       }
     ]
   }

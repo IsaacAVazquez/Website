@@ -1,8 +1,8 @@
 {
   "symbol": "REGN",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 45.2973,
-      "ttmPe": 23.14,
-      "pegRatio": 0.65,
-      "marketCap": 108368370000,
-      "psRatio": 6.41,
-      "pbRatio": 3.24
+      "ttmPe": 22.67,
+      "pegRatio": 0.64,
+      "marketCap": 106163882000,
+      "psRatio": 6.28,
+      "pbRatio": 3.17
     },
     "profitability": {
       "roe": 5.9799999999999995,
@@ -5895,15 +5895,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.45,
-      "costOfEquity": 5.58,
+      "wacc": 5.54,
+      "costOfEquity": 5.67,
       "costOfDebt": 0.38999999999999996,
       "taxRate": 15,
-      "beta": 0.066,
-      "marketCap": 108368370000
+      "beta": 0.0596,
+      "marketCap": 106163882000
     },
     "beta": {
-      "beta5y": 0.066
+      "beta5y": 0.0596
     },
     "price": [
       {
@@ -8009,42 +8009,42 @@
       {
         "name": "Dr. Andrew J. Murphy Ph.D.",
         "title": "Executive VP of Research & Co-Chief Scientific Officer",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958,
         "totalPay": 1727634
       },
       {
         "name": "Dr. George D. Yancopoulos M.D., Ph.D.",
         "title": "Co-Founder, President, Chief Scientific Officer & Co-Chairman",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 6949469
       },
       {
         "name": "Dr. Leonard S. Schleifer M.D., Ph.D.",
         "title": "Co-Founder, President, CEO & Co-Chairman",
-        "age": 72,
+        "age": 73,
         "yearBorn": 1953,
         "totalPay": 7280549
       },
       {
         "name": "Mr. Christopher R. Fenimore CPA",
         "title": "Executive VP of Finance & CFO",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1485636
       },
       {
         "name": "Mr. Daniel P. Van Plew",
         "title": "Executive VP and GM of Industrial Operations & Product Supply",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 2030778
       },
       {
         "name": "Mr. Joseph J. LaRosa J.D.",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 66,
+        "age": 67,
         "yearBorn": 1959,
         "totalPay": 2959826
       },
@@ -8068,43 +8068,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 23.14,
-        "industryAvg": 23.32
+        "value": 22.67,
+        "industryAvg": 22.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.41,
-        "industryAvg": 11.09
+        "value": 6.28,
+        "industryAvg": 10.79
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.24,
+        "value": 3.17,
         "industryAvg": 4.66
       },
       {
         "metric": "ROE",
         "value": 5.9799999999999995,
-        "industryAvg": -18.22
+        "industryAvg": -15.770000000000001
       },
       {
         "metric": "ROA",
         "value": 4.52,
-        "industryAvg": -10.97
+        "industryAvg": -9.6
       },
       {
         "metric": "Gross Margin",
         "value": 88.79,
-        "industryAvg": 82.16
+        "industryAvg": 82.96
       },
       {
         "metric": "EBITDA Margin",
         "value": 47.22,
-        "industryAvg": -29.53
+        "industryAvg": -25.259999999999998
       },
       {
         "metric": "Net Margin",
         "value": 38.09,
-        "industryAvg": -32.36
+        "industryAvg": -28.4
       }
     ]
   }

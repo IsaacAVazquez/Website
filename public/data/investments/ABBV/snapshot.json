@@ -1,8 +1,8 @@
 {
   "symbol": "ABBV",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8178,
-      "ttmPe": 50.71,
+      "ttmPe": 49.98,
       "pegRatio": 0.02,
-      "marketCap": 521356126272,
-      "psRatio": 7.9,
-      "pbRatio": -113.76
+      "marketCap": 513828411054,
+      "psRatio": 7.78,
+      "pbRatio": -112.12
     },
     "profitability": {
       "roe": -79.96,
@@ -5785,15 +5785,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.489999999999999,
-      "costOfEquity": 6.21,
+      "wacc": 5.6000000000000005,
+      "costOfEquity": 6.35,
       "costOfDebt": 0.9900000000000001,
       "taxRate": 13,
-      "beta": 0.146,
-      "marketCap": 521356126272
+      "beta": 0.1484,
+      "marketCap": 513828411054
     },
     "beta": {
-      "beta5y": 0.146
+      "beta5y": 0.1484
     },
     "price": [
       {
@@ -7855,19 +7855,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
-        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-16",
-        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "b3ca163e-a8e2-34ba-91b9-fe8f8ef39064",
         "title": "Top Research Reports for AbbVie, TJX & Charles Schwab",
         "publisher": "Zacks",
         "reportDate": "2025-04-16",
         "link": "https://finance.yahoo.com/news/top-research-reports-abbvie-tjx-203000671.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "ac6e5de2-8b20-33f4-9118-155a4af9f80b",
+        "title": "The Zacks Analyst Blog AbbVie, The TJX, The Charles Schwab, Enzo Biochem and CVD Equipment",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-16",
+        "link": "https://finance.yahoo.com/news/zacks-analyst-blog-abbvie-tjx-083300119.html",
         "type": "STORY"
       },
       {
@@ -7899,47 +7899,47 @@
       {
         "name": "Dr. Azita Saleki Ph.D.",
         "title": "Executive VP & COO",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 4072891
       },
       {
         "name": "Dr. Roopal B. Thakkar M.D.",
         "title": "Executive VP of Research & Development and Chief Scientific Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 3555921
       },
       {
         "name": "Mr. Demetris D. Crum",
         "title": "Executive VP & Chief Human Resources Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       },
       {
         "name": "Mr. Jeffrey Ryan Stewart",
         "title": "Executive VP & Chief Commercial Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 5003102
       },
       {
         "name": "Mr. Perry C. Siatis",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Mr. Robert A. Michael CPA",
         "title": "CEO & Chairman of the Board",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 7416293
       },
       {
         "name": "Mr. Scott T. Reents",
         "title": "Executive VP & CFO",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 3946913
       },
@@ -7959,43 +7959,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 50.71,
-        "industryAvg": 29.55
+        "value": 49.98,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.9,
-        "industryAvg": 5.05
+        "value": 7.78,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": -113.76,
-        "industryAvg": 6.16
+        "value": -112.12,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": -79.96,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 2.97,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 75.38,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 43.05,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 24.16,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

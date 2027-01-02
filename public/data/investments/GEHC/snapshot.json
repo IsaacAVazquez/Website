@@ -1,8 +1,8 @@
 {
   "symbol": "GEHC",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.7333,
-      "ttmPe": 16.89,
+      "ttmPe": 16.71,
       "pegRatio": 0.43,
-      "marketCap": 36152714600,
-      "psRatio": 1.67,
-      "pbRatio": 3.11
+      "marketCap": 35750314450,
+      "psRatio": 1.65,
+      "pbRatio": 3.08
     },
     "profitability": {
       "roe": 5.45,
@@ -6441,15 +6441,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.25,
-      "costOfEquity": 10.35,
+      "wacc": 8.34,
+      "costOfEquity": 10.48,
       "costOfDebt": 1.17,
       "taxRate": 17,
-      "beta": 0.6764,
-      "marketCap": 36152714600
+      "beta": 0.688,
+      "marketCap": 35750314450
     },
     "beta": {
-      "beta5y": 0.6764
+      "beta5y": 0.688
     },
     "price": [
       {
@@ -8487,19 +8487,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
-        "title": "Earnings updates: Ford, Stellantis, GE Healthcare, & more",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/video/earnings-updates-ford-stellantis-ge-202654421.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "d868eb89-e2b7-3144-a275-167379eaed5b",
         "title": "Etsy's tariff concerns, GE HealthCare earnings, Seagate Q3 results",
         "publisher": "Yahoo Finance Video",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/video/etsys-tariff-concerns-ge-healthcare-195743035.html",
+        "type": "VIDEO"
+      },
+      {
+        "uuid": "3538ad62-7b45-367c-b32d-4ae897f66f6c",
+        "title": "Earnings updates: Ford, Stellantis, GE Healthcare, & more",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/video/earnings-updates-ford-stellantis-ge-202654421.html",
         "type": "VIDEO"
       },
       {
@@ -8511,19 +8511,19 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "7032561a-b88b-36a7-9ea6-1f81fe0e3ea9",
-        "title": "ESTRO 2025 Congress: GE HealthCare to expand its radiation oncology portfolio and introduce new AI-enabled solutions",
-        "publisher": "Business Wire",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/news/estro-2025-congress-ge-healthcare-130000986.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "e549ad41-6909-3b6c-8007-0fe3b02c2395",
         "title": "GE HealthCare Technologies Inc. Just Beat Earnings Expectations: Here's What Analysts Think Will Happen Next",
         "publisher": "Simply Wall St.",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/news/ge-healthcare-technologies-inc-just-104314967.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "7032561a-b88b-36a7-9ea6-1f81fe0e3ea9",
+        "title": "ESTRO 2025 Congress: GE HealthCare to expand its radiation oncology portfolio and introduce new AI-enabled solutions",
+        "publisher": "Business Wire",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/news/estro-2025-congress-ge-healthcare-130000986.html",
         "type": "STORY"
       },
       {
@@ -8553,59 +8553,56 @@
     ],
     "officers": [
       {
-        "name": "Dr. Taha Kass-Hout M.D., M.S.",
-        "title": "Chief Science & Technology Officer",
-        "age": 53,
-        "yearBorn": 1972,
-        "totalPay": 1902597
-      },
-      {
         "name": "Mr. Adam Y. Holton",
         "title": "Chief People Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Mr. Frank R. Jimenez Esq.",
         "title": "General Counsel & Corporate Secretary",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 1907725
       },
       {
         "name": "Mr. George Andrew Newcomb",
         "title": "Controller & Chief Accounting Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Mr. Jahidul H. Khandaker",
         "title": "Chief Information Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Mr. Kevin Michael O'Neill",
         "title": "President & CEO of Pharmaceutical Diagnostics",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Mr. Peter J. Arduini",
         "title": "President, CEO & Director",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 3682160
       },
       {
         "name": "Mr. William K. Grogan",
         "title": "Chief Financial Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Ms. Carolynne Borders",
         "title": "Chief Investor Relations Officer"
+      },
+      {
+        "name": "Ms. Catherine Estrampes",
+        "title": "Chief Commercial & Growth Officer and Head of Global Markets"
       },
       {
         "name": "Ms. Rana Strellis",
@@ -8615,43 +8612,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.89,
-        "industryAvg": 25.73
+        "value": 16.71,
+        "industryAvg": 25.66
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.67,
-        "industryAvg": 3.24
+        "value": 1.65,
+        "industryAvg": 3.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.11,
-        "industryAvg": 3.15
+        "value": 3.08,
+        "industryAvg": 3.2
       },
       {
         "metric": "ROE",
         "value": 5.45,
-        "industryAvg": 9.5
+        "industryAvg": 9.49
       },
       {
         "metric": "ROA",
         "value": 1.63,
-        "industryAvg": 4.68
+        "industryAvg": 4.6899999999999995
       },
       {
         "metric": "Gross Margin",
         "value": 40.339999999999996,
-        "industryAvg": 54.08
+        "industryAvg": 54.290000000000006
       },
       {
         "metric": "EBITDA Margin",
         "value": 18.81,
-        "industryAvg": 20.49
+        "industryAvg": 20.54
       },
       {
         "metric": "Net Margin",
         "value": 11.16,
-        "industryAvg": 9.16
+        "industryAvg": 9.19
       }
     ]
   }

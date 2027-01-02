@@ -1,8 +1,8 @@
 {
   "symbol": "SNPS",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 4.1108,
-      "ttmPe": 102.09,
-      "marketCap": 79955721500,
-      "psRatio": 8.49,
-      "pbRatio": 2.57,
+      "ttmPe": 98.59,
+      "marketCap": 77214066750,
+      "psRatio": 8.2,
+      "pbRatio": 2.48,
       "pegRatio": 0.93
     },
     "profitability": {
@@ -6282,15 +6282,15 @@
       ]
     },
     "wacc": {
-      "wacc": 12.45,
-      "costOfEquity": 14.000000000000002,
+      "wacc": 12.42,
+      "costOfEquity": 14.02,
       "costOfDebt": 1.23,
       "taxRate": 20,
-      "beta": 1.1443,
-      "marketCap": 79955721500
+      "beta": 1.1502,
+      "marketCap": 77214066750
     },
     "beta": {
-      "beta5y": 1.1443
+      "beta5y": 1.1502
     },
     "price": [
       {
@@ -8336,11 +8336,11 @@
         "type": "VIDEO"
       },
       {
-        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
-        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
-        "publisher": "Barrons.com",
+        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
+        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
+        "publisher": "Verdict",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
+        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
         "type": "STORY"
       },
       {
@@ -8352,19 +8352,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "bb5b7531-d03b-3469-aae0-7b68b87bba87",
-        "title": "Synopsys gets conditional FTC approval for Ansys acquisition",
-        "publisher": "Verdict",
+        "uuid": "78ac3576-2d73-311d-b281-88d7c914a586",
+        "title": "Synopsys Says It Hasn’t Received Notice to Stop Exports to China, Pushing Back on Report",
+        "publisher": "Barrons.com",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/m/bb5b7531-d03b-3469-aae0-7b68b87bba87/synopsys-gets-conditional-ftc.html",
+        "link": "https://finance.yahoo.com/m/78ac3576-2d73-311d-b281-88d7c914a586/synopsys-says-it-hasn%E2%80%99t.html",
         "type": "STORY"
       },
       {
-        "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
-        "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
-        "publisher": "MT Newswires",
+        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
+        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
+        "publisher": "Investing.com",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
+        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
         "type": "STORY"
       },
       {
@@ -8376,11 +8376,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "251263bb-88cb-3480-a6fc-57ee2d97294b",
-        "title": "Trump orders U.S. firms to halt chip software sales to China, says FT",
-        "publisher": "Investing.com",
+        "uuid": "60b652b1-ba1a-3011-9e0c-1f92bb316553",
+        "title": "Cadence, Synopsys, Others Reportedly Ordered to Stop Shipments to China",
+        "publisher": "MT Newswires",
         "reportDate": "2025-05-29",
-        "link": "https://finance.yahoo.com/news/trump-orders-u-firms-halt-195726926.html",
+        "link": "https://finance.yahoo.com/news/cadence-synopsys-others-reportedly-ordered-110607594.html",
         "type": "STORY"
       },
       {
@@ -8396,7 +8396,7 @@
       {
         "name": "Dr. Aart J. de Geus Ph.D.",
         "title": "Co-Founder & Executive Chairman",
-        "age": 71,
+        "age": 72,
         "yearBorn": 1954,
         "totalPay": 366673
       },
@@ -8407,14 +8407,14 @@
       {
         "name": "Mr. Sassine Ghazi",
         "title": "CEO, President & Director",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2086177
       },
       {
         "name": "Mr. Sudhindra Kankanwadi",
         "title": "Chief Accounting Officer & Deputy CFO",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
@@ -8431,21 +8431,21 @@
       },
       {
         "name": "Ms. Janet Lee",
-        "title": "General Counsel & Corporate Secretary",
-        "age": 61,
+        "title": "Advisor",
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 501255
       },
       {
         "name": "Ms. Jill Larsen",
         "title": "Chief People Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Ms. Shelagh Glaser",
         "title": "Chief Financial Officer",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 1047605
       }
@@ -8453,17 +8453,17 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 102.09,
-        "industryAvg": 30.29
+        "value": 98.59,
+        "industryAvg": 30.15
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.49,
-        "industryAvg": 7.24
+        "value": 8.2,
+        "industryAvg": 7.22
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.57,
+        "value": 2.48,
         "industryAvg": 7.8
       },
       {

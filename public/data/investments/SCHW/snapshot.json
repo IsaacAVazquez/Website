@@ -1,8 +1,8 @@
 {
   "symbol": "SCHW",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 5.8619,
-      "ttmPe": 16.24,
-      "marketCap": 164516947840,
-      "psRatio": 6.08,
-      "pbRatio": 3.2,
-      "pegRatio": 0.56
+      "ttmPe": 15.74,
+      "marketCap": 159418996200,
+      "psRatio": 5.89,
+      "pbRatio": 3.1,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 5.53,
@@ -6240,15 +6240,15 @@
       ]
     },
     "wacc": {
-      "wacc": 8.86,
-      "costOfEquity": 10.59,
+      "wacc": 9.120000000000001,
+      "costOfEquity": 10.97,
       "costOfDebt": 2.45,
       "taxRate": 23,
-      "beta": 0.7084,
-      "marketCap": 164516947840
+      "beta": 0.7526,
+      "marketCap": 159418996200
     },
     "beta": {
-      "beta5y": 0.7084
+      "beta5y": 0.7526
     },
     "price": [
       {
@@ -8342,11 +8342,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "55850a15-58e4-37d9-8fbb-42d6dfddc03b",
-        "title": "TD Bank Quarterly Earnings Buoyed by Sale of Schwab Stake",
-        "publisher": "The Wall Street Journal",
+        "uuid": "28deb7de-8bbe-3905-a439-9d725a84c8db",
+        "title": "TD Plans to Cut About 2% of Workforce Amid Restructuring",
+        "publisher": "Bloomberg",
         "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/m/55850a15-58e4-37d9-8fbb-42d6dfddc03b/td-bank-quarterly-earnings.html",
+        "link": "https://finance.yahoo.com/news/td-plans-cut-2-workforce-153043644.html",
         "type": "STORY"
       }
     ],
@@ -8354,14 +8354,14 @@
       {
         "name": "Mr. Charles Robert Schwab",
         "title": "Founder & Co-Chairman",
-        "age": 88,
+        "age": 89,
         "yearBorn": 1937,
         "totalPay": 3540089
       },
       {
         "name": "Mr. Jonathan M. Craig",
         "title": "MD, Head of Investor Service & Head of Retail Investing",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 2770290
       },
@@ -8372,20 +8372,20 @@
       {
         "name": "Mr. Michael Daniel Verdeschi",
         "title": "MD & Chief Financial Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 3767676
       },
       {
         "name": "Mr. Peter J. Morgan III",
         "title": "MD, General Counsel & Corporate Secretary",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
         "name": "Mr. Richard Andrew Wurster C.F.A., CMT",
         "title": "CEO, President & Director",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 6067650
       },
@@ -8400,7 +8400,7 @@
       {
         "name": "Ms. Shannon L. Jurecka",
         "title": "Managing Director & Chief Administrative Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
@@ -8411,41 +8411,41 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.24,
-        "industryAvg": 13.45
+        "value": 15.74,
+        "industryAvg": 13.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.08,
-        "industryAvg": 1.87
+        "value": 5.89,
+        "industryAvg": 1.8
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.2,
-        "industryAvg": 2.17
+        "value": 3.1,
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",
         "value": 5.53,
-        "industryAvg": 15.9
+        "industryAvg": 9.98
       },
       {
         "metric": "ROA",
         "value": 0.54,
-        "industryAvg": 1.18
+        "industryAvg": 0.6
       },
       {
         "metric": "Gross Margin",
-        "industryAvg": 15.14
+        "industryAvg": 17.46
       },
       {
         "metric": "EBITDA Margin",
-        "industryAvg": 6.43
+        "industryAvg": 0.67
       },
       {
         "metric": "Net Margin",
         "value": 39.2,
-        "industryAvg": 20.32
+        "industryAvg": 17.119999999999997
       }
     ]
   }

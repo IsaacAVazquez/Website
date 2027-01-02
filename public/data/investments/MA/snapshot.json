@@ -1,8 +1,8 @@
 {
   "symbol": "MA",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,10 +40,10 @@
     },
     "fundamentals": {
       "ttmEps": 13.8377,
-      "ttmPe": 49.29,
-      "marketCap": 595394730000,
-      "psRatio": 16.41,
-      "pbRatio": 88.17,
+      "ttmPe": 47.96,
+      "marketCap": 579322800000,
+      "psRatio": 15.96,
+      "pbRatio": 85.79,
       "pegRatio": 1.41
     },
     "profitability": {
@@ -5641,15 +5641,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.299999999999999,
-      "costOfEquity": 10.68,
+      "wacc": 10.75,
+      "costOfEquity": 11.16,
       "costOfDebt": 1.04,
       "taxRate": 19,
-      "beta": 0.7203,
-      "marketCap": 595394730000
+      "beta": 0.7769,
+      "marketCap": 579322800000
     },
     "beta": {
-      "beta5y": 0.7203
+      "beta5y": 0.7769
     },
     "price": [
       {
@@ -7735,19 +7735,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
-        "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-06-04",
-        "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "9b574bb4-a153-3a61-bcd1-b0fb20c1579b",
         "title": "Tokenization Up 33%, Click to Pay Doubled: Is Mastercard a Buy Now?",
         "publisher": "Zacks",
         "reportDate": "2025-06-04",
         "link": "https://finance.yahoo.com/news/tokenization-33-click-pay-doubled-132300458.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b8242867-87a1-313d-87c5-e8303447ed88",
+        "title": "Market Chatter: EU Regulators Push for More Transparency in Visa, Mastercard Fees",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-06-04",
+        "link": "https://finance.yahoo.com/news/market-chatter-eu-regulators-push-103559493.html",
         "type": "STORY"
       }
     ],
@@ -7755,13 +7755,13 @@
       {
         "name": "Mr. Chris Mullett",
         "title": "Corporate Controller & Principal Accounting Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Mr. Craig E. Vosburg",
         "title": "Vice Chair",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 2694403
       },
@@ -7772,20 +7772,20 @@
       {
         "name": "Mr. Edward Grunde McLaughlin",
         "title": "President & CTO of Mastercard Technology",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 2064752
       },
       {
         "name": "Mr. Ling Hai",
         "title": "Chief Financial Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
         "name": "Mr. Michael Miebach",
         "title": "CEO, President & Director",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 9761053
       },
@@ -7796,20 +7796,20 @@
       {
         "name": "Mr. Richard R. Verma J.D., Ph.D.",
         "title": "Chief Administrative Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
         "name": "Mr. Sachin Mehra",
         "title": "Chief Business Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 3326275
       },
       {
         "name": "Ms. Linda Pistecchia Kirkpatrick",
         "title": "Chief Services Officer",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 2297718
       }
@@ -7817,28 +7817,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 49.29,
-        "industryAvg": 23.71
+        "value": 47.96,
+        "industryAvg": 23.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.41,
-        "industryAvg": 5.59
+        "value": 15.96,
+        "industryAvg": 5.43
       },
       {
         "metric": "P/B Ratio",
-        "value": 88.17,
-        "industryAvg": 6.12
+        "value": 85.79,
+        "industryAvg": 5.94
       },
       {
         "metric": "ROE",
         "value": 74.86,
-        "industryAvg": 15.2
+        "industryAvg": 14.75
       },
       {
         "metric": "ROA",
         "value": 7.99,
-        "industryAvg": 2.4299999999999997
+        "industryAvg": 2.44
       },
       {
         "metric": "Gross Margin",

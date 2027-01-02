@@ -1,8 +1,8 @@
 {
   "symbol": "LLY",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.218,
-      "ttmPe": 58.16,
+      "ttmPe": 57.14,
       "pegRatio": 1.54,
-      "marketCap": 1270987068000,
-      "psRatio": 14.7,
-      "pbRatio": 31.56
+      "marketCap": 1248718276000,
+      "psRatio": 14.44,
+      "pbRatio": 31.01
     },
     "profitability": {
       "roe": 17.4,
@@ -6202,15 +6202,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.28,
-      "costOfEquity": 7.51,
+      "wacc": 7.46,
+      "costOfEquity": 7.7,
       "costOfDebt": 0.42,
       "taxRate": 23,
-      "beta": 0.313,
-      "marketCap": 1270987068000
+      "beta": 0.3248,
+      "marketCap": 1248718276000
     },
     "beta": {
-      "beta5y": 0.313
+      "beta5y": 0.3248
     },
     "price": [
       {
@@ -8256,19 +8256,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
-        "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-04-02",
-        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "877a443d-016e-3f73-9182-44a3661c599e",
         "title": "Hims Stock Jumps After Adding Eli Lilly's Obesity Drug To Its Platform",
         "publisher": "Investor's Business Daily",
         "reportDate": "2025-04-02",
         "link": "https://finance.yahoo.com/m/877a443d-016e-3f73-9182-44a3661c599e/hims-stock-jumps-after-adding.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "3e5ef098-2460-375f-92ec-d76a42b3dce8",
+        "title": "Sector Update: Health Care Stocks Fall Pre-Bell Wednesday",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-04-02",
+        "link": "https://finance.yahoo.com/news/sector-health-care-stocks-fall-131725544.html",
         "type": "STORY"
       },
       {
@@ -8296,19 +8296,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "774a1898-ee7f-3b25-b70e-2c4a539fb1dd",
-        "title": "Select Medical, Phreesia, Eli Lilly, Pfizer, and Brink's Shares Are Falling, What You Need To Know",
-        "publisher": "StockStory",
-        "reportDate": "2025-04-11",
-        "link": "https://finance.yahoo.com/news/select-medical-phreesia-eli-lilly-171104703.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "4ac38fff-46ac-34a8-b27b-f8adbf604532",
         "title": "The Zacks Analyst Blog Highlights Eli Lilly, American Express, Thermo Fisher, Steel Partners and Oil-Dri",
         "publisher": "Zacks",
         "reportDate": "2025-04-11",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-eli-105300304.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "774a1898-ee7f-3b25-b70e-2c4a539fb1dd",
+        "title": "Select Medical, Phreesia, Eli Lilly, Pfizer, and Brink's Shares Are Falling, What You Need To Know",
+        "publisher": "StockStory",
+        "reportDate": "2025-04-11",
+        "link": "https://finance.yahoo.com/news/select-medical-phreesia-eli-lilly-171104703.html",
         "type": "STORY"
       }
     ],
@@ -8316,21 +8316,21 @@
       {
         "name": "Dr. Daniel M. Skovronsky M.D., Ph.D.",
         "title": "Chief Scientific & Product Officer and President of Lilly Research Laboratories",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 4898731
       },
       {
         "name": "Mr. David A. Ricks",
         "title": "Chairman, President & CEO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 8921701
       },
       {
         "name": "Mr. Diogo Rau",
         "title": "Executive VP and Chief Information & Digital Officer",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 1056809
       },
@@ -8341,26 +8341,26 @@
       {
         "name": "Mr. Eric Dozier",
         "title": "Executive VP & Chief People Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Mr. Ilya Yuffa",
         "title": "Executive VP and President of Lilly USA & Global Customer Capabilities",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Mr. Jacob S. Van Naarden",
         "title": "Executive VP, President of Lilly Oncology & Head of Corporate Business Development",
-        "age": 40,
+        "age": 41,
         "yearBorn": 1985,
         "totalPay": 2998730
       },
       {
         "name": "Mr. Lucas E. Montarce",
         "title": "Executive VP & CFO",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 3240000
       },
@@ -8371,7 +8371,7 @@
       {
         "name": "Ms. Anat Hakim J.D.",
         "title": "Executive VP, General Counsel & Secretary",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 3342570
       }
@@ -8379,43 +8379,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 58.16,
-        "industryAvg": 29.55
+        "value": 57.14,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 14.7,
-        "industryAvg": 5.05
+        "value": 14.44,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 31.56,
-        "industryAvg": 6.16
+        "value": 31.01,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 17.4,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 4.44,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 83.88,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 55.900000000000006,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 26.44,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

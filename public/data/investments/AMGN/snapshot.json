@@ -1,8 +1,8 @@
 {
   "symbol": "AMGN",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.2445,
-      "ttmPe": 27.64,
-      "pegRatio": 1.43,
-      "marketCap": 257835190000,
-      "psRatio": 6.63,
-      "pbRatio": 17.97
+      "ttmPe": 27.27,
+      "pegRatio": 1.41,
+      "marketCap": 254448530000,
+      "psRatio": 6.54,
+      "pbRatio": 17.73
     },
     "profitability": {
       "roe": 29.68,
@@ -5506,15 +5506,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.950000000000001,
-      "costOfEquity": 8.200000000000001,
+      "wacc": 7.000000000000001,
+      "costOfEquity": 8.28,
       "costOfDebt": 1.21,
       "taxRate": 18,
-      "beta": 0.4009,
-      "marketCap": 257835190000
+      "beta": 0.4008,
+      "marketCap": 254448530000
     },
     "beta": {
-      "beta5y": 0.4009
+      "beta5y": 0.4008
     },
     "price": [
       {
@@ -7624,7 +7624,7 @@
       {
         "name": "Dr. James E. Bradner M.D.",
         "title": "EVP of Research & Development, Artificial Intelligence and Data",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 3840115
       },
@@ -7635,20 +7635,20 @@
       {
         "name": "Mr. Matthew C. Busch",
         "title": "Chief Accounting Officer & VP of Finance",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
         "name": "Mr. Murdo Gordon",
         "title": "Executive Vice President of Global Markets and Policy",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 3223764
       },
       {
         "name": "Mr. Robert A. Bradway",
         "title": "Chairman & CEO",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 6693535
       },
@@ -7663,7 +7663,7 @@
       {
         "name": "Mr. Thomas J. W. Dittrich",
         "title": "Executive VP & CFO",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964
       },
       {
@@ -7674,43 +7674,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.64,
-        "industryAvg": 29.55
+        "value": 27.27,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.63,
-        "industryAvg": 5.05
+        "value": 6.54,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 17.97,
-        "industryAvg": 6.16
+        "value": 17.73,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 29.68,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 4.03,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 73.1,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 62.33,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 37.28,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

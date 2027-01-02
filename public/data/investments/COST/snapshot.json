@@ -1,8 +1,8 @@
 {
   "symbol": "COST",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.2579,
-      "ttmPe": 65,
+      "ttmPe": 64.67,
       "pegRatio": 3.54,
-      "marketCap": 469022210830,
-      "psRatio": 1.55,
-      "pbRatio": 13.1
+      "marketCap": 466599057370,
+      "psRatio": 1.54,
+      "pbRatio": 13.03
     },
     "profitability": {
       "roe": 8.649999999999999,
@@ -5286,15 +5286,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.95,
-      "costOfEquity": 11.14,
+      "wacc": 11,
+      "costOfEquity": 11.19,
       "costOfDebt": 0.52,
       "taxRate": 25,
-      "beta": 0.7776,
-      "marketCap": 469022210830
+      "beta": 0.7809,
+      "marketCap": 466599057370
     },
     "beta": {
-      "beta5y": 0.7776
+      "beta5y": 0.7809
     },
     "price": [
       {
@@ -7400,54 +7400,54 @@
       {
         "name": "Mr. Caton Frates",
         "title": "Senior Executive Vice President of Warehouse Operations - U.S. & Mexico",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 1105609
       },
       {
         "name": "Mr. Gary Millerchip",
         "title": "Executive VP & CFO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 1302757
       },
       {
         "name": "Mr. Javier Polit",
         "title": "Executive VP and CI&DO of Information Systems",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 3128235
       },
       {
         "name": "Mr. John Sullivan",
         "title": "Executive VP, General Counsel & Corporate Secretary",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960
       },
       {
         "name": "Mr. Pierre Riel",
         "title": "Executive VP & COO of International Division",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 1301592
       },
       {
         "name": "Mr. Ron M. Vachris",
         "title": "President, CEO & Director",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 2236968
       },
       {
         "name": "Ms. Claudine E. Adamo",
         "title": "Executive Vice President of Administration",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
         "name": "Ms. Tiffany M. Barbre",
         "title": "Senior VP, Corporate Controller & Principal Accounting Officer",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
@@ -7462,43 +7462,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 65,
-        "industryAvg": 40.39
+        "value": 64.67,
+        "industryAvg": 40.06
       },
       {
         "metric": "P/S Ratio",
-        "value": 1.55,
-        "industryAvg": 1.33
+        "value": 1.54,
+        "industryAvg": 1.32
       },
       {
         "metric": "P/B Ratio",
-        "value": 13.1,
-        "industryAvg": 9.63
+        "value": 13.03,
+        "industryAvg": 9.59
       },
       {
         "metric": "ROE",
         "value": 8.649999999999999,
-        "industryAvg": 24.87
+        "industryAvg": 17.48
       },
       {
         "metric": "ROA",
         "value": 3.42,
-        "industryAvg": 8.18
+        "industryAvg": 7.06
       },
       {
         "metric": "Gross Margin",
         "value": 12.740000000000002,
-        "industryAvg": 23.13
+        "industryAvg": 28.63
       },
       {
         "metric": "EBITDA Margin",
         "value": 5.16,
-        "industryAvg": 6.65
+        "industryAvg": 8.17
       },
       {
         "metric": "Net Margin",
         "value": 3.1300000000000003,
-        "industryAvg": 3.34
+        "industryAvg": 4.01
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "KKR",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 3.4253,
-      "ttmPe": 27.23,
-      "marketCap": 83587846858,
-      "psRatio": 4.16,
-      "pbRatio": 2.76,
-      "pegRatio": 0.85
+      "ttmPe": 26.28,
+      "marketCap": 80665947000,
+      "psRatio": 4.01,
+      "pbRatio": 2.67,
+      "pegRatio": 0.82
     },
     "profitability": {
       "roe": 3.66,
@@ -5986,15 +5986,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.65,
-      "costOfEquity": 18.56,
+      "wacc": 11.469999999999999,
+      "costOfEquity": 18.509999999999998,
       "costOfDebt": 1.31,
       "taxRate": 18,
-      "beta": 1.7297,
-      "marketCap": 83587846858
+      "beta": 1.7357,
+      "marketCap": 80665947000
     },
     "beta": {
-      "beta5y": 1.7297
+      "beta5y": 1.7357
     },
     "price": [
       {
@@ -8104,35 +8104,35 @@
       {
         "name": "Mr. Dane Eric Holmes",
         "title": "Chief Administrative Officer & Partner of Business Operations",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 3600000
       },
       {
         "name": "Mr. George R. Roberts J.D.",
         "title": "Co-Founder & Co-Executive Chairman",
-        "age": 82,
+        "age": 83,
         "yearBorn": 1943,
         "totalPay": 63783936
       },
       {
         "name": "Mr. Henry Robert Kravis",
         "title": "Co-Founder & Executive Co-Chairman",
-        "age": 81,
+        "age": 82,
         "yearBorn": 1944,
         "totalPay": 62567217
       },
       {
         "name": "Mr. Joseph Y. Bae",
         "title": "Co-CEO & Director",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 84270205
       },
       {
         "name": "Mr. Robert Howard Lewin",
         "title": "Chief Financial Officer",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 15304124
       },
@@ -8143,7 +8143,7 @@
       {
         "name": "Mr. Scott C. Nuttall",
         "title": "Co-CEO & Director",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 80356440
       },
@@ -8154,7 +8154,7 @@
       {
         "name": "Ms. Kathryn King Sudol J.D.",
         "title": "Partner, Chief Legal Officer & General Counsel",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 5784223
       }
@@ -8162,18 +8162,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.23,
-        "industryAvg": 18.42
+        "value": 26.28,
+        "industryAvg": 17.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 4.16,
-        "industryAvg": 3.26
+        "value": 4.01,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.76,
-        "industryAvg": 2.68
+        "value": 2.67,
+        "industryAvg": 2.64
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "ISRG",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.2651,
-      "ttmPe": 52.33,
+      "ttmPe": 52.08,
       "pegRatio": 1.77,
-      "marketCap": 149901034000,
-      "psRatio": 12.95,
-      "pbRatio": 9.38
+      "marketCap": 149190504000,
+      "psRatio": 12.89,
+      "pbRatio": 9.33
     },
     "profitability": {
       "roe": 3.06,
@@ -5242,7 +5242,7 @@
     },
     "wacc": {},
     "beta": {
-      "beta5y": 1.3216
+      "beta5y": 1.3176
     },
     "price": [
       {
@@ -7304,19 +7304,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "e2a6e0e5-9c5e-3765-857d-f01059b77bae",
-        "title": "Q1 Earnings Highlights: Teleflex (NYSE:TFX) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
-        "publisher": "StockStory",
-        "reportDate": "2025-05-07",
-        "link": "https://finance.yahoo.com/news/q1-earnings-highlights-teleflex-nyse-033148019.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "0c543466-ad8e-305f-a9de-837e5ccce4d0",
         "title": "Q1 Earnings Highs And Lows: LeMaitre (NASDAQ:LMAT) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
         "publisher": "StockStory",
         "reportDate": "2025-05-07",
         "link": "https://finance.yahoo.com/news/q1-earnings-highs-lows-lemaitre-033104898.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "e2a6e0e5-9c5e-3765-857d-f01059b77bae",
+        "title": "Q1 Earnings Highlights: Teleflex (NYSE:TFX) Vs The Rest Of The Surgical Equipment & Consumables - Specialty Stocks",
+        "publisher": "StockStory",
+        "reportDate": "2025-05-07",
+        "link": "https://finance.yahoo.com/news/q1-earnings-highlights-teleflex-nyse-033148019.html",
         "type": "STORY"
       },
       {
@@ -7336,11 +7336,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "63b9f8af-133d-3653-91c4-a1722b33de46",
-        "title": "Intuitive Surgical, Inc. (ISRG) is Attracting Investor Attention: Here is What You Should Know",
-        "publisher": "Zacks",
+        "uuid": "ff42a39e-bc52-373b-996d-47249d04e6d3",
+        "title": "Intuitive Surgical (NASDAQ:ISRG): Strongest Q1 Results from the Surgical Equipment & Consumables - Specialty Group",
+        "publisher": "StockStory",
         "reportDate": "2025-05-28",
-        "link": "https://finance.yahoo.com/news/intuitive-surgical-inc-isrg-attracting-130009154.html",
+        "link": "https://finance.yahoo.com/news/intuitive-surgical-nasdaq-isrg-strongest-033505396.html",
         "type": "STORY"
       }
     ],
@@ -7352,7 +7352,7 @@
       {
         "name": "Dr. Gary S. Guthart Ph.D.",
         "title": "Executive Chair",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 2140275
       },
@@ -7363,7 +7363,7 @@
       {
         "name": "Mr. David J. Rosa",
         "title": "CEO & Director",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 2322608
       },
@@ -7374,28 +7374,28 @@
       {
         "name": "Mr. Gary H. Loeb J.D.",
         "title": "Executive VP and Chief Legal & Compliance Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1335480
       },
       {
         "name": "Mr. Henry L. Charlton",
         "title": "Senior VP of Global Business Operations",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 1453840
       },
       {
         "name": "Mr. Jamie E. Samath",
         "title": "Executive VP, CFO & Enterprise Technology Leader",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1481816
       },
       {
         "name": "Mr. Mark P. Brosius",
         "title": "EVP, Chief Manufacturing & Supply Chain Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 1018593
       },
@@ -7407,18 +7407,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 52.33,
-        "industryAvg": 40.68
+        "value": 52.08,
+        "industryAvg": 38.5
       },
       {
         "metric": "P/S Ratio",
-        "value": 12.95,
-        "industryAvg": 3.27
+        "value": 12.89,
+        "industryAvg": 3.1
       },
       {
         "metric": "P/B Ratio",
-        "value": 9.38,
-        "industryAvg": 3.32
+        "value": 9.33,
+        "industryAvg": 3.21
       },
       {
         "metric": "ROE",
@@ -7433,12 +7433,12 @@
       {
         "metric": "Gross Margin",
         "value": 68.37,
-        "industryAvg": 46.46
+        "industryAvg": 46.47
       },
       {
         "metric": "EBITDA Margin",
         "value": 41.18,
-        "industryAvg": 19.84
+        "industryAvg": 19.82
       },
       {
         "metric": "Net Margin",

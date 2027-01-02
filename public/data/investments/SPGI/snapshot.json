@@ -1,8 +1,8 @@
 {
   "symbol": "SPGI",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 16.812,
-      "ttmPe": 27.99,
-      "marketCap": 136426940000,
-      "psRatio": 8.57,
-      "pbRatio": 6.92,
-      "pegRatio": 2.77
+      "ttmPe": 27.76,
+      "marketCap": 135313724000,
+      "psRatio": 8.5,
+      "pbRatio": 6.87,
+      "pegRatio": 2.75
     },
     "profitability": {
       "roe": 4.84,
@@ -5935,15 +5935,15 @@
       ]
     },
     "wacc": {
-      "wacc": 11.85,
-      "costOfEquity": 12.97,
+      "wacc": 11.58,
+      "costOfEquity": 12.68,
       "costOfDebt": 0.65,
       "taxRate": 25,
-      "beta": 1.0133,
-      "marketCap": 136426940000
+      "beta": 0.9752,
+      "marketCap": 135313724000
     },
     "beta": {
-      "beta5y": 1.0133
+      "beta5y": 0.9752
     },
     "price": [
       {
@@ -8049,14 +8049,14 @@
       {
         "name": "Mr. Christopher Craig",
         "title": "Senior VP, Controller & Chief Accounting Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1458735
       },
       {
         "name": "Mr. David Ernsberger",
         "title": "President of S&P Global Energy",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
@@ -8065,17 +8065,16 @@
         "totalPay": 4905668
       },
       {
-        "name": "Mr. Girish Ganesan",
-        "title": "Executive VP & Chief People Officer",
-        "age": 44,
-        "yearBorn": 1981
+        "name": "Mr. Firdaus Bhathena",
+        "title": "Executive VP and Chief Technology & Transformation Officer",
+        "age": 55,
+        "yearBorn": 1971
       },
       {
-        "name": "Mr. Steven Kemps CPA",
-        "title": "Special Advisor",
-        "age": 60,
-        "yearBorn": 1965,
-        "totalPay": 1941260
+        "name": "Mr. Girish Ganesan",
+        "title": "Executive VP & Chief People Officer",
+        "age": 45,
+        "yearBorn": 1981
       },
       {
         "name": "Mr. Yann Le Pallec",
@@ -8084,13 +8083,13 @@
       {
         "name": "Ms. Catherine R. Clay",
         "title": "Chief Executive Officer of S&P Dow Jones Indices",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967
       },
       {
         "name": "Ms. Christina Twomey",
         "title": "Chief Communications Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       },
       {
@@ -8101,7 +8100,7 @@
       {
         "name": "Ms. Sally Moore",
         "title": "Executive VP, Chief Client Officer & Co-Head of Market Intelligence Kensho Data & Platforms",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 2093472
       }
@@ -8109,43 +8108,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 27.99,
-        "industryAvg": 26.79
+        "value": 27.76,
+        "industryAvg": 26.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 8.57,
-        "industryAvg": 8.18
+        "value": 8.5,
+        "industryAvg": 8.12
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.92,
-        "industryAvg": 4.62
+        "value": 6.87,
+        "industryAvg": 4.56
       },
       {
         "metric": "ROE",
         "value": 4.84,
-        "industryAvg": 19.12
+        "industryAvg": 23.400000000000002
       },
       {
         "metric": "ROA",
         "value": 2.2399999999999998,
-        "industryAvg": 4.279999999999999
+        "industryAvg": 4.05
       },
       {
         "metric": "Gross Margin",
         "value": 71.89,
-        "industryAvg": 64.75
+        "industryAvg": 68.83
       },
       {
         "metric": "EBITDA Margin",
         "value": 59.489999999999995,
-        "industryAvg": 51.38
+        "industryAvg": 67.21000000000001
       },
       {
         "metric": "Net Margin",
         "value": 33.71,
-        "industryAvg": 30.23
+        "industryAvg": 39.82
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "AAPL",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 8.9745,
-      "ttmPe": 38.26,
-      "marketCap": 4990377740600,
-      "psRatio": 10.42,
-      "pbRatio": 44.52,
-      "pegRatio": 2.82
+      "ttmPe": 37.59,
+      "marketCap": 4902166928470,
+      "psRatio": 10.24,
+      "pbRatio": 43.73,
+      "pegRatio": 2.77
     },
     "profitability": {
       "roe": 27.97,
@@ -5486,15 +5486,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.19,
-      "costOfEquity": 13.469999999999999,
+      "wacc": 13.22,
+      "costOfEquity": 13.5,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 15,
-      "beta": 1.0767,
-      "marketCap": 4990377740600
+      "beta": 1.0822,
+      "marketCap": 4902166928470
     },
     "beta": {
-      "beta5y": 1.0767
+      "beta5y": 1.0822
     },
     "price": [
       {
@@ -7600,53 +7600,53 @@
       {
         "name": "Mr. Ben Borders",
         "title": "Principal Accounting Officer",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981
       },
       {
         "name": "Mr. John Ternus",
         "title": "CEO & Director",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
         "name": "Mr. Kevan Parekh",
         "title": "Senior VP & CFO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 4034174
       },
       {
         "name": "Mr. Sabih Khan",
         "title": "Senior VP & Chief Operating Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 5021905
       },
       {
         "name": "Mr. Timothy Donald Cook",
         "title": "Executive Chairman of the Board",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 16759518
       },
       {
         "name": "Ms. Deirdre O'Brien",
         "title": "Senior Vice President of Retail & People",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 5037867
       },
       {
         "name": "Ms. Jennifer G. Newstead J.D.",
         "title": "Senior VP of Government Affairs & General Counsel",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       },
       {
         "name": "Ms. Katherine L. Adams",
         "title": "Secretary",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 5022482
       },
@@ -7662,43 +7662,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.26,
-        "industryAvg": 37.75
+        "value": 37.59,
+        "industryAvg": 37.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.42,
-        "industryAvg": 7.97
+        "value": 10.24,
+        "industryAvg": 8.68
       },
       {
         "metric": "P/B Ratio",
-        "value": 44.52,
-        "industryAvg": 22.91
+        "value": 43.73,
+        "industryAvg": 29.19
       },
       {
         "metric": "ROE",
         "value": 27.97,
-        "industryAvg": 61.23
+        "industryAvg": -0.04
       },
       {
         "metric": "ROA",
         "value": 7.8,
-        "industryAvg": 20.89
+        "industryAvg": -0.02
       },
       {
         "metric": "Gross Margin",
         "value": 47.89,
-        "industryAvg": 43.87
+        "industryAvg": 33.56
       },
       {
         "metric": "EBITDA Margin",
         "value": 34.14,
-        "industryAvg": 31.78
+        "industryAvg": 22.98
       },
       {
         "metric": "Net Margin",
         "value": 26.83,
-        "industryAvg": 19.5
+        "industryAvg": -0.03
       }
     ]
   }

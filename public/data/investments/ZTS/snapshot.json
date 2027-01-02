@@ -1,8 +1,8 @@
 {
   "symbol": "ZTS",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 4.4519,
-      "ttmPe": 18.56,
+      "ttmPe": 18.45,
       "pegRatio": 7.61,
-      "marketCap": 34225686560,
-      "psRatio": 3.6,
-      "pbRatio": 10.36
+      "marketCap": 34018609560,
+      "psRatio": 3.58,
+      "pbRatio": 10.3
     },
     "profitability": {
       "roe": 18.32,
@@ -6196,14 +6196,14 @@
     },
     "wacc": {
       "wacc": 7.53,
-      "costOfEquity": 9.41,
+      "costOfEquity": 9.43,
       "costOfDebt": 0.67,
       "taxRate": 19,
-      "beta": 0.5565,
-      "marketCap": 34225686560
+      "beta": 0.5513,
+      "marketCap": 34018609560
     },
     "beta": {
-      "beta5y": 0.5565
+      "beta5y": 0.5513
     },
     "price": [
       {
@@ -8257,19 +8257,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
-        "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
-        "publisher": "Insider Monkey",
-        "reportDate": "2025-05-22",
-        "link": "https://finance.yahoo.com/news/jim-cramer-zoetis-zts-does-181438154.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "90923f20-687b-33c9-b837-a458ae08ac4c",
         "title": "Zoetis (ZTS) Upgraded to Buy: Here's Why",
         "publisher": "Zacks",
         "reportDate": "2025-05-22",
         "link": "https://finance.yahoo.com/news/zoetis-zts-upgraded-buy-heres-160008317.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "36214d65-734d-335e-9dbc-1287c5285ee5",
+        "title": "Jim Cramer on Zoetis (ZTS): “It Does Seem to Be Dead Money”",
+        "publisher": "Insider Monkey",
+        "reportDate": "2025-05-22",
+        "link": "https://finance.yahoo.com/news/jim-cramer-zoetis-zts-does-181438154.html",
         "type": "STORY"
       },
       {
@@ -8309,27 +8309,27 @@
       {
         "name": "Dr. Robert J. Polzer Ph.D.",
         "title": "Scientific Advisor",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 1445441
       },
       {
         "name": "Mr. James K. Saccaro",
         "title": "Executive VP, CFO & COO",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Mr. Jamie Brannan",
         "title": "Executive VP & Chief Commercial Officer",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 1742448
       },
       {
         "name": "Mr. Keith Sarbaugh",
         "title": "Executive VP & Chief Digital and Technology Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
@@ -8343,27 +8343,27 @@
       {
         "name": "Mr. Wetteny N. Joseph CPA",
         "title": "Special Advisor to the CEO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 1796941
       },
       {
         "name": "Ms. Julie A. Fuller",
         "title": "Executive VP, Chief Human Resources Officer & Global Operations",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973
       },
       {
         "name": "Ms. Kristin C. Peck",
         "title": "CEO & Director",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 5421697
       },
       {
         "name": "Ms. Roxanne Lagano",
         "title": "Executive VP, General Counsel & Corporate Secretary",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 1435587
       }
@@ -8371,43 +8371,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 18.56,
-        "industryAvg": 32.93
+        "value": 18.45,
+        "industryAvg": 27.45
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.6,
-        "industryAvg": 2.33
+        "value": 3.58,
+        "industryAvg": 2.34
       },
       {
         "metric": "P/B Ratio",
-        "value": 10.36,
-        "industryAvg": 2.4
+        "value": 10.3,
+        "industryAvg": 2.48
       },
       {
         "metric": "ROE",
         "value": 18.32,
-        "industryAvg": 1.4200000000000002
+        "industryAvg": 0.66
       },
       {
         "metric": "ROA",
         "value": 3.92,
-        "industryAvg": 0.5700000000000001
+        "industryAvg": 0.32
       },
       {
         "metric": "Gross Margin",
         "value": 70.81,
-        "industryAvg": 60.550000000000004
+        "industryAvg": 65.68
       },
       {
         "metric": "EBITDA Margin",
         "value": 38.6,
-        "industryAvg": 16.93
+        "industryAvg": 16.400000000000002
       },
       {
         "metric": "Net Margin",
         "value": 24.72,
-        "industryAvg": 2.1399999999999997
+        "industryAvg": 1.0699999999999998
       }
     ]
   }

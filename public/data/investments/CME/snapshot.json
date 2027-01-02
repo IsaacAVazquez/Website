@@ -1,8 +1,8 @@
 {
   "symbol": "CME",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.1953,
-      "ttmPe": 26.39,
-      "marketCap": 115637249266,
-      "psRatio": 16.59,
-      "pbRatio": 4.35,
-      "pegRatio": 1.63
+      "ttmPe": 26.55,
+      "marketCap": 116334248780,
+      "psRatio": 16.69,
+      "pbRatio": 4.38,
+      "pegRatio": 1.64
     },
     "profitability": {
       "roe": 3.91,
@@ -5611,15 +5611,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.23,
-      "costOfEquity": 6.39,
+      "wacc": 6.38,
+      "costOfEquity": 6.54,
       "costOfDebt": 1.27,
       "taxRate": 24,
-      "beta": 0.1721,
-      "marketCap": 115637249266
+      "beta": 0.173,
+      "marketCap": 116334248780
     },
     "beta": {
-      "beta5y": 0.1721
+      "beta5y": 0.173
     },
     "price": [
       {
@@ -7729,53 +7729,53 @@
       {
         "name": "Mr. Derek L. Sammann",
         "title": "Senior MD & Global Head of Commodities Markets",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 1583658
       },
       {
         "name": "Mr. John Clifford Marchese",
         "title": "General Counsel",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968
       },
       {
         "name": "Mr. Matthew Render",
         "title": "Managing Director & Chief Accounting Officer",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Mr. Sunil Cutinho",
         "title": "Chief Information Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 1571924
       },
       {
         "name": "Mr. Terrence A. Duffy",
         "title": "Chairman & CEO",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958,
         "totalPay": 10018304
       },
       {
         "name": "Ms. Anita Liskey",
         "title": "Senior Managing Director of Corporate Marketing & Communications",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
         "name": "Ms. Julie M. Winkler",
         "title": "Senior MD & Chief Commercial Officer",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 1571925
       },
       {
         "name": "Ms. Lynne C. Fitzpatrick",
         "title": "Senior MD, President & CFO",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978,
         "totalPay": 2212366
       },
@@ -7787,43 +7787,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.39,
-        "industryAvg": 26.79
+        "value": 26.55,
+        "industryAvg": 26.61
       },
       {
         "metric": "P/S Ratio",
-        "value": 16.59,
-        "industryAvg": 8.18
+        "value": 16.69,
+        "industryAvg": 8.12
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.35,
-        "industryAvg": 4.62
+        "value": 4.38,
+        "industryAvg": 4.56
       },
       {
         "metric": "ROE",
         "value": 3.91,
-        "industryAvg": 19.12
+        "industryAvg": 23.400000000000002
       },
       {
         "metric": "ROA",
         "value": 0.54,
-        "industryAvg": 4.279999999999999
+        "industryAvg": 4.05
       },
       {
         "metric": "Gross Margin",
         "value": 86.50999999999999,
-        "industryAvg": 64.75
+        "industryAvg": 68.83
       },
       {
         "metric": "EBITDA Margin",
         "value": 85.28999999999999,
-        "industryAvg": 51.38
+        "industryAvg": 67.21000000000001
       },
       {
         "metric": "Net Margin",
         "value": 59.68,
-        "industryAvg": 30.23
+        "industryAvg": 39.82
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "VRTX",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 15.5458,
-      "ttmPe": 33.59,
+      "ttmPe": 32.97,
       "pegRatio": 3.82,
-      "marketCap": 132399642624,
-      "psRatio": 10.22,
-      "pbRatio": 6.33
+      "marketCap": 129932867726,
+      "psRatio": 10.03,
+      "pbRatio": 6.21
     },
     "profitability": {
       "roe": 3.18,
@@ -5661,15 +5661,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.16,
-      "costOfEquity": 7.489999999999999,
+      "wacc": 7.28,
+      "costOfEquity": 7.62,
       "costOfDebt": 0.5599999999999999,
       "taxRate": 17,
-      "beta": 0.3107,
-      "marketCap": 132399642624
+      "beta": 0.3141,
+      "marketCap": 129932867726
     },
     "beta": {
-      "beta5y": 0.3107
+      "beta5y": 0.3141
     },
     "price": [
       {
@@ -7775,60 +7775,60 @@
       {
         "name": "Dr. Carmen Bozic M.D.",
         "title": "Executive VP of Global Medicines Development & Medical Affairs and Chief Medical Officer",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 2270790
       },
       {
         "name": "Dr. Jeffrey Marc Leiden M.D., Ph.D.",
         "title": "Executive Chairman",
-        "age": 69,
+        "age": 70,
         "yearBorn": 1956
       },
       {
         "name": "Dr. Mark Bunnage FMEDSCI",
         "title": "Executive VP & Chief Scientific Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Dr. Ourania Tatsis Ph.D.",
         "title": "Executive VP & Chief Product Affairs Officer",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2074398
       },
       {
         "name": "Dr. Reshma Kewalramani FASN, M.D.",
         "title": "CEO, President & Director",
-        "age": 52,
+        "age": 53,
         "yearBorn": 1973,
         "totalPay": 6141991
       },
       {
         "name": "Mr. Amit K. Sachdev J.D.",
         "title": "Executive VP & Chief Patient and External Affairs Officer",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 1876721
       },
       {
         "name": "Mr. Charles F. Wagner Jr.",
         "title": "Executive VP, COO & CFO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 2990992
       },
       {
         "name": "Ms. Joy Liu J.D.",
         "title": "EVP, Chief Legal Officer & Corporate Secretary",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
         "name": "Ms. Kristen C. Ambrose CPA",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976
       },
       {
@@ -7839,43 +7839,43 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 33.59,
-        "industryAvg": 23.32
+        "value": 32.97,
+        "industryAvg": 22.65
       },
       {
         "metric": "P/S Ratio",
-        "value": 10.22,
-        "industryAvg": 11.09
+        "value": 10.03,
+        "industryAvg": 10.79
       },
       {
         "metric": "P/B Ratio",
-        "value": 6.33,
+        "value": 6.21,
         "industryAvg": 4.66
       },
       {
         "metric": "ROE",
         "value": 3.18,
-        "industryAvg": -18.22
+        "industryAvg": -15.770000000000001
       },
       {
         "metric": "ROA",
         "value": 2.17,
-        "industryAvg": -10.97
+        "industryAvg": -9.6
       },
       {
         "metric": "Gross Margin",
         "value": 84.71,
-        "industryAvg": 82.16
+        "industryAvg": 82.96
       },
       {
         "metric": "EBITDA Margin",
         "value": 25.83,
-        "industryAvg": -29.53
+        "industryAvg": -25.259999999999998
       },
       {
         "metric": "Net Margin",
         "value": 19,
-        "industryAvg": -32.36
+        "industryAvg": -28.4
       }
     ]
   }

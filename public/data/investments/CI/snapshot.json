@@ -1,8 +1,8 @@
 {
   "symbol": "CI",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.198,
-      "ttmPe": 15.49,
+      "ttmPe": 15.36,
       "pegRatio": 1.13,
-      "marketCap": 70249680000,
-      "psRatio": 0.25,
-      "pbRatio": 1.62
+      "marketCap": 69651081000,
+      "psRatio": 0.24,
+      "pbRatio": 1.61
     },
     "profitability": {
       "roe": 3.35,
@@ -6089,15 +6089,15 @@
       ]
     },
     "wacc": {
-      "wacc": 4.99,
-      "costOfEquity": 6.819999999999999,
+      "wacc": 5.08,
+      "costOfEquity": 6.97,
       "costOfDebt": 1.0699999999999998,
       "taxRate": 19,
-      "beta": 0.2249,
-      "marketCap": 70249680000
+      "beta": 0.2292,
+      "marketCap": 69651081000
     },
     "beta": {
-      "beta5y": 0.2249
+      "beta5y": 0.2292
     },
     "price": [
       {
@@ -8203,14 +8203,14 @@
       {
         "name": "Mr. Brian Case Evanko C.F.A.",
         "title": "President, CEO & Director",
-        "age": 48,
+        "age": 49,
         "yearBorn": 1977,
         "totalPay": 3276923
       },
       {
         "name": "Mr. David Michael Cordani",
         "title": "Executive Chairman of the Board",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 5439392
       },
@@ -8221,7 +8221,7 @@
       {
         "name": "Mr. F. Everett Neville",
         "title": "Executive VP & Special Advisor to the CEO",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965,
         "totalPay": 1838050
       },
@@ -8236,14 +8236,14 @@
       {
         "name": "Ms. Ann M. Dennison",
         "title": "Executive VP & CFO",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 1884132
       },
       {
         "name": "Ms. Jamie Kates",
         "title": "Senior VP & Tax and Global Chief Accounting Officer",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980
       },
       {
@@ -8253,7 +8253,7 @@
       {
         "name": "Ms. Nicole Susan Jones J.D.",
         "title": "Executive Vice President, Chief Administrative Officer & Chief Human Resources Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 2033401
       }
@@ -8261,18 +8261,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 15.49,
-        "industryAvg": 16.26
+        "value": 15.36,
+        "industryAvg": 16.08
       },
       {
         "metric": "P/S Ratio",
-        "value": 0.25,
-        "industryAvg": 0.39
+        "value": 0.24,
+        "industryAvg": 0.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.62,
-        "industryAvg": 2.19
+        "value": 1.61,
+        "industryAvg": 2.17
       },
       {
         "metric": "ROE",

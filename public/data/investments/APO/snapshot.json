@@ -1,8 +1,8 @@
 {
   "symbol": "APO",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -45,9 +45,9 @@
       "ttmEps": -1.8467,
       "ttmPe": 45.01,
       "pegRatio": 0.4,
-      "marketCap": 68966477412,
-      "psRatio": 2.24,
-      "pbRatio": 4.32
+      "marketCap": 66597895925,
+      "psRatio": 2.16,
+      "pbRatio": 4.18
     },
     "profitability": {
       "roe": -7.62,
@@ -5822,15 +5822,15 @@
       ]
     },
     "wacc": {
-      "wacc": 13.819999999999999,
-      "costOfEquity": 16.73,
+      "wacc": 13.750000000000002,
+      "costOfEquity": 16.74,
       "costOfDebt": 0.8999999999999999,
       "taxRate": 24,
-      "beta": 1.4949,
-      "marketCap": 68966477412
+      "beta": 1.5055,
+      "marketCap": 66597895925
     },
     "beta": {
-      "beta5y": 1.4949
+      "beta5y": 1.5055
     },
     "price": [
       {
@@ -7936,7 +7936,7 @@
       {
         "name": "Mr. Byron C. Vielehr",
         "title": "Partner & COO of Apollo Asset Management",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963
       },
       {
@@ -7950,35 +7950,35 @@
       {
         "name": "Mr. James Charles Zelter",
         "title": "President & Director",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 8994057
       },
       {
         "name": "Mr. James Richard Belardi",
         "title": "Co- Founder, Executive Chairman, Chief Investment Officer of Athene and Partner & Director",
-        "age": 68,
+        "age": 69,
         "yearBorn": 1957,
         "totalPay": 67784181
       },
       {
         "name": "Mr. John T. Zito C.F.A.",
         "title": "Co-President of Apollo Asset Management",
-        "age": 44,
+        "age": 45,
         "yearBorn": 1981,
         "totalPay": 23043660
       },
       {
         "name": "Mr. Marc Jeffrey Rowan",
         "title": "Co-Founder, CEO & Chairman of the Board",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 913367
       },
       {
         "name": "Mr. Martin Bernard Kelly",
         "title": "Partner & CFO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 4373437
       },
@@ -7989,7 +7989,7 @@
       {
         "name": "Ms. Whitney A Chatterjee",
         "title": "Partner & Chief Legal Officer",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975,
         "totalPay": 2482908
       }
@@ -7998,17 +7998,17 @@
       {
         "metric": "P/E (TTM)",
         "value": 45.01,
-        "industryAvg": 18.42
+        "industryAvg": 17.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.24,
-        "industryAvg": 3.26
+        "value": 2.16,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.32,
-        "industryAvg": 2.68
+        "value": 4.18,
+        "industryAvg": 2.64
       },
       {
         "metric": "ROE",

@@ -1,8 +1,8 @@
 {
   "symbol": "MCD",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6407,
-      "ttmPe": 22.95,
-      "pegRatio": 2.23,
-      "marketCap": 205303064000,
-      "psRatio": 7.39,
-      "pbRatio": -598.55
+      "ttmPe": 22.83,
+      "pegRatio": 2.22,
+      "marketCap": 204177980000,
+      "psRatio": 7.35,
+      "pbRatio": -595.27
     },
     "profitability": {
       "roe": -364.25,
@@ -5712,15 +5712,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.4,
-      "costOfEquity": 7.95,
+      "wacc": 6.43,
+      "costOfEquity": 7.99,
       "costOfDebt": 0.75,
       "taxRate": 22,
-      "beta": 0.3687,
-      "marketCap": 205303064000
+      "beta": 0.3624,
+      "marketCap": 204177980000
     },
     "beta": {
-      "beta5y": 0.3687
+      "beta5y": 0.3624
     },
     "price": [
       {
@@ -7742,19 +7742,19 @@
     ],
     "news": [
       {
-        "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
-        "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-29",
-        "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1a4ad937-a6fe-3efc-ad47-22885a44cffe",
         "title": "The Zacks Analyst Blog Highlights Microsoft, Broadcom, McDonald's and Kingsway Financial Services",
         "publisher": "Zacks",
         "reportDate": "2025-04-29",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-microsoft-104100632.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "b5e9e2b7-0579-37ff-b792-e96b7564d257",
+        "title": "Top Analyst Reports for Microsoft, Broadcom & McDonald's",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-29",
+        "link": "https://finance.yahoo.com/news/top-analyst-reports-microsoft-broadcom-222200614.html",
         "type": "STORY"
       },
       {
@@ -7826,14 +7826,14 @@
       {
         "name": "Mr. Brian S. Rice",
         "title": "Executive VP & Global Chief Information Officer",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 834294
       },
       {
         "name": "Mr. Christopher J. Kempczinski",
         "title": "Chairman President, & CEO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 4574244
       },
@@ -7844,91 +7844,91 @@
       {
         "name": "Mr. Ian Frederick Borden CPA",
         "title": "Executive VP & Global CFO",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 3089533
       },
       {
         "name": "Mr. Joseph Erlinger",
         "title": "Advisor",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 1726311
       },
       {
         "name": "Mr. Manuel J.M. Steijaert",
         "title": "Executive VP & President of International Operated Markets",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971,
         "totalPay": 2228267
       },
       {
         "name": "Ms. Desiree A. Ralls-Morrison J.D.",
         "title": "Executive VP & Global Chief Legal Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 1228662
       },
       {
         "name": "Ms. E. Morgan Flatley",
         "title": "Executive VP and Global Chief Marketing Officer & New Business Ventures",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974
       },
       {
         "name": "Ms. Gillian McDonald",
         "title": "Executive Vice President & Global Chief Restaurant Experience Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 2311602
       },
       {
         "name": "Ms. Lauren B. Elting CPA",
         "title": "VP, Chief Accounting Officer & Corporate Controller",
-        "age": 43,
+        "age": 44,
         "yearBorn": 1982
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 22.95,
-        "industryAvg": 23.99
+        "value": 22.83,
+        "industryAvg": 24.19
       },
       {
         "metric": "P/S Ratio",
-        "value": 7.39,
-        "industryAvg": 3.11
+        "value": 7.35,
+        "industryAvg": 3.05
       },
       {
         "metric": "P/B Ratio",
-        "value": -598.55,
-        "industryAvg": 5.9
+        "value": -595.27,
+        "industryAvg": 5.88
       },
       {
         "metric": "ROE",
         "value": -364.25,
-        "industryAvg": 220.99
+        "industryAvg": 22.869999999999997
       },
       {
         "metric": "ROA",
         "value": 4.12,
-        "industryAvg": 8.94
+        "industryAvg": 6.510000000000001
       },
       {
         "metric": "Gross Margin",
         "value": 58.89,
-        "industryAvg": 31.64
+        "industryAvg": 52.52
       },
       {
         "metric": "EBITDA Margin",
         "value": 58.17,
-        "industryAvg": 21.83
+        "industryAvg": 8.95
       },
       {
         "metric": "Net Margin",
         "value": 34.74,
-        "industryAvg": 11.08
+        "industryAvg": 5.21
       }
     ]
   }

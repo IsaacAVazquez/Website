@@ -1,8 +1,8 @@
 {
   "symbol": "PFE",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 0.6992,
-      "ttmPe": 38.14,
+      "ttmPe": 37.77,
       "pegRatio": 0,
-      "marketCap": 152019000000,
-      "psRatio": 2.39,
-      "pbRatio": 1.71
+      "marketCap": 150537000000,
+      "psRatio": 2.37,
+      "pbRatio": 1.69
     },
     "profitability": {
       "roe": 3.7199999999999998,
@@ -6699,15 +6699,15 @@
       ]
     },
     "wacc": {
-      "wacc": 5.2,
-      "costOfEquity": 6.93,
+      "wacc": 5.319999999999999,
+      "costOfEquity": 7.109999999999999,
       "costOfDebt": 1.06,
       "taxRate": 4,
-      "beta": 0.2387,
-      "marketCap": 152019000000
+      "beta": 0.2482,
+      "marketCap": 150537000000
     },
     "beta": {
-      "beta5y": 0.2387
+      "beta5y": 0.2482
     },
     "price": [
       {
@@ -8745,6 +8745,22 @@
         "type": "STORY"
       },
       {
+        "uuid": "1152f165-8c48-32c4-a775-4f515c152ef7",
+        "title": "Pfizer to sell entire Haleon stake",
+        "publisher": "Reuters",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/pfizer-sell-entire-haleon-stake-165448665.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "4e0619a4-32d0-31f0-bba8-f2ae620ff519",
+        "title": "Pfizer to Reportedly Offload Remaining Stake in Haleon via Share Sale",
+        "publisher": "MT Newswires",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/pfizer-reportedly-offload-remaining-stake-180725984.html",
+        "type": "STORY"
+      },
+      {
         "uuid": "84700e1b-87b4-372d-b5f1-19e96ff72fbe",
         "title": "Pfizer Sells Final Haleon Shares for $3.2B, Ends Stake in Consumer Healthcare Giant",
         "publisher": "GuruFocus.com",
@@ -8761,14 +8777,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "1152f165-8c48-32c4-a775-4f515c152ef7",
-        "title": "Pfizer to sell entire Haleon stake",
-        "publisher": "Reuters",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-sell-entire-haleon-stake-165448665.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "1c278afa-490c-38a3-b9cc-8a26e4829669",
         "title": "Pfizer sells entire Haleon stake for $3.24 billion",
         "publisher": "Reuters",
@@ -8782,14 +8790,6 @@
         "publisher": "MT Newswires",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/market-chatter-pfizer-sells-entire-100802735.html",
-        "type": "STORY"
-      },
-      {
-        "uuid": "4e0619a4-32d0-31f0-bba8-f2ae620ff519",
-        "title": "Pfizer to Reportedly Offload Remaining Stake in Haleon via Share Sale",
-        "publisher": "MT Newswires",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/pfizer-reportedly-offload-remaining-stake-180725984.html",
         "type": "STORY"
       },
       {
@@ -8813,14 +8813,14 @@
       {
         "name": "Dr. Albert Bourla D.V.M., Ph.D.",
         "title": "Chairman of the Board & CEO",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 9140441
       },
       {
         "name": "Dr. Chris Boshoff FMedSci, M.D., Ph.D.",
         "title": "Chief Scientific Officer and President of Research & Development",
-        "age": 61,
+        "age": 62,
         "yearBorn": 1964,
         "totalPay": 5198006
       },
@@ -8831,7 +8831,7 @@
       {
         "name": "Mr. Aamir Malik",
         "title": "Executive VP & Chief U.S. Commercial Officer",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 4898062
       },
@@ -8842,14 +8842,14 @@
       {
         "name": "Mr. Douglas M. Lankler",
         "title": "Executive VP & Chief Legal Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 4622375
       },
       {
         "name": "Ms. Cecile Guegan",
         "title": "Executive VP & CFO",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       },
       {
@@ -8859,56 +8859,56 @@
       {
         "name": "Ms. Jennifer B. Damico",
         "title": "Senior VP, Controller & Principal Accounting Officer",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969
       },
       {
         "name": "Ms. Payal Sahni Becher",
         "title": "Chief People Experience Officer & Executive VP",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.14,
-        "industryAvg": 29.55
+        "value": 37.77,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.39,
-        "industryAvg": 5.05
+        "value": 2.37,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.71,
-        "industryAvg": 6.16
+        "value": 1.69,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 3.7199999999999998,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 1.6,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 75.71,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 33.910000000000004,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 19.55,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

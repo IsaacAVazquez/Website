@@ -1,8 +1,8 @@
 {
   "symbol": "ELV",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 23.4569,
-      "ttmPe": 16.84,
+      "ttmPe": 16.67,
       "pegRatio": 0.93,
-      "marketCap": 85347701388,
+      "marketCap": 84515662873,
       "psRatio": 0.42,
-      "pbRatio": 1.91
+      "pbRatio": 1.89
     },
     "profitability": {
       "roe": 3.05,
@@ -5210,15 +5210,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.380000000000001,
-      "costOfEquity": 9.719999999999999,
+      "wacc": 7.39,
+      "costOfEquity": 9.76,
       "costOfDebt": 1.16,
       "taxRate": 25,
-      "beta": 0.5959,
-      "marketCap": 85347701388
+      "beta": 0.5938,
+      "marketCap": 84515662873
     },
     "beta": {
-      "beta5y": 0.5959
+      "beta5y": 0.5938
     },
     "price": [
       {
@@ -7248,20 +7248,20 @@
         "type": "STORY"
       },
       {
-        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
-        "title": "3 things we've learned from healthcare earnings",
-        "publisher": "Yahoo Finance Video",
-        "reportDate": "2025-05-02",
-        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
-        "type": "VIDEO"
-      },
-      {
         "uuid": "e6dff226-06cc-3c19-a10a-76e1c4162a66",
         "title": "Justice Department Sues Big Medicare Insurers Alleging Kickbacks",
         "publisher": "The Wall Street Journal",
         "reportDate": "2025-05-02",
         "link": "https://finance.yahoo.com/m/e6dff226-06cc-3c19-a10a-76e1c4162a66/justice-department-sues-big.html",
         "type": "STORY"
+      },
+      {
+        "uuid": "bca8354d-1f90-383b-a5a6-f5382a1487ee",
+        "title": "3 things we've learned from healthcare earnings",
+        "publisher": "Yahoo Finance Video",
+        "reportDate": "2025-05-02",
+        "link": "https://finance.yahoo.com/video/3-things-weve-learned-healthcare-180401035.html",
+        "type": "VIDEO"
       },
       {
         "uuid": "695e3470-e670-3ba0-83e2-e8388efd09b2",
@@ -7324,14 +7324,14 @@
       {
         "name": "Mr. Charles Morgan Kendrick Jr.",
         "title": "EVP and President of Commercial & Specialty Health Benefits",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 1913444
       },
       {
         "name": "Mr. Mark Bradley Kaye",
         "title": "Executive VP & CFO",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 2007060
       },
@@ -7342,14 +7342,14 @@
       {
         "name": "Mr. Peter David Haytaian Esq.",
         "title": "Special Advisor",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2058472
       },
       {
         "name": "Mr. Ronald William Penczek",
         "title": "Senior VP & Chief Accounting Officer",
-        "age": 60,
+        "age": 61,
         "yearBorn": 1965
       },
       {
@@ -7359,20 +7359,20 @@
       {
         "name": "Ms. Erin M. Wessling",
         "title": "Executive VP & Chief Legal Officer",
-        "age": 47,
+        "age": 48,
         "yearBorn": 1978
       },
       {
         "name": "Ms. Felicia Farr Norwood",
         "title": "Executive VP & Chief Health Benefits Officer",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 2033949
       },
       {
         "name": "Ms. Gail Koziara Boudreaux",
         "title": "President, CEO & Director",
-        "age": 64,
+        "age": 65,
         "yearBorn": 1961,
         "totalPay": 4942272
       },
@@ -7384,18 +7384,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 16.84,
-        "industryAvg": 16.26
+        "value": 16.67,
+        "industryAvg": 16.08
       },
       {
         "metric": "P/S Ratio",
         "value": 0.42,
-        "industryAvg": 0.39
+        "industryAvg": 0.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 1.91,
-        "industryAvg": 2.19
+        "value": 1.89,
+        "industryAvg": 2.17
       },
       {
         "metric": "ROE",

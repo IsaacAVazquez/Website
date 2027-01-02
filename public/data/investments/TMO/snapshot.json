@@ -1,8 +1,8 @@
 {
   "symbol": "TMO",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 18.9551,
-      "ttmPe": 38.49,
-      "pegRatio": 4.51,
-      "marketCap": 269786117445,
-      "psRatio": 5.7,
-      "pbRatio": 4.93
+      "ttmPe": 38,
+      "pegRatio": 4.45,
+      "marketCap": 266351165028,
+      "psRatio": 5.63,
+      "pbRatio": 4.86
     },
     "profitability": {
       "roe": 3.2,
@@ -5790,15 +5790,15 @@
       ]
     },
     "wacc": {
-      "wacc": 9.77,
-      "costOfEquity": 11.14,
+      "wacc": 9.719999999999999,
+      "costOfEquity": 11.1,
       "costOfDebt": 1.01,
       "taxRate": 17,
-      "beta": 0.7783,
-      "marketCap": 269786117445
+      "beta": 0.7695,
+      "marketCap": 266351165028
     },
     "beta": {
-      "beta5y": 0.7783
+      "beta5y": 0.7695
     },
     "price": [
       {
@@ -7908,33 +7908,33 @@
       {
         "name": "Mr. Alan J. Malus",
         "title": "Senior Vice President of Strategy & Corporate Development",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 1773415
       },
       {
         "name": "Mr. Gianluca Pettiti",
         "title": "President, COO & President of Products and Technologies",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979,
         "totalPay": 2423267
       },
       {
         "name": "Mr. James R. Meyer",
         "title": "Senior VP & CFO",
-        "age": 46,
+        "age": 47,
         "yearBorn": 1979
       },
       {
         "name": "Mr. Joseph R. Holmes",
         "title": "VP & Chief Accounting Officer",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980
       },
       {
         "name": "Mr. Marc N. Casper",
         "title": "Chairman & CEO",
-        "age": 57,
+        "age": 58,
         "yearBorn": 1968,
         "totalPay": 6241762
       },
@@ -7958,18 +7958,18 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 38.49,
-        "industryAvg": 40.66
+        "value": 38,
+        "industryAvg": 40.17
       },
       {
         "metric": "P/S Ratio",
-        "value": 5.7,
-        "industryAvg": 5.42
+        "value": 5.63,
+        "industryAvg": 5.35
       },
       {
         "metric": "P/B Ratio",
-        "value": 4.93,
-        "industryAvg": 4.76
+        "value": 4.86,
+        "industryAvg": 4.7
       },
       {
         "metric": "ROE",

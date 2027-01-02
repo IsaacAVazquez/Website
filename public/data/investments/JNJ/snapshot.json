@@ -1,8 +1,8 @@
 {
   "symbol": "JNJ",
-  "lastUpdated": "2026-12-31T17:01:15.253959+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-31T17:01:15.253959+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     },
@@ -43,11 +43,11 @@
     },
     "fundamentals": {
       "ttmEps": 6.5922,
-      "ttmPe": 39.41,
+      "ttmPe": 39,
       "pegRatio": 0.45,
-      "marketCap": 625369256400,
-      "psRatio": 6.3,
-      "pbRatio": 7.67
+      "marketCap": 618845966620,
+      "psRatio": 6.23,
+      "pbRatio": 7.59
     },
     "profitability": {
       "roe": 0.25,
@@ -6077,15 +6077,15 @@
       ]
     },
     "wacc": {
-      "wacc": 6.08,
-      "costOfEquity": 6.49,
+      "wacc": 6.239999999999999,
+      "costOfEquity": 6.67,
       "costOfDebt": 0.49,
       "taxRate": 40,
-      "beta": 0.1821,
-      "marketCap": 625369256400
+      "beta": 0.1908,
+      "marketCap": 618845966620
     },
     "beta": {
-      "beta5y": 0.1821
+      "beta5y": 0.1908
     },
     "price": [
       {
@@ -8107,19 +8107,19 @@
     ],
     "news": [
       {
-        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
-        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
-        "publisher": "Zacks",
-        "reportDate": "2025-03-19",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "26c8f9f1-d78a-3b55-8cc9-df6c3c7da8b8",
         "title": "The Zacks Analyst Blog Highlights Visa, Johnson & Johnson, Thermo Fisher and AMREP",
         "publisher": "Zacks",
         "reportDate": "2025-03-19",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-visa-090000990.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "06ab889d-697a-3f25-95b3-27373b43c63e",
+        "title": "Top Stock Reports for Visa, Johnson & Johnson & Thermo Fisher Scientific",
+        "publisher": "Zacks",
+        "reportDate": "2025-03-19",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-visa-johnson-210100930.html",
         "type": "STORY"
       },
       {
@@ -8163,19 +8163,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "805043bf-ab7d-346e-b3c8-0163ff94cf2f",
-        "title": "Top Stock Reports for Amazon.com, Johnson & Johnson & Cisco Systems",
-        "publisher": "Zacks",
-        "reportDate": "2025-05-01",
-        "link": "https://finance.yahoo.com/news/top-stock-reports-amazon-com-210200739.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "bef36d82-18df-3b8a-b1d3-cbe5aec53f90",
         "title": "The Zacks Analyst Blog Highlights Amazon, Johnson & Johnson, Cisco Systems and NeurAxis",
         "publisher": "Zacks",
         "reportDate": "2025-05-01",
         "link": "https://finance.yahoo.com/news/zacks-analyst-blog-highlights-amazon-084900432.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "805043bf-ab7d-346e-b3c8-0163ff94cf2f",
+        "title": "Top Stock Reports for Amazon.com, Johnson & Johnson & Cisco Systems",
+        "publisher": "Zacks",
+        "reportDate": "2025-05-01",
+        "link": "https://finance.yahoo.com/news/top-stock-reports-amazon-com-210200739.html",
         "type": "STORY"
       },
       {
@@ -8191,7 +8191,7 @@
       {
         "name": "Dr. John C. Reed M.D., Ph.D.",
         "title": "Executive Vice President of Innovative Medicine and R&D",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958,
         "totalPay": 3165384
       },
@@ -8202,20 +8202,20 @@
       {
         "name": "Mr. James Swanson",
         "title": "Executive VP & Chief Information Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966
       },
       {
         "name": "Mr. Joaquin Duato",
         "title": "CEO & Chairman",
-        "age": 62,
+        "age": 63,
         "yearBorn": 1963,
         "totalPay": 6499931
       },
       {
         "name": "Mr. Joseph James Wolk C.P.A.",
         "title": "Executive VP & CFO",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 3216428
       },
@@ -8226,7 +8226,7 @@
       {
         "name": "Mr. Robert J. Decker Jr.",
         "title": "Controller & Chief Accounting Officer",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972
       },
       {
@@ -8236,57 +8236,57 @@
       {
         "name": "Mr. Timothy Schmid",
         "title": "Executive VP & Worldwide Chairman of MedTech",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970,
         "totalPay": 2538167
       },
       {
         "name": "Ms. Elizabeth Forminard J.D.",
         "title": "Executive VP & Chief Legal Officer",
-        "age": 54,
+        "age": 55,
         "yearBorn": 1971
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 39.41,
-        "industryAvg": 29.55
+        "value": 39,
+        "industryAvg": 29.81
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.3,
-        "industryAvg": 5.05
+        "value": 6.23,
+        "industryAvg": 5.38
       },
       {
         "metric": "P/B Ratio",
-        "value": 7.67,
-        "industryAvg": 6.16
+        "value": 7.59,
+        "industryAvg": 6.86
       },
       {
         "metric": "ROE",
         "value": 0.25,
-        "industryAvg": 21.94
+        "industryAvg": 22.16
       },
       {
         "metric": "ROA",
         "value": 0.11,
-        "industryAvg": 7.64
+        "industryAvg": 7.7
       },
       {
         "metric": "Gross Margin",
         "value": 68.12,
-        "industryAvg": 73.97
+        "industryAvg": 74.09
       },
       {
         "metric": "EBITDA Margin",
         "value": 9.32,
-        "industryAvg": 32.28
+        "industryAvg": 32.440000000000005
       },
       {
         "metric": "Net Margin",
         "value": 0.83,
-        "industryAvg": 15.9
+        "industryAvg": 16
       }
     ]
   }

@@ -1,8 +1,8 @@
 {
   "symbol": "AXP",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 17.7575,
-      "ttmPe": 17.28,
-      "marketCap": 205903060000,
-      "psRatio": 2.65,
-      "pbRatio": 5.75,
-      "pegRatio": 0.56
+      "ttmPe": 16.83,
+      "marketCap": 200488090000,
+      "psRatio": 2.58,
+      "pbRatio": 5.6,
+      "pegRatio": 0.55
     },
     "profitability": {
       "roe": 10.41,
@@ -5979,15 +5979,15 @@
       ]
     },
     "wacc": {
-      "wacc": 10.93,
-      "costOfEquity": 13.350000000000001,
+      "wacc": 11.39,
+      "costOfEquity": 14.01,
       "costOfDebt": 3.2,
       "taxRate": 18,
-      "beta": 1.0607,
-      "marketCap": 205903060000
+      "beta": 1.149,
+      "marketCap": 200488090000
     },
     "beta": {
-      "beta5y": 1.0607
+      "beta5y": 1.149
     },
     "price": [
       {
@@ -8049,14 +8049,6 @@
         "type": "STORY"
       },
       {
-        "uuid": "0672dd26-9686-35f8-a29e-b98a620ba84b",
-        "title": "West Japan Railway and a.k.a. Brands have been highlighted as Zacks Bull and Bear of the Day",
-        "publisher": "Zacks",
-        "reportDate": "2025-04-24",
-        "link": "https://finance.yahoo.com/news/west-japan-railway-k-brands-122200264.html",
-        "type": "STORY"
-      },
-      {
         "uuid": "5cb5d8a8-80a8-36da-b95e-575adcad8fb8",
         "title": "Stock Market Turmoil: Buy These 3 Dividend Stocks for Less Than $1,000 Right Now",
         "publisher": "Motley Fool",
@@ -8065,11 +8057,19 @@
         "type": "STORY"
       },
       {
-        "uuid": "d3e213e5-f786-3a18-91b3-576f61e9df0d",
-        "title": "The Smartest Dividend Stocks to Buy With $1,000 Right Now",
-        "publisher": "Motley Fool",
+        "uuid": "0672dd26-9686-35f8-a29e-b98a620ba84b",
+        "title": "West Japan Railway and a.k.a. Brands have been highlighted as Zacks Bull and Bear of the Day",
+        "publisher": "Zacks",
+        "reportDate": "2025-04-24",
+        "link": "https://finance.yahoo.com/news/west-japan-railway-k-brands-122200264.html",
+        "type": "STORY"
+      },
+      {
+        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
+        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
+        "publisher": "Zacks",
         "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/m/d3e213e5-f786-3a18-91b3-576f61e9df0d/the-smartest-dividend-stocks.html",
+        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
         "type": "STORY"
       },
       {
@@ -8081,11 +8081,11 @@
         "type": "STORY"
       },
       {
-        "uuid": "44514c3c-84c8-3953-8a64-73567cdf40b5",
-        "title": "Bread Financial Q1 Earnings, Revenues Top Estimates, Credit Sales Rise",
-        "publisher": "Zacks",
+        "uuid": "d3e213e5-f786-3a18-91b3-576f61e9df0d",
+        "title": "The Smartest Dividend Stocks to Buy With $1,000 Right Now",
+        "publisher": "Motley Fool",
         "reportDate": "2025-04-25",
-        "link": "https://finance.yahoo.com/news/bread-financial-q1-earnings-revenues-153400903.html",
+        "link": "https://finance.yahoo.com/m/d3e213e5-f786-3a18-91b3-576f61e9df0d/the-smartest-dividend-stocks.html",
         "type": "STORY"
       }
     ],
@@ -8093,14 +8093,14 @@
       {
         "name": "Mr. Christophe Y. Le Caillec",
         "title": "Chief Financial Officer",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 6992536
       },
       {
         "name": "Mr. Howard Martin Grosfield",
         "title": "Group President of US Consumer Services",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 6975740
       },
@@ -8111,46 +8111,46 @@
       {
         "name": "Mr. Ravikumar Radhakrishnan",
         "title": "Executive VP & CIO",
-        "age": 53,
+        "age": 54,
         "yearBorn": 1972,
         "totalPay": 7427926
       },
       {
         "name": "Mr. Raymond Donald Joabar",
         "title": "Group President of Global Commercial Services",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 6363786
       },
       {
         "name": "Mr. Stephen Joseph Squeri",
         "title": "Chairman & CEO",
-        "age": 65,
+        "age": 66,
         "yearBorn": 1960,
         "totalPay": 17287408
       },
       {
         "name": "Ms. Denise Pickett",
         "title": "President of Enterprise Shared Services",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966
       },
       {
         "name": "Ms. Elizabeth Rutledge",
         "title": "Chief Marketing Officer",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962
       },
       {
         "name": "Ms. Glenda G. McNeal",
         "title": "Chief Partner Officer",
-        "age": 64,
+        "age": 65,
         "yearBorn": 1961
       },
       {
         "name": "Ms. Laureen E. Seeger",
         "title": "Chief Legal Officer",
-        "age": 63,
+        "age": 64,
         "yearBorn": 1962,
         "totalPay": 6155660
       }
@@ -8158,28 +8158,28 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 17.28,
-        "industryAvg": 23.71
+        "value": 16.83,
+        "industryAvg": 23.03
       },
       {
         "metric": "P/S Ratio",
-        "value": 2.65,
-        "industryAvg": 5.59
+        "value": 2.58,
+        "industryAvg": 5.43
       },
       {
         "metric": "P/B Ratio",
-        "value": 5.75,
-        "industryAvg": 6.12
+        "value": 5.6,
+        "industryAvg": 5.94
       },
       {
         "metric": "ROE",
         "value": 10.41,
-        "industryAvg": 15.2
+        "industryAvg": 14.75
       },
       {
         "metric": "ROA",
         "value": 1.18,
-        "industryAvg": 2.4299999999999997
+        "industryAvg": 2.44
       },
       {
         "metric": "Gross Margin",

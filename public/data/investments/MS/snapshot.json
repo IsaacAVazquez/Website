@@ -1,8 +1,8 @@
 {
   "symbol": "MS",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 12.6077,
-      "ttmPe": 13.32,
-      "marketCap": 264017400000,
-      "psRatio": 3.53,
-      "pbRatio": 2.25,
-      "pegRatio": 1.61
+      "ttmPe": 12.97,
+      "marketCap": 256974840000,
+      "psRatio": 3.43,
+      "pbRatio": 2.19,
+      "pegRatio": 1.57
     },
     "profitability": {
       "roe": 4.07,
@@ -6098,15 +6098,15 @@
       ]
     },
     "wacc": {
-      "wacc": 7.16,
-      "costOfEquity": 14.67,
+      "wacc": 7.249999999999999,
+      "costOfEquity": 15.120000000000001,
       "costOfDebt": 3.11,
       "taxRate": 23,
-      "beta": 1.2293,
-      "marketCap": 264017400000
+      "beta": 1.2931,
+      "marketCap": 256974840000
     },
     "beta": {
-      "beta5y": 1.2293
+      "beta5y": 1.2931
     },
     "price": [
       {
@@ -8212,7 +8212,7 @@
       {
         "name": "Mr. Andrew Michael Saperstein",
         "title": "Co-President",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 12297226
       },
@@ -8223,28 +8223,28 @@
       {
         "name": "Mr. Daniel Aaron Simkowitz",
         "title": "Co-President",
-        "age": 59,
+        "age": 60,
         "yearBorn": 1966,
         "totalPay": 12201500
       },
       {
         "name": "Mr. Edward N. Pick",
         "title": "CEO & Chairman of the Board",
-        "age": 56,
+        "age": 57,
         "yearBorn": 1969,
         "totalPay": 12690324
       },
       {
         "name": "Mr. Eric F. Grossman",
         "title": "Executive VP and Chief Legal & Administrative Officer",
-        "age": 58,
+        "age": 59,
         "yearBorn": 1967,
         "totalPay": 8981786
       },
       {
         "name": "Mr. Michael A. Pizzi",
         "title": "Executive VP & Global Head of Technology and Operations",
-        "age": 50,
+        "age": 51,
         "yearBorn": 1975
       },
       {
@@ -8258,7 +8258,7 @@
       {
         "name": "Ms. Sharon Yeshaya",
         "title": "Executive VP & CFO",
-        "age": 45,
+        "age": 46,
         "yearBorn": 1980,
         "totalPay": 8924403
       },
@@ -8270,41 +8270,41 @@
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 13.32,
-        "industryAvg": 13.45
+        "value": 12.97,
+        "industryAvg": 13.22
       },
       {
         "metric": "P/S Ratio",
-        "value": 3.53,
-        "industryAvg": 1.87
+        "value": 3.43,
+        "industryAvg": 1.8
       },
       {
         "metric": "P/B Ratio",
-        "value": 2.25,
-        "industryAvg": 2.17
+        "value": 2.19,
+        "industryAvg": 2.19
       },
       {
         "metric": "ROE",
         "value": 4.07,
-        "industryAvg": 15.9
+        "industryAvg": 9.98
       },
       {
         "metric": "ROA",
         "value": 0.27999999999999997,
-        "industryAvg": 1.18
+        "industryAvg": 0.6
       },
       {
         "metric": "Gross Margin",
-        "industryAvg": 15.14
+        "industryAvg": 17.46
       },
       {
         "metric": "EBITDA Margin",
-        "industryAvg": 6.43
+        "industryAvg": 0.67
       },
       {
         "metric": "Net Margin",
         "value": 25.180000000000003,
-        "industryAvg": 20.32
+        "industryAvg": 17.119999999999997
       }
     ]
   }

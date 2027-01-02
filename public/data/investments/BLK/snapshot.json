@@ -1,8 +1,8 @@
 {
   "symbol": "BLK",
-  "lastUpdated": "2026-12-29T17:05:53.050931+00:00",
+  "lastUpdated": "2027-01-02T16:01:09.431864+00:00",
   "freshness": {
-    "snapshotBuiltAt": "2026-12-29T17:05:53.050931+00:00",
+    "snapshotBuiltAt": "2027-01-02T16:01:09.431864+00:00",
     "sections": {
       "price": "2026-12-31"
     }
@@ -40,11 +40,11 @@
     },
     "fundamentals": {
       "ttmEps": 42.7592,
-      "ttmPe": 26.7,
-      "marketCap": 185156166000,
-      "psRatio": 6.49,
-      "pbRatio": 3.19,
-      "pegRatio": 0.84
+      "ttmPe": 25.83,
+      "marketCap": 179164498000,
+      "psRatio": 6.28,
+      "pbRatio": 3.08,
+      "pegRatio": 0.81
     },
     "profitability": {
       "roe": 2.87,
@@ -5659,15 +5659,15 @@
       ]
     },
     "wacc": {
-      "wacc": 14.59,
-      "costOfEquity": 15.72,
+      "wacc": 14.45,
+      "costOfEquity": 15.6,
       "costOfDebt": 0.89,
       "taxRate": 27,
-      "beta": 1.3643,
-      "marketCap": 185156166000
+      "beta": 1.3564,
+      "marketCap": 179164498000
     },
     "beta": {
-      "beta5y": 1.3643
+      "beta5y": 1.3564
     },
     "price": [
       {
@@ -7773,13 +7773,13 @@
       {
         "name": "Dr. Bennett W. Golub Ph.D.",
         "title": "Co-Founder",
-        "age": 67,
+        "age": 68,
         "yearBorn": 1958
       },
       {
         "name": "Mr. Adebayo O. Ogunlesi J.D.",
         "title": "Chairman & CEO Global Infrastructure Partners, Senior MD & Member of Board of Director",
-        "age": 71,
+        "age": 72,
         "yearBorn": 1954,
         "totalPay": 4038215
       },
@@ -7791,7 +7791,7 @@
       {
         "name": "Mr. Laurence Douglas Fink",
         "title": "Founder, CEO & Chairman",
-        "age": 73,
+        "age": 74,
         "yearBorn": 1952,
         "totalPay": 13149385
       },
@@ -7802,7 +7802,7 @@
       {
         "name": "Mr. Martin S. Small",
         "title": "Senior MD, CFO & Global Head of Corporate Strategy",
-        "age": 49,
+        "age": 50,
         "yearBorn": 1976,
         "totalPay": 5774350
       },
@@ -7813,39 +7813,39 @@
       {
         "name": "Mr. Robert Lawrence Goldstein",
         "title": "Senior MD & COO",
-        "age": 51,
+        "age": 52,
         "yearBorn": 1974,
         "totalPay": 5814205
       },
       {
         "name": "Mr. Robert Steven Kapito",
         "title": "President & Member of Board of Directors",
-        "age": 69,
+        "age": 70,
         "yearBorn": 1956,
         "totalPay": 8642500
       },
       {
         "name": "Mr. Scot French",
         "title": "Founding Partner, Senior MD & Co-President of HPS",
-        "age": 55,
+        "age": 56,
         "yearBorn": 1970
       }
     ],
     "industry": [
       {
         "metric": "P/E (TTM)",
-        "value": 26.7,
-        "industryAvg": 18.47
+        "value": 25.83,
+        "industryAvg": 17.89
       },
       {
         "metric": "P/S Ratio",
-        "value": 6.49,
-        "industryAvg": 3.27
+        "value": 6.28,
+        "industryAvg": 3.17
       },
       {
         "metric": "P/B Ratio",
-        "value": 3.19,
-        "industryAvg": 2.69
+        "value": 3.08,
+        "industryAvg": 2.64
       },
       {
         "metric": "ROE",
